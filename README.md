@@ -1,20 +1,37 @@
-# Studio Controls — Standalone Primitive Library
+# Studio Controls — Confirmed Primitive Library
 
-An independent, portable CSS and interface-primitives library. This repository is intentionally separate from ViewTube and has no product-specific runtime, API, database, or application dependencies.
+A clean, standalone rebuild of the Studio Controls front-end system. ViewTube is the visual and behavioral reference; this repository does not import ViewTube runtime code.
 
-## Run locally
+## Phase 1: Direct Primitives
 
-Open `index.html` in a browser. The foundation build uses plain HTML and CSS.
+Five canonical designs, each with four split geometries and one global five-tier size selector:
 
-## Structure
+- `StudioSplitButton`
+- `StudioTextInput`
+- `StudioDropdown`
+- `StudioTopSplitModule`
+- `StudioCollapsingTopSplitModule`
 
-- `index.html` — specimen-library shell and semantic primitive examples
-- `styles.css` — design tokens, geometry, control primitives, responsive layout
+Read [the rebuild specification](docs/confirmed-primitive-library-rebuild.md).
 
-## Portability
+## Run
 
-Control styles are authored as standalone CSS with centralized custom properties. They can later be transferred into another application without carrying this library shell or introducing a ViewTube dependency.
+Open `index.html` in a browser or serve the repository root with any static file server. No build step or runtime dependency is required.
 
-## Status
+## Test
 
-Foundation specimen page. These are initial working specimens, not a finalized or exhaustive primitive inventory. Expand and validate the system's DNA, building blocks, variants, and size-tier rules before promoting specimens into any downstream confirmed library.
+Requires Node.js 18 or newer:
+
+```sh
+npm test
+```
+
+## Architecture
+
+- `tokens.css` — canonical global defaults and five size tiers
+- `studio-controls.css` — consolidated styles
+- `app.js` — five primitive renderers and live specimens
+- `index.html` — standalone Direct Primitives library
+- `tests/` — dependency-free contract tests
+
+The project deliberately excludes unrelated primitives, family/group modules, ViewTube runtime dependencies, and historical CSS override layers.
