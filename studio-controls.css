@@ -330,9 +330,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   stroke-width:1.9;
 }
 .sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
-  width:calc(var(--sc-height)*.82);
-  height:calc(var(--sc-height)*.82);
-  stroke-width:2.5;
+  stroke-width:var(--sc-icon-stroke);
   transform-origin:50% 50%;
   rotate:0deg;
   transition:rotate 450ms ease;
@@ -564,20 +562,18 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   white-space:nowrap; text-overflow:clip; -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   transform:none; pointer-events:none;
 }
-.sc-split-control .sc-icon[data-library-icon="chevron"] { stroke-width:2.5; }
+.sc-split-control .sc-icon[data-library-icon="chevron"] { stroke-width:var(--sc-icon-stroke); }
 .sc-button.sc-split-control { font-size:var(--sc-font-size); }
 .sc-dropdown-trigger.sc-split-control { cursor:pointer; text-align:center; }
 .sc-module-head.sc-split-control {
   box-sizing:border-box;
-  --sc-split-rail-track:var(--sc-height);
-  flex:0 0 var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
-  max-height:var(--sc-height);
+  flex:0 0 var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
   border:0;
-  border-bottom:var(--sc-stroke) solid var(--sc-border);
   border-radius:0;
-  overflow:hidden;
+  overflow:visible;
   background:var(--sc-primary);
 }
 .sc-module[data-tone="accent"] .sc-module-head { background:var(--sc-accent-tone); }
@@ -639,7 +635,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Collapsing headers use exactly one shared seam when open; top modules retain a 3x seam. */
 .sc-module-head.sc-split-control { border-bottom:0; }
 .sc-module-head.sc-split-control::after {
-  content:""; position:absolute; z-index:4; left:0; right:0; bottom:0;
+  content:""; position:absolute; z-index:4; left:0; right:0; bottom:calc(-1 * var(--sc-stroke));
   height:var(--sc-stroke); background:var(--sc-border); pointer-events:none;
 }
 .sc-collapsing > .sc-module-head.sc-split-control::after { height:var(--sc-stroke); }
@@ -1241,16 +1237,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* Closed: the module's bottom perimeter closes the 44px frame.
-   Open/static: the header's bottom divider occupies that exact boundary. */
-.sc-collapsing:not([open]) > .sc-module-head {
-  border-bottom:0;
-}
-.sc-collapsing[open] > .sc-module-head,
-.sc-module:not(.sc-collapsing) > .sc-module-head {
-  border-bottom:var(--sc-stroke) solid var(--sc-border);
-}
-
+/* Split module headers keep their divider outside the 38px inner square,
+   so the parent frame + header + seam share the same 44px outer contract. */
 
 /* The primary inset stroke follows the editable face perimeter: square at rail
    dividers, rounded only where the field reaches the outer component corners. */
