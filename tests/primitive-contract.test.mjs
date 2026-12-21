@@ -659,3 +659,24 @@ test("Legend Multi composes the shared dropdown trigger, menu, option, and cente
   assert.match(css, /\.sc-legend-option[^}]*justify-content:center/s);
   assert.match(css, /\.sc-legend-option-text[^}]*text-align:center/s);
 });
+
+test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion contract", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('class="sc-dropdown-chevron-inline" data-chevron-rail="true"'));
+  assert.ok(app.includes('class="sc-icon sc-chevron"'));
+  assert.ok(css.includes('.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg'));
+  assert.ok(!css.includes('.sc-legend-multi[data-open="true"] .sc-legend-chevron'));
+  assert.ok(!css.includes('.sc-legend-chevron {'));
+});
+
+test("Legend Multi count badge is a square global-size indicator with prominent text", async () => {
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf(".sc-legend-count-badge {");
+  const end = css.indexOf("}", start);
+  const badge = css.slice(start, end);
+  assert.match(badge, /width:calc\(var\(--sc-height\)\*\.5\)/);
+  assert.match(badge, /height:calc\(var\(--sc-height\)\*\.5\)/);
+  assert.match(badge, /aspect-ratio:1/);
+  assert.match(badge, /font-size:calc\(var\(--sc-height\)\*\.34\)/);
+});
