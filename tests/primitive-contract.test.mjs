@@ -327,3 +327,15 @@ test("fixed labels remain static and do not inherit floating-label animation", a
   assert.doesNotMatch(fixed, /transition:/);
   assert.doesNotMatch(css, /\.sc-fixed-label-field[^}]*\.vt-studio-fixed-field-label[^}]*transition:/s);
 });
+
+
+test("two-line button text uses matching typography and symmetric vertical spacing", async () => {
+  const css = await read("../studio-controls.css");
+  const title = css.match(/\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\{([^}]*)\}/)?.[1] || "";
+  const subtitle = css.match(/\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?\{([^}]*)\}/)?.[1] || "";
+  for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
+    assert.ok(title.includes(property), "title missing shared typography: " + property);
+    assert.ok(subtitle.includes(property), "subtitle missing shared typography: " + property);
+  }
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?\{[^}]*flex-direction:column;[^}]*align-items:center;[^}]*justify-content:center;[^}]*gap:2px;[^}]*padding-top:2px;[^}]*padding-bottom:2px/s);
+});
