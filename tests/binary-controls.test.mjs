@@ -66,7 +66,7 @@ test("binary controls expose accessible state and per-control interaction", asyn
 test("binary controls retain their complete visual styling in the shared stylesheet", async () => {
   const css = await read("../studio-controls.css");
   for (const selector of [
-    ".sc-binary-group", ".sc-binary-specimens", ".sc-binary-control",
+    ".sc-binary-matrix", ".sc-binary-matrix-row", ".sc-binary-control",
     ".sc-binary-switch", ".sc-binary-switch.is-round", ".sc-binary-switch.is-rect",
     ".sc-binary-choice.is-radio", ".sc-binary-choice.is-checkbox",
     ".sc-binary-radio-rings",
