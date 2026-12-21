@@ -40,7 +40,8 @@ test("higher-specificity dropdown and labeled-toggle rules use the same inner ra
   assert.doesNotMatch(css, /\.sc-dropdown\[data-split="(?:none|left|right|double)"\]\s+\.sc-dropdown-trigger\s*\{/);
   assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control\[data-layout="side"\]/);
   assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split="(?:left|right|double)"\]\s*\{[^}]*grid-template-columns/);
-  assert.doesNotMatch(css, /\.sc-module-head\[data-split="(?:left|right|double)"\]\s*\{[^}]*grid-template-columns/);
+  assert.doesNotMatch(css, /^\.sc-module-head\[data-split="(?:left|right|double)"\]\s*\{[^}]*grid-template-columns/m);
+  assert.match(css, /^\.sc-collapsing \.sc-module-head\[data-split="none"\]\s*\{[^}]*var\(--sc-rail-size\)/m);
 });
 
 test("module header flex basis matches the inner square rail height", () => {
@@ -63,4 +64,10 @@ test("all split geometry declarations use the inner rail token rather than the o
   assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split=.*var\(--sc-height\)/);
   assert.doesNotMatch(css, /\.sc-collapsing\s+\.sc-module-head\[data-split=.*var\(--sc-height\)/);
   assert.doesNotMatch(css, /--sc-inner-height/);
+});
+
+test("unused dropdown option split grids and aliases are removed", () => {
+  assert.doesNotMatch(css, /\.sc-option-split/);
+  assert.doesNotMatch(css, /\.sc-option\[data-menu-split=.*grid-template-columns/);
+  assert.doesNotMatch(css, /\.sc-menu\[data-menu-split=.*grid-template-columns/);
 });
