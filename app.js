@@ -139,6 +139,8 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
     event.preventDefault(); setActiveOption(dropdown, 0);
   } else if (event.key === "End" && dropdown.dataset.open === "true") {
     event.preventDefault(); setActiveOption(dropdown, options.length - 1);
+  } else if ((event.key === "Enter" || event.key === " ") && dropdown.dataset.open !== "true") {
+    event.preventDefault(); openDropdown(dropdown);
   } else if ((event.key === "Enter" || event.key === " ") && dropdown.dataset.open === "true") {
     event.preventDefault(); options[active]?.click();
   } else if (event.key === "Escape" && dropdown.dataset.open === "true") {
