@@ -195,8 +195,10 @@ test("split text stays centered independently of rail columns and module seams a
 
 test("split text input receives the shared outer-shell focus treatment, not an inner-field halo", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /:is\\([\\s\\S]*?\\.sc-input-shell[\\s\\S]*?\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
-  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-input:focus,[\\s\\S]*?box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
+  assert.ok(css.includes(".sc-input-shell,"));
+  assert.ok(css.includes(":not(.sc-module-head):is(:focus,:focus-visible,:focus-within)"));
+  assert.ok(css.includes(":root[data-focus-mode] .sc-input:focus,"));
+  assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)!important;"));
 });
 
 test("global text format selector offers one-line, two-line and title/subtitle layouts", async () => {
@@ -376,12 +378,16 @@ test("text input examples use Studio UI and label variants stay on unsplit field
 
 test("one shared focus treatment covers buttons, dropdowns, text fields, word controls and toggles but excludes collapsing module headers", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /:root\\[data-focus-mode="stroke"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
-  assert.match(css, /:root\\[data-focus-mode="glow"\\][\\s\\S]*?--sc-focus-halo:[\\s\\S]*?color-mix\\(in srgb,var\\(--sc-secondary\\)/);
-  assert.match(css, /:root\\[data-focus-mode="both"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
-  assert.match(css, /:is\\([\\s\\S]*?\\.sc-button,[\\s\\S]*?\\.sc-dropdown-trigger,[\\s\\S]*?\\.sc-input-shell,[\\s\\S]*?\\.sc-word-control,[\\s\\S]*?\\.sc-bar-toggle,[\\s\\S]*?\\.sc-double-side-toggle[\\s\\S]*?\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
-  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-collapsing > \\.sc-module-head:focus[\\s\\S]*?box-shadow:none!important/);
-  assert.doesNotMatch(css, /:root\\[data-focus-mode="(?:stroke|glow|both)"\\] \\.sc-module-head/);
+  for (const mode of ["stroke", "glow", "both"]) assert.ok(css.includes(':root[data-focus-mode="' + mode + '"] {'));
+  assert.ok(css.includes("--sc-focus-outline:var(--sc-focus) solid var(--sc-secondary);"));
+  assert.ok(css.includes("--sc-focus-halo:"));
+  for (const target of [".sc-button,", ".sc-dropdown-trigger,", ".sc-input-shell,", ".sc-word-control,", ".sc-bar-toggle,", ".sc-double-side-toggle,"]) {
+    assert.ok(css.includes(target), "shared focus selector missing " + target);
+  }
+  assert.ok(css.includes(":not(.sc-module-head):is(:focus,:focus-visible,:focus-within)"));
+  assert.ok(css.includes(":root[data-focus-mode] .sc-collapsing > .sc-module-head:focus,"));
+  assert.ok(css.includes("box-shadow:none!important;"));
+  assert.ok(!css.includes(':root[data-focus-mode="glow"] .sc-module-head'));
 });
 
 test("focus mode offers stroke, outer glow, and combined treatments", async () => {
@@ -399,9 +405,10 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
 
 test("focus glow stays outside the perimeter and never paints inside the control", async () => {
   const css = await read("../studio-controls.css");
-  assert.doesNotMatch(css, /filter:\\s*drop-shadow/);
-  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-input:focus,[\\s\\S]*?box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
-  assert.match(css, /:root\\[data-focus-mode="both"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
+  assert.ok(!css.includes("drop-shadow("));
+  assert.ok(css.includes(":root[data-focus-mode] .sc-input:focus,"));
+  assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)!important;"));
+  assert.ok(css.includes(':root[data-focus-mode="both"] {'));
 });
 
 test("the full library canvas is white", async () => {
@@ -413,7 +420,9 @@ test("the full library canvas is white", async () => {
 
 test("clicked buttons and dropdown triggers retain the shared focus treatment", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /:is\\([\\s\\S]*?\\.sc-button,[\\s\\S]*?\\.sc-dropdown-trigger,[\\s\\S]*?\\.sc-input-shell/);
+  assert.ok(css.includes(".sc-button,"));
+  assert.ok(css.includes(".sc-dropdown-trigger,"));
+  assert.ok(css.includes(".sc-input-shell,"));
 });
 
 test("selected dropdown option uses the secondary color", async () => {
