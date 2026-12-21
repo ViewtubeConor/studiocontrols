@@ -1,77 +1,148 @@
 const SPLITS = ["none", "left", "right", "double"];
-const rail = (glyph, action, side) => `<button class="sc-rail" type="button" data-action="${action}" data-side="${side}" aria-label="${action}">${glyph}</button>`;
-const shell = (face, split, kind) => `<div class="sc-frame" data-split="${split}" data-kind="${kind}">${split === "left" || split === "double" ? rail("‹","leading","left") : ""}${face}${split === "right" || split === "double" ? rail("›","trailing","right") : ""}</div>`;
+const rail = (glyph, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}><span class="sc-rail-glyph">${glyph}</span></span>`;
+const splitButtonFace = (label) => `<span class="sc-button-face" data-vt-studio-button-face>${label}</span>`;
+const iconStart = rail("✦", "start");
+const chevron = '<span class="sc-chevron" aria-hidden="true">⌄</span>';
 
-export const StudioSplitButton = split => shell('<button class="sc-face" type="button">SAVE CHANGES</button>', split, "button");
-export const StudioTextInput = split => shell('<input class="sc-input" aria-label="Project title" value="Motion Study 04">', split, "input");
-export const StudioDropdown = (split, id) => {
-  const inline = split === "none" || split === "left";
-  const face = `<div class="sc-dropdown" data-dropdown aria-expanded="false"><button class="sc-face" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu"><span>Recently modified</span>${inline ? '<span class="sc-inline-chevron" aria-hidden="true">⌄</span>' : ""}</button><div class="sc-menu" id="${id}-menu" role="listbox"><button class="sc-option" role="option" aria-selected="true">Recently modified</button><button class="sc-option" role="option" aria-selected="false">Name</button><button class="sc-option" role="option" aria-selected="false">Created date</button></div></div>`;
-  const left = split === "left" || split === "double" ? rail("‹","leading","left") : "";
-  const right = split === "right" || split === "double" ? rail("⌄","disclosure","right") : "";
-  return `<div class="sc-frame" data-split="${split}" data-kind="dropdown">${left}${face}${right}</div>`;
+export const StudioSplitButton = (split) => {
+  const left = split === "left" || split === "double" ? rail("✦", "start") : "";
+  const right = split === "right" || split === "double" ? rail("＋", "end") : "";
+  return `<button class="sc-control sc-button" type="button" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" aria-label="Save changes">${left}${splitButtonFace("SAVE CHANGES")}${right}</button>`;
 };
-export const StudioTopSplitModule = split => `<section class="sc-module sc-top-module" data-open="true">${shell('<button class="sc-face" type="button"><span class="sc-module-title">MODULE HEADER</span></button>', split, "module")}<div class="sc-module-body">Module content area.</div></section>`;
+
+export const StudioTextInput = (id) => `
+  <div class="sc-text-family" data-primitive="StudioTextInput">
+    <label class="sc-input-specimen"><span class="sc-control-label">SIMPLE</span><input class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project title" placeholder="PROJECT TITLE" value="MOTION STUDY 04"></label>
+    <label class="sc-input-specimen"><span class="sc-control-label">FLOATING LABEL</span><span class="sc-floating"><input id="${id}-floating" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project name" placeholder=" " value="MOTION STUDY 04"><span class="sc-floating-label" aria-hidden="true">PROJECT NAME</span></span></label>
+    <label class="sc-input-specimen"><span class="sc-control-label">FIXED LABEL</span><span class="sc-fixed"><input id="${id}-fixed" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project code" placeholder="TYPE HERE"><span class="sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span></label>
+  </div>`;
+
+export const StudioDropdown = (split, id) => {
+  const left = split === "left" || split === "double" ? rail("⚙", "start") : "";
+  const right = split === "right" || split === "double" ? rail(chevron, "end", 'data-chevron-rail="true"') : "";
+  const inline = split === "none" || split === "left" ? `<span class="sc-dropdown-chevron-inline" aria-hidden="true">${chevron}</span>` : "";
+  return `
+    <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-split="${split}" data-open="false">
+      <button class="sc-control sc-dropdown-trigger" type="button" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+        ${left}<span class="sc-dropdown-label" data-vt-studio-dropdown-value>RECENTLY MODIFIED</span>${inline}${right}
+      </button>
+      <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items">
+        <button class="sc-option" type="button" role="option" aria-selected="true" data-value="recent">RECENTLY MODIFIED</button>
+        <button class="sc-option" type="button" role="option" aria-selected="false" data-value="name">NAME</button>
+        <button class="sc-option" type="button" role="option" aria-selected="false" data-value="created">CREATED DATE</button>
+      </div>
+    </div>`;
+};
+
+export const StudioTopSplitModule = (split, id) => {
+  const left = split === "left" || split === "double" ? rail("✦", "start") : "";
+  const right = split === "right" || split === "double" ? rail("⋯", "end") : "";
+  return `
+    <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
+      <div class="sc-module-head" data-split="${split}">${left}<span class="sc-module-title">MODULE HEADER</span>${right}</div>
+      <div class="sc-module-body">This is a separate white content region beneath the split-control header. The header rails use the secondary palette pair.</div>
+    </section>`;
+};
+
 export const StudioCollapsingTopSplitModule = (split, id) => {
-  const inline = split === "none" || split === "left";
-  const face = `<div class="sc-dropdown" data-collapse><button class="sc-face" type="button" aria-expanded="false" aria-controls="${id}-body"><span class="sc-module-title">COLLAPSING MODULE</span>${inline ? '<span class="sc-inline-chevron" aria-hidden="true">⌄</span>' : ""}</button></div>`;
-  const left = split === "left" || split === "double" ? rail("‹","leading","left") : "";
-  const right = split === "right" || split === "double" ? rail("⌄","collapse","right") : "";
-  return `<section class="sc-module" data-open="false"><div class="sc-frame" data-split="${split}" data-kind="collapsing">${left}${face}${right}</div><div class="sc-module-body" id="${id}-body">Module content area.</div></section>`;
+  const left = split === "left" || split === "double" ? rail("✦", "start") : "";
+  const right = split === "right" || split === "double" ? rail(chevron, "end", 'data-chevron-rail="true"') : '<span class="sc-disclosure"><span class="sc-chevron" aria-hidden="true">⌄</span></span>';
+  return `
+    <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
+      <summary class="sc-module-head" data-split="${split}">${left}<span class="sc-module-title">COLLAPSING MODULE</span>${right}</summary>
+      <div class="sc-module-body">Native details/summary disclosure. Keyboard activation, open state and body visibility are provided by the browser.</div>
+    </details>`;
 };
 
 const designs = [
-  ["StudioSplitButton","Button",s => StudioSplitButton(s)],
-  ["StudioTextInput","Text input",s => StudioTextInput(s)],
-  ["StudioDropdown","Dropdown",(s,i) => StudioDropdown(s,`dropdown-${i}`)],
-  ["StudioTopSplitModule","Top split module",s => StudioTopSplitModule(s)],
-  ["StudioCollapsingTopSplitModule","Collapsing top split module",(s,i) => StudioCollapsingTopSplitModule(s,`collapse-${i}`)]
+  ["StudioSplitButton", "Split button", (split, id) => StudioSplitButton(split)],
+  ["StudioTextInput", "Text input family", (_split, id) => StudioTextInput(id)],
+  ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id)],
+  ["StudioTopSplitModule", "Top split module", (split, id) => StudioTopSplitModule(split, id)],
+  ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split, id) => StudioCollapsingTopSplitModule(split, id)],
 ];
+
 function applyTier(tier) {
-  const root = document.documentElement, style = getComputedStyle(root);
-  root.dataset.size = tier;
-  for (const key of ["height","stroke","radius","font","focus"]) {
-    const target = key === "font" ? "font-size" : key;
-    root.style.setProperty(`--sc-${target}`, style.getPropertyValue(`--sc-${tier}-${key}`).trim());
-  }
+  document.documentElement.dataset.size = tier;
+  document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = tier; });
+}
+function applyTone(tone) {
+  document.querySelectorAll(".sc-module").forEach((node) => { node.dataset.tone = tone; });
 }
 function render() {
-  document.querySelector("#direct-primitives").innerHTML = designs.map(([name,title,make],n) =>
-    `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(n+1).padStart(2,"0")} / ${title}</h2><p>${name} · four geometry options</p></div><div class="sc-variants">${SPLITS.map((split,i) => `<article class="sc-specimen"><div class="sc-specimen-label">${split.toUpperCase()} SPLIT</div><div class="sc-stage">${make(split,`${n}-${i}`)}</div></article>`).join("")}</div></section>`
-  ).join("");
+  const host = document.querySelector("#direct-primitives");
+  host.innerHTML = designs.map(([name, title, make], index) => {
+    const variants = name === "StudioTextInput"
+      ? `<article class="sc-specimen sc-specimen-wide"><div class="sc-specimen-label">NATIVE INPUT · SIMPLE / FLOATING / FIXED LABEL</div><div class="sc-stage">${make("none", `input-${index}`)}</div></article>`
+      : SPLITS.map((split, i) => `<article class="sc-specimen"><div class="sc-specimen-label">${split.toUpperCase()} ${name === "StudioTopSplitModule" || name === "StudioCollapsingTopSplitModule" ? "HEADER" : "SPLIT"}</div><div class="sc-stage">${make(split, `${index}-${i}`)}</div></article>`).join("");
+    return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-variants ${name === "StudioTextInput" ? "sc-input-layout" : ""}">${variants}</div></section>`;
+  }).join("");
   applyTier(document.querySelector("#size-tier").value);
+  applyTone(document.querySelector("#header-tone").value);
 }
-document.querySelector("#size-tier").addEventListener("change", e => applyTier(e.target.value));
-document.querySelector("#direct-primitives").addEventListener("click", e => {
-  const option = e.target.closest(".sc-option");
+document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
+document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
+
+const closeDropdown = (dropdown, restoreFocus = false) => {
+  dropdown.dataset.open = "false";
+  const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+  trigger?.setAttribute("aria-expanded", "false");
+  dropdown.querySelectorAll('[role="option"]').forEach((option) => option.dataset.active = "false");
+  if (restoreFocus) trigger?.focus();
+};
+const openDropdown = (dropdown) => {
+  dropdown.dataset.open = "true";
+  const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+  trigger?.setAttribute("aria-expanded", "true");
+  const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
+  const selected = options.findIndex((option) => option.getAttribute("aria-selected") === "true");
+  setActiveOption(dropdown, selected >= 0 ? selected : 0);
+};
+const setActiveOption = (dropdown, index) => {
+  const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
+  if (!options.length) return;
+  const next = Math.max(0, Math.min(options.length - 1, index));
+  options.forEach((option, i) => option.dataset.active = String(i === next));
+  dropdown.dataset.activeIndex = String(next);
+};
+
+document.addEventListener("pointerdown", (event) => {
+  document.querySelectorAll(".sc-dropdown[data-open='true']").forEach((dropdown) => {
+    if (!dropdown.contains(event.target)) closeDropdown(dropdown);
+  });
+});
+document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-dropdown-trigger]");
+  if (trigger) {
+    const dropdown = trigger.closest(".sc-dropdown");
+    dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
+    return;
+  }
+  const option = event.target.closest('[role="option"]');
   if (option) {
-    const menu = option.closest(".sc-menu"), dropdown = menu.closest("[data-dropdown]");
-    menu.querySelectorAll(".sc-option").forEach(item => item.setAttribute("aria-selected", String(item === option)));
-    dropdown.querySelector(".sc-face span").textContent = option.textContent;
-    dropdown.setAttribute("aria-expanded","false");
-    dropdown.querySelector(".sc-face").setAttribute("aria-expanded","false");
-    return;
-  }
-  const disclosure = e.target.closest("[data-action=disclosure]"), dropdownFace = e.target.closest("[data-dropdown] .sc-face");
-  if (disclosure || dropdownFace) {
-    const dropdown = disclosure ? disclosure.parentElement.querySelector("[data-dropdown]") : dropdownFace.closest("[data-dropdown]");
-    const open = dropdown.getAttribute("aria-expanded") !== "true";
-    dropdown.setAttribute("aria-expanded", String(open));
-    dropdown.querySelector(".sc-face").setAttribute("aria-expanded", String(open));
-    return;
-  }
-  const collapseRail = e.target.closest("[data-action=collapse]"), collapseFace = e.target.closest("[data-collapse] .sc-face");
-  if (collapseRail || collapseFace) {
-    const module = (collapseRail || collapseFace).closest(".sc-module"), open = module.dataset.open !== "true";
-    module.dataset.open = String(open);
-    module.querySelector("[data-collapse] .sc-face").setAttribute("aria-expanded", String(open));
-    if (collapseRail) collapseRail.setAttribute("aria-label", open ? "Collapse module" : "Expand module");
+    const dropdown = option.closest(".sc-dropdown");
+    dropdown.querySelector("[data-vt-studio-dropdown-value]").textContent = option.textContent;
+    dropdown.querySelectorAll('[role="option"]').forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+    closeDropdown(dropdown, true);
   }
 });
-document.querySelector("#direct-primitives").addEventListener("keydown", e => {
-  if (e.key === "Escape") document.querySelectorAll("[data-dropdown][aria-expanded=true]").forEach(dropdown => {
-    dropdown.setAttribute("aria-expanded","false");
-    dropdown.querySelector(".sc-face").setAttribute("aria-expanded","false");
-  });
+document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+  const dropdown = event.target.closest(".sc-dropdown");
+  if (!dropdown) return;
+  const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
+  const active = Number(dropdown.dataset.activeIndex ?? -1);
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    if (dropdown.dataset.open !== "true") openDropdown(dropdown);
+    else setActiveOption(dropdown, active + (event.key === "ArrowDown" ? 1 : -1));
+  } else if (event.key === "Home" && dropdown.dataset.open === "true") {
+    event.preventDefault(); setActiveOption(dropdown, 0);
+  } else if (event.key === "End" && dropdown.dataset.open === "true") {
+    event.preventDefault(); setActiveOption(dropdown, options.length - 1);
+  } else if ((event.key === "Enter" || event.key === " ") && dropdown.dataset.open === "true") {
+    event.preventDefault(); options[active]?.click();
+  } else if (event.key === "Escape" && dropdown.dataset.open === "true") {
+    event.preventDefault(); closeDropdown(dropdown, true);
+  }
 });
 render();
