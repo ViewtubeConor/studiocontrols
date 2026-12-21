@@ -139,3 +139,14 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]/);
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
+
+test("split controls share the same current-main split shell and library icons", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-input-shell sc-split-control"]) assert.ok(app.includes(token), token);
+  assert.ok(app.includes('data-end-rail="true"'));
+  assert.ok(app.includes('data-library-icon="${kind}"'));
+  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+  assert.ok(css.includes("transition:rotate 450ms ease"));
+});
