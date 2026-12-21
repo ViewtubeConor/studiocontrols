@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -229,8 +231,8 @@ test("custom Studio text fields receive the same block caret contract", async ()
 });
 
 
-test("library app source contains real line breaks and can execute its render module", async () => {
-  const app = await read("../app.js");
-  assert.doesNotMatch(app, /\\\\n/, "literal backslash-n sequences break module parsing");
-  assert.match(app, /render\(\);\s*$/);
+test("library app module parses before the browser can render its designs", async () => {
+  const appPath = fileURLToPath(new URL("../app.js", import.meta.url));
+  const result = spawnSync(process.execPath, ["--check", appPath], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
 });
