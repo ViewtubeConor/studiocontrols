@@ -632,7 +632,7 @@ test("Legend Multi uses the source X-checkbox mark and exposes menu visibility t
 
 test("Legend Multi Dropdown is grouped directly after the canonical Dropdown section", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes('host.querySelector(\\'[data-primitive="StudioDropdown"]\\')'));
+  assert.ok(app.includes("host.querySelector('[data-primitive=\"StudioDropdown\"]')"));
   assert.ok(app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
   assert.ok(app.includes("03 / Dropdown menus"));
 });
