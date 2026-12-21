@@ -2,7 +2,7 @@
 
 **Repository:** ViewtubeConor/studiocontrols  
 **Phase:** 1 — Direct Primitives only  
-**Status:** Source-led implementation in progress  
+**Status:** Source research documented; first implementation and contract-test pass completed; browser parity verification remains open  
 **Upstream reference:** ViewtubeConor/Viewtube, branch `fix/studio-controls-regression-recovery-2026-10-31` (repository default at research time).  
 **Rule:** ViewTube is a visual/behavioral source reference. No upstream runtime dependency is added to this standalone project.
 
@@ -110,3 +110,40 @@ No `StudioSplitLeftTextInput`, SideTextCounter, split badges, two-line buttons, 
 - [ ] Collapsing module uses native details/summary, correct rail mapping and expanded/collapsed content.
 - [ ] Node contract tests pass.
 - [ ] Browser computed-style and screenshot comparison against ViewTube is completed before visual parity is certified.
+
+
+## Documentation and delivery status update — 2026-12-20
+
+The source research is now part of the formal project report and remains available as a detailed standalone technical appendix. Keep these three documents synchronized:
+
+- **[Rebuild report](confirmed-primitive-library-rebuild-report.md)** — executive findings, source-backed design contract, implementation status, decisions, known discrepancies and remaining verification.
+- **[Source research and implementation blueprint](source-research-and-implementation-blueprint.md)** — detailed upstream file paths, inspected blob revisions, token values, CSS entry/import order, primitive behavior and source discrepancies.
+- **This plan** — implementation scope, sequencing, acceptance criteria and next actions.
+
+### Updated phase status
+
+| Workstream | Status | Evidence / next action |
+|---|---|---|
+| Upstream source audit | Complete for the five-design scope | Detailed source paths and inspected revisions are recorded in the research blueprint. |
+| Global tokens and five tiers | Implemented; contract-checked | Verify computed browser values against ViewTube at all five tiers. |
+| Palette pair and field states | Implemented as source-led tokens/styles | Verify live host `--pair-a` / `--pair-b` propagation and resting/focus computed styles. |
+| Split-button shell | First implementation present | Screenshot-check one perimeter, square rails and one divider per boundary. |
+| Text input variants | First implementation present | Compare simple/floating/fixed labels, block caret and zero right inset. |
+| Dropdown | First implementation present | Compare production menu geometry, keyboard flow, focus restoration and chevron motion. |
+| Top split module | First implementation present | Compare all four layouts, both tones and white body. |
+| Collapsing top split module | First implementation present | Confirm native details/summary mapping and chevron behavior. |
+| Automated contract tests | Passing in latest checked Actions run | Keep tests green after visual corrections. |
+| Browser visual parity | Not yet verified | Capture and compare source/standalone screenshots and computed styles. |
+
+### Updated implementation sequence
+
+1. Preserve the five-design Direct Primitives boundary and use the research blueprint as the source-of-truth reference.
+2. Complete browser comparisons at Supreme, Standard, Compact, Mini and Micro; include the requested Standard and Compact module layouts and accent tone.
+3. Correct measured differences in global geometry, pair colors, input field/focus states, split rail boundaries, dropdown/menu/chevron behavior and module body/header.
+4. Add or adjust contract tests for every source-backed correction; retain native input, button and details/summary semantics.
+5. Record screenshot/computed-style evidence in the rebuild report and update the acceptance checklist below.
+6. Only then mark visual parity complete. Keep the pull request open until the user explicitly authorizes merge.
+
+### Acceptance checklist status clarification
+
+The Node contract test suite has passed. This satisfies only the automated source-contract gate; it does **not** satisfy the browser comparison gate or establish pixel-perfect parity. Any acceptance item requiring visual/computed-style comparison remains open until evidence is added to the report.
