@@ -11,7 +11,10 @@ test("one grid shell owns split layout and uses the inner square for every rail 
   assert.match(shell[0], /\.sc-split-shell\[data-split="left"\]\s*\{\s*grid-template-columns:var\(--sc-rail-size\)/);
   assert.match(shell[0], /\.sc-split-shell\[data-split="right"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\)\s+var\(--sc-rail-size\)/);
   assert.match(shell[0], /\.sc-split-shell\[data-split="double"\]\s*\{\s*grid-template-columns:var\(--sc-rail-size\)\s+minmax\(0,1fr\)\s+var\(--sc-rail-size\)/);
-  assert.match(shell[0], /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[\s\S]*?width:var\(--sc-rail-size\)/);
+  const rail = css.match(/\.sc-rail\s*\{([^}]*)\}/);
+  assert.ok(rail, "shared rail rule must exist");
+  assert.match(rail[1], /width:var\(--sc-rail-size\)/);
+  assert.match(rail[1], /height:100%/);
 });
 
 test("split controls stay in the same grid flow; no absolute overlay correction remains", () => {
