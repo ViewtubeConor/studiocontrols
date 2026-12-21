@@ -165,9 +165,10 @@ test("unchecked X checkbox fully hides both stroke paths without endpoint dots",
 test("radio animation modes visibly distinguish build rings, counter-orbit arcs and spiral paths", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes("state.outer.setAttribute") || app.includes("outer.setAttribute"));
-  assert.ok(app.includes("spiralA.setAttribute(\\"stroke-dashoffset\\""));
-  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"build\\"]"));
-  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"orbit\\"]"));
-  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"spiral\\"]"));
+  assert.ok(app.includes('state.svg.dataset.motion = motion'));
+  assert.ok(app.includes('outer.setAttribute("stroke-dasharray"'));
+  assert.ok(app.includes('spiralA.setAttribute("stroke-dashoffset"'));
+  assert.ok(css.includes('.sc-binary-radio-motion[data-motion="build"]'));
+  assert.ok(css.includes('.sc-binary-radio-motion[data-motion="orbit"]'));
+  assert.ok(css.includes('.sc-binary-radio-motion[data-motion="spiral"]'));
 });
