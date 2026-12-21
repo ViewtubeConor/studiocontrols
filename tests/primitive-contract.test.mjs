@@ -60,7 +60,8 @@ test("text input preserves the native three-variant family and field exceptions"
 test("split buttons use one perimeter with square secondary rails and single dividers", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
-  assert.ok(app.includes("data-vt-studio-button-face"));
+  assert.ok(app.includes('class="sc-control sc-split-shell sc-button"'));
+  assert.ok(app.includes('data-geometry="shared-split"'));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
   assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
