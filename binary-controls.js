@@ -69,10 +69,10 @@
       handle.setAttribute("aria-hidden", "true");
       button.append(handle);
     } else if (kind === "radio") {
-      button.innerHTML = '<svg class="sc-binary-radio-motion" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g class="sc-binary-radio-rings"><circle cx="22" cy="22" r="14.75"/><circle cx="22" cy="22" r="8.25"/><circle class="sc-binary-radio-core" cx="22" cy="22" r="3.75"/></g><circle class="sc-binary-radio-solid" cx="22" cy="22" r="16.5"/></svg>';
+      button.innerHTML = '<svg class="sc-binary-radio-motion" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g class="sc-binary-radio-rings"><g class="sc-binary-radio-orbit sc-binary-radio-orbit-one"><circle cx="22" cy="22" r="15.5"/><path d="M22 4.5V7.5 M37.5 22H34.5"/><circle class="sc-binary-radio-node" cx="22" cy="6.5" r="1.25"/></g><g class="sc-binary-radio-orbit sc-binary-radio-orbit-two"><circle cx="22" cy="22" r="11.5"/><path d="M22 10.5V13.5 M33.5 22H30.5"/><circle class="sc-binary-radio-node" cx="22" cy="11" r="1.15"/></g><g class="sc-binary-radio-orbit sc-binary-radio-orbit-three"><circle cx="22" cy="22" r="7.2"/><path d="M22 14.8V17 M29.2 22H27"/><circle class="sc-binary-radio-node" cx="22" cy="15.1" r="1.05"/></g><circle class="sc-binary-radio-center" cx="22" cy="22" r="2.35"/></g></svg>';
       if (checked) button.setAttribute("data-motion", "radio-build");
     } else {
-      const path = kind === "checkbox" ? "M8 22 L18 32 L37 11" : "M12 12 L32 32 M32 12 L12 32";
+      const path = kind === "checkbox" ? "M5 22 L17 34 L39 8" : "M8 8 L36 36 M36 8 L8 36";
       button.innerHTML = '<svg class="sc-binary-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
     }
     return button;
