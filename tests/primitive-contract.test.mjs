@@ -327,3 +327,17 @@ test("fixed labels remain static and do not inherit floating-label animation", a
   assert.doesNotMatch(fixed, /transition:/);
   assert.doesNotMatch(css, /\.sc-fixed-label-field[^}]*\.vt-studio-fixed-field-label[^}]*transition:/s);
 });
+
+
+test("regular and expanded module headers retain the full global tier height", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*height:var\\(--sc-height\\);[^}]*min-height:var\\(--sc-height\\);[^}]*max-height:var\\(--sc-height\\)/s);
+  assert.doesNotMatch(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*height:calc\\(var\\(--sc-height\\)\\s*-\\s*var\\(--sc-stroke\\)\\)/s);
+});
+
+test("module divider remains on the header bottom when open and frame perimeter when closed", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:var\\(--sc-stroke\\) solid var\\(--sc-border\\)/s);
+  assert.match(css, /\\.sc-collapsing:not\\(\\[open\\]\\) > \\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:0/s);
+  assert.match(css, /\\.sc-module-body\\s*\\{[^}]*border-top:0/s);
+});
