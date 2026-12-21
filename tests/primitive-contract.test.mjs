@@ -441,3 +441,21 @@ test("split controls use the canonical inner-height square rail geometry", async
     /\.sc-module:not\(\.sc-collapsing\)\s*>\s*\.sc-module-head[\s\S]*?border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/
   ]) assert.match(css, selector);
 });
+
+
+test("text-input primary inset stroke follows outer and divider corner geometry", async () => {
+  const css = await read("../studio-controls.css");
+  const cases = [
+    ['none', 'calc(var(--sc-radius) - var(--sc-stroke))'],
+    ['left', '0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0'],
+    ['right', 'calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke))'],
+    ['double', '0']
+  ];
+  for (const [split, radius] of cases) {
+    const selector = new RegExp('\\.sc-input-shell\\.sc-split-control\\[data-split="' + split + '"\\] \\.sc-input\\s*\\{([^}]*)\\}');
+    const rule = css.match(selector);
+    assert.ok(rule, 'missing ' + split + ' text-input inset-stroke corner rule');
+    assert.ok(rule[1].includes('border-radius:' + radius), split + ' split must use the correct inner corner radius');
+  }
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?box-shadow:inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
+});
