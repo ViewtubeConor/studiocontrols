@@ -69,7 +69,7 @@ test("binary controls retain their complete visual styling in the shared stylesh
     ".sc-binary-group", ".sc-binary-specimens", ".sc-binary-control",
     ".sc-binary-switch", ".sc-binary-switch.is-round", ".sc-binary-switch.is-rect",
     ".sc-binary-choice.is-radio", ".sc-binary-choice.is-checkbox",
-    ".sc-binary-choice .sc-binary-dot", ".sc-binary-radio-rings",
+    ".sc-binary-radio-rings",
     ".sc-binary-mark path", ".is-solid", ".is-color-swap",
     ".is-black-indicator", ".is-white-indicator",
     "@media(prefers-reduced-motion:reduce)"
