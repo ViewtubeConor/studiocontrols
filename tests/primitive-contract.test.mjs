@@ -337,5 +337,9 @@ test("two-line button text uses matching typography and symmetric vertical spaci
     assert.ok(title.includes(property), "title missing shared typography: " + property);
     assert.ok(subtitle.includes(property), "subtitle missing shared typography: " + property);
   }
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?\{[^}]*flex-direction:column;[^}]*align-items:center;[^}]*justify-content:center;[^}]*gap:2px;[^}]*padding-top:2px;[^}]*padding-bottom:2px/s);
+  const containerRules = css.match(/\.sc-face\[data-text-format="two-line"\],\\s*\.sc-option-label\[data-text-format="two-line"\]\\s*\\{[^}]*\\}/g) || [];
+  const container = containerRules.at(-1) || "";
+  for (const property of ["flex-direction:column", "align-items:center", "justify-content:center", "gap:2px", "padding-top:2px", "padding-bottom:2px"]) {
+    assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
+  }
 });
