@@ -42,7 +42,7 @@
   // Arrow Toggle and Bar Toggle; Side Toggle only changes the stacked action.
   function createControlRail(side, directions, onStep, disabled, actionClass = "sc-value-arrow") {
     const rail = document.createElement("span");
-    rail.className = "sc-word-rail";
+    rail.className = "sc-word-rail sc-split-rail";
     rail.dataset.rail = side;
     directions.forEach((direction) => {
       const previous = direction === "left" || direction === "up";
