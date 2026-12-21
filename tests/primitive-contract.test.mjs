@@ -528,3 +528,36 @@ test("word and value controls consume the shared focus modes after pointer inter
   assert.match(script, /root\.dataset\.vtInteractionFocus = "true"/);
   assert.match(script, /root\.addEventListener\("click", pulse, true\)/);
 });
+
+
+test("PR 43 module header height and disclosure seam contract is preserved", async () => {
+  const css = await read("../studio-controls.css");
+  const headerRules = [...css.matchAll(/\.sc-module-head\.sc-split-control\s*\{([^}]*)\}/g)].map((match) => match[1]);
+  assert.ok(headerRules.length >= 2, "module header must have its base geometry and final seam override");
+  const baseHeader = headerRules[0];
+  for (const property of ["height:var(--sc-height)", "min-height:var(--sc-height)", "max-height:var(--sc-height)"]) {
+    assert.ok(baseHeader.includes(property), "module header must retain full tier height: " + property);
+  }
+  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*bottom:0;[^}]*height:var\(--sc-stroke\)/s);
+  assert.match(css, /\.sc-collapsing:not\(\[open\]\) > \.sc-module-head\.sc-split-control::after\s*\{[^}]*display:none/s);
+  assert.match(css, /\.sc-collapsing\[open\] > \.sc-module-head\.sc-split-control\s*\{[^}]*border-bottom:0/s);
+  assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
+  assert.match(headerRules[headerRules.length - 1], /border-bottom:0/);
+});
+
+test("PR 44 shared split geometry and icon rails remain integrated across primitives", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const docs = await read("../docs/source-research-and-implementation-blueprint.md");
+  for (const primitive of ["StudioSplitButton", "StudioDropdown", "StudioTextInput", "StudioTopSplitModule", "StudioCollapsingTopSplitModule"]) {
+    assert.ok(app.includes("const " + primitive), "missing split primitive " + primitive);
+  }
+  assert.ok(app.includes('data-library-icon="${kind}"'));
+  assert.ok(app.includes('rail("settings2", "start")'));
+  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
+  assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
+  assert.match(css, /\.sc-split-control\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-height\) minmax\(0,1fr\)/s);
+  assert.match(css, /\.sc-split-control > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
+  assert.ok(docs.includes("Shared split geometry and library icon fidelity"));
+});
