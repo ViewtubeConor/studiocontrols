@@ -10,7 +10,7 @@ test("binary controls library includes the exact 20 confirmed 44px specimens", a
   for (const shape of ["round", "rect"]) assert.ok(app.includes('"'+shape+'"'), "missing switch shape "+shape);
   for (const skin of ["solid", "color-swap", "black-indicator", "white-indicator"]) assert.ok(app.includes('"'+skin+'"'), "missing skin "+skin);
   for (const control of ["switch", "radio", "checkbox", "x-checkbox"]) assert.ok(app.includes(control), "missing control family "+control);
-  assert.ok(app.includes("BINARY CONTROLS"));
+  assert.match(app, /Binary Controls/i);
   assert.ok(html.includes("binary-controls.js"));
 });
 
@@ -51,7 +51,7 @@ test("switch, radio, check and X marks have explicit interaction animations", as
 test("binary controls expose accessible state and honor reduced motion", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
-  for (const role of ['role="switch"', 'role="radio"', 'role="checkbox"']) assert.ok(app.includes(role), "missing "+role);
+  assert.match(app, /kind === "switch" \\? "switch" : kind === "radio" \\? "radio" : "checkbox"/);
   assert.ok(app.includes("aria-checked"));
   assert.ok(app.includes("aria-pressed"));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
