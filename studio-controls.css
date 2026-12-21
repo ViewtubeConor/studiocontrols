@@ -1634,7 +1634,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media(max-width:700px) { .sc-binary-specimens { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 8px; } }
 @media(max-width:420px) { .sc-binary-specimens { grid-template-columns:repeat(2,minmax(0,1fr)); } .sc-binary-label { font-size:9px; } }
 @media(prefers-reduced-motion:reduce) {
-  .sc-binary-control,.sc-binary-switch .sc-binary-switch-handle,.sc-binary-choice .sc-binary-dot,.sc-binary-mark path,.sc-binary-radio-solid { transition:none!important; animation:none!important; }
+  .sc-binary-control,.sc-binary-switch .sc-binary-switch-handle,.sc-binary-choice .sc-binary-dot,.sc-binary-mark path,.sc-binary-radio-solid,.sc-binary-radio-rings { transition:none!important; animation:none!important; }
   .sc-binary-choice.is-on.is-radio .sc-binary-radio-rings { opacity:0!important; }
   .sc-binary-choice.is-on.is-radio .sc-binary-radio-solid { opacity:1!important; transform:scale(1)!important; }
 }
