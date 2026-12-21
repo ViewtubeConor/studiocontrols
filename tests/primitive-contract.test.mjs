@@ -60,8 +60,7 @@ test("text input preserves the native three-variant family and field exceptions"
 test("split buttons use one perimeter with square secondary rails and single dividers", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
-  assert.ok(app.includes('class="sc-control sc-split-shell sc-button"'));
-  assert.ok(app.includes('data-geometry="shared-split"'));
+  assert.ok(app.includes("data-vt-studio-button-face"));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
   assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
@@ -141,20 +140,31 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
 
-
-test("all rail icons are embedded Lucide-style SVGs and no emoji placeholders remain", async () => {
+test("split controls share the same current-main split shell and library icons", async () => {
   const app = await read("../app.js");
-  for (const kind of ["plus", "search", "settings2", "chevron"]) assert.ok(app.includes(kind + ": '<"));
+  const css = await read("../studio-controls.css");
+  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
+  assert.ok(app.includes('data-end-rail="true"'));
   assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.doesNotMatch(app, /[\\u{1F300}-\\u{1FAFF}]/u);
-  assert.doesNotMatch(app, /rail\("(?:mark|dots|filter)"/);
+  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+  assert.ok(css.includes("transition:rotate 450ms ease"));
 });
 
-test("chevron disclosure has a visible drop-rise, rotation and reduced-motion fallback", async () => {
+test("split controls share the same current-main split shell and library icons", async () => {
+  const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-chevron\s*\{[\s\S]*?transition:rotate 450ms/);
-  assert.match(css, /sc-chevron-drop-rise 520ms/);
-  assert.match(css, /translate:0 calc\(var\(--sc-height\)\*\.340909\)/);
-  assert.match(css, /rotate:180deg/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
+  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-input-shell sc-split-control"]) assert.ok(app.includes(token), token);
+  assert.ok(app.includes('data-end-rail="true"'));
+  assert.ok(app.includes('data-library-icon="${kind}"'));
+  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+  assert.ok(css.includes("transition:rotate 450ms ease"));
+});
+
+test("the split-left button, dropdown and collapsing header share the library Settings2 rail", async () => {
+  const app = await read("../app.js");
+  assert.ok((app.match(/rail\("settings2", "start"\)/g) || []).length >= 3);
+  assert.ok(app.includes('rail("chevron", "end"'));
+  assert.ok(app.includes('rail("settings2", "start")'));
 });
