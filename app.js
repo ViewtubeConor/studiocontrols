@@ -147,4 +147,5 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
     event.preventDefault(); closeDropdown(dropdown, true);
   }
 });
+document.querySelectorAll(".sc-collapsing").forEach((details) => details.addEventListener("toggle", () => { details.dataset.open = String(details.open); }));
 render();
