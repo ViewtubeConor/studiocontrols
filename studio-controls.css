@@ -1038,3 +1038,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:0;
 }
+
+
+/* Label chips intentionally overlap the top border. The input shell must not
+   clip them at its own stroke; preserve the shell's border and rounded geometry. */
+.sc-control.sc-input-shell {
+  overflow:visible;
+  z-index:2;
+}

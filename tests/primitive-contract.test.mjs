@@ -268,3 +268,10 @@ test("floating and fixed labels match the canonical ViewTube field geometry and 
     "background:var(--sc-secondary)"
   ]) assert.ok(css.includes(rule), "missing ViewTube label styling: " + rule);
 });
+
+
+test("floating and fixed labels are not clipped by the split input shell", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-control\.sc-input-shell\s*\{[^}]*overflow:\s*visible/s);
+  assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));
+});
