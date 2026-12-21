@@ -38,6 +38,20 @@
     return button;
   }
 
+  // One rail builder supplies the exact same left/right button geometry to
+  // Arrow Toggle and Bar Toggle; Side Toggle only changes the stacked action.
+  function createControlRail(side, directions, onStep, disabled, actionClass = "sc-value-arrow") {
+    const rail = document.createElement("span");
+    rail.className = "sc-word-rail sc-split-rail";
+    rail.dataset.rail = side;
+    directions.forEach((direction) => {
+      const previous = direction === "left" || direction === "up";
+      rail.append(makeArrowButton(direction, previous ? "Previous option" : "Next option",
+        () => onStep(previous ? -1 : 1), disabled, actionClass));
+    });
+    return rail;
+  }
+
   // The single word-control source used by Arrow, Side and both halves of Double Side.
   function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel }) {
     let current = options.indexOf(value);
@@ -78,27 +92,15 @@
       render(direction);
       root.dispatchEvent(new CustomEvent("wordchange", { bubbles:true, detail:{ value:options[current], index:current } }));
     };
-    const rail = (side, directions) => {
-      const section = document.createElement("span");
-      section.className = "sc-word-rail";
-      section.dataset.rail = side;
-      directions.forEach((direction) => {
-        const isPrevious = direction === "left" || direction === "up";
-        const button = makeArrowButton(direction, isPrevious ? "Previous option" : "Next option",
-          () => step(isPrevious ? -1 : 1), disabled, layout === "side" ? "sc-side-action" : "sc-value-arrow");
-        section.append(button);
-      });
-      return section;
-    };
     render(0);
     if (layout === "side") {
-      const sideRail = rail(arrowSide === "left" ? "start" : "end", ["up","down"]);
+      const sideRail = createControlRail(arrowSide === "left" ? "start" : "end", ["up","down"], step, disabled, "sc-side-action");
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
-      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(rail("start",["left"]));
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(createControlRail("start",["left"],step,disabled));
       root.append(face);
-      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(rail("end",["right"]));
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(createControlRail("end",["right"],step,disabled));
     }
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
@@ -153,8 +155,8 @@
     root.dataset.size = activeSize;
     root.setAttribute("role","group");
     root.setAttribute("aria-label","Bar Toggle");
-    const left = makeArrowButton("left","Decrease level",()=>{},disabled || percent <= 0,"sc-value-arrow");
-    const right = makeArrowButton("right","Increase level",()=>{},disabled || percent >= 100,"sc-value-arrow");
+    let left;
+    let right;
     const bars = document.createElement("div");
     bars.className = "sc-bar-track";
     bars.setAttribute("role","meter");
@@ -179,8 +181,8 @@
       bars.setAttribute("aria-valuenow",String(Math.round(percent)));
       bars.dataset.barCount=String(count);
       root.dataset.value=String(Math.round(percent));
-      left.disabled=disabled || percent<=0;
-      right.disabled=disabled || percent>=100;
+      if(left) left.disabled=disabled || percent<=0;
+      if(right) right.disabled=disabled || percent>=100;
     };
     const flashTooltip = () => {
       bars.dataset.adjusting="true";
@@ -196,6 +198,10 @@
       paint(); flashTooltip();
       root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
     };
+    const leftRail=createControlRail("start",["left"],step,disabled);
+    const rightRail=createControlRail("end",["right"],step,disabled);
+    left=leftRail.querySelector("button");
+    right=rightRail.querySelector("button");
     const stopRepeat=()=>{repeatActive=false;delete left.dataset.pressHolding;delete right.dataset.pressHolding;if(repeatTimer!==null)window.clearTimeout(repeatTimer);repeatTimer=null;};
     const startRepeat=(direction,button)=>{stopRepeat();button.dataset.pressHolding="true";step(direction);repeatActive=true;repeatTimer=window.setTimeout(function repeat(){if(!repeatActive)return;step(direction);repeatTimer=window.setTimeout(repeat,repeatIntervalMs);},holdDelayMs);};
     left.addEventListener("pointerdown",()=>startRepeat(-1,left));
@@ -204,7 +210,7 @@
     left.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(-1);}});
     right.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(1);}});
     const focus=focusContract(root);
-    root.append(left,bars,right);
+    root.append(leftRail,bars,rightRail);
     const measure=()=>{
       if(barCount) return;
       const metric=metrics[activeSize]||metrics.standard;

@@ -53,3 +53,19 @@ test("toggle library script parses as browser JavaScript and is loaded after the
   const html = await read("../index.html");
   assert.ok(html.indexOf('<script defer src="./app.js"></script>') < html.indexOf('<script defer src="./word-toggles.js"></script>'));
 });
+
+
+
+test("Arrow and Bar Toggle share one canonical left/right rail builder", async () => {
+  const js = await read("../word-toggles.js");
+  const css = await read("../studio-controls.css");
+  assert.equal(js.split("function createControlRail(").length - 1, 1);
+  assert.ok(js.includes('createControlRail("start",["left"],step,disabled)'));
+  assert.ok(js.includes('createControlRail("end",["right"],step,disabled)'));
+  assert.ok(js.includes('rail.className = "sc-word-rail sc-split-rail"'));
+  assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:first-child"));
+  assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:last-child"));
+  assert.ok(css.includes('.sc-split-rail[data-rail="start"]'));
+  assert.ok(css.includes('.sc-split-rail[data-rail="end"]'));
+  assert.ok(css.includes("max-height:var(--sc-height)"));
+});
