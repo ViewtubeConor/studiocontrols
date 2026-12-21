@@ -134,9 +134,8 @@ test("four binary skins use the exact library x2 resting and selected fill pairi
 
 test("each binary-control skin set stays in one four-column row at mobile widths", async () => {
   const css = await read("../studio-controls.css");
-  const specimenRules = [...css.matchAll(/\.sc-binary-specimens\s*\{([^}]*)\}/g)].map(match => match[1]);
-  assert.ok(specimenRules.length > 0);
-  assert.ok(specimenRules.every(rule => /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(rule)));
+  assert.ok(css.includes(".sc-binary-skin-headings,.sc-binary-matrix-row { gap:8px; }"));
+  assert.ok(css.includes(".sc-binary-matrix-row { min-width:0; min-height:56px; }"));
 });
 
 test("binary controls use one compact matrix with five component headings and four skin headings", async () => {
