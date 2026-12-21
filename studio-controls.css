@@ -1277,3 +1277,18 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   line-height:1;
   transform:none;
 }
+
+
+/* Text inputs keep split rails in the shell grid. The generic split-control
+   absolute positioning is for button/module faces and otherwise pulls these
+   rails out of the input's grid tracks, where the field face can cover them. */
+.sc-input-shell.sc-split-control > .sc-split-rail {
+  position:relative;
+  inset:auto;
+  z-index:4;
+  grid-row:1;
+  align-self:stretch;
+  height:100%;
+}
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }
