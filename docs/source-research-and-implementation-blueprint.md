@@ -227,7 +227,7 @@ Module headers retain the complete global tier height in both regular and expand
 
 ## Additional source-backed controls: labeled word toggle and Legend Multi
 
-The standalone library now includes two adjacent production designs from ViewTube:
+The standalone library now includes two production designs from ViewTube; Legend Multi is inserted immediately after the canonical StudioDropdown section so both menus stay together:
 
 - **Labeled Double Side Toggle** is a word-control composition, not a dropdown. Its anatomy is two independent `StudioSideToggle` controls with a secondary center cell: `[left side toggle] | SORT BY: / :VIDEOS | [right side toggle]`. The production primitive is `src/studio-ui/primitives/StudioLabeledDoubleSideToggle.tsx`; its two-line center type is 0.42 of the selected control font, weight 1000, line-height 1 and a 0.35px black text stroke. The outer frame owns the perimeter and shared focus treatment.
 - **Legend Multi Dropdown** is part of the dropdown menu family. It supports independent multi-selection, a leading selected label, a `+N` count badge, the source solid-skin X-checkbox state, a scrollable options menu and a disabled-when-empty Clear All action. The production implementation lives in `src/studio-ui/primitives/StudioControls.tsx`; its style authority is the Studio control-system and dropdown-geometry CSS. The confirmed authoring guide specifies one full-width 44px Standard specimen and two 28px Compact specimens side-by-side on wide screens, stacked on narrow screens.
