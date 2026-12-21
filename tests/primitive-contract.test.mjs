@@ -391,7 +391,9 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
 test("focus glow stays outside the perimeter and never paints inside the control", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /filter:[^}]*drop-shadow/s);
-  assert.doesNotMatch(css, /data-focus-mode="glow"[\\s\\S]*?box-shadow:[\\s\\S]*?inset 0 0 0/s);
+  const glowInputRules = css.slice(css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input:focus'), css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input-shell:focus-within'));
+  assert.match(glowInputRules, /box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
+  assert.doesNotMatch(glowInputRules, /drop-shadow|0 0 calc/);
   assert.match(css, /data-focus-mode="both"[\\s\\S]*?outline:[^;]*var\\(--sc-secondary\\)/s);
 });
 
