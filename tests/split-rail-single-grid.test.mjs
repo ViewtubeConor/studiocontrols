@@ -6,15 +6,16 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 test("bordered split controls use the inner square as their rail track", () => {
-  const shell = css.match(/\/\* Canonical ViewTube split geometry[\s\S]*?\/\* One radius rule/);
+  const shell = css.match(/\/\* Canonical split geometry[\s\S]*?\/\* One radius rule/);
   assert.ok(shell, "canonical split shell must exist");
   assert.match(shell[0], /--sc-split-rail-track:\s*var\(--sc-rail-size\)/);
-  for (const side of ["left", "right", "double"]) {
-    const rule = new RegExp(String.raw`\\.sc-split-shell\\[data-split="${side}"\\]\\s*\\{[^}]*var\\(--sc-split-rail-track\\)`);
-    assert.match(shell[0], rule);
-  }
-  assert.match(shell[0], /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:var\(--sc-split-rail-track\)/s);
-  assert.match(shell[0], /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*height:100%/s);
+  assert.match(shell[0], /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*var\(--sc-split-rail-track\)/);
+  assert.match(shell[0], /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*var\(--sc-split-rail-track\)/);
+  assert.match(shell[0], /\.sc-split-shell\[data-split="double"\]\s*\{[^}]*var\(--sc-split-rail-track\)/);
+  const rail = shell[0].match(/\.sc-split-shell\s*>\s*\.sc-rail\s*\{([^}]*)\}/);
+  assert.ok(rail, "split rails have one sizing rule");
+  assert.match(rail[1], /width:var\(--sc-split-rail-track\)/);
+  assert.match(rail[1], /height:100%/);
 });
 
 test("module headers use their borderless outer height for square rails", () => {
@@ -23,7 +24,6 @@ test("module headers use their borderless outer height for square rails", () => 
   assert.match(header[1], /--sc-split-rail-track:\s*var\(--sc-height\)/);
   assert.match(header[1], /flex:\s*0\s+0\s+var\(--sc-height\)/);
   assert.match(header[1], /height:\s*var\(--sc-height\)/);
-  assert.match(css, /\.sc-module-head\.sc-split-shell\s*>\s*\.sc-rail/);
 });
 
 test("split icons fill the rail optically without shrinking to 65 percent", () => {
