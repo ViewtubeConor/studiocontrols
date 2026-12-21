@@ -1385,3 +1385,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }
 .sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }
+
+
+/* Text-input icon sections use the exact same inner corner radii as split buttons. */
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] {
+  border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
+}
