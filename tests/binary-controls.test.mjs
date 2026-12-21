@@ -43,9 +43,9 @@ test("switch, radio, check and X marks have explicit interaction animations", as
   assert.match(css, /transition:[^;]*background-color/s);
   assert.match(css, /stroke-dashoffset/);
   assert.match(css, /@keyframes sc-radio-build/);
-  assert.match(app, /data-motion="radio-build"/);
-  assert.match(app, /data-mark="check"/);
-  assert.match(app, /data-mark="xwide"/);
+  assert.ok(app.includes('setAttribute("data-motion", "radio-build")'));
+  assert.ok(app.includes('setAttribute("data-mark", "check")'));
+  assert.ok(app.includes('setAttribute("data-mark", "xwide")'));
 });
 
 test("binary controls expose accessible state and honor reduced motion", async () => {
