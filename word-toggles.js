@@ -143,13 +143,14 @@
   function barToggle({ id, value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
     let percent = Math.max(0,Math.min(100,Number(value)||0));
     let count = barCount || 10;
+    let activeSize = size;
     let repeatTimer = null;
     let repeatActive = false;
     let tooltipTimer = null;
     const root = document.createElement("div");
     root.className = "sc-bar-toggle";
     root.dataset.controlId = id;
-    root.dataset.size = size;
+    root.dataset.size = activeSize;
     root.setAttribute("role","group");
     root.setAttribute("aria-label","Bar Toggle");
     const left = makeArrowButton("left","Decrease level",()=>{},disabled || percent <= 0,"sc-value-arrow");
@@ -206,12 +207,17 @@
     root.append(left,bars,right);
     const measure=()=>{
       if(barCount) return;
-      const metric=metrics[size]||metrics.standard;
-      const inner=Math.max(0,bars.clientWidth-metric.pad*2);
-      count=Math.max(1,Math.min(40,Math.floor((inner+metric.gap)/(metric.bar+metric.gap))||1));
+      const metric=metrics[activeSize]||metrics.standard;
+      const computed=window.getComputedStyle(bars);
+      const padding=(parseFloat(computed.paddingLeft)||0)+(parseFloat(computed.paddingRight)||0);
+      const inner=Math.max(0,bars.clientWidth-padding);
+      const gap=parseFloat(computed.columnGap||computed.gap)||metric.gap;
+      count=Math.max(1,Math.min(40,Math.floor((inner+gap)/(metric.bar+gap))||1));
       paint();
     };
     paint();
+    const sizeSelector=document.querySelector("#size-tier");
+    if(sizeSelector) sizeSelector.addEventListener("change",()=>{activeSize=sizeSelector.value;root.dataset.size=activeSize;measure();});
     if(typeof ResizeObserver!=="undefined"){
       const observer=new ResizeObserver(measure);
       observer.observe(root);
