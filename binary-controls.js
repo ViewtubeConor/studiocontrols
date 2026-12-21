@@ -48,8 +48,8 @@
     button.dataset.skin = skin;
     button.dataset.size = "standard";
     if (kind === "switch") button.dataset.shape = shape;
-    if (kind === "checkbox") button.dataset.mark = "check";
-    if (kind === "x-checkbox") button.dataset.mark = "xwide";
+    if (kind === "checkbox") button.setAttribute("data-mark", "check");
+    if (kind === "x-checkbox") button.setAttribute("data-mark", "xwide");
     button.setAttribute("data-vt-studio-control", "true");
     button.setAttribute("data-size", "standard");
     button.setAttribute("role", kind === "switch" ? "switch" : kind === "radio" ? "radio" : "checkbox");
@@ -70,7 +70,7 @@
       button.append(handle);
     } else if (kind === "radio") {
       button.innerHTML = '<svg class="sc-binary-radio-motion" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g class="sc-binary-radio-rings"><circle cx="22" cy="22" r="14.75"/><circle cx="22" cy="22" r="8.25"/><circle class="sc-binary-radio-core" cx="22" cy="22" r="3.75"/></g><circle class="sc-binary-radio-solid" cx="22" cy="22" r="16.5"/></svg>';
-      if (checked) button.dataset.motion = "radio-build";
+      if (checked) button.setAttribute("data-motion", "radio-build");
     } else {
       const path = kind === "checkbox" ? "M8 22 L18 32 L37 11" : "M12 12 L32 32 M32 12 L12 32";
       button.innerHTML = '<svg class="sc-binary-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
@@ -120,9 +120,9 @@
     button.setAttribute("aria-pressed", String(next));
     button.dataset.state = next ? "on" : "off";
     if (button.dataset.controlKind === "radio" && next) {
-      button.dataset.motion = "radio-build";
+      button.setAttribute("data-motion", "radio-build");
     } else if (button.dataset.controlKind === "radio") {
-      delete button.dataset.motion;
+      button.removeAttribute("data-motion");
     }
   });
 
