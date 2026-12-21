@@ -115,6 +115,52 @@
     return root;
   }
 
+  function labeledDoubleSideToggle({
+    id, left, right, centerLabel = "SORT BY:", centerSecondaryLabel = ":VIDEOS", disabled = false
+  }) {
+    const root = document.createElement("div");
+    root.className = "sc-double-side-toggle sc-labeled-double-side-toggle";
+    root.dataset.controlId = id;
+    root.dataset.size = document.documentElement.dataset.size || "standard";
+    root.dataset.vtStudioControl = "true";
+    root.dataset.vtStudioValueToggle = "double";
+    root.dataset.variant = "v1";
+    root.dataset.rightAppearance = "primary";
+    root.setAttribute("role", "group");
+    root.setAttribute("aria-label", "Labeled double side toggle");
+    if (disabled) root.setAttribute("aria-disabled", "true");
+    const leftSide = createWordControl({
+      id:id+"-left", label:left.label || "Format", options:left.options, value:left.value,
+      layout:"side", arrowSide:"left", disabled:disabled || left.disabled
+    });
+    const rightSide = createWordControl({
+      id:id+"-right", label:right.label || "Sort", options:right.options, value:right.value,
+      layout:"side", arrowSide:"right", disabled:disabled || right.disabled
+    });
+    const label = document.createElement("span");
+    label.className = "sc-labeled-double-side-toggle__label";
+    label.setAttribute("aria-hidden", "true");
+    const primaryLine = document.createElement("span");
+    primaryLine.className = "sc-labeled-double-side-toggle__label-line";
+    primaryLine.textContent = centerLabel;
+    label.append(primaryLine);
+    if (centerSecondaryLabel) {
+      const secondaryLine = document.createElement("span");
+      secondaryLine.className = "sc-labeled-double-side-toggle__label-line";
+      secondaryLine.textContent = centerSecondaryLabel;
+      label.append(secondaryLine);
+    }
+    const leftWrap = document.createElement("div");
+    leftWrap.className = "sc-double-side";
+    leftWrap.append(leftSide);
+    const rightWrap = document.createElement("div");
+    rightWrap.className = "sc-double-side";
+    rightWrap.append(rightSide);
+    root.append(leftWrap, label, rightWrap);
+    focusContract(root);
+    return root;
+  }
+
   function doubleSideToggle({ id, left, right, variant = "v1", rightAppearance = "primary", disabled = false }) {
     const root = document.createElement("div");
     root.className = "sc-double-side-toggle";
@@ -253,8 +299,15 @@
   add("Right Side Toggle",createWordControl({id:"right-side-toggle",label:"Choose value",layout:"side",arrowSide:"right"}));
   add("Arrow Toggle",createWordControl({id:"arrow-toggle",label:"Choose value",layout:"arrow",arrowSide:"double"}));
   add("Double Side Toggle",doubleSideToggle({id:"double-side-toggle",left:{value:"WORDS"},right:{value:"CHARACTERS"}}));
+  add("Labeled Double Side Toggle",labeledDoubleSideToggle({
+    id:"labeled-double-side-toggle",
+    centerLabel:"SORT BY:",
+    centerSecondaryLabel:":VIDEOS",
+    left:{label:"Video format",options:["ALL VIDEOS","SHORTS ONLY","LONG FORM ONLY"],value:"ALL VIDEOS"},
+    right:{label:"Sort videos",options:["DATE","VIEWS","LENGTH","TITLE"],value:"DATE"}
+  }),true);
   add("Bar Toggle",barToggle({id:"bar-toggle",value:62}),true);
   const note=document.createElement("p");note.className="sc-toggle-footnote";
-  note.textContent="Each control inherits the global five-tier sizing and active palette pair. Double Side Toggle exposes independent left and right values.";
+  note.textContent="Each control inherits the global five-tier sizing and active palette pair. Double Side Toggle and Labeled Double Side Toggle expose independent left and right values.";
   section.append(note);host.append(section);
 })();
