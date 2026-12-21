@@ -29,7 +29,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button[data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
 .sc-button[data-split="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
 .sc-button-face { position:absolute; z-index:0; inset:0; display:flex; align-items:center; justify-content:center; min-width:0; padding:0 8px; overflow:hidden; white-space:nowrap; text-overflow:clip; pointer-events:none; }
-.sc-rail { position:relative; z-index:1; display:grid; place-items:center; width:var(--sc-height); min-width:var(--sc-height); max-width:var(--sc-height); height:100%; aspect-ratio:1/1; border:0; border-radius:0; background:var(--sc-secondary); color:#000; box-shadow:none; -webkit-text-stroke:0; }
+.sc-rail { position:relative; z-index:1; display:grid; place-items:center; box-sizing:border-box; width:var(--sc-rail-size); min-width:var(--sc-rail-size); max-width:var(--sc-rail-size); height:100%; min-height:0; aspect-ratio:1/1; border:0; border-radius:0; background:var(--sc-secondary); color:#000; box-shadow:none; -webkit-text-stroke:0; }
 .sc-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid var(--sc-border); }
 .sc-rail[data-rail="end"] { grid-column:-2 / -1; border-left:var(--sc-stroke) solid var(--sc-border); }
 .sc-rail-glyph { display:block; width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%); font-size:var(--sc-font-size); line-height:1; text-align:center; }
@@ -310,9 +310,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-self:stretch;
   box-sizing:border-box;
   flex:0 0 auto;
-  width:var(--sc-rail-size);
-  min-width:var(--sc-rail-size);
-  max-width:var(--sc-rail-size);
   height:100%;
   min-height:0;
   margin:0;
@@ -1334,8 +1331,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 /* Unified inner-box geometry: outer controls remain tier-height; split rails
    occupy the square inner box after subtracting both perimeter strokes. */
-.sc-option-split > .sc-rail,
-.sc-option > .sc-rail,
 .sc-word-rail,
 .sc-disclosure {
   box-sizing:border-box;
@@ -1493,7 +1488,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border:0; border-radius:0;
 }
 .sc-labeled-double-side-toggle .sc-word-control[data-layout="side"] { grid-template-columns:var(--sc-rail-size) minmax(0,1fr); }
-.sc-labeled-double-side-toggle .sc-word-control[data-layout="side"][data-arrow-side="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
+.sc-labeled-double-side-toggle .sc-word-control[data-layout="side"][data-arrow-side="right"] { grid-template-columns:minmax(0,1fr) var(--sc-rail-size); }
 .sc-labeled-double-side-toggle__label {
   flex:0 0 auto; display:grid; grid-template-rows:auto auto; place-items:center; align-content:center;
   width:max-content; max-width:50%; min-width:0; box-sizing:border-box; padding:0 6px;
