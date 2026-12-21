@@ -739,3 +739,54 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-dropdown[data-open="true"] .sc-chevron,
   .sc-collapsing[open] .sc-chevron { animation:none!important; }
 }
+
+
+/* Regression correction: split rails are visual overlays, never text-layout columns. */
+.sc-split-control { position:relative; display:flex; align-items:stretch; }
+.sc-split-control > .sc-face {
+  position:absolute; inset:0; z-index:0; display:flex; align-items:center; justify-content:center;
+  width:100%; height:100%; padding:0 10px; text-align:center; transform:none;
+}
+.sc-split-control > .sc-rail { position:absolute; top:0; bottom:0; z-index:2; }
+.sc-split-control > .sc-rail[data-rail="start"] { left:0; }
+.sc-split-control > .sc-rail[data-rail="end"] { right:0; }
+.sc-split-control[data-split="none"] > .sc-rail,
+.sc-split-control[data-split="left"] > .sc-rail[data-rail="end"],
+.sc-split-control[data-split="right"] > .sc-rail[data-rail="start"] { display:none; }
+
+/* Collapsing headers use exactly one shared seam when open; top modules retain a 3x seam. */
+.sc-module-head.sc-split-control { border-bottom:0; }
+.sc-module-head.sc-split-control::after {
+  content:""; position:absolute; z-index:4; left:0; right:0; bottom:0;
+  height:calc(var(--sc-stroke)*3); background:var(--sc-border); pointer-events:none;
+}
+.sc-collapsing > .sc-module-head.sc-split-control::after { height:var(--sc-stroke); }
+.sc-collapsing:not([open]) > .sc-module-head.sc-split-control::after { display:none; }
+.sc-collapsing[open] > .sc-module-head.sc-split-control { border-bottom:0; }
+.sc-collapsing .sc-module-body { border-top:0; }
+
+/* Disclosure chevrons only occupy a secondary rail in right and double layouts. */
+.sc-collapsing .sc-module-head[data-split="none"] > .sc-rail[data-rail="end"],
+.sc-collapsing .sc-module-head[data-split="left"] > .sc-rail[data-rail="end"],
+.sc-dropdown-trigger[data-split="none"] > .sc-rail[data-rail="end"],
+.sc-dropdown-trigger[data-split="left"] > .sc-rail[data-rail="end"] { display:none; }
+
+/* Dropdown option rows are plain, centered rows for every trigger split variant. */
+.sc-option { display:flex; align-items:center; justify-content:center; text-align:center; }
+.sc-option > .sc-rail { display:none!important; }
+.sc-option-label {
+  display:flex; align-items:center; justify-content:center; width:100%; height:100%;
+  grid-column:auto; grid-row:auto; padding:0 8px; text-align:center; transform:none;
+}
+.sc-menu {
+  border-radius:var(--sc-radius); 
+  background:color-mix(in srgb,var(--sc-primary) 50%,white);
+}
+.sc-option:hover:not(:disabled),
+.sc-option:focus-visible:not([aria-selected="true"]),
+.sc-option[data-active="true"] {
+  background:color-mix(in srgb,var(--sc-secondary) 50%,white);
+  outline:0;
+}
+.sc-option[aria-selected="true"] { background:color-mix(in srgb,var(--sc-primary) 50%,white); }
+.sc-split-control .sc-rail .sc-icon { transform:none; }
