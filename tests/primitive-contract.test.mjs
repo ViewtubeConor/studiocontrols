@@ -279,7 +279,7 @@ test("floating and fixed labels are not clipped by the split input shell", async
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
-  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:65%;[^}]*height:65%/s);
+  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:80%;[^}]*height:80%/s);
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
   assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
 });

@@ -1172,8 +1172,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   overflow:hidden;
 }
 .sc-side-action svg {
-  width:65%;
-  height:65%;
+  width:80%;
+  height:80%;
 }
 .sc-word-rail > .sc-side-action:first-child {
   border-bottom:var(--sc-stroke) solid #000;
