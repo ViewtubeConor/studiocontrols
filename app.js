@@ -62,6 +62,61 @@ const StudioDropdown = (split, id) => {
 
 
 
+const LEGEND_MULTI_OPTIONS = [
+  { value:"views",label:"VIEWS" }, { value:"watch-time",label:"WATCH TIME" },
+  { value:"subscribers",label:"SUBSCRIBERS" }, { value:"revenue",label:"REVENUE" },
+  { value:"impressions",label:"IMPRESSIONS" }
+];
+const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["views"]) => {
+  const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
+    const selected = initialSelected.includes(option.value);
+    return `<div class="sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
+      <span class="sc-legend-checkbox" aria-hidden="true">${selected ? "✓" : ""}</span>
+      <span class="sc-legend-option-text">${option.label}</span>
+    </div>`;
+  }).join("");
+  const selectedLabels = LEGEND_MULTI_OPTIONS.filter((option) => initialSelected.includes(option.value)).map((option) => option.label);
+  const firstLabel = selectedLabels[0] || "ANY";
+  const extra = Math.max(0, selectedLabels.length - 1);
+  return `
+    <div class="sc-legend-multi" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="${size}" data-fixed-size="${size}" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
+      <div class="sc-legend-anchor">
+        <span class="sc-legend-label">LEGEND</span>
+        <button class="sc-control sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+          <span class="sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
+          <span class="sc-legend-count-badge" data-legend-count ${extra ? "" : "hidden"}>+${extra}</span>
+          <span class="sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
+        </button>
+      </div>
+      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true">
+        <div class="sc-legend-options">${optionMarkup}</div>
+        <button class="sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
+      </div>
+    </div>`;
+};
+const renderLegendDropdownFamily = () => {
+  const section = document.createElement("section");
+  section.className = "sc-section sc-legend-family";
+  section.innerHTML = `
+    <div class="sc-section-head"><h2>06 / Dropdown menus</h2><p>LEGEND MULTI-SELECT</p></div>
+    <p class="sc-legend-intro">Independent checkbox selection, selected-count feedback, a scrollable options panel and Clear All.</p>
+    <div class="sc-legend-examples">
+      <div class="sc-legend-specimen sc-legend-specimen-standard">
+        <div class="sc-legend-specimen-label">STANDARD · 44PX</div>
+        ${StudioLegendMultiDropdown("legend-standard","standard",["views"])}
+      </div>
+      <div class="sc-legend-specimen sc-legend-specimen-compact">
+        <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
+        ${StudioLegendMultiDropdown("legend-compact-one","compact",["views","watch-time"])}
+      </div>
+      <div class="sc-legend-specimen sc-legend-specimen-compact">
+        <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
+        ${StudioLegendMultiDropdown("legend-compact-two","compact",["subscribers"])}
+      </div>
+    </div>`;
+  return section;
+};
+
 const StudioTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
@@ -117,7 +172,7 @@ function applyTextFormat(format) {
 }
 function applyTier(tier) {
   document.documentElement.dataset.size = tier;
-  document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = tier; });
+  document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = node.dataset.fixedSize || tier; });
 }
 function applyPalette() {
   document.documentElement.style.setProperty("--pair-a", document.querySelector("#pair-a").value);
@@ -139,6 +194,7 @@ function render() {
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
+  host.append(renderLegendDropdownFamily());
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
@@ -150,6 +206,91 @@ document.querySelector("#header-tone").addEventListener("change", (event) => app
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
+
+const updateLegendDropdown = (dropdown) => {
+  const selected = (dropdown.dataset.selectedValues || "").split(",").filter(Boolean);
+  const selectedLabels = LEGEND_MULTI_OPTIONS.filter((option) => selected.includes(option.value)).map((option) => option.label);
+  const label = dropdown.querySelector("[data-legend-label]");
+  const count = dropdown.querySelector("[data-legend-count]");
+  const clear = dropdown.querySelector("[data-legend-clear]");
+  if (label) label.textContent = selectedLabels[0] || "ANY";
+  if (count) {
+    const extra = Math.max(0, selectedLabels.length - 1);
+    count.textContent = "+" + extra;
+    count.hidden = extra === 0;
+  }
+  if (clear) clear.disabled = selected.length === 0;
+  dropdown.querySelectorAll("[data-legend-option]").forEach((option) => {
+    const isSelected = selected.includes(option.dataset.value);
+    option.dataset.selected = String(isSelected);
+    option.setAttribute("aria-selected", String(isSelected));
+    const checkbox = option.querySelector(".sc-legend-checkbox");
+    if (checkbox) checkbox.textContent = isSelected ? "✓" : "";
+  });
+};
+const closeLegendDropdown = (dropdown, restoreFocus = false) => {
+  dropdown.dataset.open = "false";
+  dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "false");
+  if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus();
+};
+const openLegendDropdown = (dropdown) => {
+  dropdown.dataset.open = "true";
+  dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "true");
+};
+const toggleLegendOption = (option) => {
+  const dropdown = option.closest(".sc-legend-multi");
+  if (!dropdown) return;
+  const selected = new Set((dropdown.dataset.selectedValues || "").split(",").filter(Boolean));
+  const value = option.dataset.value;
+  if (selected.has(value)) selected.delete(value);
+  else selected.add(value);
+  dropdown.dataset.selectedValues = [...selected].join(",");
+  updateLegendDropdown(dropdown);
+};
+document.addEventListener("pointerdown", (event) => {
+  document.querySelectorAll(".sc-legend-multi[data-open='true']").forEach((dropdown) => {
+    if (!dropdown.contains(event.target)) closeLegendDropdown(dropdown);
+  });
+});
+document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const legendTrigger = event.target.closest("[data-legend-trigger]");
+  if (legendTrigger) {
+    const dropdown = legendTrigger.closest(".sc-legend-multi");
+    dropdown.dataset.open === "true" ? closeLegendDropdown(dropdown) : openLegendDropdown(dropdown);
+    return;
+  }
+  const legendOption = event.target.closest("[data-legend-option]");
+  if (legendOption) {
+    toggleLegendOption(legendOption);
+    return;
+  }
+  const legendClear = event.target.closest("[data-legend-clear]");
+  if (legendClear) {
+    const dropdown = legendClear.closest(".sc-legend-multi");
+    dropdown.dataset.selectedValues = "";
+    updateLegendDropdown(dropdown);
+    dropdown.querySelector("[data-legend-trigger]")?.focus();
+    return;
+  }
+});
+document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+  const dropdown = event.target.closest(".sc-legend-multi");
+  if (!dropdown) return;
+  const options = [...dropdown.querySelectorAll("[data-legend-option]")];
+  const currentIndex = options.indexOf(event.target.closest("[data-legend-option]"));
+  if (event.key === "Escape" && dropdown.dataset.open === "true") {
+    event.preventDefault();
+    closeLegendDropdown(dropdown, true);
+  } else if ((event.key === "Enter" || event.key === " ") && currentIndex >= 0) {
+    event.preventDefault();
+    toggleLegendOption(options[currentIndex]);
+  } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    if (dropdown.dataset.open !== "true") openLegendDropdown(dropdown);
+    const next = Math.max(0, Math.min(options.length - 1, currentIndex + (event.key === "ArrowDown" ? 1 : -1)));
+    options[next]?.focus();
+  }
+});
 
 const closeDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
