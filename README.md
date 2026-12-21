@@ -1,2 +1,37 @@
-# studiocontrols
-Sluice
+# Studio Controls — Confirmed Primitive Library
+
+A standalone, source-led reconstruction of five ViewTube Studio Controls designs. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
+
+## Phase 1: Direct Primitives only
+
+- `StudioSplitButton` — native button perimeter with shared face-only split geometry.
+- `StudioTextInput` — native simple, floating-label and fixed-label input variants.
+- `StudioDropdown` — single-select listbox and split-rail arrangements.
+- `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
+- `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
+
+The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum.
+
+## Run
+
+Open `index.html` in a browser or serve the repository root with a static file server. No build step or runtime dependency is required.
+
+## Test
+
+Requires Node.js 18 or newer:
+
+```sh
+npm test
+```
+
+## Architecture
+
+- `tokens.css` — one local global token authority, pair variables and five tiers
+- `studio-controls.css` — consolidated standalone geometry and states
+- `app.js` — five primitive specimens and interactions
+- `index.html` — Direct Primitives library
+- `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
+- `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
+- `tests/` — dependency-free source-contract tests
+
+The Confirmed Primitive Library is scoped to Direct Primitives. Adjacent families, compositions, accordions, switches, sliders and split text-counter families remain excluded.

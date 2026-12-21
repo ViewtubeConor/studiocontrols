@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ededeb">
+  <title>Studio Controls — Confirmed Primitive Library</title>
+  <link rel="stylesheet" href="./studio-controls.css">
+</head>
+<body>
+  <main class="sc-page">
+    <header class="sc-head">
+      <div>
+        <div class="sc-kicker">STUDIO CONTROLS / FOUNDATION 01</div>
+        <h1 class="sc-title">Confirmed Primitive Library</h1>
+        <p class="sc-subtitle">Direct Primitives only. Five source-led designs reconstructed from ViewTube's Studio token, primitive and stylesheet contracts. The five global size tiers are applied consistently; each family exposes only its source-supported variants.</p>
+      </div>
+      <div class="sc-controls">
+        <label class="sc-tier" for="size-tier">GLOBAL SIZE
+          <select id="size-tier">
+            <option value="supreme">SUPREME · 60</option>
+            <option value="standard" selected>STANDARD · 44</option>
+            <option value="compact">COMPACT · 28</option>
+            <option value="mini">MINI · 20</option>
+            <option value="micro">MICRO · 12</option>
+          </select>
+        </label>
+        <label class="sc-tier" for="header-tone">MODULE HEADER TONE
+          <select id="header-tone"><option value="default" selected>DEFAULT</option><option value="accent">ACCENT</option></select>
+        </label>
+      </div>
+    </header>
+    <div id="direct-primitives" aria-label="Direct primitive specimens"></div>
+    <footer class="sc-foot">INDEPENDENT IMPLEMENTATION · VIEWTUBE SOURCE CONTRACT · DIRECT PRIMITIVES ONLY</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
