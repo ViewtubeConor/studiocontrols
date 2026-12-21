@@ -274,3 +274,37 @@ test("floating and fixed labels are not clipped by the split input shell", async
   assert.match(css, /\.sc-control\.sc-input-shell\s*\{[^}]*overflow:\s*visible/s);
   assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));
 });
+
+
+test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
+  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:65%;[^}]*height:65%/s);
+  assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
+  assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
+});
+
+test("split rails clip to the rounded perimeter without square color corners", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-split-shell\s*\{[^}]*overflow:hidden/s);
+  assert.match(css, /\.sc-input-shell > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);
+  assert.match(css, /\.sc-input-shell > \.sc-rail\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
+});
+
+test("split input face occupies only the center column and floating/fixed labels escape its clip", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*overflow:visible/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*position:relative/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-floating-field\s*\{[^}]*overflow:visible/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-floating-field-label\s*\{[^}]*z-index:5/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input\s*\{[^}]*text-align:left/s);
+});
+
+test("two-line button text is constrained to the control height and cannot overlap", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\]\s*\{[^}]*height:100%;[^}]*overflow:hidden/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.58\)/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.28\)/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*line-height:1/s);
+});
