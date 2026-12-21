@@ -118,7 +118,7 @@ Menu contract:
 - row height: tier height;
 - menu radius follows the tier.
 
-Chevron size token by tier: Supreme 38px, Standard 28px, Compact 18px, Mini 14px, Micro 8px. Chevron stroke: 3.41, 2.5, 1.65, 1.2, 1 respectively. Shared chevron motion is a 180ms rotation with a short drop-rise on open; the standalone preview currently preserves rotation and reduced-motion behavior, not the exact drop-rise/press-pop animation.
+Base dropdown chevron tokens are Supreme 38px, Standard 28px, Compact 18px, Mini 14px, Micro 8px, with base stroke 3.41 / 2.5 / 1.65 / 1.2 / 1. The final imported studio-chevron-motion.css layer overrides rotating dropdown and collapsing-module chevrons to 82% of control height and stroke 2.5; the no-split/left disclosure uses 58% of module height. This standalone build follows that final shared motion layer: 82% for dropdown and split-right rails; 58% for compact disclosure; 180ms drop-rise, 150ms rotation with 30ms delay, and 180ms press-pop. Reduced-motion disables transitions and animations.
 
 Keyboard contract from production `StudioDropdown`: ArrowDown/ArrowUp open and move active option; Enter/Space open or select; Home/End jump to first/last enabled option; Escape closes. Pointer-down outside closes. Selection updates controlled/uncontrolled value and closes.
 
