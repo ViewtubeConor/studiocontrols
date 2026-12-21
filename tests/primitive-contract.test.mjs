@@ -468,7 +468,8 @@ test("split controls use one square visible rail face and a shared divider-inclu
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
-  assert.match(css, /\.sc-split-shell\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/s);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(css, /--sc-split-rail-track\s*:/, "component CSS must consume, not redefine, the global track token");
   for (const selector of [
     /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s,
     /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/s,
