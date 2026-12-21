@@ -181,7 +181,7 @@ test("dropdown disclosure rails only appear for right and double splits; option 
 test("split text stays centered independently of rail columns and module seams are differentiated", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-split-control > \.sc-face\s*\{[^}]*position:absolute; inset:0/s);
-  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:var\(--sc-stroke\)/s);\n  assert.doesNotMatch(css, /height:calc\(var\(--sc-stroke\)\*3\)/);\n  assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
+  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:var\(--sc-stroke\)/s);\n  assert.doesNotMatch(css, /height:calc\(var\(--sc-stroke\)\*3\)/);\n  assert.match(css, /\.sc-module > \.sc-module-body\s*\{[^}]*border-top:0/s);\n  assert.match(css, /\.sc-module\.sc-collapsing\[open\] > \.sc-module-body\s*\{[^}]*border-top:0/s);
   assert.match(css, /\.sc-collapsing > \.sc-module-head\.sc-split-control::after\s*\{ height:var\(--sc-stroke\); \}/);
   assert.match(css, /border-radius:var\(--sc-radius\);\s*background:color-mix\(in srgb,var\(--sc-primary\) 50%,white\)/);
   assert.match(css, /background:color-mix\(in srgb,var\(--sc-secondary\) 50%,white\)/);
