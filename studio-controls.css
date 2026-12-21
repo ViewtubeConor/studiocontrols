@@ -828,3 +828,17 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   caret-color: var(--sc-text-caret-color);
   caret-shape: block;
 }
+
+
+/* Focus belongs to the complete input shell, not the inset editable face.
+   This keeps the secondary-color ring outside the black perimeter at every
+   size tier instead of drawing it inside the text field. */
+.sc-input-shell.sc-split-control:focus-within {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:var(--sc-focus-offset);
+  z-index:3;
+}
+.sc-input-shell.sc-split-control .sc-input:focus,
+.sc-input-shell.sc-split-control .sc-input:focus-visible {
+  outline:0;
+}
