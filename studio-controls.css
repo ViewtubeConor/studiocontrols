@@ -1046,3 +1046,34 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   overflow:visible;
   z-index:2;
 }
+
+
+/* Shared word-control family — ViewTube token, rail, focus and motion contract. */
+.sc-toggle-intro,.sc-toggle-footnote { max-width:900px; margin:0 0 14px; color:#444; font-size:11px; line-height:1.5; }
+.sc-toggle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+.sc-toggle-card { min-width:0; padding:12px; border:1px solid #c7c7c2; background:#f8f8f5; }
+.sc-toggle-card h3 { margin:0 0 10px; font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:.04em; }
+.sc-word-control,.sc-bar-toggle { position:relative; display:grid; grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); align-items:stretch; width:100%; min-width:0; height:var(--sc-height); min-height:var(--sc-height); max-height:var(--sc-height); overflow:visible; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); color:#000; font-family:var(--sc-font); font-size:var(--sc-font-size); font-weight:var(--sc-weight); line-height:1; text-transform:uppercase; -webkit-text-stroke:var(--sc-text-stroke) currentColor; }
+.sc-word-control[data-layout="left"] { grid-template-columns:var(--sc-height) minmax(0,1fr); }
+.sc-word-control[data-layout="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
+.sc-word-arrow { position:relative; z-index:1; display:grid; place-items:center; width:var(--sc-height); min-width:var(--sc-height); max-width:var(--sc-height); height:100%; min-height:0; padding:0; border:0; border-radius:0; background:var(--sc-secondary); color:#000; cursor:pointer; -webkit-text-stroke:0; }
+.sc-word-arrow:first-child { border-right:var(--sc-stroke) solid var(--sc-border); }
+.sc-word-arrow:last-child { border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-word-arrow:focus-visible { z-index:3; outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; }
+.sc-word-chevron { display:block; width:82%; height:82%; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; transition:transform 450ms ease; }
+.sc-word-arrow:active .sc-word-chevron { transform:scale(1.2); }
+.sc-word-face { display:flex; align-items:center; justify-content:center; min-width:0; width:100%; height:100%; padding:0 5px; overflow:hidden; white-space:nowrap; text-overflow:clip; text-align:center; pointer-events:none; transform:translateY(-2px); }
+.sc-word-face[data-motion="next"] { animation:sc-word-next 180ms ease-out; }
+.sc-word-face[data-motion="previous"] { animation:sc-word-previous 180ms ease-out; }
+@keyframes sc-word-next { 0% { opacity:.55; translate:5px 0; } 100% { opacity:1; translate:0 0; } }
+@keyframes sc-word-previous { 0% { opacity:.55; translate:-5px 0; } 100% { opacity:1; translate:0 0; } }
+.sc-word-control[data-focus-mode="true"],.sc-bar-toggle[data-focus-mode="true"] { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; z-index:2; }
+.sc-bar-toggle { grid-template-columns:var(--sc-height) minmax(0,1fr) auto var(--sc-height); }
+.sc-bar-toggle .sc-word-arrow:first-child { grid-column:1; }
+.sc-bar-toggle .sc-word-arrow:last-child { grid-column:4; }
+.sc-bar-track { align-self:center; height:45%; min-width:0; margin:0 8px; overflow:hidden; border:var(--sc-stroke) solid var(--sc-border); background:color-mix(in srgb,white 65%,var(--sc-primary)); }
+.sc-bar-fill { display:block; width:60%; height:100%; background:var(--sc-secondary); transition:width 180ms ease; }
+.sc-bar-value { display:flex; align-items:center; justify-content:center; min-width:calc(var(--sc-height)*.55); padding:0 5px; font-size:calc(var(--sc-font-size)*.7); font-variant-numeric:tabular-nums; }
+.sc-toggle-card-bar { grid-column:1 / -1; }
+@media(max-width:700px) { .sc-toggle-grid { grid-template-columns:1fr; } .sc-toggle-card-bar { grid-column:auto; } }
+@media(prefers-reduced-motion:reduce) { .sc-word-chevron,.sc-word-face,.sc-bar-fill { transition:none!important; animation:none!important; } }
