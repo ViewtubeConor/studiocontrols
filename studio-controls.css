@@ -1277,3 +1277,98 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   line-height:1;
   transform:none;
 }
+
+
+/* Global focus mode setting. The glow layers mirror ViewTube's canonical
+   secondary-color field treatment; drop-shadows preserve each control's own
+   hard shadow and geometry while outlining its complete silhouette. */
+.sc-focus-setting {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  min-height:36px;
+  padding:0 9px;
+  border:2px solid #000;
+  border-radius:4px;
+  background:#fff;
+  font-size:10px;
+  font-weight:900;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.sc-focus-setting-label { letter-spacing:.04em; }
+.sc-focus-setting input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.sc-focus-switch {
+  position:relative;
+  display:block;
+  width:30px;
+  height:16px;
+  flex:0 0 30px;
+  border:2px solid #000;
+  border-radius:999px;
+  background:#ddd;
+  transition:background-color 180ms ease-out;
+}
+.sc-focus-switch > span {
+  position:absolute;
+  top:1px;
+  left:1px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#000;
+  transition:transform 180ms ease-out;
+}
+.sc-focus-setting input:checked + .sc-focus-switch { background:var(--sc-secondary); }
+.sc-focus-setting input:checked + .sc-focus-switch > span { transform:translateX(14px); }
+.sc-focus-setting input:focus-visible + .sc-focus-switch { outline:2px solid var(--sc-secondary); outline-offset:2px; }
+.sc-focus-state { min-width:23px; }
+
+/* Secondary blurred focus mode — opt-in and global across direct specimens. */
+:root[data-focus-mode="glow"] .sc-control,
+:root[data-focus-mode="glow"] .sc-word-control,
+:root[data-focus-mode="glow"] .sc-double-side-toggle,
+:root[data-focus-mode="glow"] .sc-bar-toggle,
+:root[data-focus-mode="glow"] .sc-option {
+  transition:filter var(--sc-focus-fade) ease-out;
+}
+:root[data-focus-mode="glow"] .sc-control:focus-visible,
+:root[data-focus-mode="glow"] .sc-control:focus-within,
+:root[data-focus-mode="glow"] .sc-word-control:focus-within:not(.sc-word-control-nested),
+:root[data-focus-mode="glow"] .sc-bar-toggle:focus-within,
+:root[data-focus-mode="glow"] .sc-double-side-toggle:has(:focus-within),
+:root[data-focus-mode="glow"] .sc-option:focus-visible {
+  outline:0!important;
+  outline-offset:0!important;
+  filter:
+    drop-shadow(0 0 3px color-mix(in srgb,var(--sc-secondary) 78%,transparent))
+    drop-shadow(0 0 calc(var(--sc-height)*.20) color-mix(in srgb,var(--sc-secondary) 48%,transparent))
+    drop-shadow(0 0 calc(var(--sc-height)*.42) color-mix(in srgb,var(--sc-secondary) 24%,transparent));
+  z-index:3;
+}
+:root[data-focus-mode="glow"] .sc-input:focus,
+:root[data-focus-mode="glow"] .sc-input:focus-visible {
+  outline:0!important;
+  background:#fff!important;
+  box-shadow:
+    inset 0 0 0 var(--sc-stroke) var(--sc-primary),
+    0 0 3px calc(var(--sc-stroke)*.75) color-mix(in srgb,var(--sc-secondary) 78%,transparent),
+    0 0 calc(var(--sc-height)*.20) calc(var(--sc-stroke)*1.1) color-mix(in srgb,var(--sc-secondary) 48%,transparent),
+    0 0 calc(var(--sc-height)*.42) calc(var(--sc-stroke)*.25) color-mix(in srgb,var(--sc-secondary) 24%,transparent)!important;
+  transition:box-shadow var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out;
+}
+:root[data-focus-mode="glow"] .sc-input-shell.sc-split-control:focus-within {
+  outline:0!important;
+  filter:
+    drop-shadow(0 0 3px color-mix(in srgb,var(--sc-secondary) 78%,transparent))
+    drop-shadow(0 0 calc(var(--sc-height)*.20) color-mix(in srgb,var(--sc-secondary) 48%,transparent))
+    drop-shadow(0 0 calc(var(--sc-height)*.42) color-mix(in srgb,var(--sc-secondary) 24%,transparent));
+}
