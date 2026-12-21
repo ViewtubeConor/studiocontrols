@@ -245,3 +245,24 @@ test("library entry point supports direct file opening without module loading", 
   assert.doesNotMatch(html, /type="module"/);
   assert.doesNotMatch(app, /^export\\s/m);
 });
+
+
+test("floating and fixed labels match the canonical ViewTube field geometry and typography", async () => {
+  const css = await read("../studio-controls.css");
+  const app = await read("../app.js");
+  assert.match(app, /class="sc-floating-field vt-studio-floating-field/);
+  assert.match(app, /class="sc-fixed-field vt-studio-fixed-label-field/);
+  assert.match(css, /\.vt-studio-floating-field > \.vt-studio-floating-field-label/);
+  assert.match(css, /--sc-floating-label-risen-font-size:\s*12px/);
+  assert.match(css, /font-size:\s*var\(--sc-floating-label-size\)/);
+  assert.match(css, /padding:\s*2\.25px 4\.5px/);
+  assert.match(css, /background:\s*var\(--sc-primary\)/);
+  assert.match(css, /transform:\s*translateY\(calc\(-40% \* var\(--sc-floating-label-offset-ratio, 1\.2\)\)\)/);
+  assert.match(css, /\.vt-studio-fixed-label-field > \.vt-studio-fixed-field-label/);
+  assert.match(css, /top:\s*-9px/);
+  assert.match(css, /left:\s*12px/);
+  assert.match(css, /height:\s*var\(--sc-fixed-label-height\)/);
+  assert.match(css, /padding:\s*0 10px/);
+  assert.match(css, /border:\s*var\(--sc-fixed-label-stroke\) solid #000/);
+  assert.match(css, /background:\s*var\(--sc-secondary\)/);
+});
