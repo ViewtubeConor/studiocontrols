@@ -48,7 +48,7 @@ test("radio control cycles through the three library x2 motion designs", async (
   assert.ok(app.includes("requestAnimationFrame"));
   assert.ok(app.includes("getTotalLength"));
   assert.ok(app.includes("data-radio-motion"));
-  for (const name of ["vt-studio-radio-ring-outer", "vt-studio-radio-ring-inner", "vt-studio-radio-spiral-a", "vt-studio-radio-spiral-b"]) {
+  for (const name of ["sc-binary-radio-ring-outer", "sc-binary-radio-ring-inner", "sc-binary-radio-spiral-a", "sc-binary-radio-spiral-b"]) {
     assert.ok(app.includes(name), "missing radio detail " + name);
   }
   assert.ok(css.includes(".sc-binary-radio-motion circle"));
@@ -82,7 +82,7 @@ test("check and X marks match the library x2 paths and 8px stroke", async () => 
   assert.ok(app.includes('viewBox="0 0 50 50"'));
   assert.ok(app.includes("M 7 26 L 19 39 L 43 11"));
   assert.ok(app.includes("M 10 10 L 40 40") && app.includes("M 40 10 L 10 40"));
-  assert.ok(css.includes("stroke-width:8"));
+  assert.ok(css.includes("stroke-width:8"));\n  assert.ok(css.includes(".sc-binary-mark path"));\n  assert.ok(css.includes("width:96%; height:96%"));
 });
 
 test("bar tooltip and side word face match library x2 geometry", async () => {
@@ -91,6 +91,6 @@ test("bar tooltip and side word face match library x2 geometry", async () => {
   assert.ok(css.includes("height:40px"));
   assert.ok(css.includes("font:1000 28px/40px"));
   assert.ok(css.includes("--sc-tooltip-spout:12px"));
-  assert.ok(css.includes("padding:0 calc(var(--sc-stroke)*1.33)"));
+  assert.ok(css.includes("padding:0 6px"));
   assert.ok(css.includes('justify-content:flex-start'));
 });
