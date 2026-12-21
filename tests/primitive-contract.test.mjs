@@ -17,7 +17,7 @@ test("five global size tiers match the upstream token contract", async () => {
     assert.ok(new RegExp(`--sc-${tier}-stroke:\\s*${stroke}px`).test(css), `stroke mismatch: ${tier}`);
     assert.ok(new RegExp(`--sc-${tier}-radius:\\s*${radius}px`).test(css), `radius mismatch: ${tier}`);
     assert.ok(new RegExp(`--sc-${tier}-font:\\s*${font}px`).test(css), `font mismatch: ${tier}`);
-    assert.ok(css.includes(`--sc-${tier}-focus:${focus}px`), `focus mismatch: ${tier}`);
+    assert.ok(css.includes(`--sc-${tier}-focus: ${focus}px`) || css.includes(`--sc-${tier}-focus:${focus}px`), `focus mismatch: ${tier}`);
   }
   assert.ok(css.includes("--sc-primary: var(--pair-a"));
   assert.ok(css.includes("--sc-secondary: var(--pair-b"));
