@@ -645,6 +645,7 @@ test("Legend Multi composes the shared dropdown trigger, menu, option, and cente
   assert.ok(app.includes('class="sc-dropdown-label sc-legend-trigger-text"'));
   assert.ok(app.includes('class="sc-menu sc-legend-menu"'));
   assert.ok(app.includes('class="sc-option sc-legend-option"'));
+  assert.ok(app.includes('class="sc-control sc-button sc-legend-clear"'));
   assert.match(css, /\.sc-legend-trigger-text[^}]*text-align:center/s);
   assert.match(css, /\.sc-legend-option[^}]*justify-content:center/s);
   assert.match(css, /\.sc-legend-option-text[^}]*text-align:center/s);
