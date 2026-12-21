@@ -1495,11 +1495,14 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 /* The collapsing module summary is deliberately excluded. */
 :root[data-focus-mode] :is(
-  .sc-control,
+  .sc-button,
+  .sc-dropdown-trigger,
+  .sc-input-shell,
   .sc-word-control,
   .sc-bar-toggle,
   .sc-double-side-toggle,
-  .sc-option
+  .sc-option,
+  .sc-control
 ):not(.sc-module-head):is(:focus,:focus-visible,:focus-within) {
   outline:var(--sc-focus-outline);
   outline-offset:var(--sc-focus-offset);
