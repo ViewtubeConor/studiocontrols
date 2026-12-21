@@ -352,12 +352,13 @@ test("two-line button text uses matching typography and symmetric vertical spaci
   const titleRuleStart = css.lastIndexOf('.sc-face[data-text-format="two-line"] .sc-text-title,');
   const titleRuleOpen = css.indexOf("{", titleRuleStart);
   const titleRuleClose = css.indexOf("}", titleRuleOpen);
+  const titleRuleSelector = css.slice(titleRuleStart, titleRuleOpen);
   const sharedTypography = css.slice(titleRuleOpen + 1, titleRuleClose);
   assert.ok(titleRuleStart >= 0, "shared title/subtitle typography rule must exist");
+  assert.ok(titleRuleSelector.includes(".sc-text-subtitle"), "subtitle must share the title typography selector");
   for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
     assert.ok(sharedTypography.includes(property), "both lines missing shared typography: " + property);
   }
-  assert.ok(sharedTypography.includes(".sc-text-subtitle"), "subtitle must use the same typography rule as the title");
   const containerStart = css.lastIndexOf('.sc-face[data-text-format="two-line"],');
   const containerOpen = css.indexOf("{", containerStart);
   const containerClose = css.indexOf("}", containerOpen);
