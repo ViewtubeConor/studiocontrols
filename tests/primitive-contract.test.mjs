@@ -196,7 +196,7 @@ test("split text stays centered independently of rail columns and module seams a
 test("split text input receives the shared outer-shell focus treatment, not an inner-field halo", async () => {
   const css = await read("../studio-controls.css");
   assert.ok(css.includes(".sc-input-shell,"));
-  assert.ok(css.includes(":not(.sc-module-head):is(:focus,:focus-visible,:focus-within)"));
+  assert.ok(css.includes(':not(.sc-module-head):is(:focus,:focus-visible,:focus-within,[data-vt-interaction-focus="true"])'));
   assert.ok(css.includes(":root[data-focus-mode] .sc-input:focus,"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)!important;"));
 });
@@ -384,7 +384,7 @@ test("one shared focus treatment covers buttons, dropdowns, text fields, word co
   for (const target of [".sc-button,", ".sc-dropdown-trigger,", ".sc-input-shell,", ".sc-word-control,", ".sc-bar-toggle,", ".sc-double-side-toggle,"]) {
     assert.ok(css.includes(target), "shared focus selector missing " + target);
   }
-  assert.ok(css.includes(":not(.sc-module-head):is(:focus,:focus-visible,:focus-within)"));
+  assert.ok(css.includes(':not(.sc-module-head):is(:focus,:focus-visible,:focus-within,[data-vt-interaction-focus="true"])'));
   assert.ok(css.includes(":root[data-focus-mode] .sc-collapsing > .sc-module-head:focus,"));
   assert.ok(css.includes("box-shadow:none!important;"));
   assert.ok(!css.includes(':root[data-focus-mode="glow"] .sc-module-head'));
