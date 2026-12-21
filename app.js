@@ -1,39 +1,39 @@
 const SPLITS = ["none", "left", "right", "double"];
 const PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
+
+// SVG artwork follows the Lucide glyphs used by the ViewTube Studio library:
+// Plus, Search, Settings2 and ChevronDown.
 const icon = (kind) => {
   const paths = {
-    mark: '<path d="M12 4v16M4 12h16"/>',
-    chevron: '<path d="m6 9 6 6 6-6"/>',
-    dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
-    search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/>',
-    filter: '<path d="M4 6h16M7 12h10m-7 6h4"/>'
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    settings2: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>'
   };
-  return `<svg class="sc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[kind] || paths.mark}</svg>`;
+  return `<svg class="sc-icon" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
-const chevron = icon("chevron");
-const splitButtonFace = (label) => `<span class="sc-button-face" data-vt-studio-button-face>${label}</span>`;
+const face = (label, extra = "") => `<span class="sc-face" data-vt-studio-split-label ${extra}>${label}</span>`;
 
 export const StudioSplitButton = (split) => {
-  const left = split === "left" || split === "double" ? rail("mark", "start") : "";
-  const right = split === "right" || split === "double" ? rail("dots", "end") : "";
-  return `<button class="sc-control sc-button" type="button" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" aria-label="Save changes">${left}${splitButtonFace("SAVE CHANGES")}${right}</button>`;
+  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
+  return `<button class="sc-control sc-button sc-split-control" type="button" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" aria-label="Save changes">${left}${face("SAVE CHANGES")}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
   const left = split === "left" || split === "double" ? rail("search", "start") : "";
-  const right = split === "right" || split === "double" ? rail("filter", "end") : "";
+  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   const input = `<input id="${id}" class="sc-input" data-variant="${variant}" data-vt-studio-control="true" data-size="standard" aria-label="Project name" placeholder=" " value="MOTION STUDY 04">`;
   const content = variant === "floating-label"
     ? `<span class="sc-floating">${input}<span class="sc-floating-label" aria-hidden="true">PROJECT NAME</span></span>`
     : variant === "fixed-label"
       ? `<span class="sc-fixed">${input}<span class="sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span>`
       : input;
-  return `<label class="sc-input-shell" data-input-split="${split}">${left}${content}${right}</label>`;
+  return `<label class="sc-input-shell sc-split-control" data-split="${split}">${left}<span class="sc-input-face">${content}</span>${right}</label>`;
 };
 export const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
-    <div class="sc-family-versions">SIMPLE · FLOATING LABEL · FIXED LABEL / NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT</div>
     <div class="sc-input-variants">
       ${SPLITS.map((split) => `<div class="sc-input-row">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
     </div>
@@ -43,39 +43,43 @@ export const StudioTextInput = (id) => `
   </div>`;
 
 export const StudioDropdown = (split, id) => {
-  const left = split === "left" || split === "double" ? rail("filter", "start") : "";
-  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
-  const inline = split === "none" || split === "left" ? `<span class="sc-dropdown-chevron-inline" aria-hidden="true">${chevron}</span>` : "";
+  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
+  const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const menuSplit = split === "none" ? "none" : split;
+  const option = (value, label, selected) => {
+    const optionLeft = menuSplit !== "none" ? rail("settings2", "start") : "";
+    const optionRight = menuSplit === "right" || menuSplit === "double" ? rail("chevron", "end") : "";
+    return `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}" data-menu-split="${menuSplit}">${optionLeft}<span class="sc-option-label">${label}</span>${optionRight}</button>`;
+  };
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-split="${split}" data-open="false">
-      <button class="sc-control sc-dropdown-trigger" type="button" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
-        ${left}<span class="sc-dropdown-label" data-vt-studio-dropdown-value>RECENTLY MODIFIED</span>${inline}${right}
+      <button class="sc-control sc-dropdown-trigger sc-split-control" type="button" data-dropdown-trigger data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+        ${left}${face("RECENTLY MODIFIED", 'data-vt-studio-dropdown-value')}${right}
       </button>
       <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items" data-menu-split="${menuSplit}">
-        <button class="sc-option" type="button" role="option" aria-selected="true" data-value="recent">${menuSplit !== "none" ? rail("filter","start") : ""}<span class="sc-option-label">RECENTLY MODIFIED</span>${menuSplit === "right" || menuSplit === "double" ? rail("chevron","end") : ""}</button>
-        <button class="sc-option" type="button" role="option" aria-selected="false" data-value="name">${menuSplit !== "none" ? rail("filter","start") : ""}<span class="sc-option-label">NAME</span>${menuSplit === "right" || menuSplit === "double" ? rail("chevron","end") : ""}</button>
-        <button class="sc-option" type="button" role="option" aria-selected="false" data-value="created">${menuSplit !== "none" ? rail("filter","start") : ""}<span class="sc-option-label">CREATED DATE</span>${menuSplit === "right" || menuSplit === "double" ? rail("chevron","end") : ""}</button>
+        ${option("recent", "RECENTLY MODIFIED", "true")}
+        ${option("name", "NAME", "false")}
+        ${option("created", "CREATED DATE", "false")}
       </div>
     </div>`;
 };
 
 export const StudioTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("mark", "start") : "";
-  const right = split === "right" || split === "double" ? rail("dots", "end") : "";
+  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
-      <div class="sc-module-head" data-split="${split}">${left}<span class="sc-module-title">MODULE HEADER</span>${right}</div>
+      <div class="sc-module-head sc-split-control" data-split="${split}">${left}${face("MODULE HEADER")}${right}</div>
       <div class="sc-module-body">This is a separate white content region beneath the split-control header. The header rails use the secondary palette pair.</div>
     </section>`;
 };
 
 export const StudioCollapsingTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("mark", "start") : "";
-  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : '<span class="sc-disclosure">' + chevron + '</span>';
+  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const right = rail("chevron", "end", 'data-chevron-rail="true"');
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-module-head" data-split="${split}">${left}<span class="sc-module-title">COLLAPSING MODULE</span>${right}</summary>
+      <summary class="sc-module-head sc-split-control" data-split="${split}" data-end-rail="true">${left}${face("COLLAPSING MODULE")}${right}</summary>
       <div class="sc-module-body">Native details/summary disclosure. Keyboard activation, open state and body visibility are provided by the browser.</div>
     </details>`;
 };
