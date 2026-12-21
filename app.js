@@ -63,11 +63,11 @@ const StudioDropdown = (split, id) => {
 
 
 const LEGEND_MULTI_OPTIONS = [
-  { value:"views",label:"VIEWS" }, { value:"watch-time",label:"WATCH TIME" },
-  { value:"subscribers",label:"SUBSCRIBERS" }, { value:"revenue",label:"REVENUE" },
-  { value:"impressions",label:"IMPRESSIONS" }
+  { value:"a",label:"SERIES A" },
+  { value:"b",label:"SERIES B" },
+  { value:"c",label:"SERIES C" }
 ];
-const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["views"]) => {
+const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"]) => {
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
     return `<div class="sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
@@ -103,15 +103,15 @@ const renderLegendDropdownFamily = () => {
     <div class="sc-legend-examples">
       <div class="sc-legend-specimen sc-legend-specimen-standard">
         <div class="sc-legend-specimen-label">STANDARD · 44PX</div>
-        ${StudioLegendMultiDropdown("legend-standard","standard",["views"])}
+        ${StudioLegendMultiDropdown("legend-standard","standard",["a"])}
       </div>
       <div class="sc-legend-specimen sc-legend-specimen-compact">
         <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-one","compact",["views","watch-time"])}
+        ${StudioLegendMultiDropdown("legend-compact-one","compact",["a","b"])}
       </div>
       <div class="sc-legend-specimen sc-legend-specimen-compact">
         <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-two","compact",["subscribers"])}
+        ${StudioLegendMultiDropdown("legend-compact-two","compact",["c"])}
       </div>
     </div>`;
   return section;

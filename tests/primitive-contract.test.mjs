@@ -596,6 +596,12 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
   }
   assert.ok(app.includes("updateLegendDropdown"));
   assert.ok(app.includes("closeLegendDropdown"));
+  for (const marker of [
+    'value:"a",label:"SERIES A"',
+    'value:"b",label:"SERIES B"',
+    'value:"c",label:"SERIES C"',
+    'initialSelected = ["a"]'
+  ]) assert.ok(app.includes(marker), "missing library x2 Legend contract: " + marker);
   assert.match(css, /\.sc-legend-trigger\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(css, /\.sc-legend-option\[data-selected="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
