@@ -381,7 +381,7 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
   const css = await read("../studio-controls.css");
   for (const mode of ["stroke", "glow", "both"]) assert.match(html, new RegExp('value="' + mode + '"'));
   assert.match(app, /function applyFocusMode\\(mode\\)/);
-  assert.match(app, /data-focus-mode/);
+  assert.match(app, /dataset\\.focusMode = mode/);
   assert.match(css, /data-focus-mode="glow"/);
   assert.match(css, /data-focus-mode="both"/);
   assert.match(css, /box-shadow:[^}]*inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)/s);
