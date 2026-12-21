@@ -15,7 +15,7 @@ const splitLabel = (label, extra = "") => `<span class="sc-split-label sc-face" 
 const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI">${left}${splitLabel("SAVE CHANGES")}${right}</button>`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI">${left}${splitLabel("STUDIO UI")}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
@@ -50,7 +50,7 @@ const StudioDropdown = (split, id) => {
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard" data-split="${split}">
       <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-dropdown-trigger aria-label="STUDIO UI" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
-        ${left}${splitLabel("RECENTLY MODIFIED", 'data-vt-studio-dropdown-value')}${right}
+        ${left}${splitLabel("STUDIO UI", 'data-vt-studio-dropdown-value')}${right}
       </button>
       <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items" data-menu-split="${split}">
         ${option("recent", "STUDIO UI", "true")}
@@ -67,7 +67,7 @@ const StudioTopSplitModule = (split) => {
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
-      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel("MODULE HEADER")}${right}</div>
+      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel("STUDIO UI")}${right}</div>
       <div class="sc-module-body">STUDIO UI</div>
     </section>`;
 };
@@ -79,7 +79,7 @@ const StudioCollapsingTopSplitModule = (split) => {
   const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel("COLLAPSING MODULE")}${right}</summary>
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel("STUDIO UI")}${right}</summary>
       <div class="sc-module-body">STUDIO UI</div>
     </details>`;
 };
