@@ -1,4 +1,9 @@
 const SPLITS = ["none", "left", "right", "double"];
+const PALETTE = [
+  ["ROSE", "#FA618A"], ["CORAL", "#FF7F6B"], ["ORANGE", "#FFA85C"], ["YELLOW", "#FFDA47"],
+  ["LIME", "#C0F240"], ["GREEN", "#3FEE56"], ["TEAL", "#4EE4BE"], ["CYAN", "#36E0F6"],
+  ["ROYAL", "#528FFA"], ["PURPLE", "#A467F4"], ["MAGENTA", "#F55EFC"], ["PINK", "#FF7AC8"],
+];
 const rail = (glyph, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}><span class="sc-rail-glyph">${glyph}</span></span>`;
 const splitButtonFace = (label) => `<span class="sc-button-face" data-vt-studio-button-face>${label}</span>`;
 const iconStart = rail("✦", "start");
@@ -66,6 +71,10 @@ function applyTier(tier) {
   document.documentElement.dataset.size = tier;
   document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = tier; });
 }
+function applyPalette() {
+  document.documentElement.style.setProperty("--pair-a", document.querySelector("#pair-a").value);
+  document.documentElement.style.setProperty("--pair-b", document.querySelector("#pair-b").value);
+}
 function applyTone(tone) {
   document.querySelectorAll(".sc-module").forEach((node) => { node.dataset.tone = tone; });
 }
@@ -77,11 +86,14 @@ function render() {
       : SPLITS.map((split, i) => `<article class="sc-specimen"><div class="sc-specimen-label">${split.toUpperCase()} ${name === "StudioTopSplitModule" || name === "StudioCollapsingTopSplitModule" ? "HEADER" : "SPLIT"}</div><div class="sc-stage">${make(split, `${index}-${i}`)}</div></article>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-variants ${name === "StudioTextInput" ? "sc-input-layout" : ""}">${variants}</div></section>`;
   }).join("");
+  applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
 }
 document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
 document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
+document.querySelector("#pair-a").addEventListener("change", applyPalette);
+document.querySelector("#pair-b").addEventListener("change", applyPalette);
 
 const closeDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
