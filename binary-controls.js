@@ -91,6 +91,7 @@
     [outer, middle, core].forEach((element) => {
       element.removeAttribute("transform");
       element.removeAttribute("stroke-dasharray");
+      element.removeAttribute("stroke-dashoffset");
       setRadioOpacity(element, 1);
     });
     const merge = radioEase((t - 0.64) / 0.36);
