@@ -47,8 +47,8 @@ test("radio control cycles through the three library x2 motion designs", async (
   assert.ok(app.includes('["build", "orbit", "spiral"]'));
   assert.ok(app.includes("requestAnimationFrame"));
   assert.ok(app.includes("getTotalLength"));
-  assert.ok(app.includes("data-radio-motion"));
-  for (const name of ["vt-studio-radio-ring-outer", "vt-studio-radio-ring-inner", "vt-studio-radio-spiral-a", "vt-studio-radio-spiral-b"]) {
+  assert.ok(app.includes("dataset.radioMotion"));
+  for (const name of ["sc-binary-radio-ring-outer", "sc-binary-radio-ring-inner", "sc-binary-radio-spiral-a", "sc-binary-radio-spiral-b"]) {
     assert.ok(app.includes(name), "missing radio detail " + name);
   }
   assert.ok(css.includes(".sc-binary-radio-motion circle"));
