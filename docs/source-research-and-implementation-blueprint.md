@@ -204,3 +204,17 @@ The five direct primitives now follow the geometry contract in ViewTube's produc
 - Chevron glyph size is 82% of tier height with a 2.5 stroke. Opening uses a 15px Standard-tier drop-and-rise phase and a 450ms rotation, with reduced-motion support.
 
 Source of truth: `src/studio-ui/primitives/StudioControls.tsx`, `src/studio-ui/primitives/StudioTextInput.tsx`, `src/styles/studio-split-foundation.css`, `src/styles/studio-split-icon-section.css`, `src/styles/studio-split-button-geometry.css`, `src/styles/studio-control-split.css`, `src/styles/studio-chevron-dropdowns.css`, and `src/styles/studio-chevron-motion.css` in `ViewtubeConor/Viewtube`.
+
+
+## Shared split geometry and library icon fidelity
+
+The current-main implementation unifies split buttons, collapsing module headers, dropdown triggers and split text inputs under the same split-shell geometry. It follows ViewTube's split foundation, split-button geometry and control-system styles: one perimeter, square tier-sized rails, one black divider per rail, primary face and secondary rail. The dropdown and collapsing header add a right chevron rail; their split-left treatment otherwise follows the split-left button. Text inputs retain the same rail geometry with the ViewTube field fill, inset primary keyline and left-aligned editable text.
+
+Rail glyphs use Lucide artwork from the ViewTube Studio icon vocabulary: Plus, Search, Settings2 and ChevronDown. Split dropdown options use the Settings2 icon rail and centered global typography. Chevron rotation is 450ms and the Standard-tier opening drop is 15px before returning to rest.
+
+
+## Shared split geometry and library icon fidelity
+
+The current-main implementation unifies split buttons, collapsing module headers, dropdown triggers and split text inputs under the same split-shell geometry. It follows ViewTube's split foundation, split-button geometry and control-system styles: one perimeter, square tier-sized rails, one black divider per rail, primary face and secondary rail. The dropdown and collapsing header add a right chevron rail; their split-left treatment otherwise follows the split-left button. Text inputs retain the same rail geometry with the ViewTube field fill, inset primary keyline and left-aligned editable text.
+
+Rail glyphs use Lucide artwork from the ViewTube Studio icon vocabulary: Plus, Search, Settings2 and ChevronDown. Split dropdown options use the Settings2 icon rail and centered global typography. Chevron rotation is 450ms and the Standard-tier opening drop is 15px before returning to rest.
