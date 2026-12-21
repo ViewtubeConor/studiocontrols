@@ -34,6 +34,161 @@
     return cell;
   }
 
+  const radioStates = new WeakMap();
+  const RADIO_MOTIONS = ["build", "orbit", "spiral"];
+
+  function radioEase(value) {
+    const clamped = Math.max(0, Math.min(1, value));
+    return 1 - Math.pow(1 - clamped, 3);
+  }
+
+  function setRadioOpacity(element, value) {
+    element.setAttribute("opacity", String(Math.max(0, Math.min(1, value))));
+  }
+
+  function setRadioScale(element, value) {
+    element.setAttribute("transform", "translate(22 22) scale(" + value + ") translate(-22 -22)");
+  }
+
+  function spiralPath(phase) {
+    let path = "";
+    for (let i = 0; i <= 180; i += 1) {
+      const t = i / 180;
+      const radius = 2 + 12.5 * t;
+      const angle = phase + t * Math.PI * 2;
+      path += (i ? " L " : "M ") + (22 + radius * Math.cos(angle)).toFixed(3) + " " + (22 + radius * Math.sin(angle)).toFixed(3);
+    }
+    return path;
+  }
+
+  function initializeRadioMotion(button) {
+    if (radioStates.has(button)) return radioStates.get(button);
+    const svg = button.querySelector(".sc-binary-radio-motion");
+    if (!svg) return null;
+    const state = {
+      svg,
+      outer: svg.querySelector(".sc-binary-radio-ring-outer"),
+      middle: svg.querySelector(".sc-binary-radio-ring-inner"),
+      core: svg.querySelector(".sc-binary-radio-core"),
+      rings: svg.querySelector(".sc-binary-radio-rings"),
+      arms: svg.querySelector(".sc-binary-radio-spirals"),
+      spiralA: svg.querySelector(".sc-binary-radio-spiral-a"),
+      spiralB: svg.querySelector(".sc-binary-radio-spiral-b"),
+      solid: svg.querySelector(".sc-binary-radio-solid"),
+      motionIndex: 0,
+      activeMotionIndex: 0,
+      motionAtEmpty: true,
+      progress: button.getAttribute("aria-checked") === "true" ? 1 : 0,
+      frame: 0,
+      preference: window.matchMedia("(prefers-reduced-motion: reduce)")
+    };
+    if (!state.outer || !state.middle || !state.core || !state.rings || !state.arms || !state.spiralA || !state.spiralB || !state.solid) return null;
+    state.spiralA.setAttribute("d", spiralPath(0));
+    state.spiralB.setAttribute("d", spiralPath(Math.PI));
+    state.lengthA = state.spiralA.getTotalLength();
+    state.lengthB = state.spiralB.getTotalLength();
+    state.spiralA.setAttribute("stroke-dasharray", String(state.lengthA));
+    state.spiralB.setAttribute("stroke-dasharray", String(state.lengthB));
+    radioStates.set(button, state);
+    renderRadioMotion(state, state.progress);
+    return state;
+  }
+
+  function renderRadioMotion(state, t) {
+    const motion = RADIO_MOTIONS[state.activeMotionIndex];
+    const outer = state.outer, middle = state.middle, core = state.core;
+    const rings = state.rings, arms = state.arms, spiralA = state.spiralA, spiralB = state.spiralB, solid = state.solid;
+    [outer, middle, core].forEach((element) => {
+      element.removeAttribute("transform");
+      element.removeAttribute("stroke-dasharray");
+      setRadioOpacity(element, 1);
+    });
+    const merge = radioEase((t - 0.64) / 0.36);
+    setRadioOpacity(solid, merge);
+    setRadioScale(solid, 0.24 + 0.76 * merge);
+    setRadioOpacity(rings, motion === "spiral" ? 0 : 1 - merge);
+    setRadioOpacity(arms, motion === "spiral" ? radioEase(t / 0.12) * (1 - merge) : 0);
+    if (motion === "build") {
+      setRadioScale(core, radioEase(t / 0.22));
+      setRadioScale(middle, radioEase((t - 0.1) / 0.36));
+      setRadioScale(outer, radioEase((t - 0.22) / 0.4));
+      setRadioOpacity(core, radioEase(t / 0.15));
+      setRadioOpacity(middle, radioEase((t - 0.1) / 0.18));
+      setRadioOpacity(outer, radioEase((t - 0.22) / 0.18));
+    } else if (motion === "orbit") {
+      const q = radioEase(t / 0.78);
+      outer.setAttribute("stroke-dasharray", (23.17 + 23.17 * q) + " " + (23.17 * (1 - q)));
+      middle.setAttribute("stroke-dasharray", (12.96 + 12.96 * q) + " " + (12.96 * (1 - q)));
+      outer.setAttribute("transform", "rotate(" + (-110 + 220 * q) + " 22 22)");
+      middle.setAttribute("transform", "rotate(" + (110 - 220 * q) + " 22 22)");
+      setRadioScale(core, radioEase(t / 0.22));
+      setRadioOpacity(rings, radioEase(t / 0.12) * (1 - merge));
+    } else {
+      const q = radioEase(t / 0.7);
+      spiralA.setAttribute("stroke-dashoffset", String(state.lengthA * (1 - q)));
+      spiralB.setAttribute("stroke-dashoffset", String(state.lengthB * (1 - radioEase((t - 0.05) / 0.65))));
+      arms.setAttribute("transform", "rotate(" + (-65 + 200 * q) + " 22 22)");
+    }
+    if (t === 0) {
+      setRadioOpacity(rings, 0);
+      setRadioOpacity(arms, 0);
+      setRadioOpacity(solid, 0);
+    }
+    if (t === 1) {
+      setRadioOpacity(rings, 0);
+      setRadioOpacity(arms, 0);
+      setRadioOpacity(solid, 1);
+      setRadioScale(solid, 1);
+    }
+  }
+
+  function animateRadioMotion(button, next) {
+    const state = initializeRadioMotion(button);
+    if (!state) return;
+    const direction = next ? "on" : "off";
+    if (next && state.motionAtEmpty) {
+      state.activeMotionIndex = state.motionIndex;
+      state.motionIndex = (state.motionIndex + 1) % RADIO_MOTIONS.length;
+    }
+    state.motionAtEmpty = false;
+    button.dataset.radioMotion = RADIO_MOTIONS[state.activeMotionIndex];
+    button.dataset.radioDirection = direction;
+    button.dataset.radioMotionRun = String(Number(button.dataset.radioMotionRun || 0) + 1);
+    if (state.frame) cancelAnimationFrame(state.frame);
+    const target = next ? 1 : 0;
+    const from = state.progress;
+    const duration = 1000 * Math.abs(target - from);
+    if (state.preference.matches || duration === 0) {
+      state.progress = target;
+      renderRadioMotion(state, target);
+      if (target === 0) state.motionAtEmpty = true;
+      return;
+    }
+    const start = performance.now();
+    const tick = (now) => {
+      const fraction = Math.max(0, Math.min(1, (now - start) / duration));
+      const progress = from + (target - from) * fraction;
+      state.progress = progress;
+      renderRadioMotion(state, progress);
+      if (fraction < 1) state.frame = requestAnimationFrame(tick);
+      else {
+        state.frame = 0;
+        if (target === 0) state.motionAtEmpty = true;
+      }
+    };
+    state.frame = requestAnimationFrame(tick);
+    const settleForReducedMotion = (event) => {
+      if (!event.matches) return;
+      if (state.frame) cancelAnimationFrame(state.frame);
+      state.frame = 0;
+      state.progress = target;
+      renderRadioMotion(state, target);
+      if (target === 0) state.motionAtEmpty = true;
+      state.preference.removeEventListener?.("change", settleForReducedMotion);
+    };
+    state.preference.addEventListener?.("change", settleForReducedMotion);
+  }
+
   function makeControl({ kind, shape = "rect", skin, checked = false }) {
     const button = document.createElement("button");
     button.type = "button";
@@ -69,11 +224,15 @@
       handle.setAttribute("aria-hidden", "true");
       button.append(handle);
     } else if (kind === "radio") {
-      button.innerHTML = '<svg class="sc-binary-radio-motion" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g class="sc-binary-radio-rings"><g class="sc-binary-radio-orbit sc-binary-radio-orbit-one"><circle cx="22" cy="22" r="15.5"/><path d="M22 4.5V7.5 M37.5 22H34.5"/><circle class="sc-binary-radio-node" cx="22" cy="6.5" r="1.25"/></g><g class="sc-binary-radio-orbit sc-binary-radio-orbit-two"><circle cx="22" cy="22" r="11.5"/><path d="M22 10.5V13.5 M33.5 22H30.5"/><circle class="sc-binary-radio-node" cx="22" cy="11" r="1.15"/></g><g class="sc-binary-radio-orbit sc-binary-radio-orbit-three"><circle cx="22" cy="22" r="7.2"/><path d="M22 14.8V17 M29.2 22H27"/><circle class="sc-binary-radio-node" cx="22" cy="15.1" r="1.05"/></g><circle class="sc-binary-radio-center" cx="22" cy="22" r="2.35"/></g></svg>';
-      if (checked) button.setAttribute("data-motion", "radio-build");
+      button.innerHTML = '<svg class="sc-binary-radio-motion" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><g class="sc-binary-radio-rings" opacity="0"><circle class="sc-binary-radio-ring sc-binary-radio-ring-outer" cx="22" cy="22" r="14.75"/><circle class="sc-binary-radio-ring sc-binary-radio-ring-inner" cx="22" cy="22" r="8.25"/><circle class="sc-binary-radio-core" cx="22" cy="22" r="3.75"/></g><g class="sc-binary-radio-spirals" opacity="0"><path class="sc-binary-radio-spiral sc-binary-radio-spiral-a" d=""/><path class="sc-binary-radio-spiral sc-binary-radio-spiral-b" d=""/></g><circle class="sc-binary-radio-solid" cx="22" cy="22" r="16.5" opacity="0"/></svg>';
+      button.dataset.radioMotion = "build";
+      button.dataset.radioDirection = "on";
+      button.dataset.radioMotionRun = "0";
     } else {
-      const path = kind === "checkbox" ? "M5 22 L17 34 L39 8" : "M8 8 L36 36 M36 8 L8 36";
-      button.innerHTML = '<svg class="sc-binary-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+      const mark = kind === "checkbox"
+        ? '<path d="M 7 26 L 19 39 L 43 11"/>'
+        : '<path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/>';
+      button.innerHTML = '<svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false">' + mark + '</svg>';
     }
     return button;
   }
@@ -119,12 +278,9 @@
     button.setAttribute("aria-checked", String(next));
     button.setAttribute("aria-pressed", String(next));
     button.dataset.state = next ? "on" : "off";
-    if (button.dataset.controlKind === "radio" && next) {
-      button.setAttribute("data-motion", "radio-build");
-    } else if (button.dataset.controlKind === "radio") {
-      button.removeAttribute("data-motion");
-    }
+    if (button.dataset.controlKind === "radio") animateRadioMotion(button, next);
   });
 
   host.append(section);
+  section.querySelectorAll('button[data-control-kind="radio"]').forEach(initializeRadioMotion);
 })();
