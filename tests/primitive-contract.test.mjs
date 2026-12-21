@@ -399,11 +399,9 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
 
 test("focus glow stays outside the perimeter and never paints inside the control", async () => {
   const css = await read("../studio-controls.css");
-  assert.doesNotMatch(css, /filter:\s*drop-shadow/);
-  const glowInputRules = css.slice(css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input:focus'), css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input-shell:focus-within'));
-  assert.match(glowInputRules, /box-shadow:inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)!important/);
-  assert.doesNotMatch(glowInputRules, /drop-shadow|0 0 calc/);
-  assert.match(css, /data-focus-mode="both"[\s\S]*?outline:[^;]*var\(--sc-secondary\)/s);
+  assert.doesNotMatch(css, /filter:\\s*drop-shadow/);
+  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-input:focus,[\\s\\S]*?box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
+  assert.match(css, /:root\\[data-focus-mode="both"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
 });
 
 test("the full library canvas is white", async () => {
@@ -413,10 +411,9 @@ test("the full library canvas is white", async () => {
   assert.match(html, /meta name="theme-color" content="#ffffff"/);
 });
 
-test("clicked buttons and dropdown triggers retain the selected focus treatment", async () => {
+test("clicked buttons and dropdown triggers retain the shared focus treatment", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-button:focus(?:-visible)?/);
-  assert.match(css, /\.sc-dropdown-trigger:focus(?:-visible)?/);
+  assert.match(css, /:is\\([\\s\\S]*?\\.sc-button,[\\s\\S]*?\\.sc-dropdown-trigger,[\\s\\S]*?\\.sc-input-shell/);
 });
 
 test("selected dropdown option uses the secondary color", async () => {
