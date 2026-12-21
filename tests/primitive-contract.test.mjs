@@ -636,3 +636,16 @@ test("Legend Multi Dropdown is grouped directly after the canonical Dropdown sec
   assert.ok(app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
   assert.ok(app.includes("03 / Dropdown menus"));
 });
+
+test("Legend Multi composes the shared dropdown trigger, menu, option, and centered text styles", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('class="sc-dropdown sc-legend-multi"'));
+  assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-legend-trigger"'));
+  assert.ok(app.includes('class="sc-dropdown-label sc-legend-trigger-text"'));
+  assert.ok(app.includes('class="sc-menu sc-legend-menu"'));
+  assert.ok(app.includes('class="sc-option sc-legend-option"'));
+  assert.match(css, /\.sc-legend-trigger-text[^}]*text-align:center/s);
+  assert.match(css, /\.sc-legend-option[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-legend-option-text[^}]*text-align:center/s);
+});
