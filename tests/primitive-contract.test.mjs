@@ -196,5 +196,5 @@ test("all editable text fields use the global character-width block caret", asyn
   assert.match(css, /:is\\([\\s\\S]*?input:not\\(\\[type="checkbox"\\][\\s\\S]*?textarea[\\s\\S]*?\\[contenteditable\\]:not\\(\\[contenteditable="false"\\]\\)[\\s\\S]*?\\)\\s*\\{[\\s\\S]*?caret-shape:\\s*block\\s*;/);
   assert.match(css, /caret-color:\\s*var\\(--sc-text-caret-color\\)/);
   assert.match(css, /--sc-text-caret-color:\\s*var\\(--sc-primary,\\s*var\\(--pair-a,\\s*#36e0f6\\)\\)/);
-  assert.match(css, /input\\[type="checkbox"\\][\\s\\S]*?input\\[type="radio"\\]/);
+  assert.match(css, /input:not\\(\\[type="checkbox"\\], \\[type="radio"\\]/);
 });
