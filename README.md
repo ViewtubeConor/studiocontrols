@@ -33,6 +33,8 @@ npm test
 - `index.html` — Direct Primitives library
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
+- `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
+- `docs/skills/studio-controls-stabilization/SKILL.md` — reusable future agent skill for cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
 The first library phase remains focused on Direct Primitives. Binary Controls are documented as a separate catalog family alongside the direct primitive specimens; they do not change the five primitive implementations or their global size-tier contract.
