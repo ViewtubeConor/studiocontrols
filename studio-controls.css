@@ -624,3 +624,22 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-module-head::-webkit-details-marker { display:none; }
 
 .sc-module-head::marker { content:""; }
+
+
+/* Focus belongs to the full split-input perimeter; keep the inner field outline-free. */
+.sc-input-shell.sc-split-control:focus-within {
+  position:relative;
+  z-index:3;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:var(--sc-focus-offset);
+}
+.sc-input-shell.sc-split-control .sc-input:focus,
+.sc-input-shell.sc-split-control .sc-input:focus-visible {
+  outline:0;
+  outline-offset:0;
+  background:var(--sc-field-focus);
+  color:#000;
+  -webkit-text-fill-color:#000;
+  -webkit-text-stroke-color:#000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
