@@ -273,5 +273,5 @@ test("floating and fixed labels match the canonical ViewTube field geometry and 
 test("floating and fixed labels are not clipped by the split input shell", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-control\.sc-input-shell\s*\{[^}]*overflow:\s*visible/s);
-  assert.match(css, /\\.sc-control\\.sc-input-shell\\s*\\{[^}]*z-index:\\s*2/s);
+  assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));
 });
