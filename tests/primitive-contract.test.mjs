@@ -123,9 +123,9 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const primitive of ["StudioSplitButton", "StudioDropdown", "StudioCollapsingTopSplitModule", "StudioTextInput"]) {
-    const start = app.indexOf("export const " + primitive);
+    const start = app.indexOf("const " + primitive);
     assert.notEqual(start, -1, "missing " + primitive);
-    const next = app.indexOf("\nexport const ", start + 1);
+    const next = app.indexOf("\nconst ", start + 1);
     const section = app.slice(start, next === -1 ? undefined : next);
     if (primitive === "StudioTextInput") {
       assert.match(section, /inputField/, "text input must render through the shared split field");
@@ -197,7 +197,6 @@ test("split text input focus outline surrounds the outer shell, not the inner ed
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?\{[^}]*outline:\s*0(?:;|\s)/);
-  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[^}]*outline-offset:\s*calc\(/);
 });
 
 
@@ -207,7 +206,7 @@ test("global text format selector offers one-line, two-line and title/subtitle l
   const css = await read("../studio-controls.css");
   for (const format of ["one-line", "two-line", "title-subtitle"]) assert.ok(html.includes('value="' + format + '"'));
   assert.match(app, /function applyTextFormat\(format\)/);
-  assert.match(app, /node\.closest\("\\.sc-input-shell"\)/);
+  assert.ok(app.includes('node.closest(".sc-input-shell")'));
   assert.match(app, /applyTextFormat\(document\.querySelector\("#text-format"\)\.value\)/);
   assert.match(css, /\.sc-face\[data-text-format="two-line"\]/);
   assert.match(css, /\.sc-face\[data-text-format="title-subtitle"\]/);

@@ -1,0 +1,251 @@
+(() => {
+  "use strict";
+  const DEFAULT_OPTIONS = ["WORDS", "CHARACTERS", "SENTENCES", "PARAGRAPHS"];
+  const focusHoldMs = 1500;
+  const metrics = {
+    supreme:{bar:20.73,gap:4,pad:16}, standard:{bar:15.2,gap:3,pad:12},
+    compact:{bar:9.6,gap:2,pad:8}, mini:{bar:7,gap:1.5,pad:6}, micro:{bar:4,gap:1,pad:4}
+  };
+  const glyph = (direction) => {
+    const paths = {left:"m15 18-6-6 6-6",right:"m9 18 6-6-6-6",up:"m18 15-6-6-6 6",down:"m6 9 6 6 6-6"};
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[direction]+'"/></svg>';
+  };
+  function focusContract(root) {
+    let timer = null;
+    const clear = () => { if (timer !== null) window.clearTimeout(timer); timer = null; };
+    const start = () => { clear(); root.dataset.vtInteractionFocus = "true"; };
+    const end = () => { clear(); timer = window.setTimeout(() => { delete root.dataset.vtInteractionFocus; timer = null; }, focusHoldMs); };
+    const pulse = () => { start(); end(); };
+    root.addEventListener("pointerdown", start, true);
+    root.addEventListener("pointerup", end, true);
+    root.addEventListener("pointercancel", end, true);
+    root.addEventListener("click", pulse, true);
+    root.addEventListener("focusin", start);
+    root.addEventListener("focusout", (event) => { if (!root.contains(event.relatedTarget)) end(); });
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") pulse();
+    });
+    return { pulse, clear };
+  }
+  function makeArrowButton(direction, label, onStep, disabled, className) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className || "sc-value-arrow";
+    button.setAttribute("aria-label", label);
+    button.disabled = Boolean(disabled);
+    button.innerHTML = glyph(direction);
+    button.addEventListener("click", onStep);
+    return button;
+  }
+
+  // The single word-control source used by Arrow, Side and both halves of Double Side.
+  function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel }) {
+    let current = options.indexOf(value);
+    if (current < 0) current = 0;
+    const root = document.createElement("div");
+    root.className = "sc-word-control";
+    root.dataset.layout = layout;
+    root.dataset.arrowSide = arrowSide;
+    root.dataset.controlId = id;
+    root.dataset.value = options[current] || "";
+    root.setAttribute("role", "group");
+    root.setAttribute("aria-label", label);
+    if (disabled) root.setAttribute("aria-disabled", "true");
+    const face = document.createElement("span");
+    face.className = "sc-word-face";
+    face.setAttribute("aria-live", "polite");
+    face.setAttribute("aria-atomic", "true");
+    face.title = options[current] || "";
+    const measure = reserveLabel ? document.createElement("span") : null;
+    if (measure) { measure.className = "sc-word-measure"; measure.setAttribute("aria-hidden","true"); measure.textContent = reserveLabel; }
+    const render = (direction) => {
+      const previous = face.textContent;
+      face.replaceChildren();
+      const currentLabel = document.createElement("span");
+      currentLabel.textContent = options[current] || "";
+      face.append(currentLabel);
+      if (measure) face.append(measure);
+      face.title = options[current] || "";
+      root.dataset.value = options[current] || "";
+      face.dataset.motion = direction > 0 ? "next" : direction < 0 ? "previous" : "rest";
+      face.dataset.previousValue = previous;
+    };
+    const step = (direction) => {
+      if (disabled || !options.length) return;
+      const nextIndex = (current + direction + options.length) % options.length;
+      if (nextIndex === current) return;
+      current = nextIndex;
+      render(direction);
+      root.dispatchEvent(new CustomEvent("wordchange", { bubbles:true, detail:{ value:options[current], index:current } }));
+    };
+    const rail = (side, directions) => {
+      const section = document.createElement("span");
+      section.className = "sc-word-rail";
+      section.dataset.rail = side;
+      directions.forEach((direction) => {
+        const isPrevious = direction === "left" || direction === "up";
+        const button = makeArrowButton(direction, isPrevious ? "Previous option" : "Next option",
+          () => step(isPrevious ? -1 : 1), disabled, layout === "side" ? "sc-side-action" : "sc-value-arrow");
+        section.append(button);
+      });
+      return section;
+    };
+    render(0);
+    if (layout === "side") {
+      const sideRail = rail(arrowSide === "left" ? "start" : "end", ["up","down"]);
+      if (arrowSide === "left") root.append(sideRail, face);
+      else root.append(face, sideRail);
+    } else {
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(rail("start",["left"]));
+      root.append(face);
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(rail("end",["right"]));
+    }
+    root.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1); }
+    });
+    focusContract(root);
+    root.setValue = (nextValue) => {
+      const index = options.indexOf(nextValue);
+      if (index < 0) return false;
+      current = index; render(0); return true;
+    };
+    return root;
+  }
+
+  function doubleSideToggle({ id, left, right, variant = "v1", rightAppearance = "primary", disabled = false }) {
+    const root = document.createElement("div");
+    root.className = "sc-double-side-toggle";
+    root.dataset.variant = variant;
+    root.dataset.rightAppearance = rightAppearance;
+    root.dataset.controlId = id;
+    root.setAttribute("role","group");
+    root.setAttribute("aria-label","Double Side Toggle");
+    if (disabled) root.setAttribute("aria-disabled","true");
+    const leftSide = document.createElement("div");
+    leftSide.className = "sc-double-side";
+    const rightSide = document.createElement("div");
+    rightSide.className = "sc-double-side";
+    leftSide.append(createWordControl({ id:id+"-left", label:left.label || "Left value", options:left.options || DEFAULT_OPTIONS, value:left.value, layout:"side", arrowSide:"left", disabled:disabled || left.disabled }));
+    rightSide.append(createWordControl({ id:id+"-right", label:right.label || "Right value", options:right.options || DEFAULT_OPTIONS, value:right.value, layout:"side", arrowSide:"right", disabled:disabled || right.disabled }));
+    root.append(leftSide);
+    if (variant !== "v2") {
+      const divider = document.createElement("span");
+      divider.className = "sc-double-divider";
+      divider.setAttribute("aria-hidden","true");
+      root.append(divider);
+    }
+    root.append(rightSide);
+    focusContract(root);
+    return root;
+  }
+
+  function barToggle({ id, value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
+    let percent = Math.max(0,Math.min(100,Number(value)||0));
+    let count = barCount || 10;
+    let activeSize = size;
+    let repeatTimer = null;
+    let repeatActive = false;
+    let tooltipTimer = null;
+    const root = document.createElement("div");
+    root.className = "sc-bar-toggle";
+    root.dataset.controlId = id;
+    root.dataset.size = activeSize;
+    root.setAttribute("role","group");
+    root.setAttribute("aria-label","Bar Toggle");
+    const left = makeArrowButton("left","Decrease level",()=>{},disabled || percent <= 0,"sc-value-arrow");
+    const right = makeArrowButton("right","Increase level",()=>{},disabled || percent >= 100,"sc-value-arrow");
+    const bars = document.createElement("div");
+    bars.className = "sc-bar-track";
+    bars.setAttribute("role","meter");
+    bars.setAttribute("aria-label","Level");
+    bars.setAttribute("aria-valuemin","0");
+    bars.setAttribute("aria-valuemax","100");
+    const tooltip = document.createElement("span");
+    tooltip.className = "sc-bar-tooltip";
+    tooltip.setAttribute("aria-hidden","true");
+    const paint = () => {
+      const filled = Math.max(0,Math.min(count,Math.round(percent/100*count)));
+      bars.replaceChildren();
+      for(let index=0;index<count;index++){
+        const cell=document.createElement("span");
+        cell.className="sc-bar-cell";
+        cell.dataset.active=String(index<filled);
+        if(filled>0 && index===filled-1) { tooltip.textContent=Math.round(percent)+"%"; cell.append(tooltip); }
+        bars.append(cell);
+      }
+      if(filled===0){ tooltip.textContent=Math.round(percent)+"%"; tooltip.classList.add("is-empty"); bars.append(tooltip); }
+      else tooltip.classList.remove("is-empty");
+      bars.setAttribute("aria-valuenow",String(Math.round(percent)));
+      bars.dataset.barCount=String(count);
+      root.dataset.value=String(Math.round(percent));
+      left.disabled=disabled || percent<=0;
+      right.disabled=disabled || percent>=100;
+    };
+    const flashTooltip = () => {
+      bars.dataset.adjusting="true";
+      if(tooltipTimer!==null) window.clearTimeout(tooltipTimer);
+      tooltipTimer=window.setTimeout(()=>{delete bars.dataset.adjusting;tooltipTimer=null;},1400);
+      focus.pulse();
+    };
+    const stepSize = () => 100/count;
+    const step = (direction) => {
+      if(disabled) return;
+      const at=Math.round(percent/stepSize())*stepSize();
+      percent=Math.max(0,Math.min(100,at+direction*stepSize()));
+      paint(); flashTooltip();
+      root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
+    };
+    const stopRepeat=()=>{repeatActive=false;delete left.dataset.pressHolding;delete right.dataset.pressHolding;if(repeatTimer!==null)window.clearTimeout(repeatTimer);repeatTimer=null;};
+    const startRepeat=(direction,button)=>{stopRepeat();button.dataset.pressHolding="true";step(direction);repeatActive=true;repeatTimer=window.setTimeout(function repeat(){if(!repeatActive)return;step(direction);repeatTimer=window.setTimeout(repeat,repeatIntervalMs);},holdDelayMs);};
+    left.addEventListener("pointerdown",()=>startRepeat(-1,left));
+    right.addEventListener("pointerdown",()=>startRepeat(1,right));
+    [left,right].forEach((button)=>["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach((type)=>button.addEventListener(type,stopRepeat)));
+    left.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(-1);}});
+    right.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(1);}});
+    const focus=focusContract(root);
+    root.append(left,bars,right);
+    const measure=()=>{
+      if(barCount) return;
+      const metric=metrics[activeSize]||metrics.standard;
+      const computed=window.getComputedStyle(bars);
+      const padding=(parseFloat(computed.paddingLeft)||0)+(parseFloat(computed.paddingRight)||0);
+      const inner=Math.max(0,bars.clientWidth-padding);
+      const gap=parseFloat(computed.columnGap||computed.gap)||metric.gap;
+      count=Math.max(1,Math.min(40,Math.floor((inner+gap)/(metric.bar+gap))||1));
+      paint();
+    };
+    paint();
+    const sizeSelector=document.querySelector("#size-tier");
+    if(sizeSelector) sizeSelector.addEventListener("change",()=>{activeSize=sizeSelector.value;root.dataset.size=activeSize;measure();});
+    if(typeof ResizeObserver!=="undefined"){
+      const observer=new ResizeObserver(measure);
+      observer.observe(root);
+      observer.observe(bars);
+      root._observer=observer;
+    }
+    root.setValue=(next)=>{percent=Math.max(0,Math.min(100,Number(next)||0));paint();};
+    root.destroy=()=>{stopRepeat();if(tooltipTimer!==null)window.clearTimeout(tooltipTimer);if(root._observer)root._observer.disconnect();focus.clear();};
+    return root;
+  }
+
+  const host=document.querySelector("#direct-primitives");
+  if(!host || document.querySelector("[data-primitive-family='word-toggles']")) return;
+  const section=document.createElement("section");
+  section.className="sc-section sc-toggle-family";
+  section.dataset.primitiveFamily="word-toggles";
+  section.innerHTML='<div class="sc-section-head"><h2>06 / Word and value toggles</h2><p>VIEWTUBE VALUE-TOGGLE FAMILY</p></div><p class="sc-toggle-intro">Arrow, Side and Double Side Toggles share one word-control source. Bar Toggle uses the same Studio rails, focus contract and adaptive value-meter behavior.</p><div class="sc-toggle-grid" data-toggle-grid></div>';
+  const grid=section.querySelector("[data-toggle-grid]");
+  const add=(label,control,wide=false)=>{
+    const card=document.createElement("article");card.className="sc-toggle-card"+(wide?" sc-toggle-card-wide":"");
+    const heading=document.createElement("h3");heading.textContent=label;card.append(heading,control);grid.append(card);
+  };
+  add("Left Side Toggle",createWordControl({id:"left-side-toggle",label:"Choose value",layout:"side",arrowSide:"left"}));
+  add("Right Side Toggle",createWordControl({id:"right-side-toggle",label:"Choose value",layout:"side",arrowSide:"right"}));
+  add("Arrow Toggle",createWordControl({id:"arrow-toggle",label:"Choose value",layout:"arrow",arrowSide:"double"}));
+  add("Double Side Toggle",doubleSideToggle({id:"double-side-toggle",left:{value:"WORDS"},right:{value:"CHARACTERS"}}));
+  add("Bar Toggle",barToggle({id:"bar-toggle",value:62}),true);
+  const note=document.createElement("p");note.className="sc-toggle-footnote";
+  note.textContent="Each control inherits the global five-tier sizing and active palette pair. Double Side Toggle exposes independent left and right values.";
+  section.append(note);host.append(section);
+})();
