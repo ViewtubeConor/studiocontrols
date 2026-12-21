@@ -73,3 +73,31 @@ test("binary controls retain their complete visual styling in the shared stylesh
     "@keyframes sc-radio-build", "@media(prefers-reduced-motion:reduce)"
   ]) assert.ok(css.includes(selector), "missing binary-control styling: " + selector);
 });
+
+
+test("check and X marks fill more of the 44px control with visibly heavier strokes", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes("M5 22 L17 34 L39 8"), "check mark should use the enlarged drawing");
+  assert.ok(app.includes("M8 8 L36 36 M36 8 L8 36"), "X mark should use the enlarged drawing");
+  assert.match(css, /\.sc-binary-mark path\s*\{[^}]*stroke-width:6\.5/s);
+});
+
+test("radio selection uses three independent detailed rotating rings instead of a solid dot", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  for (const orbit of ["sc-binary-radio-orbit-one", "sc-binary-radio-orbit-two", "sc-binary-radio-orbit-three"]) {
+    assert.ok(app.includes(orbit), "missing radio orbit " + orbit);
+    assert.ok(css.includes("." + orbit), "missing orbit animation rule " + orbit);
+  }
+  assert.match(css, /@keyframes sc-radio-orbit-one/);
+  assert.match(css, /@keyframes sc-radio-orbit-two/);
+  assert.match(css, /@keyframes sc-radio-orbit-three/);
+  assert.doesNotMatch(app, /sc-binary-radio-solid/);
+});
+
+test("bar tooltip is enlarged by thirty percent and side-toggle face padding is halved", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-bar-tooltip\s*\{[^}]*width:62\.4px;[^}]*height:26px;[^}]*font:1000 18\.2px\/26px/s);
+  assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*padding:0 calc\(var\(--sc-height\)\*\.06\)/s);
+});
