@@ -308,3 +308,22 @@ test("two-line button text is constrained to the control height and cannot overl
   assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.28\)/s);
   assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*line-height:1/s);
 });
+
+
+test("floating label transitions share the global focus timing and animate every raised-state property", async () => {
+  const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
+  assert.ok(tokens.includes("--sc-focus-fade: 500ms"), "shared label timing must use the global focus duration");
+  assert.match(css, /\.sc-floating-field\.vt-studio-floating-field\s*>\s*\.vt-studio-floating-field-label\s*\{[^}]*transition:[^}]*top[^}]*left[^}]*padding[^}]*background-color[^}]*color[^}]*font-size[^}]*transform/s);
+  assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:focus\s*\+\s*\.vt-studio-floating-field-label/);
+  assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:not\(:placeholder-shown\)\s*\+\s*\.vt-studio-floating-field-label/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:reduce\)\s*\{[^}]*transition:none!important/s);
+});
+
+test("fixed labels remain static and do not inherit floating-label animation", async () => {
+  const css = await read("../studio-controls.css");
+  const fixed = css.match(/\.sc-fixed-label-field\.vt-studio-fixed-label-field\s*>\s*\.vt-studio-fixed-field-label\s*\{[^}]*\}/s)?.[0] || "";
+  assert.ok(fixed, "fixed label styling must remain explicit");
+  assert.doesNotMatch(fixed, /transition:/);
+  assert.doesNotMatch(css, /\.sc-fixed-label-field[^}]*\.vt-studio-fixed-field-label[^}]*transition:/s);
+});

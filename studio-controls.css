@@ -962,6 +962,14 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   pointer-events:none;
   transform:translateY(-50%);
   transform-origin:left center;
+  transition:
+    top var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    left var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    padding var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    background-color var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    color var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    font-size var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
+    transform var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1);
 }
 .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
 .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
