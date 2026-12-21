@@ -1681,3 +1681,24 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 .sc-input-shell.sc-split-control .vt-studio-floating-field-label { z-index:5; }
 .sc-input-shell.sc-split-control .vt-studio-fixed-field-label { z-index:5; }
+
+
+/* Text-input split rails explicitly inherit the shared split-button corner geometry. */
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] {
+  position:relative;
+  inset:auto;
+  z-index:4;
+  grid-column:1;
+  grid-row:1;
+  height:100%;
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] {
+  position:relative;
+  inset:auto;
+  z-index:4;
+  grid-column:-2 / -1;
+  grid-row:1;
+  height:100%;
+  border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
+}
