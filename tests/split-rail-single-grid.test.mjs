@@ -43,7 +43,7 @@ test("all split rail icons, including menu and disclosure chevrons, share one si
   assert.match(icon, /height:\s*min\(var\(--sc-font-size\),90%\)/);
   assert.match(icon, /stroke-width:\s*var\(--sc-icon-stroke\)/);
   const chevron = rule('.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg');
-  assert.doesNotMatch(chevron, /width:|height:/);
+  assert.doesNotMatch(chevron, /(?:^|[;\s])(?:width|height)\s*:/);
   assert.match(chevron, /stroke-width:\s*var\(--sc-icon-stroke\)/);
   assert.match(css, /\.sc-dropdown\[data-open="true"\].*\.sc-chevron/);
   assert.match(css, /\.sc-collapsing\[open\].*\.sc-chevron/);
