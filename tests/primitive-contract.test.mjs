@@ -116,3 +116,26 @@ test("research document records source paths, versions and unresolved discrepanc
   assert.ok(doc.includes("--pair-a"));
   assert.ok(doc.includes("--pair-b"));
 });
+
+test("split-left button, dropdown trigger, collapsing header and input share one canonical split geometry", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  for (const primitive of ["StudioSplitButton", "StudioDropdown", "StudioCollapsingTopSplitModule", "StudioTextInput"]) {
+    const start = app.indexOf("export const " + primitive);
+    assert.notEqual(start, -1, "missing " + primitive);
+    const next = app.indexOf("\nexport const ", start + 1);
+    const section = app.slice(start, next === -1 ? undefined : next);
+    if (primitive === "StudioTextInput") {
+      assert.match(section, /inputField/, "text input must render through the shared split field");
+    } else {
+      assert.match(section, /sc-split-shell/, primitive + " must use the shared split shell");
+      assert.match(section, /data-geometry="shared-split"/, primitive + " must declare shared geometry");
+    }
+  }
+  assert.match(app, /class="sc-control sc-split-shell sc-input-shell" data-geometry="shared-split"/);
+  assert.match(css, /\.sc-split-shell\s*\{/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.sc-split-shell\s+\.sc-rail\[data-rail="start"\]/);
+  assert.match(css, /\.sc-split-shell\s+\.sc-rail\[data-rail="end"\]/);
+  assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
+});
