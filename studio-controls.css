@@ -327,14 +327,21 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   grid-column:1;
   grid-row:1;
   border-right:var(--sc-stroke) solid var(--sc-border);
-  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
 }
 .sc-split-shell > .sc-rail[data-rail="end"] {
   grid-column:-2 / -1;
   grid-row:1;
   border-left:var(--sc-stroke) solid var(--sc-border);
+}
+/* One radius rule for every split icon/button section. */
+.sc-split-rail[data-rail="start"] {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-split-rail[data-rail="end"] {
   border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
 }
+.sc-double-side .sc-split-rail { border-radius:0; }
+
 .sc-split-shell > .sc-rail > svg {
   display:block;
   width:var(--sc-font-size);
@@ -1075,8 +1082,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-control[data-layout="side"] .sc-word-face { display:grid; place-items:center; align-content:center; justify-content:center; color:color-mix(in srgb,#fff 50%,var(--sc-primary)); -webkit-text-fill-color:color-mix(in srgb,#fff 50%,var(--sc-primary)); }
 .sc-word-measure { position:absolute; visibility:hidden; pointer-events:none; }
 .sc-word-rail { position:relative; z-index:1; display:flex; flex-direction:column; align-items:stretch; justify-content:stretch; width:var(--sc-height); min-width:var(--sc-height); max-width:var(--sc-height); height:100%; min-height:0; background:var(--sc-secondary); color:#000; }
-.sc-word-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid #000; border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke)); }
-.sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid #000; border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0; }
+.sc-word-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid #000; }
+.sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid #000; }
 .sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:#000; cursor:pointer; }
 .sc-value-arrow svg { display:block; width:82%; height:82%; stroke:currentColor; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-side-action svg { display:block; width:41%; height:41%; stroke:currentColor; stroke-width:5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
