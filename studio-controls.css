@@ -605,3 +605,5 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell[data-input-split="left"] .sc-input { text-align:left; }
 .sc-module-head { list-style:none; cursor:default; }
 .sc-module-head::-webkit-details-marker { display:none; }
+
+.sc-module-head::marker { content:""; }
