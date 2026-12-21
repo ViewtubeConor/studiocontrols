@@ -132,7 +132,7 @@ test("split-left button, dropdown trigger, collapsing header and input share one
       assert.match(section, /data-geometry="shared-split"/, primitive + " must declare shared geometry");
     }
   }
-  assert.match(app, /class="sc-control sc-split-shell sc-input-shell" data-geometry="shared-split"/);
+  assert.match(app, /class="[^"]*sc-split-shell[^"]*sc-input-shell" data-geometry="shared-split"/);
   assert.match(css, /\.sc-split-shell\s*\{/);
   assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]/);
@@ -144,7 +144,7 @@ test("split controls share the same current-main split shell and library icons",
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
-  assert.ok(app.includes('data-end-rail="true"'));
+  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.ok(app.includes('data-library-icon="${kind}"'));
   assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
@@ -154,8 +154,8 @@ test("split controls share the same current-main split shell and library icons",
 test("split controls share the same current-main split shell and library icons", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-input-shell sc-split-control"]) assert.ok(app.includes(token), token);
-  assert.ok(app.includes('data-end-rail="true"'));
+  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
+  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.ok(app.includes('data-library-icon="${kind}"'));
   assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
@@ -188,4 +188,12 @@ test("split text stays centered independently of rail columns and module seams a
   assert.match(css, /\.sc-collapsing > \.sc-module-head\.sc-split-control::after\s*\{ height:var\(--sc-stroke\); \}/);
   assert.match(css, /border-radius:var\(--sc-radius\);\s*background:color-mix\(in srgb,var\(--sc-primary\) 50%,white\)/);
   assert.match(css, /background:color-mix\(in srgb,var\(--sc-secondary\) 50%,white\)/);
+});
+
+
+test("split text input focus outline surrounds the outer shell, not the inner editable field", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?\{[^}]*outline:\s*0(?:;|\s)/);
+  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[^}]*outline-offset:\s*calc\(/);
 });
