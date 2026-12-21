@@ -424,3 +424,20 @@ test("text-input icon sections import the split-button rounded corner geometry",
   assert.ok(startRail[1].includes("border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke))"));
   assert.ok(endRail[1].includes("border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0"));
 });
+
+
+test("split controls use the canonical inner-height square rail geometry", async () => {
+  const tokens = await read("../tokens.css");
+  const css = await read("../studio-controls.css");
+  assert.match(tokens, /--sc-inner-height:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
+  for (const selector of [
+    /\.sc-split-shell\[data-split="left"\][\s\S]*?grid-template-columns:var\(--sc-inner-height\) minmax\(0,1fr\)/,
+    /\.sc-split-shell\[data-split="right"\][\s\S]*?grid-template-columns:minmax\(0,1fr\) var\(--sc-inner-height\)/,
+    /\.sc-split-shell\[data-split="double"\][\s\S]*?grid-template-columns:var\(--sc-inner-height\) minmax\(0,1fr\) var\(--sc-inner-height\)/,
+    /\.sc-split-shell\s*>\s*\.sc-rail[\s\S]*?width:var\(--sc-inner-height\)[\s\S]*?height:100%/,
+    /\.sc-module-head\.sc-split-shell[\s\S]*?height:var\(--sc-inner-height\)[\s\S]*?min-height:var\(--sc-inner-height\)[\s\S]*?max-height:var\(--sc-inner-height\)/,
+    /\.sc-collapsing:not\(\[open\]\)\s*>\s*\.sc-module-head[\s\S]*?border-bottom:0/,
+    /\.sc-collapsing\[open\]\s*>\s*\.sc-module-head[\s\S]*?border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/,
+    /\.sc-module:not\(\.sc-collapsing\)\s*>\s*\.sc-module-head[\s\S]*?border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/
+  ]) assert.match(css, selector);
+});
