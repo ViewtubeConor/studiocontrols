@@ -1646,7 +1646,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-legend-multi:not([data-open="true"]) .sc-legend-menu { display:none; }
 .sc-legend-options { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); min-width:0; }
 .sc-legend-option { justify-content:center; gap:8px; text-align:center; }
-.sc-legend-option[aria-selected="true"] { background:var(--sc-secondary); }
 .sc-legend-option:focus,.sc-legend-option:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; }
 .sc-legend-option-text { min-width:0; overflow-wrap:anywhere; text-align:center; }
 .sc-legend-checkbox {
