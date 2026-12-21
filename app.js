@@ -85,7 +85,7 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"
         <button class="sc-control sc-dropdown-trigger sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
           <span class="sc-dropdown-label sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
           <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
-          <span class="sc-dropdown-chevron-inline sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
+          <span class="sc-dropdown-chevron-inline" data-chevron-rail="true" aria-hidden="true">${icon("chevron")}</span>
         </button>
       </div>
       <div class="sc-menu sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
