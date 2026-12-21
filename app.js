@@ -45,15 +45,11 @@ export const StudioTextInput = (id) => `
 
 export const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
-  const right = rail("chevron", "end", 'data-chevron-rail="true"');
-  const option = (value, label, selected) => {
-    const optionLeft = split === "left" || split === "double" ? rail("settings2", "start") : "";
-    const optionRight = split === "right" || split === "double" ? rail("chevron", "end") : "";
-    return `<button class="sc-option ${split !== "none" ? "sc-option-split" : ""}" type="button" role="option" aria-selected="${selected}" data-value="${value}" data-menu-split="${split}">${optionLeft}<span class="sc-option-label">${label}</span>${optionRight}</button>`;
-  };
+  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
+  const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label">${label}</span></button>`;
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard" data-split="${split}">
-      <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+      <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
         ${left}${splitLabel("RECENTLY MODIFIED", 'data-vt-studio-dropdown-value')}${right}
       </button>
       <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items" data-menu-split="${split}">
@@ -80,10 +76,10 @@ export const StudioTopSplitModule = (split) => {
 
 export const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
-  const right = rail("chevron", "end", 'data-chevron-rail="true"');
+  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel("COLLAPSING MODULE")}${right}</summary>
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel("COLLAPSING MODULE")}${right}</summary>
       <div class="sc-module-body">Native details/summary disclosure. Keyboard activation, open state and body visibility are provided by the browser.</div>
     </details>`;
 };

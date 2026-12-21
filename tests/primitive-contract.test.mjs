@@ -168,3 +168,21 @@ test("the split-left button, dropdown and collapsing header share the library Se
   assert.ok(app.includes('rail("chevron", "end"'));
   assert.ok(app.includes('rail("settings2", "start")'));
 });
+
+
+test("dropdown disclosure rails only appear for right and double splits; option rows never contain rails or chevrons", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /const right = split === "right" \|\| split === "double"/);
+  assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
+  assert.doesNotMatch(app, /optionLeft|optionRight/);
+  assert.match(css, /\.sc-option > \.sc-rail \{ display:none!important; \}/);
+});
+test("split text stays centered independently of rail columns and module seams are differentiated", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-split-control > \.sc-face\s*\{[^}]*position:absolute; inset:0/s);
+  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:calc\(var\(--sc-stroke\)\*3\)/s);
+  assert.match(css, /\.sc-collapsing > \.sc-module-head\.sc-split-control::after\s*\{ height:var\(--sc-stroke\); \}/);
+  assert.match(css, /border-radius:var\(--sc-radius\);\s*background:color-mix\(in srgb,var\(--sc-primary\) 50%,white\)/);
+  assert.match(css, /background:color-mix\(in srgb,var\(--sc-secondary\) 50%,white\)/);
+});
