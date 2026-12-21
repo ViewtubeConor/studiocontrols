@@ -593,7 +593,9 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
   assert.match(css, /\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-legend-trigger"'), "Legend trigger inherits the global control height");
   assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox\s*\{[^}]*background:var\(--sc-primary\)/s);
-  assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-legend-clear\s*\{[^}]*min-height:var\(--sc-height\)/s);
+  assert.match(css, /\.sc-legend-clear:disabled\s*\{[^}]*opacity:\.45/s);
+  assert.ok(app.includes('class="sc-control sc-button sc-legend-clear"'), "Clear All inherits the shared button primitive");
   assert.match(css, /\.sc-legend-count-badge\s*\{[^}]*background:#000/s);
 });
 
