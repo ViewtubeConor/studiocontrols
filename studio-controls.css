@@ -1812,7 +1812,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-binary-radio-motion[data-motion="orbit"] .sc-binary-radio-ring { stroke-width:3.5; }
 .sc-binary-radio-motion[data-motion="spiral"] .sc-binary-radio-spiral { stroke-width:3.5; }
 .sc-binary-radio-rings,.sc-binary-radio-spirals { pointer-events:none; }
-.sc-binary-mark { display:block; width:96%; height:96%; overflow:visible; pointer-events:none; }
+.sc-binary-mark { display:block; width:96%; height:96%; overflow:visible; pointer-events:none; }\n.sc-binary-choice.is-x-checkbox .sc-binary-mark { width:96%; height:96%; }\n.sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:8; }
 .sc-binary-mark path {
   fill:none;
   stroke:var(--sc-binary-indicator,var(--pair-b,#ff7f6b));
