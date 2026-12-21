@@ -617,7 +617,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell.sc-split-control .sc-floating-label { left:10px; text-align:left; }
 .sc-input-shell.sc-split-control .sc-fixed-label { left:10px; }
 
-.sc-chevron { transition:rotate 450ms ease; }
 @keyframes sc-chevron-drop-rise {
   0% { translate:0 0; }
   35% { translate:0 calc(var(--sc-height)*.3409); }
