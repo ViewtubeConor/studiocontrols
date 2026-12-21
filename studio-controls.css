@@ -1362,8 +1362,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-self:stretch;
   height:100%;
 }
-.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke)); }
-.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0; }
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }
 
 
 /* Text-input icon sections use the exact same inner corner radii as split buttons. */
@@ -1557,7 +1557,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   background:var(--sc-secondary)!important;
   color:#000;
 }
-
 
 /* Binary Controls — 44px source-confirmed switch and choice specimens. */
 .sc-binary-group { padding-top:18px; }
