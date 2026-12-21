@@ -400,7 +400,7 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
   assert.match(css, /data-focus-mode="glow"/);
   assert.match(css, /data-focus-mode="both"/);
   assert.match(css, /box-shadow:[^}]*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
-  assert.match(css, /box-shadow:[^}]*color-mix\(in srgb,var\(--sc-secondary\)/s);
+  assert.match(css, /--sc-focus-halo:[^}]*color-mix\(in srgb,var\(--sc-secondary\)/s);
 });
 
 test("focus glow stays outside the perimeter and never paints inside the control", async () => {
