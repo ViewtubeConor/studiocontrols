@@ -369,3 +369,12 @@ test("two-line button text uses matching typography and symmetric vertical spaci
     assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
   }
 });
+
+
+test("text input examples use Studio UI and label variants stay on unsplit fields", async () => {
+  const app = await read("../app.js");
+  assert.ok(app.includes('variant === "simple" ? "STUDIO UI" : ""'));
+  assert.ok(app.includes('>STUDIO UI</span>'));
+  assert.ok(app.includes('inputField(`${id}-${variant}`, variant, "none")'));
+  assert.ok(!app.includes('inputField(`${id}-${variant}`, variant, "double")'));
+});
