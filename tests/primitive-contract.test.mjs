@@ -140,7 +140,8 @@ test("split text inputs share the shell while preserving left-aligned field text
 
 test("rail icons use ViewTube library Lucide glyphs, not emoji placeholders", async () => {
   const app = await read("../app.js");
-  for (const kind of ["plus", "search", "settings2", "chevron"]) assert.ok(app.includes('data-library-icon="' + kind + '"'));
+  for (const kind of ["plus", "search", "settings2", "chevron"]) assert.ok(app.includes(kind + ": '<"));
+  assert.ok(app.includes('data-library-icon="${kind}"'));
   assert.doesNotMatch(app, /[\u{1F300}-\u{1FAFF}]/u);
   assert.ok(app.includes('stroke-linecap="round"'));
 });
