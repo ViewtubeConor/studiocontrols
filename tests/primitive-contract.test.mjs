@@ -17,12 +17,26 @@ test("five global size tiers match the upstream token contract", async () => {
     assert.ok(new RegExp(`--sc-${tier}-stroke:\\s*${stroke}px`).test(css), `stroke mismatch: ${tier}`);
     assert.ok(new RegExp(`--sc-${tier}-radius:\\s*${radius}px`).test(css), `radius mismatch: ${tier}`);
     assert.ok(new RegExp(`--sc-${tier}-font:\\s*${font}px`).test(css), `font mismatch: ${tier}`);
-    assert.ok(css.includes(`--sc-${tier}-focus:${focus}px`), `focus mismatch: ${tier}`);
+    assert.ok(css.includes(`--sc-${tier}-focus: ${focus}px`) || css.includes(`--sc-${tier}-focus:${focus}px`), `focus mismatch: ${tier}`);
   }
   assert.ok(css.includes("--sc-primary: var(--pair-a"));
   assert.ok(css.includes("--sc-secondary: var(--pair-b"));
   assert.ok(css.includes("--sc-focus-ratio: .65"));
   assert.ok(css.includes("--sc-focus-fade: 500ms"));
+});
+
+test("the active palette pair is selected from the twelve-stop ViewTube spectrum", async () => {
+  const app = await read("../app.js");
+  const html = await read("../index.html");
+  const tokens = await read("../tokens.css");
+  assert.ok(app.includes("const PALETTE"));
+  assert.ok(app.includes('setProperty("--pair-a"'));
+  assert.ok(app.includes('setProperty("--pair-b"'));
+  assert.ok(html.includes('id="pair-a"'));
+  assert.ok(html.includes('id="pair-b"'));
+  for (const color of ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"]) assert.ok(html.includes(color), `missing palette stop ${color}`);
+  assert.ok(tokens.includes("--sc-primary: var(--pair-a"));
+  assert.ok(tokens.includes("--sc-secondary: var(--pair-b"));
 });
 
 test("only the five named direct primitive designs are implemented", async () => {
