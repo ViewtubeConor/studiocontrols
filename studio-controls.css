@@ -1332,48 +1332,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-focus-setting input:focus-visible + .sc-focus-switch { outline:2px solid var(--sc-secondary); outline-offset:2px; }
 .sc-focus-state { min-width:23px; }
 
-/* Secondary blurred focus mode — opt-in and global across direct specimens. */
-:root[data-focus-mode="glow"] .sc-control,
-:root[data-focus-mode="glow"] .sc-word-control,
-:root[data-focus-mode="glow"] .sc-double-side-toggle,
-:root[data-focus-mode="glow"] .sc-bar-toggle,
-:root[data-focus-mode="glow"] .sc-option {
-  transition:filter var(--sc-focus-fade) ease-out;
-}
-:root[data-focus-mode="glow"] .sc-control:focus-visible,
-:root[data-focus-mode="glow"] .sc-control:focus-within,
-:root[data-focus-mode="glow"] .sc-word-control:focus-within:not(.sc-word-control-nested),
-:root[data-focus-mode="glow"] .sc-bar-toggle:focus-within,
-:root[data-focus-mode="glow"] .sc-double-side-toggle:has(:focus-within),
-:root[data-focus-mode="glow"] .sc-option:focus-visible {
-  outline:0!important;
-  outline-offset:0!important;
-  filter:
-    drop-shadow(0 0 3px color-mix(in srgb,var(--sc-secondary) 78%,transparent))
-    drop-shadow(0 0 calc(var(--sc-height)*.20) color-mix(in srgb,var(--sc-secondary) 48%,transparent))
-    drop-shadow(0 0 calc(var(--sc-height)*.42) color-mix(in srgb,var(--sc-secondary) 24%,transparent));
-  z-index:3;
-}
-:root[data-focus-mode="glow"] .sc-input:focus,
-:root[data-focus-mode="glow"] .sc-input:focus-visible {
-  outline:0!important;
-  background:#fff!important;
-  box-shadow:
-    inset 0 0 0 var(--sc-stroke) var(--sc-primary),
-    0 0 3px calc(var(--sc-stroke)*.75) color-mix(in srgb,var(--sc-secondary) 78%,transparent),
-    0 0 calc(var(--sc-height)*.20) calc(var(--sc-stroke)*1.1) color-mix(in srgb,var(--sc-secondary) 48%,transparent),
-    0 0 calc(var(--sc-height)*.42) calc(var(--sc-stroke)*.25) color-mix(in srgb,var(--sc-secondary) 24%,transparent)!important;
-  transition:box-shadow var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out;
-}
-:root[data-focus-mode="glow"] .sc-input-shell.sc-split-control:focus-within {
-  outline:0!important;
-  filter:
-    drop-shadow(0 0 3px color-mix(in srgb,var(--sc-secondary) 78%,transparent))
-    drop-shadow(0 0 calc(var(--sc-height)*.20) color-mix(in srgb,var(--sc-secondary) 48%,transparent))
-    drop-shadow(0 0 calc(var(--sc-height)*.42) color-mix(in srgb,var(--sc-secondary) 24%,transparent));
-}
-
-
 /* Text-input split rails stay in their grid tracks above the editable face. */
 .sc-input-shell.sc-split-control > .sc-split-rail {
   position:relative;
