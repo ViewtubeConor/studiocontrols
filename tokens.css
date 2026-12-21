@@ -13,7 +13,8 @@
   --sc-line: 1;
   --sc-gap: 0px;
   --sc-space: 4px;
-  --sc-inner-height: calc(var(--sc-height) - (var(--sc-stroke) * 2));
+  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
+  --sc-inner-height: var(--sc-rail-size);
   --sc-focus-ratio: .65;
   --sc-focus-offset: 0px;
   --sc-focus-fade: 500ms;
