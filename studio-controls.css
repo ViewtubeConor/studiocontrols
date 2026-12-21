@@ -297,9 +297,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   box-shadow:none;
 }
 .sc-split-shell[data-split="none"] { grid-template-columns:minmax(0,1fr); }
-.sc-split-shell[data-split="left"] { grid-template-columns:var(--sc-height) minmax(0,1fr); }
-.sc-split-shell[data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
-.sc-split-shell[data-split="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
+.sc-split-shell[data-split="left"] { grid-template-columns:var(--sc-rail-size) minmax(0,1fr); }
+.sc-split-shell[data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-rail-size); }
+.sc-split-shell[data-split="double"] { grid-template-columns:var(--sc-rail-size) minmax(0,1fr) var(--sc-rail-size); }
 .sc-split-shell > .sc-rail {
   position:relative;
   z-index:2;
@@ -308,9 +308,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-self:stretch;
   box-sizing:border-box;
   flex:0 0 auto;
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
   height:100%;
   min-height:0;
   margin:0;
@@ -344,8 +344,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 .sc-split-shell > .sc-rail > svg {
   display:block;
-  width:var(--sc-font-size);
-  height:var(--sc-font-size);
+  width:calc(var(--sc-rail-size)*.65);
+  height:calc(var(--sc-rail-size)*.65);
   min-width:0;
   min-height:0;
   margin:0;
@@ -617,32 +617,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 .sc-module-head::marker { content:""; }
 
-/* Canonical shared split geometry, aligned to the ViewTube split foundation. */
-.sc-split-control {
-  position:relative; display:grid; align-items:stretch; gap:0; box-sizing:border-box;
-  width:100%; min-width:0; height:var(--sc-height); min-height:var(--sc-height);
-  max-height:var(--sc-height); margin:0; padding:0; overflow:hidden;
-  border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius);
-  background:var(--sc-primary); color:#000; box-shadow:none;
-}
-.sc-split-control[data-split="none"] { grid-template-columns:minmax(0,1fr); }
-.sc-split-control[data-split="none"][data-end-rail="true"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
-.sc-split-control[data-split="left"] { grid-template-columns:var(--sc-height) minmax(0,1fr); }
-.sc-split-control[data-split="left"][data-end-rail="true"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
-.sc-split-control[data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
-.sc-split-control[data-split="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
-.sc-split-control > .sc-rail {
-  position:relative; z-index:1; display:grid; place-items:center; box-sizing:border-box;
-  width:var(--sc-height); min-width:var(--sc-height); max-width:var(--sc-height);
-  height:100%; min-height:0; margin:0; padding:0; border:0; border-radius:0;
-  background:var(--sc-secondary); color:#000; box-shadow:none;
-}
-.sc-split-control > .sc-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid var(--sc-border); }
-.sc-split-control > .sc-rail[data-rail="end"] { grid-column:-2 / -1; border-left:var(--sc-stroke) solid var(--sc-border); }
-.sc-split-control[data-split="left"] > .sc-face,
-.sc-split-control[data-split="double"] > .sc-face { grid-column:2; }
-.sc-split-control[data-split="none"] > .sc-face,
-.sc-split-control[data-split="right"] > .sc-face { grid-column:1; }
 .sc-split-control > .sc-face {
   position:relative; z-index:0; display:flex; align-items:center; justify-content:center;
   box-sizing:border-box; width:100%; min-width:0; min-height:0; height:100%;
@@ -756,19 +730,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-collapsing[open] .sc-chevron { animation:none!important; }
 }
 
-
-/* Regression correction: split rails are visual overlays, never text-layout columns. */
-.sc-split-control { position:relative; display:flex; align-items:stretch; }
-.sc-split-control > .sc-face {
-  position:absolute; inset:0; z-index:0; display:flex; align-items:center; justify-content:center;
-  width:100%; height:100%; padding:0 10px; text-align:center; transform:none;
-}
-.sc-split-control > .sc-rail { position:absolute; top:0; bottom:0; z-index:2; }
-.sc-split-control > .sc-rail[data-rail="start"] { left:0; }
-.sc-split-control > .sc-rail[data-rail="end"] { right:0; }
-.sc-split-control[data-split="none"] > .sc-rail,
-.sc-split-control[data-split="left"] > .sc-rail[data-rail="end"],
-.sc-split-control[data-split="right"] > .sc-rail[data-rail="start"] { display:none; }
 
 /* Collapsing headers use exactly one shared seam when open; top modules retain a 3x seam. */
 .sc-module-head.sc-split-control { border-bottom:0; }
@@ -1377,36 +1338,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 /* Unified inner-box geometry: outer controls remain tier-height; split rails
    occupy the square inner box after subtracting both perimeter strokes. */
-.sc-control,
-.sc-split-shell,
-.sc-split-control {
-  box-sizing:border-box;
-  height:var(--sc-height);
-  min-height:var(--sc-height);
-  max-height:var(--sc-height);
-}
-.sc-split-shell[data-split="left"],
-.sc-split-control[data-split="left"] {
-  grid-template-columns:var(--sc-rail-size) minmax(0,1fr);
-}
-.sc-split-shell[data-split="right"],
-.sc-split-control[data-split="right"] {
-  grid-template-columns:minmax(0,1fr) var(--sc-rail-size);
-}
-.sc-split-shell[data-split="double"],
-.sc-split-control[data-split="double"] {
-  grid-template-columns:var(--sc-rail-size) minmax(0,1fr) var(--sc-rail-size);
-}
-.sc-split-shell[data-split="none"][data-end-rail="true"],
-.sc-split-control[data-split="none"][data-end-rail="true"] {
-  grid-template-columns:minmax(0,1fr) var(--sc-rail-size);
-}
-.sc-split-shell[data-split="left"][data-end-rail="true"],
-.sc-split-control[data-split="left"][data-end-rail="true"] {
-  grid-template-columns:var(--sc-rail-size) minmax(0,1fr) var(--sc-rail-size);
-}
-.sc-split-shell > .sc-rail,
-.sc-split-control > .sc-rail,
 .sc-option-split > .sc-rail,
 .sc-option > .sc-rail,
 .sc-word-rail,
@@ -1760,9 +1691,3 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* Split rails are square inside the outer perimeter; the glyph is optically
-   sized from that inner square rather than from the larger text-size token. */
-.sc-rail .sc-icon {
-  width:calc(var(--sc-rail-size)*.65);
-  height:calc(var(--sc-rail-size)*.65);
-}
