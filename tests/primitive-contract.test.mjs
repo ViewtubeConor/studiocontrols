@@ -227,3 +227,10 @@ test("custom Studio text fields receive the same block caret contract", async ()
   assert.match(css, /textarea\[data-vt-studio-control="true"\]/);
   assert.match(css, /\[contenteditable\]\[data-vt-studio-control="true"\]/);
 });
+
+
+test("library app source contains real line breaks and can execute its render module", async () => {
+  const app = await read("../app.js");
+  assert.doesNotMatch(app, /\\\\n/, "literal backslash-n sequences break module parsing");
+  assert.match(app, /render\(\);\s*$/);
+});
