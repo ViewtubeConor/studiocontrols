@@ -654,11 +654,16 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button.sc-split-control { font-size:var(--sc-font-size); }
 .sc-dropdown-trigger.sc-split-control { cursor:pointer; text-align:center; }
 .sc-module-head.sc-split-control {
-  flex:0 0 auto; height:calc(var(--sc-height) - var(--sc-stroke));
-  min-height:calc(var(--sc-height) - var(--sc-stroke));
-  max-height:calc(var(--sc-height) - var(--sc-stroke));
-  border:0; border-bottom:var(--sc-stroke) solid var(--sc-border);
-  border-radius:0; overflow:hidden; background:var(--sc-primary);
+  box-sizing:border-box;
+  flex:0 0 var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  border:0;
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  overflow:hidden;
+  background:var(--sc-primary);
 }
 .sc-module[data-tone="accent"] .sc-module-head { background:var(--sc-accent-tone); }
 .sc-module-head.sc-split-control > .sc-face { background:var(--sc-primary); }
@@ -666,8 +671,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-collapsing > .sc-module-head.sc-split-control { cursor:pointer; user-select:none; list-style:none; }
 .sc-collapsing > .sc-module-head.sc-split-control::-webkit-details-marker { display:none; }
 .sc-collapsing > .sc-module-head.sc-split-control::marker { content:""; }
+/* Closed disclosure uses the module frame's bottom perimeter.
+   Open disclosure keeps the separator on the fixed-height header edge. */
 .sc-collapsing:not([open]) > .sc-module-head.sc-split-control { border-bottom:0; }
-.sc-collapsing:not([open]) > .sc-module-head.sc-split-control::after { display:none; }
+.sc-module-body { border-top:0; }
 .sc-module-head.sc-split-control > .sc-rail[data-rail="end"] { border-left:var(--sc-stroke) solid var(--sc-border); }
 
 /* Editable field face keeps the shared rails but retains field fill and left text. */
