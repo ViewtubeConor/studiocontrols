@@ -572,3 +572,44 @@ test("double-side toggle focus is owned by the outer frame, never the central di
   assert.match(css, /\.sc-double-side-toggle:has\(\[data-vt-interaction-focus="true"\]\)[\s\S]*?outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
   assert.match(css, /\.sc-double-divider\s*\{[^}]*background:#000/s);
 });
+
+
+test("labeled double side toggle is included in word controls with the ViewTube centre label and independent sides", async () => {
+  const script = await read("../word-toggles.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(script.includes("function labeledDoubleSideToggle"));
+  assert.ok(script.includes('centerLabel = "SORT BY:"'));
+  assert.ok(script.includes('centerSecondaryLabel = ":VIDEOS"'));
+  assert.ok(script.includes('add("Labeled Double Side Toggle"'));
+  assert.ok(script.includes('layout:"side",arrowSide:"left"'));
+  assert.ok(script.includes('layout:"side",arrowSide:"right"'));
+  assert.match(css, /\.sc-labeled-double-side-toggle\s*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-labeled-double-side-toggle__label-line\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
+  assert.match(css, /\.sc-labeled-double-side-toggle \.sc-word-control[^}]*outline:none!important/s);
+});
+
+test("Legend Multi Dropdown is included in dropdown menus with checkbox selection, selected count, and Clear All", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  for (const marker of ["StudioLegendMultiDropdown", "data-legend-trigger", "data-legend-option", "data-legend-clear", 'aria-multiselectable="true"', "data-legend-label", "data-legend-count"]) {
+    assert.ok(app.includes(marker), "missing Legend Multi behavior " + marker);
+  }
+  assert.ok(app.includes("updateLegendDropdown"));
+  assert.ok(app.includes("closeLegendDropdown"));
+  assert.match(css, /\.sc-legend-trigger\s*\{[^}]*height:var\(--sc-height\)/s);
+  assert.match(css, /\.sc-legend-option\[data-selected="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-legend-count-badge\s*\{[^}]*background:#000/s);
+});
+
+test("Legend Multi Dropdown shows the 44px standard specimen and two fixed 28px compact specimens", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('data-fixed-size="standard"'));
+  assert.ok(app.includes('data-fixed-size="compact"'));
+  assert.ok(app.includes('class="sc-legend-examples"'));
+  assert.ok(app.includes('class="sc-legend-specimen sc-legend-specimen-standard"'));
+  assert.ok(app.includes('class="sc-legend-specimen sc-legend-specimen-compact"'));
+  assert.match(css, /\.sc-legend-multi\[data-size="compact"\]\s*\{[^}]*--sc-height:var\(--sc-compact-height\)/s);
+  assert.match(css, /@media\s*\(max-width:700px\)\s*\{[^}]*\.sc-legend-examples[^}]*grid-template-columns:1fr/s);
+});
