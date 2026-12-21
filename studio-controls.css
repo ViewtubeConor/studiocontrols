@@ -1262,3 +1262,40 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   line-height:1;
   transform:none;
 }
+
+
+/* Module header height is the global tier height in every disclosure state.
+   The module frame owns the closed bottom perimeter; when expanded, the same
+   header edge becomes the single separator above the body. */
+.sc-module-head.sc-split-control {
+  box-sizing:border-box;
+  flex:0 0 var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+}
+.sc-module-head.sc-split-control::after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  right:0;
+  bottom:0;
+  left:0;
+  display:block;
+  height:var(--sc-stroke);
+  background:var(--sc-border);
+  pointer-events:none;
+}
+.sc-collapsing:not([open]) > .sc-module-head.sc-split-control::after {
+  display:none;
+}
+.sc-module-body {
+  box-sizing:border-box;
+  border-top:0;
+}
+.sc-collapsing[open] > .sc-module-body {
+  border-top:0;
+}
