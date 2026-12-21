@@ -158,3 +158,11 @@ test("chevron disclosure has a visible drop-rise, rotation and reduced-motion fa
   assert.match(css, /rotate:180deg/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+
+test("split text input focus outline surrounds the outer shell, not the inner editable field", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\\s*\\{[^}]*outline:\\s*var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\\s\\S]*?\\{[^}]*outline:\\s*0(?:;|\\s)/);
+  assert.doesNotMatch(css, /\.sc-input-shell\\.sc-split-control \.sc-input:focus,[\\s\\S]*?outline-offset:\\s*calc\\(/);
+});
