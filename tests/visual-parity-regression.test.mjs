@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("split button, dropdown trigger and collapsing header use one shared split shell", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /sc-button sc-split-shell/);
+  assert.match(app, /sc-split-shell sc-button/);
   assert.match(app, /sc-dropdown-trigger/);
   assert.match(app, /sc-module-head/);
   assert.match(css, /\.sc-split-shell\s*\{/);
