@@ -32,8 +32,16 @@ test("the obsolete inner-height alias is removed", () => {
   assert.equal((tokens.match(/--sc-rail-size\s*:/g) || []).length, 1);
 });
 
-test("module header flex sizing matches the inner square rail height", () => {
+
+test("higher-specificity dropdown and labeled-toggle rules use the same inner rail size", () => {
+  assert.doesNotMatch(css, /\.sc-dropdown\[data-split="(?:left|double)"\]\s+\.sc-dropdown-trigger\s*\{[^}]*var\(--sc-height\)/);
+  assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control\[data-layout="side"\]\s*\{[^}]*var\(--sc-height\)/);
+  assert.match(css, /\.sc-dropdown\[data-split="left"\]\s+\.sc-dropdown-trigger\s*\{[^}]*var\(--sc-rail-size\)/);
+});
+
+test("module header flex basis matches the inner square rail height", () => {
   const header = css.match(/\.sc-module-head\.sc-split-control\s*\{([^}]*)\}/);
   assert.ok(header, "module header split rule must exist");
   assert.match(header[1], /flex:\s*0\s+0\s+var\(--sc-rail-size\)/);
+  assert.match(header[1], /height:\s*var\(--sc-rail-size\)/);
 });
