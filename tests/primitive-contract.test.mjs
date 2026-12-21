@@ -401,3 +401,15 @@ test("text input split rails stay visible in their grid tracks above the input f
   assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }'));
   assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }'));
 });
+
+
+test("every direct component specimen displays Studio UI copy", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /const splitLabel = \(label, extra = ""\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
+  assert.ok(app.includes('aria-label="STUDIO UI"'));
+  assert.ok(app.includes('option("recent", "STUDIO UI", "true")'));
+  assert.ok(app.includes('option("name", "STUDIO UI", "false")'));
+  assert.ok(app.includes('option("created", "STUDIO UI", "false")'));
+  assert.ok(app.includes('<div class="sc-module-body">STUDIO UI</div>'));
+  assert.doesNotMatch(app, /SAVE CHANGES|RECENTLY MODIFIED|CREATED DATE|PROJECT NAME|PROJECT CODE|GLOBAL DEFAULTS|separate white content region|Native details\/summary disclosure/);
+});
