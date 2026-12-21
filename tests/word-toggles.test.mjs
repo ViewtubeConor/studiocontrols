@@ -43,7 +43,7 @@ test("value toggle chevrons and shared focus mode use ViewTube sizing, stroke an
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
   for (const rule of ["width:82%", "stroke-width:2.5", "width:41%", "stroke-width:5", "sc-counter-pop", "sc-counter-hold-pulse", "outline:var(--sc-focus) solid var(--sc-secondary)", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule), "missing " + rule);
   assert.ok(js.includes("focusHoldMs = 1500"));
-  assert.ok(js.includes('data-vt-interaction-focus'));
+  assert.ok(js.includes("vtInteractionFocus"));
 });
 test("toggle library script parses as browser JavaScript and is loaded after the primitive renderer", async () => {
   const path = fileURLToPath(new URL("../word-toggles.js", import.meta.url));
