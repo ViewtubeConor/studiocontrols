@@ -17,8 +17,8 @@ test("library defines round and rectangular switches in all four skins", async (
   const css = await read("../studio-controls.css");
   for (const shape of ["round", "rect"]) assert.ok(app.includes(shape));
   for (const skin of ["solid", "color-swap", "black-indicator", "white-indicator"]) {
-    assert.ok(app.includes(skin), "missing "+skin);
-    assert.ok(css.includes(".is-"+skin), "missing style for "+skin);
+    assert.ok(app.includes(skin));
+    assert.ok(css.includes(".is-" + skin));
   }
   assert.ok(app.includes('kind: "switch"'));
   assert.ok(app.includes("SKINS.map"));
@@ -26,9 +26,7 @@ test("library defines round and rectangular switches in all four skins", async (
 
 test("library defines radio, check and X checkbox variants in all four skins", async () => {
   const app = await read("../binary-controls.js");
-  for (const control of ['id: "radio"', 'id: "checkbox"', 'id: "x-checkbox"']) {
-    assert.ok(app.includes(control), "missing "+control);
-  }
+  for (const control of ['id: "radio"', 'id: "checkbox"', 'id: "x-checkbox"']) assert.ok(app.includes(control));
   assert.ok(app.includes("kind: choice.id"));
 });
 
@@ -43,13 +41,17 @@ test("binary controls preserve the confirmed Standard switch and choice geometry
   assert.ok(css.includes("width:44px"));
 });
 
-test("switch travel and three detailed radio orbit animations honor reduced motion", async () => {
-  const css = await read("../studio-controls.css");
+test("radio control cycles through the three library x2 motion designs", async () => {
   const app = await read("../binary-controls.js");
-  assert.ok(css.includes("transition:transform"));
-  assert.ok(css.includes("stroke-dashoffset"));
-  for (const keyframe of ["sc-radio-orbit-one", "sc-radio-orbit-two", "sc-radio-orbit-three"]) assert.ok(css.includes("@keyframes " + keyframe));
-  assert.ok(app.includes('setAttribute("data-motion", "radio-build")'));
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('["build", "orbit", "spiral"]'));
+  assert.ok(app.includes("requestAnimationFrame"));
+  assert.ok(app.includes("getTotalLength"));
+  assert.ok(app.includes("data-radio-motion"));
+  for (const name of ["vt-studio-radio-ring-outer", "vt-studio-radio-ring-inner", "vt-studio-radio-spiral-a", "vt-studio-radio-spiral-b"]) {
+    assert.ok(app.includes(name), "missing radio detail " + name);
+  }
+  assert.ok(css.includes(".sc-binary-radio-motion circle"));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
 });
 
@@ -70,34 +72,25 @@ test("binary controls retain their complete visual styling in the shared stylesh
     ".sc-binary-choice .sc-binary-dot", ".sc-binary-radio-rings",
     ".sc-binary-mark path", ".is-solid", ".is-color-swap",
     ".is-black-indicator", ".is-white-indicator",
-    "@keyframes sc-radio-orbit-one", "@keyframes sc-radio-orbit-two", "@keyframes sc-radio-orbit-three", "@media(prefers-reduced-motion:reduce)"
+    "@media(prefers-reduced-motion:reduce)"
   ]) assert.ok(css.includes(selector), "missing binary-control styling: " + selector);
 });
 
-
-test("check and X marks fill more of the 44px control with visibly heavier strokes", async () => {
+test("check and X marks match the library x2 paths and 8px stroke", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes("M5 22 L17 34 L39 8"), "check mark should use the enlarged drawing");
-  assert.ok(app.includes("M8 8 L36 36 M36 8 L8 36"), "X mark should use the enlarged drawing");
-  assert.match(css, /\.sc-binary-mark path\s*\{[^}]*stroke-width:6\.5/s);
+  assert.ok(app.includes('viewBox="0 0 50 50"'));
+  assert.ok(app.includes("M 7 26 L 19 39 L 43 11"));
+  assert.ok(app.includes("M 10 10 L 40 40") && app.includes("M 40 10 L 10 40"));
+  assert.ok(css.includes("stroke-width:8"));
 });
 
-test("radio selection uses three independent detailed rotating rings instead of a solid dot", async () => {
-  const app = await read("../binary-controls.js");
+test("bar tooltip and side word face match library x2 geometry", async () => {
   const css = await read("../studio-controls.css");
-  for (const orbit of ["sc-binary-radio-orbit-one", "sc-binary-radio-orbit-two", "sc-binary-radio-orbit-three"]) {
-    assert.ok(app.includes(orbit), "missing radio orbit " + orbit);
-    assert.ok(css.includes("." + orbit), "missing orbit animation rule " + orbit);
-  }
-  assert.match(css, /@keyframes sc-radio-orbit-one/);
-  assert.match(css, /@keyframes sc-radio-orbit-two/);
-  assert.match(css, /@keyframes sc-radio-orbit-three/);
-  assert.doesNotMatch(app, /sc-binary-radio-solid/);
-});
-
-test("bar tooltip is enlarged by thirty percent and side-toggle face padding is halved", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-bar-tooltip\s*\{[^}]*width:62\.4px;[^}]*height:26px;[^}]*font:1000 18\.2px\/26px/s);
-  assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*padding:0 calc\(var\(--sc-height\)\*\.06\)/s);
+  assert.ok(css.includes("width:96px"));
+  assert.ok(css.includes("height:40px"));
+  assert.ok(css.includes("font:1000 28px/40px"));
+  assert.ok(css.includes("--sc-tooltip-spout:12px"));
+  assert.ok(css.includes("padding:0 calc(var(--sc-stroke)*1.33)"));
+  assert.ok(css.includes('justify-content:flex-start'));
 });
