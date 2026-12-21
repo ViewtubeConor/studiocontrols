@@ -308,3 +308,18 @@ test("two-line button text is constrained to the control height and cannot overl
   assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.28\)/s);
   assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*line-height:1/s);
 });
+
+
+test("module headers retain full global tier height in regular and expanded modules", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-module-head\.sc-split-shell\s*\{[^}]*height:var\(--sc-height\);[^}]*min-height:var\(--sc-height\);[^}]*max-height:var\(--sc-height\)/s);
+  assert.doesNotMatch(css, /\.sc-module-head\.sc-split-control\s*\{[^}]*height:calc\(var\(--sc-height\)\s*-\s*var\(--sc-stroke\)\)/s);
+});
+
+test("expanded module separator stays at the full-height header bottom without a second body border", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-module-head\.sc-split-shell::after\s*\{[^}]*position:absolute;[^}]*bottom:0;[^}]*height:var\(--sc-stroke\)/s);
+  assert.match(css, /\.sc-collapsing\[open\] > \.sc-module-head\.sc-split-shell::after\s*\{[^}]*display:block/s);
+  assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
+  assert.match(css, /\.sc-collapsing:not\(\[open\]\)\s*\{[^}]*border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+});
