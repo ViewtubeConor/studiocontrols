@@ -12,9 +12,9 @@ export const StudioSplitButton = (split) => {
 
 export const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
-    <label class="sc-input-specimen"><span class="sc-control-label">SIMPLE</span><input class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project title" placeholder="PROJECT TITLE" value="MOTION STUDY 04"></label>
-    <label class="sc-input-specimen"><span class="sc-control-label">FLOATING LABEL</span><span class="sc-floating"><input id="${id}-floating" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project name" placeholder=" " value="MOTION STUDY 04"><span class="sc-floating-label" aria-hidden="true">PROJECT NAME</span></span></label>
-    <label class="sc-input-specimen"><span class="sc-control-label">FIXED LABEL</span><span class="sc-fixed"><input id="${id}-fixed" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project code" placeholder="TYPE HERE"><span class="sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span></label>
+    <label class="sc-input-specimen"><span class="sc-control-label">SIMPLE</span><input class="sc-input" data-variant="simple" data-vt-studio-control="true" data-size="standard" aria-label="Project title" placeholder="PROJECT TITLE" value="MOTION STUDY 04"></label>
+    <label class="sc-input-specimen"><span class="sc-control-label">FLOATING LABEL</span><span class="sc-floating" data-variant="floating-label"><input id="${id}-floating" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project name" placeholder=" " value="MOTION STUDY 04"><span class="sc-floating-label" aria-hidden="true">PROJECT NAME</span></span></label>
+    <label class="sc-input-specimen"><span class="sc-control-label">FIXED LABEL</span><span class="sc-fixed" data-variant="fixed-label"><input id="${id}-fixed" class="sc-input" data-vt-studio-control="true" data-size="standard" aria-label="Project code" placeholder="TYPE HERE"><span class="sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span></label>
   </div>`;
 
 export const StudioDropdown = (split, id) => {
