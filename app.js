@@ -13,7 +13,7 @@ const icon = (kind) => {
   return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
-const face = (label, extra = "") => `<span class="sc-face" data-vt-studio-split-label ${extra}>${label}</span>`;
+const face = (label, extra = "") => `<span class="sc-face" data-vt-studio-button-face data-vt-studio-split-label ${extra}>${label}</span>`;
 
 export const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("plus", "start") : "";
