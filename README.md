@@ -34,6 +34,7 @@ npm test
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
+- `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
 - `docs/skills/studio-controls-stabilization/SKILL.md` — reusable future agent skill for cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
