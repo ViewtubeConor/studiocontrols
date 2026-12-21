@@ -1748,6 +1748,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-binary-choice.is-white-indicator .sc-binary-mark path { stroke:#fff; }
 .sc-binary-choice.is-x-checkbox .sc-binary-mark { width:96%; height:96%; }
 .sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:8; }
+.sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path { stroke-dashoffset:0; }
 .sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark-arm-a { transition-delay:0ms; }
 .sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }
 .sc-binary-radio-spirals path { fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
