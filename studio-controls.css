@@ -490,24 +490,41 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
    chevron occupying the secondary right rail. */
 .sc-dropdown { position:relative; width:100%; min-width:0; }
 .sc-dropdown-trigger { cursor:pointer; }
-.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg,
-.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg {
-  rotate:180deg;
-  transition-delay:30ms;
-  animation:sc-chevron-drop-rise 180ms ease;
+.sc-chevron {
+  transform-box:fill-box;
+  transform-origin:center;
+  rotate:0deg;
+  transition:rotate 450ms cubic-bezier(.2,.8,.2,1);
+  will-change:translate,rotate;
 }
 @keyframes sc-chevron-drop-rise {
   0% { translate:0 0; }
-  25% { translate:0 calc(var(--sc-height)*.340909); }
+  32% { translate:0 calc(var(--sc-height)*.340909); }
+  68% { translate:0 calc(var(--sc-height)*-.045); }
   100% { translate:0 0; }
+}
+.sc-dropdown[data-open="true"] .sc-dropdown-trigger .sc-chevron,
+.sc-collapsing[open] > .sc-module-head .sc-chevron {
+  rotate:180deg;
+  transition-delay:30ms;
+  animation:sc-chevron-drop-rise 520ms cubic-bezier(.2,.75,.25,1) both;
+}
+.sc-dropdown-trigger:active .sc-chevron,
+.sc-collapsing > .sc-module-head:active .sc-chevron {
+  animation:sc-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
+}
+@keyframes sc-chevron-pop {
+  0% { scale:1; }
+  50% { scale:.82; }
+  100% { scale:1; }
 }
 @media (prefers-reduced-motion:reduce) {
   .sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
     transition-duration:.01ms;
     transition-delay:0ms;
   }
-  .sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg,
-  .sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg {
+   .sc-dropdown[data-open="true"] .sc-dropdown-trigger .sc-chevron,
+  .sc-collapsing[open] > .sc-module-head .sc-chevron {
     animation:none;
   }
 }
