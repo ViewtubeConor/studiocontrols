@@ -71,7 +71,7 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
     return `<div class="sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
-      <span class="sc-legend-checkbox" aria-hidden="true">${selected ? "✓" : ""}</span>
+      <span class="sc-legend-checkbox" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/></svg></span>
       <span class="sc-legend-option-text">${option.label}</span>
     </div>`;
   }).join("");
@@ -84,11 +84,11 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
         <span class="sc-legend-label">LEGEND</span>
         <button class="sc-control sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
           <span class="sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
-          <span class="sc-legend-count-badge" data-legend-count ${extra ? "" : "hidden"}>+${extra}</span>
+          <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
           <span class="sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
         </button>
       </div>
-      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true">
+      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
         <div class="sc-legend-options">${optionMarkup}</div>
         <button class="sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
       </div>
@@ -218,24 +218,26 @@ const updateLegendDropdown = (dropdown) => {
     const extra = Math.max(0, selectedLabels.length - 1);
     count.textContent = "+" + extra;
     count.hidden = extra === 0;
+    if (extra > 0) count.setAttribute("aria-label", extra + " more selected");
+    else count.removeAttribute("aria-label");
   }
   if (clear) clear.disabled = selected.length === 0;
   dropdown.querySelectorAll("[data-legend-option]").forEach((option) => {
     const isSelected = selected.includes(option.dataset.value);
     option.dataset.selected = String(isSelected);
     option.setAttribute("aria-selected", String(isSelected));
-    const checkbox = option.querySelector(".sc-legend-checkbox");
-    if (checkbox) checkbox.textContent = isSelected ? "✓" : "";
   });
 };
 const closeLegendDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
   dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "false");
+  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "true");
   if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus();
 };
 const openLegendDropdown = (dropdown) => {
   dropdown.dataset.open = "true";
   dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "true");
+  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "false");
 };
 const toggleLegendOption = (option) => {
   const dropdown = option.closest(".sc-legend-multi");
