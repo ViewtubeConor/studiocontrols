@@ -116,3 +116,40 @@ test("research document records source paths, versions and unresolved discrepanc
   assert.ok(doc.includes("--pair-a"));
   assert.ok(doc.includes("--pair-b"));
 });
+
+test("split controls share one canonical geometry and library icon system", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  for (const name of ["StudioSplitButton", "StudioDropdown", "StudioCollapsingTopSplitModule"]) assert.ok(app.includes(name));
+  assert.ok(app.includes('class="sc-control sc-button sc-split-control"'));
+  assert.ok(app.includes('class="sc-module-head sc-split-control"'));
+  assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-split-control"'));
+  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+});
+
+test("split text inputs share the shell while preserving left-aligned field text", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('class="sc-input-shell sc-split-control"'));
+  assert.ok(app.includes('class="sc-input-face"'));
+  assert.ok(css.includes("text-align:left"));
+  assert.ok(css.includes("background:var(--sc-field-rest)"));
+});
+
+test("rail icons use ViewTube library Lucide glyphs, not emoji placeholders", async () => {
+  const app = await read("../app.js");
+  for (const kind of ["plus", "search", "settings2", "chevron"]) assert.ok(app.includes('data-library-icon="' + kind + '"'));
+  assert.doesNotMatch(app, /[\u{1F300}-\u{1FAFF}]/u);
+  assert.ok(app.includes('stroke-linecap="round"'));
+});
+
+test("split dropdown options use centered typography and source-style icon rails", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('rail("settings2", "start")'));
+  assert.ok(css.includes(".sc-option[data-menu-split=\"left\"]"));
+  assert.ok(css.includes("justify-content:center"));
+  assert.ok(css.includes("text-align:center"));
+});
