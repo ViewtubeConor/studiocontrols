@@ -37,7 +37,8 @@ test("text input preserves the native three-variant family and field exceptions"
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(variant));
-  assert.match(css, /--sc-floating-label-scale:\s*\.8/);
+  const tokens = await read("../tokens.css");
+  assert.match(tokens, /--sc-floating-label-scale:\s*\.8/);
   assert.match(css, /padding-right:\s*0/);
   assert.match(css, /caret-color:\s*var\(--sc-primary\)/);
   assert.match(css, /letter-spacing:\s*0/);
@@ -46,7 +47,7 @@ test("text input preserves the native three-variant family and field exceptions"
 test("split buttons use one perimeter with square secondary rails and single dividers", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
-  assert.match(app, /faceOnly/);
+  assert.match(app, /data-vt-studio-button-face/);
   assert.match(css, /grid-template-columns:\s*var\(--sc-height\) minmax\(0, 1fr\)/);
   assert.match(css, /border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(css, /background:\s*var\(--sc-secondary\)/);
@@ -68,7 +69,7 @@ test("top split modules use a separate white body and default/accent header tone
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   assert.match(app, /data-tone/);
-  assert.match(app, /tone-toggle/);
+  assert.match(app, /applyTone/);
   assert.match(css, /background:\s*#fff/);
   assert.match(css, /#ffda47/);
   assert.match(css, /data-split="double"/);
