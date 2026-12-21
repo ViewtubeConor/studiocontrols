@@ -95,10 +95,10 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
     </div>`;
 };
 const renderLegendDropdownFamily = () => {
-  const section = document.createElement("section");
-  section.className = "sc-section sc-legend-family";
+  const section = document.createElement("div");
+  section.className = "sc-legend-family";
   section.innerHTML = `
-    <div class="sc-section-head"><h2>03 / Dropdown menus</h2><p>LEGEND MULTI-SELECT</p></div>
+    <div class="sc-legend-family-head"><h3>LEGEND MULTI-SELECT</h3><p>SHARED DROPDOWN FAMILY · MULTI-SELECTION</p></div>
     <p class="sc-legend-intro">Independent checkbox selection, selected-count feedback, a scrollable options panel and Clear All.</p>
     <div class="sc-legend-examples">
       <div class="sc-legend-specimen sc-legend-specimen-standard">
@@ -195,8 +195,11 @@ function render() {
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
-  if (dropdownFamily) dropdownFamily.after(renderLegendDropdownFamily());
-  else host.append(renderLegendDropdownFamily());
+  const legendFamily = renderLegendDropdownFamily();
+  const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
+  if (dropdownExamples) dropdownExamples.after(legendFamily);
+  else if (dropdownFamily) dropdownFamily.append(legendFamily);
+  else host.append(legendFamily);
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
