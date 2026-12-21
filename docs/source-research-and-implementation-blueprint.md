@@ -189,3 +189,10 @@ Line numbers below refer to the inspected upstream file versions at the time of 
 ## Remaining verification
 
 The source audit is now sufficient to implement the structural and token contract. It is not proof of pixel parity. Remaining work is browser-based computed-style/screenshot comparison at all five tiers, checking the upstream/standalone palette pair side-by-side, and matching the precise chevron drop-rise/press-pop motion if exact animation parity is required.
+
+
+## Shared split geometry and library icon fidelity
+
+The split button, collapsing module header, dropdown trigger and split text input use the same .sc-split-control geometry contract, following ViewTube's split foundation, split button geometry and control system styles: one outer perimeter, square size-tier rails, one black divider per rail, primary face, secondary rail and centered icon glyph. The dropdown and collapsing header add a right chevron rail; otherwise their split-left silhouette matches the split-left button. Split text inputs retain the same rail geometry but use the field fill and left-aligned editable text.
+
+The embedded SVG glyphs use the ViewTube library's Lucide icon vocabulary: Plus, Search, Settings2 and ChevronDown. Split dropdown menu options use the Settings2 rail icon and centered global typography. Chevron rotation uses 450ms timing, and the Standard-tier opening drop is 15px before returning to rest.
