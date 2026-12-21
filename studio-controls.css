@@ -1222,40 +1222,37 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   text-align:left;
 }
 
-/* Two-line text is deliberately smaller than the one-line face. Keep both
-   lines inside the 44px standard control instead of allowing them to collide. */
+/* Two-line button text uses one shared typographic treatment for both lines.
+   Equal line boxes and a centered stack keep the pair balanced between the
+   horizontal borders, with the midpoint of the gap on the control centerline. */
 .sc-face[data-text-format="two-line"],
-.sc-option-label[data-text-format="two-line"],
-.sc-face[data-text-format="title-subtitle"],
-.sc-option-label[data-text-format="title-subtitle"] {
+.sc-option-label[data-text-format="two-line"] {
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
   width:100%;
   height:100%;
   min-width:0;
   max-height:100%;
+  gap:2px;
+  padding-top:2px;
+  padding-bottom:2px;
   overflow:hidden;
   box-sizing:border-box;
 }
-.sc-face[data-text-format="two-line"],
-.sc-option-label[data-text-format="two-line"] {
-  gap:0;
-  padding-top:2px;
-  padding-bottom:2px;
-}
 .sc-face[data-text-format="two-line"] .sc-text-title,
-.sc-option-label[data-text-format="two-line"] .sc-text-title {
-  flex:0 1 auto;
-  font-size:calc(var(--sc-font-size)*.58);
-  line-height:1;
-  transform:none;
-}
+.sc-option-label[data-text-format="two-line"] .sc-text-title,
 .sc-face[data-text-format="two-line"] .sc-text-subtitle,
 .sc-option-label[data-text-format="two-line"] .sc-text-subtitle {
   flex:0 1 auto;
-  font-size:calc(var(--sc-font-size)*.28);
+  font-size:calc(var(--sc-font-size)*.42);
+  font-weight:var(--sc-weight);
   line-height:1;
+  letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   transform:none;
 }
 .sc-face[data-text-format="title-subtitle"] .sc-text-title,
