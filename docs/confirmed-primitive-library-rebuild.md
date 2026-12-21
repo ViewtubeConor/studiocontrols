@@ -50,7 +50,7 @@ One global selector controls all five primitives. Source values are from ViewTub
 
 Global defaults: Inter/system font stack, weight 1000, uppercase, zero letter spacing, line-height 1, full-row width, zero internal gap, 4px external spacing unit, black borders, flat interaction, no shell movement, and clipped single-line overflow.
 
-Color roles use `--pair-a` (primary) and `--pair-b` (secondary), with black perimeter/dividers. Inputs use primary at 50% fill when resting and 15% when focused; focused text/glyphs become black, caret remains primary, and secondary focus outline is 65% of the tier stroke.
+Color roles use `--pair-a` (primary) and `--pair-b` (secondary), with black perimeter/dividers. The standalone preview uses neutral fallbacks only when those host palette variables are absent; the fallbacks are not intended to replace the ViewTube theme palette. Inputs use primary at 50% fill when resting and 15% when focused; focused text/glyphs become black, caret remains primary, and secondary focus outline is 65% of the tier stroke.
 
 ## Shared geometry
 
