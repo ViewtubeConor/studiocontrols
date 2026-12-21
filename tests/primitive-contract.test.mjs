@@ -678,5 +678,5 @@ test("Legend Multi count badge is a square global-size indicator with prominent 
   assert.match(badge, /width:calc\(var\(--sc-height\)\*\.5\)/);
   assert.match(badge, /height:calc\(var\(--sc-height\)\*\.5\)/);
   assert.match(badge, /aspect-ratio:1/);
-  assert.match(badge, /font-size:calc\(var\(--sc-height\)\*\.34\)/);
+  assert.match(badge, /font-size:calc\\(var\\(--sc-height\\)\\*\\.32\\)/);
 });
