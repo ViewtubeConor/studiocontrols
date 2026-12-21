@@ -630,11 +630,13 @@ test("Legend Multi uses the source X-checkbox mark and exposes menu visibility t
 });
 
 
-test("Legend Multi Dropdown is grouped directly after the canonical Dropdown section", async () => {
+test("Legend Multi is nested inside the canonical Dropdown family, not rendered as a separate primitive section", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes("host.querySelector('[data-primitive=\"StudioDropdown\"]')"));
-  assert.ok(app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
-  assert.ok(app.includes("03 / Dropdown menus"));
+  assert.ok(app.includes('host.querySelector(\'[data-primitive="StudioDropdown"]\')'));
+  assert.ok(app.includes('dropdownFamily?.querySelector(".sc-family-container")'));
+  assert.ok(app.includes('dropdownExamples.after(legendFamily)'));
+  assert.ok(app.includes('className = "sc-legend-family"'));
+  assert.ok(!app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
 });
 
 test("Legend Multi composes the shared dropdown trigger, menu, option, and centered text styles", async () => {
