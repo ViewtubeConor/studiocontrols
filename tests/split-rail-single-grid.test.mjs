@@ -23,14 +23,17 @@ test("buttons, dropdown triggers and collapsed headers share one 44px outer-heig
   assert.doesNotMatch(css, /\.sc-collapsing\[open\]\s*>\s*\.sc-module-head,\s*\.sc-module:not\(\.sc-collapsing\)\s*>\s*\.sc-module-head\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\)/s);
 });
 
-test("button, dropdown and collapsed module rails use the same square track", () => {
+test("button, dropdown and collapsed module rails use square visible faces", () => {
   assert.match(rule(".sc-split-shell"), /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
   assert.match(rule('.sc-split-shell[data-split="left"]'), /var\(--sc-split-rail-track\)/);
   assert.match(rule('.sc-split-shell[data-split="right"]'), /var\(--sc-split-rail-track\)/);
   assert.match(rule('.sc-split-shell[data-split="double"]'), /var\(--sc-split-rail-track\)/);
   const rail = rule(".sc-split-shell > .sc-rail");
-  assert.match(rail, /width:\s*var\(--sc-split-rail-track\)/);\n  assert.match(rail, /box-sizing:\s*border-box/);\n  assert.match(rail, /border-right:\s*var\(--sc-stroke\)\s+solid/);
+  assert.match(rail, /width:\s*var\(--sc-split-rail-track\)/);
+  assert.match(rail, /box-sizing:\s*border-box/);
   assert.match(rail, /height:\s*100%/);
+  assert.match(rule('.sc-split-shell > .sc-rail[data-rail="start"]'), /border-right:\s*var\(--sc-stroke\)\s+solid/);
+  assert.match(rule('.sc-split-shell > .sc-rail[data-rail="end"]'), /border-left:\s*var\(--sc-stroke\)\s+solid/);
   assert.doesNotMatch(rule(".sc-module-head.sc-split-control"), /--sc-split-rail-track:\s*var\(--sc-height\)/);
 });
 
