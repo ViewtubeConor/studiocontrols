@@ -138,3 +138,37 @@ test("each binary-control skin set stays in one four-column row at mobile widths
   assert.ok(specimenRules.length > 0);
   assert.ok(specimenRules.every(rule => /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(rule)));
 });
+
+test("binary controls use one compact matrix with five component headings and four skin headings", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('data-component-headings'));
+  assert.ok(app.includes('data-skin-headings'));
+  assert.ok(app.includes('data-control-matrix'));
+  assert.ok(app.includes('ROUND') && app.includes('RECTANGLE') && app.includes('RADIO') && app.includes('CHECKBOX') && app.includes('X CHECKBOX'));
+  assert.ok(!app.includes("caption.textContent = label"));
+  assert.ok(!app.includes('label: skin.label'));
+  assert.ok(css.includes(".sc-binary-component-headings"));
+  assert.ok(css.includes(".sc-binary-skin-headings"));
+  assert.ok(css.includes(".sc-binary-matrix"));
+  assert.ok(!css.includes(".sc-binary-shape-row + .sc-binary-shape-row"));
+  assert.ok(!css.includes(".sc-binary-choice-row + .sc-binary-choice-row"));
+  assert.ok(!css.includes(".sc-binary-group + .sc-binary-group"));
+});
+
+test("unchecked X checkbox fully hides both stroke paths without endpoint dots", async () => {
+  const css = await read("../studio-controls.css");
+  assert.ok(css.includes("stroke-dasharray:100 100"));
+  assert.ok(css.includes("stroke-dashoffset:100"));
+  assert.ok(css.includes(".sc-binary-choice.is-x-checkbox:not(.is-on) .sc-binary-mark path"));
+});
+
+test("radio animation modes visibly distinguish build rings, counter-orbit arcs and spiral paths", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes("state.outer.setAttribute") || app.includes("outer.setAttribute"));
+  assert.ok(app.includes("spiralA.setAttribute(\\"stroke-dashoffset\\""));
+  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"build\\"]"));
+  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"orbit\\"]"));
+  assert.ok(css.includes(".sc-binary-radio-motion[data-motion=\\"spiral\\"]"));
+});
