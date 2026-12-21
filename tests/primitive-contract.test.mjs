@@ -286,7 +286,7 @@ test("split input face occupies only the center column and floating/fixed labels
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*overflow:visible/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*position:relative/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-floating-field-label\s*\{[^}]*z-index:5/s);
+  assert.match(css, /\.vt-studio-floating-field-label,\s*\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input\s*\{[^}]*text-align:left/s);
 });
@@ -545,7 +545,7 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
   assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
-  assert.match(css, /\.sc-split-control > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-split-shell > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
   assert.ok(docs.includes("Shared split geometry and library icon fidelity"));
 });
@@ -592,7 +592,7 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
   ]) assert.ok(app.includes(marker), "missing library x2 Legend contract: " + marker);
   assert.match(css, /\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-legend-trigger"'), "Legend trigger inherits the global control height");
-  assert.match(css, /\.sc-legend-option\[data-selected="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox\s*\{[^}]*background:var\(--sc-primary\)/s);
   assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-count-badge\s*\{[^}]*background:#000/s);
 });
