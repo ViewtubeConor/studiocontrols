@@ -155,6 +155,10 @@
     button.dataset.radioDirection = direction;
     button.dataset.radioMotionRun = String(Number(button.dataset.radioMotionRun || 0) + 1);
     if (state.frame) cancelAnimationFrame(state.frame);
+    if (state.preferenceListener) {
+      state.preference.removeEventListener?.("change", state.preferenceListener);
+      state.preferenceListener = null;
+    }
     const target = next ? 1 : 0;
     const from = state.progress;
     const duration = 1000 * Math.abs(target - from);
@@ -174,6 +178,10 @@
       else {
         state.frame = 0;
         if (target === 0) state.motionAtEmpty = true;
+        if (state.preferenceListener) {
+          state.preference.removeEventListener?.("change", state.preferenceListener);
+          state.preferenceListener = null;
+        }
       }
     };
     state.frame = requestAnimationFrame(tick);
@@ -186,6 +194,7 @@
       if (target === 0) state.motionAtEmpty = true;
       state.preference.removeEventListener?.("change", settleForReducedMotion);
     };
+    state.preferenceListener = settleForReducedMotion;
     state.preference.addEventListener?.("change", settleForReducedMotion);
   }
 
