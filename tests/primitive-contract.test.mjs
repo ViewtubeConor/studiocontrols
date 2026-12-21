@@ -198,3 +198,11 @@ test("all editable text fields use the global character-width block caret", asyn
   assert.match(css, /--sc-text-caret-color:\\s*var\\(--sc-primary,\\s*var\\(--pair-a,\\s*#36e0f6\\)\\)/);
   assert.match(css, /input:not\\(\\[type="checkbox"\\], \\[type="radio"\\]/);
 });
+
+
+test("split text-input focus outline surrounds the black outer border", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline-offset:\s*var\(--sc-focus-offset\)/s);
+  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus(?:-visible)?\s*\{[^}]*outline-offset:\s*calc\(-1\s*\*\s*var\(--sc-stroke\)\)/s);
+});
