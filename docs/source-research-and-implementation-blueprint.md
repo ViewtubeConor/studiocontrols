@@ -189,3 +189,18 @@ Line numbers below refer to the inspected upstream file versions at the time of 
 ## Remaining verification
 
 The source audit is now sufficient to implement the structural and token contract. It is not proof of pixel parity. Remaining work is browser-based computed-style/screenshot comparison at all five tiers, checking the upstream/standalone palette pair side-by-side, and matching the precise chevron drop-rise/press-pop motion if exact animation parity is required.
+
+
+## Canonical shared split geometry correction
+
+The five direct primitives now follow the geometry contract in ViewTube's production split foundation and split-button geometry styles:
+
+- One shared outer shell owns the global tier height, perimeter stroke, corner radius, overflow clipping, primary face and zero-gap grid.
+- Every split rail is a square tier-width secondary-pair section, vertically stretched and centred, with one black internal divider on its inner edge.
+- Split button, split-left dropdown trigger and collapsing module header use the same shell and rail anatomy. The dropdown and collapsing header differ from the split-left button only by the right-side chevron rail.
+- Split-left text inputs use the identical shell and left rail geometry; only the centre track is an editable field with the production tinted resting/focus surfaces and left-aligned text.
+- Dropdown menu options use global tier typography and centred text. Split option rows include a separate secondary icon section and black divider; no emoji or decorative glyph text is used.
+- Module headers share the split shell geometry. The outer module frame owns the perimeter and the expanded body owns one horizontal divider; the collapsed state retains one outer bottom edge, not a doubled header/body border.
+- Chevron glyph size is 82% of tier height with a 2.5 stroke. Opening uses a 15px Standard-tier drop-and-rise phase and a 450ms rotation, with reduced-motion support.
+
+Source of truth: `src/studio-ui/primitives/StudioControls.tsx`, `src/studio-ui/primitives/StudioTextInput.tsx`, `src/styles/studio-split-foundation.css`, `src/styles/studio-split-icon-section.css`, `src/styles/studio-split-button-geometry.css`, `src/styles/studio-control-split.css`, `src/styles/studio-chevron-dropdowns.css`, and `src/styles/studio-chevron-motion.css` in `ViewtubeConor/Viewtube`.
