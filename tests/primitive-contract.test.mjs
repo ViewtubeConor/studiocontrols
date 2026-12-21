@@ -465,8 +465,8 @@ test("every direct component specimen displays Studio UI copy", async () => {
 
 test("text-input icon sections import the split-button rounded corner geometry", async () => {
   const css = await read("../studio-controls.css");
-  const startRail = css.match(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{([^}]*)\}/);
-  const endRail = css.match(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="end"\]\s*\{([^}]*)\}/);
+  const startRail = [...css.matchAll(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{([^}]*)\}/g)].at(-1);
+  const endRail = [...css.matchAll(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="end"\]\s*\{([^}]*)\}/g)].at(-1);
   assert.ok(startRail, "text-input start rail must explicitly inherit split-button corner geometry");
   assert.ok(endRail, "text-input end rail must explicitly inherit split-button corner geometry");
   assert.ok(startRail[1].includes("border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke))"));
