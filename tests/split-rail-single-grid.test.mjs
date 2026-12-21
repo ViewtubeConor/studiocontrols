@@ -31,3 +31,9 @@ test("the obsolete inner-height alias is removed", () => {
   assert.doesNotMatch(tokens, /--sc-inner-height/);
   assert.equal((tokens.match(/--sc-rail-size\s*:/g) || []).length, 1);
 });
+
+test("module header flex sizing matches the inner square rail height", () => {
+  const header = css.match(/\.sc-module-head\.sc-split-control\s*\{([^}]*)\}/);
+  assert.ok(header, "module header split rule must exist");
+  assert.match(header[1], /flex:\s*0\s+0\s+var\(--sc-rail-size\)/);
+});
