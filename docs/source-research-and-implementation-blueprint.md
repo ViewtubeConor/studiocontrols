@@ -233,3 +233,8 @@ The standalone library now includes two production designs from ViewTube; Legend
 - **Legend Multi Dropdown** is part of the dropdown menu family. It supports independent multi-selection, a leading selected label, a `+N` count badge, the source solid-skin X-checkbox state, a scrollable options menu and a disabled-when-empty Clear All action. The production implementation lives in `src/studio-ui/primitives/StudioControls.tsx`; its style authority is the Studio control-system and dropdown-geometry CSS. The confirmed authoring guide specifies one full-width 44px Standard specimen and two 28px Compact specimens side-by-side on wide screens, stacked on narrow screens.
 
 The legacy `viewtube-component-library 2.html` file contains the older dashboard `vt-dropdown` contract, not these later Studio primitives. Its dropdown is useful historical context only; the current ViewTube production exports and styles are the source of truth for these two additions.
+
+
+## Library x2 Legend Multi canonical data
+
+The standalone Legend Multi specimen follows the current generated ViewTube library values: `SERIES A`, `SERIES B`, and `SERIES C`, with `SERIES A` selected by default. The three specimen states are Standard with A selected, Compact with A and B selected, and Compact with C selected. The Legend family is rendered immediately after the canonical StudioDropdown family. The current main branch already contains the 160ms menu entrance, menu visibility accessibility state, and count-badge synchronization; those newer implementations are preserved during this reconciliation.
