@@ -46,7 +46,7 @@ Global rules: Inter/system font stack; weight 1000; uppercase; letter-spacing 0 
 ## Shared split-shell anatomy
 
 - Full-row shell, `min-width: 0`, `gap: 0`; the flexible center face takes remaining width.
-- Rails are square: one selected tier-height wide by one selected tier-height high.
+- The visible rail face is square at `--sc-rail-size` (tier height minus both perimeter strokes); the grid track adds one divider stroke.
 - The shell/button owns exactly one outer perimeter. Inner rails own only their divider: start rail `border-right`, end rail `border-left`.
 - Double split has two rails and exactly two dividers. No duplicated face perimeter, adjacent borders, white seam, or shadow compensation.
 - Button uses the split shell in `faceOnly` mode: its native button owns the perimeter and the inner face is a layout-only composition.
