@@ -561,3 +561,14 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
   assert.ok(docs.includes("Shared split geometry and library icon fidelity"));
 });
+
+
+test("double-side toggle focus is owned by the outer frame, never the central divider seam", async () => {
+  const css = await read("../studio-controls.css");
+  const inner = css.match(/\.sc-double-side > \.sc-word-control\[data-vt-interaction-focus="true"\],[\s\S]*?\{([^}]*)\}/);
+  assert.ok(inner, "nested double-side word controls need a focus reset");
+  assert.match(inner[1], /outline:\s*none\s*!important/);
+  assert.match(inner[1], /box-shadow:\s*none\s*!important/);
+  assert.match(css, /\.sc-double-side-toggle:has\(\[data-vt-interaction-focus="true"\]\)[\s\S]*?outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
+  assert.match(css, /\.sc-double-divider\s*\{[^}]*background:#000/s);
+});
