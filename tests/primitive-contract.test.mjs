@@ -581,25 +581,43 @@ test("labeled double side toggle is included in word controls with the ViewTube 
   assert.ok(script.includes('centerLabel = "SORT BY:"'));
   assert.ok(script.includes('centerSecondaryLabel = ":VIDEOS"'));
   assert.ok(script.includes('add("Labeled Double Side Toggle"'));
-  assert.ok(script.includes('layout:"side",arrowSide:"left"'));
-  assert.ok(script.includes('layout:"side",arrowSide:"right"'));
+  assert.ok(script.includes('layout:"side", arrowSide:"left"'));
+  assert.ok(script.includes('layout:"side", arrowSide:"right"'));
+  assert.ok(script.includes('options:["ALL VIDEOS","SHORTS ONLY","LONG FORM ONLY"]'));
+  assert.ok(script.includes('options:["DATE","VIEWS","LENGTH","TITLE"]'));
   assert.match(css, /\.sc-labeled-double-side-toggle\s*\{[^}]*display:flex/s);
   assert.match(css, /\.sc-labeled-double-side-toggle__label-line\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
   assert.match(css, /\.sc-labeled-double-side-toggle \.sc-double-side > \.sc-word-control[^}]*outline:none!important/s);
 });
 
-test("Legend Multi Dropdown is included in dropdown menus with checkbox selection, selected count, and Clear All", async () => {
+test("Legend Multi Dropdown matches library x2: LEGEND, SERIES A/B/C, and Series A selected by default", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const marker of ["StudioLegendMultiDropdown", "data-legend-trigger", "data-legend-option", "data-legend-clear", 'aria-multiselectable="true"', "data-legend-label", "data-legend-count"]) {
-    assert.ok(app.includes(marker), "missing Legend Multi behavior " + marker);
-  }
+  for (const marker of [
+    "StudioLegendMultiDropdown", "LEGEND", "SERIES A", "SERIES B", "SERIES C",
+    'initialSelected = ["a"]', 'data-selected-values="${initialSelected.join(",")}"',
+    "data-legend-trigger", "data-legend-option", "data-legend-clear",
+    'aria-multiselectable="true"', "data-legend-label", "data-legend-count"
+  ]) assert.ok(app.includes(marker), "missing library x2 Legend Multi contract: " + marker);
   assert.ok(app.includes("updateLegendDropdown"));
   assert.ok(app.includes("closeLegendDropdown"));
+  assert.ok(app.includes('aria-hidden="true"'));
+  assert.ok(app.includes('setAttribute("aria-hidden", "false")'));
   assert.match(css, /\.sc-legend-trigger\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(css, /\.sc-legend-option\[data-selected="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-count-badge\s*\{[^}]*background:#000/s);
+});
+
+test("Legend Multi Dropdown is nested inside the Dropdown family and uses the source menu entrance", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('host.querySelector(\'[data-primitive="StudioDropdown"]\')?.append(renderLegendDropdownFamily())'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-standard","standard",["a"])'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-compact-one","compact",["a","b"])'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-compact-two","compact",["c"])'));
+  assert.match(css, /\.sc-legend-menu\s*\{[^}]*animation:sc-legend-menu-open 160ms cubic-bezier\(\.2,\.75,.2,1\) both/s);
+  assert.match(css, /@keyframes sc-legend-menu-open\s*\{[^}]*translateY\(-5px\) scaleY\(\.98\)/s);
 });
 
 test("Legend Multi Dropdown shows the 44px standard specimen and two fixed 28px compact specimens", async () => {
