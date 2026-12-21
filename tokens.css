@@ -1,6 +1,35 @@
-:root{--sc-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--sc-primary:var(--pair-a,#deded8);--sc-secondary:var(--pair-b,#f1f1ed);--sc-border:#000;--sc-text:#000;--sc-gap:0px;--sc-space:4px;--sc-weight:1000;--sc-line:1;
---sc-micro-height:12px;--sc-micro-stroke:1px;--sc-micro-radius:2px;--sc-micro-font:10px;--sc-micro-focus:.65px;
---sc-mini-height:20px;--sc-mini-stroke:1.5px;--sc-mini-radius:3px;--sc-mini-font:17.5px;--sc-mini-focus:.975px;
---sc-compact-height:28px;--sc-compact-stroke:2px;--sc-compact-radius:4px;--sc-compact-font:24px;--sc-compact-focus:1.3px;
---sc-standard-height:44px;--sc-standard-stroke:3px;--sc-standard-radius:6px;--sc-standard-font:38px;--sc-standard-focus:1.95px;
---sc-supreme-height:60px;--sc-supreme-stroke:3px;--sc-supreme-radius:6px;--sc-supreme-font:52px;--sc-supreme-focus:1.95px;}
+:root {
+  color-scheme: light;
+  --sc-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-primary: var(--pair-a, #36e0f6);
+  --sc-secondary: var(--pair-b, #ff7f6b);
+  --sc-border: #000;
+  --sc-face: var(--sc-primary);
+  --sc-body: #fff;
+  --sc-accent-tone: #ffda47;
+  --sc-weight: 1000;
+  --sc-case: uppercase;
+  --sc-tracking: 0;
+  --sc-line: 1;
+  --sc-gap: 0px;
+  --sc-space: 4px;
+  --sc-focus-ratio: .65;
+  --sc-focus-offset: 0px;
+  --sc-focus-fade: 500ms;
+  --sc-focus-hold: 1500ms;
+  --sc-floating-label-scale: .8;
+  --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
+  --sc-field-focus: color-mix(in srgb, white 85%, var(--sc-primary) 15%);
+  --sc-micro-height: 12px; --sc-micro-stroke: 1px; --sc-micro-radius: 2px; --sc-micro-font: 10px; --sc-micro-text-stroke: .4px; --sc-micro-icon-stroke: 1.5; --sc-micro-focus: .65px;
+  --sc-mini-height: 20px; --sc-mini-stroke: 1.5px; --sc-mini-radius: 3px; --sc-mini-font: 17.5px; --sc-mini-text-stroke: .4px; --sc-mini-icon-stroke: 1.6; --sc-mini-focus: .975px;
+  --sc-compact-height: 28px; --sc-compact-stroke: 2px; --sc-compact-radius: 4px; --sc-compact-font: 24px; --sc-compact-text-stroke: .5px; --sc-compact-icon-stroke: 2; --sc-compact-focus: 1.3px;
+  --sc-standard-height: 44px; --sc-standard-stroke: 3px; --sc-standard-radius: 6px; --sc-standard-font: 38px; --sc-standard-text-stroke: 1px; --sc-standard-icon-stroke: 1.9; --sc-standard-focus: 1.95px;
+  --sc-supreme-height: 60px; --sc-supreme-stroke: 3px; --sc-supreme-radius: 6px; --sc-supreme-font: 52px; --sc-supreme-text-stroke: 1px; --sc-supreme-icon-stroke: 1.9; --sc-supreme-focus: 1.95px;
+  --sc-dropdown-menu-gap: 8px; --sc-dropdown-menu-padding: 4px; --sc-dropdown-row-gap: 3px;
+  --sc-chevron-supreme: 38px; --sc-chevron-standard: 28px; --sc-chevron-compact: 18px; --sc-chevron-mini: 14px; --sc-chevron-micro: 8px;
+}
+:root[data-size="supreme"] { --sc-height: var(--sc-supreme-height); --sc-stroke: var(--sc-supreme-stroke); --sc-radius: var(--sc-supreme-radius); --sc-font-size: var(--sc-supreme-font); --sc-text-stroke: var(--sc-supreme-text-stroke); --sc-icon-stroke: var(--sc-supreme-icon-stroke); --sc-focus: var(--sc-supreme-focus); --sc-chevron-size: var(--sc-chevron-supreme); }
+:root[data-size="standard"] { --sc-height: var(--sc-standard-height); --sc-stroke: var(--sc-standard-stroke); --sc-radius: var(--sc-standard-radius); --sc-font-size: var(--sc-standard-font); --sc-text-stroke: var(--sc-standard-text-stroke); --sc-icon-stroke: var(--sc-standard-icon-stroke); --sc-focus: var(--sc-standard-focus); --sc-chevron-size: var(--sc-chevron-standard); }
+:root[data-size="compact"] { --sc-height: var(--sc-compact-height); --sc-stroke: var(--sc-compact-stroke); --sc-radius: var(--sc-compact-radius); --sc-font-size: var(--sc-compact-font); --sc-text-stroke: var(--sc-compact-text-stroke); --sc-icon-stroke: var(--sc-compact-icon-stroke); --sc-focus: var(--sc-compact-focus); --sc-chevron-size: var(--sc-chevron-compact); }
+:root[data-size="mini"] { --sc-height: var(--sc-mini-height); --sc-stroke: var(--sc-mini-stroke); --sc-radius: var(--sc-mini-radius); --sc-font-size: var(--sc-mini-font); --sc-text-stroke: var(--sc-mini-text-stroke); --sc-icon-stroke: var(--sc-mini-icon-stroke); --sc-focus: var(--sc-mini-focus); --sc-chevron-size: var(--sc-chevron-mini); }
+:root[data-size="micro"] { --sc-height: var(--sc-micro-height); --sc-stroke: var(--sc-micro-stroke); --sc-radius: var(--sc-micro-radius); --sc-font-size: var(--sc-micro-font); --sc-text-stroke: var(--sc-micro-text-stroke); --sc-icon-stroke: var(--sc-micro-icon-stroke); --sc-focus: var(--sc-micro-focus); --sc-chevron-size: var(--sc-chevron-micro); }
