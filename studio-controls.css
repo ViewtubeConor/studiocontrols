@@ -1812,7 +1812,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-binary-radio-motion[data-motion="orbit"] .sc-binary-radio-ring { stroke-width:3.5; }
 .sc-binary-radio-motion[data-motion="spiral"] .sc-binary-radio-spiral { stroke-width:3.5; }
 .sc-binary-radio-rings,.sc-binary-radio-spirals { pointer-events:none; }
-.sc-binary-mark { display:block; width:96%; height:96%; overflow:visible; pointer-events:none; }\n.sc-binary-choice.is-x-checkbox .sc-binary-mark { width:96%; height:96%; }\n.sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:8; }
+.sc-binary-mark { display:block; width:96%; height:96%; overflow:visible; pointer-events:none; }
+.sc-binary-choice.is-x-checkbox .sc-binary-mark { width:96%; height:96%; }
+.sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:8; }
 .sc-binary-mark path {
   fill:none;
   stroke:var(--sc-binary-indicator,var(--pair-b,#ff7f6b));
@@ -1824,7 +1826,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   opacity:0;
   transition:stroke-dashoffset 360ms cubic-bezier(.2,.8,.2,1),stroke 300ms ease,opacity 80ms linear;
 }
-.sc-binary-choice.is-on .sc-binary-mark path { stroke-dashoffset:0; opacity:1; }\n.sc-binary-choice.is-x-checkbox:not(.is-on) .sc-binary-mark path { opacity:0; stroke-dasharray:100 100; stroke-dashoffset:100; }\n.sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path { opacity:1; stroke-dashoffset:0; }
+.sc-binary-choice.is-on .sc-binary-mark path { stroke-dashoffset:0; opacity:1; }
+.sc-binary-choice.is-x-checkbox:not(.is-on) .sc-binary-mark path { opacity:0; stroke-dasharray:100 100; stroke-dashoffset:100; }
+.sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path { opacity:1; stroke-dashoffset:0; }
 .sc-binary-choice.is-color-swap.is-on .sc-binary-mark path { stroke:var(--pair-a,#36e0f6); }
 .sc-binary-choice.is-black-indicator .sc-binary-mark path { stroke:#000; }
 .sc-binary-choice.is-white-indicator .sc-binary-mark path { stroke:#fff; }
