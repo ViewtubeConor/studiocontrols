@@ -1120,3 +1120,145 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-toggle-card-wide { grid-column:1/-1; }
 @media(max-width:700px) { .sc-toggle-grid { grid-template-columns:1fr; } .sc-toggle-card-wide { grid-column:auto; } }
 @media(prefers-reduced-motion:reduce) { .sc-word-control,.sc-double-side-toggle,.sc-bar-toggle,.sc-value-arrow svg,.sc-side-action svg,.sc-bar-cell,.sc-bar-tooltip { transition:none!important; animation:none!important; } }
+
+
+/* Regression fixes from mobile library review — preserve the canonical outer
+   radius while keeping word faces independent of the split-rail columns. */
+.sc-word-control {
+  overflow:hidden;
+  border-radius:var(--sc-radius);
+}
+.sc-word-control[data-layout="side"] {
+  overflow:hidden;
+}
+.sc-word-control[data-layout="side"] .sc-word-face {
+  position:absolute;
+  z-index:0;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  padding:0 calc(var(--sc-height)*.12);
+  pointer-events:none;
+}
+.sc-word-control[data-layout="side"] .sc-word-rail {
+  z-index:2;
+  overflow:hidden;
+}
+.sc-side-action svg {
+  width:65%;
+  height:65%;
+}
+.sc-word-rail > .sc-side-action:first-child {
+  border-bottom:var(--sc-stroke) solid #000;
+}
+.sc-word-rail > .sc-side-action {
+  border-radius:0;
+}
+
+/* Split surfaces retain the outer rounded contour; rails meet the same radius
+   instead of painting square secondary-color corners over the border. */
+.sc-split-shell {
+  overflow:hidden;
+}
+.sc-input-shell > .sc-rail[data-rail="start"] {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-input-shell > .sc-rail[data-rail="end"] {
+  border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
+}
+
+/* Editable face is the center grid cell, not a full-width layer underneath
+   the rails. Its labels may intentionally rise above the top border. */
+.sc-input-shell.sc-split-control > .sc-input-face {
+  position:relative;
+  z-index:1;
+  min-width:0;
+  overflow:visible;
+}
+.sc-input-shell.sc-split-control .sc-floating-field,
+.sc-input-shell.sc-split-control .sc-fixed-label-field {
+  position:relative;
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:visible;
+}
+.sc-input-shell.sc-split-control .sc-floating-field > .sc-input,
+.sc-input-shell.sc-split-control .sc-fixed-label-field > .sc-input {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+}
+.sc-input-shell.sc-split-control .vt-studio-floating-field-label,
+.sc-input-shell.sc-split-control .vt-studio-fixed-field-label {
+  z-index:5;
+}
+.sc-input-shell.sc-split-control .sc-floating-field > .vt-studio-floating-field-label {
+  left:10px;
+}
+.sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
+.sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
+  top:0;
+  left:10px;
+  transform:translateY(-65%);
+}
+.sc-input-shell.sc-split-control .sc-fixed-label-field > .vt-studio-fixed-field-label {
+  top:-10px;
+  left:10px;
+}
+.sc-input-shell.sc-split-control .sc-input {
+  text-align:left;
+}
+
+/* Two-line text is deliberately smaller than the one-line face. Keep both
+   lines inside the 44px standard control instead of allowing them to collide. */
+.sc-face[data-text-format="two-line"],
+.sc-option-label[data-text-format="two-line"],
+.sc-face[data-text-format="title-subtitle"],
+.sc-option-label[data-text-format="title-subtitle"] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  max-height:100%;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+.sc-face[data-text-format="two-line"],
+.sc-option-label[data-text-format="two-line"] {
+  gap:0;
+  padding-top:2px;
+  padding-bottom:2px;
+}
+.sc-face[data-text-format="two-line"] .sc-text-title,
+.sc-option-label[data-text-format="two-line"] .sc-text-title {
+  flex:0 1 auto;
+  font-size:calc(var(--sc-font-size)*.58);
+  line-height:1;
+  transform:none;
+}
+.sc-face[data-text-format="two-line"] .sc-text-subtitle,
+.sc-option-label[data-text-format="two-line"] .sc-text-subtitle {
+  flex:0 1 auto;
+  font-size:calc(var(--sc-font-size)*.28);
+  line-height:1;
+  transform:none;
+}
+.sc-face[data-text-format="title-subtitle"] .sc-text-title,
+.sc-option-label[data-text-format="title-subtitle"] .sc-text-title {
+  flex:0 1 auto;
+  line-height:1;
+  transform:none;
+}
+.sc-face[data-text-format="title-subtitle"] .sc-text-subtitle,
+.sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle {
+  flex:0 1 auto;
+  line-height:1;
+  transform:none;
+}
