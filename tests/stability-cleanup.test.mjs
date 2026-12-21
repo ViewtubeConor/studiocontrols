@@ -23,7 +23,7 @@ test("chevron open and press states each have one generic rule while split rails
   assert.equal(openRules.length, 1, "generic open-state overrides should be consolidated");
   assert.equal(pressRules.length, 1, "duplicate press-state animation rules should be consolidated");
   assert.match(openRules[0][1], /animation:sc-chevron-drop-rise 360ms ease/);
-  assert.match(css, /\\.sc-dropdown\[data-open="true"\] \\.sc-dropdown-trigger \[data-chevron-rail="true"\] > svg,[\s\S]*?animation:sc-chevron-drop-rise 180ms ease/);
+  assert.match(css, /\.sc-dropdown\[data-open="true"\] \.sc-dropdown-trigger \[data-chevron-rail="true"\] > svg,[\s\S]*?animation:sc-chevron-drop-rise 180ms ease/);
 });
 
 
