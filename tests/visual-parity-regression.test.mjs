@@ -19,15 +19,15 @@ test("split button, dropdown trigger and collapsing header use one shared split 
 test("split-left text inputs retain the same shell and left-align editable text", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /class="sc-control sc-split-shell sc-input-shell" data-geometry="shared-split"/);
+  assert.match(app, /class="[^"]*sc-split-shell[^"]*sc-input-shell" data-geometry="shared-split"/);
   assert.match(app, /rail\("search", "start"\)/);
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\]\s+\.sc-input\s*\{[^}]*text-align:left/s);
 });
 
-test("module frame owns one perimeter and the expanded body owns one full-width divider", async () => {
+test("module frame owns one perimeter and the header owns the single body divider", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-module\s*\{[^}]*border:var\(--sc-stroke\) solid var\(--sc-border\)/s);
-  assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:var\(--sc-stroke\)/s);\n  assert.match(css, /\.sc-module > \.sc-module-body\s*\{[^}]*border-top:0/s);
   assert.match(css, /\.sc-collapsing:not\(\[open\]\)\s*>\s*\.sc-module-head\s*\{\s*border-bottom:0/);
 });
 
@@ -35,8 +35,8 @@ test("dropdown option rows use centered global typography and split icon section
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   assert.match(app, /sc-option-label/);
-  assert.match(app, /sc-option-split/);
-  assert.match(css, /\.sc-option-label\s*\{[^}]*justify-content:center/s);
+  assert.match(app, /class="sc-option"/);\n  assert.doesNotMatch(app, /sc-option-split|optionLeft|optionRight/);
+  assert.match(css, /\.sc-option-label\s*\{[^}]*justify-content:center/s);\n  assert.match(css, /\.sc-option > \.sc-rail \\{ display:none!important; \\}/);
   assert.doesNotMatch(app, /[\u{1F300}-\u{1FAFF}]/u);
 });
 
