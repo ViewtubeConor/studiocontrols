@@ -83,24 +83,24 @@ No source item is approved for removal in this first pass. Dead-code and unrefer
 
 Measured from the main branch during the read-only audit:
 
-- CSS: 77,519 bytes / 1,630 lines; 28 occurrences of §!important§; 14 media-query blocks.
-- Keyframes: 8 definitions across 5 names; §sc-chevron-drop-rise§ is defined four times and §sc-chevron-pop§ once. The other names belong to the counter and legend menu families. This is a high-risk candidate for cascade analysis, not a safe automatic deduplication.
+- CSS: 77,519 bytes / 1,630 lines; 28 occurrences of `!important`; 14 media-query blocks.
+- Keyframes: 8 definitions across 5 names; `sc-chevron-drop-rise` is defined four times and `sc-chevron-pop` once. The other names belong to the counter and legend menu families. This is a high-risk candidate for cascade analysis, not a safe automatic deduplication.
 - Repeated standalone selector blocks include:
-  - §.sc-option§ (lines 122, 518)
-  - §.sc-option-label§ (137, 655)
-  - §.sc-input-shell§ (158, 380)
-  - §.sc-split-shell§ (253, 1070)
-  - §.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg§ (332, 489)
-  - §.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg§ (478, 494)
-  - §.sc-menu§ (501, 659)
-  - §.sc-input-shell.sc-split-control > .sc-input-face§ (593, 1076)
-  - §.sc-input-shell.sc-split-control .sc-input§ (605, 1114)
-  - §.sc-input-shell.sc-split-control .sc-input:focus-visible§ (613, 691)
-  - §.sc-option-label[data-text-format="two-line"]§ (705, 1122)
-  - §.sc-option-label[data-text-format="two-line"] .sc-text-subtitle§ (747, 1140)
-  - §.sc-option-label[data-text-format="title-subtitle"] .sc-text-title§ (755, 1152)
-  - §.sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle§ (761, 1158)
-  - §.sc-fixed-label-field§ (801, 866)
+  - `.sc-option` (lines 122, 518)
+  - `.sc-option-label` (137, 655)
+  - `.sc-input-shell` (158, 380)
+  - `.sc-split-shell` (253, 1070)
+  - `.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg` (332, 489)
+  - `.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg` (478, 494)
+  - `.sc-menu` (501, 659)
+  - `.sc-input-shell.sc-split-control > .sc-input-face` (593, 1076)
+  - `.sc-input-shell.sc-split-control .sc-input` (605, 1114)
+  - `.sc-input-shell.sc-split-control .sc-input:focus-visible` (613, 691)
+  - `.sc-option-label[data-text-format="two-line"]` (705, 1122)
+  - `.sc-option-label[data-text-format="two-line"] .sc-text-subtitle` (747, 1140)
+  - `.sc-option-label[data-text-format="title-subtitle"] .sc-text-title` (755, 1152)
+  - `.sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle` (761, 1158)
+  - `.sc-fixed-label-field` (801, 866)
 
 Some selector rules are nested in compact one-line declarations and are not fully represented by this standalone-block list. This is a locator aid, not a complete CSS parser or a declaration that the listed rules are redundant.
 
@@ -108,23 +108,23 @@ JavaScript source inventory:
 
 | File | Lines | Named function/arrow declarations detected | Listener registrations detected |
 |---|---:|---:|---:|
-| §app.js§ | 368 | 24 | 13 |
-| §binary-controls.js§ | 287 | 11 | 1 |
-| §word-toggles.js§ | 313 | 23 | 14 |
+| `app.js` | 368 | 24 | 13 |
+| `binary-controls.js` | 287 | 11 | 1 |
+| `word-toggles.js` | 313 | 23 | 14 |
 
 Distinct listener event names observed include change, pointerdown, pointerup, pointercancel, click, focusin, focusout, keydown and toggle. Listener count alone does not imply duplicate registration; map each registration to its target and lifecycle.
 
 Current test inventory:
 
-| Test file | Lines | Test cases |
+| Test file | Lines |
 |---|---:|---:|
-| §tests/primitive-contract.test.mjs§ | 684 | 63 |
-| §tests/binary-controls.test.mjs§ | 187 | 16 |
-| §tests/split-rail-geometry.test.mjs§ | 24 | 3 |
-| §tests/split-rail-single-grid.test.mjs§ | 64 | 5 |
-| §tests/visual-parity-regression.test.mjs§ | 52 | 5 |
-| §tests/word-toggles.test.mjs§ | 72 | 6 |
-| **Total** | **1,083** | **98** |
+| `tests/primitive-contract.test.mjs` | 684 |
+| `tests/binary-controls.test.mjs` | 187 |
+| `tests/split-rail-geometry.test.mjs` | 24 |
+| `tests/split-rail-single-grid.test.mjs` | 64 |
+| `tests/visual-parity-regression.test.mjs` | 52 |
+| `tests/word-toggles.test.mjs` | 72 |
+| **Total** | **1,083** |
 
 The JavaScript counts are static source inventory counts, not runtime listener counts or a proof of dead code.
 
@@ -136,12 +136,14 @@ The JavaScript counts are static source inventory counts, not runtime listener c
 | Architecture/ownership map | Initial pass complete | README and source file roles |
 | Candidate CSS conflicts | Initial pass complete | Source inspection; not yet fully selector-mapped |
 | JavaScript function/listener map | Pending | Requires full source trace |
-| Test baseline run | Pending CI execution on cleanup PR | Repository command is npm test |
+| Test baseline run | **Failed on documentation-only PR #82 base** | GitHub Actions ran 94 tests: 74 passed, 20 failed. No runtime source files were changed by this PR. |
 | Desktop screenshots | Pending | Browser baseline not captured in this pass |
 | Mobile screenshots | Pending | Browser baseline not captured in this pass |
 | Computed-style matrix | Pending | Must cover five tiers and all families |
 | Keyboard/reduced-motion runtime checks | Pending | Must be browser-verified |
 | Full removal ledger | Pending | No removals authorized yet |
+
+The initial PR #82 CI run executed the unchanged main-branch source and reported **94 tests, 74 passing and 20 failing** in both test workflows. Since this PR changed documentation only, these failures are an existing baseline problem rather than regressions introduced by the documentation commits. The 20 failing cases cluster around split-shell/rail geometry, module header height/seams, input label layering, two-line typography, chevron motion, binary mobile matrix layout, specimen copy, text-input rail corners and Legend Multi Dropdown coverage. This confirms that the current test suite is not green and must be reconciled before any source cleanup. Do not weaken or delete these assertions to obtain a green result; determine whether each assertion represents intended design, stale expectations or missing implementation, and use current reference evidence to decide.
 
 A passing Node test suite alone does not certify pixel parity. If browser evidence is not available, visual parity remains explicitly unverified.
 
@@ -149,8 +151,8 @@ A passing Node test suite alone does not certify pixel parity. If browser eviden
 
 At the latest recheck for this audit update, both were still open and not merged:
 
-- PR #71 — Match binary controls to library x2. Head §77065f5c427648f01144bbcaf10356d396a93334§; touches §binary-controls.js§, §studio-controls.css§ and §tests/binary-controls.test.mjs§.
-- PR #42 — test: assert split rail stacking contract. Head §57c1e4483df24ec7f2ed0ca6edb54aad083ce11f§; touches §studio-controls.css§ and §tests/primitive-contract.test.mjs§.
+- PR #71 — Match binary controls to library x2. Head `77065f5c427648f01144bbcaf10356d396a93334`; touches `binary-controls.js`, `studio-controls.css` and `tests/binary-controls.test.mjs`.
+- PR #42 — test: assert split rail stacking contract. Head `57c1e4483df24ec7f2ed0ca6edb54aad083ce11f`; touches `studio-controls.css` and `tests/primitive-contract.test.mjs`.
 
 Both PRs currently report mergeability as false/unknown in the GitHub API snapshot, so do not assume they can be merged as-is. Their base commits differ from the cleanup PR's initial base. Resolve/reconcile them before changing overlapping files. Recheck live status again before implementation; this snapshot is not permanent.
 
@@ -158,14 +160,16 @@ Both PRs currently report mergeability as false/unknown in the GitHub API snapsh
 
 1. Re-fetch current main and open PR state.
 2. Compare/absorb accepted PR #71 and #42 changes before touching overlapping source.
-3. Run npm test against the exact resulting base and preserve the output.
-4. Capture desktop/mobile screenshots and computed styles for the five tiers and all control families.
-5. Build a complete CSS selector-to-winning-declaration map.
-6. Build a JavaScript function, initializer, listener and event map.
-7. Map each test assertion to the behavior it protects.
-8. Only then select the first source-code consolidation and update this ledger with its evidence.
+3. Reproduce and classify all 20 baseline CI failures without weakening their assertions.
+4. Run npm test against the reconciled base and preserve the output.
+5. Capture desktop/mobile screenshots and computed styles for the five tiers and all control families.
+6. Build a complete CSS selector-to-winning-declaration map.
+7. Build a JavaScript function, initializer, listener and event map.
+8. Map each test assertion to the behavior it protects.
+9. Only then select the first source-code consolidation and update this ledger with its evidence.
 
 ## 8. Change log
 
 - Initial audit register created as part of the stability initiative. No runtime code or visual design was changed.
 - Added static CSS/JavaScript/test inventory and exact candidate selector locations. The inventory is a locator aid, not a declaration that repeated rules are removable.
+- Recorded PR #82's first CI result: 94 tests, 74 passed, 20 failed on unchanged runtime source. Classified baseline test reconciliation as a prerequisite to source cleanup.
