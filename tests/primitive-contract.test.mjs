@@ -378,3 +378,18 @@ test("text input examples use Studio UI and label variants stay on unsplit field
   assert.ok(app.includes('inputField(`${id}-${variant}`, variant, "none")'));
   assert.ok(!app.includes('inputField(`${id}-${variant}`, variant, "double")'));
 });
+
+
+test("global focus glow mode is a top-level setting and uses the ViewTube secondary blurred glow", async () => {
+  const html = await read("../index.html");
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(html, /id="focus-glow-mode"/);
+  assert.match(html, /FOCUS MODE/);
+  assert.match(app, /function applyFocusGlowMode\(enabled\)/);
+  assert.match(app, /#focus-glow-mode/);
+  assert.match(css, /:root\[data-focus-mode="glow"\]/);
+  assert.match(css, /color-mix\(in srgb,var\(--sc-secondary\) 78%,transparent\)/);
+  assert.match(css, /calc\(var\(--sc-height\)\*\.42\)/);
+  assert.match(css, /inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
+});
