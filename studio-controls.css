@@ -601,3 +601,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   background:color-mix(in srgb,var(--sc-primary) 22%,white);
 }
 .sc-option[aria-selected="true"] { background:var(--sc-secondary); }
+
+.sc-input-shell[data-input-split="left"] .sc-input { text-align:left; }
+.sc-module-head { list-style:none; cursor:default; }
+.sc-module-head::-webkit-details-marker { display:none; }
