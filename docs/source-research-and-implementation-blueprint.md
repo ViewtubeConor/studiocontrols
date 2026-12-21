@@ -56,7 +56,7 @@ The source's machine-readable token says Micro stroke 1px and radius 2px. The ol
 - Split icon/action rails and focus outlines use the active secondary pair.
 - Text/glyphs on button faces and rail icons are black in the source Studio Controls system.
 - Editable fields use primary text/glyph/caret at rest and black text/glyphs when focused, while retaining the primary inset and caret.
-- The actual pair is selected by the active toolbox palette; it is not a hard-coded universal A/B combination.
+- The actual pair is selected by the active toolbox palette; it is not a hard-coded universal A/B combination. The standalone page exposes two pair selectors backed by the same twelve-stop spectrum so the primary/secondary roles can be inspected interactively; the default preview pair is cyan/coral.
 
 Observed source fallbacks: Pair A `#36e0f6` (cyan), Pair B `#ff7f6b` (coral). These fallbacks must never override host `--pair-a` / `--pair-b`.
 
