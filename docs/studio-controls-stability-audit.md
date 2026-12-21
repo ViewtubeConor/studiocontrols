@@ -108,7 +108,7 @@ JavaScript source inventory:
 
 | File | Lines | Named function/arrow declarations detected | Listener registrations detected |
 |---|---:|---:|---:|
-| `app.js` | 368 | 25 | 13 |
+| `app.js` | 375 | 25 | 13 |
 | `binary-controls.js` | 287 | 11 | 1 |
 | `word-toggles.js` | 313 | 23 | 15 |
 
@@ -119,16 +119,17 @@ Current test inventory:
 | Test file | Lines | Test cases |
 |---|---:|---:|
 | `tests/binary-controls.test.mjs` | 188 | 16 |
-| `tests/primitive-contract.test.mjs` | 676 | 58 |
+| `tests/primitive-contract.test.mjs` | 670 | 57 |
 | `tests/split-rail-geometry.test.mjs` | 30 | 4 |
 | `tests/split-rail-single-grid.test.mjs` | 65 | 5 |
 | `tests/visual-parity-regression.test.mjs` | 52 | 5 |
 | `tests/word-toggles.test.mjs` | 72 | 6 |
 | `tests/word-toggle-split-geometry.test.mjs` | 55 | 3 |
 | `tests/stability-cleanup.test.mjs` | 36 | 4 |
-| **Total** | **1,174** | **101** |
+| `tests/split-rail-icons.test.mjs` | 35 | 3 |
+| **Total** | **1,203** | **103** |
 
-The JavaScript counts are static source inventory counts, not runtime listener counts or a proof of dead code.
+The JavaScript counts are static source inventory counts, not runtime listener counts or a proof of dead code. A first target map shows two document-level `pointerdown` handlers in `app.js`—one closes open Legend Multi menus and one closes standard dropdowns. These are a candidate for one shared outside-dismiss handler, provided event ordering and both close paths remain covered. The other delegated click/keydown and pointer/focus handlers have distinct responsibilities and are not presumed duplicates.
 
 ## 5. Baseline status
 
@@ -145,7 +146,7 @@ The JavaScript counts are static source inventory counts, not runtime listener c
 | Keyboard/reduced-motion runtime checks | Pending | Must be browser-verified |
 | Full removal ledger | Partial | PR #83 and #85 document verified removals/consolidations; full repository-wide ledger remains pending |
 
-The original main-branch baseline was **94 tests, 74 passing and 20 failing**. That initial failure set was triaged and reconciled against current source/design contracts. PR #83 and #84 changed source/token ownership; PR #85 corrected the remaining side-toggle geometry and stacked-icon sizing, and updated the associated assertions. The current PR #85 head runs **101 tests, 101 passing and 0 failing** in both CI workflows. The original failure table is retained above as historical triage; it is not a statement of current test status. No test was deleted or weakened merely to make CI green.
+The original main-branch baseline was **94 tests, 74 passing and 20 failing**. That initial failure set was triaged and reconciled against current source/design contracts. PR #83 and #84 changed source/token ownership; PR #85 corrected the remaining side-toggle geometry and stacked-icon sizing, and updated the associated assertions. The current PR #85 head, including PR #86's merged Lucide icon tests, runs **103 tests, 103 passing and 0 failing** in both CI workflows. The original failure table is retained above as historical triage; it is not a statement of current test status. No test was deleted or weakened merely to make CI green.
 
 The current Node suite is green, but this does not certify pixel parity. Browser screenshots and computed-style comparisons are still pending; visual parity remains explicitly unverified.
 
@@ -178,7 +179,7 @@ The original suite mixed stale implementation-specific expectations with real so
 
 ## 7. Concurrent pull requests
 
-At the latest recheck after PRs #82–#84 were merged, both older requests remained open and unmerged:
+At the latest recheck after PRs #82–#84 and #86 were merged, PR #85 remained open as a draft. The two older requests remained open and unmerged:
 
 - PR #71 — Match binary controls to library x2. Head `77065f5c427648f01144bbcaf10356d396a93334`; touches `binary-controls.js`, `studio-controls.css` and `tests/binary-controls.test.mjs`.
 - PR #42 — test: assert split rail stacking contract. Head `57c1e4483df24ec7f2ed0ca6edb54aad083ce11f`; touches `studio-controls.css` and `tests/primitive-contract.test.mjs`.
@@ -204,4 +205,5 @@ Both PRs currently report mergeability as false/unknown in the GitHub API snapsh
 - PR #83 merged the first behavior-preserving source cleanup: duplicate text-input rail-radius overrides removed; ignored `splitLabel` arguments removed; duplicate chevron transition correction consolidated.
 - PR #84 moved `--sc-split-rail-track` to the global token owner in `tokens.css` and added shared word-toggle geometry coverage.
 - PR #85 continues the cleanup: one chevron base transition, one effective drop-rise keyframe, one generic open-state rule and one press-state rule; shared split-rail token assertions; side-toggle rail tracks and stacked icon sizing reconciled to the source contract.
-- PR #85 CI result: 101 tests, 101 passed, 0 failed in both workflows. Browser screenshots/computed-style parity remain pending.
+- PR #85 CI result after PR #86 reconciliation: 103 tests, 103 passed, 0 failed in both workflows. Browser screenshots/computed-style parity remain pending.
+- PR #86's centralized Lucide registry superseded the earlier shared Settings2 rail assertion; the test was removed because the new per-primitive icon test is more specific and complete.
