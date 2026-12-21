@@ -17,8 +17,10 @@
     '<div class="sc-section-head"><h2>07 / Binary Controls</h2><p>STUDIO SWITCH · RADIO · CHECKBOX</p></div>',
     '<p class="sc-toggle-intro">Twenty Standard 44px specimens. Five components share one four-skin comparison matrix.</p>',
     '<div class="sc-binary-component-headings" data-component-headings><span>ROUND</span><span>RECTANGLE</span><span>RADIO</span><span>CHECKBOX</span><span>X CHECKBOX</span></div>',
+    '<div class="sc-binary-matrix-viewport">',
     '<div class="sc-binary-skin-headings" data-skin-headings><span>SOLID</span><span>COLOR SWAP</span><span>BLACK</span><span>WHITE</span></div>',
-    '<div class="sc-binary-matrix" data-control-matrix></div>'
+    '<div class="sc-binary-matrix" data-control-matrix></div>',
+    '</div>'
   ].join("");
 
   const matrix = section.querySelector("[data-control-matrix]");
@@ -206,12 +208,10 @@
     ].filter(Boolean).join(" ");
     button.dataset.controlKind = kind;
     button.dataset.skin = skin;
-    button.dataset.size = "standard";
     if (kind === "switch") button.dataset.shape = shape;
     if (kind === "checkbox") button.setAttribute("data-mark", "check");
     if (kind === "x-checkbox") button.setAttribute("data-mark", "xwide");
     button.setAttribute("data-vt-studio-control", "true");
-    button.setAttribute("data-size", "standard");
     button.setAttribute("role", kind === "switch" ? "switch" : kind === "radio" ? "radio" : "checkbox");
     button.setAttribute("aria-checked", String(checked));
     button.setAttribute("aria-pressed", String(checked));
