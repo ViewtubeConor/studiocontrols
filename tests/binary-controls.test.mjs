@@ -17,7 +17,7 @@ test("binary controls library includes the exact 20 confirmed 44px specimens", a
 test("binary control specimens preserve the production 44px geometry and switch proportions", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../binary-controls.js");
-  assert.match(app, /data-size="standard"/);
+  assert.ok(app.includes('setAttribute("data-size", "standard")'));
   assert.match(css, /--sc-binary-switch-width:\s*75\.68px/);
   assert.match(css, /--sc-binary-switch-handle:\s*36\.667px/);
   assert.match(css, /--sc-binary-switch-travel:\s*31\.68px/);
