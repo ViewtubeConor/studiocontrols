@@ -45,7 +45,7 @@ test("dropdown options use centered typography without obsolete split rails or e
 
 test("chevron uses a 15px Standard-tier drop/rise and 450ms rotation", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /translate:0 calc\(var\(--sc-height\)\*\.340909\)/);
+  assert.match(css, /translate:0 calc\(var\(--sc-height\)\*\.3409\)/);
   assert.match(css, /translate:0 0/);
   assert.match(css, /transition:rotate 450ms ease/);
 });

@@ -24,7 +24,8 @@ test("buttons, dropdown triggers and collapsed headers share one 44px outer-heig
 });
 
 test("button, dropdown and collapsed module rails use square visible faces", () => {
-  assert.match(rule(".sc-split-shell"), /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(css, /--sc-split-rail-track\s*:/, "split track token has one global owner");
   assert.match(rule('.sc-split-shell[data-split="left"]'), /var\(--sc-split-rail-track\)/);
   assert.match(rule('.sc-split-shell[data-split="right"]'), /var\(--sc-split-rail-track\)/);
   assert.match(rule('.sc-split-shell[data-split="double"]'), /var\(--sc-split-rail-track\)/);

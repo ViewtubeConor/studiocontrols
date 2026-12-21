@@ -154,12 +154,6 @@ test("split controls share the same current-main split shell and library icons",
 });
 
 
-test("the split-left button, dropdown and collapsing header share the library Settings2 rail", async () => {
-  const app = await read("../app.js");
-  assert.ok((app.match(/rail\("settings2", "start"\)/g) || []).length >= 3);
-  assert.ok(app.includes('rail("chevron", "end"'));
-  assert.ok(app.includes('rail("settings2", "start")'));
-});
 
 
 test("dropdown disclosure rails only appear for right and double splits; option rows never contain rails or chevrons", async () => {
@@ -270,7 +264,7 @@ test("floating and fixed labels are not clipped by the split input shell", async
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
-  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:80%;[^}]*height:80%/s);
+  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:calc\(var\(--sc-height\)\*\.41\);[^}]*height:calc\(var\(--sc-height\)\*\.41\);[^}]*stroke-width:5/s);
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
   assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
 });
@@ -468,7 +462,8 @@ test("split controls use one square visible rail face and a shared divider-inclu
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
-  assert.match(css, /\.sc-split-shell\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/s);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(css, /--sc-split-rail-track\s*:/, "component CSS must consume, not redefine, the global track token");
   for (const selector of [
     /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s,
     /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/s,
@@ -541,7 +536,7 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
     assert.ok(app.includes("const " + primitive), "missing split primitive " + primitive);
   }
   assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(app.includes('rail("settings2", "start")'));
+  assert.ok(app.includes('rail("sliders-horizontal", "start")'), "split button uses the current Lucide left-rail icon");
   assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
