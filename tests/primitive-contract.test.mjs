@@ -418,7 +418,7 @@ test("selected dropdown option uses the secondary color", async () => {
 test("module and dropdown chevron drop is shallower and eases more slowly at its start", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /@keyframes sc-chevron-drop-rise\s*\{[^}]*35%\s*\{\s*translate:0 6px/s);
-  assert.match(css, /animation:sc-chevron-drop-rise 480ms ease/);
+  assert.match(css, /animation:sc-chevron-drop-rise 720ms ease/);
 });
 
 
