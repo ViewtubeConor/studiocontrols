@@ -98,6 +98,11 @@
     setRadioOpacity(rings, motion === "spiral" ? 0 : 1 - merge);
     setRadioOpacity(arms, motion === "spiral" ? radioEase(t / 0.12) * (1 - merge) : 0);
     if (motion === "build") {
+      const buildMiddle = 51.84, buildOuter = 92.68;
+      middle.setAttribute("stroke-dasharray", String(buildMiddle));
+      outer.setAttribute("stroke-dasharray", String(buildOuter));
+      middle.setAttribute("stroke-dashoffset", String(buildMiddle * (1 - radioEase((t - 0.1) / 0.36))));
+      outer.setAttribute("stroke-dashoffset", String(buildOuter * (1 - radioEase((t - 0.22) / 0.4))));
       setRadioScale(core, radioEase(t / 0.22));
       setRadioScale(middle, radioEase((t - 0.1) / 0.36));
       setRadioScale(outer, radioEase((t - 0.22) / 0.4));
