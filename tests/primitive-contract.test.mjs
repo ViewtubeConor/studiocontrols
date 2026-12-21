@@ -211,3 +211,19 @@ test("global text format selector offers one-line, two-line and title/subtitle l
   assert.match(css, /\.sc-face\[data-text-format="title-subtitle"\]/);
   assert.doesNotMatch(css, /\.sc-input-shell[^}]*data-text-format/s);
 });
+
+
+test("all editable text fields use the global character-width block caret", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /:where\([\s\S]*?input:not\(\[type="checkbox"\][\s\S]*?textarea[\s\S]*?\[contenteditable\]:not\(\[contenteditable="false"\]\)[\s\S]*?\)\s*\{[\s\S]*?caret-shape:\s*block\s*;/);
+  assert.match(css, /caret-color:\s*var\(--sc-text-caret-color\)/);
+  assert.match(css, /--sc-text-caret-color:\s*var\(--sc-primary,\s*var\(--pair-a,\s*#36e0f6\)\)/);
+  assert.match(css, /input:not\(\[type="checkbox"\], \[type="radio"\]/);
+});
+
+test("custom Studio text fields receive the same block caret contract", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input,/);
+  assert.match(css, /textarea\[data-vt-studio-control="true"\]/);
+  assert.match(css, /\[contenteditable\]\[data-vt-studio-control="true"\]/);
+});
