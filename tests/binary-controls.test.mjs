@@ -130,3 +130,11 @@ test("four binary skins use the exact library x2 resting and selected fill pairi
   assert.ok(css.includes(".sc-binary-switch.is-black-indicator.is-on,.sc-binary-switch.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
   assert.ok(css.includes(".sc-binary-choice.is-black-indicator.is-on,.sc-binary-choice.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
 });
+
+
+test("each binary-control skin set stays in one four-column row at mobile widths", async () => {
+  const css = await read("../studio-controls.css");
+  const specimenRules = [...css.matchAll(/\.sc-binary-specimens\s*\{([^}]*)\}/g)].map(match => match[1]);
+  assert.ok(specimenRules.length > 0);
+  assert.ok(specimenRules.every(rule => /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(rule)));
+});
