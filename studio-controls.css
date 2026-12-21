@@ -970,7 +970,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid #000; }
 .sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:#000; cursor:pointer; }
 .sc-value-arrow svg { display:block; width:82%; height:82%; stroke:currentColor; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
-.sc-side-action svg { display:block; width:41%; height:41%; stroke:currentColor; stroke-width:5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
+.sc-side-action svg { display:block; width:80%; height:80%; stroke:currentColor; stroke-width:5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-value-arrow:focus,.sc-value-arrow:focus-visible,.sc-side-action:focus,.sc-side-action:focus-visible { outline:none; }
 .sc-value-arrow:active:not(:disabled) svg,.sc-side-action:active:not(:disabled) svg { animation:sc-counter-pop 180ms cubic-bezier(.2,.8,.2,1); }
 .sc-value-arrow[data-press-holding="true"] svg,.sc-side-action[data-press-holding="true"] svg { animation:sc-counter-hold-pulse 1.15s ease-in-out infinite; }
@@ -1052,10 +1052,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-control[data-layout="side"] .sc-word-rail {
   z-index:2;
   overflow:hidden;
-}
-.sc-side-action svg {
-  width:80%;
-  height:80%;
 }
 .sc-word-rail > .sc-side-action:first-child {
   border-bottom:var(--sc-stroke) solid #000;
