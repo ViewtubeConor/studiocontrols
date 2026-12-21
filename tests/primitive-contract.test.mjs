@@ -34,11 +34,10 @@ test("the active palette pair is selected from the twelve-stop ViewTube spectrum
   assert.ok(app.includes('setProperty("--pair-b"'));
   assert.ok(html.includes('id="pair-a"'));
   assert.ok(html.includes('id="pair-b"'));
-  for (const color of ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"]) assert.ok(html.includes(color), `missing palette stop ${color}`);
+  for (const color of ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"]) assert.ok(html.includes(color), "missing palette stop " + color);
   assert.ok(tokens.includes("--sc-primary: var(--pair-a"));
   assert.ok(tokens.includes("--sc-secondary: var(--pair-b"));
 });
-
 test("only the five named direct primitive designs are implemented", async () => {
   const app = await read("../app.js");
   for (const name of ["StudioSplitButton", "StudioTextInput", "StudioDropdown", "StudioTopSplitModule", "StudioCollapsingTopSplitModule"]) {
