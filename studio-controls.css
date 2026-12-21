@@ -1379,14 +1379,19 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   display:flex; align-items:center; justify-content:center; gap:4px;
   min-width:0; max-width:100%; overflow:hidden; text-align:center; white-space:nowrap;
 }
+.sc-legend-trigger .sc-dropdown-label {
+  align-items:center;
+  justify-content:center;
+  transform:none;
+}
 .sc-legend-trigger-text [data-legend-label] { min-width:0; overflow:hidden; text-overflow:clip; white-space:nowrap; }
 .sc-legend-count-badge {
   position:absolute; z-index:1; right:calc(var(--sc-height)*.82 + 10px); top:50%;
   display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
   width:calc(var(--sc-height)*.5); height:calc(var(--sc-height)*.5); min-width:calc(var(--sc-height)*.5);
   aspect-ratio:1; padding:0; transform:translateY(-50%);
-  border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius);
-  background:var(--sc-secondary); color:#000;
+  border:var(--sc-stroke) solid #000; border-radius:var(--sc-radius);
+  background:#000; color:#fff;
   font-size:calc(var(--sc-height)*.32); font-weight:var(--sc-weight);
   line-height:var(--sc-line); letter-spacing:var(--sc-tracking);
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
@@ -1438,7 +1443,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   to { opacity:1; transform:translateY(0) scaleY(1); }
 }
 @media(prefers-reduced-motion:reduce) {
-  .sc-legend-menu,.sc-legend-chevron,.sc-legend-checkbox svg { animation-duration:.01ms; transition:none; }
+  .sc-legend-menu,.sc-legend-checkbox svg { animation-duration:.01ms; transition:none; }
 }
 
 /* Binary Controls — shared five-tier geometry from tokens.css. */
