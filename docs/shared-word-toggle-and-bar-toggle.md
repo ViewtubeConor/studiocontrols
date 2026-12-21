@@ -34,6 +34,7 @@ Bar Toggle is a 0–100 meter, not a five-step counter. It:
 - Five global size tiers are inherited from tokens.css.
 - Active --pair-a / --pair-b roles remain authoritative.
 - Horizontal chevrons are 82% of control height with stroke 2.5. Stacked up/down chevrons are 41% of control height with stroke 5, preserving rendered line weight.
+- Arrow and Side Toggle rails consume the single global `--sc-split-rail-track` token from `tokens.css`; the rail track includes the divider while the visible face remains square at `--sc-rail-size`. Do not substitute `--sc-rail-size` for the grid track.
 - Chevron press pop uses the shared 180ms cubic-bezier animation; hold uses a 1.15s pulse.
 - Focus mode uses one secondary-pair outline at 65% of tier stroke, zero offset and 500ms transition. The active side's text changes to black; no extra light fill is introduced.
 - Double Side Toggle owns one outer focus outline; nested halves do not draw their own.
