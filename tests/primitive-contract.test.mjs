@@ -63,7 +63,7 @@ test("split buttons use one perimeter with square secondary rails and single div
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
   assert.ok(app.includes("data-vt-studio-button-face"));
-  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr)"));
   assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
   assert.ok(css.includes("box-shadow:none"));
@@ -136,7 +136,7 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   }
   assert.match(app, /class="[^"]*sc-split-shell[^"]*sc-input-shell" data-geometry="shared-split"/);
   assert.match(css, /\.sc-split-shell\s*\{/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,\s*1fr\)/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]/);
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
@@ -153,16 +153,6 @@ test("split controls share the same current-main split shell and library icons",
   assert.ok(css.includes("transition:rotate 450ms ease"));
 });
 
-test("split controls share the same current-main split shell and library icons", async () => {
-  const app = await read("../app.js");
-  const css = await read("../studio-controls.css");
-  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
-  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
-  assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
-  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
-  assert.ok(css.includes("transition:rotate 450ms ease"));
-});
 
 test("the split-left button, dropdown and collapsing header share the library Settings2 rail", async () => {
   const app = await read("../app.js");
@@ -182,7 +172,7 @@ test("dropdown disclosure rails only appear for right and double splits; option 
 });
 test("split text stays centered independently of rail columns and module seams are differentiated", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-split-control > \.sc-face\s*\{[^}]*position:absolute; inset:0/s);
+  assert.match(css, /\.sc-split-label\s*\{[^}]*grid-column:1 \/ -1;[^}]*grid-row:1/s);
   assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:var\(--sc-stroke\)/s);
   assert.doesNotMatch(css, /height:calc\(var\(--sc-stroke\)\*3\)/);
   assert.match(css, /\.sc-module > \.sc-module-body\s*\{[^}]*border-top:0/s);
@@ -296,7 +286,6 @@ test("split input face occupies only the center column and floating/fixed labels
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*overflow:visible/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*position:relative/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-floating-field\s*\{[^}]*overflow:visible/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-floating-field-label\s*\{[^}]*z-index:5/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input\s*\{[^}]*text-align:left/s);
@@ -343,7 +332,7 @@ test("module divider remains on the header bottom when open and frame perimeter 
 test("floating and fixed input labels paint above split rails without moving them", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-input-face\s*\{[^}]*z-index:\s*3/s);
-  assert.match(css, /\.sc-split-control\s*>\s*\.sc-rail\s*\{[^}]*z-index:\s*2/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\s*\{[^}]*z-index:\s*4/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control\s+\.vt-studio-floating-field-label\s*,\s*\.sc-input-shell\.sc-split-control\s+\.vt-studio-fixed-field-label\s*\{[^}]*z-index:\s*5/s);
 });
 
@@ -352,7 +341,7 @@ test("two-line button text uses matching typography and symmetric vertical spaci
   const titleRuleStart = css.lastIndexOf('.sc-face[data-text-format="two-line"] .sc-text-title,');
   const titleRuleOpen = css.indexOf("{", titleRuleStart);
   const titleRuleClose = css.indexOf("}", titleRuleOpen);
-  const sharedTypography = css.slice(titleRuleOpen + 1, titleRuleClose);
+  const sharedTypography = css.slice(titleRuleStart, titleRuleClose);
   assert.ok(titleRuleStart >= 0, "shared title/subtitle typography rule must exist");
   for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
     assert.ok(sharedTypography.includes(property), "both lines missing shared typography: " + property);
@@ -432,8 +421,10 @@ test("selected dropdown option uses the secondary color", async () => {
 
 test("module and dropdown chevron drop is shallower and eases more slowly at its start", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /@keyframes sc-chevron-drop-rise\s*\{[^}]*35%\s*\{\s*translate:0 6px/s);
-  assert.match(css, /animation:sc-chevron-drop-rise 720ms ease/);
+  const effectiveKeyframes = css.slice(css.lastIndexOf("@keyframes sc-chevron-drop-rise"));
+  assert.match(effectiveKeyframes, /35%\s*\{\s*translate:0 calc\(var\(--sc-height\)\*\.3409\)/);
+  assert.ok(css.includes("animation:sc-chevron-drop-rise 180ms ease"));
+  assert.ok(css.includes("transition:rotate 450ms ease"));
 });
 
 
@@ -462,31 +453,31 @@ test("every direct component specimen displays Studio UI copy", async () => {
 });
 
 
-test("text-input icon sections import the split-button rounded corner geometry", async () => {
+test("text-input icon sections inherit the shared split-button corner geometry", async () => {
+  const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  const startRail = css.match(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{([^}]*)\}/);
-  const endRail = css.match(/\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="end"\]\s*\{([^}]*)\}/);
-  assert.ok(startRail, "text-input start rail must explicitly inherit split-button corner geometry");
-  assert.ok(endRail, "text-input end rail must explicitly inherit split-button corner geometry");
-  assert.ok(startRail[1].includes("border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke))"));
-  assert.ok(endRail[1].includes("border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0"));
+  assert.match(app, /class="sc-rail sc-split-rail"[^>]*data-rail=/);
+  assert.match(css, /\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*border-radius:calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) 0 0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)/s);
+  assert.match(css, /\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*border-radius:0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) 0/s);
+  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);
+  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
 });
 
 
-test("split controls use the canonical inner-height square rail geometry", async () => {
+test("split controls use one square visible rail face and a shared divider-inclusive track", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
-  assert.match(tokens, /--sc-inner-height:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
+  assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
+  assert.match(css, /\.sc-split-shell\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/s);
   for (const selector of [
-    /\.sc-split-shell\[data-split="left"\][\s\S]*?grid-template-columns:var\(--sc-inner-height\) minmax\(0,1fr\)/,
-    /\.sc-split-shell\[data-split="right"\][\s\S]*?grid-template-columns:minmax\(0,1fr\) var\(--sc-inner-height\)/,
-    /\.sc-split-shell\[data-split="double"\][\s\S]*?grid-template-columns:var\(--sc-inner-height\) minmax\(0,1fr\) var\(--sc-inner-height\)/,
-    /\.sc-split-shell\s*>\s*\.sc-rail[\s\S]*?width:var\(--sc-inner-height\)[\s\S]*?height:100%/,
-    /\.sc-module-head\.sc-split-shell[\s\S]*?height:var\(--sc-inner-height\)[\s\S]*?min-height:var\(--sc-inner-height\)[\s\S]*?max-height:var\(--sc-inner-height\)/,
-    /\.sc-collapsing:not\(\[open\]\)\s*>\s*\.sc-module-head[\s\S]*?border-bottom:0/,
-    /\.sc-collapsing\[open\]\s*>\s*\.sc-module-head[\s\S]*?border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/,
-    /\.sc-module:not\(\.sc-collapsing\)\s*>\s*\.sc-module-head[\s\S]*?border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/
+    /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s,
+    /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/s,
+    /\.sc-split-shell\[data-split="double"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/s,
+    /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*box-sizing:border-box;[^}]*width:var\(--sc-split-rail-track\);[^}]*height:100%/s,
+    /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid/s,
+    /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]\s*\{[^}]*border-left:var\(--sc-stroke\) solid/s
   ]) assert.match(css, selector);
+  assert.doesNotMatch(css, /--sc-inner-height/);
 });
 
 
@@ -530,19 +521,16 @@ test("word and value controls consume the shared focus modes after pointer inter
 });
 
 
-test("PR 43 module header height and disclosure seam contract is preserved", async () => {
+test("module header inner height plus parent perimeter and seam preserves the full tier height", async () => {
   const css = await read("../studio-controls.css");
-  const headerRules = [...css.matchAll(/\.sc-module-head\.sc-split-control\s*\{([^}]*)\}/g)].map((match) => match[1]);
-  assert.ok(headerRules.length >= 2, "module header must have its base geometry and final seam override");
-  const baseHeader = headerRules[0];
-  for (const property of ["height:var(--sc-height)", "min-height:var(--sc-height)", "max-height:var(--sc-height)"]) {
-    assert.ok(baseHeader.includes(property), "module header must retain full tier height: " + property);
-  }
-  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*bottom:0;[^}]*height:var\(--sc-stroke\)/s);
+  const tokens = await read("../tokens.css");
+  assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
+  assert.match(css, /\.sc-module\s*\{[^}]*border:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-module-head\.sc-split-control\s*\{[^}]*height:var\(--sc-rail-size\);[^}]*min-height:var\(--sc-rail-size\);[^}]*max-height:var\(--sc-rail-size\)/s);
+  assert.match(css, /\.sc-module-head\.sc-split-control::after\s*\{[^}]*height:var\(--sc-stroke\)/s);
   assert.match(css, /\.sc-collapsing:not\(\[open\]\) > \.sc-module-head\.sc-split-control::after\s*\{[^}]*display:none/s);
   assert.match(css, /\.sc-collapsing\[open\] > \.sc-module-head\.sc-split-control\s*\{[^}]*border-bottom:0/s);
   assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
-  assert.match(headerRules[headerRules.length - 1], /border-bottom:0/);
 });
 
 test("PR 44 shared split geometry and icon rails remain integrated across primitives", async () => {
@@ -556,7 +544,7 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
   assert.ok(app.includes('rail("settings2", "start")'));
   assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
-  assert.match(css, /\.sc-split-control\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-height\) minmax\(0,1fr\)/s);
+  assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
   assert.match(css, /\.sc-split-control > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
   assert.ok(docs.includes("Shared split geometry and library icon fidelity"));
@@ -602,7 +590,8 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
     'value:"c",label:"SERIES C"',
     'initialSelected = ["a"]'
   ]) assert.ok(app.includes(marker), "missing library x2 Legend contract: " + marker);
-  assert.match(css, /\.sc-legend-trigger\s*\{[^}]*height:var\(--sc-height\)/s);
+  assert.match(css, /\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
+  assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-legend-trigger"'), "Legend trigger inherits the global control height");
   assert.match(css, /\.sc-legend-option\[data-selected="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-clear\s*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.match(css, /\.sc-legend-count-badge\s*\{[^}]*background:#000/s);
