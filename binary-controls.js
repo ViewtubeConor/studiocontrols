@@ -239,8 +239,8 @@
       button.dataset.radioMotionRun = "0";
     } else {
       const mark = kind === "checkbox"
-        ? '<path d="M 7 26 L 19 39 L 43 11"/>'
-        : '<path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/>';
+        ? '<path class="sc-binary-mark-check" pathLength="100" d="M 7 26 L 19 39 L 43 11"/>'
+        : '<path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/>';
       button.innerHTML = '<svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false">' + mark + '</svg>';
     }
     return button;
