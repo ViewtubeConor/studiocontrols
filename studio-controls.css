@@ -1372,3 +1372,16 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
     drop-shadow(0 0 calc(var(--sc-height)*.20) color-mix(in srgb,var(--sc-secondary) 48%,transparent))
     drop-shadow(0 0 calc(var(--sc-height)*.42) color-mix(in srgb,var(--sc-secondary) 24%,transparent));
 }
+
+
+/* Text-input split rails stay in their grid tracks above the editable face. */
+.sc-input-shell.sc-split-control > .sc-split-rail {
+  position:relative;
+  inset:auto;
+  z-index:4;
+  grid-row:1;
+  align-self:stretch;
+  height:100%;
+}
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }
+.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }
