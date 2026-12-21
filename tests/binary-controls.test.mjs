@@ -47,8 +47,8 @@ test("radio control cycles through the three library x2 motion designs", async (
   assert.ok(app.includes('["build", "orbit", "spiral"]'));
   assert.ok(app.includes("requestAnimationFrame"));
   assert.ok(app.includes("getTotalLength"));
-  assert.ok(app.includes("data-radio-motion"));
-  for (const name of ["vt-studio-radio-ring-outer", "vt-studio-radio-ring-inner", "vt-studio-radio-spiral-a", "vt-studio-radio-spiral-b"]) {
+  assert.ok(app.includes("dataset.radioMotion"));
+  for (const name of ["sc-binary-radio-ring-outer", "sc-binary-radio-ring-inner", "sc-binary-radio-spiral-a", "sc-binary-radio-spiral-b"]) {
     assert.ok(app.includes(name), "missing radio detail " + name);
   }
   assert.ok(css.includes(".sc-binary-radio-motion circle"));
@@ -93,4 +93,13 @@ test("bar tooltip and side word face match library x2 geometry", async () => {
   assert.ok(css.includes("--sc-tooltip-spout:12px"));
   assert.ok(css.includes("padding:0 calc(var(--sc-stroke)*1.33)"));
   assert.ok(css.includes('justify-content:flex-start'));
+});
+
+test("four binary skins use the exact library x2 resting and selected fill pairing", async () => {
+  const css = await read("../studio-controls.css");
+  assert.ok(css.includes("color-mix(in srgb,var(--pair-a,#36e0f6) 38%,white)"));
+  assert.ok(css.includes(".sc-binary-switch.is-color-swap.is-on { background:var(--pair-b,#ff7f6b); }"));
+  assert.ok(css.includes(".sc-binary-switch.is-color-swap.is-on .sc-binary-switch-handle { background:var(--pair-a,#36e0f6); }"));
+  assert.ok(css.includes(".sc-binary-switch.is-black-indicator.is-on,.sc-binary-switch.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
+  assert.ok(css.includes(".sc-binary-choice.is-black-indicator.is-on,.sc-binary-choice.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
 });
