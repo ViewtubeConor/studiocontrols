@@ -252,7 +252,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-collapsing[open] .sc-chevron {
   rotate:180deg;
   transition-delay:30ms;
-  animation:sc-chevron-drop-rise 480ms ease;
+  animation:sc-chevron-drop-rise 720ms ease;
 }
 .sc-dropdown-trigger:active .sc-chevron,
 .sc-collapsing > summary:active .sc-chevron {
