@@ -236,3 +236,12 @@ test("library app module parses before the browser can render its designs", asyn
   const result = spawnSync(process.execPath, ["--check", appPath], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+
+test("library entry point supports direct file opening without module loading", async () => {
+  const html = await read("../index.html");
+  const app = await read("../app.js");
+  assert.match(html, /<script\\s+defer\\s+src="\\.\\/app\\.js"><\\/script>/);
+  assert.doesNotMatch(html, /type="module"/);
+  assert.doesNotMatch(app, /^export\\s/m);
+});
