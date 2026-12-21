@@ -800,3 +800,31 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-module.sc-collapsing[open] > .sc-module-body {
   border-top:0;
 }
+
+
+/* Global editable-text caret contract, ported from ViewTube's original
+   studio-text-caret.css. Keep this after every field-family rule so later
+   component styles cannot silently reset the caret. Unsupported browsers
+   retain the accent-coloured native bar caret. */
+:where(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+  textarea,
+  [contenteditable]:not([contenteditable="false"])
+) {
+  --sc-text-caret-color: var(--sc-primary, var(--pair-a, #36e0f6));
+  caret-color: var(--sc-text-caret-color);
+  caret-shape: block;
+}
+
+/* Explicit field-family coverage protects custom controls and editable
+   surfaces that carry their own ViewTube-compatible data attributes. */
+:where(
+  .sc-input,
+  input[data-vt-studio-control="true"]:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+  textarea[data-vt-studio-control="true"],
+  [contenteditable][data-vt-studio-control="true"]
+) {
+  --sc-text-caret-color: var(--sc-primary, var(--pair-a, #36e0f6));
+  caret-color: var(--sc-text-caret-color);
+  caret-shape: block;
+}
