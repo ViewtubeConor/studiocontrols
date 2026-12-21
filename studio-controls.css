@@ -13,6 +13,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
 .sc-tier { display:flex; align-items:center; gap:8px; font-size:10px; font-weight:900; }
 .sc-tier select { height:36px; border:2px solid #000; border-radius:4px; background:#fff; padding:0 10px; font-weight:800; }
+.sc-tier[data-role="primary"] select { background:var(--sc-primary); }
+.sc-tier[data-role="secondary"] select { background:var(--sc-secondary); }
 .sc-section { padding:24px 0; border-bottom:1px solid #aaa; }
 .sc-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:12px; }
 .sc-section h2 { margin:0; font-size:18px; font-weight:900; }
