@@ -37,9 +37,10 @@ test("the obsolete inner-height alias is removed", () => {
 
 
 test("higher-specificity dropdown and labeled-toggle rules use the same inner rail size", () => {
-  assert.doesNotMatch(css, /\.sc-dropdown\[data-split="(?:left|double)"\]\s+\.sc-dropdown-trigger\s*\{[^}]*var\(--sc-height\)/);
-  assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control\[data-layout="side"\]\s*\{[^}]*var\(--sc-height\)/);
-  assert.match(css, /\.sc-dropdown\[data-split="left"\]\s+\.sc-dropdown-trigger\s*\{[^}]*var\(--sc-rail-size\)/);
+  assert.doesNotMatch(css, /\.sc-dropdown\[data-split=/);
+  assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control\[data-layout="side"\]/);
+  assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split=/);
+  assert.doesNotMatch(css, /\.sc-module-head\[data-split=/);
 });
 
 test("module header flex basis matches the inner square rail height", () => {
@@ -47,4 +48,19 @@ test("module header flex basis matches the inner square rail height", () => {
   assert.ok(header, "module header split rule must exist");
   assert.match(header[1], /flex:\s*0\s+0\s+var\(--sc-rail-size\)/);
   assert.match(header[1], /height:\s*var\(--sc-rail-size\)/);
+});
+
+test("word and bar toggles use the same square rail token without late overrides", () => {
+  assert.match(css, /\.sc-word-control\[data-layout="arrow"\]\[data-arrow-side="left"\]\s*\{[^}]*var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-word-rail\s*\{[^}]*width:var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-bar-toggle\s*\{[^}]*grid-template-columns:var\(--sc-rail-size\)/);
+  assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control.*grid-template-columns/);
+});
+
+test("all split geometry declarations use the inner rail token rather than the outer height", () => {
+  assert.doesNotMatch(css, /\.sc-button\[data-split=.*var\(--sc-height\)/);
+  assert.doesNotMatch(css, /\.sc-module-head\[data-split=.*var\(--sc-height\)/);
+  assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split=.*var\(--sc-height\)/);
+  assert.doesNotMatch(css, /\.sc-collapsing\s+\.sc-module-head\[data-split=.*var\(--sc-height\)/);
+  assert.doesNotMatch(css, /--sc-inner-height/);
 });
