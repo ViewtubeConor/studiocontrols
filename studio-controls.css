@@ -271,3 +271,339 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 .sc-tier[data-role="primary"] select { background:var(--sc-primary); }
 .sc-tier[data-role="secondary"] select { background:var(--sc-secondary); }
+
+
+/* Canonical ViewTube split geometry — one shell shared by buttons, dropdowns,
+   module headers and editable split fields. Track widths, rail sizing and
+   dividers intentionally resolve from the same five-tier tokens. */
+.sc-split-shell {
+  position:relative;
+  display:grid;
+  align-items:stretch;
+  gap:0;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-primary);
+  color:#000;
+  box-shadow:none;
+}
+.sc-split-shell[data-split="none"] { grid-template-columns:minmax(0,1fr); }
+.sc-split-shell[data-split="left"] { grid-template-columns:var(--sc-height) minmax(0,1fr); }
+.sc-split-shell[data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
+.sc-split-shell[data-split="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
+.sc-split-shell > .sc-rail {
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  align-self:stretch;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:#000;
+  line-height:0;
+  overflow:hidden;
+  box-shadow:none;
+}
+.sc-split-shell > .sc-rail[data-rail="start"] {
+  grid-column:1;
+  grid-row:1;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-split-shell > .sc-rail[data-rail="end"] {
+  grid-column:-2 / -1;
+  grid-row:1;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-split-shell > .sc-rail > svg {
+  display:block;
+  width:var(--sc-font-size);
+  height:var(--sc-font-size);
+  min-width:0;
+  min-height:0;
+  margin:0;
+  stroke:currentColor;
+  stroke-width:1.9;
+}
+.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
+  width:calc(var(--sc-height)*.82);
+  height:calc(var(--sc-height)*.82);
+  stroke-width:2.5;
+  transform-origin:50% 50%;
+  rotate:0deg;
+  transition:rotate 450ms ease;
+}
+.sc-split-label {
+  position:relative;
+  z-index:1;
+  grid-column:1 / -1;
+  grid-row:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0 10px;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#000;
+  font-family:var(--sc-font-family,Inter,ui-sans-serif,system-ui,sans-serif);
+  font-size:var(--sc-font-size);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-overflow:clip;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  pointer-events:none;
+}
+.sc-button.sc-split-shell { cursor:pointer; }
+.sc-button.sc-split-shell:focus-visible,
+.sc-dropdown-trigger.sc-split-shell:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:var(--sc-focus-offset);
+  z-index:3;
+}
+
+/* A split-left text field is the same shell and rail geometry. Only its centre
+   track changes to the ViewTube editable-field treatment and left text flow. */
+.sc-input-shell {
+  display:grid;
+  align-items:stretch;
+  background:var(--sc-field-rest);
+}
+.sc-input-shell .sc-split-field {
+  position:relative;
+  z-index:1;
+  display:block;
+  grid-row:1;
+  grid-column:2;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  background:var(--sc-field-rest);
+}
+.sc-input-shell[data-split="none"] .sc-split-field,
+.sc-input-shell[data-split="right"] .sc-split-field { grid-column:1; }
+.sc-input-shell .sc-input {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  margin:0;
+  padding:0 10px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:var(--sc-primary);
+  caret-color:var(--sc-primary);
+  font-family:var(--sc-font-family,Inter,ui-sans-serif,system-ui,sans-serif);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:1;
+  letter-spacing:0;
+  text-align:left;
+  text-transform:uppercase;
+  -webkit-text-stroke:var(--sc-text-stroke) var(--sc-primary);
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-input-shell .sc-input:focus,
+.sc-input-shell .sc-input:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-focus);
+  color:#000;
+  -webkit-text-fill-color:#000;
+  -webkit-text-stroke-color:#000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-input-shell .sc-floating,
+.sc-input-shell .sc-fixed { position:relative; display:block; width:100%; height:100%; min-width:0; }
+.sc-input-shell .sc-floating-label,
+.sc-input-shell .sc-fixed-label { z-index:2; }
+
+/* Module headers inherit the same split face, rails, and title alignment.
+   The module frame owns the perimeter; the body owns the single open divider. */
+.sc-module {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:#fff;
+}
+.sc-module-head.sc-split-shell {
+  border:0;
+  border-radius:0;
+  background:var(--sc-primary);
+}
+.sc-module-body {
+  min-width:0;
+  padding:12px;
+  border-top:var(--sc-stroke) solid var(--sc-border);
+  background:#fff;
+  color:#000;
+  font-size:12px;
+  line-height:1.4;
+}
+.sc-collapsing:not([open]) > .sc-module-head { border-bottom:0; }
+.sc-collapsing[open] > .sc-module-body { border-top:var(--sc-stroke) solid var(--sc-border); }
+.sc-module-head .sc-split-label { font-size:var(--sc-font-size); }
+
+/* Dropdown triggers use the same shell; the only visual distinction is the
+   chevron occupying the secondary right rail. */
+.sc-dropdown { position:relative; width:100%; min-width:0; }
+.sc-dropdown-trigger { cursor:pointer; }
+.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg,
+.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg {
+  rotate:180deg;
+  transition-delay:30ms;
+  animation:sc-chevron-drop-rise 180ms ease;
+}
+@keyframes sc-chevron-drop-rise {
+  0% { translate:0 0; }
+  25% { translate:0 calc(var(--sc-height)*.340909); }
+  100% { translate:0 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
+    transition-duration:.01ms;
+    transition-delay:0ms;
+  }
+  .sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg,
+  .sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg {
+    animation:none;
+  }
+}
+
+/* ViewTube dropdown menu: centered global typography and a true split icon
+   section on every split option row. No emoji or decorative text glyphs. */
+.sc-menu {
+  position:absolute;
+  z-index:20;
+  top:calc(100% + var(--sc-dropdown-menu-gap));
+  left:0;
+  width:100%;
+  max-height:280px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  display:grid;
+  gap:var(--sc-dropdown-row-gap);
+  padding:var(--sc-dropdown-menu-padding);
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius) var(--sc-radius) 0 0;
+  background:var(--sc-primary);
+}
+.sc-dropdown:not([data-open="true"]) .sc-menu { display:none; }
+.sc-option {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  margin:0;
+  padding:0 8px;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:#fff;
+  color:#000;
+  font-family:var(--sc-font-family,Inter,ui-sans-serif,system-ui,sans-serif);
+  font-size:var(--sc-font-size);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-option-split {
+  display:grid;
+  grid-template-columns:calc(var(--sc-height) - 2 * var(--sc-stroke)) minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+}
+.sc-option-split > .sc-rail[data-rail="start"] {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:calc(var(--sc-height) - 2 * var(--sc-stroke));
+  min-width:0;
+  max-width:none;
+  height:100%;
+  border:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  background:var(--sc-secondary);
+}
+.sc-option-split > .sc-rail > svg {
+  width:var(--sc-font-size);
+  height:var(--sc-font-size);
+  stroke-width:1.9;
+}
+.sc-option-label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  grid-column:1 / -1;
+  grid-row:1;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  padding:0 8px;
+  text-align:center;
+  line-height:1;
+  pointer-events:none;
+}
+.sc-option-split > .sc-rail { grid-column:1; grid-row:1; z-index:1; }
+.sc-option:hover:not(:disabled):not([aria-selected="true"]),
+.sc-option:focus-visible:not([aria-selected="true"]) {
+  background:color-mix(in srgb,var(--sc-primary) 22%,white);
+}
+.sc-option[aria-selected="true"] { background:var(--sc-secondary); }
+
+.sc-input-shell[data-input-split="left"] .sc-input { text-align:left; }
+.sc-module-head { list-style:none; cursor:default; }
+.sc-module-head::-webkit-details-marker { display:none; }
+
+.sc-module-head::marker { content:""; }
