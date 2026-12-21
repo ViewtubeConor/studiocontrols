@@ -10,7 +10,8 @@ test("rail face size subtracts both perimeter strokes from the outer tier height
 });
 
 test("left, right and double split tracks reserve a square visible rail face plus its divider", () => {
-  assert.match(css, /\.sc-split-shell\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/s);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(css, /--sc-split-rail-track\s*:/, "the split track is owned by tokens.css");
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/s);
   assert.match(css, /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
   assert.match(css, /\.sc-split-shell\[data-split="double"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
