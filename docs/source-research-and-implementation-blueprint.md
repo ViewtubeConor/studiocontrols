@@ -218,3 +218,8 @@ Rail glyphs use Lucide artwork from the ViewTube Studio icon vocabulary: Plus, S
 The current-main implementation unifies split buttons, collapsing module headers, dropdown triggers and split text inputs under the same split-shell geometry. It follows ViewTube's split foundation, split-button geometry and control-system styles: one perimeter, square tier-sized rails, one black divider per rail, primary face and secondary rail. The dropdown and collapsing header add a right chevron rail; their split-left treatment otherwise follows the split-left button. Text inputs retain the same rail geometry with the ViewTube field fill, inset primary keyline and left-aligned editable text.
 
 Rail glyphs use Lucide artwork from the ViewTube Studio icon vocabulary: Plus, Search, Settings2 and ChevronDown. Split dropdown options use the Settings2 icon rail and centered global typography. Chevron rotation is 450ms and the Standard-tier opening drop is 15px before returning to rest.
+
+
+## Module header tier height and disclosure seam
+
+Module headers retain the complete global tier height in both regular and expanded modules. The header owns the visible separator at its bottom edge when expanded; a closed disclosure hides that header separator so the enclosing module frame supplies the closed bottom perimeter. The module body does not add a second top border. Regression coverage is maintained in `tests/primitive-contract.test.mjs`.
