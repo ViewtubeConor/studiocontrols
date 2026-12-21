@@ -321,5 +321,5 @@ test("expanded module separator stays at the full-height header bottom without a
   assert.match(css, /\.sc-module-head\.sc-split-shell::after\s*\{[^}]*position:absolute;[^}]*bottom:0;[^}]*height:var\(--sc-stroke\)/s);
   assert.match(css, /\.sc-collapsing\[open\] > \.sc-module-head\.sc-split-shell::after\s*\{[^}]*display:block/s);
   assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
-  assert.match(css, /\.sc-collapsing:not\(\[open\]\)\s*\{[^}]*border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\\.sc-module\\s*\\{[^}]*border:var\\(--sc-stroke\\) solid var\\(--sc-border\\)/s);s);
 });
