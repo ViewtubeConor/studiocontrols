@@ -48,7 +48,7 @@ test("split buttons use one perimeter with square secondary rails and single div
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
   assert.match(app, /data-vt-studio-button-face/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-height\) minmax\(0, 1fr\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
   assert.match(css, /border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(css, /background:\s*var\(--sc-secondary\)/);
   assert.match(css, /box-shadow:\s*none/);
@@ -60,9 +60,11 @@ test("dropdown exposes the production menu spacing, selection and keyboard contr
   for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "pointerdown", "aria-expanded", "aria-selected"]) {
     assert.ok(app.includes(key), `missing dropdown behavior ${key}`);
   }
-  assert.match(css, /top:\s*calc\(100% \+ 8px\)/);
-  assert.match(css, /padding:\s*4px/);
-  assert.match(css, /gap:\s*3px/);
+  assert.match(css, /top:\s*calc\(100% \+ var\(--sc-dropdown-menu-gap\)\)/);
+  const tokens = await read("../tokens.css");
+  assert.match(tokens, /--sc-dropdown-menu-gap:\s*8px/);
+  assert.match(tokens, /--sc-dropdown-menu-padding:\s*4px/);
+  assert.match(tokens, /--sc-dropdown-row-gap:\s*3px/);
 });
 
 test("top split modules use a separate white body and default/accent header tones", async () => {
