@@ -147,7 +147,34 @@ The initial PR #82 CI run executed the unchanged main-branch source and reported
 
 A passing Node test suite alone does not certify pixel parity. If browser evidence is not available, visual parity remains explicitly unverified.
 
-## 6. Concurrent pull requests
+## 6. Preliminary triage of the 20 baseline failures
+
+This is a first-pass classification from the CI assertion output and current source inspection. It is not a final determination that a test is wrong or that the implementation is visually correct.
+
+| Test number | Failure area | Preliminary diagnosis | Next proof required |
+|---:|---|---|---|
+| 13 | Binary mobile matrix | Test expects one exact combined selector string for gap; CSS may express the same rule separately. | Inspect actual computed matrix gap at mobile widths and retain a behavior-level assertion. |
+| 21, 26–28, 84 | Shared split-shell columns | Several tests require a legacy `var(--sc-height)` track string; current shell uses `--sc-split-rail-track` (inner rail face plus divider). | Compare actual track dimensions at all five tiers and align tests with the approved geometry contract. |
+| 31 | Split face positioning | Test expects an absolute face with `inset:0`; current markup/CSS uses grid-cell positioning for the shared shell. | Browser-check centering and rail overlap, then test the resulting geometry rather than one implementation technique. |
+| 42 | Floating/fixed label overflow | Test expects an older selector path without the `.sc-split-control` class. | Trace current markup and computed overflow; update selector-aware test only if output is equivalent. |
+| 48 | Input label/rail stacking | Test expects rail z-index 2. PR #42 changes input-face z-index to 3 and adds a regression contract. | Reconcile PR #42, then verify label paint order and rail geometry in browser. |
+| 49 | Two-line title/subtitle typography | Assertion reports that subtitle does not share the title typography contract. | Inspect both rules and compare rendered line metrics; may require a real correction. |
+| 57 | Chevron drop/rise | Test searches the first matching keyframe and expects a 35% / 6px declaration; stylesheet defines the keyframe multiple times. | Determine the final effective keyframe and computed animation; consolidate only after visual verification. |
+| 59 | Direct specimen copy | Test regex expects function parameter name `label`; current helper uses `_label` while emitted copy is still “STUDIO UI”. | Assert rendered specimen output, not an irrelevant parameter identifier. |
+| 60 | Text-input rail corners | Test's source extraction does not find the expected radius declaration in the selector shape it assumes. | Trace the effective rail radius rule and compare corner screenshots. |
+| 61 | Inner rail token | Test expects obsolete `--sc-inner-height`; current token authority defines `--sc-rail-size`. | Confirm the intended canonical token and update the test to assert the current contract. |
+| 65 | Module header height | Test expects full `--sc-height`; current split module header uses `--sc-rail-size`. | This is a potential design-contract discrepancy; compare against source library and browser before changing code or test. |
+| 66, 77–78 | Split rail sizing | Tests expect direct `--sc-height` or `--sc-rail-size` declarations; current shell track is explicitly `--sc-split-rail-track`. | Verify visible rail face, divider thickness and outer control height independently. |
+| 69 | Legend Multi Dropdown | Test expects a `.sc-legend-trigger` height rule not found in current stylesheet. | Trace current renderer/class names and check whether the family is still rendered and styled. |
+| 81 | Chevron rail icon size | Test regex for `width:` also matches the substring in `stroke-width:`, creating a likely false positive. | Fix the test property-boundary regex and retain a genuine no-explicit-size assertion. |
+
+The categories overlap; the list contains all 20 failing test numbers. The initial pattern suggests a mixture of stale implementation-specific assertions, real contract gaps and at least one test-regex false positive. Do not bulk-update tests or code based on this classification alone.
+
+### Triage decision
+
+The test suite itself is currently a source of contradictory expectations: some assertions encode an earlier CSS implementation (for example, `--sc-inner-height` and `var(--sc-height)` grid tracks) while other tests encode the current split-shell token model. The next implementation stage must reconcile the tests against the confirmed source/design contract, preserving real visual requirements and replacing brittle implementation-string checks with meaningful computed/behavior contracts. No test should be deleted or weakened simply to make CI green.
+
+## 7. Concurrent pull requests
 
 At the latest recheck for this audit update, both were still open and not merged:
 
@@ -156,7 +183,7 @@ At the latest recheck for this audit update, both were still open and not merged
 
 Both PRs currently report mergeability as false/unknown in the GitHub API snapshot, so do not assume they can be merged as-is. Their base commits differ from the cleanup PR's initial base. Resolve/reconcile them before changing overlapping files. Recheck live status again before implementation; this snapshot is not permanent.
 
-## 7. Next audit actions
+## 8. Next audit actions
 
 1. Re-fetch current main and open PR state.
 2. Compare/absorb accepted PR #71 and #42 changes before touching overlapping source.
@@ -168,8 +195,9 @@ Both PRs currently report mergeability as false/unknown in the GitHub API snapsh
 8. Map each test assertion to the behavior it protects.
 9. Only then select the first source-code consolidation and update this ledger with its evidence.
 
-## 8. Change log
+## 9. Change log
 
 - Initial audit register created as part of the stability initiative. No runtime code or visual design was changed.
 - Added static CSS/JavaScript/test inventory and exact candidate selector locations. The inventory is a locator aid, not a declaration that repeated rules are removable.
 - Recorded PR #82's first CI result: 94 tests, 74 passed, 20 failed on unchanged runtime source. Classified baseline test reconciliation as a prerequisite to source cleanup.
+- Added preliminary per-test failure triage; no failing test or runtime rule was modified.
