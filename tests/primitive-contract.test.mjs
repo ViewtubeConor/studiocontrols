@@ -206,7 +206,7 @@ test("global text format selector offers one-line, two-line and title/subtitle l
   const css = await read("../studio-controls.css");
   for (const format of ["one-line", "two-line", "title-subtitle"]) assert.ok(html.includes('value="' + format + '"'));
   assert.match(app, /function applyTextFormat\(format\)/);
-  assert.match(app, /node\.closest\("\\.sc-input-shell"\)/);
+  assert.ok(app.includes('node.closest(".sc-input-shell")'));
   assert.match(app, /applyTextFormat\(document\.querySelector\("#text-format"\)\.value\)/);
   assert.match(css, /\.sc-face\[data-text-format="two-line"\]/);
   assert.match(css, /\.sc-face\[data-text-format="title-subtitle"\]/);
