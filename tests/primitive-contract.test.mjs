@@ -191,6 +191,6 @@ test("split text stays centered independently of rail columns and module seams a
 test("text input focus stroke surrounds the complete split shell, not the inner field", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus(?:-visible)?\s*\{[^}]*outline:\s*0(?:;|\s)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?\{[^}]*outline:\s*0(?:;|\s)/);
   assert.doesNotMatch(css, /outline-offset:\s*calc\(-1\s*\*\s*var\(--sc-stroke\)\)/);
 });
