@@ -506,3 +506,25 @@ test("text-input primary inset stroke follows outer and divider corner geometry"
   }
   assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?box-shadow:inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
 });
+
+
+test("word and value toggle specimens render without individual card containers", async () => {
+  const script = await read("../word-toggles.js");
+  const css = await read("../studio-controls.css");
+  assert.doesNotMatch(script, /sc-toggle-card/);
+  assert.match(script, /grid\.append\(heading,control\)/);
+  assert.doesNotMatch(css, /\.sc-toggle-card/);
+  assert.match(css, /\.sc-toggle-grid\s*\{[^}]*display:\s*grid/s);
+});
+
+test("word and value controls consume the shared focus modes after pointer interaction", async () => {
+  const css = await read("../studio-controls.css");
+  const script = await read("../word-toggles.js");
+  for (const mode of ["stroke", "glow", "both"]) assert.ok(css.includes(':root[data-focus-mode="' + mode + '"] {'));
+  assert.match(css, /\.sc-word-control,/);
+  assert.match(css, /\.sc-bar-toggle,/);
+  assert.match(css, /\.sc-double-side-toggle,/);
+  assert.match(css, /:is\(:focus,:focus-visible,:focus-within,\[data-vt-interaction-focus="true"\]\)/);
+  assert.match(script, /root\.dataset\.vtInteractionFocus = "true"/);
+  assert.match(script, /root\.addEventListener\("click", pulse, true\)/);
+});
