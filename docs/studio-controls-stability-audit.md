@@ -79,7 +79,56 @@ No source item is approved for removal in this first pass. Dead-code and unrefer
 7. Split rail track width includes the rail face plus divider. Do not replace it with outer height or inner face width.
 8. Existing tests include direct source assertions and geometry contracts. Similar filenames or topics do not establish redundant coverage.
 
-## 4. Baseline status
+## 4. Detailed source inventory (main snapshot)
+
+Measured from the main branch during the read-only audit:
+
+- CSS: 77,519 bytes / 1,630 lines; 28 occurrences of §!important§; 14 media-query blocks.
+- Keyframes: 8 definitions across 5 names; §sc-chevron-drop-rise§ is defined four times and §sc-chevron-pop§ once. The other names belong to the counter and legend menu families. This is a high-risk candidate for cascade analysis, not a safe automatic deduplication.
+- Repeated standalone selector blocks include:
+  - §.sc-option§ (lines 122, 518)
+  - §.sc-option-label§ (137, 655)
+  - §.sc-input-shell§ (158, 380)
+  - §.sc-split-shell§ (253, 1070)
+  - §.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg§ (332, 489)
+  - §.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg§ (478, 494)
+  - §.sc-menu§ (501, 659)
+  - §.sc-input-shell.sc-split-control > .sc-input-face§ (593, 1076)
+  - §.sc-input-shell.sc-split-control .sc-input§ (605, 1114)
+  - §.sc-input-shell.sc-split-control .sc-input:focus-visible§ (613, 691)
+  - §.sc-option-label[data-text-format="two-line"]§ (705, 1122)
+  - §.sc-option-label[data-text-format="two-line"] .sc-text-subtitle§ (747, 1140)
+  - §.sc-option-label[data-text-format="title-subtitle"] .sc-text-title§ (755, 1152)
+  - §.sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle§ (761, 1158)
+  - §.sc-fixed-label-field§ (801, 866)
+
+Some selector rules are nested in compact one-line declarations and are not fully represented by this standalone-block list. This is a locator aid, not a complete CSS parser or a declaration that the listed rules are redundant.
+
+JavaScript source inventory:
+
+| File | Lines | Named function/arrow declarations detected | Listener registrations detected |
+|---|---:|---:|---:|
+| §app.js§ | 368 | 24 | 13 |
+| §binary-controls.js§ | 287 | 11 | 1 |
+| §word-toggles.js§ | 313 | 23 | 14 |
+
+Distinct listener event names observed include change, pointerdown, pointerup, pointercancel, click, focusin, focusout, keydown, toggle and pointerdown. Listener count alone does not imply duplicate registration; map each registration to its target and lifecycle.
+
+Current test inventory:
+
+| Test file | Lines | Test cases |
+|---|---:|---:|
+| §tests/primitive-contract.test.mjs§ | 684 | 63 |
+| §tests/binary-controls.test.mjs§ | 187 | 16 |
+| §tests/split-rail-geometry.test.mjs§ | 24 | 3 |
+| §tests/split-rail-single-grid.test.mjs§ | 64 | 5 |
+| §tests/visual-parity-regression.test.mjs§ | 52 | 5 |
+| §tests/word-toggles.test.mjs§ | 72 | 6 |
+| **Total** | **1,083** | **98** |
+
+The JavaScript counts are static source inventory counts, not runtime listener counts or a proof of dead code.
+
+## 5. Baseline status
 
 | Check | Status | Evidence |
 |---|---|---|
@@ -98,12 +147,12 @@ A passing Node test suite alone does not certify pixel parity. If browser eviden
 
 ## 5. Concurrent pull requests
 
-At the time of this initial audit:
+At the latest recheck for this audit update, both were still open and not merged:
 
-- PR #71 — Match binary controls to library x2. This overlaps binary-control styling, animation, tooltip geometry and tests.
-- PR #42 — test: assert split rail stacking contract. This overlaps split-shell test coverage and may influence the geometry contract.
+- PR #71 — Match binary controls to library x2. Head §77065f5c427648f01144bbcaf10356d396a93334§; touches §binary-controls.js§, §studio-controls.css§ and §tests/binary-controls.test.mjs§.
+- PR #42 — test: assert split rail stacking contract. Head §57c1e4483df24ec7f2ed0ca6edb54aad083ce11f§; touches §studio-controls.css§ and §tests/primitive-contract.test.mjs§.
 
-Recheck both PRs, their latest commits, changed files and merge status before modifying overlapping code. This snapshot is historical and must not be treated as live PR status.
+Both PRs currently report mergeability as false/unknown in the GitHub API snapshot, so do not assume they can be merged as-is. Their base commits differ from the cleanup PR's initial base. Resolve/reconcile them before changing overlapping files. Recheck live status again before implementation; this snapshot is not permanent.
 
 ## 6. Next audit actions
 
@@ -119,3 +168,4 @@ Recheck both PRs, their latest commits, changed files and merge status before mo
 ## 7. Change log
 
 - Initial audit register created as part of the stability initiative. No runtime code or visual design was changed.
+- Added static CSS/JavaScript/test inventory and exact candidate selector locations. The inventory is a locator aid, not a declaration that repeated rules are removable.
