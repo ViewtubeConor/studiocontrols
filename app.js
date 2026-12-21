@@ -70,7 +70,7 @@ const LEGEND_MULTI_OPTIONS = [
 const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["views"]) => {
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
-    return `<div class="sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
+    return `<div class="sc-option sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
       <span class="sc-legend-checkbox" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/></svg></span>
       <span class="sc-legend-option-text">${option.label}</span>
     </div>`;
@@ -79,16 +79,16 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
   const firstLabel = selectedLabels[0] || "ANY";
   const extra = Math.max(0, selectedLabels.length - 1);
   return `
-    <div class="sc-legend-multi" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="${size}" data-fixed-size="${size}" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
+    <div class="sc-dropdown sc-legend-multi" data-split="none" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="${size}" data-fixed-size="${size}" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
       <div class="sc-legend-anchor">
         <span class="sc-legend-label">LEGEND</span>
-        <button class="sc-control sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
-          <span class="sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
+        <button class="sc-control sc-dropdown-trigger sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+          <span class="sc-dropdown-label sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
           <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
-          <span class="sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
+          <span class="sc-dropdown-chevron-inline sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
         </button>
       </div>
-      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
+      <div class="sc-menu sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
         <div class="sc-legend-options">${optionMarkup}</div>
         <button class="sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
       </div>
