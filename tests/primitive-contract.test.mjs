@@ -36,7 +36,7 @@ test("catalog renders only the five direct primitive families", async () => {
   assert.match(html, /Confirmed Primitive Library/);
   assert.match(html, /Direct Primitives/);
   assert.match(app, /data-primitive=/);
-  assert.match(app, /data-split=/);
+  assert.match(app, /data-split=/);\n  assert.match(app, /data-primitive=/);\n  assert.match(app, /data-open=/);
   assert.doesNotMatch(app, /StudioSlider|StudioCheckbox|StudioSwitch/);
 });
 
