@@ -63,11 +63,11 @@ const StudioDropdown = (split, id) => {
 
 
 const LEGEND_MULTI_OPTIONS = [
-  { value:"views",label:"VIEWS" }, { value:"watch-time",label:"WATCH TIME" },
-  { value:"subscribers",label:"SUBSCRIBERS" }, { value:"revenue",label:"REVENUE" },
-  { value:"impressions",label:"IMPRESSIONS" }
+  { value:"a",label:"SERIES A" },
+  { value:"b",label:"SERIES B" },
+  { value:"c",label:"SERIES C" }
 ];
-const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["views"]) => {
+const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"]) => {
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
     return `<div class="sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
@@ -84,11 +84,11 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
         <span class="sc-legend-label">LEGEND</span>
         <button class="sc-control sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
           <span class="sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
-          <span class="sc-legend-count-badge" data-legend-count ${extra ? "" : "hidden"}>+${extra}</span>
+          <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
           <span class="sc-legend-chevron" aria-hidden="true">${icon("chevron")}</span>
         </button>
       </div>
-      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true">
+      <div class="sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
         <div class="sc-legend-options">${optionMarkup}</div>
         <button class="sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
       </div>
@@ -98,20 +98,20 @@ const renderLegendDropdownFamily = () => {
   const section = document.createElement("section");
   section.className = "sc-section sc-legend-family";
   section.innerHTML = `
-    <div class="sc-section-head"><h2>06 / Dropdown menus</h2><p>LEGEND MULTI-SELECT</p></div>
+    <div class="sc-section-head"><h2>Legend Multi Dropdown</h2><p>CANONICAL MULTI-SELECT MENU</p></div>
     <p class="sc-legend-intro">Independent checkbox selection, selected-count feedback, a scrollable options panel and Clear All.</p>
     <div class="sc-legend-examples">
       <div class="sc-legend-specimen sc-legend-specimen-standard">
         <div class="sc-legend-specimen-label">STANDARD · 44PX</div>
-        ${StudioLegendMultiDropdown("legend-standard","standard",["views"])}
+        ${StudioLegendMultiDropdown("legend-standard","standard",["a"])}
       </div>
       <div class="sc-legend-specimen sc-legend-specimen-compact">
         <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-one","compact",["views","watch-time"])}
+        ${StudioLegendMultiDropdown("legend-compact-one","compact",["a","b"])}
       </div>
       <div class="sc-legend-specimen sc-legend-specimen-compact">
         <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-two","compact",["subscribers"])}
+        ${StudioLegendMultiDropdown("legend-compact-two","compact",["c"])}
       </div>
     </div>`;
   return section;
@@ -194,7 +194,7 @@ function render() {
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
-  host.append(renderLegendDropdownFamily());
+  host.querySelector('[data-primitive="StudioDropdown"]')?.append(renderLegendDropdownFamily());
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
@@ -218,6 +218,7 @@ const updateLegendDropdown = (dropdown) => {
     const extra = Math.max(0, selectedLabels.length - 1);
     count.textContent = "+" + extra;
     count.hidden = extra === 0;
+    count.setAttribute("aria-label", extra + " more selected");
   }
   if (clear) clear.disabled = selected.length === 0;
   dropdown.querySelectorAll("[data-legend-option]").forEach((option) => {
@@ -231,11 +232,13 @@ const updateLegendDropdown = (dropdown) => {
 const closeLegendDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
   dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "false");
+  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "true");
   if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus();
 };
 const openLegendDropdown = (dropdown) => {
   dropdown.dataset.open = "true";
   dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "true");
+  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "false");
 };
 const toggleLegendOption = (option) => {
   const dropdown = option.closest(".sc-legend-multi");
