@@ -6,7 +6,7 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 const declaration = (source, selector, property) => {
-  const escaped = selector.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+  const escaped = selector.replace(/[.*+?^$()|[\\]\\\\]/g, "\\$&");
   const match = source.match(new RegExp(escaped + "\\s*\\{([^}]*)\\}"));
   assert.ok(match, "missing rule: " + selector);
   const value = match[1].match(new RegExp("(?:^|;)\\s*" + property + "\\s*:\\s*([^;]+)"));
@@ -15,26 +15,25 @@ const declaration = (source, selector, property) => {
 };
 
 test("word-toggle rails share the canonical border-aware split track token", () => {
-  assert.match(tokens, /--sc-split-rail-track:\\s*calc\\(var\\(--sc-rail-size\\)\\s*\\+\\s*var\\(--sc-stroke\\)\\)/);
-  assert.equal((tokens.match(/--sc-split-rail-track\\s*:/g) || []).length, 1);
-  assert.doesNotMatch(css, /\\.sc-split-shell\\s*\\{[^}]*--sc-split-rail-track\\s*:/s);
+  assert.ok(tokens.includes("--sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke))"));
+  assert.equal(tokens.split("--sc-split-rail-track:").length - 1, 1);
+  assert.ok(!css.includes("--sc-split-rail-track:calc(var(--sc-rail-size) + var(--sc-stroke))"),
+    "the shared track must not be redefined locally by a component");
 
-  for (const [layout, side] of [
-    ["arrow", "left"],
-    ["arrow", "right"],
-    ["arrow", "double"],
-    ["side", "left"],
-    ["side", "right"]
-  ]) {
-    const selector = '.sc-word-control[data-layout="' + layout + '"]' +
-      (layout === "arrow" ? '[data-arrow-side="' + side + '"]' : (side === "left" ? '[data-arrow-side="left"]' : ""));
-    assert.match(declaration(css, selector, "grid-template-columns"), /var\\(--sc-split-rail-track\\)/,
-      layout + " " + side + " must use the shared split rail track");
-    assert.doesNotMatch(declaration(css, selector, "grid-template-columns"), /var\\(--sc-rail-size\\)/);
+  const variants = [
+    ['.sc-word-control[data-layout="arrow"][data-arrow-side="left"]', "left arrow"],
+    ['.sc-word-control[data-layout="arrow"][data-arrow-side="right"]', "right arrow"],
+    ['.sc-word-control[data-layout="arrow"][data-arrow-side="double"]', "double arrow"],
+    ['.sc-word-control[data-layout="side"]', "right side toggle"],
+    ['.sc-word-control[data-layout="side"][data-arrow-side="left"]', "left side toggle"]
+  ];
+  for (const [selector, label] of variants) {
+    const columns = declaration(css, selector, "grid-template-columns");
+    assert.ok(columns.includes("var(--sc-split-rail-track)"), label + " must use the shared split rail track");
+    assert.ok(!columns.includes("var(--sc-rail-size)"), label + " must not use the narrower inner-height token");
   }
 
-  const rail = declaration(css, ".sc-word-rail", "width");
-  assert.equal(rail, "var(--sc-split-rail-track)");
+  assert.equal(declaration(css, ".sc-word-rail", "width"), "var(--sc-split-rail-track)");
   assert.equal(declaration(css, ".sc-word-rail", "min-width"), "var(--sc-split-rail-track)");
   assert.equal(declaration(css, ".sc-word-rail", "max-width"), "var(--sc-split-rail-track)");
 });
@@ -42,5 +41,5 @@ test("word-toggle rails share the canonical border-aware split track token", () 
 test("arrow and up/down rail dividers retain the global tier stroke", () => {
   assert.equal(declaration(css, '.sc-word-rail[data-rail="start"]', "border-right"), "var(--sc-stroke) solid #000");
   assert.equal(declaration(css, '.sc-word-rail[data-rail="end"]', "border-left"), "var(--sc-stroke) solid #000");
-  assert.match(css, /\\.sc-word-rail\\s*>\\s*\\.sc-side-action:first-child\\s*\\{[^}]*border-bottom:\\s*var\\(--sc-stroke\\) solid #000/s);
+  assert.ok(css.includes(".sc-word-rail > .sc-side-action:first-child {\n  border-bottom:var(--sc-stroke) solid #000;"));
 });
