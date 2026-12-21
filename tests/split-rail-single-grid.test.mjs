@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
+
+test("one grid shell owns split layout and uses the inner square for every rail track", () => {
+  const shell = css.match(/\/\* Canonical ViewTube split geometry[\s\S]*?\/\* One radius rule/);
+  assert.ok(shell, "canonical split shell must exist");
+  assert.match(shell[0], /\.sc-split-shell\[data-split="left"\]\s*\{\s*grid-template-columns:var\(--sc-rail-size\)/);
+  assert.match(shell[0], /\.sc-split-shell\[data-split="right"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\)\s+var\(--sc-rail-size\)/);
+  assert.match(shell[0], /\.sc-split-shell\[data-split="double"\]\s*\{\s*grid-template-columns:var\(--sc-rail-size\)\s+minmax\(0,1fr\)\s+var\(--sc-rail-size\)/);
+  assert.match(shell[0], /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[\s\S]*?width:var\(--sc-rail-size\)/);
+});
+
+test("split controls stay in the same grid flow; no absolute overlay correction remains", () => {
+  assert.doesNotMatch(css, /\.sc-split-control\s*\{[^}]*display:flex/);
+  assert.doesNotMatch(css, /\.sc-split-control\s*>\s*\.sc-rail\s*\{[^}]*position:absolute/);
+});
+
+test("split glyph size is defined once from the inner square", () => {
+  const splitSvg = css.match(/\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg\s*\{([^}]*)\}/);
+  assert.ok(splitSvg, "split rail SVG rule must exist");
+  assert.match(splitSvg[1], /width:calc\(var\(--sc-rail-size\)\*\.65\)/);
+  assert.match(splitSvg[1], /height:calc\(var\(--sc-rail-size\)\*\.65\)/);
+  assert.doesNotMatch(css, /\/\* Split rails are square inside the outer perimeter/);
+});
+
+test("the obsolete inner-height alias is removed", () => {
+  assert.doesNotMatch(tokens, /--sc-inner-height/);
+  assert.equal((tokens.match(/--sc-rail-size\s*:/g) || []).length, 1);
+});
