@@ -536,7 +536,7 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
     assert.ok(app.includes("const " + primitive), "missing split primitive " + primitive);
   }
   assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(app.includes('rail("settings2", "start")'));
+  assert.ok(app.includes('rail("sliders-horizontal", "start")'), "split button uses the current Lucide left-rail icon");
   assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
   assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
