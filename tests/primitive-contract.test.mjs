@@ -452,7 +452,7 @@ test("text input split rails stay visible in their grid tracks above the input f
 
 test("every direct component specimen displays Studio UI copy", async () => {
   const app = await read("../app.js");
-  assert.match(app, /const splitLabel = \(label, extra = ""\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
+  assert.match(app, /const splitLabel = \([^)]*\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
   assert.ok(app.includes('aria-label="STUDIO UI"'));
   assert.ok(app.includes('option("recent", "STUDIO UI", "true")'));
   assert.ok(app.includes('option("name", "STUDIO UI", "false")'));
