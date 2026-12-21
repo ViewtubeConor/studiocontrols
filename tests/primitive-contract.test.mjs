@@ -329,16 +329,22 @@ test("fixed labels remain static and do not inherit floating-label animation", a
 });
 
 
+
 test("two-line button text uses matching typography and symmetric vertical spacing", async () => {
   const css = await read("../studio-controls.css");
-  const title = css.match(/\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\{([^}]*)\}/)?.[1] || "";
-  const subtitle = css.match(/\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?\{([^}]*)\}/)?.[1] || "";
+  const titleRuleStart = css.lastIndexOf('.sc-face[data-text-format="two-line"] .sc-text-title,');
+  const titleRuleOpen = css.indexOf("{", titleRuleStart);
+  const titleRuleClose = css.indexOf("}", titleRuleOpen);
+  const sharedTypography = css.slice(titleRuleOpen + 1, titleRuleClose);
+  assert.ok(titleRuleStart >= 0, "shared title/subtitle typography rule must exist");
   for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
-    assert.ok(title.includes(property), "title missing shared typography: " + property);
-    assert.ok(subtitle.includes(property), "subtitle missing shared typography: " + property);
+    assert.ok(sharedTypography.includes(property), "both lines missing shared typography: " + property);
   }
-  const containerRules = css.match(/\.sc-face\[data-text-format="two-line"\],\\s*\.sc-option-label\[data-text-format="two-line"\]\\s*\\{[^}]*\\}/g) || [];
-  const container = containerRules.at(-1) || "";
+  assert.ok(sharedTypography.includes('.sc-text-subtitle'), "subtitle must use the same typography rule as the title");
+  const containerStart = css.lastIndexOf('.sc-face[data-text-format="two-line"],');
+  const containerOpen = css.indexOf("{", containerStart);
+  const containerClose = css.indexOf("}", containerOpen);
+  const container = css.slice(containerOpen + 1, containerClose);
   for (const property of ["flex-direction:column", "align-items:center", "justify-content:center", "gap:2px", "padding-top:2px", "padding-bottom:2px"]) {
     assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
   }
