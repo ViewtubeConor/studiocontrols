@@ -84,7 +84,8 @@
   }
 
   function renderRadioMotion(state, t) {
-    const motion = RADIO_MOTIONS[state.activeMotionIndex];\n    state.svg.dataset.motion = motion;
+    const motion = RADIO_MOTIONS[state.activeMotionIndex];
+    state.svg.dataset.motion = motion;
     const outer = state.outer, middle = state.middle, core = state.core;
     const rings = state.rings, arms = state.arms, spiralA = state.spiralA, spiralB = state.spiralB, solid = state.solid;
     [outer, middle, core].forEach((element) => {
