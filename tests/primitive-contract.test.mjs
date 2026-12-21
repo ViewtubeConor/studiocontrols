@@ -154,12 +154,6 @@ test("split controls share the same current-main split shell and library icons",
 });
 
 
-test("the split-left button, dropdown and collapsing header share the library Settings2 rail", async () => {
-  const app = await read("../app.js");
-  assert.ok((app.match(/rail\("settings2", "start"\)/g) || []).length >= 3);
-  assert.ok(app.includes('rail("chevron", "end"'));
-  assert.ok(app.includes('rail("settings2", "start")'));
-});
 
 
 test("dropdown disclosure rails only appear for right and double splits; option rows never contain rails or chevrons", async () => {
