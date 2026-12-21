@@ -17,7 +17,7 @@ test("five global size tiers match the upstream token contract", async () => {
     assert.match(css, new RegExp(`--sc-${tier}-stroke:\\s*${stroke}px`));
     assert.match(css, new RegExp(`--sc-${tier}-radius:\\s*${radius}px`));
     assert.match(css, new RegExp(`--sc-${tier}-font:\\s*${font}px`));
-    assert.match(css, new RegExp(`--sc-${tier}-focus:\\s*${focus}px`));
+    assert.ok(css.includes(`--sc-${tier}-focus: ${String(focus).startsWith(".") ? focus : `${focus}`}px`), `wrong ${tier} focus token`);
   }
   assert.match(css, /--sc-primary:\s*var\(--pair-a/);
   assert.match(css, /--sc-secondary:\s*var\(--pair-b/);
@@ -36,7 +36,7 @@ test("only the five named direct primitive designs are implemented", async () =>
 test("text input preserves the native three-variant family and field exceptions", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(variant), `missing input variant ${variant}`);
+  for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(`data-variant="${variant}"`), `missing input variant ${variant}`);
   const tokens = await read("../tokens.css");
   assert.match(tokens, /--sc-floating-label-scale:\s*\.8/);
   assert.match(css, /padding-right:\s*0/);
