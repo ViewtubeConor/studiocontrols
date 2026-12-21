@@ -327,3 +327,11 @@ test("fixed labels remain static and do not inherit floating-label animation", a
   assert.doesNotMatch(fixed, /transition:/);
   assert.doesNotMatch(css, /\.sc-fixed-label-field[^}]*\.vt-studio-fixed-field-label[^}]*transition:/s);
 });
+
+
+test("floating and fixed input labels paint above split rails without moving the rails", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-input-face\s*\{[^}]*z-index:\s*3/s);
+  assert.match(css, /\.sc-input-shell\s*>\s*\.sc-rail\s*\{[^}]*z-index:\s*2/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s+\.vt-studio-floating-field-label\s*,\s*\.sc-input-shell\.sc-split-control\s+\.vt-studio-fixed-field-label\s*\{[^}]*z-index:\s*5/s);
+});
