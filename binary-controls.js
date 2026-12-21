@@ -15,24 +15,13 @@
   section.dataset.primitiveFamily = "binary-controls";
   section.innerHTML = [
     '<div class="sc-section-head"><h2>07 / Binary Controls</h2><p>STUDIO SWITCH · RADIO · CHECKBOX</p></div>',
-    '<p class="sc-toggle-intro">Twenty Standard 44px specimens. Switch geometry and choice marks remain fixed while the four confirmed skins change only their pair and indicator colors.</p>',
-    '<div class="sc-binary-group"><h3 class="sc-binary-group-title">SWITCHES</h3><div data-switch-rows></div></div>',
-    '<div class="sc-binary-group"><h3 class="sc-binary-group-title">CHOICE CONTROLS</h3><div data-choice-rows></div></div>',
-    '<p class="sc-toggle-footnote">SOLID · COLOR SWAP · BLACK · WHITE. Every specimen is independently interactive; reduced-motion preferences settle each control without animation.</p>'
+    '<p class="sc-toggle-intro">Twenty Standard 44px specimens. Five components share one four-skin comparison matrix.</p>',
+    '<div class="sc-binary-component-headings" data-component-headings><span>ROUND</span><span>RECTANGLE</span><span>RADIO</span><span>CHECKBOX</span><span>X CHECKBOX</span></div>',
+    '<div class="sc-binary-skin-headings" data-skin-headings><span>SOLID</span><span>COLOR SWAP</span><span>BLACK</span><span>WHITE</span></div>',
+    '<div class="sc-binary-matrix" data-control-matrix></div>'
   ].join("");
 
-  const switchRows = section.querySelector("[data-switch-rows]");
-  const choiceRows = section.querySelector("[data-choice-rows]");
-
-  function specimen(label, control) {
-    const cell = document.createElement("div");
-    cell.className = "sc-binary-specimen";
-    const caption = document.createElement("span");
-    caption.className = "sc-binary-label";
-    caption.textContent = label;
-    cell.append(caption, control);
-    return cell;
-  }
+  const matrix = section.querySelector("[data-control-matrix]");
 
   const radioStates = new WeakMap();
   const RADIO_MOTIONS = ["build", "orbit", "spiral"];
@@ -95,7 +84,7 @@
   }
 
   function renderRadioMotion(state, t) {
-    const motion = RADIO_MOTIONS[state.activeMotionIndex];
+    const motion = RADIO_MOTIONS[state.activeMotionIndex];\n    state.svg.dataset.motion = motion;
     const outer = state.outer, middle = state.middle, core = state.core;
     const rings = state.rings, arms = state.arms, spiralA = state.spiralA, spiralB = state.spiralB, solid = state.solid;
     [outer, middle, core].forEach((element) => {
@@ -246,37 +235,32 @@
     return button;
   }
 
-  function addRow(parent, title, controls, className) {
-    const row = document.createElement("section");
-    row.className = className;
-    const heading = document.createElement("h4");
-    heading.className = className === "sc-binary-shape-row" ? "sc-binary-shape-title" : "sc-binary-choice-title";
-    heading.textContent = title;
-    const grid = document.createElement("div");
-    grid.className = "sc-binary-specimens";
-    controls.forEach(({ label, control }) => grid.append(specimen(label, control)));
-    row.append(heading, grid);
+  function addRow(parent, component, controls) {
+    const row = document.createElement("div");
+    row.className = "sc-binary-matrix-row";
+    row.dataset.component = component;
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", component.replaceAll("-", " "));
+    controls.forEach(({ control }) => row.append(control));
     parent.append(row);
   }
 
-  for (const shape of [{ id: "round", label: "ROUND" }, { id: "rect", label: "RECTANGULAR" }]) {
+  for (const shape of [{ id: "round" }, { id: "rect" }]) {
     const controls = SKINS.map(skin => ({
-      label: skin.label,
       control: makeControl({ kind: "switch", shape: shape.id, skin: skin.id, checked: shape.id === "rect" && skin.id === "solid" })
     }));
-    addRow(switchRows, shape.label, controls, "sc-binary-shape-row");
+    addRow(matrix, shape.id, controls);
   }
 
   for (const choice of [
-    { id: "radio", label: "RADIO" },
-    { id: "checkbox", label: "CHECKBOX" },
-    { id: "x-checkbox", label: "X CHECKBOX" }
+    { id: "radio" },
+    { id: "checkbox" },
+    { id: "x-checkbox" }
   ]) {
     const controls = SKINS.map(skin => ({
-      label: skin.label,
       control: makeControl({ kind: choice.id, skin: skin.id, checked: skin.id === "solid" })
     }));
-    addRow(choiceRows, choice.label, controls, "sc-binary-choice-row");
+    addRow(matrix, choice.id, controls);
   }
 
   section.addEventListener("click", event => {
