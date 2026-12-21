@@ -195,10 +195,10 @@
       paint(); flashTooltip();
       root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
     };
-    const stopRepeat=()=>{repeatActive=false;if(repeatTimer!==null)window.clearTimeout(repeatTimer);repeatTimer=null;};
-    const startRepeat=(direction)=>{stopRepeat();step(direction);repeatActive=true;repeatTimer=window.setTimeout(function repeat(){if(!repeatActive)return;step(direction);repeatTimer=window.setTimeout(repeat,repeatIntervalMs);},holdDelayMs);};
-    left.addEventListener("pointerdown",()=>startRepeat(-1));
-    right.addEventListener("pointerdown",()=>startRepeat(1));
+    const stopRepeat=()=>{repeatActive=false;delete left.dataset.pressHolding;delete right.dataset.pressHolding;if(repeatTimer!==null)window.clearTimeout(repeatTimer);repeatTimer=null;};
+    const startRepeat=(direction,button)=>{stopRepeat();button.dataset.pressHolding="true";step(direction);repeatActive=true;repeatTimer=window.setTimeout(function repeat(){if(!repeatActive)return;step(direction);repeatTimer=window.setTimeout(repeat,repeatIntervalMs);},holdDelayMs);};
+    left.addEventListener("pointerdown",()=>startRepeat(-1,left));
+    right.addEventListener("pointerdown",()=>startRepeat(1,right));
     [left,right].forEach((button)=>["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach((type)=>button.addEventListener(type,stopRepeat)));
     left.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(-1);}});
     right.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(1);}});
