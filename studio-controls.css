@@ -758,7 +758,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-module-head.sc-split-control { border-bottom:0; }
 .sc-module-head.sc-split-control::after {
   content:""; position:absolute; z-index:4; left:0; right:0; bottom:0;
-  height:calc(var(--sc-stroke)*3); background:var(--sc-border); pointer-events:none;
+  height:var(--sc-stroke); background:var(--sc-border); pointer-events:none;
 }
 .sc-collapsing > .sc-module-head.sc-split-control::after { height:var(--sc-stroke); }
 .sc-collapsing:not([open]) > .sc-module-head.sc-split-control::after { display:none; }
@@ -790,3 +790,13 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-option[aria-selected="true"] { background:color-mix(in srgb,var(--sc-primary) 50%,white); }
 .sc-split-control .sc-rail .sc-icon { transform:none; }
+
+
+/* Canonical module seam: exactly one stroke, owned by the header seam.
+   The body must not add a second border on either standard or expanded modules. */
+.sc-module > .sc-module-body {
+  border-top:0;
+}
+.sc-module.sc-collapsing[open] > .sc-module-body {
+  border-top:0;
+}
