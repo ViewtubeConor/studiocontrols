@@ -10,15 +10,14 @@ test("rail size subtracts both perimeter strokes from the outer tier height", ()
 });
 
 test("left, right, and double split tracks use the square inner rail size", () => {
-  for (const split of ["left", "right", "double"]) {
-    const selector = new RegExp("\\.sc-split-shell\\[data-split=\\\"" + split + "\\"\\][^{}]*\\{[^}]*grid-template-columns:[^}]*var\\(--sc-rail-size\\)");
-    assert.match(css, selector, "missing rail-size grid tracks for " + split);
-  }
+  assert.match(css, /\.sc-split-shell\[data-split="left"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-split-shell\[data-split="right"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-split-shell\[data-split="double"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
 });
 
 test("split rails use the inner square size and SVGs scale to 65 percent", () => {
-  assert.match(css, /\\.sc-split-shell\\s*>\\s*\\.sc-rail[^{}]*\\{[^}]*width:\\s*var\\(--sc-rail-size\\)/s);
-  assert.match(css, /\\.sc-split-shell\\s*>\\s*\\.sc-rail[^{}]*\\{[^}]*height:\\s*100%/s);
-  assert.match(css, /\\.sc-rail\\s+\\.sc-icon[^{}]*\\{[^}]*width:\\s*calc\\(var\\(--sc-rail-size\\)\\s*\\*\\s*\\.65\\)/s);
-  assert.match(css, /\\.sc-rail\\s+\\.sc-icon[^{}]*\\{[^}]*height:\\s*calc\\(var\\(--sc-rail-size\\)\\s*\\*\\s*\\.65\\)/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail[^{}]*\{[^}]*width:\s*var\(--sc-rail-size\)/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail[^{}]*\{[^}]*height:\s*100%/s);
+  assert.match(css, /\.sc-rail\s+\.sc-icon[^{}]*\{[^}]*width:\s*calc\(var\(--sc-rail-size\)\s*\*\s*\.65\)/s);
+  assert.match(css, /\.sc-rail\s+\.sc-icon[^{}]*\{[^}]*height:\s*calc\(var\(--sc-rail-size\)\s*\*\s*\.65\)/s);
 });
