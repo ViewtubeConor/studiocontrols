@@ -667,6 +667,7 @@ test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion 
   assert.ok(app.includes('kind === "chevron" ? "sc-chevron"'));
   assert.ok(css.includes('.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg'));
   assert.ok(!css.includes('.sc-legend-multi[data-open="true"] .sc-legend-chevron'));
+  assert.ok(!css.includes('.sc-legend-option[aria-selected="true"]'));
   assert.ok(!css.includes('.sc-legend-chevron {'));
 });
 
