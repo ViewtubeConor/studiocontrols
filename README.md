@@ -1,6 +1,6 @@
 # Studio Controls — Confirmed Primitive Library
 
-A standalone, source-led reconstruction of five ViewTube Studio Controls designs. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
+A standalone, source-led reconstruction of ViewTube Studio Controls primitives and separately catalogued control families. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
 
 ## Phase 1: Direct Primitives only
 
@@ -28,10 +28,11 @@ npm test
 
 - `tokens.css` — one local global token authority, pair variables and five tiers
 - `studio-controls.css` — consolidated standalone geometry and states
-- `app.js` — five primitive specimens and interactions
+- `app.js` — five direct primitive specimens and interactions
+- `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `index.html` — Direct Primitives library
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `tests/` — dependency-free source-contract tests
 
-The Confirmed Primitive Library is scoped to Direct Primitives. Adjacent families, compositions, accordions, switches, sliders and split text-counter families remain excluded.
+The first library phase remains focused on Direct Primitives. Binary Controls are documented as a separate catalog family alongside the direct primitive specimens; they do not change the five primitive implementations or their global size-tier contract.
