@@ -5,19 +5,24 @@ import { readFileSync } from "node:fs";
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
-test("rail size subtracts both perimeter strokes from the outer tier height", () => {
+test("rail face size subtracts both perimeter strokes from the outer tier height", () => {
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
 });
 
-test("left, right, and double split tracks use the square inner rail size", () => {
-  assert.match(css, /\.sc-split-shell\[data-split="left"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
-  assert.match(css, /\.sc-split-shell\[data-split="right"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
-  assert.match(css, /\.sc-split-shell\[data-split="double"\][^{}]*\{[^}]*grid-template-columns:[^}]*var\(--sc-rail-size\)/);
+test("left, right and double split tracks reserve a square visible rail face plus its divider", () => {
+  assert.match(css, /\.sc-split-shell\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/s);
+  assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/s);
+  assert.match(css, /\.sc-split-shell\[data-split="right"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-split-shell\[data-split="double"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
 });
 
-test("split rails use the inner square size and SVGs scale to 65 percent", () => {
-  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail[^{}]*\{[^}]*width:\s*var\(--sc-rail-size\)/s);
-  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail[^{}]*\{[^}]*height:\s*100%/s);
-  assert.match(css, /\.sc-rail\s+\.sc-icon[^{}]*\{[^}]*width:\s*calc\(var\(--sc-rail-size\)\s*\*\s*\.65\)/s);
-  assert.match(css, /\.sc-rail\s+\.sc-icon[^{}]*\{[^}]*height:\s*calc\(var\(--sc-rail-size\)\s*\*\s*\.65\)/s);
+test("split rail box sizing keeps the visible face square and places one divider inside its track", () => {
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*box-sizing:\s*border-box;[^}]*width:\s*var\(--sc-split-rail-track\);[^}]*height:\s*100%/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:\s*var\(--sc-stroke\)\s+solid/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]\s*\{[^}]*border-left:\s*var\(--sc-stroke\)\s+solid/s);
+});
+
+test("split rail icons use the shared tier typography size and stroke tokens", () => {
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg\s*\{[^}]*width:\s*min\(var\(--sc-font-size\),90%\);[^}]*height:\s*min\(var\(--sc-font-size\),90%\)/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg\s*\{[^}]*stroke-width:\s*var\(--sc-icon-stroke\)/s);
 });

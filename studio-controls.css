@@ -71,12 +71,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-disclosure { display:grid; place-items:center; box-sizing:border-box; width:var(--sc-split-rail-track); min-width:var(--sc-split-rail-track); height:100%; border-left:var(--sc-stroke) solid var(--sc-border); background:var(--sc-secondary); color:#000; -webkit-text-stroke:0; }
 .sc-module-head[data-split="left"] > .sc-disclosure,.sc-module-head[data-split="none"] > .sc-disclosure { grid-column:-2 / -1; }
 .sc-module-head[data-split="right"] > .sc-rail[data-rail="end"],.sc-module-head[data-split="double"] > .sc-rail[data-rail="end"] { border-left:var(--sc-stroke) solid var(--sc-border); border-right:0; }
-.sc-chevron { display:block; width:calc(var(--sc-height)*var(--sc-chevron-ratio)); height:calc(var(--sc-height)*var(--sc-chevron-ratio)); overflow:visible; fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; rotate:0deg; transform-origin:50% 50%; transition:rotate 150ms ease; }
+.sc-chevron { display:block; width:calc(var(--sc-height)*var(--sc-chevron-ratio)); height:calc(var(--sc-height)*var(--sc-chevron-ratio)); overflow:visible; fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; rotate:0deg; transform-origin:50% 50%; transition:rotate 450ms ease; }
 .sc-disclosure .sc-chevron { width:calc(var(--sc-height)*var(--sc-disclosure-chevron-ratio)); height:calc(var(--sc-height)*var(--sc-disclosure-chevron-ratio)); }
-@keyframes sc-chevron-drop-rise { 0% { translate:0 0; } 16.67% { translate:0 2px; } 100% { translate:0 0; } }
 @keyframes sc-chevron-pop { 0% { scale:1; } 45% { scale:1.24; } 100% { scale:1; } }
-.sc-dropdown[data-open="true"] .sc-chevron,.sc-collapsing[open] .sc-chevron { rotate:180deg; transition-delay:30ms; animation:sc-chevron-drop-rise 180ms ease; }
-.sc-dropdown-trigger:active .sc-chevron,.sc-collapsing > summary:active .sc-chevron { animation:sc-chevron-pop 180ms cubic-bezier(.2,.8,.2,1); }
 .sc-foot { padding:18px 0; color:#555; }
 @media(max-width:1000px) { .sc-variants { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .sc-page { padding:14px; } .sc-head { align-items:start; flex-direction:column; } .sc-variants { grid-template-columns:1fr; } .sc-text-family { grid-template-columns:1fr; } .sc-section-head { align-items:start; flex-direction:column; } }
@@ -215,20 +212,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-specimen,
 .sc-specimen-label { display:none!important; }
-.sc-chevron {
-  transition:rotate 450ms ease;
-}
-@keyframes sc-chevron-drop-rise {
-  0% { translate:0 0; }
-  35% { translate:0 6px; }
-  100% { translate:0 0; }
-}
-.sc-dropdown[data-open="true"] .sc-chevron,
-.sc-collapsing[open] .sc-chevron {
-  rotate:180deg;
-  transition-delay:30ms;
-  animation:sc-chevron-drop-rise 720ms ease;
-}
 .sc-dropdown-trigger:active .sc-chevron,
 .sc-collapsing > summary:active .sc-chevron {
   animation:sc-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
@@ -248,8 +231,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-tier[data-role="secondary"] select { background:var(--sc-secondary); }
 
 
-/* Canonical split geometry. Bordered shells use the inner square; borderless
-   module headers opt into the full-height square because the parent owns the frame. */
+/* Canonical split geometry. The visible rail face is the inner square
+   (tier height minus both perimeter strokes); its grid track adds one divider
+   stroke. Module header content uses the same inner height; the parent frame
+   and one header seam complete the full tier-height header composition. */
 .sc-split-shell {
   --sc-split-rail-track:calc(var(--sc-rail-size) + var(--sc-stroke));
   position:relative;
@@ -480,11 +465,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   transition-delay:30ms;
   animation:sc-chevron-drop-rise 180ms ease;
 }
-@keyframes sc-chevron-drop-rise {
-  0% { translate:0 0; }
-  25% { translate:0 calc(var(--sc-height)*.340909); }
-  100% { translate:0 0; }
-}
 @media (prefers-reduced-motion:reduce) {
   .sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
     transition-duration:.01ms;
@@ -617,7 +597,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell.sc-split-control .sc-floating-label { left:10px; text-align:left; }
 .sc-input-shell.sc-split-control .sc-fixed-label { left:10px; }
 
-.sc-chevron { transition:rotate 450ms ease; }
 @keyframes sc-chevron-drop-rise {
   0% { translate:0 0; }
   35% { translate:0 calc(var(--sc-height)*.3409); }
@@ -1228,13 +1207,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }
 
 
-/* Text-input icon sections use the exact same inner corner radii as split buttons. */
-.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] {
-  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
-}
-.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] {
-  border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
-}
+/* Text inputs inherit the shared .sc-split-rail corner rules above. */
 
 
 /* Split module headers keep their divider outside the 38px inner square,

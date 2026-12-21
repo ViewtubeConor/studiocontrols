@@ -64,7 +64,7 @@ The current upstream machine-readable defaults specify Inter/system typography, 
 
 ### Shared split geometry
 
-A split shell is a zero-gap grid with a flexible face and square rails sized to the active tier. The outer control owns one black perimeter. A leading rail owns only its right divider; a trailing rail owns only its left divider. Double-split therefore has exactly two dividers. For split buttons, the native button owns the perimeter and the inner face is layout-only (`faceOnly`); rails are not nested interactive buttons.
+A split shell is a zero-gap grid with a flexible face and square visible rail faces sized to `--sc-rail-size` (tier height minus both perimeter strokes). Each grid track adds one divider stroke. The outer control owns one black perimeter. A leading rail owns only its right divider; a trailing rail owns only its left divider. Double-split therefore has exactly two dividers. For split buttons, the native button owns the perimeter and the inner face is layout-only (`faceOnly`); rails are not nested interactive buttons.
 
 ### Five designs
 
@@ -214,7 +214,7 @@ The shared interaction focus token includes a 1500ms hold and 500ms outline fade
 
 ## Shared split geometry
 
-`StudioSplitShell` composes start rail, flexible center label/field, and end rail. The split foundation stylesheet sets a zero-gap grid. Rails are square at one selected tier-height. The shell owns one black perimeter; rails own only their inner divider. Start rail divider is on its right; end rail divider is on its left. Double split therefore has exactly two dividers.
+`StudioSplitShell` composes start rail, flexible center label/field, and end rail. The split foundation stylesheet sets a zero-gap grid. The visible rail face is square at `--sc-rail-size`; its grid track adds one divider stroke. The shell owns one black perimeter; rails own only their inner divider. Start rail divider is on its right; end rail divider is on its left. Double split therefore has exactly two dividers.
 
 For buttons, the native button is the perimeter owner. The shared shell is rendered in `faceOnly` mode and contributes children/layout only. The face must not draw a second border. Rails are secondary; the face is primary; no shadow or movement is introduced.
 

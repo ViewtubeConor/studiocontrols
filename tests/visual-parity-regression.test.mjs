@@ -11,7 +11,7 @@ test("split button, dropdown trigger and collapsing header use one shared split 
   assert.match(app, /sc-dropdown-trigger/);
   assert.match(app, /sc-module-head/);
   assert.match(css, /\.sc-split-shell\s*\{/);
-  assert.match(css, /grid-template-columns:var\(--sc-height\)\s+minmax\(0,1fr\)/);
+  assert.match(css, /grid-template-columns:var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]/);
 });
