@@ -13,7 +13,7 @@ const rail = (kind, side, extra = "") => `<span class="sc-rail" data-vt-studio-s
 const splitLabel = (label, extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label ${extra}>${label}</span>`;
 
 export const StudioSplitButton = (split) => {
-  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="Save changes">${left}${splitLabel("SAVE CHANGES")}${right}</button>`;
 };
@@ -67,7 +67,7 @@ export const StudioDropdown = (split, id) => {
 
 
 export const StudioTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
@@ -79,7 +79,7 @@ export const StudioTopSplitModule = (split) => {
 
 
 export const StudioCollapsingTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("plus", "start") : "";
+  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
