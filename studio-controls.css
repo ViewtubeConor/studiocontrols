@@ -1651,7 +1651,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border:var(--sc-stroke) solid #000; border-radius:var(--sc-radius);
   background:var(--sc-primary); display:flex; flex-direction:column;
   gap:var(--sc-dropdown-row-gap); transform-origin:top center;
-  animation:sc-chevron-drop-rise 720ms ease both;
+  animation:sc-legend-menu-open 160ms cubic-bezier(.2,.75,.2,1) both;
+}
+@keyframes sc-legend-menu-open {
+  from { opacity:0; transform:translateY(-5px) scaleY(.98); }
+  to { opacity:1; transform:translateY(0) scaleY(1); }
 }
 .sc-legend-multi:not([data-open="true"]) .sc-legend-menu { display:none; }
 .sc-legend-options { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); min-width:0; }
