@@ -317,7 +317,7 @@ test("floating label transitions share the global focus timing and animate every
   assert.match(css, /\.sc-floating-field\.vt-studio-floating-field\s*>\s*\.vt-studio-floating-field-label\s*\{[^}]*transition:[^}]*top[^}]*left[^}]*padding[^}]*background-color[^}]*color[^}]*font-size[^}]*transform/s);
   assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:focus\s*\+\s*\.vt-studio-floating-field-label/);
   assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:not\(:placeholder-shown\)\s*\+\s*\.vt-studio-floating-field-label/);
-  assert.match(css, /@media\\s*\\(prefers-reduced-motion:reduce\\)\\s*\\{[^}]*transition:none!important/s);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:reduce\)\s*\{[^}]*transition:none!important/s);
 });
 
 test("fixed labels remain static and do not inherit floating-label animation", async () => {
