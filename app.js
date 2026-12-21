@@ -23,9 +23,9 @@ const inputField = (id, variant, split) => {
   const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
   const input = `<input id="${id}" class="sc-input" data-variant="${variant}" data-vt-studio-control="true" data-size="standard" aria-label="Project name" placeholder=" " value="MOTION STUDY 04">`;
   const content = variant === "floating-label"
-    ? `<span class="sc-floating sc-split-field sc-input-face">${input}<span class="sc-floating-label" aria-hidden="true">PROJECT NAME</span></span>`
+    ? `<span class="sc-floating-field vt-studio-floating-field sc-split-field sc-input-face" data-vt-studio-field="floating-input" data-vt-studio-field-variant="floating-label" data-vt-floating-variant="a" data-size="standard">${input}<span class="vt-studio-floating-field-label sc-floating-label" aria-hidden="true">PROJECT NAME</span></span>`
     : variant === "fixed-label"
-      ? `<span class="sc-fixed sc-split-field sc-input-face">${input}<span class="sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span>`
+      ? `<span class="sc-fixed-label-field vt-studio-fixed-label-field sc-split-field sc-input-face" data-vt-studio-field="fixed-label-input" data-vt-studio-field-variant="fixed-label" data-size="standard">${input}<span class="vt-studio-fixed-field-label sc-fixed-label" aria-hidden="true">PROJECT CODE</span></span>`
       : `<span class="sc-split-field sc-input-face">${input}</span>`;
   return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" data-input-split="${split}">${left}${content}${right}</label>`;
 };
