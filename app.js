@@ -145,7 +145,8 @@ function render() {
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
 }
-document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));\ndocument.querySelector("#text-format").addEventListener("change", (event) => applyTextFormat(event.target.value));
+document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
+document.querySelector("#text-format").addEventListener("change", (event) => applyTextFormat(event.target.value));
 document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
@@ -187,7 +188,8 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   const option = event.target.closest('[role="option"]');
   if (option) {
     const dropdown = option.closest(".sc-dropdown");
-    dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;\n    applyTextFormat(document.querySelector("#text-format").value);
+    dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;
+    applyTextFormat(document.querySelector("#text-format").value);
     dropdown.querySelectorAll('[role="option"]').forEach((item) => item.setAttribute("aria-selected", String(item === option)));
     closeDropdown(dropdown, true);
   }
