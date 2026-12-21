@@ -327,7 +327,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   min-height:0;
   margin:0;
   stroke:currentColor;
-  stroke-width:1.9;
+  stroke-width:var(--sc-icon-stroke);
 }
 .sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg {
   stroke-width:var(--sc-icon-stroke);
