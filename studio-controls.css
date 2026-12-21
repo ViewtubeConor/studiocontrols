@@ -1128,7 +1128,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-double-side > .sc-word-control[data-arrow-side="left"] .sc-word-rail { border-left:0; }
 .sc-double-side > .sc-word-control[data-arrow-side="right"] .sc-word-rail { border-right:0; }
 .sc-double-side > .sc-word-control[data-vt-interaction-focus="true"],
-.sc-double-side > .sc-word-control:focus-within { outline:none; }
+.sc-double-side > .sc-word-control:focus-within {
+  /* Focus belongs to the composite frame; inner halos bleed across the center seam. */
+  outline:none!important;
+  box-shadow:none!important;
+  z-index:auto!important;
+}
 .sc-double-divider { flex:0 0 var(--sc-stroke); background:#000; }
 .sc-double-side-toggle[data-variant="v2"] .sc-double-divider { display:none; }
 .sc-double-side-toggle[data-right-appearance="primary"] .sc-double-side:last-child { --sc-primary:var(--pair-a); --sc-toggle-text:#000; }
