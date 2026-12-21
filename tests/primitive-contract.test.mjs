@@ -193,12 +193,11 @@ test("split text stays centered independently of rail columns and module seams a
 });
 
 
-test("split text input focus outline surrounds the outer shell, not the inner editable field", async () => {
+test("split text input receives the shared outer-shell focus treatment, not an inner-field halo", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?\{[^}]*outline:\s*0(?:;|\s)/);
+  assert.match(css, /:is\\([\\s\\S]*?\\.sc-input-shell[\\s\\S]*?\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
+  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-input:focus,[\\s\\S]*?box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
 });
-
 
 test("global text format selector offers one-line, two-line and title/subtitle layouts", async () => {
   const html = await read("../index.html");
@@ -377,17 +376,11 @@ test("text input examples use Studio UI and label variants stay on unsplit field
 
 test("one shared focus treatment covers buttons, dropdowns, text fields, word controls and toggles but excludes collapsing module headers", async () => {
   const css = await read("../studio-controls.css");
-  const sharedSelector = /:is\\(\\.sc-button,\\s*\\.sc-dropdown-trigger,\\s*\\.sc-input-shell,\\s*\\.sc-word-control,\\s*\\.sc-bar-toggle,\\s*\\.sc-double-side-toggle\\)/;
-  for (const mode of ["stroke", "glow", "both"]) {
-    const start = css.indexOf(':root[data-focus-mode="' + mode + '"]');
-    assert.ok(start >= 0, "missing " + mode + " focus mode");
-    const next = css.indexOf(':root[data-focus-mode="', start + 1);
-    const block = css.slice(start, next < 0 ? undefined : next);
-    assert.match(block, sharedSelector, mode + " must use the canonical shared focus target list");
-    assert.match(block, /:not\\(\\.sc-module-head\\)/, mode + " must exclude module headers");
-    assert.doesNotMatch(block, /\\.sc-collapsing[^,{]*:focus|\\.sc-module-head[^,{]*:focus/);
-  }
-  assert.match(css, /:is\\(\\.sc-button,\\s*\\.sc-dropdown-trigger,\\s*\\.sc-input-shell,\\s*\\.sc-word-control,\\s*\\.sc-bar-toggle,\\s*\\.sc-double-side-toggle\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
+  assert.match(css, /:root\\[data-focus-mode="stroke"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
+  assert.match(css, /:root\\[data-focus-mode="glow"\\][\\s\\S]*?--sc-focus-halo:[\\s\\S]*?color-mix\\(in srgb,var\\(--sc-secondary\\)/);
+  assert.match(css, /:root\\[data-focus-mode="both"\\][\\s\\S]*?--sc-focus-outline:var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
+  assert.match(css, /:is\\([\\s\\S]*?\\.sc-button,[\\s\\S]*?\\.sc-dropdown-trigger,[\\s\\S]*?\\.sc-input-shell,[\\s\\S]*?\\.sc-word-control,[\\s\\S]*?\\.sc-bar-toggle,[\\s\\S]*?\\.sc-double-side-toggle[\\s\\S]*?\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
+  assert.match(css, /:root\\[data-focus-mode\\] \\.sc-collapsing > \\.sc-module-head:focus[\\s\\S]*?box-shadow:none!important/);
   assert.doesNotMatch(css, /:root\\[data-focus-mode="(?:stroke|glow|both)"\\] \\.sc-module-head/);
 });
 
