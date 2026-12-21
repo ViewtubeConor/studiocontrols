@@ -140,3 +140,21 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]/);
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
+
+
+test("all rail icons are embedded Lucide-style SVGs and no emoji placeholders remain", async () => {
+  const app = await read("../app.js");
+  for (const kind of ["plus", "search", "settings2", "chevron"]) assert.ok(app.includes(kind + ": '<"));
+  assert.ok(app.includes('data-library-icon="${kind}"'));
+  assert.doesNotMatch(app, /[\\u{1F300}-\\u{1FAFF}]/u);
+  assert.doesNotMatch(app, /rail\("(?:mark|dots|filter)"/);
+});
+
+test("chevron disclosure has a visible drop-rise, rotation and reduced-motion fallback", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-chevron\s*\{[\s\S]*?transition:rotate 450ms/);
+  assert.match(css, /sc-chevron-drop-rise 520ms/);
+  assert.match(css, /translate:0 calc\(var\(--sc-height\)\*\.340909\)/);
+  assert.match(css, /rotate:180deg/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+});
