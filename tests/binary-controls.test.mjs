@@ -30,15 +30,26 @@ test("library defines radio, check and X checkbox variants in all four skins", a
   assert.ok(app.includes("kind: choice.id"));
 });
 
-test("binary controls preserve the confirmed Standard switch and choice geometry", async () => {
+test("all binary controls inherit the active global five-tier geometry", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes('setAttribute("data-size", "standard")'));
-  assert.ok(css.includes("--sc-binary-switch-width:75.68px"));
-  assert.ok(css.includes("--sc-binary-switch-handle:36.667px"));
-  assert.ok(css.includes("--sc-binary-switch-travel:31.68px"));
-  assert.ok(css.includes("height:44px"));
-  assert.ok(css.includes("width:44px"));
+  const tokens = await read("../tokens.css");
+  assert.ok(!app.includes('setAttribute("data-size", "standard")'));
+  assert.ok(!app.includes('button.dataset.size = "standard"'));
+  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+    assert.ok(tokens.includes(`:root[data-size="${tier}"]`), "missing global tier " + tier);
+  }
+  assert.ok(css.includes("height:var(--sc-height)"));
+  assert.ok(css.includes("width:var(--sc-height)"));
+  assert.ok(css.includes("border-radius:var(--sc-radius)"));
+  assert.ok(css.includes("outline:var(--sc-focus)"));
+  assert.ok(css.includes("calc(var(--sc-height)*1.72)"));
+  assert.ok(css.includes("calc(var(--sc-height)*.833333)"));
+  assert.ok(css.includes("calc(var(--sc-height)*.083333)"));
+  assert.ok(!css.includes("width:44px"));
+  assert.ok(!css.includes("height:44px"));
+  assert.ok(!css.includes("transform:scale(.82)"));
+  assert.ok(!css.includes("transform:scale(.72)"));
 });
 
 test("radio control cycles through the three library x2 motion designs", async () => {
