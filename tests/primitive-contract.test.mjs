@@ -380,44 +380,44 @@ test("focus mode offers stroke, outer glow, and combined treatments", async () =
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const mode of ["stroke", "glow", "both"]) assert.match(html, new RegExp('value="' + mode + '"'));
-  assert.match(app, /function applyFocusMode\\(mode\\)/);
-  assert.match(app, /dataset\\.focusMode = mode/);
+  assert.match(app, /function applyFocusMode\(mode\)/);
+  assert.match(app, /dataset\.focusMode = mode/);
   assert.match(css, /data-focus-mode="glow"/);
   assert.match(css, /data-focus-mode="both"/);
-  assert.match(css, /box-shadow:[^}]*inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)/s);
-  assert.match(css, /filter:[^}]*drop-shadow/s);
+  assert.match(css, /box-shadow:[^}]*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
+  assert.match(css, /box-shadow:[^}]*0 0 calc\\(var\\(--sc-height\\)\\*\\.18\\)/s);
 });
 
 test("focus glow stays outside the perimeter and never paints inside the control", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /filter:[^}]*drop-shadow/s);
   const glowInputRules = css.slice(css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input:focus'), css.lastIndexOf(':root[data-focus-mode="glow"] .sc-input-shell:focus-within'));
-  assert.match(glowInputRules, /box-shadow:inset 0 0 0 var\\(--sc-stroke\\) var\\(--sc-primary\\)!important/);
+  assert.match(glowInputRules, /box-shadow:inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)!important/);
   assert.doesNotMatch(glowInputRules, /drop-shadow|0 0 calc/);
-  assert.match(css, /data-focus-mode="both"[\\s\\S]*?outline:[^;]*var\\(--sc-secondary\\)/s);
+  assert.match(css, /data-focus-mode="both"[\s\S]*?outline:[^;]*var\(--sc-secondary\)/s);
 });
 
 test("the full library canvas is white", async () => {
   const css = await read("../studio-controls.css");
   const html = await read("../index.html");
-  assert.match(css, /body\\s*\\{[^}]*background:\\s*#fff/s);
+  assert.match(css, /body\s*\{[^}]*background:\s*#fff/s);
   assert.match(html, /meta name="theme-color" content="#ffffff"/);
 });
 
 test("clicked buttons and dropdown triggers retain the selected focus treatment", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-button:focus(?:-visible)?/);
-  assert.match(css, /\\.sc-dropdown-trigger:focus(?:-visible)?/);
+  assert.match(css, /\.sc-button:focus(?:-visible)?/);
+  assert.match(css, /\.sc-dropdown-trigger:focus(?:-visible)?/);
 });
 
 test("selected dropdown option uses the secondary color", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-option\\[aria-selected="true"\\]\\s*\\{[^}]*background:\\s*var\\(--sc-secondary\\)/s);
+  assert.match(css, /\.sc-option\[aria-selected="true"\]\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
 });
 
 test("module and dropdown chevron drop is shallower and eases more slowly at its start", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /@keyframes sc-chevron-drop-rise\\s*\\{[^}]*35%\\s*\\{\\s*translate:0 6px/s);
+  assert.match(css, /@keyframes sc-chevron-drop-rise\s*\{[^}]*35%\s*\{\s*translate:0 6px/s);
   assert.match(css, /animation:sc-chevron-drop-rise 480ms ease/);
 });
 
