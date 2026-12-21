@@ -135,7 +135,7 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(app, /class="sc-control sc-split-shell sc-input-shell" data-geometry="shared-split"/);
   assert.match(css, /\.sc-split-shell\s*\{/);
   assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
-  assert.match(css, /\.sc-split-shell\s+\.sc-rail\[data-rail="start"\]/);
-  assert.match(css, /\.sc-split-shell\s+\.sc-rail\[data-rail="end"\]/);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="start"\]/);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]/);
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
