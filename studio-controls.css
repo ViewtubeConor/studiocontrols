@@ -915,3 +915,126 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   caret-color: var(--sc-text-caret-color);
   caret-shape: block;
 }
+
+
+/* ViewTube parity: canonical floating and permanent label field treatments.
+   Keep the field surface, label geometry and tier typography independently owned. */
+.sc-floating-field,
+.sc-fixed-label-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  isolation: isolate;
+}
+.sc-floating-field {
+  --sc-floating-label-size: var(--sc-font-size);
+  --sc-floating-label-risen-font-size: 18px;
+  --sc-floating-label-offset-ratio: 1.2;
+  --sc-focus: var(--sc-standard-focus);
+}
+.sc-floating-field[data-size="supreme"] { --sc-floating-label-size: var(--sc-supreme-font); --sc-focus: var(--sc-supreme-focus); }
+.sc-floating-field[data-size="standard"] { --sc-floating-label-size: var(--sc-standard-font); --sc-focus: var(--sc-standard-focus); }
+.sc-floating-field[data-size="compact"] { --sc-floating-label-size: var(--sc-compact-font); --sc-focus: var(--sc-compact-focus); }
+.sc-floating-field[data-size="mini"] { --sc-floating-label-size: var(--sc-mini-font); --sc-focus: var(--sc-mini-focus); }
+.sc-floating-field[data-size="micro"] { --sc-floating-label-size: var(--sc-micro-font); --sc-focus: var(--sc-micro-focus); }
+.sc-floating-field > .sc-input,
+.sc-fixed-label-field > .sc-input { display:block; width:100%; }
+.sc-floating-field > .vt-studio-floating-field-label {
+  position:absolute;
+  z-index:1;
+  left:14px;
+  top:50%;
+  box-sizing:border-box;
+  max-width:calc(100% - 28px);
+  padding:0;
+  overflow:hidden;
+  color:var(--sc-primary);
+  font-family:var(--sc-font);
+  font-size:var(--sc-floating-label-size);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-transform:uppercase;
+  white-space:nowrap;
+  text-overflow:clip;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  pointer-events:none;
+  transform:translateY(-50%);
+  transform-origin:left center;
+}
+.sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
+.sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
+  top:0;
+  left:10px;
+  padding:2.25px 4.5px;
+  border-radius:3px;
+  background:var(--sc-primary);
+  color:#000;
+  font-size:var(--sc-floating-label-risen-font-size) !important;
+  -webkit-text-stroke:.5px currentColor;
+  transform:translateY(calc(-40% * var(--sc-floating-label-offset-ratio, 1.2)));
+  transform-origin:left center;
+}
+.sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label { color:#000; }
+.sc-fixed-label-field {
+  --sc-fixed-label-height:20px;
+  --sc-fixed-label-font-size:14px;
+  --sc-fixed-label-stroke:3px;
+  --sc-radius:6px;
+}
+.sc-fixed-label-field[data-size="compact"] {
+  --sc-fixed-label-height:14px;
+  --sc-fixed-label-font-size:9px;
+  --sc-fixed-label-stroke:2px;
+  --sc-radius:4px;
+}
+.sc-fixed-label-field[data-size="mini"] {
+  --sc-fixed-label-height:12px;
+  --sc-fixed-label-font-size:8px;
+  --sc-fixed-label-stroke:1.5px;
+  --sc-radius:3px;
+}
+.sc-fixed-label-field[data-size="micro"] {
+  --sc-fixed-label-height:10px;
+  --sc-fixed-label-font-size:7px;
+  --sc-fixed-label-stroke:1px;
+  --sc-radius:2px;
+}
+.sc-fixed-label-field > .vt-studio-fixed-field-label {
+  position:absolute;
+  z-index:2;
+  top:-9px;
+  left:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:max-content;
+  max-width:calc(100% - 24px);
+  min-width:0;
+  height:var(--sc-fixed-label-height);
+  min-height:var(--sc-fixed-label-height);
+  max-height:var(--sc-fixed-label-height);
+  padding:0 10px;
+  margin:0;
+  border:var(--sc-fixed-label-stroke) solid #000;
+  border-radius:var(--sc-radius);
+  background:var(--sc-secondary);
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:var(--sc-fixed-label-font-size);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  -webkit-text-stroke:0;
+  pointer-events:none;
+}
+.sc-fixed-label-field:focus-within > .sc-input {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+}
