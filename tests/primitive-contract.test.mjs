@@ -636,9 +636,48 @@ test("Legend Multi uses the source X-checkbox mark and exposes menu visibility t
 });
 
 
-test("Legend Multi Dropdown is grouped directly after the canonical Dropdown section", async () => {
+test("Legend Multi is nested inside the canonical Dropdown family, not rendered as a separate primitive section", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes("host.querySelector('[data-primitive=\"StudioDropdown\"]')"));
-  assert.ok(app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
-  assert.ok(app.includes("03 / Dropdown menus"));
+  assert.ok(app.includes('dropdownFamily = host.querySelector(\'[data-primitive="StudioDropdown"]\')'));
+  assert.ok(app.includes('dropdownFamily?.querySelector(".sc-family-container")'));
+  assert.ok(app.includes('dropdownExamples.after(legendFamily)'));
+  assert.ok(app.includes('className = "sc-legend-family"'));
+  assert.ok(!app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
+});
+
+
+test("Legend Multi composes the shared dropdown trigger, menu, option and button primitives", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('class="sc-dropdown sc-legend-multi"'));
+  assert.ok(app.includes('class="sc-control sc-dropdown-trigger sc-legend-trigger"'));
+  assert.ok(app.includes('class="sc-dropdown-label sc-legend-trigger-text"'));
+  assert.ok(app.includes('class="sc-menu sc-legend-menu"'));
+  assert.ok(app.includes('class="sc-option sc-legend-option"'));
+  assert.ok(app.includes('class="sc-control sc-button sc-legend-clear"'));
+  assert.match(css, /\.sc-legend-multi\[data-split="none"\] \.sc-legend-trigger-text[^}]*text-align:center/s);
+  assert.match(css, /\.sc-legend-option[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-legend-option-text[^}]*text-align:center/s);
+});
+
+test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion contract", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('class="sc-dropdown-chevron-inline" data-chevron-rail="true"'));
+  assert.ok(app.includes('kind === "chevron" ? "sc-chevron"'));
+  assert.ok(css.includes('.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg'));
+  assert.ok(!css.includes('.sc-legend-multi[data-open="true"] .sc-legend-chevron'));
+  assert.ok(!css.includes('.sc-legend-option[aria-selected="true"]'));
+  assert.ok(!css.includes('.sc-legend-chevron {'));
+});
+
+test("Legend Multi count badge is square and uses global sizing and typography tokens", async () => {
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf(".sc-legend-count-badge {");
+  const end = css.indexOf("}", start);
+  const badge = css.slice(start, end);
+  assert.match(badge, /width:calc\(var\(--sc-height\)\*\.5\)/);
+  assert.match(badge, /height:calc\(var\(--sc-height\)\*\.5\)/);
+  assert.match(badge, /aspect-ratio:1/);
+  assert.match(badge, /font-size:calc\(var\(--sc-height\)\*\.32\)/);
 });
