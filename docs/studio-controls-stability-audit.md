@@ -1,0 +1,121 @@
+# Studio Controls Stabilization — Initial Audit Register
+
+**Audit type:** Read-only first pass  
+**Base:** main at audit start  
+**Status:** Initial inventory and candidate-conflict register complete; runtime baseline and full selector/function trace remain open.  
+**Rule:** This register is evidence-led. No source behavior is removed or changed by this audit.
+
+## 1. Repository inventory
+
+| Path | Approx. size / role | Initial classification |
+|---|---|---|
+| .github/workflows/primitive-tests.yml | CI test workflow | REVIEW |
+| .github/workflows/visual-parity-tests.yml | CI test workflow | REVIEW |
+| README.md | Project entry point and architecture | KEEP / UPDATE |
+| index.html | Standalone library composition and load order | PROTECT |
+| package.json | Minimal Node test configuration; no runtime dependencies | PROTECT |
+| tokens.css | Canonical tier and shared token definitions | PROTECT |
+| studio-controls.css | Shared visual system; large cascade with later correction layers | REVIEW / PROTECT |
+| app.js | Direct primitive renderer and interactions | REVIEW / PROTECT |
+| binary-controls.js | Binary controls and motion behavior | PROTECT |
+| word-toggles.js | Word/bar toggle behavior | PROTECT |
+| tests/primitive-contract.test.mjs | Broad direct primitive contracts | PROTECT |
+| tests/binary-controls.test.mjs | Binary control geometry, skins and animations | PROTECT |
+| tests/split-rail-geometry.test.mjs | Rail face/outer height contract | PROTECT |
+| tests/split-rail-single-grid.test.mjs | Shared split-shell geometry and markup | PROTECT |
+| tests/visual-parity-regression.test.mjs | Visual parity source contracts | PROTECT |
+| tests/word-toggles.test.mjs | Word/bar toggle behavior contracts | PROTECT |
+| docs/confirmed-primitive-library-rebuild.md | Scope, design contract and acceptance criteria | KEEP / RECONCILE |
+| docs/confirmed-primitive-library-rebuild-report.md | Implementation status and findings | KEEP / RECONCILE |
+| docs/source-research-and-implementation-blueprint.md | Detailed upstream source research | PROTECT |
+| docs/shared-word-toggle-and-bar-toggle.md | Family-specific design/behavior reference | PROTECT |
+| docs/studio-controls-stability-plan.md | New behavior-preserving cleanup plan | KEEP |
+| docs/skills/studio-controls-stabilization/SKILL.md | Reusable future maintenance skill | KEEP |
+
+## 2. Initial classifications
+
+### PROTECT
+
+- All current tier token values and their mappings.
+- Shared split-shell perimeter, rail track, inner rail face and divider rules.
+- Binary radio build/orbit/spiral animation logic.
+- Checkbox and X-checkbox SVG paths and draw transitions.
+- Word-toggle/bar-toggle interaction and shared rail logic.
+- Dropdown keyboard/selection/dismissal behavior.
+- Input focus, labels, caret and inset behavior.
+- Module header/body divider construction.
+- All existing tests until each assertion has been mapped to another test with equivalent coverage.
+
+### REVIEW — no deletion authorized
+
+- Repeated CSS selectors in studio-controls.css.
+- Repeated chevron keyframe and open-state rules.
+- Initial grid vs later flex declarations for .sc-text-family.
+- Module header border suppression and pseudo-element divider.
+- Late specimen/specimen-label visibility override using !important.
+- CSS !important declarations generally.
+- Potentially overlapping split-shell tests.
+- Two CI workflows that both invoke npm test but have different branch filters.
+- Historical docs that may contain stale implementation status.
+
+### CONSOLIDATE — candidate only, pending baseline
+
+- Shared selector declarations only where computed styles and all states remain identical.
+- Truly duplicate helper/listener initialization only where lifecycle and event outcomes are equivalent.
+- Documentation references and terminology where meaning is identical.
+
+### REMOVE
+
+No source item is approved for removal in this first pass. Dead-code and unreferenced-code claims require a complete reference trace.
+
+## 3. Source-level observations
+
+1. tokens.css contains one root definition for --sc-rail-size and five tier mappings. Keep the tier numbers unchanged.
+2. studio-controls.css contains a base layer followed by visual-parity, geometry and family-specific corrections. The final cascade, not textual order alone, defines the current result.
+3. .sc-chevron, its drop-rise keyframes and open-state rules have repeated definitions. This is a high-risk cleanup area because animation timing is part of the visible design.
+4. .sc-text-family is initially a grid and later becomes a column flex layout. Verify all responsive contexts before consolidating.
+5. Module header divider rendering uses border suppression and a pseudo-element. The current intent is one clean divider, not duplicate borders.
+6. .sc-specimen and .sc-specimen-label are hidden by a later !important rule. Their generated markup and any consumers must be traced before removal.
+7. Split rail track width includes the rail face plus divider. Do not replace it with outer height or inner face width.
+8. Existing tests include direct source assertions and geometry contracts. Similar filenames or topics do not establish redundant coverage.
+
+## 4. Baseline status
+
+| Check | Status | Evidence |
+|---|---|---|
+| Repository file inventory | Initial pass complete | Current main tree inventory |
+| Architecture/ownership map | Initial pass complete | README and source file roles |
+| Candidate CSS conflicts | Initial pass complete | Source inspection; not yet fully selector-mapped |
+| JavaScript function/listener map | Pending | Requires full source trace |
+| Test baseline run | Pending CI execution on cleanup PR | Repository command is npm test |
+| Desktop screenshots | Pending | Browser baseline not captured in this pass |
+| Mobile screenshots | Pending | Browser baseline not captured in this pass |
+| Computed-style matrix | Pending | Must cover five tiers and all families |
+| Keyboard/reduced-motion runtime checks | Pending | Must be browser-verified |
+| Full removal ledger | Pending | No removals authorized yet |
+
+A passing Node test suite alone does not certify pixel parity. If browser evidence is not available, visual parity remains explicitly unverified.
+
+## 5. Concurrent pull requests
+
+At the time of this initial audit:
+
+- PR #71 — Match binary controls to library x2. This overlaps binary-control styling, animation, tooltip geometry and tests.
+- PR #42 — test: assert split rail stacking contract. This overlaps split-shell test coverage and may influence the geometry contract.
+
+Recheck both PRs, their latest commits, changed files and merge status before modifying overlapping code. This snapshot is historical and must not be treated as live PR status.
+
+## 6. Next audit actions
+
+1. Re-fetch current main and open PR state.
+2. Compare/absorb accepted PR #71 and #42 changes before touching overlapping source.
+3. Run npm test against the exact resulting base and preserve the output.
+4. Capture desktop/mobile screenshots and computed styles for the five tiers and all control families.
+5. Build a complete CSS selector-to-winning-declaration map.
+6. Build a JavaScript function, initializer, listener and event map.
+7. Map each test assertion to the behavior it protects.
+8. Only then select the first source-code consolidation and update this ledger with its evidence.
+
+## 7. Change log
+
+- Initial audit register created as part of the stability initiative. No runtime code or visual design was changed.
