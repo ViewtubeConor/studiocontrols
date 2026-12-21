@@ -96,7 +96,7 @@ test("X checkbox has its own 8px two-stroke draw animation in every skin", async
   assert.ok(css.includes("stroke-dasharray:100"));
   assert.ok(css.includes("stroke-dashoffset:100"));
   assert.ok(css.includes(".sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path"));
-  assert.ok(css.includes("animation-delay:90ms"));
+  assert.ok(css.includes("transition-delay:90ms"));
 });
 
 test("radio build, orbit and spiral modes have explicit visible motion styling", async () => {
