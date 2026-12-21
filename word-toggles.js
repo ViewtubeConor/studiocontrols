@@ -243,8 +243,11 @@
   section.innerHTML='<div class="sc-section-head"><h2>06 / Word and value toggles</h2><p>VIEWTUBE VALUE-TOGGLE FAMILY</p></div><p class="sc-toggle-intro">Arrow, Side and Double Side Toggles share one word-control source. Bar Toggle uses the same Studio rails, focus contract and adaptive value-meter behavior.</p><div class="sc-toggle-grid" data-toggle-grid></div>';
   const grid=section.querySelector("[data-toggle-grid]");
   const add=(label,control,wide=false)=>{
-    const card=document.createElement("article");card.className="sc-toggle-card"+(wide?" sc-toggle-card-wide":"");
-    const heading=document.createElement("h3");heading.textContent=label;card.append(heading,control);grid.append(card);
+    const heading=document.createElement("h3");
+    heading.className="sc-toggle-label";
+    heading.textContent=label;
+    if(wide) control.dataset.toggleWide="true";
+    grid.append(heading,control);
   };
   add("Left Side Toggle",createWordControl({id:"left-side-toggle",label:"Choose value",layout:"side",arrowSide:"left"}));
   add("Right Side Toggle",createWordControl({id:"right-side-toggle",label:"Choose value",layout:"side",arrowSide:"right"}));
