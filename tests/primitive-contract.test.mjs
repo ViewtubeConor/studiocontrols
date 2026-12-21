@@ -189,3 +189,12 @@ test("split text stays centered independently of rail columns and module seams a
   assert.match(css, /border-radius:var\(--sc-radius\);\s*background:color-mix\(in srgb,var\(--sc-primary\) 50%,white\)/);
   assert.match(css, /background:color-mix\(in srgb,var\(--sc-secondary\) 50%,white\)/);
 });
+
+
+test("all editable text fields use the global character-width block caret", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /:is\\([\\s\\S]*?input:not\\(\\[type="checkbox"\\][\\s\\S]*?textarea[\\s\\S]*?\\[contenteditable\\]:not\\(\\[contenteditable="false"\\]\\)[\\s\\S]*?\\)\\s*\\{[\\s\\S]*?caret-shape:\\s*block\\s*;/);
+  assert.match(css, /caret-color:\\s*var\\(--sc-text-caret-color\\)/);
+  assert.match(css, /--sc-text-caret-color:\\s*var\\(--sc-primary,\\s*var\\(--pair-a,\\s*#36e0f6\\)\\)/);
+  assert.match(css, /input\\[type="checkbox"\\][\\s\\S]*?input\\[type="radio"\\]/);
+});
