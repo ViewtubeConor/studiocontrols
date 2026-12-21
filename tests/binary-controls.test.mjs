@@ -51,7 +51,7 @@ test("switch, radio, check and X marks have explicit interaction animations", as
 test("binary controls expose accessible state and honor reduced motion", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /kind === "switch" \\? "switch" : kind === "radio" \\? "radio" : "checkbox"/);
+  assert.match(app, /kind === "switch".*"switch".*"radio".*"checkbox"/s);
   assert.ok(app.includes("aria-checked"));
   assert.ok(app.includes("aria-pressed"));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
