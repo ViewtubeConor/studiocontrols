@@ -939,6 +939,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-control[data-layout="arrow"][data-arrow-side="left"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr); }
 .sc-word-control[data-layout="arrow"][data-arrow-side="right"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); }
 .sc-word-control[data-layout="arrow"][data-arrow-side="double"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track); }
+/* Side toggles use the same divider-inclusive track as arrow rails. */
 .sc-word-control[data-layout="side"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); }
 .sc-word-control[data-layout="side"][data-arrow-side="left"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr); }
 .sc-word-face { display:flex; align-items:center; justify-content:center; min-width:0; width:100%; height:100%; padding:0 calc(var(--sc-stroke)*1.33); overflow:hidden; white-space:nowrap; text-overflow:clip; text-align:center; line-height:1; color:inherit; -webkit-text-fill-color:currentColor; }
