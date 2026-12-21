@@ -1471,102 +1471,67 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* Focus treatments: the glow is an exterior shadow, never a filter over the
-   component face or its black perimeter. The field's primary inset stroke is
-   preserved independently from the secondary-color exterior treatment. */
-.sc-focus-setting select {
-  height:28px;
-  min-width:116px;
-  padding:0 22px 0 8px;
-  border:1.5px solid #000;
-  border-radius:3px;
-  background:#fff;
-  color:#000;
-  font:900 10px/1 var(--sc-font);
+/* One focus contract for every interactive primitive. Mode changes only
+   the treatment tokens; buttons, dropdowns, fields, word controls and toggles
+   all consume this exact selector and the same secondary-color source. */
+:root[data-focus-mode="stroke"] {
+  --sc-focus-outline:var(--sc-focus) solid var(--sc-secondary);
+  --sc-focus-halo:none;
 }
-.sc-focus-setting input { display:none; }
-
-:root[data-focus-mode="stroke"] .sc-control:focus,
-:root[data-focus-mode="stroke"] .sc-control:focus-visible,
-:root[data-focus-mode="stroke"] .sc-control:focus-within,
-:root[data-focus-mode="stroke"] .sc-word-control:focus-within:not(.sc-word-control-nested),
-:root[data-focus-mode="stroke"] .sc-bar-toggle:focus-within,
-:root[data-focus-mode="stroke"] .sc-double-side-toggle:has(:focus-within),
-:root[data-focus-mode="stroke"] .sc-option:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:var(--sc-focus-offset);
-  box-shadow:none;
-  filter:none;
-}
-:root[data-focus-mode="glow"] .sc-control:focus,
-:root[data-focus-mode="glow"] .sc-control:focus-visible,
-:root[data-focus-mode="glow"] .sc-control:focus-within,
-:root[data-focus-mode="glow"] .sc-word-control:focus-within:not(.sc-word-control-nested),
-:root[data-focus-mode="glow"] .sc-bar-toggle:focus-within,
-:root[data-focus-mode="glow"] .sc-double-side-toggle:has(:focus-within),
-:root[data-focus-mode="glow"] .sc-option:focus-visible {
-  outline:0!important;
-  outline-offset:0!important;
-  box-shadow:
+:root[data-focus-mode="glow"] {
+  --sc-focus-outline:0 solid transparent;
+  --sc-focus-halo:
     0 0 0 2px color-mix(in srgb,var(--sc-secondary) 78%,transparent),
     0 0 calc(var(--sc-height)*.18) calc(var(--sc-stroke)*1.5) color-mix(in srgb,var(--sc-secondary) 48%,transparent),
     0 0 calc(var(--sc-height)*.34) calc(var(--sc-stroke)*2) color-mix(in srgb,var(--sc-secondary) 24%,transparent);
-  filter:none!important;
-  z-index:3;
 }
-:root[data-focus-mode="both"] .sc-control:focus,
-:root[data-focus-mode="both"] .sc-control:focus-visible,
-:root[data-focus-mode="both"] .sc-control:focus-within,
-:root[data-focus-mode="both"] .sc-word-control:focus-within:not(.sc-word-control-nested),
-:root[data-focus-mode="both"] .sc-bar-toggle:focus-within,
-:root[data-focus-mode="both"] .sc-double-side-toggle:has(:focus-within),
-:root[data-focus-mode="both"] .sc-option:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary)!important;
-  outline-offset:var(--sc-focus-offset);
-  box-shadow:
+:root[data-focus-mode="both"] {
+  --sc-focus-outline:var(--sc-focus) solid var(--sc-secondary);
+  --sc-focus-halo:
     0 0 0 2px color-mix(in srgb,var(--sc-secondary) 78%,transparent),
     0 0 calc(var(--sc-height)*.18) calc(var(--sc-stroke)*1.5) color-mix(in srgb,var(--sc-secondary) 48%,transparent),
     0 0 calc(var(--sc-height)*.34) calc(var(--sc-stroke)*2) color-mix(in srgb,var(--sc-secondary) 24%,transparent);
-  filter:none!important;
-  z-index:3;
 }
 
-/* Text fields keep their primary inset stroke; only the outer shell receives
-   the focus halo, so neither the black frame nor the field interior is tinted. */
-:root[data-focus-mode="glow"] .sc-input:focus,
-:root[data-focus-mode="glow"] .sc-input:focus-visible,
-:root[data-focus-mode="both"] .sc-input:focus,
-:root[data-focus-mode="both"] .sc-input:focus-visible {
+/* The collapsing module summary is deliberately excluded. */
+:root[data-focus-mode] :is(
+  .sc-button,
+  .sc-dropdown-trigger,
+  .sc-input-shell,
+  .sc-word-control,
+  .sc-bar-toggle,
+  .sc-double-side-toggle,
+  .sc-option,
+  .sc-control
+):not(.sc-module-head):is(:focus,:focus-visible,:focus-within) {
+  outline:var(--sc-focus-outline);
+  outline-offset:var(--sc-focus-offset);
+  box-shadow:var(--sc-focus-halo);
+  filter:none!important;
+  z-index:4;
+}
+
+/* The editable input face keeps its primary inset stroke. The shared outer
+   shell above receives the focus treatment, never the text-entry surface. */
+:root[data-focus-mode] .sc-input:focus,
+:root[data-focus-mode] .sc-input:focus-visible {
   outline:0!important;
   box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)!important;
   background:#fff!important;
 }
-:root[data-focus-mode="glow"] .sc-input-shell:focus-within,
-:root[data-focus-mode="both"] .sc-input-shell:focus-within {
+
+/* Focus mode never decorates a collapsing module or its disclosure header. */
+:root[data-focus-mode] .sc-collapsing > .sc-module-head:focus,
+:root[data-focus-mode] .sc-collapsing > .sc-module-head:focus-visible,
+:root[data-focus-mode] .sc-collapsing > .sc-module-head:focus-within {
+  outline:0!important;
+  outline-offset:0!important;
+  box-shadow:none!important;
   filter:none!important;
-  box-shadow:
-    0 0 0 2px color-mix(in srgb,var(--sc-secondary) 78%,transparent),
-    0 0 calc(var(--sc-height)*.18) calc(var(--sc-stroke)*1.5) color-mix(in srgb,var(--sc-secondary) 48%,transparent),
-    0 0 calc(var(--sc-height)*.34) calc(var(--sc-stroke)*2) color-mix(in srgb,var(--sc-secondary) 24%,transparent);
-}
-:root[data-focus-mode="both"] .sc-input-shell:focus-within {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:var(--sc-focus-offset);
-}
-:root[data-focus-mode="stroke"] .sc-input-shell:focus-within {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:var(--sc-focus-offset);
-  box-shadow:none;
+  z-index:auto;
 }
 
-/* Pointer-clicked buttons and dropdown triggers retain the focus treatment
-   for as long as they remain focused, not only for keyboard focus-visible. */
-.sc-button:focus,
-.sc-button:focus-visible,
-.sc-dropdown-trigger:focus,
-.sc-dropdown-trigger:focus-visible {
-  z-index:4;
-}
+/* The active dropdown row uses the same secondary palette source. */
 .sc-option[aria-selected="true"] {
   background:var(--sc-secondary)!important;
   color:#000;
