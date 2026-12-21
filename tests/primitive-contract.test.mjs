@@ -375,6 +375,22 @@ test("text input examples use Studio UI and label variants stay on unsplit field
 });
 
 
+test("one shared focus treatment covers buttons, dropdowns, text fields, word controls and toggles but excludes collapsing module headers", async () => {
+  const css = await read("../studio-controls.css");
+  const sharedSelector = /:is\\(\\.sc-button,\\s*\\.sc-dropdown-trigger,\\s*\\.sc-input-shell,\\s*\\.sc-word-control,\\s*\\.sc-bar-toggle,\\s*\\.sc-double-side-toggle\\)/;
+  for (const mode of ["stroke", "glow", "both"]) {
+    const start = css.indexOf(':root[data-focus-mode="' + mode + '"]');
+    assert.ok(start >= 0, "missing " + mode + " focus mode");
+    const next = css.indexOf(':root[data-focus-mode="', start + 1);
+    const block = css.slice(start, next < 0 ? undefined : next);
+    assert.match(block, sharedSelector, mode + " must use the canonical shared focus target list");
+    assert.match(block, /:not\\(\\.sc-module-head\\)/, mode + " must exclude module headers");
+    assert.doesNotMatch(block, /\\.sc-collapsing[^,{]*:focus|\\.sc-module-head[^,{]*:focus/);
+  }
+  assert.match(css, /:is\\(\\.sc-button,\\s*\\.sc-dropdown-trigger,\\s*\\.sc-input-shell,\\s*\\.sc-word-control,\\s*\\.sc-bar-toggle,\\s*\\.sc-double-side-toggle\\):not\\(\\.sc-module-head\\):is\\(:focus,\\s*:focus-visible,\\s*:focus-within\\)/);
+  assert.doesNotMatch(css, /:root\\[data-focus-mode="(?:stroke|glow|both)"\\] \\.sc-module-head/);
+});
+
 test("focus mode offers stroke, outer glow, and combined treatments", async () => {
   const html = await read("../index.html");
   const app = await read("../app.js");
