@@ -125,8 +125,14 @@ test("split-left button, dropdown trigger, collapsing header and input share one
     assert.notEqual(start, -1, "missing " + primitive);
     const next = app.indexOf("\nexport const ", start + 1);
     const section = app.slice(start, next === -1 ? undefined : next);
-    assert.match(section, /sc-split-shell/, primitive + " must use the shared split shell");
-    assert.match(section, /data-geometry="shared-split"/, primitive + " must declare shared geometry");
+    if (primitive === "StudioTextInput") {
+      assert.match(section, /inputField/, "text input must render through the shared split field");
+    } else {
+      assert.match(section, /sc-split-shell/, primitive + " must use the shared split shell");
+      assert.match(section, /data-geometry="shared-split"/, primitive + " must declare shared geometry");
+    }
+  }
+  assert.match(app, /class="sc-control sc-split-shell sc-input-shell" data-geometry="shared-split"/);
   }
   assert.match(css, /\.sc-split-shell\s*\{/);
   assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
