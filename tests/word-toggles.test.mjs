@@ -11,7 +11,7 @@ test("four word-toggle layouts share one source function and Bar Toggle retains 
   const html = await read("../index.html");
   assert.equal((js.match(/function createWordControl\(/g) || []).length, 1);
   for (const label of ["Left Side Toggle", "Right Side Toggle", "Arrow Toggle", "Double Side Toggle", "Bar Toggle"]) assert.ok(js.includes(label), "missing " + label);
-  for (const layout of ['layout: "left"', 'layout: "right"', 'layout: "arrow"', 'layout: "double"']) assert.ok(js.includes(layout), "missing " + layout);
+  for (const specimen of ['["Left Side Toggle", "left"', '["Right Side Toggle", "right"', '["Arrow Toggle", "arrow"', '["Double Side Toggle", "double"']) assert.ok(js.includes(specimen), "missing " + specimen);
   assert.ok(js.includes("function barToggle("));
   assert.ok(js.includes("aria-valuemin") && js.includes("aria-valuemax") && js.includes("aria-valuenow"));
   assert.ok(js.includes("wordchange") && js.includes("barchange"));
