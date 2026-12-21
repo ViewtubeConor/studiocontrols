@@ -10,7 +10,7 @@ const icon = (kind) => {
     settings2: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
     chevron: '<path d="m6 9 6 6 6-6"/>'
   };
-  return `<svg class="sc-icon" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
+  return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
 const face = (label, extra = "") => `<span class="sc-face" data-vt-studio-split-label ${extra}>${label}</span>`;
@@ -47,7 +47,7 @@ export const StudioDropdown = (split, id) => {
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const menuSplit = split === "none" ? "none" : split;
   const option = (value, label, selected) => {
-    const optionLeft = menuSplit !== "none" ? rail("settings2", "start") : "";
+    const optionLeft = menuSplit === "left" || menuSplit === "double" ? rail("settings2", "start") : "";
     const optionRight = menuSplit === "right" || menuSplit === "double" ? rail("chevron", "end") : "";
     return `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}" data-menu-split="${menuSplit}">${optionLeft}<span class="sc-option-label">${label}</span>${optionRight}</button>`;
   };
