@@ -241,7 +241,7 @@ test("library app module parses before the browser can render its designs", asyn
 test("library entry point supports direct file opening without module loading", async () => {
   const html = await read("../index.html");
   const app = await read("../app.js");
-  assert.match(html, /<script\\s+defer\\s+src="\\.\\/app\\.js"><\\/script>/);
+  assert.ok(html.includes('<script defer src="./app.js"></script>'));
   assert.doesNotMatch(html, /type="module"/);
   assert.doesNotMatch(app, /^export\\s/m);
 });
