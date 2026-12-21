@@ -6,10 +6,12 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 const declaration = (source, selector, property) => {
-  const escaped = selector.replace(/[.*+?^$()|[\\]\\\\]/g, "\\$&");
-  const match = source.match(new RegExp(escaped + "\\s*\\{([^}]*)\\}"));
-  assert.ok(match, "missing rule: " + selector);
-  const value = match[1].match(new RegExp("(?:^|;)\\s*" + property + "\\s*:\\s*([^;]+)"));
+  const selectorStart = source.indexOf(selector);
+  assert.notEqual(selectorStart, -1, "missing rule: " + selector);
+  const open = source.indexOf("{", selectorStart);
+  const close = source.indexOf("}", open);
+  assert.ok(open > selectorStart && close > open, "invalid rule block: " + selector);
+  const value = source.slice(open + 1, close).match(new RegExp("(?:^|;)\\s*" + property + "\\s*:\\s*([^;]+)"));
   assert.ok(value, "missing " + property + " in " + selector);
   return value[1].trim();
 };
