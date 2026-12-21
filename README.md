@@ -1,22 +1,20 @@
 # Studio Controls — Confirmed Primitive Library
 
-A clean, standalone rebuild of the Studio Controls front-end system. ViewTube is the visual and behavioral reference; this repository does not import ViewTube runtime code.
+A standalone, source-led reconstruction of five ViewTube Studio Controls designs. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
 
-## Phase 1: Direct Primitives
+## Phase 1: Direct Primitives only
 
-Five canonical designs, each with four split geometries and one global five-tier size selector:
+- `StudioSplitButton` — native button perimeter with shared face-only split geometry.
+- `StudioTextInput` — native simple, floating-label and fixed-label input variants.
+- `StudioDropdown` — single-select listbox and split-rail arrangements.
+- `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
+- `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
 
-- `StudioSplitButton`
-- `StudioTextInput`
-- `StudioDropdown`
-- `StudioTopSplitModule`
-- `StudioCollapsingTopSplitModule`
-
-Read [the rebuild specification](docs/confirmed-primitive-library-rebuild.md).
+The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum.
 
 ## Run
 
-Open `index.html` in a browser or serve the repository root with any static file server. No build step or runtime dependency is required.
+Open `index.html` in a browser or serve the repository root with a static file server. No build step or runtime dependency is required.
 
 ## Test
 
@@ -28,10 +26,12 @@ npm test
 
 ## Architecture
 
-- `tokens.css` — canonical global defaults and five size tiers
-- `studio-controls.css` — consolidated styles
-- `app.js` — five primitive renderers and live specimens
-- `index.html` — standalone Direct Primitives library
-- `tests/` — dependency-free contract tests
+- `tokens.css` — one local global token authority, pair variables and five tiers
+- `studio-controls.css` — consolidated standalone geometry and states
+- `app.js` — five primitive specimens and interactions
+- `index.html` — Direct Primitives library
+- `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
+- `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
+- `tests/` — dependency-free source-contract tests
 
-The project deliberately excludes unrelated primitives, family/group modules, ViewTube runtime dependencies, and historical CSS override layers.
+The Confirmed Primitive Library is scoped to Direct Primitives. Adjacent families, compositions, accordions, switches, sliders and split text-counter families remain excluded.
