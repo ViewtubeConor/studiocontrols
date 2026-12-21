@@ -446,8 +446,8 @@ test("text input split rails stay visible in their grid tracks above the input f
   for (const declaration of ["position:relative", "inset:auto", "z-index:4", "grid-row:1", "height:100%"]) {
     assert.ok(block.includes(declaration), "text-input rails missing " + declaration);
   }
-  assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }'));
-  assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }'));
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*grid-column:1;/);
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*grid-column:-2 \/ -1;/);
 });
 
 
