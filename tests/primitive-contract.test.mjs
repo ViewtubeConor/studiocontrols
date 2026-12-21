@@ -6,23 +6,24 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("five global size tiers match the upstream token contract", async () => {
   const css = await read("../tokens.css");
-  for (const [tier, height, stroke, radius, font, focus] of [
-    ["supreme", 60, 3, 6, 52, 1.95],
-    ["standard", 44, 3, 6, 38, 1.95],
-    ["compact", 28, 2, 4, 24, 1.3],
-    ["mini", 20, 1.5, 3, 17.5, ".975"],
-    ["micro", 12, 1, 2, 10, 0.65],
-  ]) {
-    assert.match(css, new RegExp(`--sc-${tier}-height:\\s*${height}px`));
-    assert.match(css, new RegExp(`--sc-${tier}-stroke:\\s*${stroke}px`));
-    assert.match(css, new RegExp(`--sc-${tier}-radius:\\s*${radius}px`));
-    assert.match(css, new RegExp(`--sc-${tier}-font:\\s*${font}px`));
-    assert.ok(css.includes(`--sc-${tier}-focus: ${String(focus).startsWith(".") ? focus : `${focus}`}px`), `wrong ${tier} focus token`);
+  const tiers = [
+    ["supreme", "60px", "3px", "6px", "52px", "1.95px"],
+    ["standard", "44px", "3px", "6px", "38px", "1.95px"],
+    ["compact", "28px", "2px", "4px", "24px", "1.3px"],
+    ["mini", "20px", "1.5px", "3px", "17.5px", ".975px"],
+    ["micro", "12px", "1px", "2px", "10px", ".65px"],
+  ];
+  for (const [tier, height, stroke, radius, font, focus] of tiers) {
+    assert.ok(css.includes(`--sc-${tier}-height: ${height}`));
+    assert.ok(css.includes(`--sc-${tier}-stroke: ${stroke}`));
+    assert.ok(css.includes(`--sc-${tier}-radius: ${radius}`));
+    assert.ok(css.includes(`--sc-${tier}-font: ${font}`));
+    assert.ok(css.includes(`--sc-${tier}-focus: ${focus}`));
   }
-  assert.match(css, /--sc-primary:\s*var\(--pair-a/);
-  assert.match(css, /--sc-secondary:\s*var\(--pair-b/);
-  assert.match(css, /--sc-focus-ratio:\s*\.65/);
-  assert.match(css, /--sc-focus-fade:\s*500ms/);
+  assert.ok(css.includes("--sc-primary: var(--pair-a"));
+  assert.ok(css.includes("--sc-secondary: var(--pair-b"));
+  assert.ok(css.includes("--sc-focus-ratio: .65"));
+  assert.ok(css.includes("--sc-focus-fade: 500ms"));
 });
 
 test("only the five named direct primitive designs are implemented", async () => {
@@ -36,22 +37,24 @@ test("only the five named direct primitive designs are implemented", async () =>
 test("text input preserves the native three-variant family and field exceptions", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(`data-variant="${variant}"`), `missing input variant ${variant}`);
+  for (const variant of ["simple", "floating-label", "fixed-label"]) {
+    assert.ok(app.includes(`data-variant="${variant}"`), `missing input variant ${variant}`);
+  }
   const tokens = await read("../tokens.css");
-  assert.match(tokens, /--sc-floating-label-scale:\s*\.8/);
-  assert.match(css, /padding-right:\s*0/);
-  assert.match(css, /caret-color:\s*var\(--sc-primary\)/);
-  assert.match(css, /letter-spacing:\s*0/);
+  assert.ok(tokens.includes("--sc-floating-label-scale: .8"));
+  assert.ok(css.includes("padding:0 0 0 calc(var(--sc-stroke)*2)"));
+  assert.ok(css.includes("caret-color:var(--sc-primary)"));
+  assert.ok(css.includes("letter-spacing:0"));
 });
 
 test("split buttons use one perimeter with square secondary rails and single dividers", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
-  assert.match(app, /data-vt-studio-button-face/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-height\)\s+minmax\(0,\s*1fr\)/);
-  assert.match(css, /border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
-  assert.match(css, /background:\s*var\(--sc-secondary\)/);
-  assert.match(css, /box-shadow:\s*none/);
+  assert.ok(app.includes("data-vt-studio-button-face"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr)"));
+  assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(css.includes("background:var(--sc-secondary)"));
+  assert.ok(css.includes("box-shadow:none"));
 });
 
 test("dropdown exposes the production menu spacing, selection and keyboard contract", async () => {
@@ -60,30 +63,29 @@ test("dropdown exposes the production menu spacing, selection and keyboard contr
   for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "pointerdown", "aria-expanded", "aria-selected"]) {
     assert.ok(app.includes(key), `missing dropdown behavior ${key}`);
   }
-  assert.match(css, /top:\s*calc\(100% \+ var\(--sc-dropdown-menu-gap\)\)/);
+  assert.ok(css.includes("top:calc(100% + var(--sc-dropdown-menu-gap))"));
   const tokens = await read("../tokens.css");
-  assert.match(tokens, /--sc-dropdown-menu-gap:\s*8px/);
-  assert.match(tokens, /--sc-dropdown-menu-padding:\s*4px/);
-  assert.match(tokens, /--sc-dropdown-row-gap:\s*3px/);
+  assert.ok(tokens.includes("--sc-dropdown-menu-gap: 8px"));
+  assert.ok(tokens.includes("--sc-dropdown-menu-padding: 4px"));
+  assert.ok(tokens.includes("--sc-dropdown-row-gap: 3px"));
 });
 
 test("top split modules use a separate white body and default/accent header tones", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /data-tone/);
-  assert.match(app, /applyTone/);
-  assert.match(css, /background:\s*#fff/);
+  assert.ok(app.includes("data-tone"));
+  assert.ok(app.includes("applyTone"));
+  assert.ok(css.includes("background:#fff"));
   const tokens = await read("../tokens.css");
-  assert.match(tokens, /--sc-accent-tone:\\s*#ffda47/);
-  assert.match(css, /data-split="double"/);
+  assert.ok(tokens.includes("--sc-accent-tone: #ffda47"));
+  assert.ok(css.includes('data-split="double"'));
 });
 
 test("collapsing module uses native details and summary disclosure semantics", async () => {
   const app = await read("../app.js");
-  assert.match(app, /<details/);
-  assert.match(app, /<summary/);
-  assert.match(app, /aria-expanded/);
-  assert.match(app, /data-open/);
+  assert.ok(app.includes("<details"));
+  assert.ok(app.includes("<summary"));
+  assert.ok(app.includes("data-open"));
 });
 
 test("research document records source paths, versions and unresolved discrepancies", async () => {
@@ -97,7 +99,7 @@ test("research document records source paths, versions and unresolved discrepanc
     "src/styles/studio-split-foundation.css",
     "src/styles/studio-split-button-geometry.css",
   ]) assert.ok(doc.includes(source), `missing source reference ${source}`);
-  assert.match(doc, /0\.65/);
-  assert.match(doc, /--pair-a/);
-  assert.match(doc, /--pair-b/);
+  assert.ok(doc.includes("0.65"));
+  assert.ok(doc.includes("--pair-a"));
+  assert.ok(doc.includes("--pair-b"));
 });
