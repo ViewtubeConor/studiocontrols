@@ -265,3 +265,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-family-container { grid-template-columns:1fr; }
   .sc-text-family { gap:6px; }
 }
+
+/* Module header text required only half the optical correction of button/dropdown text. */
+.sc-module-title { transform:translateY(-1px); }
