@@ -167,6 +167,7 @@ test("radio animation modes visibly distinguish build rings, counter-orbit arcs 
   const css = await read("../studio-controls.css");
   assert.ok(app.includes('state.svg.dataset.motion = motion'));
   assert.ok(app.includes('outer.setAttribute("stroke-dasharray"'));
+  assert.ok(app.includes('element.removeAttribute("stroke-dashoffset")'));
   assert.ok(app.includes('spiralA.setAttribute("stroke-dashoffset"'));
   assert.ok(css.includes('.sc-binary-radio-motion[data-motion="build"]'));
   assert.ok(css.includes('.sc-binary-radio-motion[data-motion="orbit"]'));
