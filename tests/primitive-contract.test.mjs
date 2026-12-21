@@ -272,7 +272,7 @@ test("floating and fixed labels match the canonical ViewTube field geometry and 
 test("floating and fixed labels are not clipped by the split input shell", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-control\.sc-input-shell\s*\{[^}]*overflow:\s*visible/s);
-  assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));\n  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*overflow:\s*visible/s);
+  assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));
 });
 
 
@@ -340,4 +340,32 @@ test("module divider remains on the header bottom when open and frame perimeter 
   assert.match(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:var\\(--sc-stroke\\) solid var\\(--sc-border\\)/s);
   assert.match(css, /\\.sc-collapsing:not\\(\\[open\\]\\) > \\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:0/s);
   assert.match(css, /\\.sc-module-body\\s*\\{[^}]*border-top:0/s);
+});
+
+
+test("floating and fixed input labels paint above split rails without moving them", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-input-face\s*\{[^}]*z-index:\s*3/s);
+  assert.match(css, /\.sc-split-control\s*>\s*\.sc-rail\s*\{[^}]*z-index:\s*2/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s+\.vt-studio-floating-field-label\s*,\s*\.sc-input-shell\.sc-split-control\s+\.vt-studio-fixed-field-label\s*\{[^}]*z-index:\s*5/s);
+});
+
+test("two-line button text uses matching typography and symmetric vertical spacing", async () => {
+  const css = await read("../studio-controls.css");
+  const titleRuleStart = css.lastIndexOf('.sc-face[data-text-format="two-line"] .sc-text-title,');
+  const titleRuleOpen = css.indexOf("{", titleRuleStart);
+  const titleRuleClose = css.indexOf("}", titleRuleOpen);
+  const sharedTypography = css.slice(titleRuleOpen + 1, titleRuleClose);
+  assert.ok(titleRuleStart >= 0, "shared title/subtitle typography rule must exist");
+  for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
+    assert.ok(sharedTypography.includes(property), "both lines missing shared typography: " + property);
+  }
+  assert.ok(sharedTypography.includes(".sc-text-subtitle"), "subtitle must use the same typography rule as the title");
+  const containerStart = css.lastIndexOf('.sc-face[data-text-format="two-line"],');
+  const containerOpen = css.indexOf("{", containerStart);
+  const containerClose = css.indexOf("}", containerOpen);
+  const container = css.slice(containerOpen + 1, containerClose);
+  for (const property of ["flex-direction:column", "align-items:center", "justify-content:center", "gap:2px", "padding-top:2px", "padding-bottom:2px"]) {
+    assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
+  }
 });
