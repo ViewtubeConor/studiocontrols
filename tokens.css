@@ -14,6 +14,7 @@
   --sc-gap: 0px;
   --sc-space: 4px;
   --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
+  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
   --sc-focus-ratio: .65;
   --sc-focus-offset: 0px;
   --sc-focus-fade: 500ms;
