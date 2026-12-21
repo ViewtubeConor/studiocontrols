@@ -26,6 +26,7 @@
   --sc-standard-height: 44px; --sc-standard-stroke: 3px; --sc-standard-radius: 6px; --sc-standard-font: 38px; --sc-standard-text-stroke: 1px; --sc-standard-icon-stroke: 1.9; --sc-standard-focus: 1.95px;
   --sc-supreme-height: 60px; --sc-supreme-stroke: 3px; --sc-supreme-radius: 6px; --sc-supreme-font: 52px; --sc-supreme-text-stroke: 1px; --sc-supreme-icon-stroke: 1.9; --sc-supreme-focus: 1.95px;
   --sc-dropdown-menu-gap: 8px; --sc-dropdown-menu-padding: 4px; --sc-dropdown-row-gap: 3px;
+  --sc-chevron-ratio: .82; --sc-chevron-stroke: 2.5; --sc-disclosure-chevron-ratio: .58;
   --sc-chevron-supreme: 38px; --sc-chevron-standard: 28px; --sc-chevron-compact: 18px; --sc-chevron-mini: 14px; --sc-chevron-micro: 8px;
 }
 :root[data-size="supreme"] { --sc-height: var(--sc-supreme-height); --sc-stroke: var(--sc-supreme-stroke); --sc-radius: var(--sc-supreme-radius); --sc-font-size: var(--sc-supreme-font); --sc-text-stroke: var(--sc-supreme-text-stroke); --sc-icon-stroke: var(--sc-supreme-icon-stroke); --sc-focus: var(--sc-supreme-focus); --sc-chevron-size: var(--sc-chevron-supreme); }
