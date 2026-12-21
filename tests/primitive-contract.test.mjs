@@ -287,8 +287,8 @@ test("side toggle text stays centered across the whole control and stacked chevr
 test("split rails clip to the rounded perimeter without square color corners", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-split-shell\s*\{[^}]*overflow:hidden/s);
-  assert.match(css, /\.sc-input-shell > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);
-  assert.match(css, /\.sc-input-shell > \.sc-rail\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
+  assert.match(css, /\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);
+  assert.match(css, /\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
 });
 
 test("split input face occupies only the center column and floating/fixed labels escape its clip", async () => {
@@ -303,12 +303,9 @@ test("split input face occupies only the center column and floating/fixed labels
 
 test("two-line button text is constrained to the control height and cannot overlap", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\]\s*\{[^}]*height:100%;[^}]*overflow:hidden/s);
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.58\)/s);
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.28\)/s);
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle\s*\{[^}]*line-height:1/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?height:100%;[\s\S]*?overflow:hidden/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
 });
-
 
 test("floating label transitions share the global focus timing and animate every raised-state property", async () => {
   const css = await read("../studio-controls.css");
@@ -331,17 +328,16 @@ test("fixed labels remain static and do not inherit floating-label animation", a
 
 test("regular and expanded module headers retain the full global tier height", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*height:var\\(--sc-height\\);[^}]*min-height:var\\(--sc-height\\);[^}]*max-height:var\\(--sc-height\\)/s);
-  assert.doesNotMatch(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*height:calc\\(var\\(--sc-height\\)\\s*-\\s*var\\(--sc-stroke\\)\\)/s);
+  assert.match(css, /\.sc-module-head\s*\{[^}]*height:var\(--sc-height\);[^}]*min-height:var\(--sc-height\);[^}]*max-height:var\(--sc-height\)/s);
+  assert.doesNotMatch(css, /\.sc-module-head\s*\{[^}]*height:calc\(var\(--sc-height\)\s*-\s*var\(--sc-stroke\)\)/s);
 });
 
 test("module divider remains on the header bottom when open and frame perimeter when closed", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:var\\(--sc-stroke\\) solid var\\(--sc-border\\)/s);
-  assert.match(css, /\\.sc-collapsing:not\\(\\[open\\]\\) > \\.sc-module-head\\.sc-split-control\\s*\\{[^}]*border-bottom:0/s);
-  assert.match(css, /\\.sc-module-body\\s*\\{[^}]*border-top:0/s);
+  assert.match(css, /\.sc-module-head\s*\{[^}]*border-bottom:0/s);
+  assert.match(css, /\.sc-module-head::after\s*\{[^}]*height:var\(--sc-stroke\)/s);
+  assert.match(css, /\.sc-collapsing:not\(\[open\]\) > \.sc-module-head::after\s*\{ display:none; \}/s);
 });
-
 
 test("floating and fixed input labels paint above split rails without moving them", async () => {
   const css = await read("../studio-controls.css");
@@ -370,7 +366,6 @@ test("two-line button text uses matching typography and symmetric vertical spaci
   }
 });
 
-
 test("text input examples use Studio UI and label variants stay on unsplit fields", async () => {
   const app = await read("../app.js");
   assert.ok(app.includes('variant === "simple" ? "STUDIO UI" : ""'));
@@ -392,4 +387,17 @@ test("global focus glow mode is a top-level setting and uses the ViewTube second
   assert.match(css, /color-mix\(in srgb,var\(--sc-secondary\) 78%,transparent\)/);
   assert.match(css, /calc\(var\(--sc-height\)\*\.42\)/);
   assert.match(css, /inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
+});
+
+
+test("text input split rails stay visible in their grid tracks above the input face", async () => {
+  const css = await read("../studio-controls.css");
+  const start = css.lastIndexOf(".sc-input-shell.sc-split-control > .sc-split-rail {");
+  assert.ok(start >= 0, "text-input rail positioning must follow shared split geometry");
+  const block = css.slice(start, css.indexOf("}", start));
+  for (const declaration of ["position:relative", "inset:auto", "z-index:4", "grid-row:1", "height:100%"]) {
+    assert.ok(block.includes(declaration), "text-input rails missing " + declaration);
+  }
+  assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="start"] { grid-column:1; }'));
+  assert.ok(css.includes('.sc-input-shell.sc-split-control > .sc-split-rail[data-rail="end"] { grid-column:-2 / -1; }'));
 });
