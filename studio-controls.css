@@ -1182,7 +1182,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
    the rails. Its labels may intentionally rise above the top border. */
 .sc-input-shell.sc-split-control > .sc-input-face {
   position:relative;
-  z-index:1;
+  z-index:3;
   min-width:0;
   overflow:visible;
 }
