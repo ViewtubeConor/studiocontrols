@@ -2,7 +2,7 @@ const SPLITS = ["none", "left", "right", "double"];
 const rail = (glyph, side, extra = "") => `<span class="sc-rail" data-rail="${side}" aria-hidden="true" ${extra}><span class="sc-rail-glyph">${glyph}</span></span>`;
 const splitButtonFace = (label) => `<span class="sc-button-face" data-vt-studio-button-face>${label}</span>`;
 const iconStart = rail("✦", "start");
-const chevron = '<span class="sc-chevron" aria-hidden="true">⌄</span>';
+const chevron = '<svg class="sc-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
 
 export const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("✦", "start") : "";
@@ -46,7 +46,7 @@ export const StudioTopSplitModule = (split, id) => {
 
 export const StudioCollapsingTopSplitModule = (split, id) => {
   const left = split === "left" || split === "double" ? rail("✦", "start") : "";
-  const right = split === "right" || split === "double" ? rail(chevron, "end", 'data-chevron-rail="true"') : '<span class="sc-disclosure"><span class="sc-chevron" aria-hidden="true">⌄</span></span>';
+  const right = split === "right" || split === "double" ? rail(chevron, "end", 'data-chevron-rail="true"') : '<span class="sc-disclosure"><svg class="sc-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>';
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
       <summary class="sc-module-head" data-split="${split}">${left}<span class="sc-module-title">COLLAPSING MODULE</span>${right}</summary>
