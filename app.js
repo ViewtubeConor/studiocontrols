@@ -10,7 +10,7 @@ const icon = (kind) => {
   return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
-const splitLabel = (label, extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label ${extra}>${label}</span>`;
+const splitLabel = (label, extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="${label}" ${extra}>${label}</span>`;
 
 export const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
@@ -46,7 +46,7 @@ export const StudioTextInput = (id) => `
 export const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
   const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
-  const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label">${label}</span></button>`;
+  const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label" data-text-base="${label}">${label}</span></button>`;
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard" data-split="${split}">
       <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
@@ -94,6 +94,34 @@ const designs = [
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
+const textSubtitles = {
+  "SAVE CHANGES": "Save and apply your current work",
+  "RECENTLY MODIFIED": "Choose how items are sorted",
+  "NAME": "Alphabetical order",
+  "CREATED DATE": "Oldest or newest first",
+  "MODULE HEADER": "GLOBAL DEFAULTS · Shared component settings",
+  "COLLAPSING MODULE": "GLOBAL DEFAULTS · Expand to inspect settings"
+};
+function applyTextFormat(format) {
+  document.documentElement.dataset.textFormat = format;
+  document.querySelectorAll("[data-text-base]").forEach((node) => {
+    if (node.closest(".sc-input-shell")) return;
+    const base = node.dataset.textBase;
+    const subtitle = textSubtitles[base] || "Studio control text and supporting detail";
+    node.dataset.textFormat = format;
+    if (format === "one-line") {
+      node.textContent = base;
+      return;
+    }
+    const title = document.createElement("span");
+    title.className = "sc-text-title";
+    title.textContent = base;
+    const detail = document.createElement("span");
+    detail.className = "sc-text-subtitle";
+    detail.textContent = subtitle;
+    node.replaceChildren(title, detail);
+  });
+}
 function applyTier(tier) {
   document.documentElement.dataset.size = tier;
   document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = tier; });
@@ -159,7 +187,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   const option = event.target.closest('[role="option"]');
   if (option) {
     const dropdown = option.closest(".sc-dropdown");
-    dropdown.querySelector("[data-vt-studio-dropdown-value]").textContent = option.querySelector(".sc-option-label").textContent;
+    dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;\n    applyTextFormat(document.querySelector("#text-format").value);
     dropdown.querySelectorAll('[role="option"]').forEach((item) => item.setAttribute("aria-selected", String(item === option)));
     closeDropdown(dropdown, true);
   }
