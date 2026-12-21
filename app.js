@@ -12,9 +12,6 @@ const icon = (kind) => {
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
 const splitLabel = (label) => `<span class="sc-split-label" data-vt-studio-split-label>${label}</span>`;
-const sharedShell = (split, children, className = "") => `<span class="sc-split-shell ${className}" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${children}</span>`;
-const chevron = icon("chevron");
-const splitButtonFace = (label) => `<span class="sc-button-face" data-vt-studio-button-face>${label}</span>`;
 
 export const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("mark", "start") : "";
@@ -53,7 +50,6 @@ export const StudioTextInput = (id) => `
 
 export const StudioDropdown = (split, id) => {
   const hasStart = split === "left" || split === "double";
-  const hasEnd = true;
   const geometry = hasStart ? "double" : "right";
   const left = hasStart ? rail("filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -65,7 +61,7 @@ export const StudioDropdown = (split, id) => {
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard">
       <button class="sc-control sc-split-shell sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${geometry}" data-split="${geometry}" data-source-split="${split}" data-dropdown-trigger aria-label="Sort items" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
-        ${left}${splitLabel("RECENTLY MODIFIED")}${right}
+        ${left}<span class="sc-split-label" data-vt-studio-split-label data-vt-studio-dropdown-value>RECENTLY MODIFIED</span>${right}
       </button>
       <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items" data-menu-split="${geometry}">
         ${options.map(([value,label], index) => `<button class="sc-option ${hasStart ? "sc-option-split" : ""}" type="button" role="option" aria-selected="${index===0}" data-value="${value}">${hasStart ? rail("filter","start") : ""}<span class="sc-option-label">${label}</span></button>`).join("")}
