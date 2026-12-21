@@ -85,6 +85,33 @@ test("check and X marks match the library x2 paths and 8px stroke", async () => 
   assert.ok(css.includes("stroke-width:8"));
 });
 
+test("X checkbox has its own 8px two-stroke draw animation in every skin", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('kind === "x-checkbox"'));
+  assert.ok(app.includes('data-mark", "xwide"'));
+  assert.ok(css.includes(".sc-binary-choice.is-x-checkbox .sc-binary-mark"));
+  assert.ok(css.includes(".sc-binary-choice.is-x-checkbox .sc-binary-mark path"));
+  assert.ok(css.includes("stroke-width:8"));
+  assert.ok(css.includes("stroke-dasharray:100"));
+  assert.ok(css.includes("stroke-dashoffset:100"));
+  assert.ok(css.includes(".sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path"));
+  assert.ok(css.includes("transition-delay:90ms"));
+});
+
+test("radio build, orbit and spiral modes have explicit visible motion styling", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes('const RADIO_MOTIONS = ["build", "orbit", "spiral"]'));
+  assert.ok(app.includes('state.activeMotionIndex = state.motionIndex'));
+  assert.ok(app.includes("state.motionIndex = (state.motionIndex + 1) % RADIO_MOTIONS.length"));
+  assert.ok(app.includes("spiralA.setAttribute(\"stroke-dashoffset\""));
+  assert.ok(app.includes("outer.setAttribute(\"stroke-dasharray\""));
+  assert.ok(css.includes(".sc-binary-radio-spirals path"));
+  assert.ok(css.includes(".sc-binary-radio-rings"));
+  assert.ok(css.includes("prefers-reduced-motion:reduce"));
+});
+
 test("bar tooltip and side word face match library x2 geometry", async () => {
   const css = await read("../studio-controls.css");
   assert.ok(css.includes("width:96px"));
@@ -102,4 +129,12 @@ test("four binary skins use the exact library x2 resting and selected fill pairi
   assert.ok(css.includes(".sc-binary-switch.is-color-swap.is-on .sc-binary-switch-handle { background:var(--pair-a,#36e0f6); }"));
   assert.ok(css.includes(".sc-binary-switch.is-black-indicator.is-on,.sc-binary-switch.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
   assert.ok(css.includes(".sc-binary-choice.is-black-indicator.is-on,.sc-binary-choice.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
+});
+
+
+test("each binary-control skin set stays in one four-column row at mobile widths", async () => {
+  const css = await read("../studio-controls.css");
+  const specimenRules = [...css.matchAll(/\.sc-binary-specimens\s*\{([^}]*)\}/g)].map(match => match[1]);
+  assert.ok(specimenRules.length > 0);
+  assert.ok(specimenRules.every(rule => /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/.test(rule)));
 });
