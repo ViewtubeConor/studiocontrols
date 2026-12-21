@@ -112,7 +112,7 @@ JavaScript source inventory:
 | §binary-controls.js§ | 287 | 11 | 1 |
 | §word-toggles.js§ | 313 | 23 | 14 |
 
-Distinct listener event names observed include change, pointerdown, pointerup, pointercancel, click, focusin, focusout, keydown, toggle and pointerdown. Listener count alone does not imply duplicate registration; map each registration to its target and lifecycle.
+Distinct listener event names observed include change, pointerdown, pointerup, pointercancel, click, focusin, focusout, keydown and toggle. Listener count alone does not imply duplicate registration; map each registration to its target and lifecycle.
 
 Current test inventory:
 
@@ -145,7 +145,7 @@ The JavaScript counts are static source inventory counts, not runtime listener c
 
 A passing Node test suite alone does not certify pixel parity. If browser evidence is not available, visual parity remains explicitly unverified.
 
-## 5. Concurrent pull requests
+## 6. Concurrent pull requests
 
 At the latest recheck for this audit update, both were still open and not merged:
 
@@ -154,7 +154,7 @@ At the latest recheck for this audit update, both were still open and not merged
 
 Both PRs currently report mergeability as false/unknown in the GitHub API snapshot, so do not assume they can be merged as-is. Their base commits differ from the cleanup PR's initial base. Resolve/reconcile them before changing overlapping files. Recheck live status again before implementation; this snapshot is not permanent.
 
-## 6. Next audit actions
+## 7. Next audit actions
 
 1. Re-fetch current main and open PR state.
 2. Compare/absorb accepted PR #71 and #42 changes before touching overlapping source.
@@ -165,7 +165,7 @@ Both PRs currently report mergeability as false/unknown in the GitHub API snapsh
 7. Map each test assertion to the behavior it protects.
 8. Only then select the first source-code consolidation and update this ledger with its evidence.
 
-## 7. Change log
+## 8. Change log
 
 - Initial audit register created as part of the stability initiative. No runtime code or visual design was changed.
 - Added static CSS/JavaScript/test inventory and exact candidate selector locations. The inventory is a locator aid, not a declaration that repeated rules are removable.
