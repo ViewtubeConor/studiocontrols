@@ -245,3 +245,26 @@ test("library entry point supports direct file opening without module loading", 
   assert.doesNotMatch(html, /type="module"/);
   assert.doesNotMatch(app, /^export\\s/m);
 });
+
+
+test("floating and fixed labels match the canonical ViewTube field geometry and typography", async () => {
+  const css = await read("../studio-controls.css");
+  const app = await read("../app.js");
+  assert.ok(app.includes('class="sc-floating-field vt-studio-floating-field'));
+  assert.ok(app.includes('class="sc-fixed-label-field vt-studio-fixed-label-field'));
+  for (const rule of [
+    ".sc-floating-field.vt-studio-floating-field > .vt-studio-floating-field-label",
+    "--sc-floating-label-risen-font-size: 18px",
+    "font-size:var(--sc-floating-label-size)",
+    "padding:2.25px 4.5px",
+    "background:var(--sc-primary)",
+    "translateY(calc(-40% * var(--sc-floating-label-offset-ratio, 1.2)))",
+    ".sc-fixed-label-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label",
+    "top:-9px",
+    "left:12px",
+    "height:var(--sc-fixed-label-height)",
+    "padding:0 10px",
+    "border:var(--sc-fixed-label-stroke) solid #000",
+    "background:var(--sc-secondary)"
+  ]) assert.ok(css.includes(rule), "missing ViewTube label styling: " + rule);
+});
