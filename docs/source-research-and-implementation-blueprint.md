@@ -223,3 +223,13 @@ Rail glyphs use Lucide artwork from the ViewTube Studio icon vocabulary: Plus, S
 ## Module header tier height and disclosure seam
 
 Module headers retain the complete global tier height in both regular and expanded modules. The header owns the visible separator at its bottom edge when expanded; a closed disclosure hides that header separator so the enclosing module frame supplies the closed bottom perimeter. The module body does not add a second top border. Regression coverage is maintained in `tests/primitive-contract.test.mjs`.
+
+
+## Additional source-backed controls: labeled word toggle and Legend Multi
+
+The standalone library now includes two adjacent production designs from ViewTube:
+
+- **Labeled Double Side Toggle** is a word-control composition, not a dropdown. Its anatomy is two independent `StudioSideToggle` controls with a secondary center cell: `[left side toggle] | SORT BY: / :VIDEOS | [right side toggle]`. The production primitive is `src/studio-ui/primitives/StudioLabeledDoubleSideToggle.tsx`; its two-line center type is 0.42 of the selected control font, weight 1000, line-height 1 and a 0.35px black text stroke. The outer frame owns the perimeter and shared focus treatment.
+- **Legend Multi Dropdown** is part of the dropdown menu family. It supports independent multi-selection, a leading selected label, a `+N` count badge, checkbox state, a scrollable options menu and a disabled-when-empty Clear All action. The production implementation lives in `src/studio-ui/primitives/StudioControls.tsx`; its style authority is the Studio control-system and dropdown-geometry CSS. The confirmed authoring guide specifies one full-width 44px Standard specimen and two 28px Compact specimens side-by-side on wide screens, stacked on narrow screens.
+
+The legacy `viewtube-component-library 2.html` file contains the older dashboard `vt-dropdown` contract, not these later Studio primitives. Its dropdown is useful historical context only; the current ViewTube production exports and styles are the source of truth for these two additions.
