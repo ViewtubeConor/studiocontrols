@@ -30,6 +30,7 @@ test("Bar Toggle matches the adaptive 0–100 meter and timed hold-repeat contra
   const css = await read("../studio-controls.css");
   assert.ok(js.includes("aria-valuemin","0") && js.includes("aria-valuemax","100") && js.includes("aria-valuenow"));
   assert.ok(js.includes("ResizeObserver"));
+  assert.ok(js.includes("activeSize=size") && js.includes("sizeSelector.addEventListener(\"change\""));
   assert.ok(js.includes("holdDelayMs = 350") && js.includes("repeatIntervalMs = 100"));
   assert.ok(js.includes("100/count") && js.includes("barchange"));
   assert.ok(js.includes("1400"));
