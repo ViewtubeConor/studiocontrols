@@ -83,8 +83,8 @@ No source item is approved for removal in this first pass. Dead-code and unrefer
 
 Measured from the main branch during the read-only audit:
 
-- CSS: 77,519 bytes / 1,630 lines; 28 occurrences of `!important`; 14 media-query blocks.
-- Keyframes: 8 definitions across 5 names; `sc-chevron-drop-rise` is defined four times and `sc-chevron-pop` once. The other names belong to the counter and legend menu families. This is a high-risk candidate for cascade analysis, not a safe automatic deduplication.
+- Current post-PR85 CSS: 76,506 bytes / 1,599 lines; 28 occurrences of `!important`; 14 media-query blocks.
+- Keyframes: 5 definitions across 5 names. `sc-chevron-drop-rise` now has one authoritative definition; the active press-pop, counter-pop, counter-hold-pulse and Legend menu animations each retain one definition.
 - Repeated standalone selector blocks include:
   - `.sc-option` (lines 122, 518)
   - `.sc-option-label` (137, 655)
@@ -102,29 +102,31 @@ Measured from the main branch during the read-only audit:
   - `.sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle` (761, 1158)
   - `.sc-fixed-label-field` (801, 866)
 
-Some selector rules are nested in compact one-line declarations and are not fully represented by this standalone-block list. This is a locator aid, not a complete CSS parser or a declaration that the listed rules are redundant.
+Some selector rules are nested in compact one-line declarations and are not fully represented by this standalone-block list. The selector line numbers above refer to the original pre-cleanup main snapshot; they are historical locators, not current line numbers. This is a locator aid, not a complete CSS parser or a declaration that the listed rules are redundant.
 
 JavaScript source inventory:
 
 | File | Lines | Named function/arrow declarations detected | Listener registrations detected |
 |---|---:|---:|---:|
-| `app.js` | 368 | 24 | 13 |
+| `app.js` | 368 | 25 | 13 |
 | `binary-controls.js` | 287 | 11 | 1 |
-| `word-toggles.js` | 313 | 23 | 14 |
+| `word-toggles.js` | 313 | 23 | 15 |
 
 Distinct listener event names observed include change, pointerdown, pointerup, pointercancel, click, focusin, focusout, keydown and toggle. Listener count alone does not imply duplicate registration; map each registration to its target and lifecycle.
 
 Current test inventory:
 
-| Test file | Lines |
+| Test file | Lines | Test cases |
 |---|---:|---:|
-| `tests/primitive-contract.test.mjs` | 684 |
-| `tests/binary-controls.test.mjs` | 187 |
-| `tests/split-rail-geometry.test.mjs` | 24 |
-| `tests/split-rail-single-grid.test.mjs` | 64 |
-| `tests/visual-parity-regression.test.mjs` | 52 |
-| `tests/word-toggles.test.mjs` | 72 |
-| **Total** | **1,083** |
+| `tests/binary-controls.test.mjs` | 188 | 16 |
+| `tests/primitive-contract.test.mjs` | 676 | 58 |
+| `tests/split-rail-geometry.test.mjs` | 30 | 4 |
+| `tests/split-rail-single-grid.test.mjs` | 65 | 5 |
+| `tests/visual-parity-regression.test.mjs` | 52 | 5 |
+| `tests/word-toggles.test.mjs` | 72 | 6 |
+| `tests/word-toggle-split-geometry.test.mjs` | 55 | 3 |
+| `tests/stability-cleanup.test.mjs` | 36 | 4 |
+| **Total** | **1,174** | **101** |
 
 The JavaScript counts are static source inventory counts, not runtime listener counts or a proof of dead code.
 
@@ -135,15 +137,15 @@ The JavaScript counts are static source inventory counts, not runtime listener c
 | Repository file inventory | Initial pass complete | Current main tree inventory |
 | Architecture/ownership map | Initial pass complete | README and source file roles |
 | Candidate CSS conflicts | Initial pass complete | Source inspection; not yet fully selector-mapped |
-| JavaScript function/listener map | Pending | Requires full source trace |
+| JavaScript function/listener map | Partial | Static counts recorded; full listener target/lifecycle trace still pending |
 | Test baseline run | **Resolved in stabilization PR #85** | Initial baseline: 94 tests, 74 passed, 20 failed. Current PR #85 head: 101 tests, 101 passed, 0 failed in both CI workflows. |
 | Desktop screenshots | Pending | Browser baseline not captured in this pass |
 | Mobile screenshots | Pending | Browser baseline not captured in this pass |
 | Computed-style matrix | Pending | Must cover five tiers and all families |
 | Keyboard/reduced-motion runtime checks | Pending | Must be browser-verified |
-| Full removal ledger | Pending | No removals authorized yet |
+| Full removal ledger | Partial | PR #83 and #85 document verified removals/consolidations; full repository-wide ledger remains pending |
 
-The initial PR #82 CI run executed the unchanged main-branch source and reported **94 tests, 74 passing and 20 failing** in both test workflows. Since this PR changed documentation only, these failures are an existing baseline problem rather than regressions introduced by the documentation commits. The 20 failing cases cluster around split-shell/rail geometry, module header height/seams, input label layering, two-line typography, chevron motion, binary mobile matrix layout, specimen copy, text-input rail corners and Legend Multi Dropdown coverage. This confirms that the current test suite is not green and must be reconciled before any source cleanup. Do not weaken or delete these assertions to obtain a green result; determine whether each assertion represents intended design, stale expectations or missing implementation, and use current reference evidence to decide.
+The original main-branch baseline was **94 tests, 74 passing and 20 failing**. That initial failure set was triaged and reconciled against current source/design contracts. PR #83 and #84 changed source/token ownership; PR #85 corrected the remaining side-toggle geometry and stacked-icon sizing, and updated the associated assertions. The current PR #85 head runs **101 tests, 101 passing and 0 failing** in both CI workflows. The original failure table is retained above as historical triage; it is not a statement of current test status. No test was deleted or weakened merely to make CI green.
 
 The current Node suite is green, but this does not certify pixel parity. Browser screenshots and computed-style comparisons are still pending; visual parity remains explicitly unverified.
 
