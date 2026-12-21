@@ -1,26 +1,33 @@
 const SPLITS = ["none", "left", "right", "double"];
 const PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
+// Lucide icon paths are embedded locally: no runtime CDN or icon-font dependency.
+const ICONS = {
+  "sliders-horizontal": '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
+  "panel-top": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  "scan-search": '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="11" cy="11" r="3"/><path d="m16 16-2.2-2.2"/>',
+  "list-filter": '<path d="M3 6h18"/><path d="M6 12h12"/><path d="M10 18h4"/>',
+  layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  "layout-dashboard": '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  "folder-tree": '<path d="M20 10V5a2 2 0 0 0-2-2H9l-2 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><path d="M8 12h5"/><path d="M13 12v7"/><path d="M13 19h5"/><circle cx="20" cy="19" r="2"/><circle cx="15" cy="12" r="2"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>'
+};
 const icon = (kind) => {
-  const paths = {
-    plus: '<path d="M12 5v14M5 12h14"/>',
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
-    settings2: '<path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
-    chevron: '<path d="m6 9 6 6 6-6"/>'
-  };
-  return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[kind] || paths.plus}</svg>`;
+  const paths = ICONS[kind] || ICONS["panel-top"];
+  return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" data-icon-source="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail sc-split-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const StudioSplitButton = (split) => {
-  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
-  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
+  const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
+  const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
   return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI">${left}${splitLabel()}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
   const left = split === "left" || split === "double" ? rail("search", "start") : "";
-  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
+  const right = split === "right" || split === "double" ? rail("scan-search", "end") : "";
   const input = `<input id="${id}" class="sc-input" data-variant="${variant}" data-vt-studio-control="true" data-size="standard" aria-label="STUDIO UI" placeholder=" " value="${variant === "simple" ? "STUDIO UI" : ""}">`;
   const content = variant === "floating-label"
     ? `<span class="sc-floating-field vt-studio-floating-field sc-split-field sc-input-face" data-vt-studio-field="floating-input" data-vt-studio-field-variant="floating-label" data-vt-floating-variant="a" data-size="standard">${input}<span class="vt-studio-floating-field-label sc-floating-label" aria-hidden="true">STUDIO UI</span></span>`
@@ -44,7 +51,7 @@ const StudioTextInput = (id) => `
 
 
 const StudioDropdown = (split, id) => {
-  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
+  const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
   const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label" data-text-base="${label}">${label}</span></button>`;
   return `
@@ -118,8 +125,8 @@ const renderLegendDropdownFamily = () => {
 };
 
 const StudioTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
-  const right = split === "right" || split === "double" ? rail("settings2", "end") : "";
+  const left = split === "left" || split === "double" ? rail("layers", "start") : "";
+  const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
       <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel()}${right}</div>
@@ -130,7 +137,7 @@ const StudioTopSplitModule = (split) => {
 
 
 const StudioCollapsingTopSplitModule = (split) => {
-  const left = split === "left" || split === "double" ? rail("settings2", "start") : "";
+  const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
   const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
