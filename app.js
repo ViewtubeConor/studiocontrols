@@ -90,7 +90,7 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["vi
       </div>
       <div class="sc-menu sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
         <div class="sc-legend-options">${optionMarkup}</div>
-        <button class="sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
+        <button class="sc-control sc-button sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
       </div>
     </div>`;
 };
