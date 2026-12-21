@@ -1,8 +1,14 @@
 # Studio Controls — Confirmed Primitive Library
 
-A standalone, source-led reconstruction of five ViewTube Studio Controls designs. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
+A standalone, source-led reconstruction of the ViewTube Studio Controls library. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
 
-## Phase 1: Direct Primitives only
+## Library sections
+
+- **Direct Primitives** — the five source-led direct primitive designs.
+- **Word and Value Toggles** — shared word and bar toggle specimens.
+- **Binary Controls** — 20 Standard 44px specimens: round and rectangular switches, radio, check checkbox and X checkbox, each in Solid, Color Swap, Black and White skins. All controls include their source-aligned state animations and reduced-motion behavior.
+
+## Phase 1: Direct Primitives
 
 - `StudioSplitButton` — native button perimeter with shared face-only split geometry.
 - `StudioTextInput` — native simple, floating-label and fixed-label input variants.
@@ -34,4 +40,4 @@ npm test
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `tests/` — dependency-free source-contract tests
 
-The Confirmed Primitive Library is scoped to Direct Primitives. Adjacent families, compositions, accordions, switches, sliders and split text-counter families remain excluded.
+The Direct Primitives phase remains scoped to its five source-led designs. Binary Controls and Word/Value Toggles are separate catalog sections, not added to the Direct Primitive export family.
