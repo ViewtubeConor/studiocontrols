@@ -693,7 +693,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-input-shell.sc-split-control .sc-input:focus,
 .sc-input-shell.sc-split-control .sc-input:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(-1 * var(--sc-stroke));
+  outline:0; outline-offset:0;
   background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000;
 }
 .sc-input-shell.sc-split-control .sc-floating-label { left:10px; text-align:left; }
