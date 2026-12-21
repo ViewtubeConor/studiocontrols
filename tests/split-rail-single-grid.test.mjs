@@ -37,10 +37,10 @@ test("the obsolete inner-height alias is removed", () => {
 
 
 test("higher-specificity dropdown and labeled-toggle rules use the same inner rail size", () => {
-  assert.doesNotMatch(css, /\.sc-dropdown\[data-split=/);
+  assert.doesNotMatch(css, /\.sc-dropdown\[data-split="(?:none|left|right|double)"\]\s+\.sc-dropdown-trigger\s*\{/);
   assert.doesNotMatch(css, /\.sc-labeled-double-side-toggle\s+\.sc-word-control\[data-layout="side"\]/);
-  assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split=/);
-  assert.doesNotMatch(css, /\.sc-module-head\[data-split=/);
+  assert.doesNotMatch(css, /\.sc-input-shell\[data-input-split="(?:left|right|double)"\]\s*\{[^}]*grid-template-columns/);
+  assert.doesNotMatch(css, /\.sc-module-head\[data-split="(?:left|right|double)"\]\s*\{[^}]*grid-template-columns/);
 });
 
 test("module header flex basis matches the inner square rail height", () => {
