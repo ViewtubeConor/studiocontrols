@@ -940,7 +940,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-floating-field[data-size="micro"] { --sc-floating-label-size: var(--sc-micro-font); --sc-focus: var(--sc-micro-focus); }
 .sc-floating-field > .sc-input,
 .sc-fixed-label-field > .sc-input { display:block; width:100%; }
-.sc-floating-field > .vt-studio-floating-field-label {
+.sc-floating-field.vt-studio-floating-field > .vt-studio-floating-field-label {
   position:absolute;
   z-index:1;
   left:14px;
@@ -1001,7 +1001,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   --sc-fixed-label-stroke:1px;
   --sc-radius:2px;
 }
-.sc-fixed-label-field > .vt-studio-fixed-field-label {
+.sc-fixed-label-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label {
   position:absolute;
   z-index:2;
   top:-9px;
