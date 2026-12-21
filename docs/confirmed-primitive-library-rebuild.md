@@ -2,103 +2,111 @@
 
 **Repository:** ViewtubeConor/studiocontrols  
 **Phase:** 1 — Direct Primitives only  
-**Status:** Implementation in progress  
-**Reference:** ViewTube Studio Controls; the source is a visual/behavioral reference, not a runtime dependency.
+**Status:** Source-led implementation in progress  
+**Upstream reference:** ViewtubeConor/Viewtube, branch `fix/studio-controls-regression-recovery-2026-10-31` (repository default at research time).  
+**Rule:** ViewTube is a visual/behavioral source reference. No upstream runtime dependency is added to this standalone project.
 
 ## Objective
 
-Rebuild the Studio Controls front-end system from scratch with the same intended visual language and behavior, but without historical CSS overrides, duplicate implementations, one-off exceptions, unnecessary wrappers, or unrelated files. Keep tokens, CSS, component APIs, and exports short and authoritative.
+Reconstruct the source-backed Studio design system for exactly five Direct Primitive designs. Prefer the current production token and primitive contracts over old screenshots, historical notes, or the previous standalone prototype. Keep adjacent families and retired accordion patterns out of scope.
 
-The first release is only the Confirmed Primitive Library's **Direct Primitives** section.
+## Five designs and source-supported variants
 
-## Canonical primitives
+1. **StudioSplitButton** — one native button owns the single outer perimeter; shared split-face anatomy supports `none`, `left`, `right`, and `double`. This standalone API absorbs the old `StudioButton`/split-button naming family per D1; rails are decorative spans inside the button, never separate nested buttons.
+2. **StudioTextInput** — one native input family with `simple`, `floating-label`, and `fixed-label` presentations. It is not a generic split-rail input; `StudioSplitLeftTextInput` and SideTextCounter are adjacent source families and remain excluded.
+3. **StudioDropdown** — one single-select listbox family. The standalone preview exposes four shared-shell rail arrangements: `none` (inline chevron), `left` (leading secondary icon rail + inline chevron), `right` (trailing chevron rail), and `double` (leading icon + trailing chevron rails). The upstream production API specifically names `default`, `simple`, and `split-left`; `split-left` is the double-rail icon/chevron composition. The other two preview arrangements are compositions of the same documented shell, not claims that the upstream API exports four split enum values.
+4. **StudioTopSplitModule** — non-collapsing header/body module with `none`, `left`, `right`, and `double` header layouts; `default` and `accent` header tones. Its body is a distinct white region.
+5. **StudioCollapsingTopSplitModule** — production collapsing counterpart, built with native `details/summary` semantics. The disclosure is a trailing secondary rail for `none` and `left`; `left` additionally has its leading icon rail. `right` has one trailing disclosure rail; `double` has leading and trailing rails. It is not the retired split-rail accordion.
 
-1. `StudioSplitButton`
-2. `StudioTextInput`
-3. `StudioDropdown`
-4. `StudioTopSplitModule`
-5. `StudioCollapsingTopSplitModule`
+## Canonical global token contract
 
-Each design supports the same four geometries:
+The machine-readable source is `src/studio-ui/tokens.ts`, especially `STUDIO_GLOBAL_DEFAULTS`, `STUDIO_COLOR_ROLES`, `STUDIO_CONTROL_SIZE_BASE`, `STUDIO_DROPDOWN_TOKENS`, `STUDIO_DROPDOWN_MENU_TOKENS`, and `STUDIO_FOCUS_INTERACTION_TOKENS`.
 
-| Split | Geometry |
+| Tier | Height | Border | Radius | Type / icon | Text stroke | Focus outline |
+|---|---:|---:|---:|---:|---:|---:|
+| Supreme | 60px | 3px | 6px | 52px | 1px | 1.95px |
+| Standard | 44px | 3px | 6px | 38px | 1px | 1.95px |
+| Compact | 28px | 2px | 4px | 24px | 0.5px | 1.3px |
+| Mini | 20px | 1.5px | 3px | 17.5px | 0.4px | 0.975px |
+| Micro | 12px | 1px | 2px | 10px | 0.4px | 0.65px |
+
+Global rules: Inter/system font stack; weight 1000; uppercase; letter-spacing 0 in the current token object; line-height 1; full-row width; zero internal split gap; 4px external spacing unit; no shadow, lift, or shell movement; clipped single-line overflow. Width is full-row by default; intrinsic/content width is a named, source-backed exception only.
+
+**Source discrepancy:** an older section of `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md` describes `-0.02em` tracking, including Micro. The current `STUDIO_GLOBAL_DEFAULTS` and `STUDIO_CONTROL_SIZE_BASE` objects both specify 0. This implementation follows the current machine-readable token source and records the discrepancy rather than silently mixing values.
+
+## Palette, primary/secondary roles and states
+
+- Primary is `--pair-a`; secondary is `--pair-b`. They are active toolbox pair variables, not fixed per-component colors.
+- Upstream fallback values observed in the control system are primary cyan `#36e0f6` and secondary coral `#ff7f6b`. These are fallbacks only; the live pair variables take precedence.
+- The 12-stop ViewTube spectrum is `#FA618A`, `#FF7F6B`, `#FFA85C`, `#FFDA47`, `#C0F240`, `#3FEE56`, `#4EE4BE`, `#36E0F6`, `#528FFA`, `#A467F4`, `#F55EFC`, `#FF7AC8`. Active pair selection is resolved by the host toolbox palette; this standalone preview does not invent a new fixed A/B pair.
+- Split rails use secondary fill and square corners. The face uses primary fill. Accent module tone is source-backed `#ffda47`.
+- Canonical split geometry uses a black outer perimeter and black single dividers. The source control tokens explicitly define the border role as black; the separate no-black widget/dashboard rule is not a Studio Controls rule.
+- Editable fields rest with a 50% white / 50% primary fill, primary text/glyph stroke, primary caret and persistent primary inset stroke. Focus changes the fill to 85% white / 15% primary, text/glyph stroke to black, retains the primary caret/inset, and draws a secondary outline at 65% of the tier border width with 0px offset. The outline/text/fill transition is 500ms; interaction focus hold is 1500ms where that focus helper is used.
+
+## Shared split-shell anatomy
+
+- Full-row shell, `min-width: 0`, `gap: 0`; the flexible center face takes remaining width.
+- Rails are square: one selected tier-height wide by one selected tier-height high.
+- The shell/button owns exactly one outer perimeter. Inner rails own only their divider: start rail `border-right`, end rail `border-left`.
+- Double split has two rails and exactly two dividers. No duplicated face perimeter, adjacent borders, white seam, or shadow compensation.
+- Button uses the split shell in `faceOnly` mode: its native button owns the perimeter and the inner face is a layout-only composition.
+- Split button face is primary; rails are secondary; rails and glyphs are square/centered.
+
+## Text input family
+
+- One native `input` with simple, floating-label and fixed-label wrappers; all inherit the global tier typography (Supreme 52, Standard 38, Compact 24, Mini 17.5, Micro 10).
+- Floating label is 80% of the input font size and raises on focus or non-empty value; raised offset ratio is 1.2.
+- Fixed label is an independent, top-left secondary label chip, not an inline placeholder. Upstream standard contract: 20px label height, 14px type, 3px stroke; compact: 14px height, 9px type, 2px stroke.
+- The field keeps a block caret, zero tracking and no right padding. Typed value/placeholder can reach the right field edge; the left inset remains.
+- The input border is black; primary inset is a separate inner stroke. Focus outline is secondary and does not shift layout.
+
+## Dropdown family
+
+- Upstream `StudioDropdown` has default/simple/split-left variants; default menu is a listbox and split-left composes a leading icon rail plus trailing chevron rail through `StudioSplitShell` in faceOnly mode.
+- Menu offset: 8px below trigger; padding: 4px; row gap: 3px; menu fill: primary; row fill: white; selected row: secondary; row border: one control stroke; menu and row radii follow the active tier; menu max-height 280px.
+- Dropdown chevron token sizes: Supreme 38px, Standard 28px, Compact 18px, Mini 14px, Micro 8px. Chevron stroke: Supreme 3.41, Standard 2.5, Compact 1.65, Mini 1.2, Micro 1.
+- Interaction contract: click/Enter/Space toggles; ArrowDown/ArrowUp open and move active item; Home/End move to first/last enabled item; Escape closes; pointer outside closes; selection updates controlled/uncontrolled value and closes. The original production component tracks active options; this standalone build provides equivalent preview interactions and visible active/selected states.
+
+## Modules
+
+- Top split module defaults to Compact size upstream, is full-row, and has a single black outer perimeter. The header is primary by default; accent tone is yellow `#ffda47`. Rails are secondary and square. Header bottom is one black divider. The content body is separate white with 8px padding / 14px text at standard and 6px / 12px at compact.
+- Collapsing counterpart defaults to Compact size and closed. Native `details/summary` supplies disclosure keyboard semantics. A trailing chevron/disclosure rail remains present in the none/left forms; left adds a leading icon rail. Open-state chevron rotates through the shared 180ms chevron motion contract. This standalone implementation preserves the semantic open/closed behavior and rotation; the detailed drop-rise/press-pop animation is not yet claimed as pixel-identical.
+
+## Source authority and inspected revisions
+
+Inspected from the ViewTube repository default branch at research time. File blob SHAs are recorded so this audit can be repeated against a later upstream revision.
+
+| Upstream source | Inspected blob SHA / scope |
 |---|---|
-| `none` | Main face only |
-| `left` | Leading square rail + main face |
-| `right` | Main face + trailing square rail |
-| `double` | Leading rail + main face + trailing rail |
+| `src/studio-ui/tokens.ts` | `2872f69f08ece4a6d0250442b84e85673b9ab58` — global defaults, color roles, size tiers, dropdown/focus tokens |
+| `src/studio-ui/primitives/StudioControls.tsx` | `40a68cb891cd6c28ad9d23e5bc163202b84a41da` — StudioSplitShell, StudioTopSplitModule, StudioCollapsingSplitModule, StudioDropdown |
+| `src/studio-ui/primitives/StudioTextInput.tsx` | `c8d7cbe7ffb3d842cf1be9b245efd659532eb261` — simple/floating/fixed native input API |
+| `src/studio-ui/index.ts` | `5e798b7f33c9084972267c80ad53965ac9b93bc0` — CSS entry and public exports |
+| `src/styles/studio-control-entry.css` | `41b9e7f6f5d4fe2d66ed869b3f8db97ca08abbd2` — actual imported CSS cascade |
+| `src/styles/studio-control-system.css` | `bf01fdb2d3248a0a7b332c2f1970670279a61c88` — shared tier, fields, dropdown and module rules |
+| `src/styles/studio-control-fields.css` | inspected — input field border/focus/inset contract |
+| `src/styles/studio-split-foundation.css` | inspected — grid, one perimeter and rail dividers |
+| `src/styles/studio-split-button-geometry.css` | `7f002790e09ea1dc15499f02c93ad026880d653` — faceOnly button perimeter and rails |
+| `src/styles/studio-chevron-dropdowns.css` | inspected — trigger grid and centered label |
+| `src/styles/studio-chevron-motion.css` | inspected — shared chevron size, 180ms rotation and drop-rise motion |
+| `src/styles/toolboxPalette.ts` | inspected — 12-stop palette and dynamic pair resolution |
+| `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md` | `73cdf2ab75e08efb3b4bf0224b84e85673b9ab58` — normative defaults and known doc/token discrepancy |
 
-**D1:** `StudioSplitButton` absorbs `StudioButton`. Do not recreate `StudioButton`, `StudioSplitLeftButton`, or `StudioDoubleSplitButton` as separate components.
-
-For dropdowns and collapsing modules, the chevron mapping is:
-- `none`: inline chevron in the main face.
-- `left`: leading rail; chevron remains inline.
-- `right`: trailing rail is the chevron.
-- `double`: leading rail plus trailing chevron rail.
-
-## Global size contract
-
-One global selector controls all five primitives. Source values are from ViewTube's `STUDIO_CONTROL_SIZE_BASE`.
-
-| Tier | Height | Stroke | Radius | Font/icon | Focus outline |
-|---|---:|---:|---:|---:|---:|
-| Supreme | 60px | 3px | 6px | 52px | 1.95px |
-| Standard | 44px | 3px | 6px | 38px | 1.95px |
-| Compact | 28px | 2px | 4px | 24px | 1.3px |
-| Mini | 20px | 1.5px | 3px | 17.5px | 0.975px |
-| Micro | 12px | 1px | 2px | 10px | 0.65px |
-
-Global defaults: Inter/system font stack, weight 1000, uppercase, zero letter spacing, line-height 1, full-row width, zero internal gap, 4px external spacing unit, black borders, flat interaction, no shell movement, and clipped single-line overflow.
-
-Color roles use `--pair-a` (primary) and `--pair-b` (secondary), with black perimeter/dividers. The standalone preview uses neutral fallbacks only when those host palette variables are absent; the fallbacks are not intended to replace the ViewTube theme palette. Inputs use primary at 50% fill when resting and 15% when focused; focused text/glyphs become black, caret remains primary, and secondary focus outline is 65% of the tier stroke.
-
-## Shared geometry
-
-A single internal split-frame helper supplies outer perimeter, flexible main face, optional square rails, tier-sized rail width, zero gap, and single-width dividers. It is private implementation—not a sixth public primitive. The five public designs retain distinct semantics and behavior.
-
-## Simplified project architecture
-
-- `tokens.css`: only canonical global visual tokens and five tiers.
-- `studio-controls.css`: one consolidated stylesheet; no late override cascade.
-- `app.js`: five canonical primitive renderers, shared geometry and specimen interactions.
-- `index.html`: standalone library shell.
-- `tests/primitive-contract.test.mjs`: dependency-free contract tests.
-- `docs/confirmed-primitive-library-rebuild.md`: this specification.
-
-No ViewTube runtime imports, service calls, database, or product-specific dependencies.
-
-## Library scope
-
-The Direct Primitives page contains five design rows and four specimens per row (20 specimens at the currently selected tier). The global size selector exposes all five tiers, giving 100 design/geometry/size combinations.
-
-Functional expectations:
-- Button: native button semantics and disabled support.
-- Text input: editable, tiered, correct resting/focus styling.
-- Dropdown: listbox trigger, selection, open/close, Escape dismissal.
-- Top split module: persistent header and visible body.
-- Collapsing top split module: disclosure state, body visibility and accessible expanded state.
+The canonical stylesheet is not a single file: `studio-control-entry.css` imports generated variables, shared system/core, split foundation, fields, refinements and final geometry layers. The standalone project intentionally condenses the behavior into one owned stylesheet but must not reproduce the upstream late-override cascade.
 
 ## Explicit exclusions
 
-No family/group modules, additional primitive families, unrelated switches/sliders/checkboxes, multi-select/video catalog compositions, or old application-specific integrations. No historical override/recovery CSS layers, duplicate aliases, or repeated token sources.
+No `StudioSplitLeftTextInput`, SideTextCounter, split badges, two-line buttons, switches, checkboxes, sliders, family/group modules, compositions, retired split-rail accordion, or intermodule accordion. They may be researched later, but do not expand this Direct Primitives phase.
 
 ## Verification and acceptance
 
-- All five canonical primitive names are present.
-- All four split geometries are represented for every primitive.
-- One global size selection updates all specimens.
-- The five tier values match the ViewTube source contract.
-- Dropdown and disclosure controls expose accessible state.
-- The stylesheet has one canonical rule set.
-- Tests cover tier values, primitive inventory, split coverage and disclosure semantics.
-- Compare final rendered specimens against the ViewTube Confirmed Primitive Library before claiming visual parity.
-
-## Reference source
-
-- `src/studio-ui/tokens.ts` — `STUDIO_GLOBAL_DEFAULTS`, `STUDIO_COLOR_ROLES`, `STUDIO_CONTROL_SIZE_BASE`, dropdown/focus tokens.
-- `src/studio-ui/primitives/StudioControls.tsx` — existing primitive behavior.
-- `src/studio-ui/primitives/StudioTextInput.tsx` — text input behavior.
-- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` — existing catalog reference.
-- `src/styles/studio-control-system.css` and split foundation styles — geometry and visual reference.
-
-The standalone implementation intentionally does not import these source files.
+- [ ] Five tiers render at exact dimensions, stroke, radius, type, icon and focus widths.
+- [ ] Global size selector updates every specimen.
+- [ ] Pair A/B variables drive primary and secondary roles; fallbacks are visibly identified as fallbacks.
+- [ ] Split button has one perimeter and one divider per rail boundary.
+- [ ] Text input variants retain correct native semantics, label geometry, caret, zero tracking and no right inset.
+- [ ] Dropdown menu spacing, selection, keyboard navigation, outside dismissal and focus restoration work.
+- [ ] Top split module renders four header layouts, default/accent tones and separate white body.
+- [ ] Collapsing module uses native details/summary, correct rail mapping and expanded/collapsed content.
+- [ ] Node contract tests pass.
+- [ ] Browser computed-style and screenshot comparison against ViewTube is completed before visual parity is certified.
