@@ -1678,3 +1678,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-dropdown[data-open="true"] .sc-chevron,
 .sc-collapsing[open] .sc-chevron { animation:sc-chevron-drop-rise 720ms ease; }
+
+.sc-input-shell.sc-split-control .vt-studio-floating-field-label { z-index:5; }
+.sc-input-shell.sc-split-control .vt-studio-fixed-field-label { z-index:5; }
