@@ -43,12 +43,12 @@ test("binary controls preserve the confirmed Standard switch and choice geometry
   assert.ok(css.includes("width:44px"));
 });
 
-test("switch travel, radio build and check/X drawing animations honor reduced motion", async () => {
+test("switch travel and three detailed radio orbit animations honor reduced motion", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../binary-controls.js");
   assert.ok(css.includes("transition:transform"));
   assert.ok(css.includes("stroke-dashoffset"));
-  assert.ok(css.includes("@keyframes sc-radio-build"));
+  for (const keyframe of ["sc-radio-orbit-one", "sc-radio-orbit-two", "sc-radio-orbit-three"]) assert.ok(css.includes("@keyframes " + keyframe));
   assert.ok(app.includes('setAttribute("data-motion", "radio-build")'));
   assert.ok(css.includes("prefers-reduced-motion:reduce"));
 });
@@ -70,7 +70,7 @@ test("binary controls retain their complete visual styling in the shared stylesh
     ".sc-binary-choice .sc-binary-dot", ".sc-binary-radio-rings",
     ".sc-binary-mark path", ".is-solid", ".is-color-swap",
     ".is-black-indicator", ".is-white-indicator",
-    "@keyframes sc-radio-build", "@media(prefers-reduced-motion:reduce)"
+    "@keyframes sc-radio-orbit-one", "@keyframes sc-radio-orbit-two", "@keyframes sc-radio-orbit-three", "@media(prefers-reduced-motion:reduce)"
   ]) assert.ok(css.includes(selector), "missing binary-control styling: " + selector);
 });
 
