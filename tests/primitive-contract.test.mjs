@@ -189,3 +189,11 @@ test("split text stays centered independently of rail columns and module seams a
   assert.match(css, /border-radius:var\(--sc-radius\);\s*background:color-mix\(in srgb,var\(--sc-primary\) 50%,white\)/);
   assert.match(css, /background:color-mix\(in srgb,var\(--sc-secondary\) 50%,white\)/);
 });
+
+
+test("split text input focus outline surrounds the outer shell, not the inner editable field", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control:focus-within\s*\{[^}]*outline:\s*var\(--sc-focus\) solid var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?\{[^}]*outline:\s*0(?:;|\s)/);
+  assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control \.sc-input:focus,[\s\S]*?outline-offset:\s*calc\(/);
+});
