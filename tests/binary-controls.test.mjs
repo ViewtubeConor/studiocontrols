@@ -36,11 +36,11 @@ test("binary controls preserve the confirmed Standard switch and choice geometry
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
   assert.ok(app.includes('setAttribute("data-size", "standard")'));
-  assert.match(css, /--sc-binary-switch-width:\\s*75\\.68px/);
-  assert.match(css, /--sc-binary-switch-handle:\\s*36\\.667px/);
-  assert.match(css, /--sc-binary-switch-travel:\\s*31\\.68px/);
-  assert.match(css, /height:\\s*44px/);
-  assert.match(css, /width:\\s*44px/);
+  assert.match(css, /--sc-binary-switch-width:\s*75\.68px/);
+  assert.match(css, /--sc-binary-switch-handle:\s*36\.667px/);
+  assert.match(css, /--sc-binary-switch-travel:\s*31\.68px/);
+  assert.match(css, /height:\s*44px/);
+  assert.match(css, /width:\s*44px/);
 });
 
 test("switch travel, radio build and check/X drawing animations honor reduced motion", async () => {
@@ -50,7 +50,7 @@ test("switch travel, radio build and check/X drawing animations honor reduced mo
   assert.match(css, /stroke-dashoffset/);
   assert.match(css, /@keyframes sc-radio-build/);
   assert.ok(app.includes('setAttribute("data-motion", "radio-build")'));
-  assert.match(css, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("binary controls expose native accessible state and per-control interaction", async () => {
