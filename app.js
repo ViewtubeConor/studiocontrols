@@ -130,7 +130,13 @@ function applyPalette() {
   document.documentElement.style.setProperty("--pair-a", document.querySelector("#pair-a").value);
   document.documentElement.style.setProperty("--pair-b", document.querySelector("#pair-b").value);
 }
-function applyFocusGlowMode(enabled) {\n  document.documentElement.dataset.focusMode = enabled ? "glow" : "standard";\n  const control = document.querySelector("#focus-glow-mode");\n  control.setAttribute("aria-checked", String(enabled));\n  document.querySelector("[data-focus-state]").textContent = enabled ? "ON" : "OFF";\n}\nfunction applyTone(tone) {
+function applyFocusGlowMode(enabled) {
+  document.documentElement.dataset.focusMode = enabled ? "glow" : "standard";
+  const control = document.querySelector("#focus-glow-mode");
+  control.setAttribute("aria-checked", String(enabled));
+  document.querySelector("[data-focus-state]").textContent = enabled ? "ON" : "OFF";
+}
+function applyTone(tone) {
   document.querySelectorAll(".sc-module").forEach((node) => { node.dataset.tone = tone; });
 }
 function render() {
@@ -143,11 +149,13 @@ function render() {
   }).join("");
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
-  applyTone(document.querySelector("#header-tone").value);\n  applyFocusGlowMode(document.querySelector("#focus-glow-mode").checked);
+  applyTone(document.querySelector("#header-tone").value);
+  applyFocusGlowMode(document.querySelector("#focus-glow-mode").checked);
 }
 document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
 document.querySelector("#text-format").addEventListener("change", (event) => applyTextFormat(event.target.value));
-document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));\ndocument.querySelector("#focus-glow-mode").addEventListener("change", (event) => applyFocusGlowMode(event.target.checked));
+document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
+document.querySelector("#focus-glow-mode").addEventListener("change", (event) => applyFocusGlowMode(event.target.checked));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
 
