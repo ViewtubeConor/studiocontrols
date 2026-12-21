@@ -605,11 +605,34 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
 test("Legend Multi Dropdown shows the 44px standard specimen and two fixed 28px compact specimens", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes('data-fixed-size="standard"'));
-  assert.ok(app.includes('data-fixed-size="compact"'));
+  assert.ok(app.includes('data-fixed-size="${size}"'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-standard","standard"'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-compact-one","compact"'));
+  assert.ok(app.includes('StudioLegendMultiDropdown("legend-compact-two","compact"'));
   assert.ok(app.includes('class="sc-legend-examples"'));
   assert.ok(app.includes('class="sc-legend-specimen sc-legend-specimen-standard"'));
   assert.ok(app.includes('class="sc-legend-specimen sc-legend-specimen-compact"'));
   assert.match(css, /\.sc-legend-multi\[data-size="compact"\]\s*\{[^}]*--sc-height:var\(--sc-compact-height\)/s);
   assert.match(css, /@media\s*\(max-width:700px\)\s*\{[^}]*\.sc-legend-examples[^}]*grid-template-columns:1fr/s);
+});
+
+
+test("Legend Multi uses the source X-checkbox mark and exposes menu visibility to assistive technology", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.ok(app.includes("M 10 10 L 40 40"));
+  assert.ok(app.includes("M 40 10 L 10 40"));
+  assert.ok(app.includes('aria-multiselectable="true" aria-hidden="true"'));
+  assert.ok(app.includes('setAttribute("aria-hidden", "false")'));
+  assert.match(css, /\.sc-legend-checkbox svg\s*\{[^}]*stroke-dasharray:60;[^}]*stroke-dashoffset:60/s);
+  assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox svg\s*\{[^}]*stroke-dashoffset:0/s);
+  assert.match(css, /@keyframes sc-legend-menu-open/);
+});
+
+
+test("Legend Multi Dropdown is grouped directly after the canonical Dropdown section", async () => {
+  const app = await read("../app.js");
+  assert.ok(app.includes("host.querySelector('[data-primitive=\"StudioDropdown\"]')"));
+  assert.ok(app.includes("dropdownFamily.after(renderLegendDropdownFamily())"));
+  assert.ok(app.includes("03 / Dropdown menus"));
 });
