@@ -7,7 +7,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("text input focus mode preserves the canonical input typography at every size tier", async () => {
   const css = await read("../studio-controls.css");
   const tokens = await read("../tokens.css");
-  const focusStart = css.indexOf(":root[data-focus-mode] :is(\\n  .sc-input:focus");
+  const marker = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
+  const focusStart = css.indexOf(":root[data-focus-mode] :is(", marker);
   const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
   const inputFocus = css.slice(focusStart, focusEnd);
 
@@ -20,7 +21,8 @@ test("text input focus mode preserves the canonical input typography at every si
 
 test("textarea typography remains independently owned and is not reused by focused text inputs", async () => {
   const css = await read("../studio-controls.css");
-  const focusStart = css.indexOf(":root[data-focus-mode] :is(\\n  .sc-input:focus");
+  const marker = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
+  const focusStart = css.indexOf(":root[data-focus-mode] :is(", marker);
   const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
   const inputFocus = css.slice(focusStart, focusEnd);
 
