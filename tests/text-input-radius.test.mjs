@@ -18,7 +18,7 @@ test("primary inset strokes follow the inner corner radius on every text-input s
     assert.notEqual(selectorIndex, -1, `missing canonical ${split} input corner rule`);
     const declarationEnd = css.indexOf("}", selectorIndex);
     const declaration = css.slice(selectorIndex, declarationEnd);
-    assert.match(declaration, new RegExp(`border-radius:\\s*${radius.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")}`));
+    assert.ok(declaration.includes(`border-radius:${radius};`), `incorrect ${split} input corner radius`);
   }
 
   const finalInputRule = css.lastIndexOf('.sc-input-shell.sc-split-control[data-split="none"] .sc-input');
