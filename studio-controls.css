@@ -1886,3 +1886,235 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   letter-spacing:.04em;
   text-transform:uppercase;
 }
+
+
+/* Segmented controls follow ViewTube's natural-width row packing and per-option split-rail anatomy. */
+.sc-segmented-group.sc-control {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  background:var(--sc-primary);
+  --sc-segment-muted:color-mix(in srgb,var(--sc-primary) 50%,white);
+  --sc-segment-rail-muted:color-mix(in srgb,var(--sc-secondary) 50%,white);
+}
+.sc-segment-measure {
+  position:absolute;
+  top:0;
+  left:0;
+  display:flex;
+  width:max-content;
+  height:var(--sc-height);
+  visibility:hidden;
+  pointer-events:none;
+}
+.sc-segment-measure > .sc-segment-option {
+  flex:0 0 auto;
+  width:max-content;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-segment-rows {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+}
+.sc-segmented-row {
+  display:flex;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+}
+.sc-segmented-row + .sc-segmented-row {
+  border-top:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-segmented-row > .sc-segment-option {
+  position:relative;
+  display:flex;
+  flex:1 1 max-content;
+  align-items:stretch;
+  justify-content:stretch;
+  box-sizing:border-box;
+  width:auto;
+  min-width:max-content;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  box-shadow:none;
+  transition:color 140ms ease;
+}
+.sc-segmented-row > .sc-segment-option:last-child { border-right:0; }
+.sc-segmented-row > .sc-segment-option[aria-pressed="true"] {
+  color:#000;
+  -webkit-text-stroke-color:#000;
+}
+.sc-segment-label {
+  display:flex;
+  flex:1 1 auto;
+  align-items:center;
+  justify-content:center;
+  min-width:max-content;
+  height:100%;
+  padding:0 .4em;
+  overflow:visible;
+  text-align:center;
+  white-space:nowrap;
+  transform:translateY(-2px);
+}
+.sc-segment-icon-section {
+  position:relative;
+  z-index:1;
+  display:grid;
+  flex:0 0 var(--sc-split-rail-track);
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:var(--sc-segment-rail-muted);
+  -webkit-text-stroke:0;
+}
+.sc-segment-option[aria-pressed="true"] .sc-segment-icon-section {
+  color:#000;
+}
+.sc-segment-icon {
+  display:block;
+  width:54%;
+  height:54%;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:first-child {
+  border-top-left-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
+}
+.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:last-child {
+  border-top-right-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
+}
+.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:first-child {
+  border-bottom-left-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
+}
+.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:last-child {
+  border-bottom-right-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
+}
+.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:first-child .sc-segment-icon-section {
+  border-top-left-radius:inherit;
+}
+.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:first-child .sc-segment-icon-section {
+  border-bottom-left-radius:inherit;
+}
+.sc-segmented-row > .sc-segment-option:focus-visible {
+  z-index:3;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(-1 * var(--sc-stroke));
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-segmented-row > .sc-segment-option { transition:none; }
+}
+
+/* Natural-width content is shared by the hidden measuring strip and visible rows. */
+.sc-segment-option {
+  display:flex;
+  align-items:stretch;
+  box-sizing:border-box;
+  width:max-content;
+  min-width:max-content;
+  height:var(--sc-height);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  box-shadow:none;
+}
+.sc-segment-measure .sc-segment-option { flex:0 0 auto; border-right:var(--sc-stroke) solid var(--sc-border); }
+.sc-segment-measure .sc-segment-label { padding:0 .4em; }
+
+/* Icon-only segmented button group: square Lucide controls on the same tier grid. */
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option {
+  display:grid;
+  flex:0 0 var(--sc-height);
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  padding:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+}
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option[aria-pressed="true"] {
+  color:#000;
+}
+.sc-segment-icon-only-glyph {
+  display:grid;
+  place-items:center;
+  width:58%;
+  height:58%;
+  color:currentColor;
+}
+.sc-segment-icon-only-glyph .sc-segment-icon {
+  width:100%;
+  height:100%;
+}
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option:focus-visible {
+  z-index:3;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(-1 * var(--sc-stroke));
+}
+
+.sc-segmented-icon-group .sc-segment-measure > .sc-segment-icon-option {
+  flex:0 0 var(--sc-height);
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+}
