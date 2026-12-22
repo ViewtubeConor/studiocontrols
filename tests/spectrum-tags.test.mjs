@@ -88,3 +88,43 @@ test("spectrum tag geometry preserves the donor exception in both brackets", () 
   assert.match(css, /\.is-20px[\s\S]*height:\s*20px[\s\S]*border-width:\s*2px[\s\S]*border-radius:\s*5px[\s\S]*font-size:\s*16px/);
   assert.match(css, /\.is-selected[\s\S]*transform:\s*none/);
 });
+
+test("the specimen exposes exactly 50 unique tags in alphabetical order", () => {
+  const labels = sandbox.StudioSpectrumTag.SPECTRUM_DEMO_LABELS;
+  assert.equal(labels.length, 50);
+  assert.equal(new Set(labels).size, 50);
+  assert.deepEqual([...labels], [...labels].sort((a, b) => a.localeCompare(b)));
+});
+
+test("every specimen tag is an interactive button with an initially unselected state", () => {
+  const labels = sandbox.StudioSpectrumTag.SPECTRUM_DEMO_LABELS;
+  for (const label of labels) {
+    const tag = createStudioSpectrumTag({ label, interactive: true });
+    assert.match(tag, /^<button/);
+    assert.match(tag, /aria-pressed="false"/);
+    assert.doesNotMatch(tag, /is-selected/);
+  }
+});
+
+test("tapping a spectrum tag selects it and tapping again restores its default state", () => {
+  const classes = new Set(["vt-studio-spectrum-tag"]);
+  let pressed = "false";
+  const tag = {
+    getAttribute(name) { return name === "aria-pressed" ? pressed : null; },
+    setAttribute(name, value) { if (name === "aria-pressed") pressed = value; },
+    classList: {
+      toggle(name, force) {
+        if (force) classes.add(name);
+        else classes.delete(name);
+      },
+    },
+  };
+
+  assert.equal(sandbox.StudioSpectrumTag.toggleStudioSpectrumTag(tag), true);
+  assert.equal(pressed, "true");
+  assert.equal(classes.has("is-selected"), true);
+
+  assert.equal(sandbox.StudioSpectrumTag.toggleStudioSpectrumTag(tag), false);
+  assert.equal(pressed, "false");
+  assert.equal(classes.has("is-selected"), false);
+});
