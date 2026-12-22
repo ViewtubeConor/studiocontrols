@@ -22,6 +22,9 @@ test("numeric counter values clamp to bounds and honor step, precision and disab
     assert.ok(js.includes(contract), "missing numeric contract: " + contract);
   }
   assert.ok(js.includes("Previous value") && js.includes("Next value"));
+  assert.ok(js.includes("HOLD_DELAY_MS = 350") && js.includes("REPEAT_INTERVAL_MS = 100"));
+  assert.ok(js.includes("didRepeat") && js.includes("event.detail > 0"));
+  for (const event of ["pointerup","pointerleave","pointercancel","lostpointercapture"]) assert.ok(js.includes('"'+event+'"'));
 });
 
 test("double-side number controls compose independent counters with divider and appearance variants", async () => {
