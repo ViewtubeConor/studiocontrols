@@ -139,7 +139,7 @@ const StudioTopSplitInputModule = (split, id) => {
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-vt-studio-top-split-input-module="true" data-size="standard" data-tone="default">
       ${header}
-      <div class="sc-module-body">STUDIO UI</div>
+      <div class="sc-module-body"><div class="sc-module-body-content"><strong class="sc-module-body-title">STUDIO UI</strong><p class="sc-module-body-subtitle">Studio control text and supporting detail.</p></div></div>
     </section>`;
 };
 
