@@ -53,3 +53,24 @@ test("slider module parses as valid JavaScript", () => {
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+test("slider adjustment rails reuse the unified stacked up/down chevron anatomy", () => {
+  assert.ok(app.includes("sc-slider-step-icon"));
+  assert.ok(app.includes('data-direction="up"'));
+  assert.ok(app.includes('data-direction="down"'));
+  assert.ok(app.includes("sc-slider-rail"));
+  assert.ok(app.includes("sc-slider-readout"));
+  assert.ok(app.includes('layout === "double"'));
+  assert.ok(app.includes("ChevronUp"));
+  assert.ok(app.includes("ChevronDown"));
+});
+
+test("slider center copies the library middle track, handle, fill, focus and readout states", () => {
+  for (const token of ["--sc-slider-track-height", "--sc-slider-thumb-width", "--sc-slider-thumb-height", "--sc-slider-progress"]) assert.ok(css.includes(token), "missing " + token);
+  assert.ok(css.includes("color-mix(in srgb, white 50%, var(--sc-secondary) 50%)"));
+  assert.ok(css.includes("background:var(--sc-field-rest)"));
+  assert.ok(css.includes("background:var(--sc-field-focus)"));
+  assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
+  assert.ok(css.includes("color-mix(in srgb, #fff 50%, var(--sc-secondary))"));
+  assert.ok(css.includes("color:#000"));
+});
