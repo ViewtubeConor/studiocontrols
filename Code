@@ -1,0 +1,100 @@
+gh auth status &&
+git clone https://github.com/ViewtubeConor/studiocontrols.git &&
+cd studiocontrols &&
+git fetch origin &&
+git branch -r --list 'origin/*' |
+  sed 's|^ *origin/||' |
+  grep -Fxf <(cat <<'EOF'
+chore/all-component-copy-studio-ui
+chore/studio-controls-stability-and-skill-resource-2026-12-21
+docs/closeable-badge-system-design-2026-12-21
+feat/binary-controls-latest-main
+feat/closable-badge-specimens-2026-12-21
+feat/floating-label-input-animation
+feat/inner-sections-in-collapsing-split-modules-2026-12-21
+feat/legend-multi-global-chevron-current-main
+feat/lucide-split-rail-icons
+feat/number-controls-family-2026-12-21
+feat/segmented-button-groups-2026-12-21
+feat/segmented-icon-button-group-2026-12-21
+feat/segmented-six-options-wrap-rails-2026-12-21
+feat/shared-word-toggle-family
+feat/three-text-layout-formats
+feature/current-main-labeled-word-toggle-legend-multi-2026-12-21
+feature/rebased-main-library-x2-legend-2026-12-21
+fix/binary-controls-global-size-tiers-2026-12-21
+fix/binary-controls-matrix-radio-x-mark-2026-12-21
+fix/chevrons-without-design-regression-2026-12-22
+fix/collapsing-header-and-dropdown-chevrons-2026-12-21
+fix/collapsing-header-closed-geometry-2026-12-22
+fix/direct-primitive-visual-parity-2026-12-20
+fix/double-toggle-divider-focus-isolation
+fix/dropdown-disclosure-chevrons-2026-12-21
+fix/emoji-free-icons-chevron-motion
+fix/flat-word-value-controls-unified-focus
+fix/floating-label-viewtube-inset-alignment-2026-12-21
+fix/floating-label-viewtube-parity
+fix/global-wide-block-text-caret
+fix/inner-section-full-bleed-shared-edges-2026-12-21
+fix/label-overflow-inner-face
+fix/legend-multi-source-fidelity-2026-12-21
+fix/library-direct-file-render
+fix/library-regression-test-ci
+fix/library-x2-binary-skin-pairing-2026-12-21
+fix/libraryx2-slider-parity-2026-12-22
+fix/merge-label-and-two-line-controls
+fix/mobile-full-width-layout-2026-12-21
+fix/module-divider-single-stroke
+fix/module-header-height-divider-v2
+fix/module-headers-divider-stability-v3
+fix/pr37-split-input-rails-current-main
+fix/prevent-interaction-zoom-and-scroll-2026-12-21
+fix/random-palette-pair-on-load-main-2026-12-21
+fix/reconcile-stale-prs-10-15-current-main
+fix/restore-binary-controls-css-pr63
+fix/restore-radio-motion-x-checkbox-2026-12-21
+fix/segmented-groups-full-width-order-2026-12-21
+fix/segmented-icon-tier-alignment-2026-12-21
+fix/segmented-label-padding-half-2026-12-21
+fix/segmented-row-height-contract-2026-12-21
+fix/segmented-row-inner-height-2026-12-21
+fix/segmented-row-shared-border-height-2026-12-21
+fix/segmented-split-global-geometry-2026-12-21
+fix/shared-button-dropdown-module-header-contract
+fix/shared-focus-contract-exclude-collapsing
+fix/shared-split-geometry-ci-tests
+fix/shared-split-geometry-main-rebased
+fix/shared-split-geometry-viewtube-css
+fix/slider-number-global-type-scale-2026-12-21
+fix/slider-reset-original-value-animation-2026-12-21
+fix/slider-source-fidelity-chevron-rails-v2-2026-12-21
+fix/slider-source-style-import-2026-12-21
+fix/slider-track-width-reset-icon-parity-2026-12-21
+fix/slider-white-handle-taller-track-2026-12-21
+fix/split-rail-context-square-and-icons
+fix/split-rail-menu-module-seam-corrections
+fix/split-rail-single-grid-main
+fix/split-rail-true-square-visible-face
+fix/split-toggle-input-text-format
+fix/square-inner-split-rails-geometry-main
+fix/studio-controls-stability-phase-2-2026-12-21
+fix/text-input-icon-rail-corners
+fix/text-input-inset-stroke-corner-geometry
+fix/text-input-label-demo
+fix/text-input-primary-stroke-corner-radius-2026-12-21
+fix/unified-inner-height-split-geometry
+fix-word-number-toggle-default-muted-colors-2026-12-21
+reconcile/global-block-caret-main-sync
+reconcile/pr-43-44-module-split-controls
+reconcile/pr-95-legend-dropdown-2026-12-21
+refactor/shared-split-rail-foundation
+revert/d2263-production-geometry-placeholder
+revert/pr-52-completely
+revert/pr-100-design-restore-2026-12-22
+ui/enlarge-side-toggle-chevron-icons
+ui/global-focus-glow-mode
+EOF
+) |
+while IFS= read -r branch; do
+  gh api --method DELETE "repos/ViewtubeConor/studiocontrols/git/refs/heads/$branch"
+done
