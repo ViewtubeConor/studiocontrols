@@ -5,11 +5,11 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
-test("slider tracks are one third shorter and use the shared rounded-rectangle radius", () => {
+test("slider tracks are 30% shorter and use the shared rounded-rectangle radius", () => {
   const rangeStart = css.indexOf(".sc-slider-range {");
   const rangeEnd = css.indexOf(".sc-slider-range:focus-visible", rangeStart);
   const rangeCss = css.slice(rangeStart, rangeEnd > rangeStart ? rangeEnd : rangeStart + 5000);
-  assert.match(rangeCss, /width:\s*66\.6667%/);
+  assert.match(rangeCss, /width:\s*70%/);
   assert.match(rangeCss, /margin-inline:\s*auto/);
   assert.match(rangeCss, /border-radius:\s*var\(--sc-radius\)/);
   assert.doesNotMatch(rangeCss, /border-radius:\s*999px/);
@@ -22,7 +22,7 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
   assert.match(css, /grid-template-columns:\s*var\(--sc-height\) var\(--sc-height\) minmax\(0,1fr\) var\(--sc-height\)/);
 });
 
-test("double-split reset control is a circular animated reset action with accessible state", () => {
+test("double-split reset uses the ViewTube transparent refresh icon treatment", () => {
   assert.match(app, /sc-slider-reset/);
   assert.match(app, /data-vt-studio-counter-reset/);
   assert.match(app, /const resetValue = current/);
