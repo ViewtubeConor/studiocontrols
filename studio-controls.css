@@ -2277,39 +2277,48 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-slider-control[data-layout="double-reset"] .sc-slider-reset-button {
   display:grid;
   place-items:center;
-  width:calc(var(--sc-height)*.62);
-  height:calc(var(--sc-height)*.62);
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
   padding:0;
   border:0;
-  border-radius:50%;
-  background:var(--sc-primary);
-  color:var(--sc-border);
+  border-radius:0;
+  background:transparent;
+  color:inherit;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
 .sc-slider-reset-button:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-border);
+  outline:calc(var(--sc-stroke)*.65) solid var(--sc-secondary);
   outline-offset:calc(var(--sc-stroke)*-1);
 }
-.sc-slider-reset-button:disabled { opacity:.35; cursor:not-allowed; }
+.sc-slider-reset-button:disabled { opacity:.55; cursor:default; }
 .sc-slider-reset-icon {
   display:grid;
   place-items:center;
-  width:100%;
-  height:100%;
+  width:50%;
+  height:50%;
 }
 .sc-slider-reset-icon svg {
   display:block;
-  width:68%;
-  height:68%;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
   fill:none;
   stroke:currentColor;
-  stroke-width:2.2;
+  stroke-width:var(--sc-icon-stroke,1.9);
   stroke-linecap:round;
   stroke-linejoin:round;
 }
 .sc-slider-reset-button[data-spin="true"] .sc-slider-reset-icon {
-  animation:sc-slider-reset-spin 560ms cubic-bezier(.2,.8,.2,1);
+  animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
 }
 @keyframes sc-slider-reset-spin {
   from { transform:rotate(0deg); }
@@ -2393,8 +2402,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   -webkit-appearance:none;
   display:block;
   box-sizing:border-box;
-  width:66.6667%;
-  max-width:66.6667%;
+  width:70%;
+  max-width:70%;
   min-width:0;
   height:var(--sc-slider-track-height);
   margin-block:0;
