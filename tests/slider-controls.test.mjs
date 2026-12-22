@@ -115,7 +115,7 @@ test("slider handle is the global-stroke rectangular white handle", () => {
   assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333 + 2px)"));
   assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667 + 4px)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(css.includes("background:var(--sc-primary)"));
+  assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
