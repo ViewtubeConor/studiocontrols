@@ -215,8 +215,8 @@ const StudioPanelModule = (id) => {
 const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY","MOTION","RESEARCH","THUMBNAIL","VIDEO","VISUALS"];
 const thumbnailSpectrumColor = (index) => PALETTE[index % PALETTE.length];
 const thumbnailTagMarkup = () => THUMBNAIL_ASSET_TAGS.map((label,index) => `
-  <button class="sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
-    aria-pressed="${index===0}" style="--sc-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
+  <button class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
+    aria-pressed="${index===0}" style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
 
 const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
   const options = [
@@ -279,7 +279,6 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               <div class="sc-thumbnail-asset-tags">${thumbnailTagMarkup()}</div>
             </section>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="notes" hidden>
-              <label class="sc-thumbnail-notes-label" for="${id}-notes">ASSET NOTES</label>
               <textarea id="${id}-notes" class="sc-textarea sc-thumbnail-notes" data-thumbnail-notes rows="4" spellcheck="false" placeholder="ADD NOTES ABOUT THIS ASSET..." aria-label="Asset notes"></textarea>
             </section>
           </div>
