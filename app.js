@@ -52,11 +52,11 @@ const StudioTextInput = (id) => `
 
 const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
-  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
+  const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label" data-text-base="${label}">${label}</span></button>`;
   return `
     <div class="sc-dropdown" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard" data-split="${split}">
-      <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-dropdown-trigger aria-label="STUDIO UI" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+      <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-dropdown-trigger aria-label="STUDIO UI" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
         ${left}${splitLabel('data-vt-studio-dropdown-value')}${right}
       </button>
       <div class="sc-menu" id="${id}-menu" role="listbox" aria-label="Sort items" data-menu-split="${split}">
@@ -75,6 +75,7 @@ const LEGEND_MULTI_OPTIONS = [
   { value:"c",label:"SERIES C" }
 ];
 const StudioLegendMultiDropdown = (id, initialSelected = ["a"]) => {
+  const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
     return `<div class="sc-option sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
@@ -89,10 +90,10 @@ const StudioLegendMultiDropdown = (id, initialSelected = ["a"]) => {
     <div class="sc-dropdown sc-legend-multi" data-split="none" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="standard" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
       <div class="sc-legend-anchor">
         <span class="sc-legend-label">LEGEND</span>
-        <button class="sc-control sc-dropdown-trigger sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+        <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger" type="button" data-split="none" data-end-rail="true" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
           <span class="sc-dropdown-label sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
           <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
-          <span class="sc-dropdown-chevron-inline" data-chevron-rail="true" aria-hidden="true">${icon("chevron")}</span>
+          ${right}
         </button>
       </div>
       <div class="sc-menu sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
@@ -116,9 +117,10 @@ const StudioTopSplitModule = (split) => {
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
   const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
+  const disclosure = split === "none" || split === "left" ? `<span class="sc-disclosure" aria-hidden="true">${icon("chevron")}</span>` : "";
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel()}${right}</summary>
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel()}${right}${disclosure}</summary>
       <div class="sc-module-body">STUDIO UI</div>
     </details>`;
 };
