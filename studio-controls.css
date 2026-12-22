@@ -2173,44 +2173,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-slider-range:focus-visible { outline:none; }
 .sc-slider-range:disabled { cursor:not-allowed; opacity:.55; }
 
-/* Arrow actions intentionally use the same .sc-word-rail and .sc-side-action
-   contract as Word Toggle and Numeric Counter; no slider-only button skin. */
-.sc-slider-control .sc-side-action {
-  display:grid;
-  place-items:center;
-  flex:1 1 0;
-  width:100%;
-  min-width:0;
-  min-height:0;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  color:color-mix(in srgb,#fff 50%,var(--sc-secondary));
-  cursor:pointer;
-}
-.sc-slider-control .sc-side-action svg {
-  display:block;
-  flex:0 0 auto;
-  width:calc(var(--sc-height)*.41);
-  height:calc(var(--sc-height)*.41);
-  min-width:0;
-  min-height:0;
-  max-width:100%;
-  max-height:100%;
-  stroke:currentColor;
-  stroke-width:5;
-  fill:none;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  transform-origin:center;
-}
-.sc-slider-control .sc-side-action:focus,
-.sc-slider-control .sc-side-action:focus-visible { outline:none; }
-.sc-slider-control .sc-side-action:active:not(:disabled) svg { animation:sc-counter-pop 180ms cubic-bezier(.2,.8,.2,1); }
-.sc-slider-control .sc-side-action[data-press-holding="true"] svg { animation:sc-counter-hold-pulse 1.15s ease-in-out infinite; }
-.sc-slider-control .sc-side-action:disabled { opacity:.35; cursor:not-allowed; }
-
+/* Slider step buttons inherit .sc-side-action directly from the shared Word Toggle / Counter family. */
 .sc-slider-control[data-vt-interaction-focus="true"],
 .sc-slider-control:focus-within {
   outline:var(--sc-focus) solid var(--sc-secondary);
