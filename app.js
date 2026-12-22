@@ -252,7 +252,7 @@ const closeLegendDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
   dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "false");
   dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "true");
-  if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus();
+  if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus({ preventScroll: true });
 };
 const openLegendDropdown = (dropdown) => {
   dropdown.dataset.open = "true";
@@ -291,7 +291,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const dropdown = legendClear.closest(".sc-legend-multi");
     dropdown.dataset.selectedValues = "";
     updateLegendDropdown(dropdown);
-    dropdown.querySelector("[data-legend-trigger]")?.focus();
+    dropdown.querySelector("[data-legend-trigger]")?.focus({ preventScroll: true });
     return;
   }
 });
@@ -310,7 +310,7 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
     event.preventDefault();
     if (dropdown.dataset.open !== "true") openLegendDropdown(dropdown);
     const next = Math.max(0, Math.min(options.length - 1, currentIndex + (event.key === "ArrowDown" ? 1 : -1)));
-    options[next]?.focus();
+    options[next]?.focus({ preventScroll: true });
   }
 });
 
@@ -319,7 +319,7 @@ const closeDropdown = (dropdown, restoreFocus = false) => {
   const trigger = dropdown.querySelector("[data-dropdown-trigger]");
   trigger?.setAttribute("aria-expanded", "false");
   dropdown.querySelectorAll('[role="option"]').forEach((option) => option.dataset.active = "false");
-  if (restoreFocus) trigger?.focus();
+  if (restoreFocus) trigger?.focus({ preventScroll: true });
 };
 const openDropdown = (dropdown) => {
   dropdown.dataset.open = "true";
