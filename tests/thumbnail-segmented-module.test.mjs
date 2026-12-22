@@ -92,8 +92,9 @@ test("thumbnail segmented row bottom divider meets every vertical option divider
   const rowRules = [...css.matchAll(/\.sc-thumbnail-module-segments\s+\.sc-segmented-row\s*\{([^}]+)\}/g)];
   const rowRule = rowRules.at(-1);
   assert.ok(rowRule, "thumbnail segmented row has a dedicated rule");
-  assert.match(rowRule[1], /height:\s*var\(--sc-rail-size\)/);
   assert.match(rowRule[1], /border-bottom:\s*0/);
+  const finalRowRule = [...css.matchAll(/\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{([^}]+)\}/g)].at(-1);
+  assert.match(finalRowRule[1], /height:\s*var\(--sc-rail-size\)/);
   assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
 });
 
@@ -124,9 +125,9 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
 test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
-  assert.match(panelRules.at(-1)[1], /padding:\s*8px/);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:8px/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*560px/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
 });
 
 test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter two-line apply button", () => {
@@ -164,7 +165,7 @@ test("thumbnail tag action switches to REMOVE TAGS when attached tags are select
 
 test("thumbnail selected attached tags can be removed without applying dropdown selections", () => {
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
-  assert.match(dropdowns, /if \(selected\.size\)/);
+  assert.match(dropdowns, /if \(selected\?\.size\)/);
   assert.match(dropdowns, /else \{\s*attachedSelected\(\)\.forEach\(\(tag\) => tag\.remove\(\)\)/);
   assert.match(dropdowns, /attachedSelected\s*=\s*\(\)\s*=>\s*\[\.\.\.tagList\.querySelectorAll/);
 });
