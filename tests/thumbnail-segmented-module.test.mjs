@@ -157,7 +157,7 @@ test("thumbnail spectrum matrix menu opens above its trigger", () => {
 test("thumbnail tag action switches to REMOVE TAGS when attached tags are selected and the matrix is empty", () => {
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
   assert.match(dropdowns, /data-thumbnail-tag-remove/);
-  assert.match(dropdowns, /REMOVE/);
+  assert.match(dropdowns, /removeMode \\? "REMOVE"/);
   assert.match(dropdowns, /attachedSelected/);
   assert.match(dropdowns, /selected\.clear\(\)/);
   assert.match(dropdowns, /tag\.remove\(\)/);
