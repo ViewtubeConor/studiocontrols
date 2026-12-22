@@ -31,3 +31,10 @@ test("thumbnail module uses the shared collapsing module and disclosure motion",
   assert.match(css, /\.sc-thumbnail-module\s*\{[^}]*width:100%/s);
   assert.match(css, /\.sc-thumbnail-module-preview\s*\{[^}]*overflow:hidden/s);
 });
+
+test("thumbnail module follows the multi-section module's 220ms disclosure timing", () => {
+  assert.match(css, /\.sc-thumbnail-module\s*\{[^}]*transition:grid-template-rows 220ms ease/s);
+  assert.match(css, /\.sc-thumbnail-module\[open\]\s*\{[^}]*grid-template-rows:var\(--sc-rail-size\) 1fr/s);
+  assert.match(css, /\.sc-thumbnail-module\s*>\s*\.sc-module-body\s*\{[^}]*visibility:hidden[^}]*transition:padding-block 220ms ease,visibility 0s 220ms/s);
+  assert.match(css, /\.sc-thumbnail-module\[open\]\s*>\s*\.sc-module-body\s*\{[^}]*visibility:visible/s);
+});
