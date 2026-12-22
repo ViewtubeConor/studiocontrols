@@ -120,7 +120,7 @@ function toggleSegmentedOption(button) {
   const value = button.dataset.segmentOption;
   if (group.dataset.segmentMode === "single") {
     group.dataset.selectedValues = value;
-  } else {
+  } else if (group.dataset.segmentMode === "multi") {
     const selected = new Set((group.dataset.selectedValues || "").split(",").filter(Boolean));
     if (selected.has(value)) selected.delete(value);
     else selected.add(value);
