@@ -863,3 +863,8 @@
   gap:8px;
   margin-top:0;
 }
+
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
+  overflow:visible;
+  padding:0;
+}
