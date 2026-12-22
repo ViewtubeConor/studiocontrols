@@ -2558,6 +2558,5 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-textarea-field.vt-studio-floating-field > .vt-studio-floating-field-label { top:18px; transform:none; }
 .sc-textarea-field.vt-studio-floating-field > .sc-textarea:focus + .vt-studio-floating-field-label,.sc-textarea-field.vt-studio-floating-field > .sc-textarea:not(:placeholder-shown) + .vt-studio-floating-field-label { top:0; left:10px; padding:2.25px 4.5px; border-radius:3px; background:var(--sc-primary); color:#000; font-size:18px; -webkit-text-stroke:.5px currentColor; transform:translateY(calc(-40% * 1.2)); }
 .sc-textarea-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label { top:-9px; left:12px; }
-.sc-textarea-field.vt-studio-fixed-label-field:focus-within > .sc-textarea { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; }
 :root { --sc-textarea-min-height:92px; }
 @media(max-width:700px) { .sc-textarea-variants { grid-template-columns:minmax(0,1fr); } }
