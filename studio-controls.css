@@ -2391,10 +2391,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   outline:none;
   box-shadow:none;
   overflow:hidden;
-  background:var(--sc-field-rest);
+  background:var(--sc-primary);
 }
-.sc-slider-control:focus-within .sc-slider-track,
-.sc-slider-control[data-vt-interaction-focus="true"] .sc-slider-track { background:var(--sc-field-focus); }
 
 .sc-slider-range {
   appearance:none;
@@ -2410,7 +2408,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   border:0;
   border-radius:var(--sc-slider-radius);
   outline:0;
-  background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-secondary) var(--sc-slider-pct) 100%);
+  background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-primary) var(--sc-slider-pct) 100%);
   box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border);
   cursor:pointer;
   touch-action:pan-y;
