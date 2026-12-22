@@ -115,6 +115,18 @@ const StudioTopSplitModule = (split) => {
 
 
 
+const StudioTopSplitInputModule = (split, id) => {
+  const header = inputField(id, "simple", split).replace(
+    'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
+    'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input"'
+  );
+  return `
+    <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-vt-studio-top-split-input-module="true" data-size="standard" data-tone="default">
+      ${header}
+      <div class="sc-module-body">STUDIO UI</div>
+    </section>`;
+};
+
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -150,6 +162,7 @@ const designs = [
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
