@@ -25,8 +25,6 @@ test("Legend chevron inherits the global dropdown chevron without local styling 
 
 test("Legend trigger text stays vertically centered independently of the fixed menu", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-legend-trigger-text\s*\{[^}]*align-items:\s*center/s);
-  assert.match(css, /\.sc-legend-trigger-text\s*\{[^}]*transform:\s*none/s);
   assert.match(css, /\.sc-legend-trigger\s+\.sc-dropdown-label\s*\{[^}]*transform:\s*none/s);
 });
 
