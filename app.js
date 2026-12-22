@@ -35,36 +35,20 @@ const inputField = (id, variant, split) => {
   const left = split === "left" || split === "double" ? rail("search", "start") : "";
   const right = split === "right" || split === "double" ? rail("scan-search", "end") : "";
   const input = `<input id="${id}" class="sc-input" data-variant="${variant}" data-vt-studio-control="true" data-size="standard" aria-label="STUDIO UI" placeholder=" " value="${variant === "simple" ? "STUDIO UI" : ""}">`;
-  const content = variant === "floating-label"
-    ? `<span class="sc-floating-field vt-studio-floating-field sc-split-field sc-input-face" data-vt-studio-field="floating-input" data-vt-studio-field-variant="floating-label" data-vt-floating-variant="a" data-size="standard">${input}<span class="vt-studio-floating-field-label sc-floating-label" aria-hidden="true">STUDIO UI</span></span>`
-    : variant === "fixed-label"
-      ? `<span class="sc-fixed-label-field vt-studio-fixed-label-field sc-split-field sc-input-face" data-vt-studio-field="fixed-label-input" data-vt-studio-field-variant="fixed-label" data-size="standard">${input}<span class="vt-studio-fixed-field-label sc-fixed-label" aria-hidden="true">STUDIO UI</span></span>`
-      : `<span class="sc-split-field sc-input-face">${input}</span>`;
+  const content = `<span class="sc-split-field sc-input-face">${input}</span>`;
   return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" data-input-split="${split}">${left}${content}${right}</label>`;
 };
 
 const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
-    <div class="sc-family-versions">SIMPLE · FLOATING LABEL · FIXED LABEL / NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT</div>
+    <div class="sc-family-versions">NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT</div>
     <div class="sc-input-variants">
       ${SPLITS.map((split) => `<div class="sc-input-row">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
-    </div>
-    <div class="sc-input-variants">
-      ${["floating-label", "fixed-label"].map((variant) => `<div class="sc-input-row">${inputField(`${id}-${variant}`, variant, "none")}</div>`).join("")}
     </div>
   </div>`;
 
 
-const StudioTextArea = (id) => {
-  const area = (variant) => {
-    const fieldId = `${id}-${variant}`;
-    const textarea = `<textarea id="${fieldId}" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${variant === "simple" ? "TYPE HERE" : " "}" aria-label="STUDIO UI"></textarea>`;
-    if (variant === "floating-label") return `<div class="sc-textarea-field sc-floating-field vt-studio-floating-field is-textarea" data-vt-studio-field="floating-textarea" data-vt-studio-field-variant="floating-label" data-size="standard" data-vt-floating-variant="a">${textarea}<label class="vt-studio-floating-field-label sc-floating-label" for="${fieldId}">STUDIO UI</label></div>`;
-    if (variant === "fixed-label") return `<div class="sc-textarea-field sc-fixed-label-field vt-studio-fixed-label-field is-textarea" data-vt-studio-field="fixed-label-textarea" data-vt-studio-field-variant="fixed-label" data-size="standard">${textarea}<label class="vt-studio-fixed-field-label sc-fixed-label" for="${fieldId}">STUDIO UI</label></div>`;
-    return textarea;
-  };
-  return `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE · FLOATING LABEL · FIXED LABEL</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><span class="sc-control-label">SIMPLE</span>${area("simple")}</div><div class="sc-textarea-specimen"><span class="sc-control-label">FLOATING LABEL</span>${area("floating-label")}</div><div class="sc-textarea-specimen"><span class="sc-control-label">FIXED LABEL</span>${area("fixed-label")}</div></div></div>`;
-};
+const StudioTextArea = (id) => `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><textarea id="${id}-simple" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea></div></div></div>`;
 
 
 const StudioDropdown = (split, id) => {
@@ -256,7 +240,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
         ${header}
-        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox is-color-swap sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
+        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
           <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
         </button>
       </summary>
@@ -320,8 +304,8 @@ const StudioContainer = () => `
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
-  ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
-  ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
+  ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
   ["StudioContainer", "Container", () => StudioContainer(), "EMPTY MODULE SURFACE · TEXT BOX GEOMETRY"],
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],

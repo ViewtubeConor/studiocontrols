@@ -36,14 +36,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input { display:block; box-sizing:border-box; width:100%; min-width:0; height:var(--sc-height); min-height:var(--sc-height); max-height:var(--sc-height); padding:0 0 0 calc(var(--sc-stroke)*2); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-size:var(--sc-font-size); font-weight:var(--sc-weight); line-height:1; text-transform:uppercase; letter-spacing:0; -webkit-text-stroke:var(--sc-text-stroke) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
 .sc-input::placeholder { color:var(--sc-primary); opacity:1; }
 .sc-input:focus,.sc-input:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000; box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); transition:outline-color var(--sc-focus-fade) ease-out,outline-width var(--sc-focus-fade) ease-out,color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out; }
-.sc-floating,.sc-fixed { position:relative; display:block; width:100%; min-width:0; isolation:isolate; }
-.sc-floating .sc-input { padding-right:0; }
-.sc-floating-label { position:absolute; z-index:1; left:calc(var(--sc-stroke)*3); top:50%; max-width:calc(100% - 28px); overflow:hidden; color:var(--sc-primary); font-size:calc(var(--sc-font-size)*var(--sc-floating-label-scale)); font-weight:1000; line-height:1; letter-spacing:0; text-transform:uppercase; white-space:nowrap; text-overflow:clip; transform:translateY(-50%); pointer-events:none; }
-.sc-floating .sc-input:focus + .sc-floating-label,.sc-floating .sc-input:not(:placeholder-shown) + .sc-floating-label { top:0; left:10px; padding:2px 4px; border-radius:3px; background:var(--sc-primary); color:#000; font-size:calc(var(--sc-font-size)*var(--sc-floating-label-scale)); -webkit-text-stroke:.5px currentColor; transform:translateY(-45%); }
-.sc-fixed .sc-input { padding-right:0; }
-.sc-fixed-label { position:absolute; z-index:2; top:-9px; left:12px; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:max-content; max-width:calc(100% - 24px); min-width:0; height:var(--sc-fixed-label-height,20px); min-height:var(--sc-fixed-label-height,20px); max-height:var(--sc-fixed-label-height,20px); padding:0 10px; margin:0; border:var(--sc-fixed-label-stroke,var(--sc-stroke)) solid #000; border-radius:var(--sc-radius); background:var(--sc-secondary); color:#000; font-size:var(--sc-fixed-label-font,14px); font-weight:1000; line-height:1; letter-spacing:0; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:clip; pointer-events:none; }
-:root[data-size="compact"] .sc-fixed { --sc-fixed-label-height:14px; --sc-fixed-label-font:9px; --sc-fixed-label-stroke:2px; }
-.sc-fixed:focus-within .sc-input { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; }
 .sc-dropdown { position:relative; width:100%; min-width:0; }
 .sc-dropdown-trigger { display:grid; align-items:stretch; grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); padding:0; font-size:var(--sc-font-size); font-weight:1000; line-height:1; text-transform:uppercase; letter-spacing:0; -webkit-text-stroke:var(--sc-text-stroke) currentColor; }
 .sc-dropdown-label { grid-row:1; grid-column:1/-1; z-index:0; display:flex; align-items:center; justify-content:center; min-width:0; padding:0 8px; overflow:hidden; white-space:nowrap; text-overflow:clip; pointer-events:none; }
@@ -188,26 +180,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell > .sc-rail { grid-row:1; height:100%; }
 .sc-input-shell > .sc-rail[data-rail="start"] { grid-column:1; }
 .sc-input-shell > .sc-rail[data-rail="end"] { grid-column:-2/-1; }
-.sc-input-shell > .sc-input,
-.sc-input-shell > .sc-floating,
-.sc-input-shell > .sc-fixed { grid-row:1; grid-column:1/-1; width:100%; height:100%; min-width:0; }
-.sc-input-shell[data-input-split="left"] > .sc-input,
-.sc-input-shell[data-input-split="left"] > .sc-floating,
-.sc-input-shell[data-input-split="left"] > .sc-fixed { grid-column:2; }
-.sc-input-shell[data-input-split="right"] > .sc-input,
-.sc-input-shell[data-input-split="right"] > .sc-floating,
-.sc-input-shell[data-input-split="right"] > .sc-fixed { grid-column:1; }
-.sc-input-shell[data-input-split="double"] > .sc-input,
-.sc-input-shell[data-input-split="double"] > .sc-floating,
-.sc-input-shell[data-input-split="double"] > .sc-fixed { grid-column:2; }
+.sc-input-shell > .sc-input { grid-row:1; grid-column:1/-1; width:100%; height:100%; min-width:0; }
+.sc-input-shell[data-input-split="left"] > .sc-input { grid-column:2; }
+.sc-input-shell[data-input-split="right"] > .sc-input { grid-column:1; }
+.sc-input-shell[data-input-split="double"] > .sc-input { grid-column:2; }
 .sc-input-shell .sc-input { height:100%; min-height:0; max-height:none; border:0; border-radius:calc(var(--sc-radius) - var(--sc-stroke)); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
-.sc-input-shell .sc-floating-label { top:50%; transform:translateY(-50%); }
-.sc-input-shell .sc-floating .sc-input:focus + .sc-floating-label,
-.sc-input-shell .sc-floating .sc-input:not(:placeholder-shown) + .sc-floating-label {
-  top:-2px;
-  transform:translateY(-55%);
-}
-.sc-input-shell .sc-fixed-label { top:-10px; }
 .sc-family-versions {
   margin:0 0 10px;
   padding:0;
@@ -439,10 +416,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   -webkit-text-stroke-color:#000;
   box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
 }
-.sc-input-shell .sc-floating,
-.sc-input-shell .sc-fixed { position:relative; display:block; width:100%; height:100%; min-width:0; }
-.sc-input-shell .sc-floating-label,
-.sc-input-shell .sc-fixed-label { z-index:2; }
 
 /* Module headers inherit the same split face, rails, and title alignment.
    The module frame owns the perimeter; the body owns the single open divider. */
@@ -595,9 +568,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell.sc-split-control[data-split="left"] > .sc-input-face,
 .sc-input-shell.sc-split-control[data-split="double"] > .sc-input-face { grid-column:2; }
 .sc-input-shell.sc-split-control[data-split="right"] > .sc-input-face { grid-column:1; }
-.sc-input-shell.sc-split-control > .sc-input-face > .sc-input,
-.sc-input-shell.sc-split-control > .sc-input-face > .sc-floating,
-.sc-input-shell.sc-split-control > .sc-input-face > .sc-fixed {
+.sc-input-shell.sc-split-control > .sc-input-face > .sc-input {
   display:block; width:100%; height:100%; min-width:0; min-height:0; max-height:none;
 }
 .sc-input-shell.sc-split-control .sc-input {
@@ -612,8 +583,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(-1 * var(--sc-stroke));
   background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000;
 }
-.sc-input-shell.sc-split-control .sc-floating-label { left:10px; text-align:left; }
-.sc-input-shell.sc-split-control .sc-fixed-label { left:10px; }
 
 @keyframes sc-chevron-drop-rise {
   0% { translate:0 0; }
@@ -788,143 +757,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* ViewTube parity: canonical floating and permanent label field treatments.
-   Keep the field surface, label geometry and tier typography independently owned. */
-.sc-floating-field,
-.sc-fixed-label-field {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  isolation: isolate;
-}
-.sc-floating-field {
-  --sc-floating-label-size: var(--sc-font-size);
-  --sc-floating-label-risen-font-size: 18px;
-  --sc-floating-label-offset-ratio: 1.2;
-  --sc-focus: var(--sc-standard-focus);
-}
-.sc-floating-field[data-size="supreme"] { --sc-floating-label-size: var(--sc-supreme-font); --sc-focus: var(--sc-supreme-focus); }
-.sc-floating-field[data-size="standard"] { --sc-floating-label-size: var(--sc-standard-font); --sc-focus: var(--sc-standard-focus); }
-.sc-floating-field[data-size="compact"] { --sc-floating-label-size: var(--sc-compact-font); --sc-focus: var(--sc-compact-focus); }
-.sc-floating-field[data-size="mini"] { --sc-floating-label-size: var(--sc-mini-font); --sc-focus: var(--sc-mini-focus); }
-.sc-floating-field[data-size="micro"] { --sc-floating-label-size: var(--sc-micro-font); --sc-focus: var(--sc-micro-focus); }
-.sc-floating-field > .sc-input,
-.sc-fixed-label-field > .sc-input { display:block; width:100%; }
-.sc-floating-field.vt-studio-floating-field > .vt-studio-floating-field-label {
-  position:absolute;
-  z-index:1;
-  left:14px;
-  top:50%;
-  box-sizing:border-box;
-  max-width:calc(100% - 28px);
-  padding:0;
-  overflow:hidden;
-  color:var(--sc-primary);
-  font-family:var(--sc-font);
-  font-size:var(--sc-floating-label-size);
-  font-weight:1000;
-  line-height:1;
-  letter-spacing:0;
-  text-transform:uppercase;
-  white-space:nowrap;
-  text-overflow:clip;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-  pointer-events:none;
-  transform:translateY(-50%);
-  transform-origin:left center;
-  transition:
-    top var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    left var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    padding var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    background-color var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    color var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    font-size var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1),
-    transform var(--sc-focus-fade) cubic-bezier(.2,.8,.2,1);
-}
-.sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
-.sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
-  top:0;
-  left:10px;
-  padding:2.25px 4.5px;
-  border-radius:3px;
-  background:var(--sc-primary);
-  color:#000;
-  font-size:var(--sc-floating-label-risen-font-size) !important;
-  -webkit-text-stroke:.5px currentColor;
-  transform:translateY(calc(-40% * var(--sc-floating-label-offset-ratio, 1.2)));
-  transform-origin:left center;
-}
-.sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label { color:#000; }
-.sc-fixed-label-field {
-  --sc-fixed-label-height:20px;
-  --sc-fixed-label-font-size:14px;
-  --sc-fixed-label-stroke:3px;
-  --sc-radius:6px;
-}
-.sc-fixed-label-field[data-size="compact"] {
-  --sc-fixed-label-height:14px;
-  --sc-fixed-label-font-size:9px;
-  --sc-fixed-label-stroke:2px;
-  --sc-radius:4px;
-}
-.sc-fixed-label-field[data-size="mini"] {
-  --sc-fixed-label-height:12px;
-  --sc-fixed-label-font-size:8px;
-  --sc-fixed-label-stroke:1.5px;
-  --sc-radius:3px;
-}
-.sc-fixed-label-field[data-size="micro"] {
-  --sc-fixed-label-height:10px;
-  --sc-fixed-label-font-size:7px;
-  --sc-fixed-label-stroke:1px;
-  --sc-radius:2px;
-}
-.sc-fixed-label-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label {
-  position:absolute;
-  z-index:2;
-  top:-9px;
-  left:12px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  width:max-content;
-  max-width:calc(100% - 24px);
-  min-width:0;
-  height:var(--sc-fixed-label-height);
-  min-height:var(--sc-fixed-label-height);
-  max-height:var(--sc-fixed-label-height);
-  padding:0 10px;
-  margin:0;
-  border:var(--sc-fixed-label-stroke) solid #000;
-  border-radius:var(--sc-radius);
-  background:var(--sc-secondary);
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:var(--sc-fixed-label-font-size);
-  font-weight:1000;
-  line-height:1;
-  letter-spacing:0;
-  text-transform:uppercase;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:clip;
-  -webkit-text-stroke:0;
-  pointer-events:none;
-}
-.sc-fixed-label-field:focus-within > .sc-input {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:0;
-}
-
-
-/* Label chips intentionally overlap the top border. The input shell must not
-   clip them at its own stroke; preserve the shell's border and rounded geometry. */
-.sc-control.sc-input-shell {
-  overflow:visible;
-  z-index:2;
-}
 
 
 
@@ -1063,44 +895,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 /* Editable face is the center grid cell, not a full-width layer underneath
-   the rails. Its labels may intentionally rise above the top border. */
+   the rails. */
 .sc-input-shell.sc-split-control > .sc-input-face {
   position:relative;
   z-index:3;
   min-width:0;
   overflow:visible;
-}
-.sc-input-shell.sc-split-control .sc-floating-field,
-.sc-input-shell.sc-split-control .sc-fixed-label-field {
-  position:relative;
-  width:100%;
-  height:100%;
-  min-width:0;
-  overflow:visible;
-}
-.sc-input-shell.sc-split-control .sc-floating-field > .sc-input,
-.sc-input-shell.sc-split-control .sc-fixed-label-field > .sc-input {
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:100%;
-}
-.sc-input-shell.sc-split-control .vt-studio-floating-field-label,
-.sc-input-shell.sc-split-control .vt-studio-fixed-field-label {
-  z-index:5;
-}
-.sc-input-shell.sc-split-control .sc-floating-field > .vt-studio-floating-field-label {
-  left:10px;
-}
-.sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
-.sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
-  top:0;
-  left:10px;
-  transform:translateY(-65%);
-}
-.sc-input-shell.sc-split-control .sc-fixed-label-field > .vt-studio-fixed-field-label {
-  top:-10px;
-  left:10px;
 }
 .sc-input-shell.sc-split-control .sc-input {
   text-align:left;
@@ -1268,7 +1068,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-button,
   .sc-dropdown-trigger,
   .sc-input-shell,
-  .sc-textarea-field,
   .sc-word-control,
   .sc-bar-toggle,
   .sc-double-side-toggle,
@@ -2051,67 +1850,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* ViewTube floating-label parity — the label's lower edge meets the primary
-   inset field stroke. The 1px overlap closes sub-pixel seams; square lower
-   corners let the label merge into the inset stroke instead of floating above it.
-   Keep the same geometry at every global tier and above split rails. */
-:root {
-  --sc-floating-label-rise-duration: 420ms;
-  --sc-floating-label-rise-ease: cubic-bezier(.45, 0, .2, 1);
-  --sc-floating-label-risen-height: 26px;
-  --sc-floating-label-seam-overlap: 1px;
-}
-.sc-floating-field {
-  --sc-floating-label-stroke: var(--sc-stroke);
-}
-.sc-floating-field[data-size="supreme"],
-.sc-floating-field[data-size="standard"],
-.sc-floating-field[data-size="compact"],
-.sc-floating-field[data-size="mini"],
-.sc-floating-field[data-size="micro"] {
-  --sc-floating-label-stroke: var(--sc-stroke);
-}
-html body .sc-floating-field > .vt-studio-floating-field-label {
-  z-index: 5;
-  box-sizing: border-box;
-  letter-spacing: 0 !important;
-  transition:
-    top var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    left var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    transform var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    font-size var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    padding var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    border-radius var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    -webkit-text-stroke-width var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
-    background-color 240ms ease,
-    color 240ms ease,
-    outline-color 240ms ease;
-  will-change: top, transform, font-size;
-}
-html body .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
-html body .sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label,
-html body .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
-  top: calc(var(--sc-floating-label-stroke) + var(--sc-floating-label-seam-overlap) - var(--sc-floating-label-risen-height)) !important;
-  left: 10px;
-  box-sizing: border-box;
-  padding: 4px 7px;
-  line-height: 18px !important;
-  border-radius: 4.5px 4.5px 0 0 !important;
-  background: var(--sc-primary);
-  color: #000;
-  font-size: var(--sc-floating-label-risen-font-size) !important;
-  -webkit-text-stroke: .5px currentColor;
-  transform: none !important;
-}
-html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
-html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label,
-html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
-  top: calc(var(--sc-floating-label-stroke) + var(--sc-floating-label-seam-overlap) - var(--sc-floating-label-risen-height)) !important;
-  left: 10px;
-  border-radius: 4.5px 4.5px 0 0 !important;
-  transform: none !important;
-}
-
 /* ViewTube parity: static inner sections inside collapsing split modules.
    The section bleeds through the body inset so its header rails meet the
    containing module's inner side strokes, matching StudioInterModule. */
@@ -2559,15 +2297,11 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-textarea-family { display:block; width:100%; min-width:0; }
 .sc-textarea-variants { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; min-width:0; }
 .sc-textarea-specimen { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; }
-.sc-textarea-field { position:relative; display:block; width:100%; min-width:0; isolation:isolate; }
 .sc-textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--sc-textarea-min-height); height:var(--sc-textarea-min-height); margin:0; padding:12px 10px; overflow:auto; resize:vertical; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-family:var(--sc-font); font-size:var(--sc-textarea-standard-font-size,18px); font-weight:var(--sc-weight); line-height:var(--sc-textarea-standard-line-height,1.25); letter-spacing:0; text-transform:uppercase; -webkit-text-stroke:var(--sc-textarea-standard-text-stroke,.5px) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
 :root[data-size="compact"] .sc-textarea { font-size:var(--sc-textarea-compact-font-size,14px); line-height:var(--sc-textarea-compact-line-height,1.3); -webkit-text-stroke:var(--sc-textarea-compact-text-stroke,.35px) var(--sc-primary); }
 :root { --sc-textarea-standard-font-size:18px; --sc-textarea-standard-line-height:1.25; --sc-textarea-standard-text-stroke:.5px; --sc-textarea-compact-font-size:14px; --sc-textarea-compact-line-height:1.3; --sc-textarea-compact-text-stroke:.35px; }
 .sc-textarea::placeholder { color:var(--sc-primary); opacity:1; }
 .sc-textarea:focus,.sc-textarea:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000; box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out; }
-.sc-textarea-field.vt-studio-floating-field > .vt-studio-floating-field-label { top:18px; transform:none; }
-.sc-textarea-field.vt-studio-floating-field > .sc-textarea:focus + .vt-studio-floating-field-label,.sc-textarea-field.vt-studio-floating-field > .sc-textarea:not(:placeholder-shown) + .vt-studio-floating-field-label { top:0; left:10px; padding:2.25px 4.5px; border-radius:3px; background:var(--sc-primary); color:#000; font-size:18px; -webkit-text-stroke:.5px currentColor; transform:translateY(calc(-40% * 1.2)); }
-.sc-textarea-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label { top:-9px; left:12px; }
 :root { --sc-textarea-min-height:92px; }
 @media(max-width:700px) { .sc-textarea-variants { grid-template-columns:minmax(0,1fr); } }
 
@@ -2628,6 +2362,27 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 
 
 /* Thumbnail header end rail: X checkbox motion inside the canonical square split rail. */
+.sc-thumbnail-x-checkbox.sc-rail {
+  box-sizing:border-box;
+  width:var(--sc-split-icon-size,38px);
+  min-width:var(--sc-split-icon-size,38px);
+  max-width:var(--sc-split-icon-size,38px);
+  height:var(--sc-split-icon-size,38px);
+  min-height:var(--sc-split-icon-size,38px);
+  max-height:var(--sc-split-icon-size,38px);
+  aspect-ratio:1 / 1;
+  justify-self:center;
+  align-self:center;
+  border:0;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:#000;
+  overflow:hidden;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
 .sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark {
   width:96%;
   height:96%;
@@ -2655,4 +2410,28 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 }
 @media(prefers-reduced-motion:reduce) {
   .sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path { transition:none; }
+}
+
+
+/* Keep the thumbnail X checkbox as the 38×38 inner square in the 44px header.
+   This selector intentionally outranks the generic split-rail stretch geometry. */
+.sc-split-shell[data-split="double"] > button.sc-thumbnail-x-checkbox.sc-rail {
+  box-sizing:border-box;
+  flex:0 0 var(--sc-split-icon-size,38px);
+  width:var(--sc-split-icon-size,38px);
+  min-width:var(--sc-split-icon-size,38px);
+  max-width:var(--sc-split-icon-size,38px);
+  height:var(--sc-split-icon-size,38px);
+  min-height:var(--sc-split-icon-size,38px);
+  max-height:var(--sc-split-icon-size,38px);
+  aspect-ratio:1 / 1;
+  justify-self:center;
+  align-self:center;
+  padding:0;
+}
+.sc-split-shell[data-split="double"] > button.sc-thumbnail-x-checkbox.sc-rail[aria-checked="true"] {
+  background:var(--sc-primary);
+}
+.sc-split-shell[data-split="double"] > button.sc-thumbnail-x-checkbox.sc-rail[aria-checked="false"] {
+  background:var(--sc-secondary);
 }

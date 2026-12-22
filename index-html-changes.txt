@@ -1,0 +1,3 @@
+In index.html add, after the tag-editor lines:
+  <link rel="stylesheet" href="./field-labels.css">
+  <script defer src="./field-labels.js"></script>

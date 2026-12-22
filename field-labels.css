@@ -1,0 +1,111 @@
+/* Field labels: the single owner of every fixed and floating label in Studio Controls.
+   One tag element, one placement attribute, one transition. Sizes come from the global tier
+   tokens (tokens.css); only the tag height needs its own per-tier value. */
+:root {
+  --sc-fl-height: 20px;
+  --sc-fl-inset: calc(var(--sc-radius) * 2);
+  --sc-fl-pad: calc(var(--sc-fl-height) * .5);
+  --sc-fl-font: calc(var(--sc-fl-height) * .7);
+  --sc-fl-ease: cubic-bezier(.2, .8, .2, 1);
+}
+:root[data-size="titanic"] { --sc-fl-height: 42px; }
+:root[data-size="macro"] { --sc-fl-height: 35px; }
+:root[data-size="supreme"] { --sc-fl-height: 28px; }
+:root[data-size="standard"] { --sc-fl-height: 20px; }
+:root[data-size="medium"] { --sc-fl-height: 17px; }
+:root[data-size="compact"] { --sc-fl-height: 14px; }
+:root[data-size="mini"] { --sc-fl-height: 12px; }
+:root[data-size="micro"] { --sc-fl-height: 10px; }
+
+/* Host: wraps one control. The tag is positioned against the control's own edges. */
+.sc-fl {
+  --sc-fl-rail-start: 0px;
+  --sc-fl-rail-end: 0px;
+  --sc-fl-start: calc(var(--sc-fl-inset) + var(--sc-fl-rail-start));
+  --sc-fl-end: calc(var(--sc-fl-inset) + var(--sc-fl-rail-end));
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  margin-block: calc(var(--sc-fl-height) / 2 + 4px);
+}
+.sc-fl[data-split="left"], .sc-fl[data-split="double"] { --sc-fl-rail-start: var(--sc-split-rail-track); }
+.sc-fl[data-split="right"], .sc-fl[data-split="double"] { --sc-fl-rail-end: var(--sc-split-rail-track); }
+
+/* Tag: a bordered chip straddling the control edge. Labels never clip because the host, not the control, positions them. */
+.sc-fl-tag {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - var(--sc-fl-start) - var(--sc-fl-end));
+  height: var(--sc-fl-height);
+  margin: 0;
+  padding: 0 var(--sc-fl-pad);
+  overflow: hidden;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-secondary);
+  color: #000;
+  font: var(--sc-weight) var(--sc-fl-font) / 1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: clip;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+
+/* Fixed placements: edge (top / bottom) and alignment (start / center / end). */
+.sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"] { top: 0; translate: 0 -50%; }
+.sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"] { bottom: 0; translate: 0 50%; }
+.sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement$="start"] { left: var(--sc-fl-start); }
+.sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement$="end"] { right: var(--sc-fl-end); }
+.sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement$="center"] {
+  left: var(--sc-fl-rail-start);
+  right: var(--sc-fl-rail-end);
+  margin-inline: auto;
+  max-width: calc(100% - var(--sc-fl-rail-start) - var(--sc-fl-rail-end) - var(--sc-fl-inset) * 2);
+}
+
+/* Floating: the same tag rests inside the field as plain text and rises into the top-start fixed placement. */
+.sc-fl[data-label-kind="floating"] { --sc-fl-rest-font: var(--sc-font-size); --sc-fl-rest-top: 50%; }
+.sc-fl[data-label-control="textarea"] {
+  --sc-fl-rest-font: var(--sc-textarea-standard-font-size, 18px);
+  --sc-fl-rest-top: calc(var(--sc-fl-height) / 2 + var(--sc-stroke) * 2);
+}
+:root[data-size="compact"] .sc-fl[data-label-control="textarea"] { --sc-fl-rest-font: var(--sc-textarea-compact-font-size, 14px); }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag {
+  top: var(--sc-fl-rest-top);
+  left: calc(var(--sc-fl-rail-start) + var(--sc-stroke) + var(--sc-fl-pad));
+  translate: 0 -50%;
+  padding: 0;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--sc-primary);
+  font-size: var(--sc-fl-rest-font);
+  transition:
+    top var(--sc-focus-fade) var(--sc-fl-ease),
+    left var(--sc-focus-fade) var(--sc-fl-ease),
+    padding var(--sc-focus-fade) var(--sc-fl-ease),
+    font-size var(--sc-focus-fade) var(--sc-fl-ease),
+    color var(--sc-focus-fade) var(--sc-fl-ease),
+    background-color var(--sc-focus-fade) var(--sc-fl-ease),
+    border-color var(--sc-focus-fade) var(--sc-fl-ease);
+}
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag,
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag {
+  top: 0;
+  left: var(--sc-fl-start);
+  padding: 0 var(--sc-fl-pad);
+  border-color: var(--sc-border);
+  background-color: var(--sc-secondary);
+  color: #000;
+  font-size: var(--sc-fl-font);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-fl[data-label-kind="floating"] > .sc-fl-tag { transition: none; }
+}

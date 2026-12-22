@@ -24,7 +24,6 @@
   --sc-number-active-color: #000;
   --sc-number-active-stroke: #000;
   --sc-focus-hold: 1500ms;
-  --sc-floating-label-scale: .8;
   --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
   --sc-field-focus: color-mix(in srgb, white 70%, var(--sc-primary) 30%);
   --sc-split-input-clearance: 4px;

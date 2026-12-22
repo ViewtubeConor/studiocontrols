@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const css = read("../field-labels.css");
+const js = read("../field-labels.js");
+const html = read("../index.html");
+
+test("field labels have one owner: the legacy label systems are gone from the shared files", () => {
+  const legacy = /floating|fixed-label|fixed-field-label|\.sc-fixed|textarea-field/i;
+  for (const file of ["../studio-controls.css", "../app.js", "../tokens.css"]) assert.doesNotMatch(read(file), legacy, file);
+});
+
+test("field-labels.css has no overrides: no !important, no html body, no data-size selectors on the tag", () => {
+  assert.doesNotMatch(css, /!important/);
+  assert.doesNotMatch(css, /html\s+body/);
+  assert.doesNotMatch(css, /\.sc-fl[^{]*\[data-size/);
+});
+
+test("every global tier defines the tag height; stroke, radius and colours come from global tokens", () => {
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.match(css, new RegExp(`:root\\[data-size="${tier}"\\]\\s*\\{\\s*--sc-fl-height:\\s*\\d+px`), tier);
+  }
+  const tag = css.match(/\.sc-fl-tag\s*\{([^}]+)\}/)[1];
+  for (const token of ["--sc-stroke", "--sc-radius", "--sc-secondary", "--sc-border", "--sc-font"]) assert.ok(tag.includes(token), token);
+});
+
+test("six fixed placements straddle the control edge", () => {
+  for (const placement of ["top-start", "top-center", "top-end", "bottom-start", "bottom-center", "bottom-end"]) assert.ok(js.includes(`"${placement}"`), placement);
+  assert.match(css, /\[data-placement\^="top"\]\s*\{\s*top:\s*0;\s*translate:\s*0 -50%/);
+  assert.match(css, /\[data-placement\^="bottom"\]\s*\{\s*bottom:\s*0;\s*translate:\s*0 50%/);
+});
+
+test("split rails are cleared by the start and end offsets", () => {
+  assert.match(css, /\[data-split="left"\][^{]*\{[^}]*--sc-fl-rail-start:\s*var\(--sc-split-rail-track\)/);
+  assert.match(css, /\[data-split="right"\][^{]*\{[^}]*--sc-fl-rail-end:\s*var\(--sc-split-rail-track\)/);
+});
+
+test("floating labels use one transition list on the global focus duration and the same tag", () => {
+  assert.equal((css.match(/transition:\s*\n/g) || []).length, 1);
+  assert.doesNotMatch(css, /@keyframes/);
+  const rule = css.match(/\.sc-fl\[data-label-kind="floating"\]\s*>\s*\.sc-fl-tag\s*\{[^}]*\}/)[0];
+  for (const property of ["top", "left", "padding", "font-size", "color", "background-color", "border-color"]) assert.ok(new RegExp(`${property} var\\(--sc-focus-fade\\)`).test(rule), property);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("fixed labels are static", () => {
+  const fixed = css.split("\n").filter((line) => line.includes('data-label-kind="fixed"')).join("\n");
+  assert.doesNotMatch(fixed, /transition/);
+});
+
+test("controls are reused from the library factories, not re-implemented", () => {
+  for (const factory of ["inputField(", "StudioSplitButton(", "StudioTextArea("]) assert.ok(js.includes(factory), factory);
+  assert.doesNotMatch(js, /sc-split-shell|sc-rail/);
+});
+
+test("accessible names: editable fields get a real label, buttons keep their own name", () => {
+  assert.ok(js.includes("tag.htmlFor = editable.id"));
+  assert.ok(js.includes('tag.setAttribute("aria-hidden", "true")'));
+});
+
+test("the section loads after app.js", () => {
+  assert.ok(html.includes("./field-labels.css"));
+  assert.ok(html.indexOf("./app.js") < html.indexOf("./field-labels.js"));
+});
