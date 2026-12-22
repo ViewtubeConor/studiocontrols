@@ -12,7 +12,7 @@ The repository currently documents the Direct Primitives phase and separately ca
 
 ## 2. Visual foundation
 
-Use the existing Studio Controls closable-badge styling as the visual baseline. Preserve the system's global geometry and five size tiers:
+Use the established Studio Controls closable-badge visual direction as the baseline: badges have no border by default. The repository audit did not find an existing closeable-badge component to reuse, so this is a styling rule to carry into the new component rather than a claim that the primitive already exists. Border visibility remains an optional setting for non-default treatments. Preserve the system's global geometry and five size tiers:
 
 - Supreme
 - Standard
@@ -47,7 +47,7 @@ The leading icon, status indicator, and close affordance are separate semantic e
 
 ## 5. Color and appearance settings
 
-Global palette pairings are the default authority. Expose optional custom overrides for:
+Global palette pairings are the default authority. The default badge has no border. Expose optional custom overrides for:
 
 - Background
 - Text
