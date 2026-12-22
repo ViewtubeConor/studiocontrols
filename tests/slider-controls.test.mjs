@@ -12,9 +12,10 @@ test("the unified StudioSlider family exposes split-left, split-right and double
   for (const label of ["Slider Split Left", "Slider Split Right", "Slider Double Split"]) {
     assert.ok(app.includes(label), "missing " + label);
   }
-  assert.ok(app.includes('data-layout="left"'));
-  assert.ok(app.includes('data-layout="right"'));
-  assert.ok(app.includes('data-layout="double"'));
+  assert.ok(app.includes('["Slider Split Left", "left"'));
+  assert.ok(app.includes('["Slider Split Right", "right"'));
+  assert.ok(app.includes('["Slider Double Split", "double"'));
+  assert.ok(app.includes("root.dataset.layout = layout"));
 });
 
 test("slider values clamp, step, format and remain synchronized with the native range input", () => {
