@@ -33,3 +33,31 @@ test("textarea labels use ViewTube field hooks and remain full-width", async () 
   assert.match(css, /\.sc-textarea-field/);
   assert.match(css, /width:\s*100%/);
 });
+
+test("text inputs and text areas remain separate primitives", async () => {
+  const app = await read("../app.js");
+  const inputFactory = app.slice(app.indexOf("const StudioTextInput ="), app.indexOf("const StudioTextArea ="));
+  assert.match(inputFactory, /class="sc-input"/);
+  assert.doesNotMatch(inputFactory, /<textarea/);
+  assert.match(app, /const StudioTextArea =/);
+  assert.match(app, /\["StudioTextInput", "Text input", \(_split, id\) => StudioTextInput\(id\)/);
+  assert.match(app, /\["StudioTextArea", "Text area", \(_split, id\) => StudioTextArea\(id\)/);
+});
+
+test("text areas use the same responsive typography tokens as text inputs", async () => {
+  const css = await read("../studio-controls.css");
+  const textareaRule = css.match(/\.sc-textarea\s*\{([^}]*)\}/)?.[1] || "";
+  assert.match(textareaRule, /font-size:\s*var\(--sc-font-size\)/);
+  assert.match(textareaRule, /font-weight:\s*var\(--sc-weight\)/);
+  assert.match(textareaRule, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
+  assert.doesNotMatch(css, /\.sc-textarea\[data-size=/);
+});
+
+test("text areas receive the shared stroke, glow and combined focus-mode treatment", async () => {
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf(':root[data-focus-mode] :is(');
+  const end = css.indexOf('/* The editable input face', start);
+  const focusContract = css.slice(start, end);
+  assert.match(focusContract, /\.sc-textarea-field/);
+  assert.match(css, /:root\[data-focus-mode\] \.sc-textarea:focus/);
+});
