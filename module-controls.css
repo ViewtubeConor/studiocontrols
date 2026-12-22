@@ -746,7 +746,7 @@
   box-sizing:border-box;
   height:var(--sc-rail-size);
   min-height:var(--sc-rail-size);
-  border-bottom:var(--sc-stroke) solid var(--sc-border);
+  border-bottom:0;
 }
 
 
@@ -816,7 +816,6 @@
 
 
 /* One separator below the segmented rail; the detail perimeter owns the edge. */
-.sc-thumbnail-module-segments .sc-segmented-row { border-bottom:0; }
 .sc-thumbnail-module-detail { border-top:var(--sc-stroke) solid var(--sc-border); }
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] { overflow:visible; }
 .sc-thumbnail-notes.sc-textarea {
