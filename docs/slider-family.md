@@ -8,7 +8,7 @@ The slider family is rebuilt against the final slider rules in `ViewtubeConor/Vi
 - Rail cells: exactly one global control height wide, secondary-color fill, black split divider.
 - Trailing value: exactly one global control height wide; secondary fill; black text; 72% of the global control font size; -0.055em tracking; 1000 weight and .8 line height. It does not inherit the old white-mixed counter-number color or text stroke.
 - Center inset: 18% of global control height on each side; field-rest fill and field-focus fill.
-- Track: a filled primary-to-white horizontal gradient, with the active percentage supplied by the slider value; rounded track and inset global black stroke.
+- Track: a filled primary-to-white horizontal gradient, with the active percentage supplied by the slider value; rounded track and inset 2px black stroke.
 - Handle: square white thumb, width and height both max(14px, 38% of global control height), with no border and no shadow. This intentionally replaces the old tall rounded primary-color thumb.
 - Native range input keeps keyboard, pointer, accessibility and change/commit behavior.
 
