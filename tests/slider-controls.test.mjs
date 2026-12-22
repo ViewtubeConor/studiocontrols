@@ -59,8 +59,8 @@ test("slider center keeps the Library X2 track thickness and shortens only its l
   assert.ok(css.includes("border-radius:var(--sc-slider-radius)"));
 });
 
-test("slider progress uses the secondary pair with a 50-percent white-mix remainder", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,white 50%,var(--sc-secondary) 50%) var(--sc-slider-pct) 100%)"));
+test("slider progress uses secondary fill over the global 100-percent primary center", () => {
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-primary) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
