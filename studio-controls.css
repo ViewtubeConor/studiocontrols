@@ -1774,9 +1774,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-segmented-examples {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr);
   gap:12px;
-  align-items:center;
+  align-items:stretch;
+  width:100%;
 }
 .sc-segmented-stage { width:100%; min-width:0; }
 .sc-segmented-specimen { min-width:0; }
