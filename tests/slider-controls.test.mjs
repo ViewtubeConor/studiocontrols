@@ -49,9 +49,9 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
   assert.ok(css.includes("overflow:hidden"));
   assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
   assert.ok(css.includes('.sc-slider-control[data-layout="left-reset"]'));
+  assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-readout'));
+  assert.ok(css.includes('border-right:var(--sc-stroke) solid var(--sc-border)'));
 });
 
 test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
@@ -81,7 +81,7 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
-test("slider center stays at the global 100-percent primary fill", () => {
+test("slider center field stays fully primary while the unfilled range uses a 50-percent secondary mix", () => {
   const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
   assert.ok(trackRule.includes("background:var(--sc-primary)"));
   assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
