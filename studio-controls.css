@@ -1886,19 +1886,3 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-
-
-/* The right chevron is a persistent dropdown affordance, not a split-right
-   option. Keep its shared end rail visible for None and Split Left variants. */
-.sc-dropdown-trigger[data-split="none"] > .sc-rail[data-rail="end"],
-.sc-dropdown-trigger[data-split="left"] > .sc-rail[data-rail="end"] {
-  display:grid;
-}
-
-/* Legend Multi-Select now uses the exact shared split-shell rail, so its
-   chevron inherits global tier dimensions, stroke and rail placement. */
-.sc-legend-trigger > .sc-rail[data-rail="end"] {
-  display:grid;
-  grid-row:1;
-  pointer-events:none;
-}
