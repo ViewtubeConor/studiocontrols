@@ -276,7 +276,13 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               </div>
             </section>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="tags" hidden>
-              <div class="sc-thumbnail-asset-tags">${thumbnailTagMarkup()}</div>
+              <div class="sc-thumbnail-asset-tags" data-thumbnail-asset-tags>${thumbnailTagMarkup()}</div>
+              <div class="sc-thumbnail-tag-actions" data-thumbnail-tag-actions>
+                <div class="sc-thumbnail-tag-matrix-wrap" data-thumbnail-tag-matrix></div>
+                <button class="sc-control sc-button sc-thumbnail-apply-tags" type="button" data-thumbnail-apply-tags disabled>
+                  <span>APPLY</span><span>TAGS</span>
+                </button>
+              </div>
             </section>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="notes" hidden>
               <textarea id="${id}-notes" class="sc-textarea sc-thumbnail-notes" data-thumbnail-notes rows="4" spellcheck="false" placeholder="ADD NOTES ABOUT THIS ASSET..." aria-label="Asset notes"></textarea>
