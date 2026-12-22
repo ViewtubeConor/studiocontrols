@@ -18,7 +18,7 @@ test("StudioTextBox is a separate read-only display primitive", async () => {
 });
 
 test("StudioTextBox follows ViewTube's read-only multiline display contract", async () => {
-  const css = await read("../studio-controls.css");
+  const css = await read("../text-box-controls.css");
   const rule = css.match(/\.sc-text-box\s*\{([^}]*)\}/)?.[1] || "";
   assert.match(rule, /display:\s*block/);
   assert.match(rule, /width:\s*100%/);
@@ -34,7 +34,7 @@ test("StudioTextBox follows ViewTube's read-only multiline display contract", as
 });
 
 test("StudioTextBox keeps its own black display glyphs and is not editable focus UI", async () => {
-  const css = await read("../studio-controls.css");
+  const css = await read("../text-box-controls.css");
   const app = await read("../app.js");
   assert.match(css, /\.sc-text-box\s*\{[^}]*color:\s*#000/s);
   assert.match(css, /\.sc-text-box\s*\{[^}]*-webkit-text-stroke:\s*var\(--sc-textbox-text-stroke\) #000/s);
