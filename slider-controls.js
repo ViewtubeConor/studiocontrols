@@ -28,6 +28,9 @@
     const root = document.createElement("div");
     root.className = "sc-slider-control";
     root.dataset.layout = layout;
+    root.dataset.vtStudioSplit = layout;
+    root.dataset.vtStudioSlider = layout === "double" ? "double-split" : layout;
+    root.dataset.vtStudioControl = "true";
     root.dataset.controlId = id;
     root.dataset.size = "standard";
     root.setAttribute("role", "group");
@@ -89,7 +92,7 @@
 
     const makeRail = side => {
       const rail = document.createElement("span");
-      rail.className = "sc-slider-rail sc-number-rail sc-word-rail sc-split-rail";
+      rail.className = "sc-word-rail sc-split-rail";
       rail.dataset.sliderRail = side;
       rail.dataset.rail = side;
       rail.dataset.size = "standard";
@@ -98,14 +101,14 @@
       const makeButton = (action, direction, labelText) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "sc-slider-step sc-side-action";
+        button.className = "sc-side-action";
         button.dataset.action = action;
         button.dataset.direction = direction;
         button.setAttribute("aria-label", labelText);
         button.title = labelText;
         button.disabled = Boolean(disabled) || (action === "increment" ? current >= max : current <= min);
         const path = direction === "up" ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6";
-        button.innerHTML = '<svg class="sc-slider-step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
 
         let holdDelay = null;
         let repeatTimer = null;
