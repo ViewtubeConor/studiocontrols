@@ -2492,7 +2492,6 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-inner-section > .sc-inner-section-head { display:grid; cursor:pointer; list-style:none; user-select:none; }
 .sc-inner-section > .sc-inner-section-head::-webkit-details-marker { display:none; }
 .sc-inner-section > .sc-inner-section-head::marker { content:""; }
-.sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }
 .sc-inner-section[open] > .sc-inner-section-body { display:flex; }
 .sc-inner-section-body { align-items:flex-start; padding:12px; }
 .sc-inner-section-content { width:100%; min-width:0; }
