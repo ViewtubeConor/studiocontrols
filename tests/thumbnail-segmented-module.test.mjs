@@ -187,6 +187,7 @@ test("thumbnail segmented separator is single and NOTES field keeps its right ed
 
 
 test("thumbnail APPLY / REMOVE actions use the canonical global two-line Studio button face", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
   assert.match(app, /class="sc-split-label sc-face"[^>]*data-text-format="two-line"/);
   assert.match(app, /data-thumbnail-apply-tags[^>]*>[\\s\\S]*?class="sc-split-label sc-face"[^>]*data-text-format="two-line"/);
   assert.match(app, /<span class="sc-text-title">APPLY<\\/span><span class="sc-text-subtitle">TAGS<\\/span>/);
