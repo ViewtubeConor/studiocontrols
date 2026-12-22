@@ -213,7 +213,7 @@
               const markup = ST.createStudioSpectrumTag({
                 label,
                 interactive: true,
-                selected: true,
+                selected: false,
                 className: "sc-thumbnail-spectrum-tag",
                 ariaLabel: `Toggle ${label} tag`,
               }).replace("<button ", `<button data-thumbnail-tag="${label}" `);
@@ -222,8 +222,8 @@
               tag = template.content.firstElementChild;
               tagList.append(tag);
             }
-            tag.setAttribute("aria-pressed", "true");
-            tag.classList.add("is-selected");
+            tag.setAttribute("aria-pressed", "false");
+            tag.classList.remove("is-selected");
           });
           const ordered = [...tagList.querySelectorAll("[data-thumbnail-tag]")]
             .sort((a, b) => a.dataset.thumbnailTag.localeCompare(b.dataset.thumbnailTag));
