@@ -12,8 +12,8 @@
   letter-spacing:0;
   text-transform:none;
 }
-.sc-module-body-title,
-.sc-inner-section-content > strong {
+.sc-module-body-content > .sc-module-body-title,
+.sc-inner-section-content > .sc-module-body-title {
   display:block;
   margin:0 0 5px;
   color:#000;
@@ -24,8 +24,9 @@
   letter-spacing:.02em;
   text-transform:uppercase;
 }
-.sc-module-body-subtitle,
-.sc-inner-section-content p {
+.sc-module-body-content > .sc-module-body-subtitle,
+.sc-ms-panel-inner .sc-module-body-content > .sc-module-body-subtitle,
+.sc-inner-section-content > .sc-module-body-subtitle {
   display:block;
   margin:0;
   color:#333;
@@ -39,7 +40,7 @@
 }
 .sc-module-body-content { width:100%; }
 .sc-ms-panel-inner .sc-module-body-content { padding:0; }
-.sc-ms-panel-inner .sc-module-body-subtitle { white-space:normal; }
+.sc-ms-panel-inner .sc-module-body-content > .sc-module-body-subtitle { white-space:normal; }
 .sc-panel-content,
 .sc-panel-content .sc-text-box { font-family:var(--sc-font); }
 
