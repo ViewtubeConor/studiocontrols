@@ -1379,10 +1379,16 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   display:flex; align-items:center; justify-content:center; gap:4px;
   min-width:0; max-width:100%; overflow:hidden; text-align:center; white-space:nowrap;
 }
+/* Keep the trigger face centered in its own fixed-height control. The
+   floating LEGEND label is absolutely positioned and must not shift this text. */
 .sc-legend-trigger .sc-dropdown-label {
+  align-self:stretch;
+  display:flex;
   align-items:center;
   justify-content:center;
-  transform:none;
+  height:100%;
+  line-height:1;
+  transform:none!important;
 }
 .sc-legend-trigger-text [data-legend-label] { min-width:0; overflow:hidden; text-overflow:clip; white-space:nowrap; }
 .sc-legend-count-badge {
@@ -1391,7 +1397,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:calc(var(--sc-height)*.5); height:calc(var(--sc-height)*.5); min-width:calc(var(--sc-height)*.5);
   aspect-ratio:1; padding:0; transform:translateY(-50%);
   border:var(--sc-stroke) solid #000; border-radius:var(--sc-radius);
-  background:#000; color:#fff;
+  background:#000; color:#fff; -webkit-text-fill-color:#fff; -webkit-text-stroke:0 #fff;
   font-size:calc(var(--sc-height)*.32); font-weight:var(--sc-weight);
   line-height:var(--sc-line); letter-spacing:var(--sc-tracking);
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
