@@ -24,8 +24,8 @@ test("every collapsing split-module specimen contains the ViewTube-style inner s
 test("inner sections use the shared tier geometry and ViewTube intermodule rail treatment", () => {
   const section = css.match(/\.sc-inner-section\s*\{([^}]+)\}/);
   assert.ok(section, "inner section shell rule exists");
-  assert.match(section[1], /width:calc\(100% \+ var\(--sc-module-body-inset\) \+ var\(--sc-module-body-inset\)\)/);
-  assert.match(section[1], /margin-inline:calc\(0px - var\(--sc-module-body-inset\)\)/);
+  assert.match(section[1], /width:calc\(100% \+ \(var\(--sc-module-body-inset\) \+ 4px\) \+ \(var\(--sc-module-body-inset\) \+ 4px\)\)/);
+  assert.match(section[1], /margin-inline:calc\(0px - \(var\(--sc-module-body-inset\) \+ 4px\)\)/);
   assert.match(section[1], /border:0/);
   assert.doesNotMatch(section[1], /border-(left|right)/);
   assert.match(section[1], /display:flex/);
@@ -45,5 +45,9 @@ test("inner sections use the shared tier geometry and ViewTube intermodule rail 
 test("inner sections bleed to the collapsing module's inner edges without nesting another accordion", () => {
   assert.match(css, /\.sc-collapsing\s*>\s*\.sc-module-body\s*>\s*\.sc-inner-section/);
   assert.match(css, /\.sc-inner-section-body\s*\{[^}]*padding:8px 0/s);
-  assert.doesNotMatch(app, /sc-inner-section[^\x60]*<details/);
+  assert.match(app, /<details class="sc-inner-section"[^>]*open>/);
+  assert.match(app, /<summary class="sc-inner-section-head">/);
+  assert.match(app, /MODULE CONTENT/);
+  assert.match(app, /INNER SECTION CONTENT/);
+  assert.match(css, /\.sc-inner-section:not\(\[open\]\)\s*\{[^}]*margin-bottom:calc\(-1 \* \(var\(--sc-module-body-inset\) \+ 4px\)\)/s);
 });
