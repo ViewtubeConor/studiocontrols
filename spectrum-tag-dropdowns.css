@@ -1,0 +1,108 @@
+/* Spectrum tag dropdowns (designs 1, 3, 4). Geometry comes from the global size-tier tokens
+   (--sc-height, --sc-stroke, --sc-radius, --sc-font-size, --sc-text-stroke). Tags keep the
+   StudioSpectrumTag 16 / 20px exception and are never stretched to the tier height. */
+.sc-tagdd-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.sc-tagdd-specimen { min-width: 0; }
+.sc-tagdd-specimen-label { margin-bottom: 4px; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+
+.sc-tagdd {
+  --tagdd-check: calc(var(--sc-height) * .62);
+  --tagdd-check-stroke: max(1.5px, calc(var(--sc-stroke) * .75));
+  --tagdd-chevron: calc(var(--sc-height) * .64);
+  --tagdd-count: calc(var(--sc-height) * .68);
+  position: relative;
+  margin-top: calc(var(--sc-height) * .27);
+  color: #000;
+  font-family: var(--sc-font);
+  text-transform: uppercase;
+}
+.sc-tagdd-label {
+  position: absolute; z-index: 2; top: calc(var(--sc-height) * -.2); left: 12px;
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: calc(var(--sc-height) * .4545); padding: 0 10px;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
+  background: var(--sc-secondary); color: #000;
+  font-size: calc(var(--sc-height) * .318); font-weight: 1000; line-height: 1; letter-spacing: .055em;
+}
+.sc-tagdd-trigger {
+  position: relative; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box;
+  width: 100%; height: var(--sc-height); margin: 0; padding: 0 8px 0 12px;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
+  background: var(--sc-primary); color: #000; cursor: pointer;
+  font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); letter-spacing: -.02em; text-transform: uppercase;
+}
+.sc-tagdd-trigger:focus-visible,
+.sc-tagdd-row:focus-visible,
+.sc-tagdd-clear:focus-visible {
+  outline: calc(var(--sc-stroke) * .65) solid var(--sc-secondary); outline-offset: 0;
+}
+.sc-tagdd-text {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; white-space: nowrap;
+  padding-inline: calc(var(--tagdd-chevron) + 12px); pointer-events: none;
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+}
+.sc-tagdd-count {
+  position: relative; z-index: 1; display: inline-grid; place-items: center; box-sizing: border-box;
+  width: var(--tagdd-count); height: var(--tagdd-count); margin-right: 6px;
+  border-radius: max(2px, calc(var(--tagdd-count) * .18)); background: #000; color: #fff;
+  font-size: calc(var(--tagdd-count) * .62); font-weight: 1000; line-height: 1; letter-spacing: 0;
+}
+.sc-tagdd-count[hidden] { display: none; }
+.sc-tagdd-chevron { position: relative; z-index: 1; flex: 0 0 var(--tagdd-chevron); width: var(--tagdd-chevron); height: var(--tagdd-chevron); transition: transform 160ms cubic-bezier(.2, .75, .2, 1); }
+.sc-tagdd-chevron svg { display: block; width: 100%; height: 100%; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tagdd-trigger[aria-expanded="true"] .sc-tagdd-chevron { transform: rotate(180deg); }
+
+.sc-tagdd-menu {
+  box-sizing: border-box; max-height: 320px; margin-top: calc(var(--sc-height) * .18); padding: 4px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius) var(--sc-radius) 0 0;
+  background: var(--sc-primary);
+}
+.sc-tagdd-menu[hidden] { display: none; }
+
+/* Shared tag-coloured row + checkbox (the checkbox reuses the tag's tint, border and saturated state). */
+.sc-tagdd-row {
+  --tagdd-c: var(--vt-spectrum-tag-color, #888);
+  --tagdd-fill: color-mix(in srgb, var(--tagdd-c) 35%, white);
+  --tagdd-border: color-mix(in srgb, var(--tagdd-c) 50%, var(--tagdd-fill));
+  display: grid; align-items: center; box-sizing: border-box; width: 100%; height: var(--sc-height); margin: 0 0 3px; padding: 0 8px;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
+  background: #fff; color: #000; cursor: pointer; text-align: center;
+  font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); letter-spacing: 0; text-transform: uppercase;
+  -webkit-text-stroke: .2px currentColor;
+}
+.sc-tagdd-check {
+  display: grid; place-items: center; box-sizing: border-box; width: var(--tagdd-check); height: var(--tagdd-check);
+  border: var(--tagdd-check-stroke) solid var(--tagdd-border); border-radius: max(2px, calc(var(--tagdd-check) * .18));
+  background: var(--tagdd-fill);
+}
+.sc-tagdd-check svg { width: 68%; height: 68%; fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: round; opacity: 0; }
+.sc-tagdd-row.is-on .sc-tagdd-check { background: var(--tagdd-c); border-color: color-mix(in srgb, #000 50%, var(--tagdd-c)); }
+.sc-tagdd-row.is-on .sc-tagdd-check svg { opacity: 1; }
+.sc-tagdd-clear {
+  display: block; box-sizing: border-box; width: 100%; height: var(--sc-height); margin: 0; padding: 0 10px;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
+  background: #fff; color: #000; cursor: pointer;
+  font: var(--sc-weight) calc(var(--sc-font-size) * .62)/1 var(--sc-font); letter-spacing: 0; text-transform: uppercase;
+}
+
+/* 1 · Spectrum Rail: coloured checkbox rail + full-width tag preview */
+.sc-tagdd--rail .sc-tagdd-row { grid-template-columns: var(--tagdd-check) minmax(0, 1fr); gap: 8px; padding: 0 6px; }
+.sc-tagdd--rail .vt-studio-spectrum-tag { display: flex; width: 100%; min-width: 0; cursor: inherit; }
+
+/* 3 · Tag Swatch Matrix: tag-shaped tiles + selection strip */
+.sc-tagdd-matrix { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px; margin-bottom: 4px; }
+.sc-tagdd-strip {
+  display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0 0 3px; padding: 4px 8px; min-height: calc(var(--sc-height) * .6);
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius); background: #fff;
+}
+.sc-tagdd-strip-text { flex: 0 0 auto; font-size: max(10px, calc(var(--sc-font-size) * .45)); font-weight: 1000; letter-spacing: .04em; white-space: nowrap; }
+.sc-tagdd-strip-bar { display: flex; flex: 1 1 auto; min-width: 0; height: 10px; overflow: hidden; border: 2px solid var(--sc-border, #000); border-radius: 3px; background: #fff; }
+.sc-tagdd-strip-bar i { flex: 1 1 0; background: var(--vt-spectrum-tag-color); }
+
+/* 4 · Spectrum Checklist: legend rows, tag-tinted selection */
+.sc-tagdd--checklist .sc-tagdd-row { grid-template-columns: var(--tagdd-check) minmax(0, 1fr) var(--tagdd-check); }
+.sc-tagdd--checklist .sc-tagdd-name { display: block; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: clip; }
+.sc-tagdd--checklist .sc-tagdd-row.is-on { background: var(--tagdd-fill); }
+
+@media (prefers-reduced-motion: reduce) { .sc-tagdd-chevron { transition: none; } }
