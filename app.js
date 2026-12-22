@@ -345,6 +345,37 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const multiHeader = event.target.closest(".sc-ms-header");
+  if (multiHeader) {
+    const section = multiHeader.closest(".sc-ms-section");
+    const opening = section.dataset.open !== "true";
+    section.dataset.open = String(opening);
+    multiHeader.setAttribute("aria-expanded", String(opening));
+    section.querySelector(".sc-ms-panel").setAttribute("aria-hidden", String(!opening));
+    return;
+  }
+  const panelRail = event.target.closest(".sc-panel-rail");
+  if (panelRail) {
+    const module = panelRail.closest(".sc-panel-module");
+    const index = Number(panelRail.dataset.panelIndex);
+    const content = [
+      "INFORMATION PANEL\\nThe selected panel fills the remaining width beside the square icon rail.",
+      "ANALYTICS PANEL\\nSwitching rails replaces the active read-only display surface.",
+      "SETTINGS PANEL\\nThe icon rail remains a consistent one-to-one square at every global tier."
+    ];
+    const labels = ["INFO", "ANALYTICS", "SETTINGS"];
+    module.dataset.activeIndex = String(index);
+    module.querySelectorAll(".sc-panel-rail").forEach((node, i) => {
+      const active = i === index;
+      node.dataset.active = String(active);
+      node.setAttribute("aria-expanded", String(active));
+      node.setAttribute("aria-pressed", String(active));
+    });
+    const panel = module.querySelector(".sc-panel-content");
+    panel.setAttribute("aria-label", labels[index]);
+    panel.querySelector(".sc-text-box").textContent = content[index];
+    return;
+  }
   const legendTrigger = event.target.closest("[data-legend-trigger]");
   if (legendTrigger) {
     const dropdown = legendTrigger.closest(".sc-legend-multi");
