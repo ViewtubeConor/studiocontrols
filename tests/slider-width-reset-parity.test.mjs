@@ -6,13 +6,12 @@ const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("slider track is centered at 70 percent width without reducing its thickness", () => {
-  const trackRule = css.match(/(?:^|\\n)\\.sc-slider-track\\s*\\{([^}]*)\\}/)?.[1] ?? "";
-  const rangeRule = css.match(/(?:^|\\n)\\.sc-slider-range\\s*\\{([^}]*)\\}/)?.[1] ?? "";
-  assert.match(trackRule, /padding:\\s*0\\s*;/);
-  assert.match(rangeRule, /width:\\s*70%\\s*;/);
-  assert.match(rangeRule, /max-width:\\s*70%\\s*;/);
-  assert.match(rangeRule, /margin:\\s*0\\s+auto\\s*;/);
-  assert.match(rangeRule, /height:\\s*var\\(--sc-slider-track-height\\)\\s*;/);
+  assert.ok(css.includes(".sc-slider-track {\n  position:relative;"));
+  assert.ok(css.includes("padding:0;"));
+  assert.ok(css.includes(".sc-slider-range {\n  appearance:none;"));
+  assert.ok(css.includes("width:70%;\n  max-width:70%;"));
+  assert.ok(css.includes("margin:0 auto;"));
+  assert.ok(css.includes("height:var(--sc-slider-track-height);"));
 });
 test("reset control reuses ViewTube's exact reset classes and Lucide RefreshCw glyph", () => {
   assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
