@@ -99,28 +99,28 @@ test("segments remain accessible and keyboard navigable", () => {
 });
 
 test("segmented labels use true global vertical centering without positional nudges", () => {
-  const labelRule = css.match(/\\.sc-segment-label\\s*\\{([^}]+)\\}/);
+  const labelRule = css.match(/\.sc-segment-label\s*\{([^}]+)\}/);
   assert.ok(labelRule, "segmented label rule exists");
   assert.match(labelRule[1], /align-items:center/);
   assert.doesNotMatch(labelRule[1], /transform:/);
-  assert.doesNotMatch(css, /\\.sc-segment-label[^}]*transform:translateY/);
+  assert.doesNotMatch(css, /\.sc-segment-label[^}]*transform:translateY/);
 });
 
 test("split icon sections are square at every global size tier and use the shared split icon scale", () => {
-  const iconSection = css.match(/\\.sc-segment-icon-section\\s*\\{([^}]+)\\}/);
+  const iconSection = css.match(/\.sc-segment-icon-section\s*\{([^}]+)\}/);
   assert.ok(iconSection, "split icon section rule exists");
-  assert.match(iconSection[1], /width:var\\(--sc-rail-size\\)/);
-  assert.match(iconSection[1], /height:var\\(--sc-rail-size\\)/);
-  assert.match(iconSection[1], /flex:0 0 var\\(--sc-rail-size\\)/);
+  assert.match(iconSection[1], /width:var\(--sc-rail-size\)/);
+  assert.match(iconSection[1], /height:var\(--sc-rail-size\)/);
+  assert.match(iconSection[1], /flex:0 0 var\(--sc-rail-size\)/);
   assert.doesNotMatch(iconSection[1], /--sc-split-rail-track/);
-  const icon = css.match(/\\.sc-segment-icon\\s*\\{([^}]+)\\}/);
+  const icon = css.match(/\.sc-segment-icon\s*\{([^}]+)\}/);
   assert.ok(icon, "split icon rule exists");
-  assert.match(icon[1], /width:min\\(var\\(--sc-font-size\\),90%\\)/);
-  assert.match(icon[1], /height:min\\(var\\(--sc-font-size\\),90%\\)/);
+  assert.match(icon[1], /width:min\(var\(--sc-font-size\),90%\)/);
+  assert.match(icon[1], /height:min\(var\(--sc-font-size\),90%\)/);
 });
 
 test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
-  assert.doesNotMatch(css, /\\.sc-segmented-group\\[data-split=/);
-  assert.doesNotMatch(css, /grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
-  assert.equal((css.match(/\\.sc-segmented-group\\.sc-control\\s*\\{/g) || []).length, 1);
+  assert.doesNotMatch(css, /\.sc-segmented-group\[data-split=/);
+  assert.doesNotMatch(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
