@@ -1,0 +1,40 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+
+test("slider tracks are one third shorter and use the shared rounded-rectangle radius", () => {
+  const rangeStart = css.indexOf(".sc-slider-range {");
+  const rangeEnd = css.indexOf(".sc-slider-range:focus-visible", rangeStart);
+  const rangeCss = css.slice(rangeStart, rangeEnd > rangeStart ? rangeEnd : rangeStart + 5000);
+  assert.match(rangeCss, /width:\s*66\.6667%/);
+  assert.match(rangeCss, /margin-inline:\s*auto/);
+  assert.match(rangeCss, /border-radius:\s*var\(--sc-radius\)/);
+  assert.doesNotMatch(rangeCss, /border-radius:\s*999px/);
+});
+
+test("double-split reset slider renders reset, up/down rail, track, and value in that order", () => {
+  assert.match(app, /\["Slider Double Split Reset",\s*"double-reset"/);
+  assert.match(app, /layout === "double-reset"/);
+  assert.match(app, /root\.append\(resetRail, makeRail\("start"\), track, readout\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-height\) var\(--sc-height\) minmax\(0,1fr\) var\(--sc-height\)/);
+});
+
+test("double-split reset control is a circular animated reset action with accessible state", () => {
+  assert.match(app, /sc-slider-reset/);
+  assert.match(app, /aria-label.*Reset/);
+  assert.match(app, /setValue\(min, true\)/);
+  assert.match(css, /\.sc-slider-reset-icon[\s\S]*?animation/);
+  assert.match(css, /@keyframes sc-slider-reset-spin/);
+  assert.match(css, /prefers-reduced-motion/);
+});
+
+test("reset layout retains shared counter behavior and keeps all other slider layouts intact", () => {
+  assert.ok(app.includes('if (layout === "left") root.append(makeRail("start"), track)'));
+  assert.ok(app.includes('else if (layout === "right") root.append(track, makeRail("end"))'));
+  assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
+  assert.ok(app.includes("button.stopHold = stopHold"));
+  assert.ok(css.includes(".sc-slider-control[data-layout=\"double\"]"));
+});
