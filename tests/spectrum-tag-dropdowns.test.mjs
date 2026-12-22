@@ -101,3 +101,28 @@ test("trigger shows up to three full tags in spectrum order, trying fewer before
   assert.match(js, /full >= 1; full -= 1/);
   assert.ok(js.indexOf("full -= 1") < js.indexOf("squares(labels)"));
 });
+
+test("the three spectrum dropdowns are mounted directly inside the StudioDropdown family column", () => {
+  assert.match(js, /document\.querySelector\('\[data-primitive="StudioDropdown"\] \.sc-family-container'\)/);
+  assert.match(js, /className = "sc-stage sc-tagdd-stage"/);
+  assert.match(js, /collapsed:\s*true/);
+  assert.doesNotMatch(js, /sc-tagdd-specimen-label/);
+  assert.doesNotMatch(js, /sc-tagdd-family/);
+});
+
+test("the spectrum dropdown family adds only the three controls without intervening headings or captions", () => {
+  assert.match(js, /const dropdowns = DESIGNS\.map\(\(design\) => createDropdown\(design, \{ collapsed: true \}\)\)/);
+  assert.match(js, /dropdowns\.forEach\(\(dropdown\) => dropdown\._refresh\(\)\)/);
+  assert.doesNotMatch(js, /MULTI-SELECT · TAP A SELECTED TAG AGAIN/);
+});
+
+test("all three spectrum dropdown menus start closed and their triggers report collapsed", () => {
+  assert.match(js, /aria-expanded="\$\{String\(!collapsed\)\}"/);
+  assert.match(js, /\$\{collapsed \? "hidden" : ""\}/);
+  assert.match(js, /function createDropdown\(design, \{ collapsed = true/);
+});
+
+test("the family specimens contain no repeated floating TAGS labels or explanatory headings", () => {
+  assert.doesNotMatch(js, /<span class="sc-tagdd-label">TAGS<\/span>/);
+  assert.doesNotMatch(js, /<h2>Spectrum tag dropdowns<\/h2>|sc-tagdd-specimen-label/);
+});

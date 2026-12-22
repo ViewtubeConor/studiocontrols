@@ -11,12 +11,16 @@ test("the module and stylesheet are wired into the library page", () => {
   assert.ok(html.includes("./closeable-badges.js"));
 });
 
-test("one design is rendered in all five size tiers", () => {
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    assert.ok(js.includes(`"${tier}"`), tier);
-    assert.ok(css.includes(`data-tier="${tier}"`), tier);
-  }
-  assert.doesNotMatch(css, /sc-closeable-badge--|sc-closeable-badge\[data-variant/);
+test("exactly one CLOSEABLE badge is rendered and follows the selected global size", () => {
+  assert.match(js, /const LABEL = "CLOSEABLE"/);
+  assert.match(js, /data-size="standard"/);
+  assert.match(js, /const specimenMarkup = \(\) => badgeMarkup\(\)/);
+  assert.match(js, /\$\{specimenMarkup\(\)\}/);
+  assert.doesNotMatch(js, /const TIERS|const LABELS|SLOT \$\{|LABELS\.map/);
+  assert.match(css, /--cb-height:\s*var\(--sc-height\)/);
+  assert.match(css, /--cb-stroke:\s*var\(--sc-stroke\)/);
+  assert.match(css, /--cb-font:\s*var\(--sc-font-size\)/);
+  assert.doesNotMatch(css, /data-tier=/);
 });
 
 test("badge height is tier height minus two strokes, centered in the full slot", () => {
@@ -57,7 +61,13 @@ test("click swaps colors three times at 180ms, then fades for 1s and removes", (
 });
 
 test("close buttons are keyboard accessible with a named action and reduced-motion support", () => {
-  assert.ok(js.includes('aria-label="Remove ${label}"'));
+  assert.match(js, /aria-label="Remove \${LABEL}"/);
   assert.ok(js.includes("prefers-reduced-motion"));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("the single badge specimen contains no tier labels, multiple samples, or reset controls", () => {
+  assert.match(js, /<span class="sc-closeable-badge__label">\$\{LABEL\}<\/span>/);
+  assert.doesNotMatch(js, /sc-closeable-badges__label|sc-closeable-badges__reset|RESET BADGES|SUPREME · STANDARD/);
+  assert.match(js, /class="sc-closeable-badge-row" data-size="standard"/);
 });
