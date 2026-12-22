@@ -62,7 +62,40 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-module-head .sc-rail { grid-row:1; }
 .sc-module-body { width:100%; min-width:0; padding:8px; background:#fff; color:#000; font-size:14px; font-weight:700; line-height:1.35; }
 :root[data-size="compact"] .sc-module-body { padding:6px; font-size:12px; }
-.sc-collapsing { display:flex; flex-direction:column; }
+.sc-collapsing {
+  display:grid;
+  grid-template-rows:var(--sc-height) 0fr;
+  transition:grid-template-rows 320ms cubic-bezier(.2,.75,.2,1);
+}
+.sc-collapsing[open] { grid-template-rows:var(--sc-height) 1fr; }
+.sc-collapsing > .sc-module-body {
+  display:block;
+  box-sizing:border-box;
+  min-height:0;
+  overflow:hidden;
+  padding-block:0;
+  opacity:0;
+  transform:translateY(-6px);
+  visibility:hidden;
+  pointer-events:none;
+  transition:
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(.2,.75,.2,1),
+    padding-block 320ms cubic-bezier(.2,.75,.2,1),
+    visibility 0s linear 320ms;
+}
+.sc-collapsing[open] > .sc-module-body {
+  padding-block:8px;
+  opacity:1;
+  transform:translateY(0);
+  visibility:visible;
+  pointer-events:auto;
+  transition:
+    opacity 220ms ease 40ms,
+    transform 320ms cubic-bezier(.2,.75,.2,1),
+    padding-block 320ms cubic-bezier(.2,.75,.2,1),
+    visibility 0s;
+}
 .sc-collapsing > summary { cursor:pointer; list-style:none; user-select:none; }
 .sc-collapsing > summary::-webkit-details-marker { display:none; }
 .sc-collapsing > summary::marker { content:""; }
