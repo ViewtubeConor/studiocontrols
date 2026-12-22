@@ -18,7 +18,7 @@ test("every collapsing split-module specimen contains the ViewTube-style inner s
   assert.match(renderer, /innerRail\("layout-dashboard", "end"\)/);
   assert.match(renderer, /sc-inner-section-title/);
   assert.match(renderer, /sc-inner-section-body/);
-  assert.match(renderer, /STUDIO UI/);
+  assert.match(renderer, /sc-module-body-title/);
 });
 
 test("inner sections use the shared tier geometry and ViewTube intermodule rail treatment", () => {
