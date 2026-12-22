@@ -2630,11 +2630,15 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 /* Thumbnail header end rail: X checkbox motion inside the canonical square split rail. */
 .sc-thumbnail-x-checkbox.sc-rail {
   box-sizing:border-box;
-  width:var(--sc-rail-size);
-  min-width:var(--sc-rail-size);
-  max-width:var(--sc-rail-size);
-  height:100%;
-  min-height:0;
+  width:var(--sc-split-icon-size,38px);
+  min-width:var(--sc-split-icon-size,38px);
+  max-width:var(--sc-split-icon-size,38px);
+  height:var(--sc-split-icon-size,38px);
+  min-height:var(--sc-split-icon-size,38px);
+  max-height:var(--sc-split-icon-size,38px);
+  aspect-ratio:1 / 1;
+  justify-self:center;
+  align-self:center;
   border:0;
   border-left:var(--sc-stroke) solid var(--sc-border);
   border-radius:0;
