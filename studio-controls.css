@@ -191,7 +191,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   min-height:var(--sc-height);
   overflow:hidden;
   border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:calc(var(--sc-radius)*.5);
+  border-radius:var(--sc-radius);
   background:var(--sc-field-rest);
 }
 .sc-input-shell > .sc-rail { grid-row:1; height:100%; }
@@ -278,7 +278,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   padding:0;
   overflow:hidden;
   border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:calc(var(--sc-radius)*.5);
+  border-radius:var(--sc-radius);
   background:var(--sc-primary);
   color:#000;
   box-shadow:none;
@@ -1662,7 +1662,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   line-height:1;
   color:inherit;
   -webkit-text-fill-color:currentColor;
-  font-family:inherit;
+  font:inherit;
   border:0;
   background:transparent;
 }
@@ -2294,8 +2294,11 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   color:inherit;
   -webkit-text-fill-color:currentColor;
   -webkit-text-stroke:inherit;
-  font:inherit;
-  line-height:1;
+  font-family:inherit;
+  font-size:calc(var(--sc-font-size)*.72);
+  font-weight:1000;
+  line-height:.8;
+  letter-spacing:-.055em;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
@@ -2353,7 +2356,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   height:var(--sc-slider-thumb-height);
   margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2);
   border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
+  border-radius:calc(var(--sc-radius)*.5);
   background:var(--sc-primary);
   box-shadow:none;
 }
@@ -2369,7 +2372,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   width:var(--sc-slider-thumb-width);
   height:var(--sc-slider-thumb-height);
   border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
+  border-radius:calc(var(--sc-radius)*.5);
   background:var(--sc-primary);
   box-shadow:none;
 }
