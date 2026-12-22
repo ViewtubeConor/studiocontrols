@@ -55,3 +55,30 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
   assert.ok(coreCss.includes("stroke-dashoffset:100;"));
   assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }"));
 });
+
+
+test("thumbnail X checkbox is a real button that cannot trigger the details summary", () => {
+  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*aria-pressed="false"/);
+  assert.match(app, /thumbnailCheckbox\.addEventListener|data-thumbnail-x-checkbox/);
+  assert.match(app, /stopPropagation\(\)/);
+});
+
+test("thumbnail module exposes both text-input and standard header variants", () => {
+  assert.match(app, /data-thumbnail-header-variant="text-input"/);
+  assert.match(app, /sc-thumbnail-module-header-input/);
+  assert.match(app, /data-thumbnail-header-variant="standard"/);
+});
+
+test("thumbnail INFO TAGS NOTES buttons switch the body content panel", () => {
+  assert.match(app, /data-thumbnail-panel="info"/);
+  assert.match(app, /data-thumbnail-panel="tags"/);
+  assert.match(app, /data-thumbnail-panel="notes"/);
+  assert.match(app, /data-thumbnail-panel-switch/);
+  assert.match(app, /data-thumbnail-notes/);
+});
+
+test("thumbnail notes use the canonical Studio text area and tags use spectrum tag styling", () => {
+  assert.match(app, /class="sc-textarea[^"]*"[^>]*data-thumbnail-notes/);
+  assert.match(app, /sc-thumbnail-spectrum-tag/);
+  assert.match(app, /data-thumbnail-asset-info/);
+});
