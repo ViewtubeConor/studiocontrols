@@ -210,12 +210,66 @@ const StudioPanelModule = (id) => {
   </section>`;
 };
 
+
+/** Thumbnail preview paired with the canonical responsive segmented control. */
+const StudioThumbnailSegmentedModule = (id) => {
+  const options = [
+    { value:"fit", label:"FIT" },
+    { value:"fill", label:"FILL" },
+    { value:"crop", label:"CROP" }
+  ];
+  const optionMarkup = options.map((option,index)=>`
+    <button class="sc-segment-option" type="button" data-segment-option="${option.value}"
+      aria-pressed="${index===0}" aria-label="${option.label}">
+      <span class="sc-segment-label">${option.label}</span>
+    </button>`).join("");
+  return `
+    <details class="sc-module sc-collapsing sc-thumbnail-module" open
+      data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
+      data-vt-library-component="StudioThumbnailSegmentedModule"
+      data-size="standard" data-tone="default" data-open="true">
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head"
+        data-geometry="shared-split" data-vt-studio-control="true"
+        data-vt-studio-split="double" data-split="double" data-size="standard">
+        ${rail("layout-dashboard","start")}
+        <span class="sc-module-title">THUMBNAIL / FRAMING</span>
+        ${rail("chevron","end",'data-chevron-rail="true"')}
+      </summary>
+      <div class="sc-module-body">
+        <div class="sc-thumbnail-module-content">
+          <div class="sc-thumbnail-module-preview" role="img" aria-label="Thumbnail preview, 16 by 9">
+            <span class="sc-thumbnail-module-preview-kicker">STUDIO PREVIEW</span>
+            <span class="sc-thumbnail-module-preview-title">YOUR THUMBNAIL</span>
+            <span class="sc-thumbnail-module-preview-meta">16:9 · VIDEO</span>
+            <span class="sc-thumbnail-module-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6z"/></svg>
+            </span>
+          </div>
+          <div class="sc-thumbnail-module-controls">
+            <div class="sc-thumbnail-module-label">PREVIEW FRAMING</div>
+            <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
+              data-geometry="shared-split" data-vt-studio-control="true"
+              data-vt-studio-control-family="segmented" data-size="standard"
+              data-split="none" data-segment-mode="single" data-selected-values="fit"
+              role="group" aria-label="Thumbnail framing">
+              <div class="sc-segment-measure" aria-hidden="true">${optionMarkup}</div>
+              <div class="sc-segment-rows" data-segment-rows>
+                <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>`;
+};
+
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
+  ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 THUMBNAIL PREVIEW · SINGLE-SELECT FRAMING GROUP · COLLAPSING BODY"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -272,7 +326,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioPanelModule"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioPanelModule"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
