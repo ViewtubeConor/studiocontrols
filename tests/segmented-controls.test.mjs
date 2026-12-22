@@ -147,6 +147,14 @@ test("obsolete fixed-column segmented rules and duplicate layout overrides are r
   assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
 
+test("shared row separators do not consume segmented option height", () => {
+  const rowRule = css.match(/\.sc-segmented-row\s*\{([^}]+)\}/);
+  assert.ok(rowRule, "segmented row rule exists");
+  assert.match(rowRule[1], /position:relative/);
+  assert.match(css, /\.sc-segmented-row\s*\+\s*\.sc-segmented-row::before\s*\{[^}]*height:var\(--sc-stroke\)/s);
+  assert.doesNotMatch(css, /\.sc-segmented-row\s*\+\s*\.sc-segmented-row\s*\{[^}]*border-top:/s);
+});
+
 test("segmented rows use the shared inner tier height and split icon faces stay square", () => {
   const row = css.match(/\.sc-segmented-row\s*\{([^}]+)\}/);
   assert.ok(row, "segmented row rule exists");
