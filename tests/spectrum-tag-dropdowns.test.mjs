@@ -61,7 +61,7 @@ test("the trigger and the open menu are white", () => {
 
 test("extra selected tags show as text-free tint squares using the unselected tag styling", () => {
   assert.ok(js.includes("squareMarkup"));
-  assert.ok(js.includes("labels.slice(1)"));
+  assert.ok(js.includes("labels.slice(full)"));
   const rule = css.match(/\.sc-tagdd-sq\s*\{([^}]+)\}/)[1];
   assert.ok(rule.includes("color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white)"));
   assert.ok(rule.includes("color-mix(in srgb, var(--vt-spectrum-tag-color) 50%, var(--tagdd-sq-fill))"));
@@ -71,7 +71,7 @@ test("extra selected tags show as text-free tint squares using the unselected ta
 test("overflow falls back from first tag + squares, to all squares, to the black count badge", () => {
   assert.ok(js.includes("scrollWidth"));
   assert.ok(js.includes("ResizeObserver"));
-  const first = js.indexOf("labels.slice(1)");
+  const first = js.indexOf("labels.slice(full)");
   const all = js.indexOf("squares(labels)");
   const badge = js.indexOf('class="sc-tagdd-count"');
   assert.ok(first > -1 && first < all && all < badge);
@@ -93,4 +93,11 @@ test("the menu has rounded corners on all four sides", () => {
 
 test("matrix tags grow so every wrapped row has equal width", () => {
   assert.match(css.match(/\.sc-tagdd-matrix > \.vt-studio-spectrum-tag\s*\{([^}]+)\}/)[1], /flex:\s*1 1 auto/);
+});
+
+test("trigger shows up to three full tags in spectrum order, trying fewer before going all squares", () => {
+  assert.ok(js.includes("MAX_FULL_TAGS = 3"));
+  assert.ok(js.includes("LABELS.filter((label) => selected.has(label))"));
+  assert.match(js, /full >= 1; full -= 1/);
+  assert.ok(js.indexOf("full -= 1") < js.indexOf("squares(labels)"));
 });
