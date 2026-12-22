@@ -121,3 +121,8 @@ test("all three spectrum dropdown menus start closed and their triggers report c
   assert.match(js, /\$\{collapsed \? "hidden" : ""\}/);
   assert.match(js, /function createDropdown\(design, \{ collapsed = true/);
 });
+
+test("the family specimens contain no repeated floating TAGS labels or explanatory headings", () => {
+  assert.doesNotMatch(js, /<span class="sc-tagdd-label">TAGS<\/span>/);
+  assert.doesNotMatch(js, /<h2>Spectrum tag dropdowns<\/h2>|sc-tagdd-specimen-label/);
+});
