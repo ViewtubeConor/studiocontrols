@@ -26,9 +26,9 @@ test("module contains an accessible single-select segmented button group", () =>
   assert.match(css, /\.sc-thumbnail-module-content[^{]*\{[^}]*display:flex/s);
   assert.match(css, /\.sc-thumbnail-module-preview[^{]*\{[^}]*width:100%/s);
   assert.match(css, /\.sc-thumbnail-module-segments[^{]*\{[^}]*width:100%/s);
-  assert.match(app, /data-segment-option="info"/);
-  assert.match(app, /data-segment-option="tags"/);
-  assert.match(app, /data-segment-option="notes"/);
+  assert.match(app, /value:"info"/);
+  assert.match(app, /value:"tags"/);
+  assert.match(app, /value:"notes"/);
 });
 
 test("thumbnail module uses the shared collapsing module and disclosure motion", () => {
@@ -64,9 +64,9 @@ test("thumbnail X checkbox is a real button that cannot trigger the details summ
 });
 
 test("thumbnail module exposes both text-input and standard header variants", () => {
-  assert.match(app, /data-thumbnail-header-variant="text-input"/);
+  assert.match(app, /StudioThumbnailSegmentedModule\(id, "text-input"\)/);
   assert.match(app, /sc-thumbnail-module-header-input/);
-  assert.match(app, /data-thumbnail-header-variant="standard"/);
+  assert.match(app, /headerVariant = "standard"/);
 });
 
 test("thumbnail INFO TAGS NOTES buttons switch the body content panel", () => {
