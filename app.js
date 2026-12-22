@@ -10,7 +10,12 @@ const ICONS = {
   layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
   "layout-dashboard": '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
   "folder-tree": '<path d="M20 10V5a2 2 0 0 0-2-2H9l-2 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><path d="M8 12h5"/><path d="M13 12v7"/><path d="M13 19h5"/><circle cx="20" cy="19" r="2"/><circle cx="15" cy="12" r="2"/>',
-  chevron: '<path d="m6 9 6 6 6-6"/>'
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+  settings: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>'
 };
 const icon = (kind) => {
   const paths = ICONS[kind] || ICONS["panel-top"];
@@ -168,11 +173,50 @@ const StudioCollapsingTopSplitModule = (split) => {
 
 
 
+
+const StudioMultiSectionModule = (id) => {
+  const sections = [
+    { key:"overview", label:"OVERVIEW", icon:"layers", body:"OVERVIEW CONTENT\nA persistent section header with an independently expanding content area." },
+    { key:"schedule", label:"SCHEDULE", icon:"calendar", body:"SCHEDULE CONTENT\nEach section can remain open while another section is expanded." },
+    { key:"metadata", label:"METADATA", icon:"database", body:"METADATA CONTENT\nThe section list stays visible in both open and collapsed states." }
+  ];
+  return `<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">
+    ${sections.map((section,index)=>`<section class="sc-ms-section" data-open="${index===0}" data-section-index="${index}">
+      <button class="sc-ms-header" type="button" aria-expanded="${index===0}" aria-controls="${id}-panel-${section.key}" id="${id}-header-${section.key}">
+        <span class="sc-ms-rail" aria-hidden="true">${icon(section.icon)}</span><span class="sc-ms-label">${section.label}</span>
+      </button>
+      <div class="sc-ms-panel" id="${id}-panel-${section.key}" role="region" aria-labelledby="${id}-header-${section.key}" aria-hidden="${index!==0}">
+        <div class="sc-ms-panel-inner">${section.body}</div>
+      </div>
+    </section>`).join("")}
+  </div>`;
+};
+
+const StudioPanelModule = (id) => {
+  const items = [
+    { label:"INFO", icon:"info", content:"INFORMATION PANEL\nThe selected panel fills the remaining width beside the square icon rail." },
+    { label:"ANALYTICS", icon:"chart", content:"ANALYTICS PANEL\nSwitching rails replaces the active read-only display surface." },
+    { label:"SETTINGS", icon:"settings", content:"SETTINGS PANEL\nThe icon rail remains a consistent one-to-one square at every global tier." }
+  ];
+  return `<section class="sc-panel-module" data-vt-studio-control="true" data-vt-studio-control-kind="panel-module" data-vt-library-component="StudioPanelModule" data-size="standard" data-active-index="0">
+    <div class="sc-panel-rails" role="group" aria-label="Choose panel">
+      ${items.map((item,index)=>`<button class="sc-panel-rail" type="button" aria-label="${item.label}" aria-expanded="${index===0}" aria-pressed="${index===0}" aria-controls="${id}-content" data-active="${index===0}" data-panel-index="${index}">
+        <span class="sc-panel-icon" aria-hidden="true">${icon(item.icon)}</span><span class="sc-panel-tooltip" aria-hidden="true">${item.label}</span>
+      </button>`).join("")}
+    </div>
+    <div class="sc-panel-content" id="${id}-content" role="region" aria-label="INFO">
+      <div class="sc-text-box" data-vt-studio-control="true" data-vt-studio-text-box="true" data-vt-library-component="StudioTextBox" data-size="standard" contenteditable="false" aria-readonly="true">${items[0].content}</div>
+    </div>
+  </section>`;
+};
+
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
+  ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
+  ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -228,7 +272,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioPanelModule"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
@@ -301,6 +345,37 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const multiHeader = event.target.closest(".sc-ms-header");
+  if (multiHeader) {
+    const section = multiHeader.closest(".sc-ms-section");
+    const opening = section.dataset.open !== "true";
+    section.dataset.open = String(opening);
+    multiHeader.setAttribute("aria-expanded", String(opening));
+    section.querySelector(".sc-ms-panel").setAttribute("aria-hidden", String(!opening));
+    return;
+  }
+  const panelRail = event.target.closest(".sc-panel-rail");
+  if (panelRail) {
+    const module = panelRail.closest(".sc-panel-module");
+    const index = Number(panelRail.dataset.panelIndex);
+    const content = [
+      "INFORMATION PANEL\\nThe selected panel fills the remaining width beside the square icon rail.",
+      "ANALYTICS PANEL\\nSwitching rails replaces the active read-only display surface.",
+      "SETTINGS PANEL\\nThe icon rail remains a consistent one-to-one square at every global tier."
+    ];
+    const labels = ["INFO", "ANALYTICS", "SETTINGS"];
+    module.dataset.activeIndex = String(index);
+    module.querySelectorAll(".sc-panel-rail").forEach((node, i) => {
+      const active = i === index;
+      node.dataset.active = String(active);
+      node.setAttribute("aria-expanded", String(active));
+      node.setAttribute("aria-pressed", String(active));
+    });
+    const panel = module.querySelector(".sc-panel-content");
+    panel.setAttribute("aria-label", labels[index]);
+    panel.querySelector(".sc-text-box").textContent = content[index];
+    return;
+  }
   const legendTrigger = event.target.closest("[data-legend-trigger]");
   if (legendTrigger) {
     const dropdown = legendTrigger.closest(".sc-legend-multi");
