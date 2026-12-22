@@ -89,7 +89,7 @@
         resetTimer = window.setTimeout(() => {
           resetTimer = null;
           delete resetButton.dataset.spin;
-        }, 560);
+        }, 480);
         return;
       }
       const totalSteps = Math.max(1, Math.round(distance / safeStep));
