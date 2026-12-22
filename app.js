@@ -233,7 +233,9 @@ const StudioThumbnailSegmentedModule = (id) => {
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
         <span class="sc-module-title">THUMBNAIL</span>
-        ${rail("chevron","end",'data-chevron-rail="true"')}
+        <span class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" tabindex="0" aria-label="Thumbnail module option" aria-checked="false" data-state="off">
+          <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
+        </span>
       </summary>
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
@@ -394,6 +396,15 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  if (thumbnailCheckbox) {
+    event.preventDefault();
+    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
+    thumbnailCheckbox.classList.toggle("is-on", checked);
+    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
+    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    return;
+  }
   const multiHeader = event.target.closest(".sc-ms-header");
   if (multiHeader) {
     const section = multiHeader.closest(".sc-ms-section");
@@ -446,6 +457,15 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   }
 });
 document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  if (thumbnailCheckbox && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
+    thumbnailCheckbox.classList.toggle("is-on", checked);
+    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
+    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    return;
+  }
   const dropdown = event.target.closest(".sc-legend-multi");
   if (!dropdown) return;
   const options = [...dropdown.querySelectorAll("[data-legend-option]")];
