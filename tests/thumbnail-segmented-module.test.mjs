@@ -20,10 +20,14 @@ test("thumbnail preview preserves a 16:9 media frame and meaningful alternative 
 
 test("module contains an accessible single-select segmented button group", () => {
   assert.match(app, /class="sc-segmented-group[^"]*"[^>]*data-segment-mode="single"/);
-  assert.match(app, /aria-label="Thumbnail framing"/);
-  assert.match(app, /data-segment-option="fit"/);
-  assert.match(app, /data-segment-option="fill"/);
-  assert.match(app, /data-segment-option="crop"/);
+  assert.match(app, /aria-label="Thumbnail options"/);
+  assert.doesNotMatch(app, /PREVIEW FRAMING/);
+  assert.match(css, /\.sc-thumbnail-module-content[^{]*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-thumbnail-module-preview[^{]*\{[^}]*width:100%/s);
+  assert.match(css, /\.sc-thumbnail-module-segments[^{]*\{[^}]*width:100%/s);
+  assert.match(app, /data-segment-option="info"/);
+  assert.match(app, /data-segment-option="tags"/);
+  assert.match(app, /data-segment-option="notes"/);
 });
 
 test("thumbnail module uses the shared collapsing module and disclosure motion", () => {
