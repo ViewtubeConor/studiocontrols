@@ -27,8 +27,8 @@ test("the original top split module specimen and collapsing module markup are re
   assert.match(app, /data-end-rail="\$\{split === "right" \|\| split === "double"\}" data-size="standard">\$\{left\}\$\{splitLabel\(\)\}\$\{right\}<\/summary>/);
 });
 
-test("no PR-100 end-rail overrides remain in the shared stylesheet", async () => {
+test("the original end-rail hiding rule is restored without a Legend override", async () => {
   const css = await read("../studio-controls.css");
-  assert.doesNotMatch(css, /\.sc-dropdown-trigger\[data-split="none"\] > \.sc-rail\[data-rail="end"\]/);
+  assert.match(css, /\.sc-dropdown-trigger\[data-split="none"\] > \.sc-rail\[data-rail="end"\],[\s\S]*?\.sc-dropdown-trigger\[data-split="left"\] > \.sc-rail\[data-rail="end"\] \{ display:none; \}/);
   assert.doesNotMatch(css, /\.sc-legend-trigger > \.sc-rail\[data-rail="end"\]/);
 });
