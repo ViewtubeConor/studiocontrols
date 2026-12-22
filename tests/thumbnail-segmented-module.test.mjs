@@ -102,7 +102,7 @@ test("thumbnail notes panel has no helper heading and centers the text area in i
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*display:flex/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*align-items:center/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*justify-content:center/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:min\(100%,\s*560px\)/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:100%[^}]*max-width:\s*560px/s);
 });
 
 test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag family text and fill", () => {
