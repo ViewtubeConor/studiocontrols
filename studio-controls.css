@@ -1765,3 +1765,20 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-input-shell.sc-split-control[data-split="double"] .sc-input {
   border-radius:0;
 }
+
+
+/* Keep the disclosure affordance visible on dropdowns even when the left split
+   rail is absent or the only split rail is on the left. The end rail inherits
+   the shared global tier geometry and Lucide chevron sizing. */
+.sc-dropdown-trigger[data-split="none"] > .sc-rail[data-rail="end"],
+.sc-dropdown-trigger[data-split="left"] > .sc-rail[data-rail="end"] {
+  display:grid;
+}
+
+/* Legend Multi-Select uses the same split-shell end rail as every dropdown;
+   no separate inline-chevron sizing or positioning is needed. */
+.sc-legend-trigger > .sc-rail[data-rail="end"] {
+  display:grid;
+  grid-row:1;
+  pointer-events:none;
+}
