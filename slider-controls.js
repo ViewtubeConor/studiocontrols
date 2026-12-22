@@ -143,14 +143,10 @@
         return button;
       };
 
-      const actions = document.createElement("span");
-      actions.className = "sc-slider-actions sc-side-counter-actions";
-      actions.dataset.size = "standard";
-      actions.append(
+      rail.append(
         makeButton("increment", "up", "Increase value"),
         makeButton("decrement", "down", "Decrease value")
       );
-      rail.append(actions);
       return rail;
     };
 
