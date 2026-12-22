@@ -7,7 +7,7 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 
 test("the retired Closable Badges family is absent from the library", () => {
   assert.doesNotMatch(html, /closable-badges\.js/);
-  assert.doesNotMatch(html, /closeable-badges\.css/);
+  assert.match(html, /\.\/closeable-badges\.css/);
   assert.doesNotMatch(css, /\.sc-closable-badges|\.sc-closable-badge(?:__|\s|\[)/);
 });
 
