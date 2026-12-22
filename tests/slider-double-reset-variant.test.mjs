@@ -29,7 +29,7 @@ test("double-split reset control is a circular animated reset action with access
   assert.match(app, /Math\.acos\(1 - 2 \* progress\)/);
   assert.match(app, /M20 11a8\.1/);
   assert.match(app, /aria-label.*Reset/);
-  assert.match(app, /setValue\(min, true\)/);
+  assert.match(app, /setValue\(resetValue, true, true\)/);
   assert.match(css, /\.sc-slider-reset-icon[\s\S]*?animation/);
   assert.match(css, /@keyframes sc-slider-reset-spin/);
   assert.match(css, /prefers-reduced-motion/);
