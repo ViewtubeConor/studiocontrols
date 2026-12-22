@@ -1972,14 +1972,14 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Icon-only segmented button group: square Lucide controls on the same tier grid. */
 .sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option {
   display:grid;
-  flex:0 0 var(--sc-height);
+  flex:0 0 var(--sc-split-rail-track);
   place-items:center;
   box-sizing:border-box;
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
   padding:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-primary);
@@ -1991,8 +1991,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-segment-icon-only-glyph {
   display:grid;
   place-items:center;
-  width:58%;
-  height:58%;
+  width:90%;
+  height:90%;
   color:currentColor;
 }
 .sc-segment-icon-only-glyph .sc-segment-icon {
@@ -2006,10 +2006,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 .sc-segmented-icon-group .sc-segment-measure > .sc-segment-icon-option {
-  flex:0 0 var(--sc-height);
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  flex:0 0 var(--sc-split-rail-track);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
 }
