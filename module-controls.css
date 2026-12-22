@@ -330,3 +330,26 @@
   .sc-thumbnail-module-content { grid-template-columns:minmax(0,1fr); }
   .sc-thumbnail-module-controls { gap:6px; }
 }
+
+/* Match the multi-section module's 220ms grid disclosure motion. */
+.sc-thumbnail-module {
+  grid-template-rows:var(--sc-rail-size) 0fr;
+  transition:grid-template-rows 220ms ease;
+}
+.sc-thumbnail-module[open] {
+  grid-template-rows:var(--sc-rail-size) 1fr;
+}
+.sc-thumbnail-module > .sc-module-body {
+  padding-block:0;
+  opacity:1;
+  transform:none;
+  visibility:hidden;
+  pointer-events:none;
+  transition:padding-block 220ms ease,visibility 0s 220ms;
+}
+.sc-thumbnail-module[open] > .sc-module-body {
+  padding-block:8px;
+  visibility:visible;
+  pointer-events:auto;
+  transition:padding-block 220ms ease,visibility 0s;
+}
