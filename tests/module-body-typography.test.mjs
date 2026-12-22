@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("module body typography is sourced once and reused by every non-panel module", async () => {
+  const html = await read("../index.html");
+  const shared = await read("../module-body-typography.css");
+  const app = await read("../app.js");
+  assert.ok(html.includes('href="./module-body-typography.css"'));
+  assert.match(shared, /\.sc-module-body-title[\s\S]*font-size:13px/);
+  assert.match(shared, /\.sc-module-body-subtitle[\s\S]*font-size:15px/);
+  assert.match(app, /class="sc-module-body-title"/);
+  assert.match(app, /class="sc-module-body-subtitle"/);
+  assert.match(app, /class="sc-ms-panel-inner"[\s\S]*class="sc-module-body-content"/);
+  assert.match(app, /class="sc-panel-content"/);
+  assert.doesNotMatch(app.match(/const StudioPanelModule =([\s\S]*?)const designs =/)?.[1] || "", /sc-module-body-title|sc-module-body-subtitle/);
+});
+
+test("panel icons use global icon defaults and multi-section rail faces are square", async () => {
+  const shared = await read("../module-body-typography.css");
+  assert.match(shared, /width:min\(var\(--sc-font-size\),90%\)/);
+  assert.match(shared, /stroke-width:var\(--sc-icon-stroke\)/);
+  assert.match(shared, /transform:translateY\(-3px\)/);
+  assert.match(shared, /height:calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)/);
+  assert.match(shared, /width:calc\(var\(--sc-ms-height\) - var\(--sc-ms-stroke\)\)/);
+});
