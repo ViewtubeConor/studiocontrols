@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("StudioSlider exposes the three canonical split layouts", () => {
@@ -39,16 +40,14 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(app.includes('readout.className = "sc-slider-readout"'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
-  assert.ok(css.includes(".sc-slider-control[data-layout=\\"right\\"] > .sc-slider-track { grid-column:1; }"));
+  assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }'));
   assert.ok(css.includes("width:var(--sc-height)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("letter-spacing:-.055em"));
+  assert.ok(css.includes("font-weight:inherit"));
+  assert.ok(css.includes("letter-spacing:inherit"));
   assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(!css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix,50%),var(--sc-number-background))"));
-  const readoutStart = css.indexOf(".sc-slider-control > .sc-slider-readout");
-  const readoutEnd = css.indexOf(".sc-slider-track", readoutStart);
-  const readoutCss = css.slice(readoutStart, readoutEnd);
-  assert.ok(!readoutCss.includes("-webkit-text-stroke"));
+  assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
+  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
 });
 
 test("slider shell and split cells reproduce the final libraryx 2 geometry", () => {
@@ -65,19 +64,20 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
 
 test("slider center and handle reproduce the final libraryx 2 input treatment", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
-  assert.ok(css.includes("--sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38))"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
   assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
   assert.ok(css.includes("background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
-  assert.ok(css.includes("--sc-slider-track-stroke:2px"));
+  assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
-  assert.ok(css.includes("width:var(--sc-slider-thumb-size)"));
-  assert.ok(css.includes("height:var(--sc-slider-thumb-size)"));
-  assert.ok(css.includes("border:0"));
-  assert.ok(css.includes("background:#fff"));
-  assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-size))/2)"));
+  assert.ok(css.includes("width:var(--sc-slider-thumb-width)"));
+  assert.ok(css.includes("height:var(--sc-slider-thumb-height)"));
+  assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(css.includes("background:var(--sc-primary)"));
+  assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
   assert.ok(!css.includes("color-mix(in srgb,var(--sc-secondary) 62%,white)"));
-  assert.ok(!css.includes("width:var(--sc-height)*.28"));
+  assert.ok(!css.includes("--sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38))"));
 });
 
 test("slider inherits field focus fill and the global focus outline", () => {
@@ -92,12 +92,32 @@ test("slider keeps accessible native range behavior and reduced-motion support",
   assert.ok(css.includes(".sc-slider-range:focus-visible"));
   assert.ok(css.includes(".sc-slider-range:disabled"));
   assert.ok(css.includes("prefers-reduced-motion"));
-  assert.ok(css.includes("--sc-supreme-height") && css.includes("--sc-standard-height"));
+  assert.ok(tokens.includes("--sc-supreme-height") && tokens.includes("--sc-standard-height"));
 });
 
 test("slider script is loaded after the base application script", () => {
   assert.ok(html.indexOf("./app.js") < html.indexOf("./slider-controls.js"));
   assert.ok(html.includes('<script defer src="./slider-controls.js"></script>'));
+});
+
+test("slider value cell follows global number default and focus text treatments", () => {
+  assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
+  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
+  assert.ok(css.includes("color:var(--sc-number-active-color)"));
+  assert.ok(css.includes("-webkit-text-fill-color:var(--sc-number-active-color)"));
+  assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-number-active-stroke)"));
+  assert.ok(css.includes("font-weight:inherit"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("font-family:inherit"));
+});
+
+test("slider handle is the global-stroke rectangular primary handle", () => {
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
+  assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(css.includes("background:var(--sc-primary)"));
+  assert.ok(css.includes("border-radius:var(--sc-radius)"));
+  assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
 
 test("slider module parses as valid JavaScript", () => {
