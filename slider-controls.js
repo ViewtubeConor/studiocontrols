@@ -117,6 +117,7 @@
           repeatTimer = null;
           button.dataset.pressHolding = "false";
         };
+        button.stopHold = stopHold;
         button.addEventListener("pointerdown", () => {
           if (button.disabled) return;
           didRepeat = false;
@@ -183,7 +184,7 @@
     root.getValue = () => current;
     root.destroy = () => {
       if (focusTimer !== null) window.clearTimeout(focusTimer);
-      root.querySelectorAll("[data-press-holding]").forEach(button => { button.dataset.pressHolding = "false"; });
+      root.querySelectorAll("[data-press-holding]").forEach(button => { if (button.stopHold) button.stopHold(); });
       delete root.dataset.vtInteractionFocus;
     };
     paint();
