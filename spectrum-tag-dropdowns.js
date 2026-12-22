@@ -58,7 +58,7 @@
     },
   ];
 
-  function createDropdown(design, { collapsed = false, onSelectionChange = null } = {}) {
+  function createDropdown(design, { collapsed = true, onSelectionChange = null } = {}) {
     const selected = new Set();
     const root = document.createElement("div");
     root.className = `sc-tagdd ${design.className}`;
@@ -134,32 +134,19 @@
     return root;
   }
 
-  const mountSpectrumTagDropdowns = (host = document.querySelector("#direct-primitives")) => {
-    if (!host || host.querySelector('[data-primitive="StudioSpectrumTagDropdowns"]')) return null;
-    const section = document.createElement("section");
-    section.className = "sc-section sc-tagdd-family";
-    section.dataset.primitive = "StudioSpectrumTagDropdowns";
-    section.innerHTML = `
-      <div class="sc-section-head">
-        <h2>Spectrum tag dropdowns</h2>
-        <p>StudioSpectrumTagRailDropdown · StudioSpectrumTagMatrixDropdown · StudioSpectrumTagChecklistDropdown</p>
-      </div>
-      <div class="sc-family-versions">MULTI-SELECT · TAP A SELECTED TAG AGAIN TO DESELECT · ALPHABETICAL = SPECTRUM ORDER</div>
-      <div class="sc-tagdd-examples"></div>`;
-    const list = section.querySelector(".sc-tagdd-examples");
-    const dropdowns = [];
-    DESIGNS.forEach((design) => {
-      const specimen = document.createElement("div");
-      specimen.className = "sc-tagdd-specimen";
-      specimen.innerHTML = `<div class="sc-tagdd-specimen-label">${design.title}</div>`;
-      const dropdown = createDropdown(design);
-      specimen.append(dropdown);
-      list.append(specimen);
-      dropdowns.push(dropdown);
-    });
-    host.append(section);
+  const mountSpectrumTagDropdowns = (host = document.querySelector('[data-primitive="StudioDropdown"] .sc-family-container')) => {
+    if (!host || host.querySelector("[data-spectrum-tag-dropdown-column]")) return null;
+    const column = document.createElement("div");
+    column.className = "sc-stage sc-tagdd-stage";
+    column.dataset.spectrumTagDropdownColumn = "";
+    const stack = document.createElement("div");
+    stack.className = "sc-tagdd-column";
+    const dropdowns = DESIGNS.map((design) => createDropdown(design, { collapsed: true }));
+    dropdowns.forEach((dropdown) => stack.append(dropdown));
+    column.append(stack);
+    host.append(column);
     dropdowns.forEach((dropdown) => dropdown._refresh());
-    return section;
+    return column;
   };
 
 
