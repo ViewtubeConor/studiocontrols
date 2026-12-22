@@ -61,7 +61,7 @@ test("click swaps colors three times at 180ms, then fades for 1s and removes", (
 });
 
 test("close buttons are keyboard accessible with a named action and reduced-motion support", () => {
-  assert.ok(js.includes('aria-label="Remove ${label}"'));
+  assert.ok(js.includes('aria-label="Remove ${LABEL}"'));
   assert.ok(js.includes("prefers-reduced-motion"));
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
