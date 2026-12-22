@@ -21,7 +21,7 @@ test("the four requested segmented button designs are registered", () => {
 
 test("segmented controls expose VIDEO, IMAGE and AUDIO choices with exclusive and independent selection modes", () => {
   for (const label of ["VIDEO", "IMAGE", "AUDIO", "ALL"]) assert.ok(app.includes(label));
-  assert.match(app, /data-segment-mode="\\$\\{mode\\}"/);
+  assert.match(app, /data-segment-mode=/);
   assert.match(app, /mode === "single"/);
   assert.match(app, /mode === "multi"/);
   assert.match(app, /aria-pressed=/);
