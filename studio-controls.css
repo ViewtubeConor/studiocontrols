@@ -2209,7 +2209,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   --sc-number-background:var(--sc-secondary);
   --sc-slider-track-height:max(8px,calc(var(--sc-height)*.208));
   --sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38));
-  --sc-slider-track-stroke:var(--sc-stroke);
+  --sc-slider-track-stroke:2px;
   --sc-slider-pct:50%;
   position:relative;
   display:grid;
@@ -2234,6 +2234,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 }
 .sc-slider-control[data-layout="left"] { grid-template-columns:var(--sc-height) minmax(0,1fr); }
 .sc-slider-control[data-layout="right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
+.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }
 .sc-slider-control[data-layout="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
 
 .sc-slider-control > .sc-word-rail {
