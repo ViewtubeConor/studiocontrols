@@ -17,6 +17,7 @@ const icon = (kind) => {
   return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" data-icon-source="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail sc-split-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
+const innerRail = (kind, side) => rail(kind, side).replace('class="sc-rail sc-split-rail"', 'class="sc-inner-section-rail sc-rail sc-split-rail"');
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const StudioSplitButton = (split) => {
@@ -120,7 +121,16 @@ const StudioCollapsingTopSplitModule = (split) => {
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
       <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${right}</summary>
-      <div class="sc-module-body">STUDIO UI</div>
+      <div class="sc-module-body">
+        <section class="sc-inner-section" data-vt-studio-inner-section="true" data-size="standard">
+          <div class="sc-inner-section-head">
+            ${innerRail("layers", "start")}
+            <span class="sc-inner-section-title">INNER SECTION</span>
+            ${innerRail("layout-dashboard", "end")}
+          </div>
+          <div class="sc-inner-section-body">STUDIO UI</div>
+        </section>
+      </div>
     </details>`;
 };
 
