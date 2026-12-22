@@ -180,9 +180,12 @@
         const hasMatrixSelection = Boolean(dropdown?._selected?.size);
         const selectedAttached = attachedSelected();
         const removeMode = !hasMatrixSelection && selectedAttached.length > 0;
-        applyButton.innerHTML = removeMode
-          ? "<span>REMOVE</span><span>TAGS</span>"
-          : "<span>APPLY</span><span>TAGS</span>";
+        const actionFace = applyButton.querySelector("[data-thumbnail-action-face]");
+        const title = actionFace?.querySelector(".sc-text-title");
+        const subtitle = actionFace?.querySelector(".sc-text-subtitle");
+        if (title) title.textContent = removeMode ? "REMOVE" : "APPLY";
+        if (subtitle) subtitle.textContent = "TAGS";
+        if (actionFace) actionFace.dataset.textFormat = "two-line";
         applyButton.setAttribute("data-thumbnail-tag-remove", String(removeMode));
         applyButton.disabled = !hasMatrixSelection && !removeMode;
       };
