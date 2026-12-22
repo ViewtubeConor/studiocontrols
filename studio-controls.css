@@ -64,10 +64,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 :root[data-size="compact"] .sc-module-body { padding:6px; font-size:12px; }
 .sc-collapsing {
   display:grid;
-  grid-template-rows:var(--sc-height) 0fr;
+  grid-template-rows:var(--sc-rail-size) 0fr;
   transition:grid-template-rows 320ms cubic-bezier(.2,.75,.2,1);
 }
-.sc-collapsing[open] { grid-template-rows:var(--sc-height) 1fr; }
+.sc-collapsing[open] { grid-template-rows:var(--sc-rail-size) 1fr; }
 .sc-collapsing > .sc-module-body {
   display:block;
   box-sizing:border-box;
