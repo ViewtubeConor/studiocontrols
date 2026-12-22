@@ -45,5 +45,5 @@ test("StudioTextBox keeps its own black display glyphs and is not editable focus
 
 test("Library X2 page loads the dedicated StudioTextBox stylesheet", async () => {
   const html = await read("../index.html");
-  assert.match(html, /href="\\.\\/text-box-controls\\.css"/);
+  assert.ok(html.includes('href="./text-box-controls.css"'));
 });
