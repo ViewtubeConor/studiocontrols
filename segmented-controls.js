@@ -16,13 +16,16 @@ function segmentedGroup(id, title, mode, split, initial = ["video"]) {
     ? `<button class="sc-rail sc-split-rail sc-segment-all" type="button" data-rail="start" data-segment-all aria-pressed="${allPressed}" aria-label="All media">ALL</button>`
     : "";
   return `
-    <div class="sc-stage sc-segmented-stage">
+    <div class="sc-segmented-specimen">
+      <div class="sc-segmented-label">${title}</div>
+      <div class="sc-stage sc-segmented-stage">
       <div class="sc-control sc-split-shell sc-split-control sc-segmented-group"
         id="${id}" data-geometry="shared-split" data-vt-studio-control="true"
         data-vt-studio-control-family="segmented" data-size="standard"
         data-split="${split}" data-segment-mode="${mode}"
         data-selected-values="${values.join(",")}" role="group" aria-label="${title}">
         ${rail}${optionMarkup}
+      </div>
       </div>
     </div>`;
 }
