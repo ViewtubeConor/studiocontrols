@@ -353,3 +353,42 @@
   pointer-events:auto;
   transition:padding-block 220ms ease,visibility 0s;
 }
+
+
+/* Full-bleed thumbnail with a flush, edge-to-edge options rail. */
+.sc-thumbnail-module-content {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-module > .sc-module-body,
+.sc-thumbnail-module[open] > .sc-module-body {
+  padding:0;
+}
+.sc-thumbnail-module-preview {
+  flex:0 0 auto;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border:0;
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+}
+.sc-thumbnail-module-segments {
+  display:flex;
+  align-self:stretch;
+  width:100%;
+  min-width:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+}
+.sc-thumbnail-module-segments .sc-segment-rows,
+.sc-thumbnail-module-segments .sc-segmented-row {
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-module-segments .sc-segmented-row {
+  border-radius:0;
+}
