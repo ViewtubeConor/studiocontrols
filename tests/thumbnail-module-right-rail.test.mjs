@@ -8,7 +8,7 @@ test("thumbnail module end checkbox inherits canonical split-right rail geometry
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   const start = app.indexOf("const StudioThumbnailSegmentedModule =");
-  const end = app.indexOf("\\nconst StudioThumbnailTextInputHeaderModule", start);
+  const end = app.indexOf("const StudioThumbnailTextInputHeaderModule", start);
   const factory = app.slice(start, end);
   assert.match(factory, /data-split="double"/);
   assert.match(factory, /class="[^"]*sc-split-rail[^"]*sc-binary-choice[^"]*is-color-swap[^"]*sc-thumbnail-x-checkbox/);
