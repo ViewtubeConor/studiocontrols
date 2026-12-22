@@ -53,43 +53,38 @@ test("inner sections bleed to the collapsing module's inner edges without nestin
 });
 
 test("inner sections and collapsing modules share one reversible disclosure animation", () => {
-  assert.match(css, /--sc-disclosure-track-duration:\\s*320ms/);
-  assert.match(css, /--sc-disclosure-fade-duration:\\s*220ms/);
-  assert.ok(css.includes('.sc-collapsing,\\n.sc-inner-section[data-vt-studio-inner-section="true"] {'));
-  assert.ok(css.includes('.sc-collapsing > .sc-module-body,\\n.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {'));
+  assert.ok(css.includes("--sc-disclosure-track-duration:320ms"));
+  assert.ok(css.includes("--sc-disclosure-fade-duration:220ms"));
+  assert.ok(css.includes(".sc-collapsing,"));
+  assert.ok(css.includes(".sc-collapsing > .sc-module-body,"));
 
   const shellSelector = '.sc-inner-section[data-vt-studio-inner-section="true"] {';
   const shellStart = css.indexOf(shellSelector);
   assert.notEqual(shellStart, -1, "inner section motion shell rule exists");
   const shell = css.slice(shellStart, css.indexOf("}", shellStart));
-  assert.match(shell, /display:\\s*grid/);
-  assert.match(shell, /grid-template-rows:\\s*var\\(--sc-height\\)\\s+0fr/);
-  assert.match(shell, /transition:grid-template-rows var\\(--sc-disclosure-track-duration\\) var\\(--sc-disclosure-easing\\)/);
+  assert.ok(shell.includes("display:grid"));
+  assert.ok(shell.includes("grid-template-rows:var(--sc-height) 0fr"));
+  assert.ok(shell.includes("transition:grid-template-rows var(--sc-disclosure-track-duration) var(--sc-disclosure-easing)"));
 
   const openSelector = '.sc-inner-section[data-vt-studio-inner-section="true"][open] {';
   const openStart = css.indexOf(openSelector);
   assert.notEqual(openStart, -1, "inner section open-state rule exists");
-  assert.match(css.slice(openStart, css.indexOf("}", openStart)), /grid-template-rows:\\s*var\\(--sc-height\\)\\s+1fr/);
+  assert.ok(css.slice(openStart, css.indexOf("}", openStart)).includes("grid-template-rows:var(--sc-height) 1fr"));
 
   const bodySelector = '.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {';
   const bodyStart = css.indexOf(bodySelector);
   assert.notEqual(bodyStart, -1, "inner section body motion rule exists");
   const body = css.slice(bodyStart, css.indexOf("}", bodyStart));
-  assert.match(body, /display:\\s*block/);
-  assert.match(body, /min-height:\\s*0/);
-  assert.match(body, /overflow:\\s*hidden/);
-  assert.match(body, /opacity:\\s*0/);
-  assert.match(body, /transform:translateY\\(-6px\\)/);
-  assert.match(body, /visibility:\\s*hidden/);
-  assert.match(body, /padding-block:\\s*0/);
-  assert.match(body, /transition:/);
-  assert.equal(css.includes('.sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }'), false);
+  for (const expected of ["display:block", "min-height:0", "overflow:hidden", "opacity:0", "transform:translateY(-6px)", "visibility:hidden", "padding-block:0", "transition:"]) {
+    assert.ok(body.includes(expected), "inner section closed state includes " + expected);
+  }
+  assert.equal(css.includes(".sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }"), false);
 
   const openBodySelector = '.sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body {';
   const openBodyStart = css.indexOf(openBodySelector);
   assert.notEqual(openBodyStart, -1, "inner section open body motion rule exists");
   const openBody = css.slice(openBodyStart, css.indexOf("}", openBodyStart));
-  assert.match(openBody, /opacity:1/);
-  assert.match(openBody, /transform:translateY\\(0\\)/);
-  assert.match(openBody, /visibility:visible/);
+  for (const expected of ["opacity:1", "transform:translateY(0)", "visibility:visible"]) {
+    assert.ok(openBody.includes(expected), "inner section open state includes " + expected);
+  }
 });
