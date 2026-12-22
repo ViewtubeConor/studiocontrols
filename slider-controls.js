@@ -163,8 +163,6 @@
       range.setAttribute("aria-valuetext", formatted);
       readout.textContent = formatted;
       root.dataset.value = String(current);
-      const progress = max === min ? 0 : ((current - min) / (max - min)) * 100;
-      root.style.setProperty("--sc-slider-progress", progress + "%");
       root.querySelectorAll('[data-action="decrement"]').forEach(button => { button.disabled = disabled || current <= min; });
       root.querySelectorAll('[data-action="increment"]').forEach(button => { button.disabled = disabled || current >= max; });
     }
