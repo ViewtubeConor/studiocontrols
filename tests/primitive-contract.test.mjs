@@ -657,13 +657,17 @@ test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion 
   assert.ok(!css.includes('.sc-legend-chevron {'));
 });
 
-test("Legend Multi count badge is square and uses global sizing and typography tokens", async () => {
+test("Legend Multi count badge is square and scales to the global text height", async () => {
   const css = await read("../studio-controls.css");
+  const multi = css.match(/\.sc-legend-multi\s*\{([^}]+)\}/);
   const start = css.indexOf(".sc-legend-count-badge {");
   const end = css.indexOf("}", start);
   const badge = css.slice(start, end);
-  assert.match(badge, /width:calc\(var\(--sc-height\)\*\.5\)/);
-  assert.match(badge, /height:calc\(var\(--sc-height\)\*\.5\)/);
+  assert.ok(multi, "multi dropdown defines its badge size token");
+  assert.match(multi[1], /--sc-legend-count-box:calc\(var\(--sc-font-size\)\*\.8\)/);
+  assert.match(badge, /width:var\(--sc-legend-count-box\)/);
+  assert.match(badge, /height:var\(--sc-legend-count-box\)/);
+  assert.match(badge, /min-height:var\(--sc-legend-count-box\)/);
   assert.match(badge, /aspect-ratio:1/);
-  assert.match(badge, /font-size:calc\(var\(--sc-height\)\*\.32\)/);
+  assert.match(badge, /font-size:calc\(var\(--sc-legend-count-box\)\*\.62\)/);
 });
