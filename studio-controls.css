@@ -1352,7 +1352,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 /* Legend Multi Dropdown — one standard dropdown consuming the global size tier. */
-.sc-legend-multi { position:relative; width:100%; min-width:0; --sc-legend-label-height:calc(var(--sc-height)*.45); --sc-legend-label-font:calc(var(--sc-font-size)*.36); }
+.sc-legend-multi { position:relative; width:100%; min-width:0; --sc-legend-label-height:calc(var(--sc-height)*.45); --sc-legend-label-font:calc(var(--sc-font-size)*.36); --sc-legend-count-box:calc(var(--sc-font-size)*.8); }
 .sc-legend-multi[data-open="true"] { z-index:600; isolation:isolate; }
 .sc-legend-anchor { position:relative; width:100%; min-width:0; }
 .sc-legend-label {
@@ -2219,8 +2219,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-slider-control {
   --sc-number-background:var(--sc-secondary);
   --sc-slider-track-height:max(8px,calc(var(--sc-height)*.208));
-  --sc-slider-thumb-width:calc(var(--sc-height)*.28);
-  --sc-slider-thumb-height:calc(var(--sc-height)*.78);
+  --sc-slider-thumb-width:calc(var(--sc-height)*.3333333);
+  --sc-slider-thumb-height:calc(var(--sc-height)*.6666667);
   --sc-slider-track-stroke:var(--sc-stroke);
   --sc-slider-pct:50%;
   position:relative;
@@ -2333,7 +2333,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   border:0;
   border-radius:999px;
   outline:0;
-  background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%);
+  background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%);
   box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border);
   cursor:pointer;
   touch-action:pan-y;
