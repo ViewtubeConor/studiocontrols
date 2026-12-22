@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../module-controls.css", import.meta.url), "utf8");
+const coreCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("thumbnail segmented module is registered as a first-class Studio module", () => {
   assert.match(app, /const StudioThumbnailSegmentedModule\s*=\s*\(/);
@@ -19,11 +20,15 @@ test("thumbnail preview preserves a 16:9 media frame and meaningful alternative 
 });
 
 test("module contains an accessible single-select segmented button group", () => {
-  assert.match(app, /class="sc-segmented-group[^"]*"[^>]*data-segment-mode="single"/);
-  assert.match(app, /aria-label="Thumbnail framing"/);
-  assert.match(app, /data-segment-option="fit"/);
-  assert.match(app, /data-segment-option="fill"/);
-  assert.match(app, /data-segment-option="crop"/);
+  assert.match(app, /class="[^"]*sc-segmented-group[^"]*"[^>]*data-segment-mode="single"/);
+  assert.match(app, /aria-label="Thumbnail options"/);
+  assert.doesNotMatch(app, /PREVIEW FRAMING/);
+  assert.match(css, /\.sc-thumbnail-module-content[^{]*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-thumbnail-module-preview[^{]*\{[^}]*width:100%/s);
+  assert.match(css, /\.sc-thumbnail-module-segments[^{]*\{[^}]*width:100%/s);
+  assert.match(app, /data-segment-option="info"/);
+  assert.match(app, /data-segment-option="tags"/);
+  assert.match(app, /data-segment-option="notes"/);
 });
 
 test("thumbnail module uses the shared collapsing module and disclosure motion", () => {
@@ -37,4 +42,16 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
   assert.match(css, /\.sc-thumbnail-module\[open\]\s*\{[^}]*grid-template-rows:var\(--sc-rail-size\) 1fr/s);
   assert.match(css, /\.sc-thumbnail-module\s*>\s*\.sc-module-body\s*\{[^}]*visibility:hidden[^}]*transition:padding-block 220ms ease,visibility 0s 220ms/s);
   assert.match(css, /\.sc-thumbnail-module\[open\]\s*>\s*\.sc-module-body\s*\{[^}]*visibility:visible/s);
+});
+
+test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
+  assert.ok(app.includes('data-thumbnail-x-checkbox role="checkbox"'));
+  assert.ok(app.includes('aria-checked="false"'));
+  assert.ok(app.includes("sc-binary-mark-arm-a"));
+  assert.ok(app.includes("sc-binary-mark-arm-b"));
+  assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
+  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail {"));
+  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path {"));
+  assert.ok(coreCss.includes("stroke-dashoffset:100;"));
+  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }"));
 });

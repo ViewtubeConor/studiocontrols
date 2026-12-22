@@ -214,9 +214,9 @@ const StudioPanelModule = (id) => {
 /** Thumbnail preview paired with the canonical responsive segmented control. */
 const StudioThumbnailSegmentedModule = (id) => {
   const options = [
-    { value:"fit", label:"FIT" },
-    { value:"fill", label:"FILL" },
-    { value:"crop", label:"CROP" }
+    { value:"info", label:"INFO" },
+    { value:"tags", label:"TAGS" },
+    { value:"notes", label:"NOTES" }
   ];
   const optionMarkup = options.map((option,index)=>`
     <button class="sc-segment-option" type="button" data-segment-option="${option.value}"
@@ -232,30 +232,27 @@ const StudioThumbnailSegmentedModule = (id) => {
         data-geometry="shared-split" data-vt-studio-control="true"
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
-        <span class="sc-module-title">THUMBNAIL / FRAMING</span>
-        ${rail("chevron","end",'data-chevron-rail="true"')}
+        <span class="sc-module-title">THUMBNAIL</span>
+        <span class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" tabindex="0" aria-label="Thumbnail module option" aria-checked="false" data-state="off">
+          <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
+        </span>
       </summary>
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
           <div class="sc-thumbnail-module-preview" role="img" aria-label="Thumbnail preview, 16 by 9">
-            <span class="sc-thumbnail-module-preview-kicker">STUDIO PREVIEW</span>
             <span class="sc-thumbnail-module-preview-title">YOUR THUMBNAIL</span>
-            <span class="sc-thumbnail-module-preview-meta">16:9 · VIDEO</span>
             <span class="sc-thumbnail-module-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6z"/></svg>
             </span>
           </div>
-          <div class="sc-thumbnail-module-controls">
-            <div class="sc-thumbnail-module-label">PREVIEW FRAMING</div>
-            <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
-              data-geometry="shared-split" data-vt-studio-control="true"
-              data-vt-studio-control-family="segmented" data-size="standard"
-              data-split="none" data-segment-mode="single" data-selected-values="fit"
-              role="group" aria-label="Thumbnail framing">
-              <div class="sc-segment-measure" aria-hidden="true">${optionMarkup}</div>
-              <div class="sc-segment-rows" data-segment-rows>
-                <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
-              </div>
+          <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
+            data-geometry="shared-split" data-vt-studio-control="true"
+            data-vt-studio-control-family="segmented" data-size="standard"
+            data-split="none" data-segment-mode="single" data-selected-values="info"
+            role="group" aria-label="Thumbnail options">
+            <div class="sc-segment-measure" aria-hidden="true">${optionMarkup}</div>
+            <div class="sc-segment-rows" data-segment-rows>
+              <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
             </div>
           </div>
         </div>
@@ -399,6 +396,15 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  if (thumbnailCheckbox) {
+    event.preventDefault();
+    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
+    thumbnailCheckbox.classList.toggle("is-on", checked);
+    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
+    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    return;
+  }
   const multiHeader = event.target.closest(".sc-ms-header");
   if (multiHeader) {
     const section = multiHeader.closest(".sc-ms-section");
@@ -451,6 +457,15 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   }
 });
 document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  if (thumbnailCheckbox && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
+    thumbnailCheckbox.classList.toggle("is-on", checked);
+    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
+    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    return;
+  }
   const dropdown = event.target.closest(".sc-legend-multi");
   if (!dropdown) return;
   const options = [...dropdown.querySelectorAll("[data-legend-option]")];
