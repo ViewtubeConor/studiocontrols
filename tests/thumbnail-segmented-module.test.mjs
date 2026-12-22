@@ -240,3 +240,23 @@ test("thumbnail INFO badges are enlarged and use one border without an extra foc
   assert.doesNotMatch(css, /\.sc-thumbnail-asset-info span\s*,/);
   assert.match(css, /\.sc-thumbnail-asset-info\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
 });
+
+
+test("thumbnail X checkbox overrides the shared split-rail stretch rule with a locked square size", () => {
+  assert.match(coreCss, /\.sc-split-shell\[data-split="double"\]\s*>\s*\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+  assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\[aria-checked="true"\]\s*\{[^}]*background:var\(--sc-primary\)/s);
+  assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-checked",\s*String\(checked\)\)/);
+  assert.match(app, /thumbnailCheckbox\.dataset\.state\s*=\s*checked\s*\?\s*"on"\s*:\s*"off"/);
+});
+
+test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and consistent internal spacing", () => {
+  const detail = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
+  assert.ok(detail);
+  assert.match(detail[1], /box-sizing:border-box/);
+  assert.match(detail[1], /padding:8px/);
+  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:0/s);
+  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*display:flex[^}]*flex-direction:column[^}]*gap:8px/s);
+  assert.match(css, /\.sc-thumbnail-asset-info\s*\{[^}]*gap:8px/s);
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*gap:8px/s);
+  assert.match(css, /\.sc-thumbnail-tag-actions\s*\{[^}]*gap:8px/s);
+});
