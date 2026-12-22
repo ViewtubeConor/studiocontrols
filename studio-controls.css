@@ -2589,6 +2589,10 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 /* Keep the outer and nested disclosures on one shared motion contract. */
 .sc-collapsing,
 .sc-inner-section[data-vt-studio-inner-section="true"] {
+  display:grid;
+  grid-template-rows:var(--sc-height) 0fr;
+  min-height:0;
+  overflow:hidden;
   transition:grid-template-rows var(--sc-disclosure-duration) ease;
 }
 .sc-collapsing > .sc-module-body,
@@ -2599,6 +2603,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   overflow:hidden;
   visibility:hidden;
   pointer-events:none;
+  padding:0 12px;
   transition:visibility 0s var(--sc-disclosure-duration);
 }
 .sc-collapsing[open] > .sc-module-body,
