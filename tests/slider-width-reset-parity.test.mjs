@@ -6,17 +6,17 @@ const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("slider track fills its inset center rail at the Library X2 width", () => {
-  const trackStart = css.indexOf("\\n.sc-slider-track {");
-  const trackEnd = css.indexOf("\\n.sc-slider-control:focus-within", trackStart);
+  const trackStart = css.indexOf("\n.sc-slider-track {");
+  const trackEnd = css.indexOf("\n.sc-slider-control:focus-within", trackStart);
   const trackRule = css.slice(trackStart, trackEnd);
-  const rangeStart = css.indexOf("\\n.sc-slider-range {");
-  const rangeEnd = css.indexOf("\\n.sc-slider-range::-webkit-slider-runnable-track", rangeStart);
+  const rangeStart = css.indexOf("\n.sc-slider-range {");
+  const rangeEnd = css.indexOf("\n.sc-slider-range::-webkit-slider-runnable-track", rangeStart);
   const rangeRule = css.slice(rangeStart, rangeEnd);
-  assert.match(trackRule, /padding:\\s*0\\s+calc\\(var\\(--sc-height\\)\\s*\\*\\s*\\.18\\)\\s*;/);
-  assert.match(rangeRule, /width:\\s*100%\\s*;/);
-  assert.match(rangeRule, /max-width:\\s*100%\\s*;/);
-  assert.match(rangeRule, /margin:\\s*0\\s*;/);
-  assert.doesNotMatch(rangeRule, /width:\\s*70%/);
+  assert.match(trackRule, /padding:\s*0\s+calc\(var\(--sc-height\)\s*\*\s*\.18\)\s*;/);
+  assert.match(rangeRule, /width:\s*100%\s*;/);
+  assert.match(rangeRule, /max-width:\s*100%\s*;/);
+  assert.match(rangeRule, /margin:\s*0\s*;/);
+  assert.doesNotMatch(rangeRule, /width:\s*70%/);
 });
 
 test("reset control reuses ViewTube's exact reset classes and Lucide RefreshCw glyph", () => {
@@ -30,9 +30,9 @@ test("reset control reuses ViewTube's exact reset classes and Lucide RefreshCw g
 });
 
 test("reset rail has no decorative circular or secondary-color fill", () => {
-  const railRule = css.match(/\\.sc-slider-control\\[data-layout="double-reset"\\] > \\.sc-slider-reset-rail\\s*\\{([^}]*)\\}/)?.[1] ?? "";
-  const buttonRule = css.match(/\\.sc-slider-control\\[data-layout="double-reset"\\] \\.vt-studio-side-counter__reset\\s*\\{([^}]*)\\}/)?.[1] ?? "";
-  assert.match(railRule, /background:\\s*transparent\\s*;/);
-  assert.match(buttonRule, /background:\\s*transparent\\s*;/);
-  assert.doesNotMatch(buttonRule, /border-radius:\\s*50%/);
+  const railRule = css.match(/\.sc-slider-control\[data-layout="double-reset"\] > \.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
+  const buttonRule = css.match(/\.sc-slider-control\[data-layout="double-reset"\] \.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(railRule, /background:\s*transparent\s*;/);
+  assert.match(buttonRule, /background:\s*transparent\s*;/);
+  assert.doesNotMatch(buttonRule, /border-radius:\s*50%/);
 });
