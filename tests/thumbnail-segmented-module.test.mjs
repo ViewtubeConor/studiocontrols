@@ -184,3 +184,18 @@ test("thumbnail segmented separator is single and NOTES field keeps its right ed
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
+
+
+test("thumbnail APPLY / REMOVE actions use the canonical global two-line Studio button face", () => {
+  assert.match(app, /class="sc-split-label sc-face"[^>]*data-text-format="two-line"/);
+  assert.match(app, /data-thumbnail-apply-tags[^>]*>[\\s\\S]*?class="sc-split-label sc-face"[^>]*data-text-format="two-line"/);
+  assert.match(app, /<span class="sc-text-title">APPLY<\\/span><span class="sc-text-subtitle">TAGS<\\/span>/);
+  assert.match(dropdowns, /<span class="sc-text-title">REMOVE<\\/span><span class="sc-text-subtitle">TAGS<\\/span>/);
+  assert.doesNotMatch(css, /\\.sc-thumbnail-apply-tags\\s*\\{[^}]*font-size:/s);
+});
+
+test("thumbnail detail and all INFO, TAGS, NOTES panels include right-side padding inside their width", () => {
+  assert.match(css, /\\.sc-thumbnail-module-detail\\s*\\{[^}]*box-sizing:border-box/s);
+  assert.match(css, /\\.sc-thumbnail-module-panel\\s*\\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*padding:8px/s);
+  assert.match(css, /\\.sc-thumbnail-module-panel\\s*\\{[^}]*min-width:0/s);
+});
