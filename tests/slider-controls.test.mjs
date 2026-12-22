@@ -9,14 +9,16 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-test("StudioSlider preserves the four split and reset compositions", () => {
+test("StudioSlider exposes only full split-left, mirrored split-right, and split-left reset designs", () => {
   assert.ok(app.includes('["Slider Split Left", "left"'));
   assert.ok(app.includes('["Slider Split Right", "right"'));
-  assert.ok(app.includes('["Slider Double Split", "double"'));
-  assert.ok(app.includes('["Slider Double Split Reset", "double-reset"'));
-  assert.ok(app.includes('if (layout === "left") root.append(makeRail("start"), track)'));
-  assert.ok(app.includes('else if (layout === "right") root.append(track, makeRail("end"))'));
-  assert.ok(app.includes('else if (layout === "double-reset") root.append(resetRail, makeRail("start"), track, readout)'));
+  assert.ok(app.includes('["Slider Split Left Reset", "left-reset"'));
+  assert.ok(!app.includes('["Slider Double Split", "double"'));
+  assert.ok(!app.includes('["Slider Double Split Reset", "double-reset"'));
+  assert.ok(app.includes('if (layout === "right") root.append(readout, track, makeRail("end"))'));
+  assert.ok(app.includes('else if (layout === "left-reset") root.append(resetRail, makeRail("start"), track, readout)'));
+  assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
+  assert.ok(app.includes('root.dataset.vtStudioSlider = layout === "left-reset" ? "split-left-reset" : "split-" + layout'));
 });
 
 test("slider values snap to min-anchored steps and expose accessible range state", () => {
@@ -28,8 +30,9 @@ test("slider values snap to min-anchored steps and expose accessible range state
   assert.ok(app.includes("--sc-slider-pct"));
 });
 
-test("slider rails reuse the shared counter chevron controls", () => {
+test("slider rails reuse the shared counter chevrons with the default black glyph color", () => {
   assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
+  assert.ok(css.includes(".sc-slider-control > .sc-word-rail .sc-side-action { color:#000; }"));
   assert.ok(app.includes('button.className = "sc-side-action"'));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
@@ -46,7 +49,9 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
   assert.ok(css.includes("overflow:hidden"));
   assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="double"]'));
+  assert.ok(css.includes('.sc-slider-control[data-layout="left-reset"]'));
+  assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-readout'));
+  assert.ok(css.includes('border-right:var(--sc-stroke) solid var(--sc-border)'));
 });
 
 test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
@@ -59,8 +64,8 @@ test("slider center keeps the Library X2 track thickness and shortens only its l
   assert.ok(css.includes("border-radius:var(--sc-slider-radius)"));
 });
 
-test("slider progress uses secondary fill over the global 100-percent primary center", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-primary) var(--sc-slider-pct) 100%)"));
+test("slider progress uses secondary fill on the left and a 50-percent secondary mix on the right", () => {
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
@@ -72,15 +77,15 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-slider-radius)*.5)"));
   assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
-  assert.ok(css.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
+  assert.ok(!css.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
-test("slider center stays at the global 100-percent primary fill", () => {
+test("slider center field stays fully primary while the unfilled range uses a 50-percent secondary mix", () => {
   const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
   assert.ok(trackRule.includes("background:var(--sc-primary)"));
   assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
-  assert.ok(css.includes("var(--sc-primary) var(--sc-slider-pct) 100%"));
+  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%"));
 });
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
@@ -96,12 +101,12 @@ test("slider readout retains the Library X2 value cell typography and focus stat
 test("reset uses the ViewTube reset icon and remains visually transparent", () => {
   assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
   assert.ok(app.includes('class="vt-studio-side-counter__reset-icon"'));
-  assert.ok(app.includes('d="M20 7v5h-5"'));
-  assert.ok(app.includes('d="M4 17v-5h5"'));
-  assert.ok(app.includes('d="M3.51 9a9 9 0 0 1 14.88-3.36L20 7"'));
-  assert.ok(app.includes('d="M20.49 15a9 9 0 0 1-14.88 3.36L4 17"'));
-  const railRule = css.match(/\.sc-slider-control\[data-layout="double-reset"\] > \.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
-  const buttonRule = css.match(/\.sc-slider-control\[data-layout="double-reset"\] \.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.ok(app.includes('d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"'));
+  assert.ok(app.includes('d="M21 3v5h-5"'));
+  assert.ok(app.includes('d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
+  assert.ok(app.includes('d="M8 16H3v5"'));
+  const railRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] > \.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
+  const buttonRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] \.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(railRule, /background:transparent/);
   assert.match(buttonRule, /background:transparent/);
 });
