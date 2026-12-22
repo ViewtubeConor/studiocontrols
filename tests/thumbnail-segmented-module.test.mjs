@@ -102,7 +102,7 @@ test("thumbnail notes panel has no helper heading and centers the text area in i
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*display:flex/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*align-items:center/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*justify-content:center/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:min\(100%,\s*560px\)/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:100%[^}]*max-width:\s*560px/s);
 });
 
 test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag family text and fill", () => {
@@ -112,4 +112,36 @@ test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag
   assert.match(familyCss, /\.vt-studio-spectrum-tag\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
   assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,\\s*var\(--vt-spectrum-tag-color\) 35%,\\s*white\)/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
+});
+
+
+test("thumbnail segmented group has no exposed colored backing row beneath its single option rail", () => {
+  assert.match(css, /\.sc-thumbnail-module-segments\s*\{[^}]*background:transparent/s);
+  assert.match(css, /\.sc-thumbnail-module-segments\s*\{[^}]*padding:0/s);
+});
+
+test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
+  const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
+  assert.ok(panelRules.length);
+  assert.match(panelRules.at(-1)[1], /padding:\s*8px/);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*560px/s);
+});
+
+test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter two-line apply button", () => {
+  assert.match(app, /data-thumbnail-tag-actions/);
+  assert.match(app, /data-thumbnail-tag-matrix/);
+  assert.match(app, /data-thumbnail-apply-tags/);
+  assert.match(app, /<span>APPLY<\/span><span>TAGS<\/span>/);
+  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap\s*\{[^}]*flex:\s*3 1 0/s);
+  assert.match(css, /\.sc-thumbnail-apply-tags\s*\{[^}]*flex:\s*1 1 0/s);
+});
+
+test("thumbnail tag matrix supports the complete alphabetical spectrum and applies selected tags", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(dropdowns, /mountThumbnailTagMatrix/);
+  assert.match(dropdowns, /data-thumbnail-tag-matrix/);
+  assert.match(dropdowns, /data-thumbnail-apply-tags/);
+  assert.match(dropdowns, /SPECTRUM_DEMO_LABELS/);
+  assert.match(dropdowns, /data-thumbnail-tag/);
 });

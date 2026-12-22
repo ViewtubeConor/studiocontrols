@@ -471,11 +471,13 @@
 
 /* The thumbnail options rail uses one shared bottom edge: the option separators
    terminate exactly at the horizontal divider instead of stopping above it. */
-.sc-thumbnail-module-segments {
+.sc-segmented-group.sc-thumbnail-module-segments {
   height:auto;
   min-height:0;
   max-height:none;
+  padding:0;
   border:0;
+  background:transparent;
 }
 .sc-thumbnail-module-segments .sc-segmented-row {
   box-sizing:border-box;
@@ -513,15 +515,16 @@
   box-sizing:border-box;
   width:100%;
   min-height:calc(var(--sc-height) * 2 + 16px);
-  padding:12px;
+  padding:8px;
 }
 .sc-thumbnail-notes.sc-textarea {
   display:block;
   box-sizing:border-box;
-  width:min(100%,560px);
+  width:100%;
+  max-width:560px;
   min-width:0;
   min-height:calc(var(--sc-height)*2);
-  margin:auto;
+  margin:0;
   padding:8px;
   border:var(--sc-stroke) solid var(--sc-border);
   border-radius:var(--sc-radius);
@@ -694,4 +697,68 @@
   height:var(--sc-rail-size);
   min-height:var(--sc-rail-size);
   border-bottom:var(--sc-stroke) solid var(--sc-border);
+}
+
+
+/* Thumbnail tag actions: the matrix trigger owns three quarters of the rail;
+   APPLY TAGS stays a compact two-line Studio button in the remaining quarter. */
+.sc-thumbnail-tag-actions {
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  margin-top:8px;
+}
+.sc-thumbnail-tag-matrix-wrap {
+  position:relative;
+  flex:3 1 0;
+  min-width:0;
+}
+.sc-thumbnail-tag-matrix-wrap .sc-tagdd {
+  width:100%;
+  min-width:0;
+  margin:0;
+}
+.sc-thumbnail-tag-matrix-wrap .sc-tagdd-label { display:none; }
+.sc-thumbnail-tag-matrix-wrap .sc-tagdd-trigger {
+  width:100%;
+  min-width:0;
+  height:var(--sc-height);
+  padding:0 calc(var(--sc-height) * .64 + 14px) 0 10px;
+}
+.sc-thumbnail-tag-matrix-wrap .sc-tagdd-menu {
+  position:absolute;
+  z-index:40;
+  top:calc(100% + 4px);
+  right:0;
+  left:0;
+  max-height:320px;
+  margin:0;
+}
+.sc-thumbnail-apply-tags {
+  display:flex;
+  flex:1 1 0;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  box-sizing:border-box;
+  min-width:0;
+  min-height:var(--sc-height);
+  height:auto;
+  padding:2px 4px;
+  font-size:calc(var(--sc-font-size) * .58);
+  line-height:.9;
+  white-space:normal;
+}
+.sc-thumbnail-apply-tags > span {
+  display:block;
+  max-width:100%;
+  overflow:hidden;
+  text-align:center;
+}
+.sc-thumbnail-apply-tags:disabled {
+  cursor:not-allowed;
+  opacity:.55;
 }
