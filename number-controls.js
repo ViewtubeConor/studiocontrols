@@ -42,7 +42,11 @@
       button.setAttribute("aria-label", previous ? "Previous value" : "Next value");
       button.disabled = Boolean(disabled);
       button.innerHTML = glyph(direction);
-      button.addEventListener("click", () => onStep(previous ? -1 : 1));
+      button.addEventListener("click", (event) => {
+        if (didRepeat && event.detail > 0) { didRepeat = false; return; }
+        didRepeat = false;
+        onStep(previous ? -1 : 1);
+      });
       button.addEventListener("pointerdown", () => hold(previous ? -1 : 1, button));
       ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach((type) => button.addEventListener(type, hold.stop));
       rail.append(button);
@@ -70,6 +74,7 @@
     let repeatTimer = null;
     let repeatActive = false;
     let heldButton = null;
+    let didRepeat = false;
     const root = document.createElement("div");
     root.className = "sc-number-control";
     root.dataset.layout = layout;
@@ -119,10 +124,12 @@
       stopRepeat();
       if (disabled || button.disabled) return;
       heldButton = button;
+      didRepeat = false;
       button.dataset.pressHolding = "true";
       repeatActive = true;
       repeatTimer = window.setTimeout(function repeat() {
         if (!repeatActive) return;
+        didRepeat = true;
         stepValue(direction);
         repeatTimer = window.setTimeout(repeat, repeatIntervalMs);
       }, holdDelayMs);
