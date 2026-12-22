@@ -2076,3 +2076,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:calc(-1 * var(--sc-stroke));
 }
+
+.sc-segmented-icon-group .sc-segment-measure > .sc-segment-icon-option {
+  flex:0 0 var(--sc-height);
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+}
