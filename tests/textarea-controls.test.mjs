@@ -19,8 +19,8 @@ test("textarea preserves ViewTube writing-surface sizing and multiline behavior"
   assert.match(app, /data-vt-studio-field-kind="textarea"/);
   assert.match(css, /--sc-textarea-min-height:\s*92px/);
   assert.match(css, /resize:\s*vertical/);
-  assert.match(css, /font-size:\s*var\(--sc-font-size\)/);
-  assert.match(css, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
+  assert.match(css, /font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
+  assert.match(css, /-webkit-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);
 });
 
 test("textarea labels use ViewTube field hooks and remain full-width", async () => {
