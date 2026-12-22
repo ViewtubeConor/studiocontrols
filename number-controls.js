@@ -142,8 +142,8 @@
     const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
     if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
-      lowerButton = rail.querySelectorAll("button")[0];
-      upperButton = rail.querySelectorAll("button")[1];
+      upperButton = rail.querySelectorAll("button")[0];
+      lowerButton = rail.querySelectorAll("button")[1];
       if (arrowSide === "left") root.append(rail, face);
       else root.append(face, rail);
     } else {
