@@ -14,7 +14,8 @@ test("the module and stylesheet are wired into the library page", () => {
 test("exactly one CLOSEABLE badge is rendered and follows the selected global size", () => {
   assert.match(js, /const LABEL = "CLOSEABLE"/);
   assert.match(js, /data-size="standard"/);
-  assert.match(js, /\$\{badgeMarkup\(\)\}/);
+  assert.match(js, /const specimenMarkup = \(\) => badgeMarkup\(\)/);
+  assert.match(js, /\$\{specimenMarkup\(\)\}/);
   assert.doesNotMatch(js, /const TIERS|const LABELS|SLOT \$\{|LABELS\.map/);
   assert.match(css, /--cb-height:\s*var\(--sc-height\)/);
   assert.match(css, /--cb-stroke:\s*var\(--sc-stroke\)/);
