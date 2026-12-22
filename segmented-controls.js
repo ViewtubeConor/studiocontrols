@@ -1,9 +1,8 @@
 const SEGMENTED_OPTIONS = [
   { value: "all", label: "ALL", icon: "layers" },
-  { value: "projects", label: "PROJECTS", icon: "folder" },
-  { value: "content", label: "CONTENT", icon: "layout-grid" },
   { value: "docs", label: "DOCS", icon: "file-text" },
   { value: "video", label: "VIDEO", icon: "video" },
+  { value: "content", label: "CONTENT", icon: "layout-grid" },
   { value: "favorites", label: "FAVORITES", icon: "star" }
 ];
 

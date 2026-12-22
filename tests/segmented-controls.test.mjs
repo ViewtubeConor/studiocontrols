@@ -20,13 +20,12 @@ test("the family includes four text segmented designs and one icon-only design",
   ]) assert.ok(app.includes(name), `missing ${name}`);
 });
 
-test("all six requested categories are in the requested order and use appropriate Lucide icons", () => {
+test("the five requested categories are in ALL, DOCS, VIDEO, CONTENT, FAVORITES order", () => {
   const expected = [
     ['value: "all"', 'label: "ALL"', 'icon: "layers"'],
-    ['value: "projects"', 'label: "PROJECTS"', 'icon: "folder"'],
-    ['value: "content"', 'label: "CONTENT"', 'icon: "layout-grid"'],
     ['value: "docs"', 'label: "DOCS"', 'icon: "file-text"'],
     ['value: "video"', 'label: "VIDEO"', 'icon: "video"'],
+    ['value: "content"', 'label: "CONTENT"', 'icon: "layout-grid"'],
     ['value: "favorites"', 'label: "FAVORITES"', 'icon: "star"']
   ];
   let previous = -1;
@@ -37,6 +36,14 @@ test("all six requested categories are in the requested order and use appropriat
     assert.ok(app.includes(icon));
     previous = index;
   }
+  assert.doesNotMatch(app, /value: "projects"/);
+});
+
+test("all segmented design specimens are stacked in a single full-width column", () => {
+  const layout = css.match(/\.sc-segmented-examples\s*\{([^}]+)\}/);
+  assert.ok(layout, "segmented specimen layout exists");
+  assert.match(layout[1], /grid-template-columns:\s*1fr\s*;/);
+  assert.doesNotMatch(layout[1], /repeat\(2/);
 });
 
 test("single-select and multi-select retain their distinct selection behavior", () => {
