@@ -289,7 +289,9 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               <div class="sc-thumbnail-tag-actions" data-thumbnail-tag-actions>
                 <div class="sc-thumbnail-tag-matrix-wrap" data-thumbnail-tag-matrix></div>
                 <button class="sc-control sc-button sc-thumbnail-apply-tags" type="button" data-thumbnail-apply-tags disabled>
-                  <span>APPLY</span><span>TAGS</span>
+                  <span class="sc-split-label sc-face" data-vt-studio-button-face data-thumbnail-action-face data-text-format="two-line">
+                    <span class="sc-text-title">APPLY</span><span class="sc-text-subtitle">TAGS</span>
+                  </span>
                 </button>
               </div>
             </section>
