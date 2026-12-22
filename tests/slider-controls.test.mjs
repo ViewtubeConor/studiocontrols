@@ -39,6 +39,7 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(app.includes('readout.className = "sc-slider-readout"'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
+  assert.ok(css.includes(".sc-slider-control[data-layout=\\"right\\"] > .sc-slider-track { grid-column:1; }"));
   assert.ok(css.includes("width:var(--sc-height)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
   assert.ok(css.includes("letter-spacing:-.055em"));
@@ -65,6 +66,7 @@ test("slider center and handle reproduce the final libraryx 2 input treatment", 
   assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
   assert.ok(css.includes("background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("--sc-slider-track-stroke:2px"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("width:var(--sc-slider-thumb-size)"));
   assert.ok(css.includes("height:var(--sc-slider-thumb-size)"));
