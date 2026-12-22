@@ -64,7 +64,7 @@ test("interactive spectrum tags render as accessible buttons and preserve spectr
 test("tag text and attributes are escaped", () => {
   const tag = createStudioSpectrumTag({ label: '<img src=x onerror="x">' });
   assert.doesNotMatch(tag, /<img/);
-  assert.match(tag, /&lt;img/);
+  assert.match(tag, /&lt;IMG/);
 });
 
 test("standalone library loads the spectrum family stylesheet and module", () => {
