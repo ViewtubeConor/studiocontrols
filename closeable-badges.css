@@ -1,25 +1,20 @@
-/* Closeable badges: one design per size tier. Tier geometry is read from the shared tier tokens
-   in tokens.css, so the badge is always (tier height - 2 x stroke) tall and sits centered in the
-   full tier slot (one stroke above and below), where a bordered control's border would be.
-   Close-button ratios come from Library X2 and are relative to the badge height. */
-.sc-closeable-badges__tier { margin: 0 0 14px; }
-.sc-closeable-badges__label { margin: 0 0 6px; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
-.sc-closeable-badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
-.sc-closeable-badges__tools { margin-top: 8px; }
-.sc-closeable-badges__reset { padding: 8px 12px; border: 2px solid #000; border-radius: 4px; background: #fff; color: #000; cursor: pointer; font-size: 11px; font-weight: 900; }
-
-.sc-closeable-badge-row[data-tier="supreme"]  { --cb-height: var(--sc-supreme-height);  --cb-stroke: var(--sc-supreme-stroke);  --cb-font: var(--sc-supreme-font);  --cb-text-stroke: var(--sc-supreme-text-stroke); }
-.sc-closeable-badge-row[data-tier="standard"] { --cb-height: var(--sc-standard-height); --cb-stroke: var(--sc-standard-stroke); --cb-font: var(--sc-standard-font); --cb-text-stroke: var(--sc-standard-text-stroke); }
-.sc-closeable-badge-row[data-tier="compact"]  { --cb-height: var(--sc-compact-height);  --cb-stroke: var(--sc-compact-stroke);  --cb-font: var(--sc-compact-font);  --cb-text-stroke: var(--sc-compact-text-stroke); }
-.sc-closeable-badge-row[data-tier="mini"]     { --cb-height: var(--sc-mini-height);     --cb-stroke: var(--sc-mini-stroke);     --cb-font: var(--sc-mini-font);     --cb-text-stroke: var(--sc-mini-text-stroke); }
-.sc-closeable-badge-row[data-tier="micro"]    { --cb-height: var(--sc-micro-height);    --cb-stroke: var(--sc-micro-stroke);    --cb-font: var(--sc-micro-font);    --cb-text-stroke: var(--sc-micro-text-stroke); }
-
+/* One closeable badge specimen inherits the selected global size tier. */
+.sc-closeable-badges__body { display:flex; align-items:flex-start; width:100%; }
 .sc-closeable-badge-row {
-  --cb-rail: calc(var(--cb-height) - (var(--cb-stroke) * 2));
-  --cb-close: calc(var(--cb-rail) * .8);
-  --cb-gap: calc(var(--cb-rail) * .3);
-  --cb-inset: calc(var(--cb-rail) * .1);
-  --cb-text: color-mix(in srgb, var(--sc-primary) 50%, white);
+  --cb-height:var(--sc-height);
+  --cb-stroke:var(--sc-stroke);
+  --cb-font:var(--sc-font-size);
+  --cb-text-stroke:var(--sc-text-stroke);
+  --cb-rail:calc(var(--cb-height) - (var(--cb-stroke) * 2));
+  --cb-close:calc(var(--cb-rail) * .8);
+  --cb-gap:calc(var(--cb-rail) * .3);
+  --cb-inset:calc(var(--cb-rail) * .1);
+  --cb-text:color-mix(in srgb, var(--sc-primary) 50%, white);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  min-width:0;
 }
 .sc-closeable-badge-slot { display: inline-flex; align-items: center; flex: 0 0 auto; max-width: 100%; height: var(--cb-height); min-height: var(--cb-height); }
 .sc-closeable-badge {
