@@ -70,3 +70,27 @@ test("all text areas keep the canonical focus outline visible by default with th
   assert.match(rule, /border-radius:\s*var\(--sc-radius\)/);
   assert.doesNotMatch(css, /:root\[data-focus-mode\] \.sc-textarea:focus(?:-visible)?\s*\{[^}]*outline:0/i);
 });
+
+
+test("top split textarea module uses its entire body interior as the editable textarea", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /const StudioTopSplitTextAreaModule\s*=/);
+  const factory = app.slice(app.indexOf("const StudioTopSplitTextAreaModule"), app.indexOf("const StudioCollapsingTopSplitModule"));
+  assert.match(factory, /<textarea[^>]*class="[^"]*sc-module-body-textarea[^"]*sc-textarea/);
+  assert.doesNotMatch(factory, /<div class="sc-module-body"[^>]*>\s*<div|sc-textarea-family|sc-textarea-specimen/);
+  assert.match(app, /\["StudioTopSplitTextAreaModule", "Top split module · text area body"/);
+});
+
+test("top split module textarea body inherits the complete StudioTextArea default and focus contract", async () => {
+  const css = await read("../studio-controls.css");
+  const moduleCss = await read("../module-controls.css");
+  const rule = moduleCss.match(/\.sc-top-split-textarea-module > \.sc-module-body-textarea\s*\{([^}]*)\}/)?.[1] || "";
+  assert.match(rule, /width:\s*100%/);
+  assert.match(rule, /min-width:\s*0/);
+  assert.match(rule, /box-sizing:\s*border-box/);
+  assert.match(rule, /border-radius:\s*0/);
+  assert.match(rule, /border:\s*0/);
+  assert.match(rule, /box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
+  assert.match(moduleCss, /\.sc-top-split-textarea-module > \.sc-module-body-textarea:focus/);
+  assert.match(moduleCss, /\.sc-top-split-textarea-module > \.sc-module-body-textarea:focus-visible/);
+});
