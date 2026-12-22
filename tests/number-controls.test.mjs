@@ -36,6 +36,8 @@ test("double-side number controls compose independent counters with divider and 
   assert.ok(css.includes(".sc-number-control"));
   assert.ok(css.includes(".sc-number-face"));
   assert.ok(css.includes(".sc-number-rail"));
+  assert.ok(css.includes("grid-template-columns:minmax(112px,180px) minmax(0,1fr)"));
+  assert.ok(css.includes(".sc-number-grid > :not(.sc-toggle-label)"));
 });
 
 test("number controls inherit all five global tiers, shared focus, rail geometry and reduced motion", async () => {
