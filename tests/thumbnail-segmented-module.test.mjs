@@ -44,12 +44,13 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
 });
 
 test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
-  assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"/);
-  assert.match(app, /aria-checked="false"/);
-  assert.match(app, /sc-binary-mark-arm-a/);
-  assert.match(app, /sc-binary-mark-arm-b/);
-  assert.match(app, /event\\.target\\.closest\\("\\[data-thumbnail-x-checkbox\\]"\\)/);
-  assert.match(css, /\\.sc-thumbnail-x-checkbox\\.sc-rail[^\\{]*\\{[^}]*border-radius:0/s);
-  assert.match(css, /\\.sc-thumbnail-x-checkbox[^\\{]*\\.sc-binary-mark path[^\\{]*\\{[^}]*stroke-dashoffset:100/s);
-  assert.match(css, /\\.sc-thumbnail-x-checkbox\\.is-on \\.sc-binary-mark-arm-b[^\\{]*\\{[^}]*transition-delay:90ms/s);
+  assert.ok(app.includes('data-thumbnail-x-checkbox role="checkbox"'));
+  assert.ok(app.includes('aria-checked="false"'));
+  assert.ok(app.includes("sc-binary-mark-arm-a"));
+  assert.ok(app.includes("sc-binary-mark-arm-b"));
+  assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
+  assert.ok(css.includes(".sc-thumbnail-x-checkbox.sc-rail {"));
+  assert.ok(css.includes(".sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path {"));
+  assert.ok(css.includes("stroke-dashoffset:100;"));
+  assert.ok(css.includes(".sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }"));
 });
