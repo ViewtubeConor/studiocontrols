@@ -125,7 +125,7 @@ const StudioTopSplitModule = (split) => {
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
       <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel()}${right}</div>
-      <div class="sc-module-body">STUDIO UI</div>
+      <div class="sc-module-body"><div class="sc-module-body-content"><strong class="sc-module-body-title">STUDIO UI</strong><p class="sc-module-body-subtitle">Studio control text and supporting detail.</p></div></div>
     </section>`;
 };
 
@@ -139,7 +139,7 @@ const StudioTopSplitInputModule = (split, id) => {
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-vt-studio-top-split-input-module="true" data-size="standard" data-tone="default">
       ${header}
-      <div class="sc-module-body">STUDIO UI</div>
+      <div class="sc-module-body"><div class="sc-module-body-content"><strong class="sc-module-body-title">STUDIO UI</strong><p class="sc-module-body-subtitle">Studio control text and supporting detail.</p></div></div>
     </section>`;
 };
 
@@ -151,8 +151,8 @@ const StudioCollapsingTopSplitModule = (split) => {
       <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${right}</summary>
       <div class="sc-module-body">
         <div class="sc-module-body-content">
-          <strong class="sc-module-body-kicker">MODULE CONTENT</strong>
-          <p>Supporting content sits in the outer module body before the nested section. It demonstrates the spacing and reading flow between the module header and its inner section.</p>
+          <strong class="sc-module-body-title">MODULE CONTENT</strong>
+          <p class="sc-module-body-subtitle">Supporting content sits in the outer module body before the nested section. It demonstrates the spacing and reading flow between the module header and its inner section.</p>
         </div>
         <details class="sc-inner-section" data-vt-studio-inner-section="true" data-size="standard" open>
           <summary class="sc-inner-section-head">
@@ -162,8 +162,8 @@ const StudioCollapsingTopSplitModule = (split) => {
           </summary>
           <div class="sc-inner-section-body">
             <div class="sc-inner-section-content">
-              <strong>INNER SECTION CONTENT</strong>
-              <p>This body belongs to the nested collapsible section. Its content remains inside the full-width section perimeter and is revealed or hidden by its own header.</p>
+              <strong class="sc-module-body-title">INNER SECTION CONTENT</strong>
+              <p class="sc-module-body-subtitle">This body belongs to the nested collapsible section. Its content remains inside the full-width section perimeter and is revealed or hidden by its own header.</p>
             </div>
           </div>
         </details>
@@ -186,7 +186,7 @@ const StudioMultiSectionModule = (id) => {
         <span class="sc-ms-rail" aria-hidden="true">${icon(section.icon)}</span><span class="sc-ms-label">${section.label}</span>
       </button>
       <div class="sc-ms-panel" id="${id}-panel-${section.key}" role="region" aria-labelledby="${id}-header-${section.key}" aria-hidden="${index!==0}">
-        <div class="sc-ms-panel-inner">${section.body}</div>
+        <div class="sc-ms-panel-inner"><div class="sc-module-body-content"><strong class="sc-module-body-title">${section.label} CONTENT</strong><p class="sc-module-body-subtitle">${section.body.split("\n")[1] || section.body}</p></div></div>
       </div>
     </section>`).join("")}
   </div>`;
