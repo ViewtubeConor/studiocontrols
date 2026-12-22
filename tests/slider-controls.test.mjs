@@ -36,7 +36,7 @@ test("slider increment and decrement buttons follow the three requested split la
 
 test("slider controls inherit global tier, paired colors, focus and disabled styling", () => {
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(css.includes("--sc-" + tier + "-height"));
-  for (const selector of [".sc-slider-control", ".sc-slider-track", ".sc-slider-thumb", ".sc-slider-rail", ".sc-slider-value"]) assert.ok(css.includes(selector));
+  for (const selector of [".sc-slider-control", ".sc-slider-track", "::-webkit-slider-thumb", ".sc-slider-rail", ".sc-slider-value"]) assert.ok(css.includes(selector));
   assert.ok(css.includes("var(--sc-primary)") && css.includes("var(--sc-secondary)"));
   assert.ok(css.includes("prefers-reduced-motion"));
 });
