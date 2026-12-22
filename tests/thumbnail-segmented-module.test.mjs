@@ -233,10 +233,13 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
 });
 
 test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
-  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap[^}]*gap:4px/s);
+  const tagsRules = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)];
+  assert.match(tagsRules.at(-1)[1], /gap:8px/);
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
   assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*flex:0 0 auto/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%/s);
-  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:8px/s);
+  const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)];
+  assert.match(panelRules.at(-1)[1], /padding:0/);
 });
 
 test("thumbnail INFO badges are enlarged and use one border without an extra focus outline", () => {
