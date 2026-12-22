@@ -42,8 +42,8 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }'));
   assert.ok(css.includes("width:var(--sc-height)"));
-  assert.ok(css.includes("font:inherit"));
-  assert.ok(!css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
   assert.ok(css.includes("font-weight:inherit"));
   assert.ok(css.includes("letter-spacing:inherit"));
   assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
@@ -57,7 +57,7 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
   assert.ok(css.includes("overflow:hidden"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(css.includes("border-radius:var(--sc-radius)"));
+  assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"left\"]"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"right\"]"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"double\"]"));
@@ -65,8 +65,8 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
 
 test("slider center and handle reproduce the final libraryx 2 input treatment", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)/3)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
   assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
   assert.ok(css.includes("background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
@@ -125,4 +125,35 @@ test("slider module parses as valid JavaScript", () => {
   const path = fileURLToPath(new URL("../slider-controls.js", import.meta.url));
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+
+test("slider handle follows the one-third by two-thirds split-section geometry", () => {
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)/3)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
+  assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
+});
+
+test("slider progress uses full-strength secondary on the left and half-strength secondary on the right", () => {
+  assert.ok(css.includes("var(--sc-secondary) 0 var(--sc-slider-pct)"));
+  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%"));
+});
+
+test("all displayed slider specimens use integer values from zero through ninety-nine", () => {
+  assert.match(app, /\["Slider Split Left",\s*"left",\s*\{\s*value:\s*42,\s*min:\s*0,\s*max:\s*99,\s*step:\s*1\s*\}\]/);
+  assert.match(app, /\["Slider Split Right",\s*"right",\s*\{\s*value:\s*68,\s*min:\s*0,\s*max:\s*99,\s*step:\s*1\s*\}\]/);
+  assert.match(app, /\["Slider Double Split",\s*"double",\s*\{\s*value:\s*65,\s*min:\s*0,\s*max:\s*99,\s*step:\s*1,\s*precision:\s*0\s*\}\]/);
+});
+
+test("slider readout typography matches the ViewTube HTML reference scale", () => {
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("line-height:.8"));
+  assert.ok(css.includes("letter-spacing:-.055em"));
+});
+
+test("multi-dropdown count badge scales to the reference text-height proportion", () => {
+  assert.ok(css.includes("--sc-legend-count-box:calc(var(--sc-font-size)*.8)"));
+  assert.ok(css.includes("width:var(--sc-legend-count-box)"));
+  assert.ok(css.includes("height:var(--sc-legend-count-box)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-legend-count-box)*.62)"));
 });
