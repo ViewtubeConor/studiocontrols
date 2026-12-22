@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("StudioTextBox is a separate read-only display primitive", async () => {
+  const app = await read("../app.js");
+  const start = app.indexOf("const StudioTextBox =");
+  assert.notEqual(start, -1, "StudioTextBox factory is registered");
+  const end = app.indexOf("\nconst ", start + 1);
+  const factory = app.slice(start, end === -1 ? undefined : end);
+  assert.match(factory, /<div[^>]*class="[^"]*sc-text-box/);
+  assert.match(factory, /contenteditable="false"/i);
+  assert.match(factory, /aria-readonly="true"/);
+  assert.match(factory, /data-vt-studio-text-box="true"/);
+  assert.doesNotMatch(factory, /<(?:input|textarea)\b/i);
+  assert.match(app, /\["StudioTextBox",\s*"Text box"/);
+});
+
+test("StudioTextBox follows ViewTube's read-only multiline display contract", async () => {
+  const css = await read("../studio-controls.css");
+  const rule = css.match(/\.sc-text-box\s*\{([^}]*)\}/)?.[1] || "";
+  assert.match(rule, /display:\s*block/);
+  assert.match(rule, /width:\s*100%/);
+  assert.match(rule, /min-height:\s*var\(--sc-textbox-min-height/);
+  assert.match(rule, /white-space:\s*pre-wrap/);
+  assert.match(rule, /overflow-wrap:\s*anywhere/);
+  assert.match(rule, /user-select:\s*text/);
+  assert.match(rule, /cursor:\s*text/);
+  assert.match(rule, /font-size:\s*var\(--sc-textbox-font-size\)/);
+  assert.match(rule, /-webkit-text-stroke:\s*var\(--sc-textbox-text-stroke\)/);
+  assert.match(rule, /box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
+  assert.match(css, /--sc-textbox-min-height:\s*92px/);
+});
+
+test("StudioTextBox keeps its own black display glyphs and is not editable focus UI", async () => {
+  const css = await read("../studio-controls.css");
+  const app = await read("../app.js");
+  assert.match(css, /\.sc-text-box\s*\{[^}]*color:\s*#000/s);
+  assert.match(css, /\.sc-text-box\s*\{[^}]*-webkit-text-stroke:\s*var\(--sc-textbox-text-stroke\) #000/s);
+  assert.doesNotMatch(css, /:root\[data-focus-mode\][^{]*\.sc-text-box/);
+  assert.match(app, /READ-ONLY TEXT DISPLAY/);
+});
