@@ -39,7 +39,7 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(app.includes('readout.className = "sc-slider-readout"'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
-  assert.ok(css.includes(".sc-slider-control[data-layout=\\"right\\"] > .sc-slider-track { grid-column:1; }"));
+  assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }'));
   assert.ok(css.includes("width:var(--sc-height)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
   assert.ok(css.includes("letter-spacing:-.055em"));
