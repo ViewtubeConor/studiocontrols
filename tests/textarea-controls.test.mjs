@@ -83,13 +83,14 @@ test("top split textarea module uses its entire body interior as the editable te
 
 test("top split module textarea body inherits the complete StudioTextArea default and focus contract", async () => {
   const css = await read("../studio-controls.css");
-  const rule = css.match(/\.sc-module-body-textarea\s*\{([^}]*)\}/)?.[1] || "";
+  const moduleCss = await read("../module-controls.css");
+  const rule = moduleCss.match(/\.sc-top-split-textarea-module > \.sc-module-body-textarea\s*\{([^}]*)\}/)?.[1] || "";
   assert.match(rule, /width:\s*100%/);
   assert.match(rule, /min-width:\s*0/);
   assert.match(rule, /box-sizing:\s*border-box/);
   assert.match(rule, /border-radius:\s*0/);
   assert.match(rule, /border:\s*0/);
   assert.match(rule, /box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
-  assert.match(css, /\.sc-module-body-textarea:focus/);
-  assert.match(css, /\.sc-module-body-textarea:focus-visible/);
+  assert.match(moduleCss, /\.sc-top-split-textarea-module > \.sc-module-body-textarea:focus/);
+  assert.match(moduleCss, /\.sc-top-split-textarea-module > \.sc-module-body-textarea:focus-visible/);
 });
