@@ -236,7 +236,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
-      data-vt-library-component="StudioThumbnailSegmentedModule"
+      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
       <summary class="sc-control sc-split-shell sc-split-control sc-module-head"
         data-geometry="shared-split" data-vt-studio-control="true"
