@@ -2375,7 +2375,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   .sc-slider-specimen { grid-template-columns:1fr; gap:6px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .sc-slider-control,.sc-slider-control .sc-side-action svg,.sc-slider-range::-webkit-slider-thumb,.sc-slider-range::-moz-range-thumb { transition:none!important; animation:none!important; }
+  .sc-slider-control,.sc-slider-range::-webkit-slider-thumb,.sc-slider-range::-moz-range-thumb { transition:none!important; animation:none!important; }
 }
 
 
