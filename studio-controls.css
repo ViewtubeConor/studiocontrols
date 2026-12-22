@@ -2029,7 +2029,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   --sc-slider-thumb-height:calc(var(--sc-height)*.78);
   --sc-slider-stroke:var(--sc-stroke);
   --sc-slider-radius:var(--sc-radius);
-  --sc-slider-progress:0%;
   position:relative;
   display:grid;
   align-items:stretch;
