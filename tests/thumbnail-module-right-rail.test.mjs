@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("thumbnail text-input header is rebuilt on the top-split input geometry", async () => {
+test("thumbnail text-input header uses the top-split input module structure and geometry", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   const start = app.indexOf("const StudioThumbnailSegmentedModule =");
@@ -12,10 +12,11 @@ test("thumbnail text-input header is rebuilt on the top-split input geometry", a
   const factory = app.slice(start, end);
 
   assert.match(factory, /inputField\(\x60\$\{id\}-header\x60, "simple", "double"\)/);
+  assert.match(factory, /\.replace\("<label class=", "<summary class="\)/);
   assert.match(factory, /sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head/);
   assert.match(factory, /data-thumbnail-header-saturation/);
   assert.match(factory, /data-rail="end"/);
-  assert.doesNotMatch(factory, /data-thumbnail-header-saturation[^>]*>[\s\S]*?<svg/i);
+  assert.match(factory, /<button class="sc-rail sc-split-rail sc-thumbnail-header-saturation"[^>]*><\/button>/);
   assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:var\(--sc-split-rail-track\)[^}]*height:100%/s);
   assert.match(css, /\.sc-split-rail\[data-rail="end"\]\s*\{\s*border-radius:0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) 0/);
 });
