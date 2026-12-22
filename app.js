@@ -216,7 +216,7 @@ const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY",
 const thumbnailSpectrumColor = (index) => PALETTE[index % PALETTE.length];
 const thumbnailTagMarkup = () => THUMBNAIL_ASSET_TAGS.map((label,index) => `
   <button class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
-    aria-pressed="${index===0}" style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
+    aria-pressed="false" style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
 
 const thumbnailInfoBadgeMarkup = () => [
   { icon:"info", label:"ASSET · THUMBNAIL_FINAL.PNG" },
@@ -256,7 +256,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
         ${header}
-        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox aria-label="Thumbnail option" aria-pressed="false" data-state="off">
+        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" role="checkbox" aria-checked="false" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox aria-label="Select thumbnail" data-state="off">
           <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
         </button>
       </summary>
@@ -451,9 +451,9 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   if (thumbnailCheckbox) {
     event.preventDefault();
     event.stopPropagation();
-    const checked = thumbnailCheckbox.getAttribute("aria-pressed") !== "true";
+    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
     thumbnailCheckbox.classList.toggle("is-on", checked);
-    thumbnailCheckbox.setAttribute("aria-pressed", String(checked));
+    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
     thumbnailCheckbox.dataset.state = checked ? "on" : "off";
     return;
   }
