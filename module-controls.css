@@ -862,7 +862,13 @@
 .sc-thumbnail-tag-actions { margin-top:0; }
 
 /* Panel sections share the detail wrapper's single eight-pixel inset. */
-.sc-thumbnail-module-panel { padding:0; }
+.sc-thumbnail-module-panel {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
 
 .sc-thumbnail-asset-info { gap:8px; }
 .sc-thumbnail-asset-tags { gap:8px; }
