@@ -69,6 +69,7 @@
     let current = normalize(value);
     let repeatTimer = null;
     let repeatActive = false;
+    let heldButton = null;
     const root = document.createElement("div");
     root.className = "sc-number-control";
     root.dataset.layout = layout;
@@ -111,10 +112,13 @@
       repeatActive = false;
       if (repeatTimer !== null) window.clearTimeout(repeatTimer);
       repeatTimer = null;
+      if (heldButton) delete heldButton.dataset.pressHolding;
+      heldButton = null;
     };
     const hold = (direction, button) => {
       stopRepeat();
       if (disabled || button.disabled) return;
+      heldButton = button;
       button.dataset.pressHolding = "true";
       repeatActive = true;
       repeatTimer = window.setTimeout(function repeat() {
@@ -131,8 +135,8 @@
     const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold);
     if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
-      lowerButton = rail.querySelectorAll("button")[1];
-      upperButton = rail.querySelectorAll("button")[0];
+      lowerButton = rail.querySelectorAll("button")[0];
+      upperButton = rail.querySelectorAll("button")[1];
       if (arrowSide === "left") root.append(rail, face);
       else root.append(face, rail);
     } else {
