@@ -2393,7 +2393,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   max-width:66.6667%;
   min-width:0;
   height:var(--sc-slider-track-height);
-  margin:0 auto;
+  margin-block:0;
+  margin-inline:auto;
   padding:0;
   border:0;
   border-radius:var(--sc-radius);
