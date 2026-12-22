@@ -14,9 +14,9 @@ test("collapsing module headers use the shared right chevron rail for none and s
   assert.doesNotMatch(factory, /sc-disclosure/);
 });
 
-test("none and split-left collapsing headers retain the shared left/body/right rail geometry", () => {
-  assert.match(css, /\.sc-collapsing \.sc-module-head\[data-split="none"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
-  assert.match(css, /\.sc-collapsing \.sc-module-head\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
+test("none and split-left collapsing headers use shared shell geometry with an end rail", () => {
+  assert.match(css, /\.sc-split-shell\[data-split="none"\]\[data-end-rail="true"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-split-shell\[data-split="left"\]\[data-end-rail="true"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/s);
 });
 
 test("dropdown triggers do not hide their right chevron in none or split-left layouts", () => {
