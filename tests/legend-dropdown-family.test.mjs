@@ -25,7 +25,14 @@ test("Legend chevron inherits the global dropdown chevron without local styling 
 
 test("Legend trigger text stays vertically centered independently of the fixed menu", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-legend-trigger\s+\.sc-dropdown-label\s*\{[^}]*transform:\s*none/s);
+  const rule = css.match(/\\.sc-legend-trigger\\s+\\.sc-dropdown-label\\s*\\{([^}]*)\\}/s);
+  assert.ok(rule, "missing Legend trigger label alignment rule");
+  assert.match(rule[1], /align-items:\\s*center/);
+  assert.match(rule[1], /justify-content:\\s*center/);
+  assert.match(rule[1], /align-self:\\s*stretch/);
+  assert.match(rule[1], /line-height:\\s*1/);
+  assert.match(rule[1], /transform:\\s*none\\s*!important/);
+  assert.match(css, /\\.sc-legend-label\\s*\\{[^}]*position:\\s*absolute/s);
 });
 
 test("Legend selected-count badge is black with white text and a black tier border", async () => {
