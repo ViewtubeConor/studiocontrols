@@ -482,4 +482,216 @@
   height:var(--sc-rail-size);
   min-height:var(--sc-rail-size);
   border-bottom:var(--sc-stroke) solid var(--sc-border);
+}.sc-thumbnail-asset-info span {
+  font-size:10px;
+  font-weight:900;
+  line-height:1;
+}
+.sc-thumbnail-asset-info strong {
+  overflow-wrap:anywhere;
+  font-size:var(--sc-font-size);
+  font-weight:1000;
+  line-height:1.05;
+}
+.sc-thumbnail-asset-tags {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:4px;
+}
+/* Inherit Vault's canonical StudioSpectrumTag badge geometry and unselected color. */
+.sc-thumbnail-spectrum-tag { flex:0 0 auto; }
+.sc-thumbnail-spectrum-tag.is-selected,
+.sc-thumbnail-spectrum-tag[aria-pressed="true"] {
+  background:var(--vt-spectrum-tag-color);
+  color:#000;
+}
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  min-height:calc(var(--sc-height) * 2 + 16px);
+  padding:12px;
+}
+.sc-thumbnail-notes.sc-textarea {
+  display:block;
+  box-sizing:border-box;
+  width:min(100%,560px);
+  min-width:0;
+  min-height:calc(var(--sc-height)*2);
+  margin:auto;
+  padding:8px;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-field-rest);
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.35;
+  resize:vertical;
+}
+.sc-thumbnail-notes.sc-textarea:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-focus);
+}
+@media(max-width:520px) {
+  .sc-thumbnail-module-content { grid-template-columns:minmax(0,1fr); }
+  .sc-thumbnail-module-controls { gap:6px; }
+}
+
+/* Match the multi-section module's 220ms grid disclosure motion. */
+.sc-thumbnail-module {
+  grid-template-rows:var(--sc-rail-size) 0fr;
+  transition:grid-template-rows 220ms ease;
+}
+.sc-thumbnail-module[open] {
+  grid-template-rows:var(--sc-rail-size) 1fr;
+}
+.sc-thumbnail-module > .sc-module-body {
+  padding-block:0;
+  opacity:1;
+  transform:none;
+  visibility:hidden;
+  pointer-events:none;
+  transition:padding-block 220ms ease,visibility 0s 220ms;
+}
+.sc-thumbnail-module[open] > .sc-module-body {
+  padding-block:8px;
+  visibility:visible;
+  pointer-events:auto;
+  transition:padding-block 220ms ease,visibility 0s;
+}
+
+/* Full-bleed thumbnail with a flush, edge-to-edge options rail. */
+.sc-thumbnail-module-content {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-module > .sc-module-body,
+.sc-thumbnail-module[open] > .sc-module-body {
+  padding:0;
+}
+.sc-thumbnail-module-preview {
+  flex:0 0 auto;
+  width:100%;
+  aspect-ratio:16 / 9;
+  border:0;
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+}
+.sc-thumbnail-module-segments {
+  display:flex;
+  align-self:stretch;
+  width:100%;
+  min-width:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+}
+.sc-thumbnail-module-segments .sc-segment-rows,
+.sc-thumbnail-module-segments .sc-segmented-row {
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-module-segments .sc-segmented-row {
+  border-radius:0;
+}
+
+
+/* Thumbnail asset detail panels — keep the global Studio field and spectrum exceptions. */
+.sc-thumbnail-module-header-input {
+  grid-column:2;
+  width:100%;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  padding:0 8px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:1000;
+  line-height:1;
+  text-transform:uppercase;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-thumbnail-module-header-input:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:-3px;
+  background:color-mix(in srgb,var(--sc-primary) 72%,white);
+}
+.sc-thumbnail-x-checkbox.sc-rail {
+  appearance:none;
+  padding:0;
+  border:0;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  cursor:pointer;
+}
+.sc-thumbnail-x-checkbox.sc-rail:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:-2px;
+  z-index:3;
+}
+.sc-thumbnail-module-detail {
+  width:100%;
+  min-width:0;
+  border-top:var(--sc-stroke) solid var(--sc-border);
+  background:#fff;
+}
+.sc-thumbnail-module-panel {
+  width:100%;
+  min-width:0;
+  padding:8px;
+}
+.sc-thumbnail-module-panel[hidden] { display:none; }
+.sc-thumbnail-asset-info {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+.sc-thumbnail-asset-info > div {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+  padding:6px 8px;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-face);
+}
+.sc-thumbnail-asset-info span,.sc-thumbnail-notes.sc-textarea:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-focus);
+}
+@media(max-width:520px) {
+  .sc-thumbnail-asset-info { grid-template-columns:minmax(0,1fr); }
+}
+
+
+/* The thumbnail options rail uses one shared bottom edge: the option separators
+   terminate exactly at the horizontal divider instead of stopping above it. */
+.sc-thumbnail-module-segments {
+  height:auto;
+  min-height:0;
+  max-height:none;
+  border:0;
+}
+.sc-thumbnail-module-segments .sc-segmented-row {
+  box-sizing:border-box;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
 }
