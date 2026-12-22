@@ -109,6 +109,17 @@ test("selected and unselected segments use the global primary and secondary pale
   assert.ok(css.includes("color:#000"));
 });
 
+test("non-split segmented buttons use black labels and secondary selected fills without changing split variants", () => {
+  const nonSplit = css.match(/\.sc-segmented-group\[data-split="none"\] \.sc-segmented-row > \.sc-segment-option\s*\{([^}]+)\}/);
+  assert.ok(nonSplit, "non-split option rule exists");
+  assert.match(nonSplit[1], /color:#000/);
+  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segmented-row > \.sc-segment-option\[aria-pressed="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-section\s*\{[^}]*color:#000/s);
+  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-only-glyph\s*\{[^}]*color:#000/s);
+  assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="left"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
+  assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="double"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
+});
+
 test("segments remain accessible and keyboard navigable", () => {
   assert.ok(app.includes('aria-hidden="true"'));
   assert.ok(app.includes("aria-label="));

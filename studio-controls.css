@@ -2504,3 +2504,22 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-closable-badge[data-layout="double"] .sc-closable-badge__lead { display:grid; place-items:center; background:var(--sc-primary); color:var(--sc-on-primary); }
 .sc-closable-badge[hidden] { display:none !important; }
 @media (max-width:520px) { .sc-closable-badge-grid { grid-template-columns:1fr; } }
+
+
+/* Non-split segmented controls: black labels/icons, with secondary selected faces.
+   Split-left/right/double variants intentionally retain their existing palette. */
+.sc-segmented-group[data-split="none"] .sc-segmented-row > .sc-segment-option {
+  color:#000;
+  -webkit-text-stroke-color:#000;
+}
+.sc-segmented-group[data-split="none"] .sc-segmented-row > .sc-segment-option[aria-pressed="true"] {
+  background:var(--sc-secondary);
+}
+.sc-segmented-group[data-split="none"] .sc-segment-icon-section,
+.sc-segmented-group[data-split="none"] .sc-segment-icon-only-glyph {
+  color:#000;
+}
+.sc-segmented-group[data-split="none"] .sc-segment-icon-section .sc-segment-icon,
+.sc-segmented-group[data-split="none"] .sc-segment-icon-only-glyph .sc-segment-icon {
+  stroke:#000;
+}
