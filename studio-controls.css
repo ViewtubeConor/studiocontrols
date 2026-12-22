@@ -1822,8 +1822,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-items:stretch;
   width:100%;
   min-width:0;
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
 }
 .sc-segmented-row + .sc-segmented-row {
   border-top:var(--sc-stroke) solid var(--sc-border);
@@ -1888,8 +1888,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:var(--sc-split-rail-track);
   min-width:var(--sc-split-rail-track);
   max-width:var(--sc-split-rail-track);
-  height:100%;
-  min-height:0;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
   aspect-ratio:1 / 1;
   margin:0;
   padding:0;
