@@ -2091,7 +2091,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   flex:1 1 auto;
   min-width:0;
   height:100%;
-  padding-inline:max(var(--sc-stroke),calc(var(--sc-height)*.12));
+  padding:0 10px;
   border:0;
   border-radius:0;
   outline:none;
