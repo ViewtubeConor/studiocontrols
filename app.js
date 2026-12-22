@@ -254,7 +254,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
           rail("scan-search", "end"),
           '<button class="sc-rail sc-split-rail sc-thumbnail-header-saturation" type="button" data-thumbnail-header-saturation data-rail="end" aria-label="Toggle saturated secondary color" aria-pressed="false" data-saturation="mixed"></button>'
         )
-    : `<div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</div>`;
+    : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</summary>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
