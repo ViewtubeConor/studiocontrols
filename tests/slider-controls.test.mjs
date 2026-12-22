@@ -30,8 +30,8 @@ test("slider values clamp, step, format and remain synchronized with the native 
 test("slider increment and decrement buttons follow the three requested split layouts", () => {
   assert.ok(app.includes('data-action="decrement"'));
   assert.ok(app.includes('data-action="increment"'));
-  assert.ok(app.includes('aria-label="Decrease value"'));
-  assert.ok(app.includes('aria-label="Increase value"'));
+  assert.ok(app.includes('"Decrease value" : "Increase value"'));
+  assert.ok(app.includes('button.setAttribute("aria-label", labelText)'));
   assert.ok(app.includes("data-slider-rail"));
 });
 
