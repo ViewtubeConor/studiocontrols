@@ -56,3 +56,20 @@ test("number controls script is loaded after the shared word-toggle implementati
   const html = await read("../index.html");
   assert.ok(html.indexOf('<script defer src="./word-toggles.js"></script>') < html.indexOf('<script defer src="./number-controls.js"></script>'));
 });
+
+
+test("counter click handlers share repeat state safely and side arrows follow numeric direction", async () => {
+  const js = await read("../number-controls.js");
+  assert.ok(js.includes("shouldIgnoreClick"), "rail click handler must receive repeat state from its owning counter");
+  assert.ok(js.includes("onClickConsumed"), "rail click handler must reset the owning counter repeat state");
+  assert.ok(js.includes('direction === "left" || direction === "down"'), "left/down must decrement; right/up must increment");
+  assert.ok(!js.includes("if (didRepeat && event.detail > 0)"), "rail must not read an out-of-scope repeat variable");
+});
+
+test("left, right and arrow number values use the same absolute center alignment", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-number-face\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /\.sc-number-face\s*\{[^}]*inset:\s*0/s);
+  assert.match(css, /\.sc-number-face\s*\{[^}]*pointer-events:\s*none/s);
+  assert.match(css, /\.sc-number-rail\s*\{[^}]*z-index:\s*1/s);
+});
