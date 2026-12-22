@@ -183,7 +183,7 @@
         applyButton.innerHTML = removeMode
           ? "<span>REMOVE</span><span>TAGS</span>"
           : "<span>APPLY</span><span>TAGS</span>";
-        applyButton.dataset.thumbnailTagRemove = String(removeMode);
+        applyButton.setAttribute("data-thumbnail-tag-remove", String(removeMode));
         applyButton.disabled = !hasMatrixSelection && !removeMode;
       };
 
