@@ -1698,6 +1698,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border-radius:0;
   outline:0;
 }
+.sc-double-number-counter .sc-number-control[data-vt-interaction-focus="true"],
+.sc-double-number-counter .sc-number-control:focus-within { outline:0 solid transparent; z-index:auto; }
 .sc-double-number-counter .sc-number-rail[data-rail="start"] { border-left:0; }
 .sc-double-number-counter .sc-number-rail[data-rail="end"] { border-right:0; }
 .sc-double-number-counter[data-variant="v2"] .sc-double-divider { display:none; }
