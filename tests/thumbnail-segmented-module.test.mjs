@@ -110,6 +110,6 @@ test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag
   assert.match(app, /--vt-spectrum-tag-color:/);
   const familyCss = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
   assert.match(familyCss, /\.vt-studio-spectrum-tag\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
-  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,var\(--vt-spectrum-tag-color\) 35%,\\s*white\)/);
+  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,\\s*var\(--vt-spectrum-tag-color\) 35%,\\s*white\)/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
 });
