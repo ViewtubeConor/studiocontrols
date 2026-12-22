@@ -57,14 +57,17 @@ test("slider inherits default and focus field fills, focus outline and readout t
   assert.ok(css.includes("background:var(--sc-field-focus)"));
   assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix,50%),var(--sc-number-background))"));
-  assert.ok(css.includes("color:var(--sc-focus-text-color,#000)"));
-  assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-focus-text-stroke-color,#000)"));
+  assert.ok(css.includes(".sc-slider-control:focus-within .sc-slider-readout"));
+  assert.ok(css.includes(".sc-slider-control[data-vt-interaction-focus=\"true\"] .sc-slider-readout"));
+  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
 });
 
 test("slider rails inherit shared split geometry, palette, disabled and reduced-motion states", () => {
   assert.ok(css.includes("var(--sc-split-rail-track)"));
   assert.ok(css.includes("var(--sc-secondary)"));
   assert.ok(css.includes(".sc-side-action:disabled"));
+  assert.ok(!css.includes(".sc-slider-control .sc-side-action {"));
+  assert.ok(!css.includes(".sc-slider-control > .sc-word-rail {"));
   assert.ok(css.includes("prefers-reduced-motion"));
   assert.ok(css.includes("--sc-supreme-height") && css.includes("--sc-standard-height"));
 });
