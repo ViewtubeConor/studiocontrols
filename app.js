@@ -510,13 +510,6 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   }
 });
 document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
-  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
-  if (thumbnailCheckbox && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    event.stopPropagation();
-    thumbnailCheckbox.click();
-    return;
-  }
   const dropdown = event.target.closest(".sc-legend-multi");
   if (!dropdown) return;
   const options = [...dropdown.querySelectorAll("[data-legend-option]")];
