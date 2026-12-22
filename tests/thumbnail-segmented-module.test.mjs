@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../module-controls.css", import.meta.url), "utf8");
+
+test("thumbnail segmented module is registered as a first-class Studio module", () => {
+  assert.match(app, /const StudioThumbnailSegmentedModule\s*=\s*\(/);
+  assert.match(app, /\["StudioThumbnailSegmentedModule",\s*"Thumbnail \/ segmented module"/);
+  assert.match(app, /data-vt-library-component="StudioThumbnailSegmentedModule"/);
+  assert.match(app, /data-vt-studio-thumbnail-segmented-module="true"/);
+});
+
+test("thumbnail preview preserves a 16:9 media frame and meaningful alternative text", () => {
+  assert.match(app, /class="sc-thumbnail-module-preview"[^>]*role="img"/);
+  assert.match(app, /aria-label="Thumbnail preview, 16 by 9"/);
+  assert.match(css, /\.sc-thumbnail-module-preview\s*\{[^}]*aspect-ratio:16\s*\/\s*9/s);
+});
+
+test("module contains an accessible single-select segmented button group", () => {
+  assert.match(app, /class="sc-segmented-group[^"]*"[^>]*data-segment-mode="single"/);
+  assert.match(app, /aria-label="Thumbnail framing"/);
+  assert.match(app, /data-segment-option="fit"/);
+  assert.match(app, /data-segment-option="fill"/);
+  assert.match(app, /data-segment-option="crop"/);
+});
+
+test("thumbnail module uses the shared collapsing module and disclosure motion", () => {
+  assert.match(app, /<details class="sc-module sc-collapsing sc-thumbnail-module"/);
+  assert.match(css, /\.sc-thumbnail-module\s*\{[^}]*width:100%/s);
+  assert.match(css, /\.sc-thumbnail-module-preview\s*\{[^}]*overflow:hidden/s);
+});
