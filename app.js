@@ -225,7 +225,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
     { value:"notes", label:"NOTES" }
   ];
   const optionMarkup = options.map((option,index)=>`
-    <button class="sc-segment-option" type="button" data-segment-option="${option.value}"
+    <button class="sc-segment-option" type="button" data-segment-option="${option.value}" data-thumbnail-panel-switch
       aria-pressed="${index===0}" aria-label="${option.label}">
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
