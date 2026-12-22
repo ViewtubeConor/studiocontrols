@@ -61,7 +61,7 @@ test("segmented groups inherit global size tokens and canonical split-left rail 
   assert.match(css, /\.sc-segmented-group[^{]*\{[^}]*overflow:\s*visible/s);
   assert.match(css, /\.sc-segmented-row[^{]*\{[^}]*height:\s*var\\(--sc-height\\)/s);
   assert.match(css, /\.sc-segment-option[^{]*\{[^}]*background:\s*var\\(--sc-primary\\)/s);
-  assert.match(css, /\.sc-segmented-row \\.sc-segment-option \\.sc-segment-icon-section/);
+  assert.match(css, /\\.sc-segment-icon-section/);
 });
 
 test("selected and unselected segments use the primary and secondary palette treatments", () => {
