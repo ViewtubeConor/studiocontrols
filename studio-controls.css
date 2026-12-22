@@ -2218,7 +2218,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   --sc-number-background:var(--sc-secondary);
   --sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571));
   --sc-slider-thumb-width:max(7px,calc(var(--sc-height)*.44));
-  --sc-slider-thumb-height:max(10px,calc(var(--sc-height)*.62));
+  --sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78));
   --sc-slider-radius:var(--sc-radius);
   --sc-slider-track-stroke:var(--sc-stroke);
   --sc-slider-pct:50%;
@@ -2429,6 +2429,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   width:var(--sc-slider-thumb-width);
   height:var(--sc-slider-thumb-height);
   margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2);
+  transform:translateY(calc(var(--sc-stroke)*-1));
   border:var(--sc-stroke) solid var(--sc-border);
   border-radius:calc(var(--sc-slider-radius)*.5);
   background:#fff;
