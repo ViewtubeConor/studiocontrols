@@ -67,7 +67,7 @@ test("close buttons are keyboard accessible with a named action and reduced-moti
 });
 
 test("the single badge specimen contains no tier labels, multiple samples, or reset controls", () => {
-  assert.match(js, /<span class="sc-closeable-badge__label">CLOSEABLE<\/span>/);
+  assert.match(js, /<span class="sc-closeable-badge__label">\\$\\{LABEL\\}<\\/span>/);
   assert.doesNotMatch(js, /sc-closeable-badges__label|sc-closeable-badges__reset|RESET BADGES|SUPREME · STANDARD/);
   assert.match(js, /class="sc-closeable-badge-row" data-size="standard"/);
 });
