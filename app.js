@@ -186,7 +186,7 @@ const StudioMultiSectionModule = (id) => {
         <span class="sc-ms-rail" aria-hidden="true">${icon(section.icon)}</span><span class="sc-ms-label">${section.label}</span>
       </button>
       <div class="sc-ms-panel" id="${id}-panel-${section.key}" role="region" aria-labelledby="${id}-header-${section.key}" aria-hidden="${index!==0}">
-        <div class="sc-ms-panel-inner"><div class="sc-module-body-content"><strong class="sc-module-body-title">${section.label} CONTENT</strong><p class="sc-module-body-subtitle">${section.body.split("\\n")[1] || section.body}</p></div></div>
+        <div class="sc-ms-panel-inner"><div class="sc-module-body-content"><strong class="sc-module-body-title">${section.label} CONTENT</strong><p class="sc-module-body-subtitle">${section.body.split("\n")[1] || section.body}</p></div></div>
       </div>
     </section>`).join("")}
   </div>`;
