@@ -62,14 +62,20 @@ test("every split option has its own icon section using shared split geometry", 
   assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
 });
 
-test("the icon-only group uses accessible icon buttons and global square tier geometry", () => {
+test("the icon-only group uses inner tier height, divider-inclusive square cells, and full-size glyphs", () => {
   assert.ok(app.includes("sc-segment-icon-option"));
   assert.ok(app.includes("data-segment-icon-only"));
   assert.ok(app.includes("segmentedIconGroup("));
   assert.ok(app.includes('title="${label}"'));
-  assert.ok(css.includes(".sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option"));
-  assert.ok(css.includes("width:var(--sc-height)"));
-  assert.ok(css.includes("height:var(--sc-height)"));
+  const iconOption = css.match(/\.sc-segmented-icon-group \.sc-segmented-row > \.sc-segment-icon-option\s*\{([^}]+)\}/);
+  assert.ok(iconOption, "icon-only option rule exists");
+  assert.match(iconOption[1], /width:var\(--sc-split-rail-track\)/);
+  assert.match(iconOption[1], /height:var\(--sc-rail-size\)/);
+  assert.match(iconOption[1], /flex:0 0 var\(--sc-split-rail-track\)/);
+  const glyph = css.match(/\.sc-segment-icon-only-glyph\s*\{([^}]+)\}/);
+  assert.ok(glyph, "icon-only glyph wrapper exists");
+  assert.match(glyph[1], /width:90%/);
+  assert.match(glyph[1], /height:90%/);
   assert.ok(css.includes(".sc-segmented-icon-group .sc-segment-measure > .sc-segment-icon-option"));
 });
 
