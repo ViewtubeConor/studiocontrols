@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../segmented-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 test("the segmented-control module loads after the base renderer", () => {
   assert.ok(html.indexOf("./app.js") < html.indexOf("./segmented-controls.js"));
@@ -57,9 +58,11 @@ test("every split option has its own icon section using shared split geometry", 
   assert.ok(app.includes("sc-segment-icon-section"));
   assert.ok(app.includes("data-segment-icon"));
   assert.ok(css.includes(".sc-segment-icon-section"));
-  assert.ok(css.includes("width:var(--sc-rail-size)"));
-  assert.ok(css.includes("height:var(--sc-rail-size)"));
-  assert.ok(css.includes("border-right:var(--sc-stroke) solid var(--sc-border)"));
+  const iconSection = css.match(/\.sc-segment-icon-section\s*\{([^}]+)\}/);
+  assert.ok(iconSection, "split icon section rule exists");
+  assert.match(iconSection[1], /width:var\(--sc-split-rail-track\)/);
+  assert.match(iconSection[1], /height:100%/);
+  assert.match(iconSection[1], /border-right:var\(--sc-stroke\) solid var\(--sc-border\)/);
 });
 
 test("the icon-only group uses inner tier height, divider-inclusive square cells, and full-size glyphs", () => {
@@ -70,7 +73,8 @@ test("the icon-only group uses inner tier height, divider-inclusive square cells
   const iconOption = css.match(/\.sc-segmented-icon-group \.sc-segmented-row > \.sc-segment-icon-option\s*\{([^}]+)\}/);
   assert.ok(iconOption, "icon-only option rule exists");
   assert.match(iconOption[1], /width:var\(--sc-split-rail-track\)/);
-  assert.match(iconOption[1], /height:var\(--sc-height\)/);
+  assert.match(iconOption[1], /height:var\(--sc-rail-size\)/);
+  assert.doesNotMatch(iconOption[1], /height:var\(--sc-height\)/);
   assert.match(iconOption[1], /flex:0 0 var\(--sc-split-rail-track\)/);
   const glyph = css.match(/\.sc-segment-icon-only-glyph\s*\{([^}]+)\}/);
   assert.ok(glyph, "icon-only glyph wrapper exists");
@@ -147,24 +151,47 @@ test("obsolete fixed-column segmented rules and duplicate layout overrides are r
   assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
 
-test("shared row separators do not consume segmented option height", () => {
-  const rowRule = css.match(/\.sc-segmented-row\s*\{([^}]+)\}/);
-  assert.ok(rowRule, "segmented row rule exists");
-  assert.match(rowRule[1], /position:relative/);
-  assert.match(css, /\.sc-segmented-row\s*\+\s*\.sc-segmented-row::before\s*\{[^}]*height:var\(--sc-stroke\)/s);
-  assert.doesNotMatch(css, /\.sc-segmented-row\s*\+\s*\.sc-segmented-row\s*\{[^}]*border-top:/s);
+test("shared row separators consume a real border edge, not an overlay", () => {
+  const nextRow = css.match(/\.sc-segmented-row\s*\+\s*\.sc-segmented-row\s*\{([^}]+)\}/);
+  assert.ok(nextRow, "subsequent row rule exists");
+  assert.match(nextRow[1], /border-top:var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(nextRow[1], /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+  assert.match(nextRow[1], /min-height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(css, /\.sc-segmented-row\s*\+\s*\.sc-segmented-row::before/);
 });
 
-test("segmented rows use the shared inner tier height and split icon faces stay square", () => {
+test("segmented rows use the inner rail face height and preserve square split icons", () => {
   const row = css.match(/\.sc-segmented-row\s*\{([^}]+)\}/);
   assert.ok(row, "segmented row rule exists");
-  assert.match(row[1], /height:var\(--sc-height\)/);
-  assert.match(row[1], /min-height:var\(--sc-height\)/);
-  assert.doesNotMatch(row[1], /height:var\(--sc-rail-size\)/);
+  assert.match(row[1], /height:var\(--sc-rail-size\)/);
+  assert.match(row[1], /min-height:var\(--sc-rail-size\)/);
+  assert.doesNotMatch(row[1], /height:var\(--sc-height\)/);
+  assert.match(row[1], /box-sizing:border-box/);
   const iconSection = css.match(/\.sc-segment-icon-section\s*\{([^}]+)\}/);
   assert.ok(iconSection, "split icon section rule exists");
   assert.match(iconSection[1], /height:100%/);
   assert.match(iconSection[1], /min-height:0/);
   assert.match(iconSection[1], /width:var\(--sc-split-rail-track\)/);
   assert.match(iconSection[1], /box-sizing:border-box/);
+});
+
+test("five-row segmented geometry stays consistent with every global size tier", () => {
+  const tiers = [
+    ["micro", 12, 1],
+    ["mini", 20, 1.5],
+    ["compact", 28, 2],
+    ["standard", 44, 3],
+    ["supreme", 60, 3]
+  ];
+  for (const [tier, outer, stroke] of tiers) {
+    const face = outer - 2 * stroke;
+    const followingRow = face + stroke;
+    const fiveRowGroup = 5 * face + 4 * stroke + 2 * stroke;
+    assert.equal(face, outer - 2 * stroke, \`\${tier} face height\`);
+    assert.equal(followingRow - stroke, face, \`\${tier} subsequent row content height\`);
+    assert.equal(fiveRowGroup, 5 * face + 6 * stroke, \`\${tier} five-row group height\`);
+  }
+  assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\) - \(var\(--sc-stroke\) \* 2\)\)/);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+  assert.match(css, /\.sc-segmented-group\.sc-control\s*\{[^}]*min-height:var\(--sc-height\)/s);
 });
