@@ -59,7 +59,7 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
 
 test("thumbnail X checkbox is a real button that cannot trigger the details summary", () => {
   assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*aria-pressed="false"/);
-  assert.match(app, /thumbnailCheckbox\.addEventListener|data-thumbnail-x-checkbox/);
+  assert.match(app, /type="button" data-vt-studio-split-rail[^>]*data-thumbnail-x-checkbox/);
   assert.match(app, /stopPropagation\(\)/);
 });
 
