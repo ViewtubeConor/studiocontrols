@@ -181,6 +181,15 @@ function applyTier(tier) {
   document.documentElement.dataset.size = tier;
   document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = node.dataset.fixedSize || tier; });
 }
+function randomizePalette() {
+  const pairA = document.querySelector("#pair-a");
+  const pairB = document.querySelector("#pair-b");
+  const firstIndex = Math.floor(Math.random() * PALETTE.length);
+  const offset = 1 + Math.floor(Math.random() * (PALETTE.length - 1));
+  const secondIndex = (firstIndex + offset) % PALETTE.length;
+  pairA.value = PALETTE[firstIndex];
+  pairB.value = PALETTE[secondIndex];
+}
 function applyPalette() {
   document.documentElement.style.setProperty("--pair-a", document.querySelector("#pair-a").value);
   document.documentElement.style.setProperty("--pair-b", document.querySelector("#pair-b").value);
@@ -371,4 +380,5 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
   }
 });
 document.querySelectorAll(".sc-collapsing").forEach((details) => details.addEventListener("toggle", () => { details.dataset.open = String(details.open); }));
+randomizePalette();
 render();
