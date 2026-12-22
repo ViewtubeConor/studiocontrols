@@ -116,11 +116,10 @@ const StudioTopSplitModule = (split) => {
 
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
-  const right = split === "right" || split === "double" ? rail("chevron", "end", 'data-chevron-rail="true"') : "";
-  const disclosure = split === "none" || split === "left" ? `<span class="sc-disclosure" aria-hidden="true">${icon("chevron")}</span>` : "";
+  const right = rail("chevron", "end", 'data-chevron-rail="true"');
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel()}${right}${disclosure}</summary>
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${right}</summary>
       <div class="sc-module-body">STUDIO UI</div>
     </details>`;
 };
