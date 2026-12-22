@@ -1717,3 +1717,18 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media(prefers-reduced-motion:reduce) {
   .sc-number-control,.sc-double-number-counter,.sc-number-control .sc-value-arrow svg,.sc-number-control .sc-side-action svg { transition:none!important; animation:none!important; }
 }
+
+/* Final text-input stroke geometry: the primary inset outline follows the
+   shell's inner corner radius after every shared focus-mode override. */
+.sc-input-shell.sc-split-control[data-split="none"] .sc-input {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-input-shell.sc-split-control[data-split="left"] .sc-input {
+  border-radius:0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke)) 0;
+}
+.sc-input-shell.sc-split-control[data-split="right"] .sc-input {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke)) 0 0 calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-input-shell.sc-split-control[data-split="double"] .sc-input {
+  border-radius:0;
+}
