@@ -1353,7 +1353,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   box-shadow:var(--sc-focus-halo); z-index:4;
 }
 
-/* Legend Multi Dropdown — source-sized Standard 44px and Compact 28px specimens. */
+/* Legend Multi Dropdown — one standard dropdown consuming the global size tier. */
 .sc-legend-multi { position:relative; width:100%; min-width:0; --sc-legend-label-height:calc(var(--sc-height)*.45); --sc-legend-label-font:calc(var(--sc-font-size)*.36); }
 .sc-legend-multi[data-open="true"] { z-index:600; isolation:isolate; }
 .sc-legend-anchor { position:relative; width:100%; min-width:0; }
@@ -1411,9 +1411,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-legend-option:focus,.sc-legend-option:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; }
 .sc-legend-option-text { min-width:0; overflow-wrap:anywhere; text-align:center; }
 .sc-legend-checkbox {
-  display:grid; place-items:center; flex:0 0 var(--sc-compact-height);
-  width:var(--sc-compact-height); height:var(--sc-compact-height); min-width:var(--sc-compact-height);
-  border:0; border-radius:calc(var(--sc-compact-height)*.1666666667);
+  display:grid; place-items:center; flex:0 0 calc(var(--sc-height)*.64);
+  width:calc(var(--sc-height)*.64); height:calc(var(--sc-height)*.64); min-width:calc(var(--sc-height)*.64);
+  border:0; border-radius:calc(var(--sc-radius)*.66);
   background:color-mix(in srgb,var(--sc-primary) 50%,white);
 }
 .sc-legend-checkbox svg {
