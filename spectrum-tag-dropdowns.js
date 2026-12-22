@@ -64,7 +64,6 @@
     root.className = `sc-tagdd ${design.className}`;
     root.dataset.tagdd = design.id;
     root.innerHTML = `
-      <span class="sc-tagdd-label">TAGS</span>
       <button type="button" class="sc-tagdd-trigger" aria-expanded="${String(!collapsed)}" aria-label="${design.title}">
         <span class="sc-tagdd-value" data-tagdd-value></span>
         <span class="sc-tagdd-chevron">${CHEVRON}</span>
