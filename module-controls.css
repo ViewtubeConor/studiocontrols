@@ -422,10 +422,9 @@
 .sc-thumbnail-x-checkbox.sc-rail {
   appearance:none;
   padding:0;
-  border:0;
-  border-left:var(--sc-stroke) solid var(--sc-border);
-  border-radius:0;
   cursor:pointer;
+  background:color-mix(in srgb,var(--pair-b,#ff7f6b) 50%,white);
+  transition:background-color 300ms ease;
 }
 .sc-thumbnail-x-checkbox.sc-rail:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
@@ -689,10 +688,9 @@
 .sc-thumbnail-x-checkbox.sc-rail {
   appearance:none;
   padding:0;
-  border:0;
-  border-left:var(--sc-stroke) solid var(--sc-border);
-  border-radius:0;
   cursor:pointer;
+  background:color-mix(in srgb,var(--pair-b,#ff7f6b) 50%,white);
+  transition:background-color 300ms ease;
 }
 .sc-thumbnail-x-checkbox.sc-rail:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
