@@ -16,7 +16,7 @@
     step = Math.abs(Number(step)) || 1;
     const decimals = precisionFor(min, max, step, precision);
     const factor = 10 ** decimals;
-    const normalize = next => Math.round(clamp(Number(next), min, max) * factor) / factor;
+    const normalize = next => { const numeric = Number(next); const safe = Number.isFinite(numeric) ? numeric : min; const stepped = min + Math.round((clamp(safe, min, max) - min) / step) * step; return Math.round(clamp(stepped, min, max) * factor) / factor; };
     let current = normalize(value);
 
     const root = document.createElement("div");
