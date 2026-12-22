@@ -105,6 +105,14 @@ test("segments remain accessible and keyboard navigable", () => {
   for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) assert.ok(app.includes(key));
 });
 
+test("segmented labels use half-em horizontal padding consistently in visible and measured rows", () => {
+  const labelRule = css.match(/\.sc-segment-label\s*\{([^}]+)\}/);
+  assert.ok(labelRule, "segmented label rule exists");
+  assert.match(labelRule[1], /padding:0 \.2em/);
+  assert.match(css, /\.sc-segment-measure \.sc-segment-label \{ padding:0 \.2em; \}/);
+  assert.doesNotMatch(css, /\.sc-segment-label\s*\{[^}]*padding:0 \.4em/);
+});
+
 test("segmented labels use true global vertical centering without positional nudges", () => {
   const labelRule = css.match(/\.sc-segment-label\s*\{([^}]+)\}/);
   assert.ok(labelRule, "segmented label rule exists");
