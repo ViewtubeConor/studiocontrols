@@ -237,23 +237,27 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
   const header = headerVariant === "text-input"
-    ? `<input class="sc-input sc-thumbnail-module-header-input" data-thumbnail-title-input type="text" value="THUMBNAIL TITLE" aria-label="Thumbnail title" spellcheck="false">`
-    : `<span class="sc-module-title">THUMBNAIL</span>`;
+    ? inputField(`${id}-header`, "simple", "double")
+        .replace(
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
+        )
+        .replace(
+          'value="STUDIO UI"',
+          'value="THUMBNAIL TITLE" placeholder=" "'
+        )
+        .replace(
+          rail("scan-search", "end"),
+          '<button class="sc-rail sc-split-rail sc-thumbnail-header-saturation" type="button" data-thumbnail-header-saturation data-rail="end" aria-label="Toggle saturated secondary color" aria-pressed="false" data-saturation="mixed"></button>'
+        )
+    : `<div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</div>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
       data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head"
-        data-geometry="shared-split" data-vt-studio-control="true"
-        data-vt-studio-split="double" data-split="double" data-size="standard">
-        ${rail("layout-dashboard","start")}
-        ${header}
-        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
-          <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
-        </button>
-      </summary>
+      ${header}
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
           <div class="sc-thumbnail-module-preview" role="img" aria-label="Thumbnail preview, 16 by 9">
@@ -283,9 +287,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               <div class="sc-thumbnail-tag-actions" data-thumbnail-tag-actions>
                 <div class="sc-thumbnail-tag-matrix-wrap" data-thumbnail-tag-matrix></div>
                 <button class="sc-control sc-button sc-thumbnail-apply-tags" type="button" data-thumbnail-apply-tags disabled>
-                  <span class="sc-split-label sc-face" data-vt-studio-button-face data-thumbnail-action-face data-text-format="two-line">
-                    <span class="sc-text-title">APPLY</span><span class="sc-text-subtitle">TAGS</span>
-                  </span>
+                  <span class="sc-split-label sc-face" data-vt-studio-button-face data-thumbnail-apply-label>APPLY TAGS</span>
                 </button>
               </div>
             </section>
@@ -457,14 +459,14 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     event.stopPropagation();
     return;
   }
-  if (thumbnailCheckbox) {
+  const thumbnailSaturation = event.target.closest("[data-thumbnail-header-saturation]");
+  if (thumbnailSaturation) {
     event.preventDefault();
     event.stopPropagation();
-    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
-    thumbnailCheckbox.classList.toggle("is-on", checked);
-    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
-    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
-    thumbnailCheckbox.setAttribute("aria-label", checked ? "Deselect thumbnail" : "Select thumbnail");
+    const saturated = thumbnailSaturation.getAttribute("aria-pressed") !== "true";
+    thumbnailSaturation.setAttribute("aria-pressed", String(saturated));
+    thumbnailSaturation.dataset.saturation = saturated ? "saturated" : "mixed";
+    thumbnailSaturation.classList.toggle("is-saturated", saturated);
     return;
   }
   const thumbnailSegment = event.target.closest("[data-segment-option]");
