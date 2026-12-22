@@ -11,8 +11,11 @@ test("slider track and thumb use the tall rectangular Library X2 geometry", () =
   const rangeCss = css.slice(rangeStart, rangeEnd > rangeStart ? rangeEnd : rangeStart + 5000);
   assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
   assert.ok(css.includes("--sc-slider-thumb-width:max(7px,calc(var(--sc-height)*.44))"));
-  assert.ok(css.includes("--sc-slider-thumb-height:max(10px,calc(var(--sc-height)*.62))"));
-  assert.ok(rangeCss.includes("width:100%"));
+  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
+  assert.ok(rangeCss.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
+  assert.ok(rangeCss.includes("width:95%"));
+  assert.ok(rangeCss.includes("max-width:95%"));
+  assert.ok(rangeCss.includes("margin:0 auto"));
   assert.ok(rangeCss.includes("border-radius:var(--sc-slider-radius)"));
   assert.ok(rangeCss.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-secondary) var(--sc-slider-pct) 100% var(--sc-slider-pct) 100%)"));
 });

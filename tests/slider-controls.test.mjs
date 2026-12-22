@@ -51,16 +51,16 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
 
 test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
-  assert.ok(css.includes("width:70%"));
-  assert.ok(css.includes("max-width:70%"));
+  assert.ok(css.includes("width:95%"));
+  assert.ok(css.includes("max-width:95%"));
   assert.ok(css.includes("margin:0 auto"));
   assert.ok(css.includes("padding:0"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
   assert.ok(css.includes("border-radius:var(--sc-slider-radius)"));
 });
 
-test("slider progress uses the secondary pair with a 50-percent white-mix remainder", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,white 50%,var(--sc-secondary) 50%) var(--sc-slider-pct) 100%)"));
+test("slider progress uses secondary fill over the global 100-percent primary center", () => {
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-primary) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
@@ -71,13 +71,16 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-slider-radius)*.5)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
+  assert.ok(css.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
-test("slider center uses shared default and focus field fills", () => {
-  assert.ok(css.includes("background:var(--sc-field-rest)"));
-  assert.ok(css.includes(".sc-slider-control:focus-within .sc-slider-track"));
-  assert.ok(css.includes("background:var(--sc-field-focus)"));
+test("slider center stays at the global 100-percent primary fill", () => {
+  const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.ok(trackRule.includes("background:var(--sc-primary)"));
+  assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
+  assert.ok(css.includes("var(--sc-primary) var(--sc-slider-pct) 100%"));
 });
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {

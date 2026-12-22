@@ -5,11 +5,11 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
-test("slider track is fills the full center width without reducing its thickness", () => {
+test("slider track fills 95 percent of the center width without reducing its thickness", () => {
   assert.ok(css.includes(".sc-slider-track {\n  position:relative;"));
   assert.ok(css.includes("padding:0;"));
   assert.ok(css.includes(".sc-slider-range {\n  appearance:none;"));
-  assert.ok(css.includes("width:100%;\n  max-width:100%;"));
+  assert.ok(css.includes("width:95%;\n  max-width:95%;"));
   assert.ok(css.includes("margin:0 auto;"));
   assert.ok(css.includes("height:var(--sc-slider-track-height);"));
 });
