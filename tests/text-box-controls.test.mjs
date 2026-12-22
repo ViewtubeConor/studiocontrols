@@ -62,13 +62,13 @@ test("StudioContainer is an empty text-box-surface primitive classified in the m
   const app = await read("../app.js");
   const start = app.indexOf("const StudioContainer =");
   assert.notEqual(start, -1, "StudioContainer factory is registered");
-  const end = app.indexOf("\\nconst ", start + 1);
+  const end = app.indexOf("\nconst ", start + 1);
   const factory = app.slice(start, end === -1 ? undefined : end);
   assert.match(factory, /class="[^"]*sc-text-box[^"]*sc-container/);
   assert.match(factory, /data-vt-library-component="StudioContainer"/);
   assert.match(factory, /data-vt-studio-control-kind="module"/);
   assert.match(factory, /data-family="module"/);
   assert.match(factory, /aria-label="Container"/);
-  assert.doesNotMatch(factory, />(?:\\s|[^<])+/);
+  assert.doesNotMatch(factory, />\\s*\\S[^<]*</);
   assert.match(app, /\\["StudioContainer",\\s*"Container"/);
 });
