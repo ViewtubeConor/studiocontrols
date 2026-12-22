@@ -200,11 +200,11 @@ const StudioPanelModule = (id) => {
   ];
   return `<section class="sc-panel-module" data-vt-studio-control="true" data-vt-studio-control-kind="panel-module" data-vt-library-component="StudioPanelModule" data-size="standard" data-active-index="0">
     <div class="sc-panel-rails" role="group" aria-label="Choose panel">
-      ${items.map((item,index)=>`<button class="sc-panel-rail" type="button" aria-label="${item.label}" aria-expanded="${index===0}" aria-pressed="${index===0}" aria-controls="${id}-panel-${index}" data-active="${index===0}" data-panel-index="${index}">
+      ${items.map((item,index)=>`<button class="sc-panel-rail" type="button" aria-label="${item.label}" aria-expanded="${index===0}" aria-pressed="${index===0}" aria-controls="${id}-content" data-active="${index===0}" data-panel-index="${index}">
         <span class="sc-panel-icon" aria-hidden="true">${icon(item.icon)}</span><span class="sc-panel-tooltip" aria-hidden="true">${item.label}</span>
       </button>`).join("")}
     </div>
-    <div class="sc-panel-content" id="${id}-panel-0" role="region" aria-label="INFO">
+    <div class="sc-panel-content" id="${id}-content" role="region" aria-label="INFO">
       <div class="sc-text-box" data-vt-studio-control="true" data-vt-studio-text-box="true" data-vt-library-component="StudioTextBox" data-size="standard" contenteditable="false" aria-readonly="true">${items[0].content}</div>
     </div>
   </section>`;
