@@ -20,7 +20,7 @@ test("all dropdown split variants use the shared trailing chevron rail", async (
   assert.match(dropdown, /\$\{left\}\$\{splitLabel\('data-vt-studio-dropdown-value'\)\}\$\{right\}/);
 });
 
-test("Legend Multi-Select keeps its own trigger layout while using the shared chevron rail", async () => {
+test("Legend Multi-Select uses the shared chevron rail without losing its label or count badge", async () => {
   const app = await read("../app.js");
   const start = app.indexOf("const StudioLegendMultiDropdown");
   const end = app.indexOf("const StudioTopSplitModule", start);
@@ -28,6 +28,8 @@ test("Legend Multi-Select keeps its own trigger layout while using the shared ch
   assert.match(legend, /const right = rail\("chevron", "end", 'data-chevron-rail="true"'\)/);
   assert.match(legend, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
   assert.match(legend, /data-end-rail="true"/);
+  assert.match(legend, /class="sc-legend-label"/);
+  assert.match(legend, /class="sc-legend-count-badge"/);
   assert.doesNotMatch(legend, /sc-dropdown-chevron-inline/);
 });
 
