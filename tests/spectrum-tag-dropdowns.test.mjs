@@ -41,7 +41,7 @@ test("accessibility: checkbox rows, pressed tags, expanded trigger", () => {
 });
 
 test("geometry follows the global tier tokens and has no fixed tier sizes", () => {
-  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-text-stroke", "--sc-primary", "--sc-secondary"]) {
+  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-text-stroke", "--sc-secondary"]) {
     assert.ok(css.includes(token), token);
   }
   assert.doesNotMatch(css, /height:\s*44px/);
@@ -52,4 +52,28 @@ test("selected tag state is the saturated spectrum tag, not a new colour", () =>
   assert.ok(css.includes("color-mix(in srgb, var(--tagdd-c) 35%, white)"));
   assert.ok(css.includes("is-on"));
   assert.ok(js.includes("is-selected"));
+});
+
+test("the trigger and the open menu are white", () => {
+  assert.match(css.match(/\.sc-tagdd-trigger\s*\{([^}]+)\}/)[1], /background:\s*#fff/);
+  assert.match(css.match(/\.sc-tagdd-menu\s*\{([^}]+)\}/)[1], /background:\s*#fff/);
+});
+
+test("extra selected tags show as text-free tint squares using the unselected tag styling", () => {
+  assert.ok(js.includes("squareMarkup"));
+  assert.ok(js.includes("labels.slice(1)"));
+  const rule = css.match(/\.sc-tagdd-sq\s*\{([^}]+)\}/)[1];
+  assert.ok(rule.includes("color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white)"));
+  assert.ok(rule.includes("color-mix(in srgb, var(--vt-spectrum-tag-color) 50%, var(--tagdd-sq-fill))"));
+  assert.doesNotMatch(js.match(/const squareMarkup[^\n]+/)[0], /\$\{label\}<\/i>/);
+});
+
+test("overflow falls back from first tag + squares, to all squares, to the black count badge", () => {
+  assert.ok(js.includes("scrollWidth"));
+  assert.ok(js.includes("ResizeObserver"));
+  const first = js.indexOf("labels.slice(1)");
+  const all = js.indexOf("squares(labels)");
+  const badge = js.indexOf("count.hidden = false");
+  assert.ok(first > -1 && first < all && all < badge);
+  assert.match(css, /\.sc-tagdd-count\s*\{[^}]*background:\s*#000/);
 });

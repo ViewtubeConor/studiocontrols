@@ -7,3 +7,5 @@ Three "add tags" dropdown designs built on the Legend multi-dropdown structure a
 3. **Spectrum Checklist**: Legend checklist rows whose checkbox is tinted with the tag colour and whose selected row washes with the 35% tag tint.
 
 Rules: select one or many, tap a selected tag again to deselect, rows are alphabetical (which is the spectrum order, because colour is derived from alphabetical position), the shell follows the global size tier, and tags keep their 16 / 20px exception.
+
+Trigger and open menu are white. The trigger shows the first selected tag, then one text-free tint square per extra tag (unselected tag fill and border). If the first tag's text no longer fits, it shows squares for every selected tag; if those no longer fit, it shows the black count badge.
