@@ -165,7 +165,7 @@ test("thumbnail tag action switches to REMOVE TAGS when attached tags are select
 test("thumbnail selected attached tags can be removed without applying dropdown selections", () => {
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
   assert.match(dropdowns, /if \(selected\.size\)/);
-  assert.match(dropdowns, /else if \(attachedSelected/);
+  assert.match(dropdowns, /else \{\s*attachedSelected\(\)\.forEach\(\(tag\) => tag\.remove\(\)\)/);
   assert.match(dropdowns, /attachedSelected\s*=\s*\(\)\s*=>\s*\[\.\.\.tagList\.querySelectorAll/);
 });
 
