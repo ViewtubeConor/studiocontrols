@@ -93,7 +93,7 @@ test("the specimen exposes exactly 50 unique tags in alphabetical order", () => 
   const labels = sandbox.StudioSpectrumTag.SPECTRUM_DEMO_LABELS;
   assert.equal(labels.length, 50);
   assert.equal(new Set(labels).size, 50);
-  assert.deepEqual(labels, [...labels].sort((a, b) => a.localeCompare(b)));
+  assert.deepEqual([...labels], [...labels].sort((a, b) => a.localeCompare(b)));
 });
 
 test("every specimen tag is an interactive button with an initially unselected state", () => {
