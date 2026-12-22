@@ -1287,12 +1287,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* The editable input face keeps its primary inset stroke. The shared outer
    shell above receives the focus treatment, never the text-entry surface. */
 :root[data-focus-mode] .sc-input:focus,
-:root[data-focus-mode] .sc-input:focus-visible,
-:root[data-focus-mode] .sc-textarea:focus,
-:root[data-focus-mode] .sc-textarea:focus-visible {
+:root[data-focus-mode] .sc-input:focus-visible {
   outline:0!important;
   box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)!important;
-  background:#fff!important;
+  background:var(--sc-field-focus)!important;
 }
 
 /* Text input focus mode keeps the canonical single-line input scale.
@@ -2562,11 +2560,11 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-textarea-variants { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; min-width:0; }
 .sc-textarea-specimen { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; }
 .sc-textarea-field { position:relative; display:block; width:100%; min-width:0; isolation:isolate; }
-.sc-textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--sc-textarea-min-height); height:var(--sc-textarea-min-height); margin:0; padding:12px 10px; overflow:auto; resize:vertical; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-family:var(--sc-font); font-size:var(--sc-textarea-standard-font-size,18px); font-weight:var(--sc-weight); line-height:var(--sc-textarea-standard-line-height,1.25); letter-spacing:0; text-transform:uppercase; -webkit-text-stroke:var(--sc-textarea-standard-text-stroke,.5px) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
+.sc-textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--sc-textarea-min-height); height:var(--sc-textarea-min-height); margin:0; padding:12px 10px; overflow:auto; resize:vertical; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-family:var(--sc-font); font-size:var(--sc-textarea-standard-font-size,18px); font-weight:var(--sc-weight); line-height:var(--sc-textarea-standard-line-height,1.25); letter-spacing:0; text-transform:uppercase; -webkit-text-stroke:var(--sc-textarea-standard-text-stroke,.5px) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
 :root[data-size="compact"] .sc-textarea { font-size:var(--sc-textarea-compact-font-size,14px); line-height:var(--sc-textarea-compact-line-height,1.3); -webkit-text-stroke:var(--sc-textarea-compact-text-stroke,.35px) var(--sc-primary); }
 :root { --sc-textarea-standard-font-size:18px; --sc-textarea-standard-line-height:1.25; --sc-textarea-standard-text-stroke:.5px; --sc-textarea-compact-font-size:14px; --sc-textarea-compact-line-height:1.3; --sc-textarea-compact-text-stroke:.35px; }
 .sc-textarea::placeholder { color:var(--sc-primary); opacity:1; }
-.sc-textarea:focus,.sc-textarea:focus-visible { outline:0; background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000; box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out; }
+.sc-textarea:focus,.sc-textarea:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:0; background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000; box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out; }
 .sc-textarea-field.vt-studio-floating-field > .vt-studio-floating-field-label { top:18px; transform:none; }
 .sc-textarea-field.vt-studio-floating-field > .sc-textarea:focus + .vt-studio-floating-field-label,.sc-textarea-field.vt-studio-floating-field > .sc-textarea:not(:placeholder-shown) + .vt-studio-floating-field-label { top:0; left:10px; padding:2.25px 4.5px; border-radius:3px; background:var(--sc-primary); color:#000; font-size:18px; -webkit-text-stroke:.5px currentColor; transform:translateY(calc(-40% * 1.2)); }
 .sc-textarea-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label { top:-9px; left:12px; }

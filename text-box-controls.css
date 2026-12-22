@@ -40,7 +40,7 @@
   border:var(--sc-stroke) solid var(--sc-border);
   border-radius:var(--sc-radius);
   background:var(--sc-field-rest);
-  outline:0 solid transparent;
+  outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:0;
   color:#000;
   -webkit-text-fill-color:#000;
