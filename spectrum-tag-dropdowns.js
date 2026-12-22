@@ -66,7 +66,6 @@
       <span class="sc-tagdd-label">TAGS</span>
       <button type="button" class="sc-tagdd-trigger" aria-expanded="true" aria-label="${design.title}">
         <span class="sc-tagdd-value" data-tagdd-value></span>
-        <span class="sc-tagdd-count" data-tagdd-count hidden>0</span>
         <span class="sc-tagdd-chevron">${CHEVRON}</span>
       </button>
       <div class="sc-tagdd-menu" data-tagdd-menu>${design.menu()}</div>`;
@@ -75,7 +74,6 @@
     const trigger = root.querySelector(".sc-tagdd-trigger");
 
     const value = root.querySelector("[data-tagdd-value]");
-    const count = root.querySelector("[data-tagdd-count]");
 
     /* Trigger summary: first selected tag + one tint square per extra tag; if the first tag's text does not
        fit, colour squares for every selected tag; if even those do not fit, the black count badge. */
@@ -86,7 +84,6 @@
       const tagPx = inner >= 20 ? 20 : inner >= 16 ? 16 : 0;
       const squarePx = tagPx || Math.max(4, Math.floor(inner * 0.8));
       value.style.setProperty("--tagdd-sq", `${squarePx}px`);
-      count.hidden = true;
       trigger.title = labels.join(", ");
       trigger.setAttribute("aria-label", labels.length ? `${design.title}: ${labels.length} selected, ${labels.join(", ")}` : design.title);
       if (!labels.length) { value.innerHTML = '<span class="sc-tagdd-placeholder">ADD TAGS</span>'; return; }
@@ -98,9 +95,7 @@
       }
       value.innerHTML = squares(labels);
       if (fits()) return;
-      value.innerHTML = "";
-      count.hidden = false;
-      count.textContent = String(labels.length);
+      value.innerHTML = `<span class="sc-tagdd-count">${labels.length}</span>`;
     };
 
     const sync = () => {

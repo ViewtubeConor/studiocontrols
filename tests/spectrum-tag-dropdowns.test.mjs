@@ -73,7 +73,24 @@ test("overflow falls back from first tag + squares, to all squares, to the black
   assert.ok(js.includes("ResizeObserver"));
   const first = js.indexOf("labels.slice(1)");
   const all = js.indexOf("squares(labels)");
-  const badge = js.indexOf("count.hidden = false");
+  const badge = js.indexOf('class="sc-tagdd-count"');
   assert.ok(first > -1 && first < all && all < badge);
   assert.match(css, /\.sc-tagdd-count\s*\{[^}]*background:\s*#000/);
+});
+
+test("trigger contents are centered and the chevron is pinned right", () => {
+  const trig = css.match(/\.sc-tagdd-trigger\s*\{([^}]+)\}/)[1];
+  assert.match(trig, /justify-content:\s*center/);
+  assert.match(trig, /padding:\s*0 calc\(var\(--tagdd-chevron\) \+ 14px\)/);
+  assert.match(css.match(/\.sc-tagdd-chevron\s*\{([^}]+)\}/)[1], /position:\s*absolute/);
+  assert.match(css, /\.sc-tagdd-value > :first-child\s*\{\s*margin-left:\s*auto/);
+  assert.match(css, /\.sc-tagdd-value > :last-child\s*\{\s*margin-right:\s*auto/);
+});
+
+test("the menu has rounded corners on all four sides", () => {
+  assert.match(css.match(/\.sc-tagdd-menu\s*\{([^}]+)\}/)[1], /border-radius:\s*var\(--sc-radius\);/);
+});
+
+test("matrix tags grow so every wrapped row has equal width", () => {
+  assert.match(css.match(/\.sc-tagdd-matrix > \.vt-studio-spectrum-tag\s*\{([^}]+)\}/)[1], /flex:\s*1 1 auto/);
 });
