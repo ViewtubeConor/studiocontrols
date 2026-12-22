@@ -1674,13 +1674,17 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-number-rail[data-rail="start"] { grid-column:1; }
 .sc-number-rail[data-rail="end"] { grid-column:-2/-1; }
 .sc-number-control[data-vt-interaction-focus="true"],
-.sc-number-control:focus-within {
+.sc-number-control:focus-within,
+.sc-slider-control[data-vt-interaction-focus="true"],
+.sc-slider-control:focus-within {
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:0;
   z-index:3;
 }
 .sc-number-control[data-vt-interaction-focus="true"] .sc-number-face,
-.sc-number-control:focus-within .sc-number-face {
+.sc-number-control:focus-within .sc-number-face,
+.sc-slider-control[data-vt-interaction-focus="true"] .sc-slider-readout,
+.sc-slider-control:focus-within .sc-slider-readout {
   color:#000;
   -webkit-text-fill-color:#000;
 }
@@ -2052,18 +2056,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-slider-control[data-layout="right"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); }
 .sc-slider-control[data-layout="double"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track); }
 
-.sc-slider-control > .sc-word-rail {
-  position:relative;
-  z-index:1;
-  width:var(--sc-split-rail-track);
-  min-width:var(--sc-split-rail-track);
-  max-width:var(--sc-split-rail-track);
-  height:100%;
-  min-height:0;
-  background:var(--sc-secondary);
-}
-.sc-slider-control > .sc-word-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid var(--sc-border); }
-.sc-slider-control > .sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid var(--sc-border); }
 .sc-slider-control > .sc-slider-readout {
   display:grid;
   grid-column:-2/-1;
@@ -2164,19 +2156,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-slider-range:focus-visible { outline:none; }
 .sc-slider-range:disabled { cursor:not-allowed; opacity:.55; }
 
-/* Slider step buttons inherit .sc-side-action directly from the shared Word Toggle / Counter family. */
-.sc-slider-control[data-vt-interaction-focus="true"],
-.sc-slider-control:focus-within {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:var(--sc-focus-offset);
-  z-index:3;
-}
-.sc-slider-control[data-vt-interaction-focus="true"] .sc-slider-readout,
-.sc-slider-control:focus-within .sc-slider-readout {
-  color:var(--sc-focus-text-color,#000);
-  -webkit-text-fill-color:var(--sc-focus-text-color,#000);
-  -webkit-text-stroke-color:var(--sc-focus-text-stroke-color,#000);
-}
 .sc-slider-control:has(.sc-slider-range:disabled) { opacity:.62; }
 
 @media(max-width:700px) {
