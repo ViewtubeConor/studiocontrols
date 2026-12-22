@@ -51,3 +51,23 @@ test("inner sections bleed to the collapsing module's inner edges without nestin
   assert.match(app, /INNER SECTION CONTENT/);
   assert.match(css, /\.sc-inner-section:not\(\[open\]\)\s*\{[^}]*margin-bottom:calc\(-1 \* \(var\(--sc-module-body-inset\) \+ 4px\)\)/s);
 });
+
+test("inner sections share the collapsing module open and close animation instead of display toggling", () => {
+  const shell = css.match(/\\.sc-inner-section\\s*\\{([^}]+)\\}/);
+  assert.ok(shell, "inner section shell rule exists");
+  assert.match(shell[1], /display:grid/);
+  assert.match(shell[1], /grid-template-rows:\\s*var\\(--sc-height\\)\\s+0fr/);
+  assert.match(shell[1], /transition:[^;]*grid-template-rows/);
+  assert.match(css, /\\.sc-inner-section\\[open\\]\\s*\\{[^}]*grid-template-rows:\\s*var\\(--sc-height\\)\\s+1fr/s);
+
+  const body = css.match(/\\.sc-inner-section\\s*>\\s*\\.sc-inner-section-body\\s*\\{([^}]+)\\}/);
+  assert.ok(body, "inner section body motion rule exists");
+  assert.match(body[1], /display:\\s*block/);
+  assert.match(body[1], /min-height:\\s*0/);
+  assert.match(body[1], /overflow:\\s*hidden/);
+  assert.match(body[1], /opacity:/);
+  assert.match(body[1], /transform:/);
+  assert.match(body[1], /visibility:/);
+  assert.match(body[1], /transition:/);
+  assert.doesNotMatch(css, /\\.sc-inner-section:not\\(\\[open\\]\\)\\s*>\\s*\\.sc-inner-section-body\\s*\\{\\s*display:\\s*none/);
+});
