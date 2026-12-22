@@ -212,30 +212,40 @@ const StudioPanelModule = (id) => {
 
 
 /** Thumbnail preview paired with the canonical responsive segmented control. */
-const StudioThumbnailSegmentedModule = (id) => {
+const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY","MOTION","RESEARCH","THUMBNAIL","VIDEO","VISUALS"];
+const thumbnailSpectrumColor = (index) => PALETTE[index % PALETTE.length];
+const thumbnailTagMarkup = () => THUMBNAIL_ASSET_TAGS.map((label,index) => `
+  <button class="sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
+    aria-pressed="${index===0}" style="--sc-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
+
+const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
   const options = [
     { value:"info", label:"INFO" },
     { value:"tags", label:"TAGS" },
     { value:"notes", label:"NOTES" }
   ];
   const optionMarkup = options.map((option,index)=>`
-    <button class="sc-segment-option" type="button" data-segment-option="${option.value}"
+    <button class="sc-segment-option" type="button" data-segment-option="${option.value}" data-thumbnail-panel-switch
       aria-pressed="${index===0}" aria-label="${option.label}">
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
+  const header = headerVariant === "text-input"
+    ? `<input class="sc-input sc-thumbnail-module-header-input" data-thumbnail-title-input type="text" value="THUMBNAIL TITLE" aria-label="Thumbnail title" spellcheck="false">`
+    : `<span class="sc-module-title">THUMBNAIL</span>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
-      data-vt-library-component="StudioThumbnailSegmentedModule"
+      data-thumbnail-header-variant="${headerVariant}"
+      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
       <summary class="sc-control sc-split-shell sc-split-control sc-module-head"
         data-geometry="shared-split" data-vt-studio-control="true"
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
-        <span class="sc-module-title">THUMBNAIL</span>
-        <span class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" tabindex="0" aria-label="Thumbnail module option" aria-checked="false" data-state="off">
+        ${header}
+        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox aria-label="Thumbnail option" aria-pressed="false" data-state="off">
           <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
-        </span>
+        </button>
       </summary>
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
@@ -255,10 +265,29 @@ const StudioThumbnailSegmentedModule = (id) => {
               <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
             </div>
           </div>
+          <div class="sc-thumbnail-module-detail" data-thumbnail-detail>
+            <section class="sc-thumbnail-module-panel" data-thumbnail-panel="info">
+              <div class="sc-thumbnail-asset-info" data-thumbnail-asset-info>
+                <div><span>ASSET</span><strong>THUMBNAIL_FINAL.PNG</strong></div>
+                <div><span>TYPE</span><strong>IMAGE / PNG</strong></div>
+                <div><span>DIMENSIONS</span><strong>1280 × 720</strong></div>
+                <div><span>FILE SIZE</span><strong>2.4 MB</strong></div>
+                <div><span>UPDATED</span><strong>DEC 22, 2026</strong></div>
+              </div>
+            </section>
+            <section class="sc-thumbnail-module-panel" data-thumbnail-panel="tags" hidden>
+              <div class="sc-thumbnail-asset-tags">${thumbnailTagMarkup()}</div>
+            </section>
+            <section class="sc-thumbnail-module-panel" data-thumbnail-panel="notes" hidden>
+              <label class="sc-thumbnail-notes-label" for="${id}-notes">ASSET NOTES</label>
+              <textarea id="${id}-notes" class="sc-textarea sc-thumbnail-notes" data-thumbnail-notes rows="4" spellcheck="false" placeholder="ADD NOTES ABOUT THIS ASSET..." aria-label="Asset notes"></textarea>
+            </section>
+          </div>
         </div>
       </div>
     </details>`;
 };
+const StudioThumbnailTextInputHeaderModule = (id) => StudioThumbnailSegmentedModule(id, "text-input");
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -266,7 +295,8 @@ const designs = [
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
-  ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 THUMBNAIL PREVIEW · SINGLE-SELECT FRAMING GROUP · COLLAPSING BODY"],
+  ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 PREVIEW · INFO / TAGS / NOTES · COLLAPSING BODY"],
+  ["StudioThumbnailTextInputHeaderModule", "Thumbnail module · text input header", (_split,id) => StudioThumbnailTextInputHeaderModule(id), "EDITABLE HEADER · INFO / TAGS / NOTES"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -323,7 +353,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioPanelModule"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
@@ -397,12 +427,35 @@ document.addEventListener("pointerdown", (event) => {
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
+  if (thumbnailTitleInput) {
+    event.stopPropagation();
+    return;
+  }
   if (thumbnailCheckbox) {
     event.preventDefault();
-    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
+    event.stopPropagation();
+    const checked = thumbnailCheckbox.getAttribute("aria-pressed") !== "true";
     thumbnailCheckbox.classList.toggle("is-on", checked);
-    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
+    thumbnailCheckbox.setAttribute("aria-pressed", String(checked));
     thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    return;
+  }
+  const thumbnailSegment = event.target.closest("[data-segment-option]");
+  if (thumbnailSegment) {
+    const module = thumbnailSegment.closest(".sc-thumbnail-module");
+    if (!module) return;
+    const value = thumbnailSegment.dataset.segmentOption;
+    module.querySelectorAll("[data-segment-option]").forEach((button) => button.setAttribute("aria-pressed", String(button === thumbnailSegment)));
+    module.querySelectorAll("[data-thumbnail-panel]").forEach((panel) => { panel.hidden = panel.dataset.thumbnailPanel !== value; });
+    module.querySelector(".sc-thumbnail-module-segments").dataset.selectedValues = value;
+    return;
+  }
+  const thumbnailTag = event.target.closest("[data-thumbnail-tag]");
+  if (thumbnailTag) {
+    const selected = thumbnailTag.getAttribute("aria-pressed") !== "true";
+    thumbnailTag.setAttribute("aria-pressed", String(selected));
+    thumbnailTag.classList.toggle("is-selected", selected);
     return;
   }
   const multiHeader = event.target.closest(".sc-ms-header");
@@ -457,15 +510,6 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   }
 });
 document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
-  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
-  if (thumbnailCheckbox && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
-    thumbnailCheckbox.classList.toggle("is-on", checked);
-    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
-    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
-    return;
-  }
   const dropdown = event.target.closest(".sc-legend-multi");
   if (!dropdown) return;
   const options = [...dropdown.querySelectorAll("[data-legend-option]")];

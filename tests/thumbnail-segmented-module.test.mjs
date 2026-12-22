@@ -26,9 +26,9 @@ test("module contains an accessible single-select segmented button group", () =>
   assert.match(css, /\.sc-thumbnail-module-content[^{]*\{[^}]*display:flex/s);
   assert.match(css, /\.sc-thumbnail-module-preview[^{]*\{[^}]*width:100%/s);
   assert.match(css, /\.sc-thumbnail-module-segments[^{]*\{[^}]*width:100%/s);
-  assert.match(app, /data-segment-option="info"/);
-  assert.match(app, /data-segment-option="tags"/);
-  assert.match(app, /data-segment-option="notes"/);
+  assert.match(app, /value:"info"/);
+  assert.match(app, /value:"tags"/);
+  assert.match(app, /value:"notes"/);
 });
 
 test("thumbnail module uses the shared collapsing module and disclosure motion", () => {
@@ -45,8 +45,8 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
 });
 
 test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
-  assert.ok(app.includes('data-thumbnail-x-checkbox role="checkbox"'));
-  assert.ok(app.includes('aria-checked="false"'));
+  assert.ok(app.includes('data-thumbnail-x-checkbox'));
+  assert.ok(app.includes('aria-pressed="false"'));
   assert.ok(app.includes("sc-binary-mark-arm-a"));
   assert.ok(app.includes("sc-binary-mark-arm-b"));
   assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
@@ -54,4 +54,31 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
   assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path {"));
   assert.ok(coreCss.includes("stroke-dashoffset:100;"));
   assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }"));
+});
+
+
+test("thumbnail X checkbox is a real button that cannot trigger the details summary", () => {
+  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*aria-pressed="false"/);
+  assert.match(app, /type="button" data-vt-studio-split-rail[^>]*data-thumbnail-x-checkbox/);
+  assert.match(app, /stopPropagation\(\)/);
+});
+
+test("thumbnail module exposes both text-input and standard header variants", () => {
+  assert.match(app, /StudioThumbnailSegmentedModule\(id, "text-input"\)/);
+  assert.match(app, /sc-thumbnail-module-header-input/);
+  assert.match(app, /headerVariant = "standard"/);
+});
+
+test("thumbnail INFO TAGS NOTES buttons switch the body content panel", () => {
+  assert.match(app, /data-thumbnail-panel="info"/);
+  assert.match(app, /data-thumbnail-panel="tags"/);
+  assert.match(app, /data-thumbnail-panel="notes"/);
+  assert.match(app, /data-thumbnail-panel-switch/);
+  assert.match(app, /data-thumbnail-notes/);
+});
+
+test("thumbnail notes use the canonical Studio text area and tags use spectrum tag styling", () => {
+  assert.match(app, /class="sc-textarea[^"]*"[^>]*data-thumbnail-notes/);
+  assert.match(app, /sc-thumbnail-spectrum-tag/);
+  assert.match(app, /data-thumbnail-asset-info/);
 });
