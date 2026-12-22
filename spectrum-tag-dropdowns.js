@@ -57,18 +57,18 @@
     },
   ];
 
-  function createDropdown(design) {
+  function createDropdown(design, { collapsed = false, onSelectionChange = null } = {}) {
     const selected = new Set();
     const root = document.createElement("div");
     root.className = `sc-tagdd ${design.className}`;
     root.dataset.tagdd = design.id;
     root.innerHTML = `
       <span class="sc-tagdd-label">TAGS</span>
-      <button type="button" class="sc-tagdd-trigger" aria-expanded="true" aria-label="${design.title}">
+      <button type="button" class="sc-tagdd-trigger" aria-expanded="${String(!collapsed)}" aria-label="${design.title}">
         <span class="sc-tagdd-value" data-tagdd-value></span>
         <span class="sc-tagdd-chevron">${CHEVRON}</span>
       </button>
-      <div class="sc-tagdd-menu" data-tagdd-menu>${design.menu()}</div>`;
+      <div class="sc-tagdd-menu" data-tagdd-menu ${collapsed ? "hidden" : ""}>${design.menu()}</div>`;
 
     const menu = root.querySelector("[data-tagdd-menu]");
     const trigger = root.querySelector(".sc-tagdd-trigger");
@@ -107,7 +107,7 @@
         el.classList.toggle("is-on", on);
       });
       renderValue();
-      if (design.after) design.after(root, selected);
+      if (design.after) design.after(root, selected);\n      if (onSelectionChange) onSelectionChange(selected);
     };
 
     trigger.addEventListener("click", () => {
@@ -159,9 +159,57 @@
     return section;
   };
 
-  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
 
-  const mount = () => mountSpectrumTagDropdowns();
+  function mountThumbnailTagMatrix() {
+    const hosts = [...document.querySelectorAll("[data-thumbnail-tag-actions]")];
+    hosts.forEach((host) => {
+      if (host.dataset.thumbnailTagMatrixMounted === "true") return;
+      const mountPoint = host.querySelector("[data-thumbnail-tag-matrix]");
+      const applyButton = host.querySelector("[data-thumbnail-apply-tags]");
+      const tagList = host.closest("[data-thumbnail-panel='tags']")?.querySelector("[data-thumbnail-asset-tags]");
+      if (!mountPoint || !applyButton || !tagList) return;
+
+      const matrixDesign = DESIGNS.find((design) => design.id === "tag-swatch-matrix");
+      if (!matrixDesign) return;
+      const dropdown = createDropdown(matrixDesign, {
+        collapsed: true,
+        onSelectionChange: (selected) => { applyButton.disabled = selected.size === 0; },
+      });
+      dropdown.classList.add("sc-tagdd--thumbnail");
+      dropdown.setAttribute("data-thumbnail-tag-matrix-dropdown", "");
+      mountPoint.append(dropdown);
+
+      applyButton.addEventListener("click", () => {
+        const selected = dropdown._selected;
+        if (!selected?.size) return;
+        selected.forEach((label) => {
+          let tag = [...tagList.querySelectorAll("[data-thumbnail-tag]")].find((item) => item.dataset.thumbnailTag === label);
+          if (!tag) {
+            const markup = ST.createStudioSpectrumTag({
+              label,
+              interactive: true,
+              selected: true,
+              className: "sc-thumbnail-spectrum-tag",
+              ariaLabel: `Toggle ${label} tag`,
+            }).replace("<button ", `<button data-thumbnail-tag="${label}" `);
+            const template = document.createElement("template");
+            template.innerHTML = markup.trim();
+            tag = template.content.firstElementChild;
+            tagList.append(tag);
+          }
+          tag.setAttribute("aria-pressed", "true");
+          tag.classList.add("is-selected");
+        });
+        const ordered = [...tagList.querySelectorAll("[data-thumbnail-tag]")]
+          .sort((a, b) => a.dataset.thumbnailTag.localeCompare(b.dataset.thumbnailTag));
+        ordered.forEach((tag) => tagList.append(tag));
+      });
+      host.dataset.thumbnailTagMatrixMounted = "true";
+    });
+  }
+\n  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
+
+  const mount = () => { mountSpectrumTagDropdowns(); mountThumbnailTagMatrix(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
 })();
