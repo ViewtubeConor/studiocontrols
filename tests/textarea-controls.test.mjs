@@ -61,3 +61,12 @@ test("text areas receive the shared stroke, glow and combined focus-mode treatme
   assert.match(focusContract, /\.sc-textarea-field/);
   assert.match(css, /:root\[data-focus-mode\] \.sc-textarea:focus/);
 });
+
+test("all text areas keep the canonical focus outline visible by default with the size-tier radius", async () => {
+  const css = await read("../studio-controls.css");
+  const rule = css.match(/\\.sc-textarea\\s*\\{([^}]*)\\}/)?.[1] || "";
+  assert.match(rule, /outline:\\s*var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
+  assert.match(rule, /outline-offset:\\s*0/);
+  assert.match(rule, /border-radius:\\s*var\\(--sc-radius\\)/);
+  assert.doesNotMatch(css, /:root\\[data-focus-mode\\] \\.sc-textarea:focus(?:-visible)?\\s*\\{[^}]*outline:0/i);
+});
