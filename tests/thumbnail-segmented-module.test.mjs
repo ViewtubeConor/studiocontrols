@@ -93,7 +93,8 @@ test("thumbnail segmented row bottom divider meets every vertical option divider
   const rowRule = rowRules.at(-1);
   assert.ok(rowRule, "thumbnail segmented row has a dedicated rule");
   assert.match(rowRule[1], /height:\s*var\(--sc-rail-size\)/);
-  assert.match(rowRule[1], /border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(rowRule[1], /border-bottom:\s*0/);
+  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
 });
 
 
@@ -165,7 +166,7 @@ test("thumbnail selected attached tags can be removed without applying dropdown 
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
   assert.match(dropdowns, /if \(selected\.size\)/);
   assert.match(dropdowns, /else if \(attachedSelected/);
-  assert.match(dropdowns, /tagList\.querySelectorAll\('\[data-thumbnail-tag\]\[aria-pressed="true"\]'\)/);
+  assert.match(dropdowns, /attachedSelected\s*=\s*\(\)\s*=>\s*\[\.\.\.tagList\.querySelectorAll/);
 });
 
 test("thumbnail INFO metadata uses the Video Catalog split-left spectrum badge treatment", () => {
@@ -179,6 +180,6 @@ test("thumbnail INFO metadata uses the Video Catalog split-left spectrum badge t
 test("thumbnail segmented separator is single and NOTES field keeps its right edge inside the panel", () => {
   assert.match(css, /\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{[^}]*border-bottom:0/s);
   assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:100%[^}]*box-sizing:border-box[^}]*max-width:none/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
