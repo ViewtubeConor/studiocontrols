@@ -3,11 +3,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("StudioTextArea is a direct primitive with simple, floating and fixed label variants", async () => {
+test("StudioTextArea remains a direct primitive with a simple writing surface", async () => {
   const app = await read("../app.js");
   assert.match(app, /const StudioTextArea\s*=/);
   assert.match(app, /data-primitive="StudioTextArea"/);
-  for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(variant));
   assert.match(app, /StudioTextArea.*Text area/s);
 });
 
@@ -21,15 +20,6 @@ test("textarea preserves ViewTube writing-surface sizing and multiline behavior"
   assert.match(css, /resize:\s*vertical/);
   assert.match(css, /font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
   assert.match(css, /-webkit-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);
-});
-
-test("textarea labels use ViewTube field hooks and remain full-width", async () => {
-  const css = await read("../studio-controls.css");
-  const app = await read("../app.js");
-  assert.match(app, /vt-studio-floating-field/);
-  assert.match(app, /vt-studio-fixed-label-field/);
-  assert.match(css, /\.sc-textarea-field/);
-  assert.match(css, /width:\s*100%/);
 });
 
 test("text inputs and text areas remain separate primitives", async () => {
@@ -58,7 +48,6 @@ test("text areas receive the shared stroke, glow and combined focus-mode treatme
   const start = css.indexOf(':root[data-focus-mode] :is(');
   const end = css.indexOf('/* The editable input face', start);
   const focusContract = css.slice(start, end);
-  assert.match(focusContract, /\.sc-textarea-field/);
   assert.match(css, /:root\[data-focus-mode\] \.sc-textarea:focus/);
 });
 

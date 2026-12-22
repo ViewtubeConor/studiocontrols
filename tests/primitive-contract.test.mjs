@@ -48,13 +48,10 @@ test("only the five named direct primitive designs are implemented", async () =>
   assert.doesNotMatch(app, /StudioSlider|StudioCheckbox|StudioSwitch|StudioSplitAccordion/);
 });
 
-test("text input preserves the native three-variant family and field exceptions", async () => {
+test("text input preserves the canonical input family and field exceptions", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(variant), `missing input variant ${variant}`);
   const tokens = await read("../tokens.css");
-  assert.ok(tokens.includes("--sc-floating-label-scale: .8"));
-  assert.ok(css.includes("padding-right:0"));
   assert.ok(css.includes("caret-color:var(--sc-primary)"));
   assert.ok(css.includes("letter-spacing:0"));
 });
@@ -231,36 +228,6 @@ test("library entry point supports direct file opening without module loading", 
 });
 
 
-test("floating and fixed labels match the canonical ViewTube field geometry and typography", async () => {
-  const css = await read("../studio-controls.css");
-  const app = await read("../app.js");
-  assert.ok(app.includes('class="sc-floating-field vt-studio-floating-field'));
-  assert.ok(app.includes('class="sc-fixed-label-field vt-studio-fixed-label-field'));
-  for (const rule of [
-    ".sc-floating-field.vt-studio-floating-field > .vt-studio-floating-field-label",
-    "--sc-floating-label-risen-font-size: 18px",
-    "font-size:var(--sc-floating-label-size)",
-    "padding:2.25px 4.5px",
-    "background:var(--sc-primary)",
-    "translateY(calc(-40% * var(--sc-floating-label-offset-ratio, 1.2)))",
-    ".sc-fixed-label-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label",
-    "top:-9px",
-    "left:12px",
-    "height:var(--sc-fixed-label-height)",
-    "padding:0 10px",
-    "border:var(--sc-fixed-label-stroke) solid #000",
-    "background:var(--sc-secondary)"
-  ]) assert.ok(css.includes(rule), "missing ViewTube label styling: " + rule);
-});
-
-
-test("floating and fixed labels are not clipped by the split input shell", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-control\.sc-input-shell\s*\{[^}]*overflow:\s*visible/s);
-  assert.ok(css.includes(".sc-control.sc-input-shell {\n  overflow:visible;\n  z-index:2;"));
-});
-
-
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
@@ -276,39 +243,11 @@ test("split rails clip to the rounded perimeter without square color corners", a
   assert.match(css, /\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
 });
 
-test("split input face occupies only the center column and floating/fixed labels escape its clip", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*overflow:visible/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face\s*\{[^}]*position:relative/s);
-  assert.match(css, /\.vt-studio-floating-field-label,\s*\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.vt-studio-fixed-field-label\s*\{[^}]*z-index:5/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control \.sc-input\s*\{[^}]*text-align:left/s);
-});
-
 test("two-line button text is constrained to the control height and cannot overlap", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?height:100%;[\s\S]*?overflow:hidden/s);
   assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
 });
-
-test("floating label transitions share the global focus timing and animate every raised-state property", async () => {
-  const css = await read("../studio-controls.css");
-  const tokens = await read("../tokens.css");
-  assert.ok(tokens.includes("--sc-focus-fade: 500ms"), "shared label timing must use the global focus duration");
-  assert.match(css, /\.sc-floating-field\.vt-studio-floating-field\s*>\s*\.vt-studio-floating-field-label\s*\{[^}]*transition:[^}]*top[^}]*left[^}]*padding[^}]*background-color[^}]*color[^}]*font-size[^}]*transform/s);
-  assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:focus\s*\+\s*\.vt-studio-floating-field-label/);
-  assert.match(css, /\.sc-floating-field\s*>\s*\.sc-input:not\(:placeholder-shown\)\s*\+\s*\.vt-studio-floating-field-label/);
-  assert.match(css, /@media\s*\(prefers-reduced-motion:reduce\)\s*\{[^}]*transition:none!important/s);
-});
-
-test("fixed labels remain static and do not inherit floating-label animation", async () => {
-  const css = await read("../studio-controls.css");
-  const fixed = css.match(/\.sc-fixed-label-field\.vt-studio-fixed-label-field\s*>\s*\.vt-studio-fixed-field-label\s*\{[^}]*\}/s)?.[0] || "";
-  assert.ok(fixed, "fixed label styling must remain explicit");
-  assert.doesNotMatch(fixed, /transition:/);
-  assert.doesNotMatch(css, /\.sc-fixed-label-field[^}]*\.vt-studio-fixed-field-label[^}]*transition:/s);
-});
-
 
 test("regular and expanded module headers retain the full global tier height", async () => {
   const css = await read("../studio-controls.css");
@@ -321,13 +260,6 @@ test("module divider remains on the header bottom when open and frame perimeter 
   assert.match(css, /\.sc-module-head\s*\{[^}]*border-bottom:0/s);
   assert.match(css, /\.sc-module-head::after\s*\{[^}]*height:var\(--sc-stroke\)/s);
   assert.match(css, /\.sc-collapsing:not\(\[open\]\) > \.sc-module-head::after\s*\{ display:none; \}/s);
-});
-
-test("floating and fixed input labels paint above split rails without moving them", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-input-face\s*\{[^}]*z-index:\s*3/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\s*\{[^}]*z-index:\s*4/s);
-  assert.match(css, /\.sc-input-shell\.sc-split-control\s+\.vt-studio-floating-field-label\s*,\s*\.sc-input-shell\.sc-split-control\s+\.vt-studio-fixed-field-label\s*\{[^}]*z-index:\s*5/s);
 });
 
 test("two-line button text uses matching typography and symmetric vertical spacing", async () => {
@@ -349,15 +281,6 @@ test("two-line button text uses matching typography and symmetric vertical spaci
     assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
   }
 });
-
-test("text input examples use Studio UI and label variants stay on unsplit fields", async () => {
-  const app = await read("../app.js");
-  assert.ok(app.includes('variant === "simple" ? "STUDIO UI" : ""'));
-  assert.ok(app.includes('>STUDIO UI</span>'));
-  assert.ok(app.includes('inputField(`${id}-${variant}`, variant, "none")'));
-  assert.ok(!app.includes('inputField(`${id}-${variant}`, variant, "double")'));
-});
-
 
 test("one shared focus treatment covers buttons, dropdowns, text fields, word controls and toggles but excludes collapsing module headers", async () => {
   const css = await read("../studio-controls.css");
