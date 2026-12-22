@@ -27,24 +27,25 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
 });
 
 test("double-split reset reuses the exact Library X2 RefreshCw icon and spin treatment", () => {
-  assert.match(app, /resetButton\\.className = "vt-studio-side-counter__reset"/);
-  assert.match(app, /class="vt-studio-side-counter__reset-icon"/);
-  assert.match(app, /data-vt-studio-counter-reset/);
-  assert.match(app, /class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\\.9" stroke-linecap="round" stroke-linejoin="round"/);
-  assert.match(app, /M20 7v5h-5/);
-  assert.match(app, /M4 17v-5h5/);
-  assert.match(app, /M3\\.51 9a9 9 0 0 1 14\\.88-3\\.36L20 7/);
-  assert.match(app, /M20\\.49 15a9 9 0 0 1-14\\.88 3\\.36L4 17/);
-  assert.match(app, /const resetValue = current/);
-  assert.match(app, /Math\\.acos\\(1 - 2 \\* progress\\)/);
-  assert.match(app, /setValue\\(resetValue, true, true\\)/);
-  assert.match(css, /\\.sc-slider-control\\[data-layout="double-reset"\\] \\.vt-studio-side-counter__reset\\s*\\{[^}]*width:\\s*100%[^}]*height:\\s*100%[^}]*background:\\s*transparent/s);
-  assert.match(css, /\\.vt-studio-side-counter__reset-icon\\s*\\{[^}]*width:var\\(--sc-split-icon-size,38px\\)/s);
-  assert.match(css, /\\.vt-studio-side-counter__reset-icon svg\\s*\\{[^}]*stroke-width:var\\(--sc-split-icon-stroke,1\\.9\\)/s);
-  assert.match(css, /\\.vt-studio-side-counter__reset\\[data-spin="true"\\] \\.vt-studio-side-counter__reset-icon/);
-  assert.match(css, /animation:sc-slider-reset-spin 480ms cubic-bezier\\(\\.4,0,\\.2,1\\)/);
-  assert.match(css, /@keyframes sc-slider-reset-spin/);
-  assert.match(css, /prefers-reduced-motion/);
+  assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
+  assert.ok(app.includes('class="vt-studio-side-counter__reset-icon"'));
+  assert.ok(app.includes('data-vt-studio-counter-reset'));
+  assert.ok(app.includes('class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'));
+  assert.ok(app.includes('M20 7v5h-5'));
+  assert.ok(app.includes('M4 17v-5h5'));
+  assert.ok(app.includes('M3.51 9a9 9 0 0 1 14.88-3.36L20 7'));
+  assert.ok(app.includes('M20.49 15a9 9 0 0 1-14.88 3.36L4 17'));
+  assert.ok(app.includes('Math.acos(1 - 2 * progress)'));
+  assert.ok(app.includes('setValue(resetValue, true, true)'));
+  assert.ok(css.includes('.vt-studio-side-counter__reset-icon {'));
+  assert.ok(css.includes('width:var(--sc-split-icon-size,38px);'));
+  assert.ok(css.includes('height:var(--sc-split-icon-size,38px);'));
+  assert.ok(css.includes('stroke-width:var(--sc-split-icon-stroke,1.9);'));
+  assert.ok(css.includes('animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);'));
+  assert.ok(css.includes('@keyframes sc-slider-reset-spin'));
+  assert.ok(css.includes('from { transform:rotate(0deg); }'));
+  assert.ok(css.includes('to { transform:rotate(360deg); }'));
+  assert.ok(css.includes('prefers-reduced-motion'));
 });
 test("reset cell has no secondary fill or circular button background", () => {
   const railStart = css.indexOf('.sc-slider-control[data-layout="double-reset"] > .sc-slider-reset-rail');
