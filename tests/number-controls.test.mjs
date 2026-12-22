@@ -18,7 +18,7 @@ test("number controls provide arrow, left/right side, double-side and labeled co
 
 test("numeric counter values clamp to bounds and honor step, precision and disabled states", async () => {
   const js = await read("../number-controls.js");
-  for (const contract of ["min = 0", "max = 99", "step = 1", "precision", "Math.max(min, Math.min(max", "aria-valuemin", "aria-valuemax", "aria-valuenow", "setValue", "disabled"]) {
+  for (const contract of ["DEFAULT_MIN = 0", "DEFAULT_MAX = 99", "DEFAULT_STEP = 1", "precision", "Math.max(min, Math.min(max", "aria-valuemin", "aria-valuemax", "aria-valuenow", "setValue", "disabled"]) {
     assert.ok(js.includes(contract), "missing numeric contract: " + contract);
   }
   assert.ok(js.includes("Previous value") && js.includes("Next value"));
