@@ -70,7 +70,7 @@
     resetButton.title = "Reset " + label + " to its original setting";
     resetButton.setAttribute("data-vt-studio-counter-reset", "true");
     resetButton.disabled = Boolean(disabled) || current === resetValue;
-    resetButton.innerHTML = '<span class="sc-slider-reset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11a8.1 8.1 0 0 0-14.9-4M4 4v4h4M4 13a8.1 8.1 0 0 0 14.9 4M20 20v-4h-4"/></svg></span>';
+    resetButton.innerHTML = '<span class="sc-slider-reset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 21v-5h5"/></svg></span>';
     const cancelResetAnimation = () => {
       if (resetTimer !== null) window.clearTimeout(resetTimer);
       resetTimer = null;
