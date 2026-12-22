@@ -184,3 +184,28 @@ test("thumbnail segmented separator is single and NOTES field keeps its right ed
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
+
+
+test("thumbnail APPLY and REMOVE use the shared global two-line Studio button face and type scale", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(app, /class="sc-split-label sc-face"[^>]*data-thumbnail-action-face[^>]*data-text-format="two-line"/);
+  assert.match(app, /<span class="sc-text-title">APPLY<\\/span><span class="sc-text-subtitle">TAGS<\\/span>/);
+  assert.match(dropdowns, /title\.textContent = removeMode \? "REMOVE" : "APPLY"/);
+  assert.match(dropdowns, /subtitle\.textContent = "TAGS"/);
+  assert.match(css, /\.sc-thumbnail-apply-tags \.sc-split-label\s*\{[^}]*display:flex/s);
+  assert.doesNotMatch(css, /\.sc-thumbnail-apply-tags\s*\{[^}]*font-size:/s);
+  assert.match(coreCss, /\.sc-face\[data-text-format="two-line"\] \{[^}]*flex-direction:column/s);
+  assert.match(coreCss, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.72\)/s);
+  assert.match(coreCss, /\.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
+});
+
+test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel inset on both sides", () => {
+  const detailRule = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
+  const panelRule = css.match(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/);
+  assert.ok(detailRule);
+  assert.ok(panelRule);
+  assert.match(detailRule[1], /box-sizing:border-box/);
+  assert.match(panelRule[1], /box-sizing:border-box/);
+  assert.match(panelRule[1], /width:100%/);
+  assert.match(panelRule[1], /padding:8px/);
+});
