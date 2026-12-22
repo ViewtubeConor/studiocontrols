@@ -95,3 +95,21 @@ test("thumbnail segmented row bottom divider meets every vertical option divider
   assert.match(rowRule[1], /height:\s*var\(--sc-rail-size\)/);
   assert.match(rowRule[1], /border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
 });
+
+
+test("thumbnail notes panel has no helper heading and centers the text area in its body", () => {
+  assert.doesNotMatch(app, /ASSET NOTES/);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*align-items:center/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:min\(100%,\s*560px\)/s);
+});
+
+test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag family text and fill", () => {
+  assert.match(app, /class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag"/);
+  assert.match(app, /--vt-spectrum-tag-color:/);
+  const familyCss = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
+  assert.match(familyCss, /\.vt-studio-spectrum-tag\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
+  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,var\(--vt-spectrum-tag-color\) 35%,white\)/);
+  assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
+});
