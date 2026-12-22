@@ -18,6 +18,11 @@
   --sc-focus-ratio: .65;
   --sc-focus-offset: 0px;
   --sc-focus-fade: 500ms;
+  --sc-focus-text-color: #000;
+  --sc-focus-text-stroke-color: #000;
+  --sc-number-default-white-mix: 50%;
+  --sc-number-active-color: #000;
+  --sc-number-active-stroke: #000;
   --sc-focus-hold: 1500ms;
   --sc-floating-label-scale: .8;
   --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
