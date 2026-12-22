@@ -39,5 +39,5 @@ test("StudioTextBox keeps its own black display glyphs and is not editable focus
   assert.match(css, /\.sc-text-box\s*\{[^}]*color:\s*#000/s);
   assert.match(css, /\.sc-text-box\s*\{[^}]*-webkit-text-stroke:\s*var\(--sc-textbox-text-stroke\) #000/s);
   assert.doesNotMatch(css, /:root\[data-focus-mode\][^{]*\.sc-text-box/);
-  assert.match(app, /TEXT BOX CONTENT/);
+  assert.match(app, /READ-ONLY TEXT DISPLAY/);
 });
