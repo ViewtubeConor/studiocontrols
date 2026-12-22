@@ -1,0 +1,139 @@
+/**
+ * Spectrum tag "add tags" dropdowns: designs 1 (Spectrum Rail), 3 (Tag Swatch Matrix)
+ * and 4 (Spectrum Checklist). Built on the Legend multi-dropdown structure
+ * (floating label, primary trigger, count badge, chevron, primary menu panel, checkbox rows)
+ * and the StudioSpectrumTag port in spectrum-tags.js. Requires spectrum-tags.js to load first.
+ * Geometry follows the global size tier tokens; the tags keep their own 16 / 20px exception.
+ */
+(() => {
+  const ST = globalThis.StudioSpectrumTag;
+  if (!ST || typeof document === "undefined") return;
+
+  const LABELS = [...ST.SPECTRUM_DEMO_LABELS].sort((a, b) => a.localeCompare(b));
+  const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+  const CHECK_X = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>';
+
+  const colorOf = (label) => ST.getAlphabeticalSpectrumColor(label);
+  const colorStyle = (label) => `--vt-spectrum-tag-color: ${colorOf(label)}`;
+  const staticTag = (label, size = "20px") => ST.createStudioSpectrumTag({ label, size });
+  const clearButton = () => '<button type="button" class="sc-tagdd-clear" data-tagdd-clear>CLEAR ALL</button>';
+
+  const DESIGNS = [
+    {
+      id: "spectrum-rail",
+      title: "Spectrum Rail",
+      className: "sc-tagdd--rail",
+      menu: () => LABELS.map((label) => `
+        <button type="button" class="sc-tagdd-row" role="checkbox" aria-checked="false" data-tag-option="${label}" style="${colorStyle(label)}">
+          <span class="sc-tagdd-check">${CHECK_X}</span>
+          ${staticTag(label)}
+        </button>`).join("") + clearButton(),
+    },
+    {
+      id: "tag-swatch-matrix",
+      title: "Tag Swatch Matrix",
+      className: "sc-tagdd--matrix",
+      menu: () => `
+        <div class="sc-tagdd-matrix">${LABELS.map((label) =>
+          ST.createStudioSpectrumTag({ label, size: "20px", interactive: true, ariaLabel: `Toggle ${label} tag` })
+            .replace(/^<button /, `<button data-tag-option="${label}" `)).join("")}</div>
+        <div class="sc-tagdd-strip"><span class="sc-tagdd-strip-text" data-tagdd-summary>NONE SELECTED</span><span class="sc-tagdd-strip-bar" data-tagdd-bar></span></div>` + clearButton(),
+      after: (root, selected) => {
+        root.querySelector("[data-tagdd-summary]").textContent = selected.size ? `${selected.size} OF ${LABELS.length}` : "NONE SELECTED";
+        root.querySelector("[data-tagdd-bar]").innerHTML = LABELS.filter((l) => selected.has(l))
+          .map((l) => `<i style="${colorStyle(l)}"></i>`).join("");
+      },
+    },
+    {
+      id: "spectrum-checklist",
+      title: "Spectrum Checklist",
+      className: "sc-tagdd--checklist",
+      menu: () => LABELS.map((label) => `
+        <button type="button" class="sc-tagdd-row" role="checkbox" aria-checked="false" data-tag-option="${label}" style="${colorStyle(label)}">
+          <span class="sc-tagdd-check">${CHECK_X}</span>
+          <span class="sc-tagdd-name">${label}</span>
+        </button>`).join("") + clearButton(),
+    },
+  ];
+
+  function createDropdown(design) {
+    const selected = new Set();
+    const root = document.createElement("div");
+    root.className = `sc-tagdd ${design.className}`;
+    root.dataset.tagdd = design.id;
+    root.innerHTML = `
+      <span class="sc-tagdd-label">TAGS</span>
+      <button type="button" class="sc-tagdd-trigger" aria-expanded="true" aria-label="${design.title}">
+        <span class="sc-tagdd-text" data-tagdd-text>ADD TAGS</span>
+        <span class="sc-tagdd-count" data-tagdd-count hidden>0</span>
+        <span class="sc-tagdd-chevron">${CHEVRON}</span>
+      </button>
+      <div class="sc-tagdd-menu" data-tagdd-menu>${design.menu()}</div>`;
+
+    const menu = root.querySelector("[data-tagdd-menu]");
+    const trigger = root.querySelector(".sc-tagdd-trigger");
+
+    const sync = () => {
+      root.querySelectorAll("[data-tag-option]").forEach((el) => {
+        const on = selected.has(el.dataset.tagOption);
+        el.setAttribute(el.hasAttribute("aria-pressed") ? "aria-pressed" : "aria-checked", String(on));
+        if (el.hasAttribute("aria-pressed")) el.classList.toggle("is-selected", on);
+        else el.querySelectorAll(".vt-studio-spectrum-tag").forEach((tag) => tag.classList.toggle("is-selected", on));
+        el.classList.toggle("is-on", on);
+      });
+      const count = root.querySelector("[data-tagdd-count]");
+      count.hidden = selected.size === 0;
+      count.textContent = String(selected.size);
+      root.querySelector("[data-tagdd-text]").textContent =
+        selected.size === 0 ? "ADD TAGS" : selected.size === 1 ? [...selected][0] : `${selected.size} TAGS`;
+      if (design.after) design.after(root, selected);
+    };
+
+    trigger.addEventListener("click", () => {
+      const open = trigger.getAttribute("aria-expanded") !== "true";
+      trigger.setAttribute("aria-expanded", String(open));
+      menu.hidden = !open;
+    });
+    root.addEventListener("click", (event) => {
+      if (event.target.closest("[data-tagdd-clear]")) { selected.clear(); sync(); return; }
+      const option = event.target.closest("[data-tag-option]");
+      if (!option || !menu.contains(option)) return;
+      const label = option.dataset.tagOption;
+      if (selected.has(label)) selected.delete(label); else selected.add(label);
+      sync();
+    });
+    root._selected = selected;
+    sync();
+    return root;
+  }
+
+  const mountSpectrumTagDropdowns = (host = document.querySelector("#direct-primitives")) => {
+    if (!host || host.querySelector('[data-primitive="StudioSpectrumTagDropdowns"]')) return null;
+    const section = document.createElement("section");
+    section.className = "sc-section sc-tagdd-family";
+    section.dataset.primitive = "StudioSpectrumTagDropdowns";
+    section.innerHTML = `
+      <div class="sc-section-head">
+        <h2>Spectrum tag dropdowns</h2>
+        <p>StudioSpectrumTagRailDropdown · StudioSpectrumTagMatrixDropdown · StudioSpectrumTagChecklistDropdown</p>
+      </div>
+      <div class="sc-family-versions">MULTI-SELECT · TAP A SELECTED TAG AGAIN TO DESELECT · ALPHABETICAL = SPECTRUM ORDER</div>
+      <div class="sc-tagdd-examples"></div>`;
+    const list = section.querySelector(".sc-tagdd-examples");
+    DESIGNS.forEach((design) => {
+      const specimen = document.createElement("div");
+      specimen.className = "sc-tagdd-specimen";
+      specimen.innerHTML = `<div class="sc-tagdd-specimen-label">${design.title}</div>`;
+      specimen.append(createDropdown(design));
+      list.append(specimen);
+    });
+    host.append(section);
+    return section;
+  };
+
+  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
+
+  const mount = () => mountSpectrumTagDropdowns();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
