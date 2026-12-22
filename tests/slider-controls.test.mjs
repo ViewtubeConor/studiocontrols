@@ -46,6 +46,7 @@ test("slider center copies the x2html middle-track proportions and colors", () =
   assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
   assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
   assert.ok(css.includes("height:calc(var(--sc-height)*.58)"));
+  assert.ok(css.includes("padding:0 10px"));
   assert.ok(css.includes("margin-top:calc(var(--sc-height)*-.31)"));
   assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 62%,white)"));
   assert.ok(css.includes("border-radius:inherit"));
