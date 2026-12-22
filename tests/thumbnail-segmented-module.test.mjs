@@ -125,7 +125,10 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
 test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
-  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:8px/s);
+  const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
+  const notesRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
+  assert.match(detailRules.at(-1)[1], /padding:8px/);
+  assert.match(notesRules.at(-1)[1], /padding:0/);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
 });
@@ -200,14 +203,16 @@ test("thumbnail APPLY and REMOVE use the shared global two-line Studio button fa
 });
 
 test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel inset on both sides", () => {
-  const detailRule = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
-  const panelRule = css.match(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/);
+  const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
+  const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detailRule);
   assert.ok(panelRule);
   assert.match(detailRule[1], /box-sizing:border-box/);
   assert.match(panelRule[1], /box-sizing:border-box/);
   assert.match(panelRule[1], /width:100%/);
-  assert.match(panelRule[1], /padding:8px/);
+  assert.match(panelRule[1], /padding:0/);
+  const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
+  assert.match(detailRules.at(-1)[1], /padding:8px/);
 });
 
 
@@ -228,10 +233,13 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
 });
 
 test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
-  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap[^}]*gap:4px/s);
+  const tagsRules = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)];
+  assert.match(tagsRules.at(-1)[1], /gap:8px/);
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
   assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*flex:0 0 auto/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%/s);
-  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:8px/s);
+  const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)];
+  assert.match(panelRules.at(-1)[1], /padding:0/);
 });
 
 test("thumbnail INFO badges are enlarged and use one border without an extra focus outline", () => {
@@ -239,4 +247,32 @@ test("thumbnail INFO badges are enlarged and use one border without an extra foc
   assert.match(css, /\.vt-studio-split-left-spectrum-tag\s*\{[^}]*border:var\(--vt-sl-tag-border\) solid/s);
   assert.doesNotMatch(css, /\.sc-thumbnail-asset-info span\s*,/);
   assert.match(css, /\.sc-thumbnail-asset-info\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
+});
+
+
+test("thumbnail X checkbox overrides the shared split-rail stretch rule with a locked square size", () => {
+  assert.match(coreCss, /\.sc-split-shell\[data-split="double"\]\s*>\s*button\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+  assert.match(coreCss, /button\.sc-thumbnail-x-checkbox\.sc-rail\[aria-checked="true"\]\s*\{[^}]*background:var\(--sc-primary\)/s);
+  assert.match(app, /if \(thumbnailCheckbox\) \{\s*event\.preventDefault\(\);\s*event\.stopPropagation\(\);/s);
+  assert.match(app, /thumbnailCheckbox\.classList\.toggle\("is-on",\s*checked\)/);
+  assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-checked",\s*String\(checked\)\)/);
+  assert.match(app, /thumbnailCheckbox\.dataset\.state\s*=\s*checked\s*\?\s*"on"\s*:\s*"off"/);
+  assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-label",\s*checked\s*\?\s*"Deselect thumbnail"\s*:\s*"Select thumbnail"\)/);
+});
+
+test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and consistent internal spacing", () => {
+  const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
+  assert.ok(detail);
+  assert.match(detail[1], /box-sizing:border-box/);
+  assert.match(detail[1], /padding:8px/);
+  const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
+  const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
+  const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
+  const tagsRule = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)].at(-1);
+  const actionsRule = [...css.matchAll(/\.sc-thumbnail-tag-actions\s*\{([^}]+)\}/g)].at(-1);
+  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:8px/);
+  assert.match(panelRule[1], /padding:0/);
+  assert.match(infoRule[1], /gap:8px/);
+  assert.match(tagsRule[1], /gap:8px/);
+  assert.match(actionsRule[1], /gap:8px/);
 });
