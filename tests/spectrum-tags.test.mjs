@@ -16,7 +16,7 @@ const {
 } = sandbox.StudioSpectrumTag;
 
 test("spectrum uses the canonical ViewTube 12-color order", () => {
-  assert.deepEqual(VT_SPECTRUM_PALETTE_06, [
+  assert.deepEqual([...VT_SPECTRUM_PALETTE_06], [
     "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47",
     "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6",
     "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8",
