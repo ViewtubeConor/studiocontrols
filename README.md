@@ -9,8 +9,8 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioDropdown` — single-select listbox and split-rail arrangements.
 - `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
-- `StudioSegmentedButton` — exclusive six-option selection with measured, multi-row label fitting in standard and split-left layouts.
-- `StudioSegmentedMultiSelect` — independent six-option selection with measured, multi-row label fitting in standard and split-left layouts.
+- `StudioSegmentedButton` — exclusive ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
+- `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
 
 The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum.
 
@@ -32,7 +32,7 @@ npm test
 - `studio-controls.css` — consolidated standalone geometry and states
 - `app.js` — five direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
-- `segmented-controls.js` — four six-option segmented-button and multi-select specimens, per-option split icon sections, measured row packing and keyboard navigation
+- `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
