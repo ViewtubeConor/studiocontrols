@@ -227,8 +227,16 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
   assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
 });
 
-test("thumbnail tag grid distributes tags in equal columns with consistent gaps and insets", () => {
-  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,108px\),1fr\)\)[^}]*gap:8px/s);
-  assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%[^}]*justify-content:center/s);
+test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap[^}]*gap:4px/s);
+  assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*flex:0 0 auto/);
+  assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%/s);
   assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:8px/s);
+});
+
+test("thumbnail INFO badges are enlarged and use one border without an extra focus outline", () => {
+  assert.match(css, /\.sc-thumbnail-asset-info \.vt-studio-split-left-spectrum-tag\s*\{[^}]*--vt-sl-tag-h:28px[^}]*--vt-sl-tag-border:2px[^}]*--vt-sl-tag-font:14px/s);
+  assert.match(css, /\.vt-studio-split-left-spectrum-tag\s*\{[^}]*border:var\(--vt-sl-tag-border\) solid/s);
+  assert.doesNotMatch(css, /\.sc-thumbnail-asset-info span\s*,/);
+  assert.match(css, /\.sc-thumbnail-asset-info\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
 });
