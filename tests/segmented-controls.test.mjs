@@ -120,7 +120,7 @@ test("split icon sections are square at every global size tier and use the share
 });
 
 test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
+  assert.doesNotMatch(css, /\\.sc-segmented-group\\[data-split=/);
   assert.doesNotMatch(css, /grid-template-columns:repeat\\(3,minmax\\(0,1fr\\)\\)/);
-  assert.doesNotMatch(css, /grid-template-columns:var\\(--sc-split-rail-track\\) repeat\\(3,minmax\\(0,1fr\\)\\)/);
   assert.equal((css.match(/\\.sc-segmented-group\\.sc-control\\s*\\{/g) || []).length, 1);
 });
