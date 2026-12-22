@@ -64,9 +64,9 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
 });
 
 test("slider center and handle reproduce the final libraryx 2 input treatment", () => {
-  assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
+  assert.ok(css.includes("--sc-slider-track-height:max(24px,calc(var(--sc-height)*.624))"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333 + 2px)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667 + 4px)"));
   assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
   assert.ok(css.includes("background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
@@ -75,13 +75,14 @@ test("slider center and handle reproduce the final libraryx 2 input treatment", 
   assert.ok(css.includes("width:var(--sc-slider-thumb-width)"));
   assert.ok(css.includes("height:var(--sc-slider-thumb-height)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(css.includes("background:var(--sc-primary)"));
+  assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
   assert.ok(!css.includes("color-mix(in srgb,var(--sc-secondary) 62%,white)"));
   assert.ok(!css.includes("--sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38))"));
 });
 
 test("slider inherits field focus fill and the global focus outline", () => {
+  assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("background:var(--sc-field-rest)"));
   assert.ok(css.includes("background:var(--sc-field-focus)"));
   assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
