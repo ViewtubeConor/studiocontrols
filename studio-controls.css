@@ -963,7 +963,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-rail { position:relative; z-index:1; display:flex; flex-direction:column; align-items:stretch; justify-content:stretch; width:var(--sc-split-rail-track); min-width:var(--sc-split-rail-track); max-width:var(--sc-split-rail-track); height:100%; min-height:0; background:var(--sc-secondary); color:#000; }
 .sc-word-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid #000; }
 .sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid #000; }
-.sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:color-mix(in srgb,#fff 50%,var(--sc-secondary)); cursor:pointer; }
+/* Canonical chevron-button appearance shared by word toggles, counters, split rails and sliders. */
+.sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:#000; cursor:pointer; }
 .sc-value-arrow svg { display:block; width:82%; height:82%; stroke:currentColor; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-side-action svg { display:block; flex:0 0 auto; width:calc(var(--sc-height)*.41); height:calc(var(--sc-height)*.41); min-width:0; min-height:0; max-width:100%; max-height:100%; stroke:currentColor; stroke-width:5; fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-value-arrow:focus,.sc-value-arrow:focus-visible,.sc-side-action:focus,.sc-side-action:focus-visible { outline:none; }
@@ -2358,8 +2359,6 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 }
 .sc-slider-control[data-layout="left-reset"] > .sc-slider-track { grid-column:3; }
 .sc-slider-control[data-layout="left-reset"] > .sc-slider-readout { grid-column:4; }
-
-.sc-slider-control > .sc-word-rail .sc-side-action { color:#000; }
 
 .sc-slider-control > .sc-word-rail {
   box-sizing:border-box;

@@ -69,3 +69,10 @@ test("Arrow and Bar Toggle share one canonical left/right rail builder", async (
   assert.ok(css.includes('.sc-split-rail[data-rail="end"]'));
   assert.ok(css.includes("max-height:var(--sc-height)"));
 });
+
+
+test("all word-toggle and split-rail chevrons inherit black from the shared arrow-button source", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:#000;/s);
+  assert.ok(!css.includes(".sc-slider-control > .sc-word-rail .sc-side-action { color:#000; }"));
+});

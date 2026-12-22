@@ -73,3 +73,9 @@ test("left, right and arrow number values use the same absolute center alignment
   assert.match(css, /\.sc-number-face\s*\{[^}]*pointer-events:\s*none/s);
   assert.match(css, /\.sc-number-rail\s*\{[^}]*z-index:\s*1/s);
 });
+
+
+test("all number-counter chevrons inherit black from the shared arrow-button source", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:#000;/s);
+});
