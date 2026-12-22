@@ -2083,12 +2083,13 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   --sc-inner-section-rail:var(--sc-height);
   display:flex;
   flex-direction:column;
+  /* Bleed through the module body's full inset (including the 4px visual
+     gutter) so the section reaches the containing module's outer edges. */
   width:calc(100% + var(--sc-module-body-inset) + var(--sc-module-body-inset));
   max-width:none;
   min-width:0;
   margin-inline:calc(0px - var(--sc-module-body-inset));
-  border-left:var(--sc-stroke) solid var(--sc-border);
-  border-right:var(--sc-stroke) solid var(--sc-border);
+  border:0;
   background:#fff;
   color:#000;
 }
