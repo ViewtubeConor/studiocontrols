@@ -248,8 +248,8 @@ test("thumbnail INFO badges are enlarged and use one border without an extra foc
 
 
 test("thumbnail X checkbox overrides the shared split-rail stretch rule with a locked square size", () => {
-  assert.match(coreCss, /\.sc-split-shell\[data-split="double"\]\s*>\s*\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
-  assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\[aria-checked="true"\]\s*\{[^}]*background:var\(--sc-primary\)/s);
+  assert.match(coreCss, /\.sc-split-shell\[data-split="double"\]\s*>\s*button\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+  assert.match(coreCss, /button\.sc-thumbnail-x-checkbox\.sc-rail\[aria-checked="true"\]\s*\{[^}]*background:var\(--sc-primary\)/s);
   assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-checked",\s*String\(checked\)\)/);
   assert.match(app, /thumbnailCheckbox\.dataset\.state\s*=\s*checked\s*\?\s*"on"\s*:\s*"off"/);
 });
