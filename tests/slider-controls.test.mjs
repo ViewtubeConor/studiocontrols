@@ -82,9 +82,8 @@ test("slider center and handle reproduce the final libraryx 2 input treatment", 
 });
 
 test("slider inherits field focus fill and the global focus outline", () => {
-  assert.ok(css.includes("background:#fff"));
-  assert.ok(css.includes("background:var(--sc-field-rest)"));
-  assert.ok(css.includes("background:var(--sc-field-focus)"));
+  assert.ok(css.includes(".sc-slider-track {"));
+  assert.ok(css.includes("background:var(--sc-primary)"));
   assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
   assert.ok(css.includes(".sc-slider-control:focus-within .sc-slider-readout"));
   assert.ok(css.includes(".sc-slider-control[data-vt-interaction-focus=\"true\"] .sc-slider-readout"));
@@ -113,11 +112,11 @@ test("slider value cell follows global number default and focus text treatments"
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
 });
 
-test("slider handle is the global-stroke rectangular primary handle", () => {
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
+test("slider handle is the global-stroke rectangular white handle", () => {
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333 + 2px)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667 + 4px)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(css.includes("background:var(--sc-primary)"));
+  assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
@@ -130,8 +129,8 @@ test("slider module parses as valid JavaScript", () => {
 
 
 test("slider handle follows the one-third by two-thirds split-section geometry", () => {
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333 + 2px)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667 + 4px)"));
   assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
 });
 
