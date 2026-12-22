@@ -122,14 +122,23 @@ const StudioCollapsingTopSplitModule = (split) => {
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
       <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${right}</summary>
       <div class="sc-module-body">
-        <section class="sc-inner-section" data-vt-studio-inner-section="true" data-size="standard">
-          <div class="sc-inner-section-head">
+        <div class="sc-module-body-content">
+          <strong class="sc-module-body-kicker">MODULE CONTENT</strong>
+          <p>Supporting content sits in the outer module body before the nested section. It demonstrates the spacing and reading flow between the module header and its inner section.</p>
+        </div>
+        <details class="sc-inner-section" data-vt-studio-inner-section="true" data-size="standard" open>
+          <summary class="sc-inner-section-head">
             ${innerRail("layers", "start")}
             <span class="sc-inner-section-title">INNER SECTION</span>
             ${innerRail("layout-dashboard", "end")}
+          </summary>
+          <div class="sc-inner-section-body">
+            <div class="sc-inner-section-content">
+              <strong>INNER SECTION CONTENT</strong>
+              <p>This body belongs to the nested collapsible section. Its content remains inside the full-width section perimeter and is revealed or hidden by its own header.</p>
+            </div>
           </div>
-          <div class="sc-inner-section-body">STUDIO UI</div>
-        </section>
+        </details>
       </div>
     </details>`;
 };

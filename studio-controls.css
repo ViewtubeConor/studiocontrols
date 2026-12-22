@@ -1822,8 +1822,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-items:stretch;
   width:100%;
   min-width:0;
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
 }
 .sc-segmented-row + .sc-segmented-row {
   border-top:var(--sc-stroke) solid var(--sc-border);
@@ -1888,9 +1888,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:var(--sc-split-rail-track);
   min-width:var(--sc-split-rail-track);
   max-width:var(--sc-split-rail-track);
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
-  aspect-ratio:1 / 1;
+  height:100%;
+  min-height:0;
+  aspect-ratio:auto;
   margin:0;
   padding:0;
   border:0;
@@ -1978,8 +1978,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:var(--sc-split-rail-track);
   min-width:var(--sc-split-rail-track);
   max-width:var(--sc-split-rail-track);
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
   padding:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-primary);
@@ -2010,8 +2010,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:var(--sc-split-rail-track);
   min-width:var(--sc-split-rail-track);
   max-width:var(--sc-split-rail-track);
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
 }
 
 
@@ -2085,10 +2085,10 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   flex-direction:column;
   /* Bleed through the module body's full inset (including the 4px visual
      gutter) so the section reaches the containing module's outer edges. */
-  width:calc(100% + var(--sc-module-body-inset) + var(--sc-module-body-inset));
+  width:calc(100% + (var(--sc-module-body-inset) + 4px) + (var(--sc-module-body-inset) + 4px));
   max-width:none;
   min-width:0;
-  margin-inline:calc(0px - var(--sc-module-body-inset));
+  margin-inline:calc(0px - (var(--sc-module-body-inset) + 4px));
   border:0;
   background:#fff;
   color:#000;
@@ -2278,3 +2278,20 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
     transition:none!important; animation:none!important;
   }
 }
+
+
+/* Nested disclosure behavior for inner sections inside collapsing modules. */
+.sc-module-body-content { margin:0 0 12px; color:#000; font-size:13px; font-weight:600; line-height:1.45; }
+.sc-module-body-kicker,.sc-inner-section-content > strong { display:block; margin:0 0 4px; font-size:11px; font-weight:1000; letter-spacing:.04em; }
+.sc-module-body-content p,.sc-inner-section-content p { margin:0; }
+.sc-inner-section > .sc-inner-section-head { display:grid; cursor:pointer; list-style:none; user-select:none; }
+.sc-inner-section > .sc-inner-section-head::-webkit-details-marker { display:none; }
+.sc-inner-section > .sc-inner-section-head::marker { content:""; }
+.sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }
+.sc-inner-section[open] > .sc-inner-section-body { display:flex; }
+.sc-inner-section-body { align-items:flex-start; padding:12px; }
+.sc-inner-section-content { width:100%; min-width:0; }
+.sc-inner-section-content p { font-size:13px; font-weight:600; line-height:1.45; }
+.sc-inner-section:not([open]) { margin-bottom:calc(-1 * (var(--sc-module-body-inset) + 4px)); }
+.sc-inner-section:not([open]) > .sc-inner-section-head,.sc-inner-section[open] > .sc-inner-section-head { border-bottom:var(--sc-stroke) solid var(--sc-border); }
+@media(max-width:700px) { .sc-module-body-content { font-size:12px; } .sc-inner-section-body { padding:10px; } }
