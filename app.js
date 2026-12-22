@@ -244,7 +244,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         )
         .replace(
           'value="STUDIO UI"',
-          'value="THUMBNAIL TITLE" placeholder=" "'
+          'value="THUMBNAIL TITLE"'
         )
         .replace(
           rail("scan-search", "end"),
@@ -453,8 +453,7 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
-  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
-  const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
+    const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
   if (thumbnailTitleInput) {
     event.stopPropagation();
     return;
