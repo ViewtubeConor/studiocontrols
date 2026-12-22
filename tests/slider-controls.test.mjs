@@ -22,7 +22,8 @@ test("slider values clamp, step, format and remain synchronized with the native 
   for (const contract of ["min", "max", "step", "precision", "aria-valuemin", "aria-valuemax", "aria-valuenow", "input", "change", "setValue", "getValue", "sliderchange"]) {
     assert.ok(app.includes(contract), "missing slider contract: " + contract);
   }
-  assert.ok(app.includes("Math.max(min, Math.min(max"));
+  assert.ok(app.includes("clamp(safe, min, max"));
+  assert.ok(app.includes("Math.round((clamp(safe, min, max) - min) / step)"));
   assert.ok(app.includes("toFixed"));
 });
 
