@@ -23,52 +23,69 @@ test("slider values snap to min-anchored steps and expose accessible range state
   }
   assert.ok(app.includes("Math.round((clamp(safe, min, max) - min) / step)"));
   assert.ok(app.includes("toFixed"));
+  assert.ok(app.includes("--sc-slider-pct"));
 });
 
-test("slider adjustment buttons reuse the unified word-toggle and counter rail", () => {
+test("slider rail actions remain the shared counter controls", () => {
   assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
   assert.ok(app.includes('button.className = "sc-side-action"'));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
-  assert.ok(app.includes('m18 15-6-6-6 6'));
-  assert.ok(app.includes('m6 9 6 6 6-6'));
   assert.ok(app.includes("button.stopHold = stopHold"));
   assert.ok(app.includes("window.setInterval"));
 });
 
-test("double split pairs the shared counter rail with the trailing value readout", () => {
+test("the value output uses the library's dedicated trailing value cell", () => {
   assert.ok(app.includes('readout.className = "sc-slider-readout"'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
+  assert.ok(css.includes("width:var(--sc-height)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("letter-spacing:-.055em"));
+  assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(!css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix,50%),var(--sc-number-background))"));
+  assert.ok(!css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
 });
 
-test("slider center copies the x2html middle-track proportions and colors", () => {
-  assert.ok(css.includes("--sc-slider-track-height:calc(var(--sc-height)*.2)"));
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
-  assert.ok(css.includes("height:calc(var(--sc-height)*.58)"));
-  assert.ok(css.includes("padding:0 10px"));
-  assert.ok(css.includes("margin-top:calc(var(--sc-height)*-.31)"));
-  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 62%,white)"));
-  assert.ok(css.includes("border-radius:inherit"));
-  assert.ok(css.includes("background:var(--sc-primary)"));
+test("slider shell and split cells reproduce the final libraryx 2 geometry", () => {
+  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
+  assert.ok(css.includes("height:var(--sc-height)"));
+  assert.ok(css.includes("overflow:hidden"));
+  assert.ok(css.includes("background:var(--sc-secondary)"));
+  assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
+  assert.ok(css.includes("border-radius:var(--sc-radius)"));
+  assert.ok(css.includes(".sc-slider-control[data-layout=\"left\"]"));
+  assert.ok(css.includes(".sc-slider-control[data-layout=\"right\"]"));
+  assert.ok(css.includes(".sc-slider-control[data-layout=\"double\"]"));
 });
 
-test("slider inherits default and focus field fills, focus outline and readout text colors", () => {
+test("slider center and handle reproduce the final libraryx 2 input treatment", () => {
+  assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
+  assert.ok(css.includes("--sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38))"));
+  assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
+  assert.ok(css.includes("height:var(--sc-slider-track-height)"));
+  assert.ok(css.includes("background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
+  assert.ok(css.includes("width:var(--sc-slider-thumb-size)"));
+  assert.ok(css.includes("height:var(--sc-slider-thumb-size)"));
+  assert.ok(css.includes("border:0"));
+  assert.ok(css.includes("background:#fff"));
+  assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-size))/2)"));
+  assert.ok(!css.includes("color-mix(in srgb,var(--sc-secondary) 62%,white)"));
+  assert.ok(!css.includes("width:var(--sc-height)*.28"));
+});
+
+test("slider inherits field focus fill and the global focus outline", () => {
   assert.ok(css.includes("background:var(--sc-field-rest)"));
   assert.ok(css.includes("background:var(--sc-field-focus)"));
   assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
-  assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix,50%),var(--sc-number-background))"));
   assert.ok(css.includes(".sc-slider-control:focus-within .sc-slider-readout"));
   assert.ok(css.includes(".sc-slider-control[data-vt-interaction-focus=\"true\"] .sc-slider-readout"));
-  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
 });
 
-test("slider rails inherit shared split geometry, palette, disabled and reduced-motion states", () => {
-  assert.ok(css.includes("var(--sc-split-rail-track)"));
-  assert.ok(css.includes("var(--sc-secondary)"));
-  assert.ok(css.includes(".sc-side-action:disabled"));
-  assert.ok(!css.includes(".sc-slider-control .sc-side-action {"));
-  assert.ok(!css.includes(".sc-slider-control > .sc-word-rail {"));
+test("slider keeps accessible native range behavior and reduced-motion support", () => {
+  assert.ok(css.includes(".sc-slider-range:focus-visible"));
+  assert.ok(css.includes(".sc-slider-range:disabled"));
   assert.ok(css.includes("prefers-reduced-motion"));
   assert.ok(css.includes("--sc-supreme-height") && css.includes("--sc-standard-height"));
 });
