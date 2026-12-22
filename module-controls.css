@@ -833,3 +833,30 @@
   min-width:0;
   margin:0;
 }
+
+
+/* Thumbnail body: one measured inset owns both edges; all panel content aligns
+   to that inset, while child groups use one consistent 8px rhythm. */
+.sc-thumbnail-module-detail {
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:8px;
+  gap:8px;
+}
+.sc-thumbnail-module-panel,
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.sc-thumbnail-asset-info,
+.sc-thumbnail-asset-tags,
+.sc-thumbnail-tag-actions {
+  gap:8px;
+}
+.sc-thumbnail-tag-actions { margin-top:0; }
