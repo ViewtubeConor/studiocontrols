@@ -23,6 +23,9 @@
       return Math.round(clamp(stepped, min, max) * factor) / factor;
     };
     let current = normalize(value);
+    const resetValue = current;
+    let resetTimer = null;
+    let resetAnimating = false;
     let focusTimer = null;
 
     const root = document.createElement("div");
@@ -62,16 +65,60 @@
     resetRail.dataset.size = "standard";
     const resetButton = document.createElement("button");
     resetButton.type = "button";
-    resetButton.className = "sc-slider-reset-button";
-    resetButton.setAttribute("aria-label", "Reset " + label);
-    resetButton.title = "Reset " + label;
-    resetButton.disabled = Boolean(disabled) || current === min;
-    resetButton.innerHTML = '<span class="sc-slider-reset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 7v5h-5M4 17v-5h5M5.64 5.64A8 8 0 0 1 19 12M5 12a8 8 0 0 0 13.36 6.36"/></svg></span>';
+    resetButton.className = "vt-studio-side-counter__reset sc-slider-reset-button";
+    resetButton.setAttribute("aria-label", "Reset " + label + " to its original setting");
+    resetButton.title = "Reset " + label + " to its original setting";
+    resetButton.setAttribute("data-vt-studio-counter-reset", "true");
+    resetButton.dataset.size = "standard";
+    resetButton.disabled = Boolean(disabled) || current === resetValue;
+    resetButton.innerHTML = '<span class="vt-studio-side-counter__reset-icon sc-slider-reset-icon" aria-hidden="true"><svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 21v-5h5"/></svg></span>';
+    const cancelResetAnimation = () => {
+      if (resetTimer !== null) window.clearTimeout(resetTimer);
+      resetTimer = null;
+      resetAnimating = false;
+      delete resetButton.dataset.spin;
+    };
     resetButton.addEventListener("click", () => {
       if (resetButton.disabled) return;
-      setValue(min, true);
+      cancelResetAnimation();
       resetButton.dataset.spin = "true";
-      window.setTimeout(() => { delete resetButton.dataset.spin; }, 620);
+      const from = current;
+      const distance = Math.abs(resetValue - from);
+      const safeStep = Number.isFinite(step) && step > 0 ? step : 1;
+      if (distance <= safeStep) {
+        setValue(resetValue, true, true);
+        resetTimer = window.setTimeout(() => {
+          resetTimer = null;
+          delete resetButton.dataset.spin;
+        }, 480);
+        return;
+      }
+      const totalSteps = Math.max(1, Math.round(distance / safeStep));
+      const duration = Math.min(2200, Math.max(460, 360 + totalSteps * 11));
+      const direction = resetValue > from ? 1 : -1;
+      const timeAt = index => {
+        const progress = Math.min(1, Math.max(0, index / totalSteps));
+        return (Math.acos(1 - 2 * progress) / Math.PI) * duration;
+      };
+      let index = 0;
+      resetAnimating = true;
+      const schedule = () => {
+        if (!resetAnimating) return;
+        const nextIndex = index + 1;
+        const delay = Math.max(0, timeAt(nextIndex) - timeAt(index));
+        resetTimer = window.setTimeout(() => {
+          if (!resetAnimating) return;
+          index = nextIndex;
+          const next = index >= totalSteps ? resetValue : from + direction * safeStep * index;
+          setValue(next, true, true);
+          if (index >= totalSteps) {
+            resetAnimating = false;
+            resetTimer = null;
+            delete resetButton.dataset.spin;
+          } else schedule();
+        }, delay);
+      };
+      schedule();
     });
     resetRail.append(resetButton);
 
@@ -94,7 +141,8 @@
     root.addEventListener("pointerup", focusEnd, true);
     root.addEventListener("pointercancel", focusEnd, true);
 
-    function setValue(next, emit = false) {
+    function setValue(next, emit = false, fromReset = false) {
+      if (!fromReset && resetAnimating) cancelResetAnimation();
       const numeric = Number(next);
       if (!Number.isFinite(numeric) || disabled) return false;
       const previous = current;
@@ -186,7 +234,7 @@
       root.dataset.value = String(current);
       root.querySelectorAll('[data-action="decrement"]').forEach(button => { button.disabled = disabled || current <= min; });
       root.querySelectorAll('[data-action="increment"]').forEach(button => { button.disabled = disabled || current >= max; });
-      resetButton.disabled = disabled || current <= min;
+      resetButton.disabled = disabled || current === resetValue;
     }
 
     range.addEventListener("input", () => setValue(range.value, true));
@@ -202,6 +250,7 @@
     root.setValue = next => setValue(next, false);
     root.getValue = () => current;
     root.destroy = () => {
+      cancelResetAnimation();
       if (focusTimer !== null) window.clearTimeout(focusTimer);
       root.querySelectorAll("[data-press-holding]").forEach(button => { if (button.stopHold) button.stopHold(); });
       delete root.dataset.vtInteractionFocus;
