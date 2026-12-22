@@ -71,6 +71,8 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-slider-radius)*.5)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
+  assert.ok(css.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
