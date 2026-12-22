@@ -1,0 +1,96 @@
+/* ViewTube donor-exact Vault Spectrum Tag. This is a named exception to the
+   global 60 / 44 / 28 / 20 / 12px control ladder, not a generic badge. */
+.vt-studio-spectrum-tag {
+  --vt-spectrum-tag-text: var(--vt-spectrum-tag-color);
+  --vt-spectrum-tag-fill: color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white);
+  --vt-spectrum-tag-border: color-mix(in srgb, var(--vt-spectrum-tag-text) 50%, var(--vt-spectrum-tag-fill) 50%);
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-height: 16px;
+  padding: 0 3px;
+  border: 2px solid var(--vt-spectrum-tag-border);
+  border-radius: 4px;
+  background: var(--vt-spectrum-tag-fill);
+  color: var(--vt-spectrum-tag-text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Expanded bracket: 20px height, 16px type, and the same 2px perimeter. */
+.vt-studio-spectrum-tag.is-20px {
+  height: 20px;
+  min-height: 20px;
+  padding: 0 4px;
+  border-width: 2px;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.vt-studio-spectrum-tag.is-selected {
+  background: var(--vt-spectrum-tag-color);
+  color: #000;
+  transform: none;
+}
+
+.vt-studio-spectrum-tag:not(button) { cursor: inherit; }
+
+.vt-studio-spectrum-tag:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-studio-spectrum-tag,
+  .vt-studio-spectrum-tag.is-selected {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Specimen layout only; it does not alter the tag's donor geometry. */
+.sc-spectrum-tag-specimen {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #c7c7c2;
+  background: #f8f8f5;
+}
+
+.sc-spectrum-tag-specimen__label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+
+.sc-spectrum-tag-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.sc-spectrum-tag-note {
+  margin: 0;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.4;
+}
