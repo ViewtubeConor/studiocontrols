@@ -60,7 +60,7 @@
     return section;
   };
 
-  globalThis.StudioCloseableBadges = Object.freeze({ TIERS, LABELS, mountCloseableBadges });
+  globalThis.StudioCloseableBadges = Object.freeze({ LABEL, mountCloseableBadges });
   const mount = () => mountCloseableBadges();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
