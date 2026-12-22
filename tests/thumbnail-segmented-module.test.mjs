@@ -82,3 +82,19 @@ test("thumbnail notes use the canonical Studio text area and tags use spectrum t
   assert.match(app, /sc-thumbnail-spectrum-tag/);
   assert.match(app, /data-thumbnail-asset-info/);
 });
+
+
+test("thumbnail notes panel has no helper heading and centers the text area in its body", () => {
+  assert.doesNotMatch(app, /ASSET NOTES/);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*align-items:center/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*width:min\(100%,\s*560px\)/s);
+});
+
+test("thumbnail unselected spectrum tags use the canonical StudioSpectrumTag badge family", () => {
+  assert.match(app, /class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag"/);
+  assert.match(app, /--vt-spectrum-tag-color:/);
+  assert.match(css, /\.sc-thumbnail-spectrum-tag:not\(\.is-selected\):not\(\[aria-pressed="true"\]\)\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
+  assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
+});
