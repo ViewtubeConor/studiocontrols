@@ -56,13 +56,18 @@ test("slider module parses as valid JavaScript", () => {
 
 test("slider adjustment rails reuse the unified stacked up/down chevron anatomy", () => {
   assert.ok(app.includes("sc-slider-step-icon"));
-  assert.ok(app.includes('data-direction="up"'));
-  assert.ok(app.includes('data-direction="down"'));
+  assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
+  assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
+  assert.ok(app.includes('m18 15-6-9-6 9') === false);
+  assert.ok(app.includes('m18 15-6-9-6 9') === false);
+  assert.ok(app.includes('m18 15-6-9-6 9') === false);
+  assert.ok(app.includes('m18 15-6-9-6 9') === false);
+  assert.ok(app.includes('m18 15-6-9-6 9') === false);
   assert.ok(app.includes("sc-slider-rail"));
   assert.ok(app.includes("sc-slider-readout"));
   assert.ok(app.includes('layout === "double"'));
-  assert.ok(app.includes("ChevronUp"));
-  assert.ok(app.includes("ChevronDown"));
+  assert.ok(app.includes('m18 15-6-6-6 6'));
+  assert.ok(app.includes('m6 9 6 6 6-6'));
 });
 
 test("slider center copies the library middle track, handle, fill, focus and readout states", () => {
