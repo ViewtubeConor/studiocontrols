@@ -1872,7 +1872,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   justify-content:center;
   min-width:max-content;
   height:100%;
-  padding:0 .4em;
+  padding:0 .2em;
   overflow:visible;
   text-align:center;
   white-space:nowrap;
@@ -1967,7 +1967,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   box-shadow:none;
 }
 .sc-segment-measure .sc-segment-option { flex:0 0 auto; border-right:var(--sc-stroke) solid var(--sc-border); }
-.sc-segment-measure .sc-segment-label { padding:0 .4em; }
+.sc-segment-measure .sc-segment-label { padding:0 .2em; }
 
 /* Icon-only segmented button group: square Lucide controls on the same tier grid. */
 .sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option {
