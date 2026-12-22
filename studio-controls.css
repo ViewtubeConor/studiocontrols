@@ -1778,103 +1778,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   align-items:center;
 }
 .sc-segmented-stage { width:100%; min-width:0; }
-.sc-segmented-group {
-  display:grid;
-  align-items:stretch;
-  gap:0;
-  width:100%;
-  height:var(--sc-height);
-  min-height:var(--sc-height);
-  max-height:var(--sc-height);
-  overflow:hidden;
-  background:var(--sc-primary);
-}
-.sc-segmented-group[data-split="none"] {
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-.sc-segmented-group[data-split="left"] {
-  grid-template-columns:var(--sc-split-rail-track) repeat(3,minmax(0,1fr));
-}
-.sc-segmented-group > .sc-segment-option {
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  height:100%;
-  min-height:0;
-  margin:0;
-  padding:0 4px;
-  overflow:hidden;
-  border:0;
-  border-radius:0;
-  background:var(--sc-primary);
-  color:var(--sc-segment-muted);
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:var(--sc-weight);
-  line-height:var(--sc-line);
-  letter-spacing:var(--sc-tracking);
-  text-align:center;
-  text-transform:uppercase;
-  white-space:nowrap;
-  text-overflow:clip;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-  box-shadow:none;
-  transition:color 140ms ease;
-}
-.sc-segmented-group > .sc-segment-option + .sc-segment-option {
-  border-left:var(--sc-stroke) solid var(--sc-border);
-}
-.sc-segmented-group > .sc-segment-option[aria-pressed="true"] {
-  color:#000;
-}
-.sc-segmented-group > .sc-segment-all {
-  display:grid;
-  place-items:center;
-  align-self:stretch;
-  justify-self:stretch;
-  width:var(--sc-split-rail-track);
-  min-width:var(--sc-split-rail-track);
-  max-width:var(--sc-split-rail-track);
-  height:100%;
-  min-height:0;
-  margin:0;
-  padding:0 2px;
-  border:0;
-  border-right:var(--sc-stroke) solid var(--sc-border);
-  border-radius:0;
-  background:var(--sc-secondary);
-  color:var(--sc-segment-rail-muted);
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:var(--sc-weight);
-  line-height:1;
-  text-align:center;
-  text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-  box-shadow:none;
-  transition:color 140ms ease;
-}
-.sc-segmented-group > .sc-segment-all[aria-pressed="true"] {
-  color:#000;
-}
-.sc-segmented-group > .sc-segment-option:focus-visible,
-.sc-segmented-group > .sc-segment-all:focus-visible {
-  position:relative;
-  z-index:5;
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:calc(-1 * var(--sc-stroke));
-}
-@media(max-width:700px) {
-  .sc-segmented-examples { grid-template-columns:minmax(0,1fr); gap:8px; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .sc-segmented-group > .sc-segment-option,
-  .sc-segmented-group > .sc-segment-all { transition:none; }
-}
 .sc-segmented-specimen { min-width:0; }
 .sc-segmented-label {
   margin:0 0 6px;
@@ -1885,7 +1788,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-
 
 /* Segmented controls follow ViewTube's natural-width row packing and per-option split-rail anatomy. */
 .sc-segmented-group.sc-control {
@@ -1982,19 +1884,20 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   overflow:visible;
   text-align:center;
   white-space:nowrap;
-  transform:translateY(-2px);
 }
 .sc-segment-icon-section {
   position:relative;
   z-index:1;
   display:grid;
-  flex:0 0 var(--sc-split-rail-track);
+  flex:0 0 var(--sc-rail-size);
   place-items:center;
   box-sizing:border-box;
-  width:var(--sc-split-rail-track);
-  min-width:var(--sc-split-rail-track);
-  max-width:var(--sc-split-rail-track);
-  height:100%;
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
   margin:0;
   padding:0;
   border:0;
@@ -2009,8 +1912,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-segment-icon {
   display:block;
-  width:54%;
-  height:54%;
+  width:min(var(--sc-font-size),90%);
+  height:min(var(--sc-font-size),90%);
   overflow:visible;
   fill:none;
   stroke:currentColor;
