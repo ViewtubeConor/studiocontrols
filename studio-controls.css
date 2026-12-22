@@ -2543,3 +2543,57 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:calc(var(--sc-focus)*-1);
 }
+
+
+/* Shared disclosure motion: multi-section modules, collapsing modules and
+   nested inner sections all use the same open/close timing and easing. */
+:root {
+  --sc-disclosure-track-duration:320ms;
+  --sc-disclosure-fade-duration:220ms;
+  --sc-disclosure-easing:cubic-bezier(.2,.75,.2,1);
+}
+.sc-collapsing,
+.sc-inner-section[data-vt-studio-inner-section="true"] {
+  transition:grid-template-rows var(--sc-disclosure-track-duration) var(--sc-disclosure-easing);
+}
+.sc-inner-section[data-vt-studio-inner-section="true"] {
+  display:grid;
+  grid-template-rows:var(--sc-height) 0fr;
+  min-height:0;
+  overflow:hidden;
+}
+.sc-inner-section[data-vt-studio-inner-section="true"][open] {
+  grid-template-rows:var(--sc-height) 1fr;
+}
+.sc-collapsing > .sc-module-body,
+.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {
+  display:block;
+  box-sizing:border-box;
+  min-height:0;
+  overflow:hidden;
+  padding-block:0;
+  opacity:0;
+  transform:translateY(-6px);
+  visibility:hidden;
+  pointer-events:none;
+  transition:
+    opacity var(--sc-disclosure-fade-duration) ease,
+    transform var(--sc-disclosure-track-duration) var(--sc-disclosure-easing),
+    padding-block var(--sc-disclosure-track-duration) var(--sc-disclosure-easing),
+    visibility 0s linear var(--sc-disclosure-track-duration);
+}
+.sc-collapsing[open] > .sc-module-body,
+.sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body {
+  opacity:1;
+  transform:translateY(0);
+  visibility:visible;
+  pointer-events:auto;
+  transition:
+    opacity var(--sc-disclosure-fade-duration) ease 40ms,
+    transform var(--sc-disclosure-track-duration) var(--sc-disclosure-easing),
+    padding-block var(--sc-disclosure-track-duration) var(--sc-disclosure-easing),
+    visibility 0s;
+}
+.sc-collapsing[open] > .sc-module-body { padding-block:8px; }
+.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body { padding:0 12px; }
+.sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body { padding-block:12px; }
