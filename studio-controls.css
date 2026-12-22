@@ -2298,8 +2298,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .vt-studio-side-counter__reset-icon {
   display:grid;
   place-items:center;
-  width:var(--sc-split-icon-size,50%);
-  height:var(--sc-split-icon-size,50%);
+  width:var(--sc-split-icon-size,38px);
+  height:var(--sc-split-icon-size,38px);
 }
 .vt-studio-side-counter__reset-icon svg {
   display:block;
