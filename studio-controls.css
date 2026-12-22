@@ -1822,6 +1822,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   min-width:0;
 }
 .sc-segmented-row {
+  position:relative;
   display:flex;
   align-items:stretch;
   width:100%;
@@ -1829,8 +1830,17 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   height:var(--sc-height);
   min-height:var(--sc-height);
 }
-.sc-segmented-row + .sc-segmented-row {
-  border-top:var(--sc-stroke) solid var(--sc-border);
+/* Paint the shared divider over the row edge instead of spending row height on it. */
+.sc-segmented-row + .sc-segmented-row::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  right:0;
+  height:var(--sc-stroke);
+  background:var(--sc-border);
+  pointer-events:none;
 }
 .sc-segmented-row > .sc-segment-option {
   position:relative;
