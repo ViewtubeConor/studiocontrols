@@ -2567,7 +2567,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 :root {
   --sc-textbox-min-height:92px;
   --sc-textbox-font-size:18px;
-  --sc-textbox-text-stroke:.5px;
+  --sc-textbox-text-stroke:1px;
   --sc-textbox-padding-block:10px;
   --sc-textbox-padding-inline:12px;
 }
