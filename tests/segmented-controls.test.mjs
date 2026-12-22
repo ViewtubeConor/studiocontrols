@@ -75,3 +75,22 @@ test("segments remain accessible and keyboard navigable", () => {
   assert.ok(app.includes("aria-label="));
   for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) assert.ok(app.includes(key));
 });
+
+
+test("the six segmented options use the requested categories and matching Lucide icons", () => {
+  for (const label of ["ALL", "PROJECTS", "CONTENT", "DOCS", "VIDEO", "FAVORITES"]) {
+    assert.ok(app.includes(label), `missing ${label}`);
+  }
+  for (const icon of ["layers", "folder", "layout-grid", "file-text", "video", "star"]) {
+    assert.ok(app.includes(`icon: "${icon}"`), `missing Lucide icon ${icon}`);
+  }
+});
+
+test("the family includes a keyboard-accessible icon-only segmented button group", () => {
+  assert.ok(app.includes("Segmented Icon Button Group"));
+  assert.ok(app.includes("sc-segment-icon-option"));
+  assert.ok(app.includes("data-segment-icon-only"));
+  assert.ok(app.includes("aria-label="));
+  assert.ok(css.includes(".sc-segment-icon-option"));
+  assert.ok(css.includes("var(--sc-height)"));
+});
