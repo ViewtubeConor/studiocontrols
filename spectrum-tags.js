@@ -102,10 +102,67 @@
     return `<button type="button" class="${safeClasses}" data-vt-studio-exception="vault-spectrum-tag" data-size="${resolvedSize}" data-tag="${safeIdentity}" aria-label="${escapeHtml(ariaLabel ?? normalized)}" aria-pressed="${Boolean(selected)}" style="${style}">${safeLabel}</button>`;
   };
 
-  const SPECTRUM_DEMO_LABELS = [
-    "ALPHA", "ASSET", "CAMERA", "CONTENT", "DOCUMENT", "EDIT",
-    "FRAME", "HISTORY", "IMAGE", "MOTION", "VIDEO", "WORKSPACE",
+  const SPECTRUM_DEMO_LABELS =   [
+      "ACCESSIBILITY",
+      "ANALYTICS",
+      "ANIMATION",
+      "ART",
+      "ASSETS",
+      "AUDIO",
+      "BACKGROUND",
+      "BRANDING",
+      "CAMERA",
+      "CAPTIONS",
+      "CHAPTERS",
+      "COLOR",
+      "CONTENT",
+      "DESIGN",
+      "DOCUMENTARY",
+      "EDITING",
+      "EFFECTS",
+      "EXPORT",
+      "FONTS",
+      "FRAMES",
+      "GRAPHICS",
+      "HISTORY",
+      "ILLUSTRATION",
+      "IMAGES",
+      "INTRO",
+      "LIGHTING",
+      "MATERIALS",
+      "MOTION",
+      "MUSIC",
+      "NARRATION",
+      "OVERLAYS",
+      "PALETTE",
+      "PHOTOGRAPHY",
+      "POSTER",
+      "PRESETS",
+      "PROJECTS",
+      "PUBLISHING",
+      "RENDER",
+      "RESEARCH",
+      "SCENES",
+      "SCRIPTS",
+      "SOUND",
+      "STORYBOARD",
+      "SUBTITLES",
+      "TEXTURES",
+      "THUMBNAILS",
+      "TITLES",
+      "TRANSITIONS",
+      "VIDEO",
+      "VISUALS"
   ];
+
+  /** Toggle a rendered tag's pressed state and matching selected treatment. */
+  const toggleStudioSpectrumTag = (tag) => {
+    if (!tag) return false;
+    const selected = tag.getAttribute("aria-pressed") !== "true";
+    tag.setAttribute("aria-pressed", String(selected));
+    tag.classList.toggle("is-selected", selected);
+    return selected;
+  };
 
   /** Append the source-backed specimen family to the direct primitive catalog. */
   const mountStudioSpectrumTagFamily = (root = globalThis.document?.querySelector("#direct-primitives")) => {
@@ -116,29 +173,26 @@
     family.dataset.primitive = "StudioSpectrumTag";
     family.innerHTML = `
       <div class="sc-section-head">
-        <h2>StudioSpectrumTag / ALPHABETICAL SPECTRUM</h2>
-        <p>Vault donor · continuous alphabetical color identity</p>
+        <h2>StudioSpectrumTag / 50 ALPHABETICAL TAGS</h2>
+        <p>Vault donor · continuous alphabetical color identity · tap to select</p>
       </div>
-      <div class="sc-family-versions">16PX DEFAULT · 20PX EXPANDED · STATIC SPAN · INTERACTIVE BUTTON</div>
+      <div class="sc-family-versions">50 ORDERED TAGS · TAP TO SELECT · TAP AGAIN TO RESET</div>
       <div class="sc-spectrum-tag-specimen">
-        <div class="sc-spectrum-tag-specimen__label">16PX DEFAULT · ALPHABETICALLY ORDERED</div>
-        <div class="sc-spectrum-tag-row" data-spectrum-size="16px">
-          ${SPECTRUM_DEMO_LABELS.map((label) => createStudioSpectrumTag({ label })).join("")}
+        <div class="sc-spectrum-tag-specimen__label">A–Z · ALPHABETICAL SPECTRUM</div>
+        <div class="sc-spectrum-tag-row" data-spectrum-size="16px" aria-label="50 selectable alphabetical spectrum tags">
+          ${SPECTRUM_DEMO_LABELS.map((label) => createStudioSpectrumTag({
+            label,
+            interactive: true,
+            ariaLabel: `Toggle ${label} tag`,
+          })).join("")}
         </div>
-        <div class="sc-spectrum-tag-specimen__label">20PX EXPANDED · SAME 2PX PERIMETER</div>
-        <div class="sc-spectrum-tag-row" data-spectrum-size="20px">
-          ${SPECTRUM_DEMO_LABELS.map((label) => createStudioSpectrumTag({ label, size: "20px" })).join("")}
-          ${createStudioSpectrumTag({ label: "VIDEO", spectrumKey: "VIDEO", size: "20px", interactive: true, ariaLabel: "Toggle VIDEO tag" })}
-        </div>
-        <p class="sc-spectrum-tag-note">Select the VIDEO button to preview the flat selected treatment. Color identity is calculated from the tag key, not the global primary/secondary pair.</p>
+        <p class="sc-spectrum-tag-note">Tap any tag to apply its fully saturated spectrum color with black text. Tap it again to restore the default 35%-white fill.</p>
       </div>`;
 
     family.addEventListener("click", (event) => {
       const tag = event.target.closest("button.vt-studio-spectrum-tag");
       if (!tag || !family.contains(tag)) return;
-      const selected = tag.getAttribute("aria-pressed") !== "true";
-      tag.setAttribute("aria-pressed", String(selected));
-      tag.classList.toggle("is-selected", selected);
+      toggleStudioSpectrumTag(tag);
     });
 
     root.append(family);
@@ -150,6 +204,8 @@
     resolveAlphabeticalSpectrumPosition,
     getAlphabeticalSpectrumColor,
     createStudioSpectrumTag,
+    toggleStudioSpectrumTag,
+    SPECTRUM_DEMO_LABELS,
     mountStudioSpectrumTagFamily,
   });
 
