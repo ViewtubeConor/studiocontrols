@@ -256,7 +256,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
         ${header}
-        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
+        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox is-color-swap sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
           <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
         </button>
       </summary>
