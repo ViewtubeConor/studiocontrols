@@ -806,12 +806,6 @@
   height:100%;
   padding:0 4px;
 }
-.sc-thumbnail-apply-tags > span {
-  display:block;
-  max-width:100%;
-  overflow:hidden;
-  text-align:center;
-}
 .sc-thumbnail-apply-tags:disabled {
   cursor:not-allowed;
   opacity:.55;
