@@ -835,8 +835,8 @@
 }
 
 
-/* Thumbnail body: one measured inset owns both edges; all panel content aligns
-   to that inset, while child groups use one consistent 8px rhythm. */
+/* Thumbnail body: the detail wrapper owns the balanced 8px inset.
+   Panels stay flush to that inset; body groups share one 8px spacing rhythm. */
 .sc-thumbnail-module-detail {
   display:flex;
   flex-direction:column;
@@ -846,22 +846,6 @@
   padding:8px;
   gap:8px;
 }
-.sc-thumbnail-module-panel,
-.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  margin:0;
-  padding:0;
-}
-.sc-thumbnail-asset-info,
-.sc-thumbnail-asset-tags,
-.sc-thumbnail-tag-actions {
-  gap:8px;
-}
-.sc-thumbnail-tag-actions { margin-top:0; }
-
-/* Panel sections share the detail wrapper's single eight-pixel inset. */
 .sc-thumbnail-module-panel {
   box-sizing:border-box;
   width:100%;
@@ -869,7 +853,13 @@
   margin:0;
   padding:0;
 }
-
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
+  overflow:visible;
+  padding:0;
+}
 .sc-thumbnail-asset-info { gap:8px; }
 .sc-thumbnail-asset-tags { gap:8px; }
-.sc-thumbnail-tag-actions { gap:8px; margin-top:0; }
+.sc-thumbnail-tag-actions {
+  gap:8px;
+  margin-top:0;
+}
