@@ -214,9 +214,9 @@ const StudioPanelModule = (id) => {
 /** Thumbnail preview paired with the canonical responsive segmented control. */
 const StudioThumbnailSegmentedModule = (id) => {
   const options = [
-    { value:"fit", label:"FIT" },
-    { value:"fill", label:"FILL" },
-    { value:"crop", label:"CROP" }
+    { value:"info", label:"INFO" },
+    { value:"tags", label:"TAGS" },
+    { value:"notes", label:"NOTES" }
   ];
   const optionMarkup = options.map((option,index)=>`
     <button class="sc-segment-option" type="button" data-segment-option="${option.value}"
@@ -232,30 +232,25 @@ const StudioThumbnailSegmentedModule = (id) => {
         data-geometry="shared-split" data-vt-studio-control="true"
         data-vt-studio-split="double" data-split="double" data-size="standard">
         ${rail("layout-dashboard","start")}
-        <span class="sc-module-title">THUMBNAIL / FRAMING</span>
+        <span class="sc-module-title">THUMBNAIL</span>
         ${rail("chevron","end",'data-chevron-rail="true"')}
       </summary>
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
           <div class="sc-thumbnail-module-preview" role="img" aria-label="Thumbnail preview, 16 by 9">
-            <span class="sc-thumbnail-module-preview-kicker">STUDIO PREVIEW</span>
             <span class="sc-thumbnail-module-preview-title">YOUR THUMBNAIL</span>
-            <span class="sc-thumbnail-module-preview-meta">16:9 · VIDEO</span>
             <span class="sc-thumbnail-module-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 10 6-10 6z"/></svg>
             </span>
           </div>
-          <div class="sc-thumbnail-module-controls">
-            <div class="sc-thumbnail-module-label">PREVIEW FRAMING</div>
-            <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
-              data-geometry="shared-split" data-vt-studio-control="true"
-              data-vt-studio-control-family="segmented" data-size="standard"
-              data-split="none" data-segment-mode="single" data-selected-values="fit"
-              role="group" aria-label="Thumbnail framing">
-              <div class="sc-segment-measure" aria-hidden="true">${optionMarkup}</div>
-              <div class="sc-segment-rows" data-segment-rows>
-                <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
-              </div>
+          <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
+            data-geometry="shared-split" data-vt-studio-control="true"
+            data-vt-studio-control-family="segmented" data-size="standard"
+            data-split="none" data-segment-mode="single" data-selected-values="info"
+            role="group" aria-label="Thumbnail options">
+            <div class="sc-segment-measure" aria-hidden="true">${optionMarkup}</div>
+            <div class="sc-segment-rows" data-segment-rows>
+              <div class="sc-segmented-row" data-segment-row="0" data-segment-last="true">${optionMarkup}</div>
             </div>
           </div>
         </div>
