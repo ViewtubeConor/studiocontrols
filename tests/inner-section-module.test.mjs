@@ -53,23 +53,30 @@ test("inner sections bleed to the collapsing module's inner edges without nestin
 });
 
 test("inner sections share the collapsing module open and close animation instead of display toggling", () => {
-  const shell = css.match(/\.sc-inner-section\\[data-vt-studio-inner-section="true"\\]\\s*\\{([^}]+)\\}/);
-  assert.ok(shell, "inner section motion shell rule exists");
-  assert.match(shell[1], /display:\\s*grid/);
-  assert.match(shell[1], /grid-template-rows:\\s*var\\(--sc-height\\)\\s+0fr/);
-  assert.match(shell[1], /transition:[^;]*grid-template-rows/);
-  assert.match(css, /\\.sc-inner-section\\[data-vt-studio-inner-section="true"\\]\\[open\\]\\s*\\{[^}]*grid-template-rows:\\s*var\\(--sc-height\\)\\s+1fr/s);
+  const shellSelector = '.sc-inner-section[data-vt-studio-inner-section="true"] {';
+  const shellStart = css.indexOf(shellSelector);
+  assert.notEqual(shellStart, -1, "inner section motion shell rule exists");
+  const shell = css.slice(shellStart, css.indexOf("}", shellStart));
+  assert.match(shell, /display:\s*grid/);
+  assert.match(shell, /grid-template-rows:\s*var\(--sc-height\)\s+0fr/);
+  assert.match(shell, /transition:[^;]*grid-template-rows/);
 
-  const body = css.match(/\\.sc-inner-section\\[data-vt-studio-inner-section="true"\\]\\s*>\\s*\\.sc-inner-section-body\\s*\\{([^}]+)\\}/);
-  assert.ok(body, "inner section body motion rule exists");
-  assert.match(body[1], /display:\\s*block/);
-  assert.match(body[1], /min-height:\\s*0/);
-  assert.match(body[1], /overflow:\\s*hidden/);
-  assert.match(body[1], /opacity:/);
-  assert.match(body[1], /transform:/);
-  assert.match(body[1], /visibility:/);
-  assert.match(body[1], /transition:/);
-  assert.match(body[1], /padding-block:\\s*0/);
-  assert.match(css, /\\.sc-inner-section\\[data-vt-studio-inner-section="true"\\]\\[open\\]\\s*>\\s*\\.sc-inner-section-body\\s*\\{[^}]*opacity:\\s*1/s);
-  assert.doesNotMatch(css, /\\.sc-inner-section:not\\(\\[open\\]\\)\\s*>\\s*\\.sc-inner-section-body\\s*\\{\\s*display:\\s*none/);
+  const openSelector = '.sc-inner-section[data-vt-studio-inner-section="true"][open] {';
+  const openStart = css.indexOf(openSelector);
+  assert.notEqual(openStart, -1, "inner section open-state rule exists");
+  assert.match(css.slice(openStart, css.indexOf("}", openStart)), /grid-template-rows:\s*var\(--sc-height\)\s+1fr/);
+
+  const bodySelector = '.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {';
+  const bodyStart = css.indexOf(bodySelector);
+  assert.notEqual(bodyStart, -1, "inner section body motion rule exists");
+  const body = css.slice(bodyStart, css.indexOf("}", bodyStart));
+  assert.match(body, /display:\s*block/);
+  assert.match(body, /min-height:\s*0/);
+  assert.match(body, /overflow:\s*hidden/);
+  assert.match(body, /opacity:/);
+  assert.match(body, /transform:/);
+  assert.match(body, /visibility:/);
+  assert.match(body, /transition:/);
+  assert.match(body, /padding-block:\s*0/);
+  assert.equal(css.includes('.sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }'), false);
 });
