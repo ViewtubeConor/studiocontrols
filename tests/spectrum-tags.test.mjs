@@ -1,15 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import {
+import { runInNewContext } from "node:vm";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const css = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
+const script = readFileSync(new URL("../spectrum-tags.js", import.meta.url), "utf8");
+const sandbox = {};
+runInNewContext(script, sandbox);
+const {
   VT_SPECTRUM_PALETTE_06,
   resolveAlphabeticalSpectrumPosition,
   getAlphabeticalSpectrumColor,
   createStudioSpectrumTag,
-} from "../spectrum-tags.js";
-
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const css = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
+} = sandbox.StudioSpectrumTag;
 
 test("spectrum uses the canonical ViewTube 12-color order", () => {
   assert.deepEqual(VT_SPECTRUM_PALETTE_06, [
@@ -67,9 +71,10 @@ test("tag text and attributes are escaped", () => {
   assert.match(tag, /&lt;IMG/);
 });
 
-test("standalone library loads the spectrum family stylesheet and module", () => {
+test("standalone library loads the spectrum family stylesheet and classic script", () => {
   assert.match(html, /spectrum-tags\.css/);
-  assert.match(html, /spectrum-tags\.js/);
+  assert.match(html, /<script defer src="\.\/spectrum-tags\.js"><\/script>/);
+  assert.doesNotMatch(html, /type="module"/);
 });
 
 test("spectrum tag geometry preserves the donor exception in both brackets", () => {
