@@ -548,13 +548,13 @@
   line-height:1.05;
 }
 .sc-thumbnail-asset-tags {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:4px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));
+  align-items:stretch;
+  gap:8px;
 }
 /* Inherit Vault's canonical StudioSpectrumTag badge geometry and unselected color. */
-.sc-thumbnail-spectrum-tag { flex:0 0 auto; }
+.sc-thumbnail-spectrum-tag { width:100%; min-width:0; justify-content:center; }
 .sc-thumbnail-spectrum-tag.is-selected,
 .sc-thumbnail-spectrum-tag[aria-pressed="true"] {
   background:var(--vt-spectrum-tag-color);
