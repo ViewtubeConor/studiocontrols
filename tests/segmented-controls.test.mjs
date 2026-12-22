@@ -23,7 +23,8 @@ test("segmented controls expose VIDEO, IMAGE and AUDIO choices with exclusive an
   for (const label of ["VIDEO", "IMAGE", "AUDIO", "ALL"]) assert.ok(app.includes(label));
   assert.match(app, /data-segment-mode=/);
   assert.match(app, /mode === "single"/);
-  assert.match(app, /mode === "multi"/);
+  assert.ok(app.includes('"multi", "none"'));
+  assert.ok(app.includes('"multi", "left"'));
   assert.match(app, /aria-pressed=/);
   assert.match(app, /data-segment-option/);
   assert.match(app, /data-segment-all/);
