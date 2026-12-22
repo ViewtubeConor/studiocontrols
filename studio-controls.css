@@ -2272,7 +2272,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   border:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
   border-radius:0;
-  background:var(--sc-secondary);
+  background:transparent;
 }
 .sc-slider-control[data-layout="double-reset"] .sc-slider-reset-button {
   display:grid;
