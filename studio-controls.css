@@ -1303,6 +1303,39 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   background:#fff!important;
 }
 
+/* Text input focus mode keeps the canonical single-line input scale.
+   Textarea sizing is deliberately isolated to .sc-textarea and never leaks
+   into focused StudioTextInput variants or split input faces. */
+:root[data-focus-mode] :is(
+  .sc-input:focus,
+  .sc-input:focus-visible,
+  .sc-input-shell:focus-within .sc-input,
+  .sc-input-shell[data-vt-interaction-focus="true"] .sc-input,
+  .sc-module-head-input:focus-within .sc-input
+) {
+  font-family:var(--sc-font)!important;
+  font-size:var(--sc-font-size)!important;
+  font-weight:var(--sc-weight)!important;
+  line-height:var(--sc-line)!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+  -webkit-text-stroke-width:var(--sc-text-stroke)!important;
+}
+
+/* Textarea focus retains its smaller, dedicated writing-surface scale. */
+:root[data-focus-mode] .sc-textarea:focus,
+:root[data-focus-mode] .sc-textarea:focus-visible {
+  font-size:var(--sc-textarea-standard-font-size,18px)!important;
+  line-height:var(--sc-textarea-standard-line-height,1.25)!important;
+  -webkit-text-stroke-width:var(--sc-textarea-standard-text-stroke,.5px)!important;
+}
+:root[data-size="compact"][data-focus-mode] .sc-textarea:focus,
+:root[data-size="compact"][data-focus-mode] .sc-textarea:focus-visible {
+  font-size:var(--sc-textarea-compact-font-size,14px)!important;
+  line-height:var(--sc-textarea-compact-line-height,1.3)!important;
+  -webkit-text-stroke-width:var(--sc-textarea-compact-text-stroke,.35px)!important;
+}
+
 /* Focus mode never decorates a collapsing module or its disclosure header. */
 :root[data-focus-mode] .sc-collapsing > .sc-module-head:focus,
 :root[data-focus-mode] .sc-collapsing > .sc-module-head:focus-visible,
@@ -2551,7 +2584,9 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-textarea-variants { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; min-width:0; }
 .sc-textarea-specimen { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; }
 .sc-textarea-field { position:relative; display:block; width:100%; min-width:0; isolation:isolate; }
-.sc-textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--sc-textarea-min-height); height:var(--sc-textarea-min-height); margin:0; padding:12px 10px; overflow:auto; resize:vertical; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-family:var(--sc-font); font-size:var(--sc-font-size); font-weight:var(--sc-weight); line-height:1; letter-spacing:0; text-transform:uppercase; -webkit-text-stroke:var(--sc-text-stroke) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
+.sc-textarea { display:block; box-sizing:border-box; width:100%; min-width:0; min-height:var(--sc-textarea-min-height); height:var(--sc-textarea-min-height); margin:0; padding:12px 10px; overflow:auto; resize:vertical; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); outline:0; background:var(--sc-field-rest); color:var(--sc-primary); caret-color:var(--sc-primary); font-family:var(--sc-font); font-size:var(--sc-textarea-standard-font-size,18px); font-weight:var(--sc-weight); line-height:var(--sc-textarea-standard-line-height,1.25); letter-spacing:0; text-transform:uppercase; -webkit-text-stroke:var(--sc-textarea-standard-text-stroke,.5px) var(--sc-primary); box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); }
+:root[data-size="compact"] .sc-textarea { font-size:var(--sc-textarea-compact-font-size,14px); line-height:var(--sc-textarea-compact-line-height,1.3); -webkit-text-stroke:var(--sc-textarea-compact-text-stroke,.35px) var(--sc-primary); }
+:root { --sc-textarea-standard-font-size:18px; --sc-textarea-standard-line-height:1.25; --sc-textarea-standard-text-stroke:.5px; --sc-textarea-compact-font-size:14px; --sc-textarea-compact-line-height:1.3; --sc-textarea-compact-text-stroke:.35px; }
 .sc-textarea::placeholder { color:var(--sc-primary); opacity:1; }
 .sc-textarea:focus,.sc-textarea:focus-visible { outline:0; background:var(--sc-field-focus); color:#000; -webkit-text-fill-color:#000; -webkit-text-stroke-color:#000; box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary); transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out; }
 .sc-textarea-field.vt-studio-floating-field > .vt-studio-floating-field-label { top:18px; transform:none; }
