@@ -2559,3 +2559,77 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-textarea-field.vt-studio-fixed-label-field > .vt-studio-fixed-field-label { top:-9px; left:12px; }
 :root { --sc-textarea-min-height:92px; }
 @media(max-width:700px) { .sc-textarea-variants { grid-template-columns:minmax(0,1fr); } }
+
+
+/* StudioTextBox — read-only multiline display ported from ViewTube's
+   .vt-studio-text-box contract. This is a div, never an input or textarea. */
+:root {
+  --sc-textbox-min-height:92px;
+  --sc-textbox-font-size:18px;
+  --sc-textbox-text-stroke:.5px;
+  --sc-textbox-padding-block:10px;
+  --sc-textbox-padding-inline:12px;
+}
+:root[data-size="supreme"] {
+  --sc-textbox-font-size:24.55px;
+  --sc-textbox-text-stroke:.68px;
+  --sc-textbox-padding-block:13.63636px;
+  --sc-textbox-padding-inline:16.36363px;
+}
+:root[data-size="compact"] {
+  --sc-textbox-font-size:14px;
+  --sc-textbox-text-stroke:.35px;
+  --sc-textbox-padding-block:8px;
+  --sc-textbox-padding-inline:10px;
+}
+:root[data-size="mini"] {
+  --sc-textbox-font-size:17.5px;
+  --sc-textbox-text-stroke:.375px;
+  --sc-textbox-padding-block:8px;
+  --sc-textbox-padding-inline:10px;
+}
+:root[data-size="micro"] {
+  --sc-textbox-font-size:10px;
+  --sc-textbox-text-stroke:.25px;
+  --sc-textbox-padding-block:4px;
+  --sc-textbox-padding-inline:5px;
+}
+.sc-text-box {
+  position:relative;
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:auto;
+  min-height:var(--sc-textbox-min-height);
+  margin:0;
+  padding:var(--sc-textbox-padding-block) var(--sc-textbox-padding-inline);
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-field-rest);
+  outline:0 solid transparent;
+  outline-offset:0;
+  color:#000;
+  -webkit-text-fill-color:#000;
+  font-family:var(--sc-font);
+  font-size:var(--sc-textbox-font-size);
+  font-weight:var(--sc-weight);
+  line-height:.85;
+  letter-spacing:0;
+  text-transform:uppercase;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  user-select:text;
+  cursor:text;
+  -webkit-text-stroke:var(--sc-textbox-text-stroke) #000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-text-box:focus,
+.sc-text-box:focus-visible {
+  background:var(--sc-field-focus);
+  color:#000;
+  -webkit-text-fill-color:#000;
+  -webkit-text-stroke-color:#000;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+}
