@@ -35,7 +35,9 @@ test("textarea labels use ViewTube field hooks and remain full-width", async () 
 test("text inputs and text areas remain separate primitives", async () => {
   const app = await read("../app.js");
   const inputFactory = app.slice(app.indexOf("const StudioTextInput ="), app.indexOf("const StudioTextArea ="));
-  assert.match(inputFactory, /class="sc-input"/);
+  const inputRenderer = app.slice(app.indexOf("const inputField ="), app.indexOf("const StudioTextInput ="));
+  assert.match(inputRenderer, /class="sc-input"/);
+  assert.match(inputFactory, /inputField\(/);
   assert.doesNotMatch(inputFactory, /<textarea/);
   assert.match(app, /const StudioTextArea =/);
   assert.match(app, /\["StudioTextInput", "Text input", \(_split, id\) => StudioTextInput\(id\)/);
