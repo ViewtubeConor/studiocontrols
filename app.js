@@ -469,6 +469,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     thumbnailCheckbox.classList.toggle("is-on", checked);
     thumbnailCheckbox.setAttribute("aria-checked", String(checked));
     thumbnailCheckbox.dataset.state = checked ? "on" : "off";
+    thumbnailCheckbox.setAttribute("aria-label", checked ? "Deselect thumbnail" : "Select thumbnail");
     return;
   }
   const thumbnailSegment = event.target.closest("[data-segment-option]");
