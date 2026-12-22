@@ -1,6 +1,6 @@
 /**
- * Studio tag editor. Mounts a StudioContainer (.sc-text-box.sc-container) holding a list of rows.
- * The active row is a split-right text input whose + section adds the tag. Adding a tag keeps the
+ * Studio tag editor. Mounts a StudioContainer (.sc-text-box.sc-container) holding a wrapping list of tags.
+ * The active tag is a fit-to-content split-right text input whose + section adds the tag; several tags share a line. Adding a tag keeps the
  * same <input> as the badge label: its box fades away while the closeable badge pill and close
  * circle fade in, so the text does not move. Geometry comes from the global size-tier tokens.
  */
@@ -53,13 +53,36 @@
       const rail = item.offsetHeight - 2 * parseFloat(getComputedStyle(shell).borderLeftWidth);
       const width = Math.min(textStart + measure(input.value, input) + rail * 1.2, list.clientWidth);
       item.style.setProperty("--sc-te-pill-w", `${width}px`);
+      return width;
     };
-    const relayout = () => list.querySelectorAll('.sc-te-item[data-state="tag"]').forEach(layoutTag);
+    /* fit-to-content: wide as the characters (or the TAGS placeholder); after typing then clearing, a square (2:1 overall) */
+    const sizeField = (item) => {
+      const input = item.querySelector(".sc-te-input");
+      const field = item.querySelector(".sc-te-field");
+      const shell = item.querySelector(".sc-te-shell");
+      const plus = item.querySelector(".sc-te-plus");
+      const cs = getComputedStyle(input);
+      const stroke = parseFloat(getComputedStyle(shell).borderLeftWidth);
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const square = item.offsetHeight - stroke;
+      const touched = item.dataset.touched === "1";
+      let width;
+      if (!input.value) width = touched ? square : Math.max(square, measure(input.placeholder, input) + pad);
+      else width = Math.max(square, measure(input.value, input) + pad);
+      width = Math.min(width, Math.max(square, list.clientWidth - 2 * stroke - plus.offsetWidth));
+      item.toggleAttribute("data-collapsed", !input.value && touched);
+      field.style.width = `${width}px`;
+      input.style.width = `${width}px`;
+    };
+    const relayout = () => {
+      list.querySelectorAll('.sc-te-item[data-state="tag"]').forEach((item) => { item.style.width = `${layoutTag(item)}px`; });
+      list.querySelectorAll('.sc-te-item[data-state="input"]').forEach(sizeField);
+    };
 
     const makeRow = () => {
       const row = document.createElement("div");
       row.className = "sc-te-row is-new";
-      row.innerHTML = `<div class="sc-te-item" data-state="input"><span class="sc-te-pill"></span><div class="sc-te-shell"><input class="sc-te-input" type="text" maxlength="${MAX_LENGTH}" placeholder="NEW TAG" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="New tag"><button class="sc-te-plus" type="button" aria-label="Add tag" aria-disabled="true">${PLUS_ICON}</button></div><button class="sc-te-x" type="button" tabindex="-1">${X_ICON}</button></div>`;
+      row.innerHTML = `<div class="sc-te-item" data-state="input"><span class="sc-te-pill"></span><div class="sc-te-shell"><div class="sc-te-field"><input class="sc-te-input" type="text" maxlength="${MAX_LENGTH}" placeholder="TAGS" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="New tag"></div><button class="sc-te-plus" type="button" aria-label="Add tag" aria-disabled="true">${PLUS_ICON}</button></div><button class="sc-te-x" type="button" tabindex="-1">${X_ICON}</button></div>`;
       const input = row.querySelector(".sc-te-input");
       const plus = row.querySelector(".sc-te-plus");
       const sync = () => {
@@ -67,7 +90,8 @@
         plus.setAttribute("aria-disabled", String(!ready));
         plus.toggleAttribute("data-ready", ready);
       };
-      input.addEventListener("input", () => { input.value = input.value.toUpperCase(); sync(); });
+      const item = row.querySelector(".sc-te-item");
+      input.addEventListener("input", () => { input.value = input.value.toUpperCase(); item.dataset.touched = "1"; sync(); sizeField(item); });
       input.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); commit(row); } });
       plus.addEventListener("pointerdown", (event) => event.preventDefault());
       plus.addEventListener("click", () => commit(row));
@@ -79,6 +103,7 @@
     const addRow = (focus) => {
       const row = makeRow();
       list.appendChild(row);
+      sizeField(row.querySelector(".sc-te-item"));
       requestAnimationFrame(() => row.classList.remove("is-new"));
       if (focus) row.querySelector(".sc-te-input").focus();
       return row;
@@ -91,13 +116,15 @@
       const value = input.value.trim().toUpperCase();
       if (!value || item.dataset.state === "tag") return;
       const duplicate = [...list.querySelectorAll('.sc-te-item[data-state="tag"] .sc-te-input')].some((i) => i.value === value);
-      if (duplicate) { input.value = ""; row._sync(); input.focus(); return; }
+      if (duplicate) { input.value = ""; item.dataset.touched = "1"; row._sync(); sizeField(item); input.focus(); return; }
       input.value = value;
       plus.classList.add("is-pop");
       plus.addEventListener("animationend", () => plus.classList.remove("is-pop"), { once: true });
       plus.removeAttribute("data-ready");
       plus.setAttribute("aria-disabled", "true");
-      layoutTag(item);
+      const pillWidth = layoutTag(item);
+      item.style.width = `${item.getBoundingClientRect().width}px`;   /* auto cannot animate: pin the current width first */
+      item.offsetWidth;
       addRow(true);
       input.readOnly = true;
       input.tabIndex = -1;
@@ -109,6 +136,7 @@
       close.tabIndex = 0;
       close.setAttribute("aria-label", `Remove ${value}`);
       item.dataset.state = "tag";
+      item.style.width = `${pillWidth}px`;   /* the item narrows to the badge so the next tag can share the line */
       emit();
     };
 
@@ -124,11 +152,11 @@
         const finish = () => {
           if (done) return;
           done = true;
-          row.style.height = `${row.offsetHeight}px`;
-          row.offsetHeight;
+          row.style.width = `${row.offsetWidth}px`;
+          row.offsetWidth;
           row.classList.add("is-collapsing");
-          row.style.height = "0px";
-          row.style.marginBottom = "-8px";
+          row.style.width = "0px";
+          row.style.marginRight = "-8px";
           setTimeout(() => { row.remove(); emit(); }, 260);
         };
         item.addEventListener("transitionend", (event) => { if (event.target === item && event.propertyName === "opacity") finish(); });

@@ -7,34 +7,38 @@
   --sc-te-pale:color-mix(in srgb,var(--sc-primary) 50%,white);
   display:block;height:auto;white-space:normal;line-height:1;cursor:default;-webkit-text-stroke:0;text-transform:uppercase}
 .sc-te-head{margin:0 0 8px;padding:0 2px;font-size:10px;font-weight:900;letter-spacing:.06em}
-.sc-te-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sc-te-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-start;min-width:0}
 
-/* ---------- row = one tag (input becomes badge) ---------- */
-.sc-te-row{display:flex;align-items:center;gap:8px;min-width:0;overflow:visible;
-  transition:height 250ms ease,margin 250ms ease,opacity 400ms ease-out}
+/* ---------- row = one tag; as many as fit share a line ---------- */
+.sc-te-row{flex:0 0 auto;max-width:100%;min-width:0;overflow:visible;
+  transition:width 250ms ease,margin 250ms ease,opacity 400ms ease-out}
 .sc-te-row.is-new{opacity:0}
 .sc-te-row.is-collapsing{overflow:hidden;opacity:0}
 
 /* ---------- item: text input that can become a closeable badge ---------- */
-.sc-te-item{position:relative;flex:1 1 auto;min-width:0;height:var(--sc-height);isolation:isolate}
+.sc-te-item{position:relative;display:block;width:fit-content;max-width:100%;height:var(--sc-height);isolation:isolate;transition:width var(--sc-focus-fade) ease-out}
 .sc-te-item::before{content:"";position:absolute;z-index:-2;inset:0;border-radius:var(--sc-radius);background:var(--sc-secondary);opacity:0;pointer-events:none}
 .sc-te-item[data-state="input"]:focus-within::before{inset:calc(var(--sc-te-w) * -1);border-radius:calc(var(--sc-radius) + var(--sc-te-w));opacity:1;
   transition:inset var(--sc-focus-fade) ease-out,border-radius var(--sc-focus-fade) ease-out,opacity var(--sc-focus-fade) ease-out}
 .sc-te-pill{position:absolute;z-index:0;left:0;top:var(--sc-stroke);height:var(--sc-rail-size);width:var(--sc-te-pill-w,0px);max-width:100%;border-radius:999px;
   background:var(--sc-primary);opacity:0;pointer-events:none;transition:opacity var(--sc-focus-fade) ease-out}
-.sc-te-shell{position:relative;z-index:1;display:flex;align-items:stretch;width:100%;height:var(--sc-height);overflow:hidden;
+.sc-te-shell{position:relative;z-index:1;display:flex;align-items:stretch;width:max-content;max-width:100%;height:var(--sc-height);overflow:hidden;
   border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background-color:var(--sc-field-rest);
   transition:border-color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out}
 .sc-te-item[data-state="input"] .sc-te-shell:focus-within{background-color:var(--sc-field-focus)}
 .sc-te-input{
   --sc-te-txt:var(--sc-primary);
-  flex:1 1 auto;min-width:0;height:100%;margin:0;padding:0 12px;border:0;border-radius:0;outline:0;background:transparent;
+  display:block;flex:none;min-width:0;height:100%;margin:0;padding:0 12px;border:0;border-radius:0;outline:0;background:transparent;
   color:var(--sc-te-txt);-webkit-text-fill-color:var(--sc-te-txt);-webkit-text-stroke:var(--sc-text-stroke) var(--sc-te-txt);caret-color:var(--sc-primary);
   font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);letter-spacing:0;text-transform:uppercase;text-overflow:clip;
   box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
   transition:--sc-te-txt var(--sc-focus-fade) ease-out,box-shadow var(--sc-focus-fade) ease-out}
 .sc-te-input::placeholder{color:var(--sc-primary);-webkit-text-fill-color:var(--sc-primary);opacity:1}
 .sc-te-input:focus{--sc-te-txt:#000}
+/* fit-to-content variant: the field is only as wide as its characters; empty after typing it collapses to a square
+   (square text section + square + section = 2:1). JS sets the width on the field (animated) and the input (immediate). */
+.sc-te-field{flex:0 0 auto;height:100%;min-width:0;overflow:hidden;transition:width 180ms ease-out}
+.sc-te-item[data-collapsed] .sc-te-input::placeholder{opacity:0}
 /* split-right section: secondary rail with a + icon; it is the add button */
 .sc-te-plus{flex:0 0 auto;display:grid;place-items:center;width:calc(var(--sc-rail-size) + var(--sc-stroke));height:100%;margin:0;padding:0;
   border:0;border-left:var(--sc-stroke) solid #000;border-radius:0;background:var(--sc-secondary);color:#000;cursor:pointer;
@@ -50,7 +54,7 @@
 @keyframes sc-te-pop{0%{scale:1}45%{scale:1.24}100%{scale:1}}
 .sc-te-plus:active svg,.sc-te-plus.is-pop svg{animation:sc-te-pop 180ms cubic-bezier(.2,.8,.2,1)}
 /* tag state: the whole shell fades out around the text (same input element stays) */
-.sc-te-item[data-state="tag"] .sc-te-shell{border-color:transparent;background-color:transparent}
+.sc-te-item[data-state="tag"] .sc-te-shell{width:100%;border-color:transparent;background-color:transparent}
 .sc-te-item[data-state="tag"] .sc-te-input{--sc-te-txt:var(--sc-te-pale);box-shadow:inset 0 0 0 var(--sc-stroke) transparent;pointer-events:none;caret-color:transparent}
 .sc-te-item[data-state="tag"] .sc-te-plus{opacity:0;pointer-events:none}
 .sc-te-item[data-state="tag"] .sc-te-pill{opacity:1}
@@ -65,4 +69,4 @@
 @keyframes sc-te-swap{0%,100%{background:var(--sc-secondary);color:var(--sc-primary)}50%{background:var(--sc-primary);color:var(--sc-secondary)}}
 .sc-te-item[data-fading]{opacity:0;transition:opacity 1s ease-out;pointer-events:none}
 
-@media (prefers-reduced-motion:reduce){.sc-te-row,.sc-te-item::before,.sc-te-pill,.sc-te-shell,.sc-te-input,.sc-te-plus,.sc-te-x,.sc-te-item[data-fading]{transition:none!important}.sc-te-plus svg,.sc-te-x{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.sc-te-row,.sc-te-item::before,.sc-te-pill,.sc-te-shell,.sc-te-input,.sc-te-field,.sc-te-item,.sc-te-plus,.sc-te-x,.sc-te-item[data-fading]{transition:none!important}.sc-te-plus svg,.sc-te-x{animation:none!important}}

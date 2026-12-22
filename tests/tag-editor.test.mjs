@@ -28,7 +28,7 @@ test("there is no separate add button: the + split-right section adds the tag", 
 test("the input element itself becomes the badge label (same element, text never moves)", () => {
   assert.ok(js.includes("input.readOnly = true"));
   assert.ok(!js.includes("createElement(\"span\")") || js.includes("probe"));
-  assert.match(css, /\[data-state="tag"\] \.sc-te-shell\{border-color:transparent;background-color:transparent\}/);
+  assert.match(css, /\[data-state="tag"\] \.sc-te-shell\{width:100%;border-color:transparent;background-color:transparent\}/);
   assert.match(css, /\[data-state="tag"\] \.sc-te-pill\{opacity:1\}/);
 });
 
@@ -69,4 +69,29 @@ test("duplicates are ignored and the editor emits sc-tags-change", () => {
 
 test("reduced motion removes the transitions and animations", () => {
   assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+test("tags share a line: the list wraps and each tag is only as wide as it needs to be", () => {
+  assert.match(rule(".sc-te-list"), /flex-wrap:wrap/);
+  assert.match(rule(".sc-te-row"), /flex:0 0 auto/);
+  assert.match(rule(".sc-te-item"), /width:fit-content/);
+});
+
+test("the split input is a fit-to-content variant that says TAGS by default", () => {
+  assert.ok(js.includes('placeholder="TAGS"'));
+  assert.ok(!js.includes("NEW TAG"));
+  assert.ok(js.includes("sizeField"));
+  assert.ok(js.includes("sc-te-field"));
+  assert.ok(js.includes("measure(input.value, input) + pad"));
+});
+
+test("clearing a typed input collapses it to a square text section plus a square + section (2:1)", () => {
+  assert.ok(js.includes("item.offsetHeight - stroke"));
+  assert.ok(js.includes('item.toggleAttribute("data-collapsed", !input.value && touched)'));
+  assert.match(css, /\[data-collapsed\] \.sc-te-input::placeholder\{opacity:0\}/);
+});
+
+test("the item narrows to the badge on commit so the next tag can use the same line", () => {
+  assert.ok(js.includes("item.style.width = `${pillWidth}px`"));
+  assert.match(rule(".sc-te-item"), /transition:width var\(--sc-focus-fade\) ease-out/);
 });
