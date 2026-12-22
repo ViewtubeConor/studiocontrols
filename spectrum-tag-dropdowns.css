@@ -25,8 +25,8 @@
   font-size: calc(var(--sc-height) * .318); font-weight: 1000; line-height: 1; letter-spacing: .055em;
 }
 .sc-tagdd-trigger {
-  position: relative; display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; gap: 4px;
-  width: 100%; height: var(--sc-height); margin: 0; padding: 0 8px 0 8px;
+  position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; gap: 4px;
+  width: 100%; height: var(--sc-height); margin: 0; padding: 0 calc(var(--tagdd-chevron) + 14px);
   border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
   background: #fff; color: #000; cursor: pointer;
   font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); letter-spacing: -.02em; text-transform: uppercase;
@@ -37,9 +37,12 @@
   outline: calc(var(--sc-stroke) * .65) solid var(--sc-secondary); outline-offset: 0;
 }
 /* Trigger summary: first tag, then one text-free square per extra tag (unselected tag tint + saturated border). */
-.sc-tagdd-value { display: flex; flex: 1 1 auto; align-items: center; gap: 4px; min-width: 0; height: 100%; overflow: hidden; text-align: left; }
+/* Contents are centered with auto margins (not justify-content) so overflow still reports a correct scrollWidth. */
+.sc-tagdd-value { display: flex; flex: 1 1 auto; align-items: center; gap: 4px; min-width: 0; height: 100%; overflow: hidden; }
 .sc-tagdd-value > * { flex: 0 0 auto; }
-.sc-tagdd-placeholder { padding-left: 4px; white-space: nowrap; -webkit-text-stroke: var(--sc-text-stroke) currentColor; }
+.sc-tagdd-value > :first-child { margin-left: auto; }
+.sc-tagdd-value > :last-child { margin-right: auto; }
+.sc-tagdd-placeholder { white-space: nowrap; -webkit-text-stroke: var(--sc-text-stroke) currentColor; }
 .sc-tagdd-sq {
   --tagdd-sq-fill: color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white);
   --tagdd-sq-border: color-mix(in srgb, var(--vt-spectrum-tag-color) 50%, var(--tagdd-sq-fill));
@@ -50,19 +53,18 @@
 }
 .sc-tagdd-count {
   position: relative; z-index: 1; display: inline-grid; place-items: center; box-sizing: border-box;
-  width: var(--tagdd-count); height: var(--tagdd-count); margin-right: 6px;
+  width: var(--tagdd-count); height: var(--tagdd-count); margin: 0;
   border-radius: max(2px, calc(var(--tagdd-count) * .18)); background: #000; color: #fff;
   font-size: calc(var(--tagdd-count) * .62); font-weight: 1000; line-height: 1; letter-spacing: 0;
 }
-.sc-tagdd-count[hidden] { display: none; }
-.sc-tagdd-chevron { position: relative; z-index: 1; flex: 0 0 var(--tagdd-chevron); width: var(--tagdd-chevron); height: var(--tagdd-chevron); transition: transform 160ms cubic-bezier(.2, .75, .2, 1); }
+.sc-tagdd-chevron { position: absolute; z-index: 1; top: 0; bottom: 0; right: 8px; margin: auto 0; width: var(--tagdd-chevron); height: var(--tagdd-chevron); transition: transform 160ms cubic-bezier(.2, .75, .2, 1); }
 .sc-tagdd-chevron svg { display: block; width: 100%; height: 100%; fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .sc-tagdd-trigger[aria-expanded="true"] .sc-tagdd-chevron { transform: rotate(180deg); }
 
 .sc-tagdd-menu {
   box-sizing: border-box; max-height: 320px; margin-top: calc(var(--sc-height) * .18); padding: 4px;
   overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
-  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius) var(--sc-radius) 0 0;
+  border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius);
   background: #fff;
 }
 .sc-tagdd-menu[hidden] { display: none; }
@@ -99,6 +101,8 @@
 
 /* 3 · Tag Swatch Matrix: tag-shaped tiles + selection strip */
 .sc-tagdd-matrix { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px; margin-bottom: 4px; }
+/* Tags grow to share each row's spare width as extra side padding, so every row is the same width. */
+.sc-tagdd-matrix > .vt-studio-spectrum-tag { flex: 1 1 auto; justify-content: center; text-align: center; }
 .sc-tagdd-strip {
   display: flex; align-items: center; gap: 8px; box-sizing: border-box; margin: 0 0 3px; padding: 4px 8px; min-height: calc(var(--sc-height) * .6);
   border: var(--sc-stroke) solid var(--sc-border, #000); border-radius: var(--sc-radius); background: #fff;
