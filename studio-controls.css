@@ -2040,3 +2040,39 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-segment-measure .sc-segment-option { flex:0 0 auto; border-right:var(--sc-stroke) solid var(--sc-border); }
 .sc-segment-measure .sc-segment-label { padding:0 .4em; }
+
+/* Icon-only segmented button group: square Lucide controls on the same tier grid. */
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option {
+  display:grid;
+  flex:0 0 var(--sc-height);
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  padding:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+}
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option[aria-pressed="true"] {
+  color:#000;
+}
+.sc-segment-icon-only-glyph {
+  display:grid;
+  place-items:center;
+  width:58%;
+  height:58%;
+  color:currentColor;
+}
+.sc-segment-icon-only-glyph .sc-segment-icon {
+  width:100%;
+  height:100%;
+}
+.sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option:focus-visible {
+  z-index:3;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(-1 * var(--sc-stroke));
+}
