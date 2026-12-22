@@ -305,11 +305,25 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
 };
 const StudioThumbnailTextInputHeaderModule = (id) => StudioThumbnailSegmentedModule(id, "text-input");
 
+/** Empty module-family surface using the canonical StudioTextBox geometry and styling. */
+const StudioContainer = () => `
+  <div
+    class="sc-text-box sc-container"
+    data-vt-studio-control="true"
+    data-vt-studio-control-kind="module"
+    data-family="module"
+    data-vt-library-component="StudioContainer"
+    data-size="standard"
+    role="region"
+    aria-label="Container"
+  ></div>`;
+
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
+  ["StudioContainer", "Container", () => StudioContainer(), "EMPTY MODULE SURFACE · TEXT BOX GEOMETRY"],
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
   ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 PREVIEW · INFO / TAGS / NOTES · COLLAPSING BODY"],
   ["StudioThumbnailTextInputHeaderModule", "Thumbnail module · text input header", (_split,id) => StudioThumbnailTextInputHeaderModule(id), "EDITABLE HEADER · INFO / TAGS / NOTES"],
@@ -369,7 +383,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
