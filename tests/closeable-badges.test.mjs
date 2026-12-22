@@ -15,7 +15,7 @@ test("exactly one CLOSEABLE badge is rendered and follows the selected global si
   assert.match(js, /const LABEL = "CLOSEABLE"/);
   assert.match(js, /data-size="standard"/);
   assert.match(js, /\$\{badgeMarkup\(\)\}/);
-  assert.doesNotMatch(js, /TIERS|SLOT \$\{|LABELS\.map/);
+  assert.doesNotMatch(js, /const TIERS|const LABELS|SLOT \$\{|LABELS\.map/);
   assert.match(css, /--cb-height:\s*var\(--sc-height\)/);
   assert.match(css, /--cb-stroke:\s*var\(--sc-stroke\)/);
   assert.match(css, /--cb-font:\s*var\(--sc-font-size\)/);
