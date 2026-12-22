@@ -5,6 +5,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("StudioTextBox is a separate read-only display primitive", async () => {
   const app = await read("../app.js");
+  const html = await read("../index.html");
   const start = app.indexOf("const StudioTextBox =");
   assert.notEqual(start, -1, "StudioTextBox factory is registered");
   const end = app.indexOf("\nconst ", start + 1);
@@ -37,7 +38,7 @@ test("StudioTextBox keeps its own black display glyphs and is not editable focus
   const css = await read("../text-box-controls.css");
   const app = await read("../app.js");
   assert.match(css, /\.sc-text-box\s*\{[^}]*color:\s*#000/s);
-  assert.match(css, /\.sc-text-box\s*\{[^}]*-webkit-text-stroke:\s*var\(--sc-textbox-text-stroke\) #000/s);
+  assert.match(css, /\.sc-text-box\s*\{[^}]*-webkit-text-stroke:\s*var\(--sc-text-stroke\) #000/s);
   assert.doesNotMatch(css, /:root\[data-focus-mode\][^{]*\.sc-text-box/);
   assert.match(app, /READ-ONLY TEXT DISPLAY/);
 });
