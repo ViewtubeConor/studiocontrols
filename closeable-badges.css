@@ -1,0 +1,65 @@
+/* Closeable badges: one design per size tier. Tier geometry is read from the shared tier tokens
+   in tokens.css, so the badge is always (tier height - 2 x stroke) tall and sits centered in the
+   full tier slot (one stroke above and below), where a bordered control's border would be.
+   Close-button ratios come from Library X2 and are relative to the badge height. */
+.sc-closeable-badges__tier { margin: 0 0 14px; }
+.sc-closeable-badges__label { margin: 0 0 6px; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
+.sc-closeable-badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.sc-closeable-badges__tools { margin-top: 8px; }
+.sc-closeable-badges__reset { padding: 8px 12px; border: 2px solid #000; border-radius: 4px; background: #fff; color: #000; cursor: pointer; font-size: 11px; font-weight: 900; }
+
+.sc-closeable-badge-row[data-tier="supreme"]  { --cb-height: var(--sc-supreme-height);  --cb-stroke: var(--sc-supreme-stroke);  --cb-font: var(--sc-supreme-font);  --cb-text-stroke: var(--sc-supreme-text-stroke); }
+.sc-closeable-badge-row[data-tier="standard"] { --cb-height: var(--sc-standard-height); --cb-stroke: var(--sc-standard-stroke); --cb-font: var(--sc-standard-font); --cb-text-stroke: var(--sc-standard-text-stroke); }
+.sc-closeable-badge-row[data-tier="compact"]  { --cb-height: var(--sc-compact-height);  --cb-stroke: var(--sc-compact-stroke);  --cb-font: var(--sc-compact-font);  --cb-text-stroke: var(--sc-compact-text-stroke); }
+.sc-closeable-badge-row[data-tier="mini"]     { --cb-height: var(--sc-mini-height);     --cb-stroke: var(--sc-mini-stroke);     --cb-font: var(--sc-mini-font);     --cb-text-stroke: var(--sc-mini-text-stroke); }
+.sc-closeable-badge-row[data-tier="micro"]    { --cb-height: var(--sc-micro-height);    --cb-stroke: var(--sc-micro-stroke);    --cb-font: var(--sc-micro-font);    --cb-text-stroke: var(--sc-micro-text-stroke); }
+
+.sc-closeable-badge-row {
+  --cb-rail: calc(var(--cb-height) - (var(--cb-stroke) * 2));
+  --cb-close: calc(var(--cb-rail) * .8);
+  --cb-gap: calc(var(--cb-rail) * .3);
+  --cb-inset: calc(var(--cb-rail) * .1);
+  --cb-text: color-mix(in srgb, var(--sc-primary) 50%, white);
+}
+.sc-closeable-badge-slot { display: inline-flex; align-items: center; flex: 0 0 auto; max-width: 100%; height: var(--cb-height); min-height: var(--cb-height); }
+.sc-closeable-badge {
+  position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; box-sizing: border-box;
+  width: max-content; max-width: 100%;
+  height: var(--cb-rail); min-height: var(--cb-rail); max-height: var(--cb-rail);
+  margin-block: var(--cb-stroke); padding: 0 var(--cb-inset) 0 .3em; gap: var(--cb-gap);
+  border: 0; border-radius: 999px; box-shadow: none;
+  background: var(--sc-primary); color: var(--cb-text);
+  font-family: var(--sc-font); font-size: var(--cb-font); font-weight: var(--sc-weight); line-height: var(--sc-line);
+  letter-spacing: var(--sc-tracking); text-transform: var(--sc-case);
+  -webkit-text-stroke: var(--cb-text-stroke) currentColor;
+  white-space: nowrap; user-select: none;
+  transition: opacity 1s ease-out;
+}
+.sc-closeable-badge[data-fading="true"] { opacity: 0; pointer-events: none; }
+.sc-closeable-badge[data-swapping="true"] { pointer-events: none; }
+.sc-closeable-badge__label {
+  display: flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box;
+  height: var(--cb-rail); margin: 0; padding: 0; transform: none;
+  font-size: var(--cb-font); font-weight: var(--sc-weight); line-height: var(--sc-line);
+  letter-spacing: var(--sc-tracking); -webkit-text-stroke: var(--cb-text-stroke) currentColor;
+}
+.sc-closeable-badge__close {
+  box-sizing: border-box; display: grid; place-items: center; flex: 0 0 var(--cb-close);
+  width: var(--cb-close); min-width: var(--cb-close); height: var(--cb-close);
+  margin: 0; padding: 0; border: 0; border-radius: 50%; box-shadow: none; overflow: hidden;
+  background: var(--sc-secondary); color: var(--sc-primary); cursor: pointer;
+  -webkit-text-stroke: 0; line-height: 0;
+  transition: background-color 60ms linear, color 60ms linear;
+}
+.sc-closeable-badge__close:focus-visible { outline: 2px solid #000; outline-offset: 1px; }
+.sc-closeable-badge__close svg { display: block; width: 60%; height: 60%; pointer-events: none; }
+.sc-closeable-badge__close svg line { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.sc-closeable-badge__close[data-swapping="true"] { animation: sc-closeable-badge-swap 180ms linear 3; }
+@keyframes sc-closeable-badge-swap {
+  0%, 100% { background: var(--sc-secondary); color: var(--sc-primary); }
+  50% { background: var(--sc-primary); color: var(--sc-secondary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-closeable-badge__close[data-swapping="true"] { animation: none; }
+  .sc-closeable-badge { transition-duration: .01ms; }
+}
