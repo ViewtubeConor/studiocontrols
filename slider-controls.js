@@ -8,7 +8,7 @@
 
   function createStudioSlider({
     id, label = "Slider value", value = 50, min = 0, max = 100, step = 1,
-    precision, layout = "left", disabled = false, showValue = true
+    precision, layout = "double", disabled = false
   }) {
     min = Number.isFinite(Number(min)) ? Number(min) : 0;
     max = Number.isFinite(Number(max)) ? Number(max) : 100;
@@ -16,12 +16,21 @@
     step = Math.abs(Number(step)) || 1;
     const decimals = precisionFor(min, max, step, precision);
     const factor = 10 ** decimals;
-    const normalize = next => { const numeric = Number(next); const safe = Number.isFinite(numeric) ? numeric : min; const stepped = min + Math.round((clamp(safe, min, max) - min) / step) * step; return Math.round(clamp(stepped, min, max) * factor) / factor; };
+    const normalize = next => {
+      const numeric = Number(next);
+      const safe = Number.isFinite(numeric) ? numeric : min;
+      const stepped = min + Math.round((clamp(safe, min, max) - min) / step) * step;
+      return Math.round(clamp(stepped, min, max) * factor) / factor;
+    };
     let current = normalize(value);
+    let focusTimer = null;
 
     const root = document.createElement("div");
     root.className = "sc-slider-control";
     root.dataset.layout = layout;
+    root.dataset.vtStudioSplit = layout;
+    root.dataset.vtStudioSlider = layout === "double" ? "double-split" : layout;
+    root.dataset.vtStudioControl = "true";
     root.dataset.controlId = id;
     root.dataset.size = "standard";
     root.setAttribute("role", "group");
@@ -37,58 +46,35 @@
     range.disabled = Boolean(disabled);
     range.setAttribute("aria-label", label);
     range.setAttribute("data-vt-studio-control", "true");
-    range.setAttribute("data-size", "standard");
-
-    const valueFace = document.createElement("output");
-    valueFace.className = "sc-slider-value";
-    valueFace.setAttribute("aria-live", "off");
-    valueFace.setAttribute("aria-label", label + " current value");
-    valueFace.hidden = !showValue;
 
     const track = document.createElement("div");
     track.className = "sc-slider-track";
+    track.dataset.vtStudioSplitField = "true";
     track.append(range);
-    if (showValue) track.append(valueFace);
 
-    const makeButton = (action, text, labelText) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "sc-slider-step";
-      button.dataset.action = action;
-      button.setAttribute("aria-label", labelText);
-      button.textContent = text;
-      button.disabled = Boolean(disabled);
-      button.addEventListener("click", () => setValue(current + (action === "increment" ? step : -step)));
-      return button;
+    const readout = document.createElement("output");
+    readout.className = "sc-slider-readout";
+    readout.setAttribute("aria-live", "off");
+    readout.setAttribute("aria-label", label + " current value");
+
+    const focusStart = () => {
+      if (focusTimer !== null) window.clearTimeout(focusTimer);
+      root.dataset.vtInteractionFocus = "true";
     };
-    const makeRail = (side, actions) => {
-      const rail = document.createElement("span");
-      rail.className = "sc-slider-rail sc-split-rail";
-      rail.dataset.sliderRail = side;
-      rail.setAttribute("aria-label", side === "start" ? "Decrease and increase controls" : "Increase and decrease controls");
-      actions.forEach(action => rail.append(makeButton(
-        action, action === "decrement" ? "−" : "+",
-        action === "decrement" ? "Decrease value" : "Increase value"
-      )));
-      return rail;
+    const focusEnd = () => {
+      if (focusTimer !== null) window.clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(() => {
+        delete root.dataset.vtInteractionFocus;
+        focusTimer = null;
+      }, 1500);
     };
-
-    if (layout === "left") root.append(makeRail("start", ["decrement", "increment"]), track);
-    else if (layout === "right") root.append(track, makeRail("end", ["decrement", "increment"]));
-    else root.append(makeRail("start", ["decrement"]), track, makeRail("end", ["increment"]));
-
-    function paint() {
-      const formatted = current.toFixed(decimals);
-      range.value = String(current);
-      range.setAttribute("aria-valuenow", String(current));
-      range.setAttribute("aria-valuetext", formatted);
-      valueFace.textContent = formatted;
-      root.dataset.value = String(current);
-      const progress = max === min ? 0 : ((current - min) / (max - min)) * 100;
-      root.style.setProperty("--sc-slider-progress", progress + "%");
-      root.querySelectorAll('[data-action="decrement"]').forEach(button => { button.disabled = disabled || current <= min; });
-      root.querySelectorAll('[data-action="increment"]').forEach(button => { button.disabled = disabled || current >= max; });
-    }
+    root.addEventListener("focusin", focusStart);
+    root.addEventListener("focusout", event => {
+      if (!root.contains(event.relatedTarget)) focusEnd();
+    });
+    root.addEventListener("pointerdown", focusStart, true);
+    root.addEventListener("pointerup", focusEnd, true);
+    root.addEventListener("pointercancel", focusEnd, true);
 
     function setValue(next, emit = false) {
       const numeric = Number(next);
@@ -96,21 +82,110 @@
       const previous = current;
       current = normalize(numeric);
       paint();
-      if (emit && current !== previous) root.dispatchEvent(new CustomEvent("sliderchange", {
-        bubbles: true, detail: { value: current, previousValue: previous, min, max, step, layout }
-      }));
+      if (emit && current !== previous) {
+        root.dispatchEvent(new CustomEvent("sliderchange", {
+          bubbles: true, detail: { value: current, previousValue: previous, min, max, step, layout }
+        }));
+      }
       return true;
+    }
+
+    const makeRail = side => {
+      const rail = document.createElement("span");
+      rail.className = "sc-word-rail sc-split-rail";
+      rail.dataset.sliderRail = side;
+      rail.dataset.rail = side;
+      rail.dataset.size = "standard";
+      rail.setAttribute("aria-label", side === "start" ? "Adjust value" : "Adjust value");
+
+      const makeButton = (action, direction, labelText) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sc-side-action";
+        button.dataset.action = action;
+        button.dataset.direction = direction;
+        button.setAttribute("aria-label", labelText);
+        button.title = labelText;
+        button.disabled = Boolean(disabled) || (action === "increment" ? current >= max : current <= min);
+        const path = direction === "up" ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6";
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+
+        let holdDelay = null;
+        let repeatTimer = null;
+        let didRepeat = false;
+        const stopHold = () => {
+          if (holdDelay !== null) window.clearTimeout(holdDelay);
+          if (repeatTimer !== null) window.clearInterval(repeatTimer);
+          holdDelay = null;
+          repeatTimer = null;
+          button.dataset.pressHolding = "false";
+        };
+        button.stopHold = stopHold;
+        button.addEventListener("pointerdown", () => {
+          if (button.disabled) return;
+          didRepeat = false;
+          button.dataset.pressHolding = "true";
+          holdDelay = window.setTimeout(() => {
+            didRepeat = true;
+            setValue(current + (action === "increment" ? step : -step), true);
+            repeatTimer = window.setInterval(() => {
+              const atLimit = action === "increment" ? current >= max : current <= min;
+              if (atLimit) { stopHold(); return; }
+              setValue(current + (action === "increment" ? step : -step), true);
+            }, 100);
+          }, 350);
+        });
+        ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(type => button.addEventListener(type, stopHold));
+        button.addEventListener("click", () => {
+          if (didRepeat) { didRepeat = false; return; }
+          setValue(current + (action === "increment" ? step : -step), true);
+        });
+        return button;
+      };
+
+      rail.append(
+        makeButton("increment", "up", "Increase value"),
+        makeButton("decrement", "down", "Decrease value")
+      );
+      return rail;
+    };
+
+    if (layout === "left") root.append(makeRail("start"), track);
+    else if (layout === "right") root.append(track, makeRail("end"));
+    else root.append(makeRail("start"), track, readout);
+
+    function paint() {
+      const formatted = current.toFixed(decimals);
+      range.value = String(current);
+      range.setAttribute("aria-valuemin", String(min));
+      range.setAttribute("aria-valuemax", String(max));
+      range.setAttribute("aria-valuenow", String(current));
+      range.setAttribute("aria-valuetext", formatted);
+      readout.textContent = formatted;
+      root.dataset.value = String(current);
+      const progress = max === min ? 0 : ((current - min) / (max - min)) * 100;
+      root.style.setProperty("--sc-slider-progress", progress + "%");
+      root.querySelectorAll('[data-action="decrement"]').forEach(button => { button.disabled = disabled || current <= min; });
+      root.querySelectorAll('[data-action="increment"]').forEach(button => { button.disabled = disabled || current >= max; });
     }
 
     range.addEventListener("input", () => setValue(range.value, true));
     range.addEventListener("change", () => root.dispatchEvent(new CustomEvent("slidercommit", {
       bubbles: true, detail: { value: current, min, max, step, layout }
     })));
+    range.addEventListener("pointerdown", focusStart);
+    range.addEventListener("pointerup", focusEnd);
+    root.addEventListener("click", () => {
+      focusStart();
+      focusEnd();
+    }, true);
     root.setValue = next => setValue(next, false);
     root.getValue = () => current;
-    root.destroy = () => {};
-    range.setAttribute("aria-valuemin", String(min));
-    range.setAttribute("aria-valuemax", String(max));
+    root.destroy = () => {
+      if (focusTimer !== null) window.clearTimeout(focusTimer);
+      root.querySelectorAll("[data-press-holding]").forEach(button => { if (button.stopHold) button.stopHold(); });
+      delete root.dataset.vtInteractionFocus;
+    };
     paint();
     return root;
   }
@@ -120,7 +195,7 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-slider-family";
   section.dataset.primitiveFamily = "sliders";
-  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">One shared slider primitive with mirrored split layouts, consistent value formatting, step controls, keyboard range input and global size/color inheritance.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">All three layouts share the same range track, thumb, value output, min/max/step rules, focus treatment, disabled behavior and five global size tiers.</p>';
+  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. All variants inherit the global size and color system.</p>';
   const examples = section.querySelector("[data-slider-examples]");
   const specimens = [
     ["Slider Split Left", "left", { value: 42, min: 0, max: 100, step: 1 }],
