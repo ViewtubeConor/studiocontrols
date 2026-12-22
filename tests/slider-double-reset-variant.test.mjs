@@ -25,15 +25,15 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
 test("double-split reset uses the ViewTube transparent refresh icon treatment", () => {
   assert.match(app, /sc-slider-reset/);
   assert.match(app, /className = "sc-slider-reset-button"/);
-  assert.match(app, /M20 11a8\\.1/);
+  assert.match(app, /M3 12a9 9 0 0 1 15\\.36-6\\.36L21 8/);
   assert.match(app, /data-vt-studio-counter-reset/);
   assert.match(app, /const resetValue = current/);
   assert.match(app, /Math\.acos\(1 - 2 \* progress\)/);
   assert.match(app, /M20 11a8\.1/);
   assert.match(app, /aria-label.*Reset/);
   assert.match(app, /setValue\(resetValue, true, true\)/);
-  assert.match(css, /\.sc-slider-reset-icon[\s\S]*?animation/);
-  assert.match(css, /@keyframes sc-slider-reset-spin/);
+  assert.match(css, /\.sc-slider-reset-button\s*\{[^}]*width:\s*100%[^}]*height:\s*100%[^}]*background:\s*transparent/s);\n  assert.match(css, /\.sc-slider-reset-icon\s*\{[^}]*width:\s*50%[^}]*height:\s*50%/s);\n  assert.doesNotMatch(css, /\.sc-slider-reset-button\s*\{[^}]*background:\s*var\(--sc-primary\)/s);\n  assert.match(css, /\.sc-slider-reset-icon[\s\S]*?animation/);
+  assert.match(css, /@keyframes sc-slider-reset-spin/);\n  assert.match(css, /--sc-slider-track-height:\s*max\(24px,calc\(var\(--sc-height\)\*\.624\)\)/);\n  assert.match(css, /--sc-slider-thumb-width:\s*calc\(var\(--sc-height\)\*\.3333333 \+ 2px\)/);\n  assert.match(css, /--sc-slider-thumb-height:\s*calc\(var\(--sc-height\)\*\.6666667 \+ 4px\)/);
   assert.match(css, /prefers-reduced-motion/);
 });
 
