@@ -198,9 +198,9 @@
   section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. All variants inherit the global size and color system.</p>';
   const examples = section.querySelector("[data-slider-examples]");
   const specimens = [
-    ["Slider Split Left", "left", { value: 42, min: 0, max: 100, step: 1 }],
-    ["Slider Split Right", "right", { value: 68, min: 0, max: 100, step: 1 }],
-    ["Slider Double Split", "double", { value: 0.65, min: 0, max: 1, step: 0.01, precision: 2 }]
+    ["Slider Split Left", "left", { value: 42, min: 0, max: 99, step: 1 }],
+    ["Slider Split Right", "right", { value: 68, min: 0, max: 99, step: 1 }],
+    ["Slider Double Split", "double", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
   ];
   specimens.forEach(([title, layout, config], index) => {
     const specimen = document.createElement("div");
