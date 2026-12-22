@@ -49,28 +49,29 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
   assert.ok(css.includes('.sc-slider-control[data-layout="double"]'));
 });
 
-test("slider center uses the Library X2 inset and compact track proportions", () => {
-  assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
-  assert.ok(css.includes("--sc-slider-thumb-size:max(14px,calc(var(--sc-height)*.38))"));
-  assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
-  assert.ok(css.includes("width:100%"));
+test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
+  assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
+  assert.ok(css.includes("width:70%"));
+  assert.ok(css.includes("max-width:70%"));
+  assert.ok(css.includes("margin:0 auto"));
+  assert.ok(css.includes("padding:0"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
-  assert.ok(css.includes("border-radius:999px"));
+  assert.ok(css.includes("border-radius:var(--sc-slider-radius)"));
 });
 
-test("slider progress is primary-to-white with a black inset track stroke", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
+test("slider progress uses the secondary pair with a 50-percent white-mix remainder", () => {
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,white 50%,var(--sc-secondary) 50%) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
 
-test("slider thumb follows Library X2 square dimensions and white fill", () => {
-  assert.ok(css.includes("width:var(--sc-slider-thumb-size)"));
-  assert.ok(css.includes("height:var(--sc-slider-thumb-size)"));
+test("slider thumb follows the tall rectangular Library X2 dimensions and white fill", () => {
+  assert.ok(css.includes("width:var(--sc-slider-thumb-width)"));
+  assert.ok(css.includes("height:var(--sc-slider-thumb-height)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:#fff"));
-  assert.ok(css.includes("border-radius:inherit"));
-  assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-size))/2)"));
+  assert.ok(css.includes("border-radius:calc(var(--sc-slider-radius)*.5)"));
+  assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
 test("slider center uses shared default and focus field fills", () => {

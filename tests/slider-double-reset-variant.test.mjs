@@ -5,17 +5,17 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
-test("slider track and thumb use the compact Library X2 geometry", () => {
+test("slider track and thumb use the tall rectangular Library X2 geometry", () => {
   const rangeStart = css.indexOf(".sc-slider-range {");
   const rangeEnd = css.indexOf(".sc-slider-range:focus-visible", rangeStart);
   const rangeCss = css.slice(rangeStart, rangeEnd > rangeStart ? rangeEnd : rangeStart + 5000);
-  assert.match(css, /--sc-slider-track-height:\s*max\(8px,calc\(var\(--sc-height\)\*\.208\)\)/);
-  assert.match(css, /--sc-slider-thumb-size:\s*max\(14px,calc\(var\(--sc-height\)\*\.38\)\)/);
-  assert.match(rangeCss, /width:\s*100%/);
-  assert.match(rangeCss, /border-radius:\s*999px/);
-  assert.match(rangeCss, /linear-gradient\(to right,var\(--sc-primary\) 0 var\(--sc-slider-pct\),#fff var\(--sc-slider-pct\) 100%\)/);
+  assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
+  assert.ok(css.includes("--sc-slider-thumb-width:max(7px,calc(var(--sc-height)*.44))"));
+  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
+  assert.ok(rangeCss.includes("width:70%"));
+  assert.ok(rangeCss.includes("border-radius:var(--sc-slider-radius)"));
+  assert.ok(rangeCss.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,white 50%,var(--sc-secondary) 50%) var(--sc-slider-pct) 100%)"));
 });
-
 test("double-split reset slider renders reset, up/down rail, track, and value in that order", () => {
   assert.match(app, /\["Slider Double Split Reset",\s*"double-reset"/);
   assert.match(app, /layout === "double-reset"/);
