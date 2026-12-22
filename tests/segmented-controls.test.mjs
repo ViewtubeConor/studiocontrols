@@ -21,8 +21,9 @@ test("the four requested segmented button designs are registered", () => {
 
 test("segmented controls expose VIDEO, IMAGE and AUDIO choices with exclusive and independent selection modes", () => {
   for (const label of ["VIDEO", "IMAGE", "AUDIO", "ALL"]) assert.ok(app.includes(label));
-  assert.match(app, /data-segment-mode="single"/);
-  assert.match(app, /data-segment-mode="multi"/);
+  assert.match(app, /data-segment-mode="\\$\\{mode\\}"/);
+  assert.match(app, /mode === "single"/);
+  assert.match(app, /mode === "multi"/);
   assert.match(app, /aria-pressed=/);
   assert.match(app, /data-segment-option/);
   assert.match(app, /data-segment-all/);
@@ -37,6 +38,7 @@ test("segmented groups inherit global size tokens and canonical split-left rail 
 });
 
 test("selected and unselected segments use the primary and secondary palette treatments", () => {
+  assert.match(app, /Segmented Button/);
   assert.match(css, /--sc-segment-muted:\s*color-mix\(in srgb,var\(--sc-primary\)/);
   assert.match(css, /--sc-segment-rail-muted:\s*color-mix\(in srgb,var\(--sc-secondary\)/);
   assert.match(css, /\.sc-segment-option\[aria-pressed="true"\][^{]*\{[^}]*color:\s*#000/s);
