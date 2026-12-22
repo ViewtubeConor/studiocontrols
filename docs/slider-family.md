@@ -11,7 +11,7 @@
 The slider's center track and handle are copied from the middle control in the ViewTube library reference:
 `ViewtubeConor/Viewtube/docs/domains/studio-controls/libraryx 2.html` — `.vt-complete-catalog .vt-catalog-slider`.
 
-The vertical adjustment buttons reuse the existing standalone shared `.sc-word-rail` and `.sc-side-action` styles and the same up/down chevron paths used by Word Toggles and Number Counters. There is no separate slider-only chevron button skin.
+The vertical adjustment button markup follows `ViewtubeConor/Viewtube/src/studio-ui/primitives/StudioValueToggles.tsx`; the standalone implementation reuses the shared `.sc-word-rail` and `.sc-side-action` styles already used by Word Toggles and Number Counters. Their shared CSS source is `ViewtubeConor/Viewtube/src/styles/studio-control-system.css`. There is no separate slider-only chevron button skin.
 
 ## Confirmed layouts
 - **Slider Split Left:** shared stacked up/down chevron rail on the left; range field on the right.
