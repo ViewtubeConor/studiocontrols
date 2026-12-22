@@ -62,24 +62,6 @@ const StudioTextArea = (id) => {
 };
 
 
-/** Read-only display surface ported from ViewTube StudioTextBox. */
-const StudioTextBox = () => `
-  <div
-    class="sc-text-box"
-    data-vt-studio-control="true"
-    data-vt-studio-text-box="true"
-    data-vt-studio-field-kind="textarea-display"
-    data-vt-library-component="StudioTextBox"
-    data-size="standard"
-    contenteditable="false"
-    aria-readonly="true"
-  >READ-ONLY TEXT DISPLAY
-SECOND LINE PRESERVES THE ORIGINAL LINE BREAK
-StudioTextBox is a display container, not an editable field.</div>`;
-
-
-
-
 const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -423,5 +405,21 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
   }
 });
 document.querySelectorAll(".sc-collapsing").forEach((details) => details.addEventListener("toggle", () => { details.dataset.open = String(details.open); }));
+
+/** Read-only display surface ported from ViewTube StudioTextBox. */
+const StudioTextBox = () => `
+  <div
+    class="sc-text-box"
+    data-vt-studio-control="true"
+    data-vt-studio-text-box="true"
+    data-vt-studio-field-kind="textarea-display"
+    data-vt-library-component="StudioTextBox"
+    data-size="standard"
+    contenteditable="false"
+    aria-readonly="true"
+  >READ-ONLY TEXT DISPLAY
+SECOND LINE PRESERVES THE ORIGINAL LINE BREAK
+StudioTextBox is a display container, not an editable field.</div>`;
+
 randomizePalette();
 render();
