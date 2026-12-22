@@ -140,3 +140,16 @@ test("obsolete fixed-column segmented rules and duplicate layout overrides are r
   assert.doesNotMatch(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
+
+test("segmented rows use the shared inner tier height and split icon faces stay square", () => {
+  const row = css.match(/\.sc-segmented-row\s*\{([^}]+)\}/);
+  assert.ok(row, "segmented row rule exists");
+  assert.match(row[1], /height:var\(--sc-rail-size\)/);
+  assert.match(row[1], /min-height:var\(--sc-rail-size\)/);
+  assert.doesNotMatch(row[1], /height:var\(--sc-height\)/);
+  const iconSection = css.match(/\.sc-segment-icon-section\s*\{([^}]+)\}/);
+  assert.ok(iconSection, "split icon section rule exists");
+  assert.match(iconSection[1], /height:var\(--sc-rail-size\)/);
+  assert.match(iconSection[1], /width:var\(--sc-split-rail-track\)/);
+  assert.match(iconSection[1], /box-sizing:border-box/);
+});
