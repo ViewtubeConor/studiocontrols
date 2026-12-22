@@ -6,6 +6,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 
 - `StudioSplitButton` — native button perimeter with shared face-only split geometry.
 - `StudioTextInput` — native simple, floating-label and fixed-label input variants.
+- `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces (Supreme, Standard, Compact and Mini).
 - `StudioDropdown` — single-select listbox and split-rail arrangements.
 - `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
@@ -30,7 +31,7 @@ npm test
 
 - `tokens.css` — one local global token authority, pair variables and five tiers
 - `studio-controls.css` — consolidated standalone geometry and states
-- `app.js` — five direct primitive specimens and interactions
+- `app.js` — six direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
