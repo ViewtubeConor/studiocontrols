@@ -44,13 +44,13 @@ test("text inputs and text areas remain separate primitives", async () => {
   assert.match(app, /\["StudioTextArea", "Text area", \(_split, id\) => StudioTextArea\(id\)/);
 });
 
-test("text areas use the same responsive typography tokens as text inputs", async () => {
+test("text areas use their dedicated multiline typography scale", async () => {
   const css = await read("../studio-controls.css");
   const textareaRule = css.match(/\.sc-textarea\s*\{([^}]*)\}/)?.[1] || "";
-  assert.match(textareaRule, /font-size:\s*var\(--sc-font-size\)/);
+  assert.match(textareaRule, /font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
   assert.match(textareaRule, /font-weight:\s*var\(--sc-weight\)/);
-  assert.match(textareaRule, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
-  assert.doesNotMatch(css, /\.sc-textarea\[data-size=/);
+  assert.match(textareaRule, /-webkit-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);
+  assert.match(css, /:root\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*font-size:var\(--sc-textarea-compact-font-size,14px\)/s);
 });
 
 test("text areas receive the shared stroke, glow and combined focus-mode treatment", async () => {
