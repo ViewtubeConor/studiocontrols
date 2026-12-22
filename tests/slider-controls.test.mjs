@@ -45,7 +45,10 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(!css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix,50%),var(--sc-number-background))"));
-  assert.ok(!css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
+  const readoutStart = css.indexOf(".sc-slider-control > .sc-slider-readout");
+  const readoutEnd = css.indexOf(".sc-slider-track", readoutStart);
+  const readoutCss = css.slice(readoutStart, readoutEnd);
+  assert.ok(!readoutCss.includes("-webkit-text-stroke"));
 });
 
 test("slider shell and split cells reproduce the final libraryx 2 geometry", () => {
