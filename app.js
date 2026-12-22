@@ -143,6 +143,16 @@ const StudioTopSplitInputModule = (split, id) => {
     </section>`;
 };
 
+const StudioTopSplitTextAreaModule = (split, id) => {
+  const left = split === "left" || split === "double" ? rail("layers", "start") : "";
+  const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
+  return `
+    <section class="sc-module sc-top-split-textarea-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-vt-studio-top-split-textarea-module="true" data-size="standard" data-tone="default">
+      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel()}${right}</div>
+      <textarea id="${id}-body" class="sc-module-body-textarea sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea>
+    </section>`;
+};
+
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -331,6 +341,7 @@ const designs = [
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioTopSplitTextAreaModule", "Top split module · text area body", (split, id) => StudioTopSplitTextAreaModule(split, id), "TEXT AREA BODY · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
