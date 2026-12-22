@@ -107,7 +107,8 @@
         el.classList.toggle("is-on", on);
       });
       renderValue();
-      if (design.after) design.after(root, selected);\n      if (onSelectionChange) onSelectionChange(selected);
+      if (design.after) design.after(root, selected);
+      if (onSelectionChange) onSelectionChange(selected);
     };
 
     trigger.addEventListener("click", () => {
@@ -207,7 +208,8 @@
       host.dataset.thumbnailTagMatrixMounted = "true";
     });
   }
-\n  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
+
+  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
 
   const mount = () => { mountSpectrumTagDropdowns(); mountThumbnailTagMatrix(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
