@@ -157,6 +157,8 @@
     function paint() {
       const formatted = current.toFixed(decimals);
       range.value = String(current);
+      const sliderPercent = max === min ? 0 : ((current - min) / (max - min)) * 100;
+      range.style.setProperty("--sc-slider-pct", sliderPercent + "%");
       range.setAttribute("aria-valuemin", String(min));
       range.setAttribute("aria-valuemax", String(max));
       range.setAttribute("aria-valuenow", String(current));
