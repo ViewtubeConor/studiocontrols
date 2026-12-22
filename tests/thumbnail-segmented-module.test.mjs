@@ -125,7 +125,8 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
 test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
-  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:8px/s);
+  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*padding:8px/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
 });
@@ -207,7 +208,9 @@ test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel i
   assert.match(detailRule[1], /box-sizing:border-box/);
   assert.match(panelRule[1], /box-sizing:border-box/);
   assert.match(panelRule[1], /width:100%/);
-  assert.match(panelRule[1], /padding:8px/);
+  assert.match(panelRule[1], /padding:0/);
+  const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
+  assert.match(detailRules.at(-1)[1], /padding:8px/);
 });
 
 
@@ -250,13 +253,18 @@ test("thumbnail X checkbox overrides the shared split-rail stretch rule with a l
 });
 
 test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and consistent internal spacing", () => {
-  const detail = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
+  const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detail);
   assert.match(detail[1], /box-sizing:border-box/);
   assert.match(detail[1], /padding:8px/);
-  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:0/s);
-  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*display:flex[^}]*flex-direction:column[^}]*gap:8px/s);
-  assert.match(css, /\.sc-thumbnail-asset-info\s*\{[^}]*gap:8px/s);
-  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*gap:8px/s);
-  assert.match(css, /\.sc-thumbnail-tag-actions\s*\{[^}]*gap:8px/s);
+  const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
+  const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
+  const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
+  const tagsRule = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)].at(-1);
+  const actionsRule = [...css.matchAll(/\.sc-thumbnail-tag-actions\s*\{([^}]+)\}/g)].at(-1);
+  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:8px/);
+  assert.match(panelRule[1], /padding:0/);
+  assert.match(infoRule[1], /gap:8px/);
+  assert.match(tagsRule[1], /gap:8px/);
+  assert.match(actionsRule[1], /gap:8px/);
 });
