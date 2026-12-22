@@ -2294,11 +2294,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   color:inherit;
   -webkit-text-fill-color:currentColor;
   -webkit-text-stroke:inherit;
-  font-family:inherit;
-  font-size:calc(var(--sc-font-size)*.72);
-  font-weight:inherit;
-  line-height:.8;
-  letter-spacing:inherit;
+  font:inherit;
+  line-height:1;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }

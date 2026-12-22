@@ -42,7 +42,8 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }'));
   assert.ok(css.includes("width:var(--sc-height)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("font:inherit"));
+  assert.ok(!css.includes("font-size:calc(var(--sc-font-size)*.72)"));
   assert.ok(css.includes("font-weight:inherit"));
   assert.ok(css.includes("letter-spacing:inherit"));
   assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
@@ -107,7 +108,7 @@ test("slider value cell follows global number default and focus text treatments"
   assert.ok(css.includes("-webkit-text-fill-color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-number-active-stroke)"));
   assert.ok(css.includes("font-weight:inherit"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
+  assert.ok(css.includes("font:inherit"));
   assert.ok(css.includes("font-family:inherit"));
 });
 
