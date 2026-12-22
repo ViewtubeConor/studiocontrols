@@ -46,7 +46,7 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
 
 test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
   assert.ok(app.includes('data-thumbnail-x-checkbox'));
-  assert.ok(app.includes('aria-pressed="false"'));
+  assert.ok(app.includes('role="checkbox" aria-checked="false"'));
   assert.ok(app.includes("sc-binary-mark-arm-a"));
   assert.ok(app.includes("sc-binary-mark-arm-b"));
   assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
@@ -58,7 +58,7 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
 
 
 test("thumbnail X checkbox is a real button that cannot trigger the details summary", () => {
-  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*aria-pressed="false"/);
+  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
   assert.match(app, /type="button" data-vt-studio-split-rail[^>]*data-thumbnail-x-checkbox/);
   assert.match(app, /stopPropagation\(\)/);
 });
@@ -208,4 +208,27 @@ test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel i
   assert.match(panelRule[1], /box-sizing:border-box/);
   assert.match(panelRule[1], /width:100%/);
   assert.match(panelRule[1], /padding:8px/);
+});
+
+
+test("thumbnail tags are unselected by default and remain unselected when applied", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(app, /aria-pressed="false" style="--vt-spectrum-tag-color:/);
+  assert.doesNotMatch(app, /aria-pressed="\$\{index===0\}"/);
+  assert.match(dropdowns, /selected:\s*false/);
+  assert.match(dropdowns, /tag\.setAttribute\("aria-pressed",\s*"false"\)/);
+  assert.match(dropdowns, /tag\.classList\.remove\("is-selected"\)/);
+});
+
+test("thumbnail header X control exposes checkbox state and uses the square split rail", () => {
+  assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
+  assert.match(app, /getAttribute\("aria-checked"\)\s*!==\s*"true"/);
+  assert.match(app, /setAttribute\("aria-checked",\s*String\(checked\)\)/);
+  assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+});
+
+test("thumbnail tag grid distributes tags in equal columns with consistent gaps and insets", () => {
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,108px\),1fr\)\)[^}]*gap:8px/s);
+  assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:8px/s);
 });
