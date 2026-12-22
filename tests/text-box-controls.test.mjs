@@ -47,3 +47,12 @@ test("Library X2 page loads the dedicated StudioTextBox stylesheet", async () =>
   const html = await read("../index.html");
   assert.ok(html.includes('href="./text-box-controls.css"'));
 });
+
+test("StudioTextBox keeps its focus-colored outline permanently visible with the canonical radius", async () => {
+  const css = await read("../text-box-controls.css");
+  const rule = css.match(/\\.sc-text-box\\s*\\{([^}]*)\\}/)?.[1] || "";
+  assert.match(rule, /outline:\\s*var\\(--sc-focus\\) solid var\\(--sc-secondary\\)/);
+  assert.match(rule, /outline-offset:\\s*0/);
+  assert.match(rule, /border-radius:\\s*var\\(--sc-radius\\)/);
+  assert.doesNotMatch(rule, /outline:0 solid transparent/);
+});
