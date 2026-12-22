@@ -18,7 +18,7 @@ test("StudioSlider exposes only full split-left, mirrored split-right, and split
   assert.ok(app.includes('if (layout === "right") root.append(readout, track, makeRail("end"))'));
   assert.ok(app.includes('else if (layout === "left-reset") root.append(resetRail, makeRail("start"), track, readout)'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
-  assert.ok(app.includes('data-vt-studio-slider = layout === "left-reset" ? "split-left-reset" : "split-" + layout'));
+  assert.ok(app.includes('root.dataset.vtStudioSlider = layout === "left-reset" ? "split-left-reset" : "split-" + layout'));
 });
 
 test("slider values snap to min-anchored steps and expose accessible range state", () => {
