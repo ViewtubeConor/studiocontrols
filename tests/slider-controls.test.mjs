@@ -42,10 +42,10 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }'));
   assert.ok(css.includes("width:var(--sc-height)"));
+  assert.ok(css.includes("font-family:inherit"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:inherit"));
-  assert.ok(css.includes("letter-spacing:inherit"));
+  assert.ok(css.includes("font-weight:1000"));
+  assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("border-left:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
   assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
@@ -57,7 +57,7 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
   assert.ok(css.includes("overflow:hidden"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
-  assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
+  assert.ok(css.includes("border-radius:var(--sc-radius)"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"left\"]"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"right\"]"));
   assert.ok(css.includes(".sc-slider-control[data-layout=\"double\"]"));
@@ -65,11 +65,11 @@ test("slider shell and split cells reproduce the final libraryx 2 geometry", () 
 
 test("slider center and handle reproduce the final libraryx 2 input treatment", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(8px,calc(var(--sc-height)*.208))"));
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)/3)"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
   assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
   assert.ok(css.includes("padding:0 calc(var(--sc-height)*.18)"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
-  assert.ok(css.includes("background:linear-gradient(to right,var(--sc-primary) 0 var(--sc-slider-pct),#fff var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("width:var(--sc-slider-thumb-width)"));
@@ -107,17 +107,17 @@ test("slider value cell follows global number default and focus text treatments"
   assert.ok(css.includes("color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-fill-color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-number-active-stroke)"));
-  assert.ok(css.includes("font-weight:inherit"));
-  assert.ok(css.includes("font:inherit"));
+  assert.ok(css.includes("font-weight:1000"));
   assert.ok(css.includes("font-family:inherit"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
 });
 
 test("slider handle is the global-stroke rectangular primary handle", () => {
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.28)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.78)"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
+  assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:var(--sc-primary)"));
-  assert.ok(css.includes("border-radius:var(--sc-radius)"));
+  assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
 
@@ -129,7 +129,7 @@ test("slider module parses as valid JavaScript", () => {
 
 
 test("slider handle follows the one-third by two-thirds split-section geometry", () => {
-  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)/3)"));
+  assert.ok(css.includes("--sc-slider-thumb-width:calc(var(--sc-height)*.3333333)"));
   assert.ok(css.includes("--sc-slider-thumb-height:calc(var(--sc-height)*.6666667)"));
   assert.ok(css.includes("border-radius:calc(var(--sc-radius)*.5)"));
 });
