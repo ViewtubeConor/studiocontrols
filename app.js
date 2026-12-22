@@ -62,8 +62,6 @@ const StudioTextArea = (id) => {
 };
 
 
-
-
 const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -174,6 +172,7 @@ const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
+  ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -229,7 +228,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
@@ -406,5 +405,21 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
   }
 });
 document.querySelectorAll(".sc-collapsing").forEach((details) => details.addEventListener("toggle", () => { details.dataset.open = String(details.open); }));
+
+/** Read-only display surface ported from ViewTube StudioTextBox. */
+const StudioTextBox = () => `
+  <div
+    class="sc-text-box"
+    data-vt-studio-control="true"
+    data-vt-studio-text-box="true"
+    data-vt-studio-field-kind="textarea-display"
+    data-vt-library-component="StudioTextBox"
+    data-size="standard"
+    contenteditable="false"
+    aria-readonly="true"
+  >READ-ONLY TEXT DISPLAY
+SECOND LINE PRESERVES THE ORIGINAL LINE BREAK
+StudioTextBox is a display container, not an editable field.</div>`;
+
 randomizePalette();
 render();
