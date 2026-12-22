@@ -125,8 +125,10 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
 test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
-  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*padding:8px/s);
-  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:0/s);
+  const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
+  const notesRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
+  assert.match(detailRules.at(-1)[1], /padding:8px/);
+  assert.match(notesRules.at(-1)[1], /padding:0/);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
 });
@@ -201,8 +203,8 @@ test("thumbnail APPLY and REMOVE use the shared global two-line Studio button fa
 });
 
 test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel inset on both sides", () => {
-  const detailRule = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
-  const panelRule = css.match(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/);
+  const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
+  const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detailRule);
   assert.ok(panelRule);
   assert.match(detailRule[1], /box-sizing:border-box/);
