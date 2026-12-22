@@ -30,12 +30,12 @@
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[direction]+'"/></svg>';
   };
 
-  function createNumberRail(side, directions, onStep, disabled, hold) {
+  function createNumberRail(side, directions, onStep, disabled, hold, shouldIgnoreClick, onClickConsumed) {
     const rail = document.createElement("span");
     rail.className = "sc-number-rail sc-word-rail sc-split-rail";
     rail.dataset.rail = side;
     directions.forEach((direction) => {
-      const previous = direction === "left" || direction === "up";
+      const previous = direction === "left" || direction === "down";
       const button = document.createElement("button");
       button.type = "button";
       button.className = direction === "up" || direction === "down" ? "sc-side-action" : "sc-value-arrow";
@@ -43,8 +43,8 @@
       button.disabled = Boolean(disabled);
       button.innerHTML = glyph(direction);
       button.addEventListener("click", (event) => {
-        if (didRepeat && event.detail > 0) { didRepeat = false; return; }
-        didRepeat = false;
+        if (shouldIgnoreClick() && event.detail > 0) { onClickConsumed(); return; }
+        onClickConsumed();
         onStep(previous ? -1 : 1);
       });
       button.addEventListener("pointerdown", () => hold(previous ? -1 : 1, button));
@@ -138,12 +138,12 @@
     let lowerButton;
     let upperButton;
     const focus = focusContract(root);
-    const side = (position) => createNumberRail(position, ["up","down"], stepValue, disabled, hold);
-    const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold);
+    const side = (position) => createNumberRail(position, ["up","down"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
+    const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
     if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
-      lowerButton = rail.querySelectorAll("button")[0];
-      upperButton = rail.querySelectorAll("button")[1];
+      upperButton = rail.querySelectorAll("button")[0];
+      lowerButton = rail.querySelectorAll("button")[1];
       if (arrowSide === "left") root.append(rail, face);
       else root.append(face, rail);
     } else {
