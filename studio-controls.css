@@ -99,13 +99,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-collapsing > summary { cursor:pointer; list-style:none; user-select:none; }
 .sc-collapsing > summary::-webkit-details-marker { display:none; }
 .sc-collapsing > summary::marker { content:""; }
-.sc-collapsing .sc-module-head[data-split="none"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); }
-.sc-collapsing .sc-module-head[data-split="left"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track); }
-.sc-disclosure { display:grid; place-items:center; box-sizing:border-box; width:var(--sc-split-rail-track); min-width:var(--sc-split-rail-track); height:100%; border-left:var(--sc-stroke) solid var(--sc-border); background:var(--sc-secondary); color:#000; -webkit-text-stroke:0; }
-.sc-module-head[data-split="left"] > .sc-disclosure,.sc-module-head[data-split="none"] > .sc-disclosure { grid-column:-2 / -1; }
 .sc-module-head[data-split="right"] > .sc-rail[data-rail="end"],.sc-module-head[data-split="double"] > .sc-rail[data-rail="end"] { border-left:var(--sc-stroke) solid var(--sc-border); border-right:0; }
 .sc-chevron { display:block; width:calc(var(--sc-height)*var(--sc-chevron-ratio)); height:calc(var(--sc-height)*var(--sc-chevron-ratio)); overflow:visible; fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; rotate:0deg; transform-origin:50% 50%; transition:rotate 450ms ease; }
-.sc-disclosure .sc-chevron { width:calc(var(--sc-height)*var(--sc-disclosure-chevron-ratio)); height:calc(var(--sc-height)*var(--sc-disclosure-chevron-ratio)); }
 @keyframes sc-chevron-pop { 0% { scale:1; } 45% { scale:1.24; } 100% { scale:1; } }
 .sc-foot { padding:18px 0; color:#555; }
 @media(max-width:1000px) { .sc-variants { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -654,11 +649,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-collapsing[open] > .sc-module-head.sc-split-control { border-bottom:0; }
 .sc-collapsing .sc-module-body { border-top:0; }
 
-/* Disclosure chevrons only occupy a secondary rail in right and double layouts. */
-.sc-collapsing .sc-module-head[data-split="none"] > .sc-rail[data-rail="end"],
-.sc-collapsing .sc-module-head[data-split="left"] > .sc-rail[data-rail="end"],
-.sc-dropdown-trigger[data-split="none"] > .sc-rail[data-rail="end"],
-.sc-dropdown-trigger[data-split="left"] > .sc-rail[data-rail="end"] { display:none; }
+/* None and split-left controls keep their right chevron in the shared end rail. */
 
 /* Dropdown option rows are plain, centered rows for every trigger split variant. */
 .sc-option { display:flex; align-items:center; justify-content:center; text-align:center; }
