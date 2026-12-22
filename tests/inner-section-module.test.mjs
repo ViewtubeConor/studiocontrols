@@ -1,0 +1,45 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+
+test("every collapsing split-module specimen contains the ViewTube-style inner section", () => {
+  const start = app.indexOf("const StudioCollapsingTopSplitModule");
+  const end = app.indexOf("const designs", start);
+  assert.ok(start >= 0 && end > start, "collapsing split-module renderer exists");
+  const renderer = app.slice(start, end);
+  assert.match(renderer, /class="sc-inner-section"/);
+  assert.match(renderer, /data-vt-studio-inner-section="true"/);
+  assert.match(renderer, /sc-inner-section-head/);
+  assert.match(app, /const innerRail = \(kind, side\) => rail\(kind, side\)\.replace/);
+  assert.match(renderer, /innerRail\("layers", "start"\)/);
+  assert.match(renderer, /innerRail\("layout-dashboard", "end"\)/);
+  assert.match(renderer, /sc-inner-section-title/);
+  assert.match(renderer, /sc-inner-section-body/);
+  assert.match(renderer, /STUDIO UI/);
+});
+
+test("inner sections use the shared tier geometry and ViewTube intermodule rail treatment", () => {
+  const section = css.match(/\.sc-inner-section\s*\{([^}]+)\}/);
+  assert.ok(section, "inner section shell rule exists");
+  assert.match(section[1], /width:calc\(100% \+ var\(--sc-module-body-inset\) \+ var\(--sc-module-body-inset\)\)/);
+  assert.match(section[1], /display:flex/);
+  const head = css.match(/\.sc-inner-section-head\s*\{([^}]+)\}/);
+  assert.ok(head, "inner section header rule exists");
+  assert.match(head[1], /height:var\(--sc-height\)/);
+  assert.match(head[1], /border-top:var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(head[1], /border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/);
+  const rail = css.match(/\.sc-inner-section-rail\s*\{([^}]+)\}/);
+  assert.ok(rail, "inner section rail rule exists");
+  assert.match(rail[1], /width:var\(--sc-inner-section-rail\)/);
+  assert.match(rail[1], /height:100%/);
+  assert.match(css, /\.sc-inner-section-body\s*\{[^}]*background:#fff/s);
+});
+
+test("inner sections bleed to the collapsing module's inner edges without nesting another accordion", () => {
+  assert.match(css, /\.sc-collapsing\s*>\s*\.sc-module-body\s*>\s*\.sc-inner-section/);
+  assert.match(css, /\.sc-inner-section-body\s*\{[^}]*padding:8px 0/s);
+  assert.doesNotMatch(app, /sc-inner-section[^\x60]*<details/);
+});
