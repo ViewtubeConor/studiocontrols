@@ -459,77 +459,7 @@
   border-radius:var(--sc-radius);
   background:var(--sc-face);
 }
-.sc-thumbnail-asset-info span,.sc-thumbnail-notes-label {
-  font-size:10px;
-  font-weight:900;
-  line-height:1;
-}
-.sc-thumbnail-asset-info strong {
-  overflow-wrap:anywhere;
-  font-size:var(--sc-font-size);
-  font-weight:1000;
-  line-height:1.05;
-}
-.sc-thumbnail-asset-tags {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:4px;
-}
-/* Thumbnail tags inherit the canonical Vault StudioSpectrumTag family.
-   The base badge keeps spectrum-colored text; selected state is saturated with black text. */
-.sc-thumbnail-spectrum-tag { flex:0 0 auto; }
-.sc-thumbnail-spectrum-tag.is-selected,
-.sc-thumbnail-spectrum-tag[aria-pressed="true"] {
-  background:var(--vt-spectrum-tag-color);
-  color:#000;
-}
-
-.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  width:100%;
-  min-height:calc(var(--sc-height) * 2 + 16px);
-  padding:12px;
-}
-.sc-thumbnail-notes.sc-textarea {
-  display:block;
-  box-sizing:border-box;
-  width:min(100%,560px);
-  min-width:0;
-  min-height:calc(var(--sc-height)*2);
-  margin:auto;
-  padding:8px;
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
-  background:var(--sc-field-rest);
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:14px;
-  font-weight:700;
-  line-height:1.35;
-  resize:vertical;
-}
-.sc-thumbnail-notes-label { display:block; margin:0 0 6px; }
-.sc-thumbnail-notes.sc-textarea {
-  display:block;
-  width:100%;
-  min-width:0;
-  min-height:calc(var(--sc-height)*2);
-  padding:8px;
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
-  background:var(--sc-field-rest);
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:14px;
-  font-weight:700;
-  line-height:1.35;
-  resize:vertical;
-}
-.sc-thumbnail-notes.sc-textarea:focus-visible {
+.sc-thumbnail-asset-info span,.sc-thumbnail-notes.sc-textarea:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:0;
   background:var(--sc-field-focus);
