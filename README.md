@@ -9,6 +9,8 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioDropdown` — single-select listbox and split-rail arrangements.
 - `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
+- `StudioSegmentedButton` — exclusive VIDEO / IMAGE / AUDIO selection, with standard and split-left ALL-rail designs.
+- `StudioSegmentedMultiSelect` — independent VIDEO / IMAGE / AUDIO selection, with standard and split-left ALL-rail designs.
 
 The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum.
 
@@ -30,6 +32,7 @@ npm test
 - `studio-controls.css` — consolidated standalone geometry and states
 - `app.js` — five direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
+- `segmented-controls.js` — four segmented-button and multi-select specimens with keyboard navigation and shared split-rail geometry
 - `index.html` — Direct Primitives library
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
@@ -38,4 +41,4 @@ npm test
 - `docs/skills/studio-controls-stabilization/SKILL.md` — reusable future agent skill for cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
-The first library phase remains focused on Direct Primitives. Binary Controls are documented as a separate catalog family alongside the direct primitive specimens; they do not change the five primitive implementations or their global size-tier contract.
+The library keeps direct primitives and their related control families in one catalog. Binary Controls and Segmented Controls are separate families alongside the direct primitive specimens; both consume the same five global size tiers and shared geometry tokens.
