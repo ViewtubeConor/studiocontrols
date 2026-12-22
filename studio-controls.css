@@ -2361,36 +2361,3 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* Thumbnail header end rail: X checkbox motion inside the canonical square split rail. */
-.sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark {
-  width:96%;
-  height:96%;
-}
-.sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path {
-  stroke:var(--pair-b,#ff7f6b);
-  stroke-width:8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  stroke-dasharray:100 100;
-  stroke-dashoffset:100;
-  opacity:0;
-  transition:stroke-dashoffset 360ms cubic-bezier(.2,.8,.2,1),stroke 300ms ease,opacity 80ms linear;
-}
-.sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark path {
-  stroke-dashoffset:0;
-  opacity:1;
-}
-.sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-a { transition-delay:0ms; }
-.sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }
-.sc-thumbnail-x-checkbox.sc-rail:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:0;
-  z-index:2;
-}
-@media(prefers-reduced-motion:reduce) {
-  .sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path { transition:none; }
-}
-
-
-/* Keep the thumbnail X checkbox as the 38×38 inner square in the 44px header.
-   This selector intentionally outranks the generic split-rail stretch geometry. */

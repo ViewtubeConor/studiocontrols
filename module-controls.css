@@ -394,43 +394,6 @@
 
 
 /* Thumbnail asset detail panels — keep the global Studio field and spectrum exceptions. */
-.sc-thumbnail-module-header-input {
-  grid-column:2;
-  width:100%;
-  min-width:0;
-  height:100%;
-  min-height:0;
-  max-height:none;
-  padding:0 8px;
-  border:0;
-  border-radius:0;
-  outline:0;
-  background:transparent;
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:1000;
-  line-height:1;
-  text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-}
-.sc-thumbnail-module-header-input:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:-3px;
-  background:color-mix(in srgb,var(--sc-primary) 72%,white);
-}
-.sc-thumbnail-x-checkbox.sc-rail {
-  appearance:none;
-  padding:0;
-  cursor:pointer;
-  background:color-mix(in srgb,var(--pair-b,#ff7f6b) 50%,white);
-  transition:background-color 300ms ease;
-}
-.sc-thumbnail-x-checkbox.sc-rail:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:-2px;
-  z-index:3;
-}
 .sc-thumbnail-module-detail {
   box-sizing:border-box;
   width:100%;
@@ -660,43 +623,6 @@
 
 
 /* Thumbnail asset detail panels — keep the global Studio field and spectrum exceptions. */
-.sc-thumbnail-module-header-input {
-  grid-column:2;
-  width:100%;
-  min-width:0;
-  height:100%;
-  min-height:0;
-  max-height:none;
-  padding:0 8px;
-  border:0;
-  border-radius:0;
-  outline:0;
-  background:transparent;
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:1000;
-  line-height:1;
-  text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-}
-.sc-thumbnail-module-header-input:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:-3px;
-  background:color-mix(in srgb,var(--sc-primary) 72%,white);
-}
-.sc-thumbnail-x-checkbox.sc-rail {
-  appearance:none;
-  padding:0;
-  cursor:pointer;
-  background:color-mix(in srgb,var(--pair-b,#ff7f6b) 50%,white);
-  transition:background-color 300ms ease;
-}
-.sc-thumbnail-x-checkbox.sc-rail:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:-2px;
-  z-index:3;
-}
 .sc-thumbnail-module-detail {
   width:100%;
   min-width:0;
@@ -865,4 +791,62 @@
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
   overflow:visible;
   padding:0;
+}
+
+
+/* The top-split module's body is the writing surface itself, not a nested textarea.
+   Keep the textarea's full typography/focus contract while removing its inner perimeter
+   so the primary inset stroke lands exactly on the module body's interior edges. */
+.sc-top-split-textarea-module > .sc-module-body-textarea {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:var(--sc-textarea-min-height);
+  height:var(--sc-textarea-min-height);
+  margin:0;
+  padding:12px 10px;
+  border:0;
+  border-radius:0;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-rest);
+  color:var(--sc-primary);
+  caret-color:var(--sc-primary);
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-top-split-textarea-module > .sc-module-body-textarea::placeholder {
+  color:var(--sc-primary);
+  opacity:1;
+}
+.sc-top-split-textarea-module > .sc-module-body-textarea:focus,
+.sc-top-split-textarea-module > .sc-module-body-textarea:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-focus);
+  color:#000;
+  -webkit-text-fill-color:#000;
+  -webkit-text-stroke-color:#000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+  transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out;
+}
+
+
+/* Thumbnail text-input header: same split-input geometry as the top-split input module. */
+.sc-thumbnail-module-head .sc-thumbnail-header-saturation {
+  appearance:none;
+  -webkit-appearance:none;
+  background:color-mix(in srgb,var(--sc-secondary) 50%,white);
+  cursor:pointer;
+  transition:background-color 300ms ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.sc-thumbnail-module-head .sc-thumbnail-header-saturation.is-saturated {
+  background:var(--sc-secondary);
+}
+.sc-thumbnail-module-head .sc-thumbnail-header-saturation:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(var(--sc-focus)*-1);
+  z-index:3;
 }

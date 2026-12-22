@@ -127,6 +127,16 @@ const StudioTopSplitInputModule = (split, id) => {
     </section>`;
 };
 
+const StudioTopSplitTextAreaModule = (split, id) => {
+  const left = split === "left" || split === "double" ? rail("layers", "start") : "";
+  const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
+  return `
+    <section class="sc-module sc-top-split-textarea-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-vt-studio-top-split-textarea-module="true" data-size="standard" data-tone="default">
+      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel()}${right}</div>
+      <textarea id="${id}-body" class="sc-module-body-textarea sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea>
+    </section>`;
+};
+
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -227,23 +237,31 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
   const header = headerVariant === "text-input"
-    ? `<input class="sc-input sc-thumbnail-module-header-input" data-thumbnail-title-input type="text" value="THUMBNAIL TITLE" aria-label="Thumbnail title" spellcheck="false">`
-    : `<span class="sc-module-title">THUMBNAIL</span>`;
+    ? inputField(`${id}-header`, "simple", "double")
+        .replace("<label class=", "<summary class=")
+        .replace("</label>", "</summary>")
+        .replace(
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
+        )
+        .replace(
+          'value="STUDIO UI"',
+          'value="THUMBNAIL TITLE"'
+        )
+        .replace('class="sc-input"', 'class="sc-input" data-thumbnail-title-input')
+        .replace('aria-label="STUDIO UI"', 'aria-label="Thumbnail title"')
+        .replace(
+          rail("scan-search", "end"),
+          '<button class="sc-rail sc-split-rail sc-thumbnail-header-saturation" type="button" data-thumbnail-header-saturation data-rail="end" aria-label="Toggle saturated secondary color" aria-pressed="false" data-saturation="mixed"></button>'
+        )
+    : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</summary>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
       data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head"
-        data-geometry="shared-split" data-vt-studio-control="true"
-        data-vt-studio-split="double" data-split="double" data-size="standard">
-        ${rail("layout-dashboard","start")}
-        ${header}
-        <button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox is-color-swap sc-thumbnail-x-checkbox" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off">
-          <svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg>
-        </button>
-      </summary>
+      ${header}
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
           <div class="sc-thumbnail-module-preview" role="img" aria-label="Thumbnail preview, 16 by 9">
@@ -273,9 +291,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               <div class="sc-thumbnail-tag-actions" data-thumbnail-tag-actions>
                 <div class="sc-thumbnail-tag-matrix-wrap" data-thumbnail-tag-matrix></div>
                 <button class="sc-control sc-button sc-thumbnail-apply-tags" type="button" data-thumbnail-apply-tags disabled>
-                  <span class="sc-split-label sc-face" data-vt-studio-button-face data-thumbnail-action-face data-text-format="two-line">
-                    <span class="sc-text-title">APPLY</span><span class="sc-text-subtitle">TAGS</span>
-                  </span>
+                  <span class="sc-split-label sc-face" data-vt-studio-button-face data-thumbnail-apply-label>APPLY TAGS</span>
                 </button>
               </div>
             </section>
@@ -315,6 +331,7 @@ const designs = [
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioTopSplitTextAreaModule", "Top split module · text area body", (split, id) => StudioTopSplitTextAreaModule(split, id), "TEXT AREA BODY · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
@@ -440,20 +457,19 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
-  const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
-  const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
+    const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
   if (thumbnailTitleInput) {
     event.stopPropagation();
     return;
   }
-  if (thumbnailCheckbox) {
+  const thumbnailSaturation = event.target.closest("[data-thumbnail-header-saturation]");
+  if (thumbnailSaturation) {
     event.preventDefault();
     event.stopPropagation();
-    const checked = thumbnailCheckbox.getAttribute("aria-checked") !== "true";
-    thumbnailCheckbox.classList.toggle("is-on", checked);
-    thumbnailCheckbox.setAttribute("aria-checked", String(checked));
-    thumbnailCheckbox.dataset.state = checked ? "on" : "off";
-    thumbnailCheckbox.setAttribute("aria-label", checked ? "Deselect thumbnail" : "Select thumbnail");
+    const saturated = thumbnailSaturation.getAttribute("aria-pressed") !== "true";
+    thumbnailSaturation.setAttribute("aria-pressed", String(saturated));
+    thumbnailSaturation.dataset.saturation = saturated ? "saturated" : "mixed";
+    thumbnailSaturation.classList.toggle("is-saturated", saturated);
     return;
   }
   const thumbnailSegment = event.target.closest("[data-segment-option]");
