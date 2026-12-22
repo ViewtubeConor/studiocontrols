@@ -76,10 +76,11 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
 
-test("slider center uses shared default and focus field fills", () => {
-  assert.ok(css.includes("background:var(--sc-field-rest)"));
-  assert.ok(css.includes(".sc-slider-control:focus-within .sc-slider-track"));
-  assert.ok(css.includes("background:var(--sc-field-focus)"));
+test("slider center stays at the global 100-percent primary fill", () => {
+  const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.ok(trackRule.includes("background:var(--sc-primary)"));
+  assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
+  assert.ok(css.includes("var(--sc-primary) var(--sc-slider-pct) 100%"));
 });
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
