@@ -12,28 +12,30 @@ const rule = (selector) => {
   return css.slice(open + 1, close);
 };
 
-test("collapsing modules animate their content track open and closed", () => {
+test("collapsing modules use the StudioMultiSectionModule 220ms ease panel track", () => {
+  assert.ok(css.includes("--sc-disclosure-duration:220ms"));
   const base = rule(".sc-collapsing {");
-  assert.match(base, /display:\s*grid/);
-  assert.match(base, /grid-template-rows:\s*var\(--sc-height\)\s+0fr/);
-  assert.match(base, /transition:[^;]*grid-template-rows/);
+  assert.ok(base.includes("display:grid"));
+  assert.ok(base.includes("grid-template-rows:var(--sc-height) 0fr"));
+  assert.ok(base.includes("transition:grid-template-rows var(--sc-disclosure-duration) ease"));
   const open = rule(".sc-collapsing[open] {");
-  assert.match(open, /grid-template-rows:\s*var\(--sc-height\)\s+1fr/);
+  assert.ok(open.includes("grid-template-rows:var(--sc-height) 1fr"));
 });
 
-test("collapsing body stays renderable while closed so its closing transition can run", () => {
+test("collapsing body remains in the grid and hides only after the closing transition", () => {
   const body = rule(".sc-collapsing > .sc-module-body {");
-  assert.match(body, /display:\s*block/);
-  assert.match(body, /min-height:\s*0/);
-  assert.match(body, /overflow:\s*hidden/);
-  assert.match(body, /opacity:/);
-  assert.match(body, /transform:/);
-  assert.match(body, /transition:/);
+  for (const expected of ["display:block", "min-height:0", "overflow:hidden", "visibility:hidden", "pointer-events:none", "transition:visibility 0s var(--sc-disclosure-duration)"]) {
+    assert.ok(body.includes(expected), "closed module body includes " + expected);
+  }
+  const open = rule(".sc-collapsing[open] > .sc-module-body {");
+  for (const expected of ["visibility:visible", "pointer-events:auto", "transition:visibility 0s"]) {
+    assert.ok(open.includes(expected), "open module body includes " + expected);
+  }
 });
 
 test("reduced-motion preference disables collapsing module transitions", () => {
   const reduced = css.slice(css.indexOf("@media(prefers-reduced-motion:reduce)"));
   assert.notEqual(reduced.length, 0, "missing reduced-motion media query");
-  assert.match(reduced, /transition:\s*none\s*!important/);
-  assert.match(reduced, /animation:\s*none\s*!important/);
+  assert.ok(reduced.includes("transition:none!important"));
+  assert.ok(reduced.includes("animation:none!important"));
 });

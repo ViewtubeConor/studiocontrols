@@ -18,7 +18,7 @@ test("every collapsing split-module specimen contains the ViewTube-style inner s
   assert.match(renderer, /innerRail\("layout-dashboard", "end"\)/);
   assert.match(renderer, /sc-inner-section-title/);
   assert.match(renderer, /sc-inner-section-body/);
-  assert.match(renderer, /STUDIO UI/);
+  assert.match(renderer, /sc-module-body-title/);
 });
 
 test("inner sections use the shared tier geometry and ViewTube intermodule rail treatment", () => {
@@ -50,4 +50,40 @@ test("inner sections bleed to the collapsing module's inner edges without nestin
   assert.match(app, /MODULE CONTENT/);
   assert.match(app, /INNER SECTION CONTENT/);
   assert.match(css, /\.sc-inner-section:not\(\[open\]\)\s*\{[^}]*margin-bottom:calc\(-1 \* \(var\(--sc-module-body-inset\) \+ 4px\)\)/s);
+});
+
+test("inner sections import the StudioMultiSectionModule 220ms ease disclosure animation", () => {
+  assert.ok(css.includes("--sc-disclosure-duration:220ms"));
+  assert.ok(css.includes(".sc-collapsing,"));
+  assert.ok(css.includes(".sc-collapsing > .sc-module-body,"));
+
+  const shellSelector = '.sc-inner-section[data-vt-studio-inner-section="true"] {';
+  const shellStart = css.indexOf(shellSelector);
+  assert.notEqual(shellStart, -1, "inner section motion shell rule exists");
+  const shell = css.slice(shellStart, css.indexOf("}", shellStart));
+  for (const expected of ["display:grid", "grid-template-rows:var(--sc-height) 0fr", "transition:grid-template-rows var(--sc-disclosure-duration) ease"]) {
+    assert.ok(shell.includes(expected), "inner section shell includes " + expected);
+  }
+
+  const openSelector = '.sc-inner-section[data-vt-studio-inner-section="true"][open] {';
+  const openStart = css.indexOf(openSelector);
+  assert.notEqual(openStart, -1, "inner section open-state rule exists");
+  assert.ok(css.slice(openStart, css.indexOf("}", openStart)).includes("grid-template-rows:var(--sc-height) 1fr"));
+
+  const bodySelector = '.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {';
+  const bodyStart = css.indexOf(bodySelector);
+  assert.notEqual(bodyStart, -1, "inner section body motion rule exists");
+  const body = css.slice(bodyStart, css.indexOf("}", bodyStart));
+  for (const expected of ["display:block", "min-height:0", "overflow:hidden", "visibility:hidden", "pointer-events:none", "transition:visibility 0s var(--sc-disclosure-duration)", "padding:0 12px"]) {
+    assert.ok(body.includes(expected), "inner section closed state includes " + expected);
+  }
+  assert.equal(css.includes(".sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }"), false);
+
+  const openBodySelector = '.sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body {';
+  const openBodyStart = css.indexOf(openBodySelector);
+  assert.notEqual(openBodyStart, -1, "inner section open body motion rule exists");
+  const openBody = css.slice(openBodyStart, css.indexOf("}", openBodyStart));
+  for (const expected of ["visibility:visible", "pointer-events:auto", "transition:visibility 0s", "padding:12px"]) {
+    assert.ok(openBody.includes(expected), "inner section open state includes " + expected);
+  }
 });
