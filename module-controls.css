@@ -863,3 +863,7 @@
 
 /* Panel sections share the detail wrapper's single eight-pixel inset. */
 .sc-thumbnail-module-panel { padding:0; }
+
+.sc-thumbnail-asset-info { gap:8px; }
+.sc-thumbnail-asset-tags { gap:8px; }
+.sc-thumbnail-tag-actions { gap:8px; margin-top:0; }
