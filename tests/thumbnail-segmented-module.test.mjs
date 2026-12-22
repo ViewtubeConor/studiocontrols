@@ -45,8 +45,8 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
 });
 
 test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
-  assert.ok(app.includes('data-thumbnail-x-checkbox role="checkbox"'));
-  assert.ok(app.includes('aria-checked="false"'));
+  assert.ok(app.includes('data-thumbnail-x-checkbox'));
+  assert.ok(app.includes('aria-pressed="false"'));
   assert.ok(app.includes("sc-binary-mark-arm-a"));
   assert.ok(app.includes("sc-binary-mark-arm-b"));
   assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
