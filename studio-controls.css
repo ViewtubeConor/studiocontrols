@@ -2517,24 +2517,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 }
 
 
-/* Closable badge specimens — borderless perimeter, centered label, independent close action. */
-.sc-closable-badges { display:grid; gap:var(--sc-gap,12px); margin-block:16px 24px; }
-.sc-closable-badges .sc-family-heading { margin:0; }
-.sc-closable-badge-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:var(--sc-gap,12px); }
-.sc-closable-badge-stage { min-width:0; display:flex; align-items:center; justify-content:center; min-height:calc(var(--sc-height)*1.65); padding:12px; background:var(--sc-surface,var(--sc-panel)); }
-.sc-closable-badge { display:grid; grid-template-columns:minmax(0,1fr) var(--sc-height); align-items:stretch; min-width:0; max-width:100%; min-height:var(--sc-height); color:var(--sc-text); background:var(--sc-surface,var(--sc-panel)); border:0; border-radius:var(--sc-radius); overflow:hidden; }
-.sc-closable-badge__label { display:flex; align-items:center; justify-content:center; min-width:0; padding-inline:calc(var(--sc-height)*.28); text-align:center; font:inherit; font-size:var(--sc-label-size,12px); line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.sc-closable-badge__close { display:grid; place-items:center; width:var(--sc-height); min-width:var(--sc-height); height:100%; padding:0; border:0; border-radius:0; color:inherit; background:transparent; cursor:pointer; }
-.sc-closable-badge__close:hover { background:color-mix(in srgb,var(--sc-secondary) 16%,transparent); }
-.sc-closable-badge__close:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus)*-1); }
-.sc-closable-badge__close svg { width:calc(var(--sc-height)*.38); height:calc(var(--sc-height)*.38); display:block; }
-.sc-closable-badge[data-layout="split-left"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
-.sc-closable-badge[data-layout="split-left"] .sc-closable-badge__lead { display:grid; place-items:center; width:var(--sc-height); background:var(--sc-primary); color:var(--sc-on-primary); }
-.sc-closable-badge[data-layout="split-right"] { grid-template-columns:minmax(0,1fr) var(--sc-height); }
-.sc-closable-badge[data-layout="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
-.sc-closable-badge[data-layout="double"] .sc-closable-badge__lead { display:grid; place-items:center; background:var(--sc-primary); color:var(--sc-on-primary); }
-.sc-closable-badge[hidden] { display:none !important; }
-@media (max-width:520px) { .sc-closable-badge-grid { grid-template-columns:1fr; } }
+
 
 
 /* Non-split segmented controls: black labels/icons, with secondary selected faces.
