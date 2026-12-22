@@ -177,19 +177,19 @@ test("segmented rows use the inner rail face height and preserve square split ic
 
 test("five-row segmented geometry stays consistent with every global size tier", () => {
   const tiers = [
-    ["micro", 12, 1],
-    ["mini", 20, 1.5],
-    ["compact", 28, 2],
-    ["standard", 44, 3],
-    ["supreme", 60, 3]
+    ["micro", 12, 1, 10, 11, 56],
+    ["mini", 20, 1.5, 17, 18.5, 94],
+    ["compact", 28, 2, 24, 26, 132],
+    ["standard", 44, 3, 38, 41, 208],
+    ["supreme", 60, 3, 54, 57, 288]
   ];
-  for (const [tier, outer, stroke] of tiers) {
+  for (const [tier, outer, stroke, expectedFace, expectedFollowingRow, expectedFiveRowGroup] of tiers) {
     const face = outer - 2 * stroke;
     const followingRow = face + stroke;
-    const fiveRowGroup = 5 * face + 4 * stroke + 2 * stroke;
-    assert.equal(face, outer - 2 * stroke, \`\${tier} face height\`);
-    assert.equal(followingRow - stroke, face, \`\${tier} subsequent row content height\`);
-    assert.equal(fiveRowGroup, 5 * face + 6 * stroke, \`\${tier} five-row group height\`);
+    const fiveRowGroup = 5 * face + 6 * stroke;
+    assert.equal(face, expectedFace, `${tier} face height`);
+    assert.equal(followingRow, expectedFollowingRow, `${tier} subsequent row total height`);
+    assert.equal(fiveRowGroup, expectedFiveRowGroup, `${tier} five-row group height`);
   }
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\) - \(var\(--sc-stroke\) \* 2\)\)/);
   assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
