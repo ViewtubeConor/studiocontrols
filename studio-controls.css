@@ -2012,3 +2012,31 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media(prefers-reduced-motion:reduce) {
   .sc-segmented-row > .sc-segment-option { transition:none; }
 }
+
+/* Natural-width content is shared by the hidden measuring strip and visible rows. */
+.sc-segment-option {
+  display:flex;
+  align-items:stretch;
+  box-sizing:border-box;
+  width:max-content;
+  min-width:max-content;
+  height:var(--sc-height);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  box-shadow:none;
+}
+.sc-segment-measure .sc-segment-option { flex:0 0 auto; border-right:var(--sc-stroke) solid var(--sc-border); }
+.sc-segment-measure .sc-segment-label { padding:0 .4em; }
