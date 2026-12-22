@@ -7,7 +7,9 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("text input focus mode preserves the canonical input typography at every size tier", async () => {
   const css = await read("../studio-controls.css");
   const tokens = await read("../tokens.css");
-  const inputFocus = css.match(/:root\[data-focus-mode\]\s+:is\(\.sc-input:focus,[\s\S]*?\)\s*\{([^}]*)\}/)?.[1] ?? "";
+  const focusStart = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
+  const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
+  const inputFocus = css.slice(focusStart, focusEnd);
 
   assert.match(inputFocus, /font-size:\s*var\(--sc-font-size\)\s*!important/);
   assert.match(inputFocus, /font-weight:\s*var\(--sc-weight\)\s*!important/);
@@ -18,7 +20,9 @@ test("text input focus mode preserves the canonical input typography at every si
 
 test("textarea typography remains independently owned and is not reused by focused text inputs", async () => {
   const css = await read("../studio-controls.css");
-  const inputFocus = css.match(/:root\[data-focus-mode\]\s+:is\(\.sc-input:focus,[\s\S]*?\)\s*\{([^}]*)\}/)?.[1] ?? "";
+  const focusStart = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
+  const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
+  const inputFocus = css.slice(focusStart, focusEnd);
 
   assert.doesNotMatch(inputFocus, /sc-textarea|textarea/);
   assert.match(css, /\.sc-textarea\s*\{[^}]*font-size:\s*var\(--sc-textarea-standard-font-size,\s*18px\)/s);
