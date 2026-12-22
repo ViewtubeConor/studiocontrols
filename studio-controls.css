@@ -2242,10 +2242,10 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary));
   font-family:var(--sc-font);
   font-size:var(--sc-font-size);
-  font-weight:1000;
-  line-height:1;
-  text-transform:uppercase;
-  letter-spacing:0;
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  text-transform:var(--sc-case);
+  letter-spacing:var(--sc-tracking);
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   outline:0 solid transparent;
   outline-offset:var(--sc-focus-offset);
@@ -2297,7 +2297,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   font-family:inherit;
   font-size:calc(var(--sc-font-size)*.72);
   font-weight:inherit;
-  line-height:.8;
+  line-height:inherit;
   letter-spacing:inherit;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
