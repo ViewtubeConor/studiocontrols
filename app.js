@@ -74,7 +74,7 @@ const LEGEND_MULTI_OPTIONS = [
   { value:"b",label:"SERIES B" },
   { value:"c",label:"SERIES C" }
 ];
-const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"]) => {
+const StudioLegendMultiDropdown = (id, initialSelected = ["a"]) => {
   const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
     const selected = initialSelected.includes(option.value);
     return `<div class="sc-option sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
@@ -86,7 +86,7 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"
   const firstLabel = selectedLabels[0] || "ANY";
   const extra = Math.max(0, selectedLabels.length - 1);
   return `
-    <div class="sc-dropdown sc-legend-multi" data-split="none" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="${size}" data-fixed-size="${size}" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
+    <div class="sc-dropdown sc-legend-multi" data-split="none" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="standard" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
       <div class="sc-legend-anchor">
         <span class="sc-legend-label">LEGEND</span>
         <button class="sc-control sc-dropdown-trigger sc-legend-trigger" type="button" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
@@ -101,29 +101,6 @@ const StudioLegendMultiDropdown = (id, size = "standard", initialSelected = ["a"
       </div>
     </div>`;
 };
-const renderLegendDropdownFamily = () => {
-  const section = document.createElement("div");
-  section.className = "sc-legend-family";
-  section.innerHTML = `
-    <div class="sc-legend-family-head"><h3>LEGEND MULTI-SELECT</h3><p>SHARED DROPDOWN FAMILY · MULTI-SELECTION</p></div>
-    <p class="sc-legend-intro">Independent checkbox selection, selected-count feedback, a scrollable options panel and Clear All.</p>
-    <div class="sc-legend-examples">
-      <div class="sc-legend-specimen sc-legend-specimen-standard">
-        <div class="sc-legend-specimen-label">STANDARD · 44PX</div>
-        ${StudioLegendMultiDropdown("legend-standard","standard",["a"])}
-      </div>
-      <div class="sc-legend-specimen sc-legend-specimen-compact">
-        <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-one","compact",["a","b"])}
-      </div>
-      <div class="sc-legend-specimen sc-legend-specimen-compact">
-        <div class="sc-legend-specimen-label">COMPACT · 28PX</div>
-        ${StudioLegendMultiDropdown("legend-compact-two","compact",["c"])}
-      </div>
-    </div>`;
-  return section;
-};
-
 const StudioTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("layers", "start") : "";
   const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
@@ -211,11 +188,13 @@ function render() {
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
-  const legendFamily = renderLegendDropdownFamily();
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
-  if (dropdownExamples) dropdownExamples.after(legendFamily);
-  else if (dropdownFamily) dropdownFamily.append(legendFamily);
-  else host.append(legendFamily);
+  if (dropdownExamples) {
+    const legendStage = document.createElement("div");
+    legendStage.className = "sc-stage";
+    legendStage.innerHTML = StudioLegendMultiDropdown("legend-standard");
+    dropdownExamples.append(legendStage);
+  }
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
