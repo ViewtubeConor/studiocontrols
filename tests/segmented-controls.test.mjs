@@ -113,13 +113,14 @@ test("segmented labels use true global vertical centering without positional nud
   assert.doesNotMatch(css, /\.sc-segment-label[^}]*transform:translateY/);
 });
 
-test("split icon sections are square at every global size tier and use the shared split icon scale", () => {
+test("split icon sections use the divider-inclusive global rail track and shared icon scale", () => {
   const iconSection = css.match(/\.sc-segment-icon-section\s*\{([^}]+)\}/);
   assert.ok(iconSection, "split icon section rule exists");
-  assert.match(iconSection[1], /width:var\(--sc-rail-size\)/);
-  assert.match(iconSection[1], /height:var\(--sc-rail-size\)/);
-  assert.match(iconSection[1], /flex:0 0 var\(--sc-rail-size\)/);
-  assert.doesNotMatch(iconSection[1], /--sc-split-rail-track/);
+  assert.match(iconSection[1], /width:var\(--sc-split-rail-track\)/);
+  assert.match(iconSection[1], /height:100%/);
+  assert.match(iconSection[1], /flex:0 0 var\(--sc-split-rail-track\)/);
+  assert.match(iconSection[1], /aspect-ratio:1 \/ 1/);
+  assert.doesNotMatch(iconSection[1], /--sc-rail-size/);
   const icon = css.match(/\.sc-segment-icon\s*\{([^}]+)\}/);
   assert.ok(icon, "split icon rule exists");
   assert.match(icon[1], /width:min\(var\(--sc-font-size\),90%\)/);
