@@ -238,6 +238,8 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
     </button>`).join("");
   const header = headerVariant === "text-input"
     ? inputField(`${id}-header`, "simple", "double")
+        .replace("<label class=", "<summary class=")
+        .replace("</label>", "</summary>")
         .replace(
           'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
           'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
@@ -246,6 +248,8 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
           'value="STUDIO UI"',
           'value="THUMBNAIL TITLE"'
         )
+        .replace('class="sc-input"', 'class="sc-input" data-thumbnail-title-input')
+        .replace('aria-label="STUDIO UI"', 'aria-label="Thumbnail title"')
         .replace(
           rail("scan-search", "end"),
           '<button class="sc-rail sc-split-rail sc-thumbnail-header-saturation" type="button" data-thumbnail-header-saturation data-rail="end" aria-label="Toggle saturated secondary color" aria-pressed="false" data-saturation="mixed"></button>'
