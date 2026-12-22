@@ -70,7 +70,7 @@ test("the icon-only group uses inner tier height, divider-inclusive square cells
   const iconOption = css.match(/\.sc-segmented-icon-group \.sc-segmented-row > \.sc-segment-icon-option\s*\{([^}]+)\}/);
   assert.ok(iconOption, "icon-only option rule exists");
   assert.match(iconOption[1], /width:var\(--sc-split-rail-track\)/);
-  assert.match(iconOption[1], /height:var\(--sc-rail-size\)/);
+  assert.match(iconOption[1], /height:var\(--sc-height\)/);
   assert.match(iconOption[1], /flex:0 0 var\(--sc-split-rail-track\)/);
   const glyph = css.match(/\.sc-segment-icon-only-glyph\s*\{([^}]+)\}/);
   assert.ok(glyph, "icon-only glyph wrapper exists");
@@ -133,7 +133,7 @@ test("split icon sections use the divider-inclusive global rail track and shared
   assert.match(iconSection[1], /width:var\(--sc-split-rail-track\)/);
   assert.match(iconSection[1], /height:100%/);
   assert.match(iconSection[1], /flex:0 0 var\(--sc-split-rail-track\)/);
-  assert.match(iconSection[1], /aspect-ratio:1 \/ 1/);
+  assert.match(iconSection[1], /aspect-ratio:auto/);
   assert.doesNotMatch(iconSection[1], /--sc-rail-size/);
   const icon = css.match(/\.sc-segment-icon\s*\{([^}]+)\}/);
   assert.ok(icon, "split icon rule exists");
