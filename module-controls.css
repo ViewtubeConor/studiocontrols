@@ -522,38 +522,48 @@
   background:var(--vt-spectrum-tag-color);
   color:#000;
 }
+/* Thumbnail NOTES uses the same full-bleed writing surface as
+   13 / Top split module · text area body design. */
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  width:100%;
-  min-height:calc(var(--sc-height) * 2 + 16px);
-  padding:8px;
-}
-.sc-thumbnail-notes.sc-textarea {
   display:block;
   box-sizing:border-box;
   width:100%;
-  max-width:560px;
   min-width:0;
-  min-height:calc(var(--sc-height)*2);
   margin:0;
-  padding:8px;
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
-  background:var(--sc-field-rest);
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:14px;
-  font-weight:700;
-  line-height:1.35;
-  resize:vertical;
+  padding:0;
 }
-.sc-thumbnail-notes.sc-textarea:focus-visible {
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:var(--sc-textarea-min-height);
+  height:var(--sc-textarea-min-height);
+  margin:0;
+  padding:12px 10px;
+  border:0;
+  border-radius:0;
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+  background:var(--sc-field-rest);
+  color:var(--sc-primary);
+  caret-color:var(--sc-primary);
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea::placeholder {
+  color:var(--sc-primary);
+  opacity:1;
+}
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea:focus,
+.sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:0;
   background:var(--sc-field-focus);
+  color:#000;
+  -webkit-text-fill-color:#000;
+  -webkit-text-stroke-color:#000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+  transition:color var(--sc-focus-fade) ease-out,background-color var(--sc-focus-fade) ease-out;
 }
 @media(max-width:520px) {
   .sc-thumbnail-module-content { grid-template-columns:minmax(0,1fr); }
