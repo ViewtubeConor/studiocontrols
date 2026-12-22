@@ -218,6 +218,19 @@ const thumbnailTagMarkup = () => THUMBNAIL_ASSET_TAGS.map((label,index) => `
   <button class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
     aria-pressed="${index===0}" style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
 
+const thumbnailInfoBadgeMarkup = () => [
+  { icon:"info", label:"ASSET · THUMBNAIL_FINAL.PNG" },
+  { icon:"database", label:"TYPE · IMAGE / PNG" },
+  { icon:"chart", label:"DIMENSIONS · 1280 × 720" },
+  { icon:"layers", label:"FILE SIZE · 2.4 MB" },
+  { icon:"calendar", label:"UPDATED · DEC 22, 2026" },
+].map((item,index) => `
+  <span class="vt-studio-split-left-spectrum-tag" data-thumbnail-info-badge
+    style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">
+    <span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">${icon(item.icon)}</span>
+    <span class="vt-studio-split-left-spectrum-tag__text">${item.label}</span>
+  </span>`).join("");
+
 const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
   const options = [
     { value:"info", label:"INFO" },
@@ -268,11 +281,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
           <div class="sc-thumbnail-module-detail" data-thumbnail-detail>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="info">
               <div class="sc-thumbnail-asset-info" data-thumbnail-asset-info>
-                <div><span>ASSET</span><strong>THUMBNAIL_FINAL.PNG</strong></div>
-                <div><span>TYPE</span><strong>IMAGE / PNG</strong></div>
-                <div><span>DIMENSIONS</span><strong>1280 × 720</strong></div>
-                <div><span>FILE SIZE</span><strong>2.4 MB</strong></div>
-                <div><span>UPDATED</span><strong>DEC 22, 2026</strong></div>
+                ${thumbnailInfoBadgeMarkup()}
               </div>
             </section>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="tags" hidden>
