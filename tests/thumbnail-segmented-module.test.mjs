@@ -84,11 +84,13 @@ test("thumbnail notes use the canonical Studio text area and tags use spectrum t
 });
 
 test("thumbnail segmented row bottom divider meets every vertical option divider", () => {
-  const moduleRule = css.match(/\.sc-thumbnail-module-segments\s*\{([^}]+)\}/);
+  const moduleRules = [...css.matchAll(/\.sc-thumbnail-module-segments\s*\{([^}]+)\}/g)];
+  const moduleRule = moduleRules.at(-1);
   assert.ok(moduleRule, "thumbnail segmented group has a dedicated rule");
   assert.match(moduleRule[1], /border:\s*0/);
   assert.match(moduleRule[1], /height:\s*auto/);
-  const rowRule = css.match(/\.sc-thumbnail-module-segments\s+\.sc-segmented-row\s*\{([^}]+)\}/);
+  const rowRules = [...css.matchAll(/\.sc-thumbnail-module-segments\s+\.sc-segmented-row\s*\{([^}]+)\}/g)];
+  const rowRule = rowRules.at(-1);
   assert.ok(rowRule, "thumbnail segmented row has a dedicated rule");
   assert.match(rowRule[1], /height:\s*var\(--sc-rail-size\)/);
   assert.match(rowRule[1], /border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
