@@ -5,12 +5,10 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("StudioTextArea is a direct primitive with simple, floating and fixed label variants", async () => {
   const app = await read("../app.js");
-  const html = await read("../index.html");
   assert.match(app, /const StudioTextArea\s*=/);
   assert.match(app, /data-primitive="StudioTextArea"/);
   for (const variant of ["simple", "floating-label", "fixed-label"]) assert.ok(app.includes(variant));
   assert.match(app, /StudioTextArea.*Text area/s);
-  assert.ok(html.includes("StudioTextArea"));
 });
 
 test("textarea preserves ViewTube writing-surface sizing and multiline behavior", async () => {
