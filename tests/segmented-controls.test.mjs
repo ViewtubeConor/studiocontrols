@@ -33,7 +33,8 @@ test("segmented groups inherit global size tokens and canonical split-left rail 
   assert.match(css, /\.sc-segmented-group\[data-split="none"\][^{]*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
   assert.match(css, /\.sc-segmented-group\[data-split="left"\][^{]*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)\s+repeat\(3,minmax\(0,1fr\)\)/s);
   assert.match(css, /\.sc-segmented-group\s*\{[^}]*height:\s*var\(--sc-height\)/s);
-  assert.match(css, /\.sc-segmented-group\s*>\s*\.sc-rail/);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail/);
+  assert.match(app, /class="sc-rail sc-split-rail sc-segment-all"/);
   assert.match(css, /\.sc-segment-option\s*\{[^}]*background:\s*var\(--sc-primary\)/s);
 });
 
