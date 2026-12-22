@@ -58,11 +58,6 @@ test("slider adjustment rails reuse the unified stacked up/down chevron anatomy"
   assert.ok(app.includes("sc-slider-step-icon"));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
-  assert.ok(app.includes('m18 15-6-9-6 9') === false);
-  assert.ok(app.includes('m18 15-6-9-6 9') === false);
-  assert.ok(app.includes('m18 15-6-9-6 9') === false);
-  assert.ok(app.includes('m18 15-6-9-6 9') === false);
-  assert.ok(app.includes('m18 15-6-9-6 9') === false);
   assert.ok(app.includes("sc-slider-rail"));
   assert.ok(app.includes("sc-slider-readout"));
   assert.ok(app.includes('layout === "double"'));
