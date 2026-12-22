@@ -25,12 +25,16 @@ test("inner sections use the shared tier geometry and ViewTube intermodule rail 
   const section = css.match(/\.sc-inner-section\s*\{([^}]+)\}/);
   assert.ok(section, "inner section shell rule exists");
   assert.match(section[1], /width:calc\(100% \+ var\(--sc-module-body-inset\) \+ var\(--sc-module-body-inset\)\)/);
+  assert.match(section[1], /margin-inline:calc\(0px - var\(--sc-module-body-inset\)\)/);
+  assert.match(section[1], /border:0/);
+  assert.doesNotMatch(section[1], /border-(left|right)/);
   assert.match(section[1], /display:flex/);
   const head = css.match(/\.sc-inner-section-head\s*\{([^}]+)\}/);
   assert.ok(head, "inner section header rule exists");
   assert.match(head[1], /height:var\(--sc-height\)/);
   assert.match(head[1], /border-top:var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(head[1], /border-bottom:var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.doesNotMatch(head[1], /border-(left|right)/, "header shares the containing module's vertical edges");
   const rail = css.match(/\.sc-inner-section-rail\s*\{([^}]+)\}/);
   assert.ok(rail, "inner section rail rule exists");
   assert.match(rail[1], /width:var\(--sc-inner-section-rail\)/);
