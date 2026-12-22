@@ -51,6 +51,17 @@ const StudioTextInput = (id) => `
 
 
 
+const StudioTextArea = (id) => {
+  const area = (variant) => {
+    const fieldId = `${id}-${variant}`;
+    const textarea = `<textarea id="${fieldId}" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="${variant === "simple" ? "TYPE HERE" : " "}" aria-label="STUDIO UI"></textarea>`;
+    if (variant === "floating-label") return `<div class="sc-textarea-field sc-floating-field vt-studio-floating-field is-textarea" data-vt-studio-field="floating-textarea" data-vt-studio-field-variant="floating-label" data-size="standard" data-vt-floating-variant="a">${textarea}<label class="vt-studio-floating-field-label sc-floating-label" for="${fieldId}">STUDIO UI</label></div>`;
+    if (variant === "fixed-label") return `<div class="sc-textarea-field sc-fixed-label-field vt-studio-fixed-label-field is-textarea" data-vt-studio-field="fixed-label-textarea" data-vt-studio-field-variant="fixed-label" data-size="standard">${textarea}<label class="vt-studio-fixed-field-label sc-fixed-label" for="${fieldId}">STUDIO UI</label></div>`;
+    return textarea;
+  };
+  return `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE · FLOATING LABEL · FIXED LABEL</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><span class="sc-control-label">SIMPLE</span>${area("simple")}</div><div class="sc-textarea-specimen"><span class="sc-control-label">FLOATING LABEL</span>${area("floating-label")}</div><div class="sc-textarea-specimen"><span class="sc-control-label">FIXED LABEL</span>${area("fixed-label")}</div></div></div>`;
+};
+
 const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
@@ -148,6 +159,7 @@ const StudioCollapsingTopSplitModule = (split) => {
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "SIMPLE · FLOATING LABEL · FIXED LABEL · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE · FLOATING LABEL · FIXED LABEL"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -202,7 +214,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
