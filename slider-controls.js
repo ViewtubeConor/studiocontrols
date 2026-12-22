@@ -65,13 +65,13 @@
     resetRail.dataset.size = "standard";
     const resetButton = document.createElement("button");
     resetButton.type = "button";
-    resetButton.className = "vt-studio-side-counter__reset sc-slider-reset-button";
+    resetButton.className = "vt-studio-side-counter__reset";
     resetButton.setAttribute("aria-label", "Reset " + label + " to its original setting");
     resetButton.title = "Reset " + label + " to its original setting";
     resetButton.setAttribute("data-vt-studio-counter-reset", "true");
     resetButton.dataset.size = "standard";
     resetButton.disabled = Boolean(disabled) || current === resetValue;
-    resetButton.innerHTML = '<span class="vt-studio-side-counter__reset-icon sc-slider-reset-icon" aria-hidden="true"><svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 0 1 15.36-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.36 6.36L3 16"/><path d="M3 21v-5h5"/></svg></span>';
+    resetButton.innerHTML = '<span class="vt-studio-side-counter__reset-icon" aria-hidden="true"><svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M3.51 9a9 9 0 0 1 14.88-3.36L20 7"/><path d="M20.49 15a9 9 0 0 1-14.88 3.36L4 17"/></svg></span>';
     const cancelResetAnimation = () => {
       if (resetTimer !== null) window.clearTimeout(resetTimer);
       resetTimer = null;
