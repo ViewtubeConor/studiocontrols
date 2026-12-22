@@ -46,7 +46,7 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
 
 test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
   assert.ok(app.includes('data-thumbnail-x-checkbox'));
-  assert.ok(app.includes('aria-pressed="false"'));
+  assert.ok(app.includes('role="checkbox" aria-checked="false"'));
   assert.ok(app.includes("sc-binary-mark-arm-a"));
   assert.ok(app.includes("sc-binary-mark-arm-b"));
   assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
@@ -58,7 +58,7 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
 
 
 test("thumbnail X checkbox is a real button that cannot trigger the details summary", () => {
-  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*aria-pressed="false"/);
+  assert.match(app, /<button[^>]*data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
   assert.match(app, /type="button" data-vt-studio-split-rail[^>]*data-thumbnail-x-checkbox/);
   assert.match(app, /stopPropagation\(\)/);
 });
@@ -134,7 +134,7 @@ test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter t
   assert.match(app, /data-thumbnail-tag-actions/);
   assert.match(app, /data-thumbnail-tag-matrix/);
   assert.match(app, /data-thumbnail-apply-tags/);
-  assert.match(app, /<span>APPLY<\/span><span>TAGS<\/span>/);
+  assert.match(app, /<span class="sc-text-title">APPLY<\/span><span class="sc-text-subtitle">TAGS<\/span>/);
   assert.match(css, /\.sc-thumbnail-tag-matrix-wrap\s*\{[^}]*flex:\s*3 1 0/s);
   assert.match(css, /\.sc-thumbnail-apply-tags\s*\{[^}]*flex:\s*1 1 0/s);
 });
@@ -183,4 +183,52 @@ test("thumbnail segmented separator is single and NOTES field keeps its right ed
   assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
+});
+
+
+test("thumbnail APPLY and REMOVE use the shared global two-line Studio button face and type scale", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(app, /class="sc-split-label sc-face"[^>]*data-thumbnail-action-face[^>]*data-text-format="two-line"/);
+  assert.match(app, /<span class="sc-text-title">APPLY<\/span><span class="sc-text-subtitle">TAGS<\/span>/);
+  assert.match(dropdowns, /title\.textContent = removeMode \? "REMOVE" : "APPLY"/);
+  assert.match(dropdowns, /subtitle\.textContent = "TAGS"/);
+  assert.match(css, /\.sc-thumbnail-apply-tags \.sc-split-label\s*\{[^}]*display:flex/s);
+  assert.doesNotMatch(css, /\.sc-thumbnail-apply-tags\s*\{[^}]*font-size:/s);
+  assert.match(coreCss, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?\{[^}]*flex-direction:column/s);
+  assert.match(coreCss, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.72\)/s);
+  assert.match(coreCss, /\.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
+});
+
+test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel inset on both sides", () => {
+  const detailRule = css.match(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/);
+  const panelRule = css.match(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/);
+  assert.ok(detailRule);
+  assert.ok(panelRule);
+  assert.match(detailRule[1], /box-sizing:border-box/);
+  assert.match(panelRule[1], /box-sizing:border-box/);
+  assert.match(panelRule[1], /width:100%/);
+  assert.match(panelRule[1], /padding:8px/);
+});
+
+
+test("thumbnail tags are unselected by default and remain unselected when applied", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(app, /aria-pressed="false" style="--vt-spectrum-tag-color:/);
+  assert.doesNotMatch(app, /aria-pressed="\$\{index===0\}"/);
+  assert.match(dropdowns, /selected:\s*false/);
+  assert.match(dropdowns, /tag\.setAttribute\("aria-pressed",\s*"false"\)/);
+  assert.match(dropdowns, /tag\.classList\.remove\("is-selected"\)/);
+});
+
+test("thumbnail header X control exposes checkbox state and uses the square split rail", () => {
+  assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
+  assert.match(app, /getAttribute\("aria-checked"\)\s*!==\s*"true"/);
+  assert.match(app, /setAttribute\("aria-checked",\s*String\(checked\)\)/);
+  assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+});
+
+test("thumbnail tag grid distributes tags in equal columns with consistent gaps and insets", () => {
+  assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:grid[^}]*grid-template-columns:repeat\(auto-fit,minmax\(min\(100%,108px\),1fr\)\)[^}]*gap:8px/s);
+  assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%[^}]*justify-content:center/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\s*\{[^}]*padding:8px/s);
 });

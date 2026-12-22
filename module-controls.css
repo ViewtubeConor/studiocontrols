@@ -433,12 +433,14 @@
   z-index:3;
 }
 .sc-thumbnail-module-detail {
+  box-sizing:border-box;
   width:100%;
   min-width:0;
   border-top:var(--sc-stroke) solid var(--sc-border);
   background:#fff;
 }
 .sc-thumbnail-module-panel {
+  box-sizing:border-box;
   width:100%;
   min-width:0;
   padding:8px;
@@ -546,13 +548,13 @@
   line-height:1.05;
 }
 .sc-thumbnail-asset-tags {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:4px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));
+  align-items:stretch;
+  gap:8px;
 }
 /* Inherit Vault's canonical StudioSpectrumTag badge geometry and unselected color. */
-.sc-thumbnail-spectrum-tag { flex:0 0 auto; }
+.sc-thumbnail-spectrum-tag { width:100%; min-width:0; justify-content:center; }
 .sc-thumbnail-spectrum-tag.is-selected,
 .sc-thumbnail-spectrum-tag[aria-pressed="true"] {
   background:var(--vt-spectrum-tag-color);
@@ -788,26 +790,22 @@
   margin:0;
 }
 .sc-thumbnail-apply-tags {
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
   flex:1 1 0;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
+  align-items:stretch;
   box-sizing:border-box;
   min-width:0;
   min-height:var(--sc-height);
   height:auto;
-  padding:2px 4px;
-  font-size:calc(var(--sc-font-size) * .58);
-  line-height:.9;
-  white-space:normal;
+  padding:0;
 }
-.sc-thumbnail-apply-tags > span {
-  display:block;
-  max-width:100%;
-  overflow:hidden;
-  text-align:center;
+.sc-thumbnail-apply-tags .sc-split-label {
+  grid-column:1 / -1;
+  display:flex;
+  width:100%;
+  height:100%;
+  padding:0 4px;
 }
 .sc-thumbnail-apply-tags:disabled {
   cursor:not-allowed;
