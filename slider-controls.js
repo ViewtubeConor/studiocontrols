@@ -215,7 +215,7 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-slider-family";
   section.dataset.primitiveFamily = "sliders";
-  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. All variants inherit the global size and color system.</p>';
+  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. Double Split Reset adds a circular animated reset cell before the up/down rail. All variants inherit the global size and color system.</p>';
   const examples = section.querySelector("[data-slider-examples]");
   const specimens = [
     ["Slider Split Left", "left", { value: 42, min: 0, max: 99, step: 1 }],
