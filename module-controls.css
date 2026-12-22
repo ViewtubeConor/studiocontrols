@@ -524,3 +524,19 @@
 @media(max-width:520px) {
   .sc-thumbnail-asset-info { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* The thumbnail options rail uses one shared bottom edge: the option separators
+   terminate exactly at the horizontal divider instead of stopping above it. */
+.sc-thumbnail-module-segments {
+  height:auto;
+  min-height:0;
+  max-height:none;
+  border:0;
+}
+.sc-thumbnail-module-segments .sc-segmented-row {
+  box-sizing:border-box;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+}
