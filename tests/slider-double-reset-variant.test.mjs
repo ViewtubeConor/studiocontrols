@@ -24,8 +24,12 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
 
 test("double-split reset control is a circular animated reset action with accessible state", () => {
   assert.match(app, /sc-slider-reset/);
+  assert.match(app, /data-vt-studio-counter-reset/);
+  assert.match(app, /const resetValue = current/);
+  assert.match(app, /Math\.acos\(1 - 2 \* progress\)/);
+  assert.match(app, /M20 11a8\.1/);
   assert.match(app, /aria-label.*Reset/);
-  assert.match(app, /setValue\(min, true\)/);
+  assert.match(app, /setValue\(resetValue, true, true\)/);
   assert.match(css, /\.sc-slider-reset-icon[\s\S]*?animation/);
   assert.match(css, /@keyframes sc-slider-reset-spin/);
   assert.match(css, /prefers-reduced-motion/);
