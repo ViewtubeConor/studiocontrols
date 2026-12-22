@@ -67,10 +67,23 @@ test("slider adjustment rails reuse the unified stacked up/down chevron anatomy"
 
 test("slider center copies the library middle track, handle, fill, focus and readout states", () => {
   for (const token of ["--sc-slider-track-height", "--sc-slider-thumb-width", "--sc-slider-thumb-height", "--sc-slider-progress"]) assert.ok(css.includes(token), "missing " + token);
+  assert.ok(css.includes("max(6px, calc(var(--sc-height) * .428571))"));
+  assert.ok(css.includes("max(7px, calc(var(--sc-height) * .44))"));
+  assert.ok(css.includes("max(12px, calc(var(--sc-height) * .78))"));
   assert.ok(css.includes("color-mix(in srgb, white 50%, var(--sc-secondary) 50%)"));
-  assert.ok(css.includes("background:var(--sc-field-rest)"));
-  assert.ok(css.includes("background:var(--sc-field-focus)"));
+  assert.ok(css.includes("background:var(--sc-primary)"));
   assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
-  assert.ok(css.includes("color-mix(in srgb, #fff 50%, var(--sc-secondary))"));
+  assert.ok(css.includes("var(--sc-focus-text-color)"));
+  assert.ok(css.includes("var(--sc-number-default-white-mix, 50%)"));
   assert.ok(css.includes("color:#000"));
+});
+
+test("slider step buttons reuse the canonical word-toggle up/down rail and action styling", () => {
+  assert.ok(app.includes('className = "sc-word-rail sc-split-rail"'));
+  assert.ok(app.includes('button.className = "sc-side-action"'));
+  assert.ok(app.includes("m18 15-6-6-6 6"));
+  assert.ok(app.includes("m6 9 6 6 6-6"));
+  assert.ok(css.includes(".sc-word-rail {"));
+  assert.ok(css.includes(".sc-side-action svg {"));
+  assert.ok(css.includes(".sc-side-action[data-press-holding=\"true\"] svg"));
 });
