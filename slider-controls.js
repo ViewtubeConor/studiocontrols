@@ -29,7 +29,7 @@
     root.className = "sc-slider-control";
     root.dataset.layout = layout;
     root.dataset.vtStudioSplit = layout;
-    root.dataset.vtStudioSlider = layout === "double" ? "double-split" : layout;
+    root.dataset.vtStudioSlider = layout === "double" ? "double-split" : layout === "double-reset" ? "double-split-reset" : layout;
     root.dataset.vtStudioControl = "true";
     root.dataset.controlId = id;
     root.dataset.size = "standard";
@@ -56,6 +56,24 @@
     readout.className = "sc-slider-readout";
     readout.setAttribute("aria-live", "off");
     readout.setAttribute("aria-label", label + " current value");
+
+    const resetRail = document.createElement("span");
+    resetRail.className = "sc-slider-reset-rail";
+    resetRail.dataset.size = "standard";
+    const resetButton = document.createElement("button");
+    resetButton.type = "button";
+    resetButton.className = "sc-slider-reset-button";
+    resetButton.setAttribute("aria-label", "Reset " + label);
+    resetButton.title = "Reset " + label;
+    resetButton.disabled = Boolean(disabled) || current === min;
+    resetButton.innerHTML = '<span class="sc-slider-reset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 7v5h-5M4 17v-5h5M5.64 5.64A8 8 0 0 1 19 12M5 12a8 8 0 0 0 13.36 6.36"/></svg></span>';
+    resetButton.addEventListener("click", () => {
+      if (resetButton.disabled) return;
+      setValue(min, true);
+      resetButton.dataset.spin = "true";
+      window.setTimeout(() => { delete resetButton.dataset.spin; }, 620);
+    });
+    resetRail.append(resetButton);
 
     const focusStart = () => {
       if (focusTimer !== null) window.clearTimeout(focusTimer);
@@ -152,6 +170,7 @@
 
     if (layout === "left") root.append(makeRail("start"), track);
     else if (layout === "right") root.append(track, makeRail("end"));
+    else if (layout === "double-reset") root.append(resetRail, makeRail("start"), track, readout);
     else root.append(makeRail("start"), track, readout);
 
     function paint() {
@@ -167,6 +186,7 @@
       root.dataset.value = String(current);
       root.querySelectorAll('[data-action="decrement"]').forEach(button => { button.disabled = disabled || current <= min; });
       root.querySelectorAll('[data-action="increment"]').forEach(button => { button.disabled = disabled || current >= max; });
+      resetButton.disabled = disabled || current <= min;
     }
 
     range.addEventListener("input", () => setValue(range.value, true));
@@ -195,12 +215,13 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-slider-family";
   section.dataset.primitiveFamily = "sliders";
-  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. All variants inherit the global size and color system.</p>';
+  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">The canonical slider center and stacked up/down counter rails share the Studio split, focus and color contracts.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">Split Left and Split Right mirror the same two-button counter rail. Double Split pairs the left counter rail with the right-side value readout. Double Split Reset adds a circular animated reset cell before the up/down rail. All variants inherit the global size and color system.</p>';
   const examples = section.querySelector("[data-slider-examples]");
   const specimens = [
     ["Slider Split Left", "left", { value: 42, min: 0, max: 99, step: 1 }],
     ["Slider Split Right", "right", { value: 68, min: 0, max: 99, step: 1 }],
-    ["Slider Double Split", "double", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
+    ["Slider Double Split", "double", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
+    ["Slider Double Split Reset", "double-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
   ];
   specimens.forEach(([title, layout, config], index) => {
     const specimen = document.createElement("div");

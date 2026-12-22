@@ -2256,6 +2256,72 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:1; }
 .sc-slider-control[data-layout="double"] { grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height); }
 
+.sc-slider-control[data-layout="double-reset"] {
+  grid-template-columns:var(--sc-height) var(--sc-height) minmax(0,1fr) var(--sc-height);
+}
+.sc-slider-control[data-layout="double-reset"] > .sc-slider-reset-rail {
+  display:grid;
+  grid-column:1;
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:100%;
+  min-height:0;
+  border:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  background:var(--sc-secondary);
+}
+.sc-slider-control[data-layout="double-reset"] .sc-slider-reset-button {
+  display:grid;
+  place-items:center;
+  width:calc(var(--sc-height)*.62);
+  height:calc(var(--sc-height)*.62);
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:var(--sc-primary);
+  color:var(--sc-border);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sc-slider-reset-button:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-border);
+  outline-offset:calc(var(--sc-stroke)*-1);
+}
+.sc-slider-reset-button:disabled { opacity:.35; cursor:not-allowed; }
+.sc-slider-reset-icon {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+}
+.sc-slider-reset-icon svg {
+  display:block;
+  width:68%;
+  height:68%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sc-slider-reset-button[data-spin="true"] .sc-slider-reset-icon {
+  animation:sc-slider-reset-spin 560ms cubic-bezier(.2,.8,.2,1);
+}
+@keyframes sc-slider-reset-spin {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
+.sc-slider-control[data-layout="double-reset"] > .sc-word-rail[data-rail="start"] {
+  grid-column:2;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-slider-control[data-layout="double-reset"] > .sc-slider-track { grid-column:3; }
+.sc-slider-control[data-layout="double-reset"] > .sc-slider-readout { grid-column:4; }
+
 .sc-slider-control > .sc-word-rail {
   box-sizing:border-box;
   width:var(--sc-height);
@@ -2327,14 +2393,15 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   -webkit-appearance:none;
   display:block;
   box-sizing:border-box;
-  width:100%;
-  max-width:100%;
+  width:66.6667%;
+  max-width:66.6667%;
   min-width:0;
   height:var(--sc-slider-track-height);
-  margin:0;
+  margin-block:0;
+  margin-inline:auto;
   padding:0;
   border:0;
-  border-radius:999px;
+  border-radius:var(--sc-radius);
   outline:0;
   background:linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%);
   box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border);
@@ -2345,7 +2412,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   box-sizing:border-box;
   height:var(--sc-slider-track-height);
   border:0;
-  border-radius:999px;
+  border-radius:var(--sc-radius);
   background:transparent;
 }
 .sc-slider-range::-webkit-slider-thumb {
@@ -2364,7 +2431,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   box-sizing:border-box;
   height:var(--sc-slider-track-height);
   border:0;
-  border-radius:999px;
+  border-radius:var(--sc-radius);
   background:transparent;
 }
 .sc-slider-range::-moz-range-thumb {
@@ -2384,7 +2451,7 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   .sc-slider-specimen { grid-template-columns:1fr; gap:6px; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .sc-slider-control,.sc-slider-range::-webkit-slider-thumb,.sc-slider-range::-moz-range-thumb { transition:none!important; animation:none!important; }
+  .sc-slider-control,.sc-slider-range::-webkit-slider-thumb,.sc-slider-range::-moz-range-thumb,.sc-slider-reset-icon { transition:none!important; animation:none!important; }
 }
 
 
