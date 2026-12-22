@@ -111,7 +111,7 @@ test("the three spectrum dropdowns are mounted directly inside the StudioDropdow
 });
 
 test("the spectrum dropdown family adds only the three controls without intervening headings or captions", () => {
-  assert.match(js, /DESIGNS\.forEach\(\(design\) => \{[\s\S]*?const dropdown = createDropdown\(design, \{ collapsed: true \}\)/);
+  assert.match(js, /const dropdowns = DESIGNS\.map\(\(design\) => createDropdown\(design, \{ collapsed: true \}\)\)/);
   assert.match(js, /dropdowns\.forEach\(\(dropdown\) => dropdown\._refresh\(\)\)/);
   assert.doesNotMatch(js, /MULTI-SELECT · TAP A SELECTED TAG AGAIN/);
 });
