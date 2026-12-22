@@ -132,7 +132,7 @@ test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter t
   assert.match(app, /data-thumbnail-tag-actions/);
   assert.match(app, /data-thumbnail-tag-matrix/);
   assert.match(app, /data-thumbnail-apply-tags/);
-  assert.match(app, /APPLY\\s*<br\\s*\\/?\\s*>\\s*TAGS/i);
+  assert.match(app, /<span>APPLY<\\/span><span>TAGS<\\/span>/);
   assert.match(css, /\.sc-thumbnail-tag-matrix-wrap\s*\{[^}]*flex:\s*3 1 0/s);
   assert.match(css, /\.sc-thumbnail-apply-tags\s*\{[^}]*flex:\s*1 1 0/s);
 });
