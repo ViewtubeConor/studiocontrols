@@ -162,7 +162,7 @@ function renderSegmentedControls() {
   section.innerHTML = `
     <div class="sc-section-head">
       <h2>06 / Segmented button groups</h2>
-      <p>StudioSegmentedButton · StudioSegmentedMultiSelect</p>
+      <p>StudioSegmentedButton · StudioSegmentedMultiSelect · StudioSegmentedIconButtonGroup</p>
     </div>
     <div class="sc-family-versions">SINGLE SELECT · MULTI-SELECT · SPLIT LEFT · GLOBAL SIZE TIERS</div>
     <div class="sc-segmented-examples">
