@@ -1,7 +1,7 @@
 /**
  * Spectrum tag "add tags" dropdowns: designs 1 (Spectrum Rail), 3 (Tag Swatch Matrix)
  * and 4 (Spectrum Checklist). Built on the Legend multi-dropdown structure
- * (floating label, primary trigger, count badge, chevron, primary menu panel, checkbox rows)
+ * (floating label, white trigger, count badge, chevron, white menu panel, checkbox rows)
  * and the StudioSpectrumTag port in spectrum-tags.js. Requires spectrum-tags.js to load first.
  * Geometry follows the global size tier tokens; the tags keep their own 16 / 20px exception.
  */
@@ -16,6 +16,7 @@
   const colorOf = (label) => ST.getAlphabeticalSpectrumColor(label);
   const colorStyle = (label) => `--vt-spectrum-tag-color: ${colorOf(label)}`;
   const staticTag = (label, size = "20px") => ST.createStudioSpectrumTag({ label, size });
+  const squareMarkup = (label) => `<i class="sc-tagdd-sq" data-tagdd-sq="${label}" style="${colorStyle(label)}"></i>`;
   const clearButton = () => '<button type="button" class="sc-tagdd-clear" data-tagdd-clear>CLEAR ALL</button>';
 
   const DESIGNS = [
@@ -64,7 +65,7 @@
     root.innerHTML = `
       <span class="sc-tagdd-label">TAGS</span>
       <button type="button" class="sc-tagdd-trigger" aria-expanded="true" aria-label="${design.title}">
-        <span class="sc-tagdd-text" data-tagdd-text>ADD TAGS</span>
+        <span class="sc-tagdd-value" data-tagdd-value></span>
         <span class="sc-tagdd-count" data-tagdd-count hidden>0</span>
         <span class="sc-tagdd-chevron">${CHEVRON}</span>
       </button>
@@ -72,6 +73,35 @@
 
     const menu = root.querySelector("[data-tagdd-menu]");
     const trigger = root.querySelector(".sc-tagdd-trigger");
+
+    const value = root.querySelector("[data-tagdd-value]");
+    const count = root.querySelector("[data-tagdd-count]");
+
+    /* Trigger summary: first selected tag + one tint square per extra tag; if the first tag's text does not
+       fit, colour squares for every selected tag; if even those do not fit, the black count badge. */
+    const renderValue = () => {
+      if (!root.isConnected) return;
+      const labels = [...selected];
+      const inner = trigger.clientHeight;
+      const tagPx = inner >= 20 ? 20 : inner >= 16 ? 16 : 0;
+      const squarePx = tagPx || Math.max(4, Math.floor(inner * 0.8));
+      value.style.setProperty("--tagdd-sq", `${squarePx}px`);
+      count.hidden = true;
+      trigger.title = labels.join(", ");
+      trigger.setAttribute("aria-label", labels.length ? `${design.title}: ${labels.length} selected, ${labels.join(", ")}` : design.title);
+      if (!labels.length) { value.innerHTML = '<span class="sc-tagdd-placeholder">ADD TAGS</span>'; return; }
+      const fits = () => value.scrollWidth <= value.clientWidth + 0.5;
+      const squares = (list) => list.map(squareMarkup).join("");
+      if (tagPx) {
+        value.innerHTML = ST.createStudioSpectrumTag({ label: labels[0], size: `${tagPx}px` }) + squares(labels.slice(1));
+        if (fits()) return;
+      }
+      value.innerHTML = squares(labels);
+      if (fits()) return;
+      value.innerHTML = "";
+      count.hidden = false;
+      count.textContent = String(labels.length);
+    };
 
     const sync = () => {
       root.querySelectorAll("[data-tag-option]").forEach((el) => {
@@ -81,11 +111,7 @@
         else el.querySelectorAll(".vt-studio-spectrum-tag").forEach((tag) => tag.classList.toggle("is-selected", on));
         el.classList.toggle("is-on", on);
       });
-      const count = root.querySelector("[data-tagdd-count]");
-      count.hidden = selected.size === 0;
-      count.textContent = String(selected.size);
-      root.querySelector("[data-tagdd-text]").textContent =
-        selected.size === 0 ? "ADD TAGS" : selected.size === 1 ? [...selected][0] : `${selected.size} TAGS`;
+      renderValue();
       if (design.after) design.after(root, selected);
     };
 
@@ -103,6 +129,9 @@
       sync();
     });
     root._selected = selected;
+    root._refresh = renderValue;
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(renderValue).observe(trigger);
+    globalThis.document?.fonts?.ready?.then(renderValue);
     sync();
     return root;
   }
@@ -120,14 +149,18 @@
       <div class="sc-family-versions">MULTI-SELECT · TAP A SELECTED TAG AGAIN TO DESELECT · ALPHABETICAL = SPECTRUM ORDER</div>
       <div class="sc-tagdd-examples"></div>`;
     const list = section.querySelector(".sc-tagdd-examples");
+    const dropdowns = [];
     DESIGNS.forEach((design) => {
       const specimen = document.createElement("div");
       specimen.className = "sc-tagdd-specimen";
       specimen.innerHTML = `<div class="sc-tagdd-specimen-label">${design.title}</div>`;
-      specimen.append(createDropdown(design));
+      const dropdown = createDropdown(design);
+      specimen.append(dropdown);
       list.append(specimen);
+      dropdowns.push(dropdown);
     });
     host.append(section);
+    dropdowns.forEach((dropdown) => dropdown._refresh());
     return section;
   };
 
