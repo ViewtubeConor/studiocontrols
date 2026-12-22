@@ -1794,7 +1794,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   justify-content:flex-start;
   width:100%;
   height:auto;
-  min-height:0;
+  min-height:var(--sc-height);
   max-height:none;
   overflow:visible;
   background:var(--sc-primary);
@@ -1824,24 +1824,19 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-segmented-row {
   position:relative;
+  box-sizing:border-box;
   display:flex;
   align-items:stretch;
   width:100%;
   min-width:0;
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
 }
-/* Paint the shared divider over the row edge instead of spending row height on it. */
-.sc-segmented-row + .sc-segmented-row::before {
-  content:"";
-  position:absolute;
-  z-index:2;
-  top:0;
-  left:0;
-  right:0;
-  height:var(--sc-stroke);
-  background:var(--sc-border);
-  pointer-events:none;
+.sc-segmented-row + .sc-segmented-row {
+  box-sizing:border-box;
+  height:calc(var(--sc-rail-size) + var(--sc-stroke));
+  min-height:calc(var(--sc-rail-size) + var(--sc-stroke));
+  border-top:var(--sc-stroke) solid var(--sc-border);
 }
 .sc-segmented-row > .sc-segment-option {
   position:relative;
@@ -1993,8 +1988,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   width:var(--sc-split-rail-track);
   min-width:var(--sc-split-rail-track);
   max-width:var(--sc-split-rail-track);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
   padding:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-primary);
