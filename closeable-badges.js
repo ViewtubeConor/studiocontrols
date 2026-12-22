@@ -1,5 +1,5 @@
 /**
- * Closeable badges: one design in each of the five size tiers.
+ * Closeable badge: one specimen that inherits the currently selected global size tier.
  * Borderless primary pill, pale-primary label, secondary close circle with a primary X
  * (Library X2 ratios, all relative to the badge height). Clicking the circle swaps its
  * colors three times, then the badge fades out over 1s and is removed.
