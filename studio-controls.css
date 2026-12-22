@@ -1354,13 +1354,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 /* Legend Multi Dropdown — source-sized Standard 44px and Compact 28px specimens. */
-.sc-legend-multi { position:relative; width:100%; min-width:0; --sc-legend-label-height:20px; --sc-legend-label-font:14px; }
-.sc-legend-multi[data-size="compact"] {
-  --sc-height:var(--sc-compact-height); --sc-stroke:var(--sc-compact-stroke);
-  --sc-radius:var(--sc-compact-radius); --sc-font-size:var(--sc-compact-font);
-  --sc-text-stroke:var(--sc-compact-text-stroke);
-  --sc-legend-label-height:14px; --sc-legend-label-font:9px;
-}
+.sc-legend-multi { position:relative; width:100%; min-width:0; --sc-legend-label-height:calc(var(--sc-height)*.45); --sc-legend-label-font:calc(var(--sc-font-size)*.36); }
 .sc-legend-multi[data-open="true"] { z-index:600; isolation:isolate; }
 .sc-legend-anchor { position:relative; width:100%; min-width:0; }
 .sc-legend-label {
@@ -1431,19 +1425,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-legend-option[data-selected="true"] .sc-legend-checkbox svg { stroke-dashoffset:0; }
 .sc-legend-clear { display:grid; place-items:center; width:100%; min-width:0; min-height:var(--sc-height); padding:2px 8px; }
 .sc-legend-clear:disabled { cursor:not-allowed; opacity:.45; }
-.sc-legend-family { margin-top:22px; padding-top:18px; border-top:1px solid #aaa; }
-.sc-legend-family-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 10px; }
-.sc-legend-family-head h3 { margin:0; font-size:12px; font-weight:1000; letter-spacing:.04em; }
-.sc-legend-family-head p { margin:0; color:#555; font-size:10px; font-weight:900; letter-spacing:.04em; }
-.sc-legend-specimen-label,.sc-legend-intro { margin:0 0 10px; color:#444; font-size:10px; font-weight:900; letter-spacing:.04em; }
-.sc-legend-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
-.sc-legend-specimen { min-width:0; }
-.sc-legend-specimen-standard { grid-column:1/-1; }
-@media(max-width:700px) {
-  .sc-legend-examples { grid-template-columns:1fr; gap:16px; }
-  .sc-legend-specimen-standard { grid-column:1; }
-}
-
 @keyframes sc-legend-menu-open {
   from { opacity:0; transform:translateY(-5px) scaleY(.98); }
   to { opacity:1; transform:translateY(0) scaleY(1); }
