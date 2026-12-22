@@ -51,8 +51,8 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
 
 test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
-  assert.ok(css.includes("width:70%"));
-  assert.ok(css.includes("max-width:70%"));
+  assert.ok(css.includes("width:95%"));
+  assert.ok(css.includes("max-width:95%"));
   assert.ok(css.includes("margin:0 auto"));
   assert.ok(css.includes("padding:0"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
