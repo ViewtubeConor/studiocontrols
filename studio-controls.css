@@ -2013,3 +2013,65 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   height:var(--sc-rail-size);
   min-height:var(--sc-rail-size);
 }
+
+
+/* ViewTube floating-label parity — the label's lower edge meets the primary
+   inset field stroke. The 1px overlap closes sub-pixel seams; square lower
+   corners let the label merge into the inset stroke instead of floating above it.
+   Keep the same geometry at every global tier and above split rails. */
+:root {
+  --sc-floating-label-rise-duration: 420ms;
+  --sc-floating-label-rise-ease: cubic-bezier(.45, 0, .2, 1);
+  --sc-floating-label-risen-height: 26px;
+  --sc-floating-label-seam-overlap: 1px;
+}
+.sc-floating-field {
+  --sc-floating-label-stroke: var(--sc-stroke);
+}
+.sc-floating-field[data-size="supreme"],
+.sc-floating-field[data-size="standard"],
+.sc-floating-field[data-size="compact"],
+.sc-floating-field[data-size="mini"],
+.sc-floating-field[data-size="micro"] {
+  --sc-floating-label-stroke: var(--sc-stroke);
+}
+html body .sc-floating-field > .vt-studio-floating-field-label {
+  z-index: 5;
+  box-sizing: border-box;
+  letter-spacing: 0 !important;
+  transition:
+    top var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    left var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    transform var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    font-size var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    padding var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    border-radius var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    -webkit-text-stroke-width var(--sc-floating-label-rise-duration) var(--sc-floating-label-rise-ease),
+    background-color 240ms ease,
+    color 240ms ease,
+    outline-color 240ms ease;
+  will-change: top, transform, font-size;
+}
+html body .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
+html body .sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label,
+html body .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
+  top: calc(var(--sc-floating-label-stroke) + var(--sc-floating-label-seam-overlap) - var(--sc-floating-label-risen-height)) !important;
+  left: 10px;
+  box-sizing: border-box;
+  padding: 4px 7px;
+  line-height: 18px !important;
+  border-radius: 4.5px 4.5px 0 0 !important;
+  background: var(--sc-primary);
+  color: #000;
+  font-size: var(--sc-floating-label-risen-font-size) !important;
+  -webkit-text-stroke: .5px currentColor;
+  transform: none !important;
+}
+html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus + .vt-studio-floating-field-label,
+html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:focus-visible + .vt-studio-floating-field-label,
+html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:placeholder-shown) + .vt-studio-floating-field-label {
+  top: calc(var(--sc-floating-label-stroke) + var(--sc-floating-label-seam-overlap) - var(--sc-floating-label-risen-height)) !important;
+  left: 10px;
+  border-radius: 4.5px 4.5px 0 0 !important;
+  transform: none !important;
+}
