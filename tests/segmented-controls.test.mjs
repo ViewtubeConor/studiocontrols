@@ -7,26 +7,36 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("the segmented-control module loads after the base renderer", () => {
-  assert.ok(html.indexOf('./app.js') < html.indexOf('./segmented-controls.js'));
+  assert.ok(html.indexOf("./app.js") < html.indexOf("./segmented-controls.js"));
 });
 
-test("all four segmented button designs are registered", () => {
+test("the family includes four text segmented designs and one icon-only design", () => {
   for (const name of [
     "Segmented Button",
     "Segmented Multi-Select",
     "Split-Left Segmented Button",
-    "Split-Left Segmented Multi-Select"
+    "Split-Left Segmented Multi-Select",
+    "Segmented Icon Button Group"
   ]) assert.ok(app.includes(name), `missing ${name}`);
 });
 
-test("each design exposes six options with varied label lengths", () => {
-  for (const label of ["VIDEO", "IMAGE", "AUDIO", "DOCUMENTS", "PROJECT FILES", "FAVORITES"]) {
-    assert.ok(app.includes(label), `missing ${label}`);
+test("all six requested categories are in the requested order and use appropriate Lucide icons", () => {
+  const expected = [
+    ['value: "all"', 'label: "ALL"', 'icon: "layers"'],
+    ['value: "projects"', 'label: "PROJECTS"', 'icon: "folder"'],
+    ['value: "content"', 'label: "CONTENT"', 'icon: "layout-grid"'],
+    ['value: "docs"', 'label: "DOCS"', 'icon: "file-text"'],
+    ['value: "video"', 'label: "VIDEO"', 'icon: "video"'],
+    ['value: "favorites"', 'label: "FAVORITES"', 'icon: "star"']
+  ];
+  let previous = -1;
+  for (const [value, label, icon] of expected) {
+    const index = app.indexOf(value);
+    assert.ok(index > previous, `${value} is missing or out of order`);
+    assert.ok(app.includes(label));
+    assert.ok(app.includes(icon));
+    previous = index;
   }
-  assert.ok(app.includes('value: "documents"'));
-  assert.ok(app.includes('value: "project-files"'));
-  assert.ok(app.includes('value: "favorites"'));
-  assert.ok(!app.includes("data-segment-all"));
 });
 
 test("single-select and multi-select retain their distinct selection behavior", () => {
@@ -36,12 +46,23 @@ test("single-select and multi-select retain their distinct selection behavior", 
   assert.ok(app.includes("data-segment-option"));
 });
 
-test("every split option has an icon section using the shared split rail geometry", () => {
+test("every split option has its own icon section using shared split geometry", () => {
   assert.ok(app.includes("sc-segment-icon-section"));
   assert.ok(app.includes("data-segment-icon"));
   assert.ok(css.includes(".sc-segment-icon-section"));
   assert.ok(css.includes("width:var(--sc-split-rail-track)"));
   assert.ok(css.includes("height:100%"));
+});
+
+test("the icon-only group uses accessible icon buttons and global square tier geometry", () => {
+  assert.ok(app.includes("sc-segment-icon-option"));
+  assert.ok(app.includes("data-segment-icon-only"));
+  assert.ok(app.includes("segmentedIconGroup("));
+  assert.ok(app.includes('title="${label}"'));
+  assert.ok(css.includes(".sc-segmented-icon-group .sc-segmented-row > .sc-segment-icon-option"));
+  assert.ok(css.includes("width:var(--sc-height)"));
+  assert.ok(css.includes("height:var(--sc-height)"));
+  assert.ok(css.includes(".sc-segmented-icon-group .sc-segment-measure > .sc-segment-icon-option"));
 });
 
 test("natural option widths are measured and repacked into rows on resize and font load", () => {
@@ -55,7 +76,7 @@ test("natural option widths are measured and repacked into rows on resize and fo
   assert.ok(css.includes("overflow:visible"));
 });
 
-test("rows inherit global size tiers and the shared control perimeter", () => {
+test("rows inherit global size tiers and shared control perimeter", () => {
   assert.ok(css.includes("height:var(--sc-height)"));
   assert.ok(css.includes("height:auto"));
   assert.ok(css.includes("max-height:none"));

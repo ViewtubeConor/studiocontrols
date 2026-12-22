@@ -1,18 +1,18 @@
 const SEGMENTED_OPTIONS = [
+  { value: "all", label: "ALL", icon: "layers" },
+  { value: "projects", label: "PROJECTS", icon: "folder" },
+  { value: "content", label: "CONTENT", icon: "layout-grid" },
+  { value: "docs", label: "DOCS", icon: "file-text" },
   { value: "video", label: "VIDEO", icon: "video" },
-  { value: "image", label: "IMAGE", icon: "image" },
-  { value: "audio", label: "AUDIO", icon: "audio" },
-  { value: "documents", label: "DOCUMENTS", icon: "document" },
-  { value: "project-files", label: "PROJECT FILES", icon: "folder" },
   { value: "favorites", label: "FAVORITES", icon: "star" }
 ];
 
 const SEGMENTED_ICONS = {
+  layers: '<path d="m12 2 8 4-8 4-8-4 8-4Z"/><path d="m4 12 8 4 8-4M4 16l8 4 8-4"/>',
+  folder: '<path d="M20 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2Z"/>',
+  "layout-grid": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  "file-text": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
   video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>',
-  audio: '<path d="M3 10v4m4-8v12m4-16v20m4-14v8m4-12v16m4-10v4"/>',
-  document: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
-  folder: '<path d="M3 6h7l2 2h9v11H3z"/><path d="M3 9h18"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/>'
 };
 
@@ -25,6 +25,28 @@ function segmentedOptionMarkup({ value, label, icon }, split, selected) {
     ? `<span class="sc-segment-icon-section" data-segment-icon aria-hidden="true">${segmentedIcon(icon)}</span>`
     : "";
   return `<button class="sc-segment-option" type="button" data-segment-option="${value}" aria-pressed="${selected}" aria-label="${label}">${iconSection}<span class="sc-segment-label">${label}</span></button>`;
+}
+
+function segmentedIconOptionMarkup({ value, label, icon }, selected) {
+  return `<button class="sc-segment-option sc-segment-icon-option" type="button" data-segment-option="${value}" aria-pressed="${selected}" aria-label="${label}" title="${label}"><span class="sc-segment-icon-only-glyph" aria-hidden="true">${segmentedIcon(icon)}</span></button>`;
+}
+
+function segmentedIconGroup(id, title) {
+  const options = SEGMENTED_OPTIONS.map(option => segmentedIconOptionMarkup(option, option.value === "all")).join("");
+  return `
+    <div class="sc-segmented-specimen">
+      <div class="sc-segmented-label">${title}</div>
+      <div class="sc-stage sc-segmented-stage">
+        <div class="sc-control sc-split-shell sc-segmented-group sc-segmented-icon-group"
+          id="${id}" data-geometry="shared-split" data-vt-studio-control="true"
+          data-vt-studio-control-family="segmented-icon" data-size="standard"
+          data-split="none" data-segment-mode="single" data-segment-icon-only="true"
+          data-selected-values="all" role="group" aria-label="${title}">
+          <div class="sc-segment-measure" aria-hidden="true">${options}</div>
+          <div class="sc-segment-rows" data-segment-rows>${options}</div>
+        </div>
+      </div>
+    </div>`;
 }
 
 function segmentedGroup(id, title, mode, split, initial = ["video"]) {
@@ -140,7 +162,7 @@ function renderSegmentedControls() {
   section.innerHTML = `
     <div class="sc-section-head">
       <h2>06 / Segmented button groups</h2>
-      <p>StudioSegmentedButton · StudioSegmentedMultiSelect</p>
+      <p>StudioSegmentedButton · StudioSegmentedMultiSelect · StudioSegmentedIconButtonGroup</p>
     </div>
     <div class="sc-family-versions">SINGLE SELECT · MULTI-SELECT · SPLIT LEFT · GLOBAL SIZE TIERS</div>
     <div class="sc-segmented-examples">
@@ -148,6 +170,7 @@ function renderSegmentedControls() {
       ${segmentedGroup("segmented-multi", "Segmented Multi-Select", "multi", "none")}
       ${segmentedGroup("segmented-split-single", "Split-Left Segmented Button", "single", "left")}
       ${segmentedGroup("segmented-split-multi", "Split-Left Segmented Multi-Select", "multi", "left")}
+      ${segmentedIconGroup("segmented-icon-buttons", "Segmented Icon Button Group")}
     </div>`;
   host.append(section);
 }
