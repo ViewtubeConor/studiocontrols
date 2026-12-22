@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("StudioSlider exposes the three canonical split layouts", () => {
@@ -48,7 +49,7 @@ test("the value output uses the library's dedicated trailing value cell", () => 
   const readoutStart = css.indexOf(".sc-slider-control > .sc-slider-readout");
   const readoutEnd = css.indexOf(".sc-slider-track", readoutStart);
   const readoutCss = css.slice(readoutStart, readoutEnd);
-  assert.ok(!readoutCss.includes("-webkit-text-stroke"));
+  assert.ok(readoutCss.includes("-webkit-text-stroke:0"));
 });
 
 test("slider shell and split cells reproduce the final libraryx 2 geometry", () => {
@@ -92,7 +93,7 @@ test("slider keeps accessible native range behavior and reduced-motion support",
   assert.ok(css.includes(".sc-slider-range:focus-visible"));
   assert.ok(css.includes(".sc-slider-range:disabled"));
   assert.ok(css.includes("prefers-reduced-motion"));
-  assert.ok(css.includes("--sc-supreme-height") && css.includes("--sc-standard-height"));
+  assert.ok(tokens.includes("--sc-supreme-height") && tokens.includes("--sc-standard-height"));
 });
 
 test("slider script is loaded after the base application script", () => {
