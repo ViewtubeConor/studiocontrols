@@ -127,6 +127,7 @@
     });
     root._selected = selected;
     root._refresh = renderValue;
+    root._sync = sync;
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(renderValue).observe(trigger);
     globalThis.document?.fonts?.ready?.then(renderValue);
     sync();
@@ -173,40 +174,67 @@
 
       const matrixDesign = DESIGNS.find((design) => design.id === "tag-swatch-matrix");
       if (!matrixDesign) return;
-      const dropdown = createDropdown(matrixDesign, {
+      let dropdown = null;
+      const attachedSelected = () => [...tagList.querySelectorAll("[data-thumbnail-tag][aria-pressed='true']")];
+      const updateActionState = () => {
+        const hasMatrixSelection = Boolean(dropdown?._selected?.size);
+        const selectedAttached = attachedSelected();
+        const removeMode = !hasMatrixSelection && selectedAttached.length > 0;
+        applyButton.innerHTML = removeMode
+          ? "<span>REMOVE</span><span>TAGS</span>"
+          : "<span>APPLY</span><span>TAGS</span>";
+        applyButton.setAttribute("data-thumbnail-tag-remove", String(removeMode));
+        applyButton.disabled = !hasMatrixSelection && !removeMode;
+      };
+
+      dropdown = createDropdown(matrixDesign, {
         collapsed: true,
-        onSelectionChange: (selected) => { applyButton.disabled = selected.size === 0; },
+        onSelectionChange: () => updateActionState(),
       });
       dropdown.classList.add("sc-tagdd--thumbnail");
       dropdown.setAttribute("data-thumbnail-tag-matrix-dropdown", "");
       mountPoint.append(dropdown);
 
+      // Refresh after the app's delegated tag toggle on document has updated aria-pressed.
+      tagList.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-thumbnail-tag]")) return;
+        queueMicrotask(updateActionState);
+      });
+
       applyButton.addEventListener("click", () => {
         const selected = dropdown._selected;
-        if (!selected?.size) return;
-        selected.forEach((label) => {
-          let tag = [...tagList.querySelectorAll("[data-thumbnail-tag]")].find((item) => item.dataset.thumbnailTag === label);
-          if (!tag) {
-            const markup = ST.createStudioSpectrumTag({
-              label,
-              interactive: true,
-              selected: true,
-              className: "sc-thumbnail-spectrum-tag",
-              ariaLabel: `Toggle ${label} tag`,
-            }).replace("<button ", `<button data-thumbnail-tag="${label}" `);
-            const template = document.createElement("template");
-            template.innerHTML = markup.trim();
-            tag = template.content.firstElementChild;
-            tagList.append(tag);
-          }
-          tag.setAttribute("aria-pressed", "true");
-          tag.classList.add("is-selected");
-        });
-        const ordered = [...tagList.querySelectorAll("[data-thumbnail-tag]")]
-          .sort((a, b) => a.dataset.thumbnailTag.localeCompare(b.dataset.thumbnailTag));
-        ordered.forEach((tag) => tagList.append(tag));
+        if (selected?.size) {
+          selected.forEach((label) => {
+            let tag = [...tagList.querySelectorAll("[data-thumbnail-tag]")].find((item) => item.dataset.thumbnailTag === label);
+            if (!tag) {
+              const markup = ST.createStudioSpectrumTag({
+                label,
+                interactive: true,
+                selected: true,
+                className: "sc-thumbnail-spectrum-tag",
+                ariaLabel: `Toggle ${label} tag`,
+              }).replace("<button ", `<button data-thumbnail-tag="${label}" `);
+              const template = document.createElement("template");
+              template.innerHTML = markup.trim();
+              tag = template.content.firstElementChild;
+              tagList.append(tag);
+            }
+            tag.setAttribute("aria-pressed", "true");
+            tag.classList.add("is-selected");
+          });
+          const ordered = [...tagList.querySelectorAll("[data-thumbnail-tag]")]
+            .sort((a, b) => a.dataset.thumbnailTag.localeCompare(b.dataset.thumbnailTag));
+          ordered.forEach((tag) => tagList.append(tag));
+          selected.clear();
+          dropdown._sync();
+        } else {
+          attachedSelected().forEach((tag) => tag.remove());
+          updateActionState();
+        }
       });
+
       host.dataset.thumbnailTagMatrixMounted = "true";
+      updateActionState();
     });
   }
 

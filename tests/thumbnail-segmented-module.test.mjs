@@ -92,8 +92,10 @@ test("thumbnail segmented row bottom divider meets every vertical option divider
   const rowRules = [...css.matchAll(/\.sc-thumbnail-module-segments\s+\.sc-segmented-row\s*\{([^}]+)\}/g)];
   const rowRule = rowRules.at(-1);
   assert.ok(rowRule, "thumbnail segmented row has a dedicated rule");
-  assert.match(rowRule[1], /height:\s*var\(--sc-rail-size\)/);
-  assert.match(rowRule[1], /border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(rowRule[1], /border-bottom:\s*0/);
+  const finalRowRule = [...css.matchAll(/\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{([^}]+)\}/g)].at(-1);
+  assert.match(finalRowRule[1], /height:\s*var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
 });
 
 
@@ -123,9 +125,9 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
 test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
-  assert.match(panelRules.at(-1)[1], /padding:\s*8px/);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*padding:8px/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*560px/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
 });
 
 test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter two-line apply button", () => {
@@ -144,4 +146,41 @@ test("thumbnail tag matrix supports the complete alphabetical spectrum and appli
   assert.match(dropdowns, /data-thumbnail-apply-tags/);
   assert.match(dropdowns, /SPECTRUM_DEMO_LABELS/);
   assert.match(dropdowns, /data-thumbnail-tag/);
+});
+
+
+test("thumbnail spectrum matrix menu opens above its trigger", () => {
+  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ 4px\)/s);
+  assert.doesNotMatch(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:calc\(100%/s);
+});
+
+test("thumbnail tag action switches to REMOVE TAGS when attached tags are selected and the matrix is empty", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(dropdowns, /data-thumbnail-tag-remove/);
+  assert.match(dropdowns, /REMOVE/);
+  assert.match(dropdowns, /attachedSelected/);
+  assert.match(dropdowns, /selected\.clear\(\)/);
+  assert.match(dropdowns, /tag\.remove\(\)/);
+});
+
+test("thumbnail selected attached tags can be removed without applying dropdown selections", () => {
+  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
+  assert.match(dropdowns, /if \(selected\?\.size\)/);
+  assert.match(dropdowns, /else \{\s*attachedSelected\(\)\.forEach\(\(tag\) => tag\.remove\(\)\)/);
+  assert.match(dropdowns, /attachedSelected\s*=\s*\(\)\s*=>\s*\[\.\.\.tagList\.querySelectorAll/);
+});
+
+test("thumbnail INFO metadata uses the Video Catalog split-left spectrum badge treatment", () => {
+  assert.match(app, /vt-studio-split-left-spectrum-tag/);
+  assert.match(app, /data-thumbnail-info-badge/);
+  assert.match(app, /thumbnailInfoBadgeMarkup/);
+  assert.match(css, /\.vt-studio-split-left-spectrum-tag\s*\{/);
+  assert.match(css, /\.vt-studio-split-left-spectrum-tag__icon\s*\{/);
+});
+
+test("thumbnail segmented separator is single and NOTES field keeps its right edge inside the panel", () => {
+  assert.match(css, /\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{[^}]*border-bottom:0/s);
+  assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
+  assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
