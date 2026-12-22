@@ -106,9 +106,16 @@ test("slider value cell follows global number default and focus text treatments"
   assert.ok(css.includes("color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-fill-color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-number-active-stroke)"));
-  assert.ok(css.includes("font-weight:inherit"));
+  assert.ok(css.includes("font-weight:var(--sc-weight)"));
+  assert.ok(css.includes("line-height:var(--sc-line)"));
+  assert.ok(css.includes("text-transform:var(--sc-case)"));
+  assert.ok(css.includes("letter-spacing:var(--sc-tracking)"));
+  assert.ok(css.includes("font-weight:var(--sc-weight)"));
+  assert.ok(css.includes("line-height:var(--sc-line)"));
+  assert.ok(css.includes("text-transform:var(--sc-case)"));
+  assert.ok(css.includes("letter-spacing:var(--sc-tracking)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-family:inherit"));
+  assert.ok(css.includes("font-family:var(--sc-font)"));
 });
 
 test("slider handle is the global-stroke rectangular primary handle", () => {
