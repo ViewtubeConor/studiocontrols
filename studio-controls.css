@@ -2401,8 +2401,8 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
   -webkit-appearance:none;
   display:block;
   box-sizing:border-box;
-  width:100%;
-  max-width:100%;
+  width:95%;
+  max-width:95%;
   min-width:0;
   height:var(--sc-slider-track-height);
   margin:0 auto;
