@@ -42,3 +42,14 @@ test("thumbnail module follows the multi-section module's 220ms disclosure timin
   assert.match(css, /\.sc-thumbnail-module\s*>\s*\.sc-module-body\s*\{[^}]*visibility:hidden[^}]*transition:padding-block 220ms ease,visibility 0s 220ms/s);
   assert.match(css, /\.sc-thumbnail-module\[open\]\s*>\s*\.sc-module-body\s*\{[^}]*visibility:visible/s);
 });
+
+test("thumbnail header end rail is a keyboard-accessible X checkbox, not a disclosure chevron", () => {
+  assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"/);
+  assert.match(app, /aria-checked="false"/);
+  assert.match(app, /sc-binary-mark-arm-a/);
+  assert.match(app, /sc-binary-mark-arm-b/);
+  assert.match(app, /event\\.target\\.closest\\("\\[data-thumbnail-x-checkbox\\]"\\)/);
+  assert.match(css, /\\.sc-thumbnail-x-checkbox\\.sc-rail[^\\{]*\\{[^}]*border-radius:0/s);
+  assert.match(css, /\\.sc-thumbnail-x-checkbox[^\\{]*\\.sc-binary-mark path[^\\{]*\\{[^}]*stroke-dashoffset:100/s);
+  assert.match(css, /\\.sc-thumbnail-x-checkbox\\.is-on \\.sc-binary-mark-arm-b[^\\{]*\\{[^}]*transition-delay:90ms/s);
+});
