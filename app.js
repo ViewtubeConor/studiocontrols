@@ -427,6 +427,11 @@ document.addEventListener("pointerdown", (event) => {
 });
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const thumbnailCheckbox = event.target.closest("[data-thumbnail-x-checkbox]");
+  const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
+  if (thumbnailTitleInput) {
+    event.stopPropagation();
+    return;
+  }
   if (thumbnailCheckbox) {
     event.preventDefault();
     event.stopPropagation();
