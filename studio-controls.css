@@ -1,6 +1,6 @@
 @import url("./tokens.css");
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto !important; }
 body { margin: 0; background: #fff; color: #000; font-family: var(--sc-font); }
 button, input { font: inherit; }
 button { cursor: pointer; }
@@ -2400,3 +2400,13 @@ html body .sc-input-shell.sc-split-control .sc-floating-field > .sc-input:not(:p
 .sc-inner-section:not([open]) { margin-bottom:calc(-1 * (var(--sc-module-body-inset) + 4px)); }
 .sc-inner-section:not([open]) > .sc-inner-section-head,.sc-inner-section[open] > .sc-inner-section-head { border-bottom:var(--sc-stroke) solid var(--sc-border); }
 @media(max-width:700px) { .sc-module-body-content { font-size:12px; } .sc-inner-section-body { padding:10px; } }
+
+
+/* Keep interaction stable on touch browsers: focused inputs must not trigger iOS page zoom. */
+@media(max-width:700px) {
+  .sc-input:focus,
+  .sc-input:focus-visible,
+  .sc-tier select {
+    font-size:16px !important;
+  }
+}
