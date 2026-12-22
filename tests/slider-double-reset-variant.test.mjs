@@ -24,6 +24,8 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
 
 test("double-split reset uses the ViewTube transparent refresh icon treatment", () => {
   assert.match(app, /sc-slider-reset/);
+  assert.match(app, /className = "sc-slider-reset-button"/);
+  assert.match(app, /M20 11a8\\.1/);
   assert.match(app, /data-vt-studio-counter-reset/);
   assert.match(app, /const resetValue = current/);
   assert.match(app, /Math\.acos\(1 - 2 \* progress\)/);
