@@ -13,6 +13,7 @@
   const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
   const CHECK_X = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>';
 
+  const MAX_FULL_TAGS = 3;
   const colorOf = (label) => ST.getAlphabeticalSpectrumColor(label);
   const colorStyle = (label) => `--vt-spectrum-tag-color: ${colorOf(label)}`;
   const staticTag = (label, size = "20px") => ST.createStudioSpectrumTag({ label, size });
@@ -75,11 +76,11 @@
 
     const value = root.querySelector("[data-tagdd-value]");
 
-    /* Trigger summary: first selected tag + one tint square per extra tag; if the first tag's text does not
-       fit, colour squares for every selected tag; if even those do not fit, the black count badge. */
+    /* Trigger summary, always in alphabetical (spectrum) order and centered: up to MAX_FULL_TAGS full tags, then one tint
+       square per remaining tag; fewer full tags are tried until it fits; then squares only; then the black count badge. */
     const renderValue = () => {
       if (!root.isConnected) return;
-      const labels = [...selected];
+      const labels = LABELS.filter((label) => selected.has(label));
       const inner = trigger.clientHeight;
       const tagPx = inner >= 20 ? 20 : inner >= 16 ? 16 : 0;
       const squarePx = tagPx || Math.max(4, Math.floor(inner * 0.8));
@@ -89,8 +90,8 @@
       if (!labels.length) { value.innerHTML = '<span class="sc-tagdd-placeholder">ADD TAGS</span>'; return; }
       const fits = () => value.scrollWidth <= value.clientWidth + 0.5;
       const squares = (list) => list.map(squareMarkup).join("");
-      if (tagPx) {
-        value.innerHTML = ST.createStudioSpectrumTag({ label: labels[0], size: `${tagPx}px` }) + squares(labels.slice(1));
+      for (let full = tagPx ? Math.min(MAX_FULL_TAGS, labels.length) : 0; full >= 1; full -= 1) {
+        value.innerHTML = labels.slice(0, full).map((label) => ST.createStudioSpectrumTag({ label, size: `${tagPx}px` })).join("") + squares(labels.slice(full));
         if (fits()) return;
       }
       value.innerHTML = squares(labels);
