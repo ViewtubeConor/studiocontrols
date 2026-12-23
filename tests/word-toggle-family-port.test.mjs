@@ -22,7 +22,7 @@ test("both specimens follow the eight-tier global size selector", async () => {
     assert.ok(css.includes('data-size="'+tier+'"'), "missing CSS tier " + tier);
   }
   assert.match(script, /#size-tier/);
-  assert.match(script, /syncWordToggleTier/);
+  assert.match(script, /syncWordToggleTier/);\n  assert.match(script, /currentSize=el\\.dataset\\.size\\|\\|size/);
 });
 
 test("horizontal handle uses measured word geometry and the original alternating timing", async () => {
@@ -56,7 +56,7 @@ test("vertical handle measures exact word blocks and preserves the source color-
 
 test("typography and color inherit shared tokens while source geometry remains explicit", async () => {
   const css = await read("../word-toggle-controls.css");
-  for (const token of ["--sc-font","--sc-weight","--sc-case","--sc-tracking","--sc-primary","--sc-secondary","--sc-focus"]) {
+  for (const token of ["--sc-font","--sc-weight","--sc-case","--sc-line","--sc-tracking","--sc-primary","--sc-secondary","--sc-focus"]) {
     assert.ok(css.includes(token), "missing global token " + token);
   }
   assert.match(css, /-webkit-text-stroke/);
@@ -84,7 +84,7 @@ test("primary-color background fades across the full handle-motion duration", as
   assert.match(script, /backgroundTo\s*=\s*getComputedStyle\(rootEl\)\.backgroundColor/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=\s*blendColors\(backgroundFrom,backgroundTo,smooth\(t\)\)/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=/);
-  assert.match(script, /duration=velvet\?1500:1350/);
+  assert.match(script, /duration\\s*=\\s*velvet\\s*\\?\\s*1500\\s*:\\s*1350/);
 });
 
 test("word-toggle-controls.js parses as browser JavaScript", async () => {
