@@ -1,0 +1,28 @@
+/* StudioUploadFrame — ViewTube 16:9 upload canvas, mapped to the library's pair and size tokens. */
+.sc-upload-frame {
+  position:relative; display:grid; width:100%; min-width:0; aspect-ratio:16 / 9; padding:2%;
+  border:0; border-radius:calc(var(--sc-radius) * 2); background:linear-gradient(90deg,var(--pair-a),var(--pair-b));
+  cursor:pointer; touch-action:manipulation; outline:0;
+}
+.sc-upload-frame:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:3px; }
+.sc-upload-frame[data-dragging="true"] { filter:saturate(1.2) brightness(1.04); }
+.sc-upload-input { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+.sc-upload-inset { display:grid; min-width:0; padding:2%; border:var(--sc-stroke) solid #000; border-radius:calc(var(--sc-radius) * 1.5); background:var(--pair-b); }
+.sc-upload-center { container-type:size; position:relative; display:grid; place-items:center; min-width:0; overflow:hidden; border:var(--sc-stroke) solid var(--pair-a); border-radius:var(--sc-radius); background:linear-gradient(135deg,color-mix(in srgb,var(--pair-b) 24%,white),color-mix(in srgb,var(--pair-a) 24%,white)); }
+.sc-upload-center::before { content:""; position:absolute; inset:17% 8%; border:1px solid color-mix(in srgb,var(--pair-b) 28%,white); border-radius:var(--sc-radius); pointer-events:none; }
+.sc-upload-disc { position:relative; z-index:1; display:grid; place-items:center; width:90cqh; height:90cqh; border:var(--sc-stroke) solid #000; border-radius:50%; background:linear-gradient(135deg,var(--pair-a),var(--pair-b)); }
+.sc-upload-disc::before,.sc-upload-disc::after { content:""; position:absolute; inset:calc(-1 * var(--sc-stroke) - 3cqh); border:3cqh solid var(--pair-a); border-radius:50%; pointer-events:none; }
+.sc-upload-disc::after { inset:calc(-1 * var(--sc-stroke) - 5.5cqh); border-width:2cqh; border-color:var(--pair-b); }
+.sc-upload-disc svg { position:relative; z-index:1; width:34%; height:34%; fill:none; stroke:#000; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.sc-upload-disc img { position:absolute; inset:0; width:100%; height:100%; border-radius:50%; object-fit:cover; opacity:0; transition:opacity .5s ease; }
+.sc-upload-frame[data-mode="image"] .sc-upload-disc { width:180cqh; height:180cqh; background:#fff; }
+.sc-upload-frame[data-mode="image"] .sc-upload-disc img { opacity:1; }
+.sc-upload-frame[data-mode="image"] .sc-upload-disc svg { opacity:0; }
+.sc-upload-badge { position:absolute; z-index:2; bottom:6%; left:50%; display:grid; grid-template-columns:var(--sc-rail-size) minmax(0,1fr) var(--sc-rail-size); align-items:stretch; width:min(66%,100%); min-height:var(--sc-compact-height); transform:translateX(-50%); border:var(--sc-compact-stroke) solid #000; border-radius:var(--sc-compact-radius); background:color-mix(in srgb,var(--pair-a) 50%,white); color:#000; font-size:var(--sc-compact-font-size); font-weight:1000; text-align:center; text-transform:uppercase; overflow:hidden; }
+.sc-upload-badge > span:nth-child(2) { display:grid; place-items:center; min-width:0; padding:4px 8px; overflow-wrap:anywhere; line-height:1; }
+.sc-upload-rail { display:grid; place-items:center; background:var(--pair-b); border-inline:0; }
+.sc-upload-rail:first-child { border-right:var(--sc-compact-stroke) solid #000; }
+.sc-upload-rail:last-child { border-left:var(--sc-compact-stroke) solid #000; }
+.sc-upload-rail svg { width:16px; height:16px; }
+.sc-upload-frame[data-dragging="true"] .sc-upload-center { background:color-mix(in srgb,var(--pair-a) 45%,white); }
+@media (prefers-reduced-motion:reduce) { .sc-upload-disc img { transition:none; } }
