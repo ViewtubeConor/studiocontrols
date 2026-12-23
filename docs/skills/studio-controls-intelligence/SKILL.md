@@ -42,7 +42,7 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-See references/adaptive-rule-governance.md.
+See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, read references/composition-architecture.md.
 
 ## Core architectural principle
 
@@ -50,7 +50,7 @@ See references/adaptive-rule-governance.md.
 
 Centralize genuinely shared values, geometry, styles, configuration, and behavior. Consumers should import or inherit the same canonical definition. Specialize only where a real contract differs. Avoid duplicate sources, unnecessary wrappers, aliases, competing defaults, and circular dependencies. Do not overabstract superficially similar components.
 
-See references/unified-source-architecture.md.
+See references/unified-source-architecture.md and references/source-registry-template.md.
 
 ## Required task loop
 
@@ -91,11 +91,11 @@ See references/system-dna-and-creative-moves.md, references/creative-moves-catal
 
 Use standalone HTML when a rendered, interactive comparison will materially improve the decision. Concepts should be independently inspectable, scoped, responsive, and functionally honest. Do not use a static mockup when the task requires working behavior. Keep prototypes separate from production CSS and CPL confirmation.
 
-See references/standalone-html-lab.md and references/production-promotion.md.
+See references/standalone-html-lab.md and references/production-promotion.md. For prototype evaluation, use references/quality-and-regression.md.
 
 ## Repository map and owners
 
-Start with README.md, index.html, tokens.css, studio-controls.css, family CSS/JS files, tests/, and docs/. Use references/repository-map.md and references/css-ownership-map.md as navigational summaries; verify them against the target branch before relying on them.
+Start with README.md, index.html, tokens.css, studio-controls.css, family CSS/JS files, tests/, and docs/. Use references/repository-map.md and references/css-ownership-map.md as navigational summaries; verify them against the target branch before relying on them. For CSS ownership, cascade, duplication and minimal changes, use references/css-audit-and-change-control.md. For source grouping or file moves, use references/repository-reorganization.md.
 
 ## Protected implementation rules
 
