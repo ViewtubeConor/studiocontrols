@@ -31,8 +31,8 @@ test("rect switch exposes five requested specimen layouts and accessible switch 
     'layout: "split-left"',
     'layout: "split-right"',
     'layout: "center"',
-    'layout: "fixed-center"',
-    'layout: "floating-center"',
+    'labelKind: "fixed"',
+    'labelKind: "floating"',
     "data-rect-switch-examples",
   ]) assert.ok(js.includes(hook), "missing " + hook);
   for (const label of ["TAGS", "NOTES", "CENTER SWITCH", "FIXED CENTER", "FLOATING CENTER"]) {
