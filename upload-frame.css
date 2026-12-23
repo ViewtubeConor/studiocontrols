@@ -1,4 +1,8 @@
 /* StudioUploadFrame — ViewTube 16:9 upload canvas, mapped to the library's pair and size tokens. */
+.sc-section[data-primitive="StudioUploadFrame"] .sc-family-container,
+.sc-section[data-primitive="StudioVideoCatalogDropdown"] .sc-family-container { grid-template-columns:minmax(0,1fr); }
+.sc-section[data-primitive="StudioUploadFrame"] .sc-stage,
+.sc-section[data-primitive="StudioVideoCatalogDropdown"] .sc-stage { width:100%; }
 .sc-upload-frame {
   position:relative; display:grid; width:100%; min-width:0; aspect-ratio:16 / 9; padding:2%;
   border:0; border-radius:calc(var(--sc-radius) * 2); background:linear-gradient(90deg,var(--pair-a),var(--pair-b));
@@ -18,7 +22,7 @@
 .sc-upload-frame[data-mode="image"] .sc-upload-disc { width:180cqh; height:180cqh; background:#fff; }
 .sc-upload-frame[data-mode="image"] .sc-upload-disc img { opacity:1; }
 .sc-upload-frame[data-mode="image"] .sc-upload-disc svg { opacity:0; }
-.sc-upload-badge { position:absolute; z-index:2; bottom:6%; left:50%; display:grid; grid-template-columns:var(--sc-rail-size) minmax(0,1fr) var(--sc-rail-size); align-items:stretch; width:min(66%,100%); min-height:var(--sc-compact-height); transform:translateX(-50%); border:var(--sc-compact-stroke) solid #000; border-radius:var(--sc-compact-radius); background:color-mix(in srgb,var(--pair-a) 50%,white); color:#000; font-size:var(--sc-compact-font-size); font-weight:1000; text-align:center; text-transform:uppercase; overflow:hidden; }
+.sc-upload-badge { position:absolute; z-index:2; bottom:6%; left:50%; display:grid; grid-template-columns:calc(var(--sc-compact-height) - var(--sc-compact-stroke)) minmax(0,1fr) calc(var(--sc-compact-height) - var(--sc-compact-stroke)); align-items:stretch; width:min(66%,100%); min-height:var(--sc-compact-height); transform:translateX(-50%); border:var(--sc-compact-stroke) solid #000; border-radius:var(--sc-compact-radius); background:color-mix(in srgb,var(--pair-a) 50%,white); color:#000; font-size:var(--sc-compact-font-size); font-weight:1000; text-align:center; text-transform:uppercase; overflow:hidden; }
 .sc-upload-badge > span:nth-child(2) { display:grid; place-items:center; min-width:0; padding:4px 8px; overflow-wrap:anywhere; line-height:1; }
 .sc-upload-rail { display:grid; place-items:center; background:var(--pair-b); border-inline:0; }
 .sc-upload-rail:first-child { border-right:var(--sc-compact-stroke) solid #000; }
