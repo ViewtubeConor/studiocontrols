@@ -232,9 +232,9 @@
 }
 .sc-library-subgroup[open] > .sc-inner-section-head .sc-chevron { rotate:180deg; }
 .sc-library-subgroup .sc-inner-section-head .sc-chevron { transition:rotate 220ms ease; }
-.sc-library-subgroup-head::-webkit-details-marker { display:none; }
-.sc-library-subgroup-head::marker { content:""; }
-.sc-library-subgroup-head { cursor:pointer; list-style:none; user-select:none; }
+.sc-library-subgroup > .sc-inner-section-head::-webkit-details-marker { display:none; }
+.sc-library-subgroup > .sc-inner-section-head::marker { content:""; }
+.sc-library-subgroup > .sc-inner-section-head { cursor:pointer; list-style:none; user-select:none; }
 
 @media(max-width:700px) {
   .sc-page { padding:12px; }
