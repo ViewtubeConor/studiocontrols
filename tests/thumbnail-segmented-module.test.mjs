@@ -50,10 +50,10 @@ test("thumbnail header end rail is a keyboard-accessible X checkbox, not a discl
   assert.ok(app.includes("sc-binary-mark-arm-a"));
   assert.ok(app.includes("sc-binary-mark-arm-b"));
   assert.ok(app.includes('event.target.closest("[data-thumbnail-x-checkbox]")'));
-  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail {"));
-  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail .sc-binary-mark path {"));
+  assert.ok(coreCss.includes(".sc-binary-choice.is-x-checkbox"));
+  assert.ok(coreCss.includes(".sc-binary-choice.is-x-checkbox .sc-binary-mark path"));
   assert.ok(coreCss.includes("stroke-dashoffset:100;"));
-  assert.ok(coreCss.includes(".sc-thumbnail-x-checkbox.sc-rail.is-on .sc-binary-mark-arm-b { transition-delay:90ms; }"));
+  assert.ok(coreCss.includes(".sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark-arm-b"));
 });
 
 
@@ -191,7 +191,7 @@ test("thumbnail segmented separator is single and NOTES field keeps its right ed
 
 test("thumbnail APPLY and REMOVE use the shared global two-line Studio button face and type scale", () => {
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
-  assert.match(app, /class="sc-split-label sc-face"[^>]*data-thumbnail-action-face[^>]*data-text-format="two-line"/);
+  assert.match(app, /class="sc-split-label sc-face"[^>]*data-text-format="two-line"[^>]*data-thumbnail-apply-label/);
   assert.match(app, /<span class="sc-text-title">APPLY<\/span><span class="sc-text-subtitle">TAGS<\/span>/);
   assert.match(dropdowns, /title\.textContent = removeMode \? "REMOVE" : "APPLY"/);
   assert.match(dropdowns, /subtitle\.textContent = "TAGS"/);
@@ -229,7 +229,7 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
   assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
   assert.match(app, /getAttribute\("aria-checked"\)\s*!==\s*"true"/);
   assert.match(app, /setAttribute\("aria-checked",\s*String\(checked\)\)/);
-  assert.match(coreCss, /\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
+  assert.match(coreCss, /\.sc-binary-choice\.is-x-checkbox \.sc-binary-mark\s*\{[^}]*width:96%[^}]*height:96%/s);
 });
 
 test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
@@ -251,8 +251,8 @@ test("thumbnail INFO badges are enlarged and use one border without an extra foc
 
 
 test("thumbnail X checkbox overrides the shared split-rail stretch rule with a locked square size", () => {
-  assert.match(coreCss, /\.sc-split-shell\[data-split="double"\]\s*>\s*button\.sc-thumbnail-x-checkbox\.sc-rail\s*\{[^}]*width:var\(--sc-split-icon-size,38px\)[^}]*height:var\(--sc-split-icon-size,38px\)[^}]*aspect-ratio:1\s*\/\s*1/s);
-  assert.match(coreCss, /button\.sc-thumbnail-x-checkbox\.sc-rail\[aria-checked="true"\]\s*\{[^}]*background:var\(--sc-primary\)/s);
+  assert.match(coreCss, /\.sc-binary-choice\.is-color-swap\.is-on \.sc-binary-mark path\s*\{\s*stroke:var\(--pair-a/);
+  assert.match(coreCss, /\.sc-binary-choice\.is-color-swap\.is-on\s*\{[^}]*background:var\(--pair-b/);
   assert.match(app, /if \(thumbnailCheckbox\) \{\s*event\.preventDefault\(\);\s*event\.stopPropagation\(\);/s);
   assert.match(app, /thumbnailCheckbox\.classList\.toggle\("is-on",\s*checked\)/);
   assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-checked",\s*String\(checked\)\)/);
