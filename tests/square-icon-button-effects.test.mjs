@@ -36,6 +36,6 @@ test("activation increments live counters and download success is a separate con
   const app = await read("../app.js");
   assert.match(app, /data-counter-enabled="true"/);
   assert.match(app, /counter\.textContent = String\(Number\(counter\.textContent\) \+ 1\)/);
-  assert.match(app, /data-success="true"/);
+  assert.match(app, /studioButton\.dataset\.success = String\(success\)/);
   assert.match(app, /aria-live="polite"/);
 });
