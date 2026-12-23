@@ -29,7 +29,7 @@ test("square icon animations are activation-triggered, keep outer geometry fixed
     assert.match(css, new RegExp('@keyframes '+keyframe));
   }
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.sc-square-icon-button/);
-  assert.match(css, /\.sc-square-icon-button[^{}]*aspect-ratio:1 \/ 1/);
+  assert.match(css, /\.sc-square-icon-button\s*\{[^}]*aspect-ratio:1 \/ 1/s);
 });
 
 test("activation increments live counters and download success is a separate confirmed state", async () => {
