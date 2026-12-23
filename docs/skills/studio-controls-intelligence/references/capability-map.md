@@ -17,31 +17,31 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 10. Color-pairing intelligence — global-defaults.md and creative-moves-catalog.md.
 
 ## 11–15 Primitive engineering
-11. Primitive anatomy reference — building-blocks.md.
-12. Building-block composition engine — building-blocks.md.
-13. Primitive-versus-component decision framework — building-blocks.md.
-14. Variant architecture — system-dna-and-creative-moves.md and variance-protocol.md.
-15. Primitive compatibility matrix — building-blocks.md; build from current source evidence.
+11. Primitive anatomy reference — primitive-engineering.md and building-blocks.md.
+12. Building-block composition engine — primitive-engineering.md and composition-architecture.md.
+13. Primitive-versus-component decision framework — primitive-engineering.md.
+14. Variant architecture — primitive-engineering.md, system-dna-and-creative-moves.md and variance-protocol.md.
+15. Primitive compatibility matrix — component-family-engineering.md; build from current source evidence.
 
 ## 16–20 Component-family design
-16. Component-family methodology — building-blocks.md.
-17. Canonical component inheritance — unified-source-architecture.md.
-18. Component behavior specification — building-blocks.md and production-promotion.md.
-19. Interaction-pattern library — building-blocks.md and creative-moves-catalog.md.
-20. Component duplication detector — unified-source-architecture.md.
+16. Component-family methodology — component-family-engineering.md.
+17. Canonical component inheritance — unified-source-architecture.md and component-family-engineering.md.
+18. Component behavior specification — primitive-engineering.md and production-promotion.md.
+19. Interaction-pattern library — component-family-engineering.md and creative-moves-catalog.md.
+20. Component duplication detector — unified-source-architecture.md and component-family-engineering.md.
 
 ## 21–25 Composition and module design
-21. Composition-first methodology — system-dna-and-creative-moves.md.
-22. Split-module architecture — building-blocks.md and css-ownership-map.md.
-23. Header/body composition — building-blocks.md.
-24. Complex nested compositions — creative-moves-catalog.md.
-25. Composition templates — templates/.
+21. Composition-first methodology — composition-architecture.md and system-dna-and-creative-moves.md.
+22. Split-module architecture — composition-architecture.md and css-ownership-map.md.
+23. Header/body composition — composition-architecture.md.
+24. Complex nested compositions — composition-architecture.md and creative-moves-catalog.md.
+25. Composition templates — composition-architecture.md and templates/.
 
 ## 26–30 CSS engineering and maintenance
-26. CSS change-impact protocol — css-ownership-map.md.
-27. Specificity and cascade intelligence — css-ownership-map.md.
+26. CSS change-impact protocol — css-audit-and-change-control.md and css-ownership-map.md.
+27. Specificity and cascade intelligence — css-audit-and-change-control.md and css-ownership-map.md.
 28. Minimal CSS editing — master skill protected implementation rules.
-29. CSS regression prevention — specialist stabilization skill and production-promotion.md.
+29. CSS regression prevention — quality-and-regression.md and specialist stabilization skill.
 30. Responsive design — standalone-html-lab.md and quality checks in the master skill.
 
 ## 31–35 Prototyping
@@ -59,11 +59,11 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 40. Deprecation and migration — legacy-migration-map.md and unified-source-architecture.md.
 
 ## 41–45 Quality assurance
-41. Visual acceptance criteria — standalone-html-lab.md and production-promotion.md.
+41. Visual acceptance criteria — quality-and-regression.md and standalone-html-lab.md.
 42. Functional testing — master skill task loop and repository tests.
 43. Accessibility/usability — building-blocks.md, variance-protocol.md and standalone-html-lab.md.
-44. Cross-component regression matrix — css-ownership-map.md and stabilization skill.
-45. Definition of Done — master skill completion standard.
+44. Cross-component regression matrix — quality-and-regression.md, css-audit-and-change-control.md and stabilization skill.
+45. Definition of Done — quality-and-regression.md and master skill completion standard.
 
 ## 46–50 Repository operations
 46. Safe branch workflow — master skill Git and delivery.
