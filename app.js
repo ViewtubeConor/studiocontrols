@@ -194,7 +194,7 @@ const StudioSquareIconButtons = () => {
     { icon:"settings", label:"SETTINGS" }
   ];
   return `<div class="sc-square-icon-family" role="group" aria-label="Square icon buttons">
-    ${items.map((item) => `<button class="sc-control sc-button sc-square-icon-button" type="button" data-icon-button data-selected="false" aria-label="${item.label}" title="${item.label}" aria-pressed="false">
+    ${items.map((item) => `<button class="sc-control sc-button sc-square-icon-button" type="button" data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton" data-icon-button data-selected="false" aria-label="${item.label}" title="${item.label}" aria-pressed="false">
       ${icon(item.icon)}
     </button>`).join("")}
   </div>`;
