@@ -52,6 +52,14 @@ Read: css-ownership-map.md, css-audit-and-change-control.md, quality-and-regress
 6. Change only the required owner.
 7. Verify sibling components, responsive states and final computed behavior.
 
+## Run a source consistency audit
+Read: source-audit-procedure.md, unified-source-architecture.md, css-audit-and-change-control.md.
+1. Record branch and commit; define read-only scope.
+2. Inventory tokens, CSS ownership, imports, shared behavior/configuration and docs.
+3. Trace consumers and source order; distinguish duplicate candidates from intentional specialization.
+4. Classify findings by evidence, confidence and severity.
+5. Recommend the smallest safe next action; do not modify production during a read-only audit.
+
 ## Consolidate duplicated sources
 Read: unified-source-architecture.md, css-audit-and-change-control.md, component-family-engineering.md.
 1. Inventory definitions and consumers.
