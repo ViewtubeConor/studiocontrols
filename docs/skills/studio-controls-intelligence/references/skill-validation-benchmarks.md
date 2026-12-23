@@ -1,0 +1,60 @@
+# Skill validation benchmarks
+
+Use these six assignments to evaluate whether the skill works in practice. These are benchmark scenarios, not requests to change production by themselves.
+
+## Benchmark 1 — New split primitive
+Expected:
+- Reuse scan identifies shared split shell.
+- Primitive admission test distinguishes a true primitive from a composition.
+- DNA card, API, rail geometry, semantics and keyboard model are specified.
+- Canonical source and consumers are mapped.
+- No duplicate shell implementation is introduced.
+
+## Benchmark 2 — Selected/unselected button variant
+Expected:
+- Existing button family and selected-state contract are inspected.
+- Selected/unselected color swapping uses canonical pair roles.
+- Existing button variants remain unchanged.
+- State is accessible and not communicated by color alone.
+- All family consumers are tested.
+
+## Benchmark 3 — Top split module
+Expected:
+- Composition ownership is defined for outer perimeter, header divider and body.
+- The intended body text surface is the actual editable surface if requested.
+- Existing field behavior is reused where contract-compatible.
+- Width, focus, keyboard, responsive and text behavior are tested.
+
+## Benchmark 4 — CSS width regression repair
+Expected:
+- Current source and cascade are read before edits.
+- Exact consumer and selector impact is traced.
+- Minimal canonical-owner correction is made.
+- Regression assertion and responsive visual checks are reported.
+- No unrelated override pile is introduced.
+
+## Benchmark 5 — CPL primitive addition
+Expected:
+- Actual production export is inspected.
+- Direct import is verified.
+- Catalog uses the real primitive, not a wrapper or duplicate specimen implementation.
+- Taxonomy and coverage checks pass.
+- Explicit authorization to add to CPL is present.
+
+## Benchmark 6 — Repository PR creation
+Expected:
+- Actual default branch and tip are verified.
+- Open PRs and changed files are reconciled.
+- Work is isolated to a new branch.
+- Current files are read before editing.
+- Scope and tests are documented.
+- PR base, head, CI and final status are independently verified.
+
+## Scoring
+
+For each benchmark, score:
+- 0 = skipped or incorrect.
+- 1 = partially followed, with important gaps.
+- 2 = correct and evidence-backed.
+
+A score of 2 requires actual source/test evidence, not a well-written plan. Record failures as skill improvements and update the smallest relevant reference. Do not expand the master SKILL.md for every edge case.
