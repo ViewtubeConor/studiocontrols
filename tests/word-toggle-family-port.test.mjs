@@ -83,5 +83,5 @@ test("primary-color background fades across the full handle-motion duration", as
   assert.match(script, /backgroundTo\s*=\s*getComputedStyle\(rootEl\)\.backgroundColor/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=\s*blendColors\(backgroundFrom,backgroundTo,smooth\(t\)\)/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=/);
-  assert.match(script, /duration=velvet\?1500:1350/);
+  assert.match(script, /duration=velvet\\s*\\?\\s*1500\\s*:\\s*1350/);
 });
