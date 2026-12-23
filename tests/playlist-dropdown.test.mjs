@@ -28,7 +28,7 @@ test("creation input is the first row in the open menu and creates then selects 
   assert.ok(js.indexOf("data-playlist-create-row") < js.indexOf("data-playlist-options"));
   assert.match(js, /data-playlist-name/);
   assert.match(js, /data-playlist-create/);
-  assert.match(js, /selected\\.add\\(created\\.id\\)/);
+  assert.match(js, /selected\.add\(created\.id\)/);
   assert.match(js, /onCreate/);
 });
 
