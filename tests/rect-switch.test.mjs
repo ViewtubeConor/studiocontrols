@@ -6,21 +6,41 @@ import { fileURLToPath } from "node:url";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("rect switch track is a 2:1 split-left rail built from the shared tier tokens", async () => {
+test("rect switch retains shared 2:1 rail geometry and defines reverse-right and center layouts", async () => {
   const css = await read("../rect-switch.css");
   assert.match(css, /--sc-rect-switch-track:\s*calc\(var\(--sc-rail-size\) \* 2 \+ var\(--sc-stroke\)\)/);
   assert.match(css, /--sc-rect-switch-knob:\s*calc\(var\(--sc-rail-size\) - var\(--sc-stroke\) \* 2\)/);
   assert.match(css, /\.sc-split-shell\.sc-rect-switch\s*\{\s*grid-template-columns:\s*var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
-  assert.match(css, /\.sc-rect-switch__track\s*\{[^}]*border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\[data-layout="split-right"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\)/);
+  assert.match(css, /\[data-layout="split-right"\][\s\S]*?border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(css, /\[data-layout="center"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
   assert.doesNotMatch(css, /var\(--sc-height\)/, "geometry comes from rail-size and stroke only");
 });
 
-test("rect switch reuses the split shell classes and exposes switch semantics", async () => {
+test("rect switch exposes five requested specimen layouts and accessible switch behavior", async () => {
   const js = await read("../rect-switch.js");
-  for (const hook of ["sc-control sc-split-shell sc-split-control sc-rect-switch", 'data-split', 'root.setAttribute("role", "switch")', "aria-checked", "sc-rail sc-split-rail sc-rect-switch__track", "sc-split-label sc-face", "switchchange", "setChecked", "getChecked", "window.StudioRectSwitch"]) {
-    assert.ok(js.includes(hook.replace("data-split", 'root.dataset.split = "left"')), "missing " + hook);
+  for (const hook of [
+    "sc-control sc-split-shell sc-split-control sc-rect-switch",
+    'root.setAttribute("role", "switch")',
+    'root.setAttribute("aria-label", label)',
+    "aria-checked",
+    "switchchange",
+    "setChecked",
+    "getChecked",
+    "window.StudioRectSwitch",
+    'layout: "split-left"',
+    'layout: "split-right"',
+    'layout: "center"',
+    'labelKind: "fixed"',
+    'labelKind: "floating"',
+    "data-rect-switch-examples",
+  ]) assert.ok(js.includes(hook), "missing " + hook);
+  for (const label of ["TAGS", "NOTES", "CENTER SWITCH", "FIXED CENTER", "FLOATING CENTER"]) {
+    assert.ok(js.includes('label: "' + label + '"'), "missing specimen " + label);
   }
-  for (const label of ["TAGS", "NOTES", "SIZE", "LIFECYCLE RIBBON", "STATUS CHIPS", "DIMENSIONS"]) assert.ok(js.includes('"' + label + '"'), "missing label " + label);
+  for (const removed of ["SIZE", "LIFECYCLE RIBBON", "STATUS CHIPS", "DIMENSIONS"]) {
+    assert.ok(!js.includes('label: "' + removed + '"'), "removed specimen remains: " + removed);
+  }
 });
 
 test("page loads the rect switch stylesheet and script, and the script parses", async () => {
@@ -30,4 +50,29 @@ test("page loads the rect switch stylesheet and script, and the script parses", 
   const path = fileURLToPath(new URL("../rect-switch.js", import.meta.url));
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+
+test("fixed and floating center specimens use canonical StudioFieldLabel tags over the center switch layout", async () => {
+  const js = await read("../rect-switch.js");
+  const css = await read("../rect-switch.css");
+  assert.match(js, /sc-fl--rect-switch-center/);
+  assert.match(js, /data-label-kind/);
+  assert.match(js, /sc-fl-tag/);
+  assert.match(js, /placement: "top-center"/);
+  assert.match(js, /layout: "center"[\s\S]*?labelKind: "fixed"/);
+  assert.match(js, /layout: "center"[\s\S]*?labelKind: "floating"/);
+  assert.doesNotMatch(js, /sc-rect-switch__center-label/);
+  assert.match(css, /\.sc-fl--rect-switch-center\[data-label-kind="floating"\][\s\S]*?left:\s*50%/);
+  assert.match(css, /\.sc-fl--rect-switch-center\[data-label-kind="floating"\]:focus-within[\s\S]*?translate:\s*-50% -50%/);
+});
+
+
+test("center switch aligns endpoint labels toward the rail with a 4px gap and preserves secondary track fill", async () => {
+  const css = await read("../rect-switch.css");
+  assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*padding-right:\s*4px/s);
+  assert.match(css, /endpoint--end\s*\{[^}]*justify-content:\s*flex-start[^}]*padding-left:\s*4px/s);
+  assert.match(css, /data-layout="center"\]\s*>\s*\.sc-rect-switch__track\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /data-layout="center"\]\[aria-checked="true"\][^}]*endpoint--start[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
+  assert.match(css, /data-layout="center"\]\[aria-checked="false"\][^}]*endpoint--end[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
 });

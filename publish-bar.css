@@ -1,0 +1,76 @@
+/* StudioPublishBar — composition of existing Studio Controls primitives.
+   Sizes, strokes, radii, text weight (--sc-weight 1000), text stroke and icon stroke all come from tokens.css
+   through the global size tier. This file only arranges library classes (.sc-split-shell, .sc-rail,
+   .sc-split-label, .sc-side-action, .sc-word-rail, .sc-menu, .sc-option, .sc-button) and adds no tier values. */
+.pb { container-type:inline-size; display:grid; gap:var(--sc-dropdown-menu-gap); min-width:0; }
+
+/* Trigger: one row. The time part hugs its content; the date part takes the remaining width.
+   Every rail is a square face (tier height minus both perimeter strokes) plus one divider stroke. */
+.pb { --sc-pb-inner-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke))); }
+.pb .pb-bar { grid-template-columns:minmax(max-content,1fr) max-content; }
+.pb-part { display:flex; min-width:0; height:100%; min-height:0; }
+.pb-part + .pb-part { border-left:var(--sc-stroke) solid var(--sc-border); }
+.pb-part > .sc-rail,
+.pb-stack { box-sizing:border-box; flex:0 0 var(--sc-split-rail-track); width:var(--sc-split-rail-track); min-width:var(--sc-split-rail-track); max-width:var(--sc-split-rail-track); height:100%; aspect-ratio:auto; border-radius:0; }
+.pb-part > .sc-rail { border-right:var(--sc-stroke) solid var(--sc-border); background:var(--sc-secondary); }
+/* Icon section: library icon sizing (min(font-size, 90%), tier icon stroke), centred with no optical offset. */
+.pb-part > .sc-rail .sc-icon { transform:none; }
+.pb-part > .sc-rail[data-rail="start"] { border-radius:var(--sc-pb-inner-radius) 0 0 var(--sc-pb-inner-radius); }
+.pb-stack[data-rail="end"] { border-radius:0 var(--sc-pb-inner-radius) var(--sc-pb-inner-radius) 0; }
+.pb-bar button.pb-face { flex:1 1 auto; min-width:max-content; padding:0 calc(var(--sc-stroke) * .5); border:0; pointer-events:auto; cursor:pointer; background:var(--sc-primary); font-variant-numeric:tabular-nums; }
+
+/* Reserve the widest value ("MAY 28", "12:58") so stepping never moves the rails. */
+.pb-part:first-child > .pb-face { min-width:calc(var(--sc-font-size) * 2.6); }
+.pb-part + .pb-part > .pb-face { min-width:calc(var(--sc-font-size) * 2.75); }
+
+/* Up/down chevron stepper and AM/PM stack: two library side-actions per split-rail track. */
+.pb-bar .pb-stack { border-left:var(--sc-stroke) solid var(--sc-border); }
+.pb-stack .sc-side-action { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; font:var(--sc-weight) calc(var(--sc-font-size) * .45)/1 var(--sc-font); }
+.pb-stack [data-half][aria-pressed="true"] { background:#000; color:#fff; }
+.pb button:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus) * -1); }
+
+/* Panel: the library dropdown menu, rendered in flow. */
+.pb .sc-menu.pb-panel { display:block; position:static; max-height:none; overflow:hidden; padding:0; }
+.pb .sc-menu.pb-panel[hidden] { display:none; }
+.pb-sides { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+.pb-cal,.pb-time { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); min-width:0; padding:var(--sc-dropdown-menu-padding); }
+.pb-time { border-left:var(--sc-stroke) solid var(--sc-border); }
+.pb .sc-option { padding:0; flex-shrink:0; white-space:nowrap; overflow:hidden; }
+.pb .sc-option:disabled { opacity:.45; }
+.pb .sc-option[aria-selected="true"] { background:var(--sc-secondary); }
+.pb .pb-out:not([aria-selected="true"]) { background:color-mix(in srgb,var(--sc-primary) 22%,white); }
+
+/* Calendar header, weekdays, day grid, quick days. */
+.pb-quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+/* Tall quick-day buttons: name on top, larger M/D date underneath. */
+.pb .sc-option.pb-quick-option { flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--sc-stroke) * .5); height:auto; min-height:calc(var(--sc-height) * 1.9); padding:0 2px; }
+.pb-q-label { font-size:calc(var(--sc-font-size) * .42); line-height:1; }
+.pb-q-date { font-size:var(--sc-font-size); line-height:1; }
+.pb-head { display:grid; grid-template-columns:var(--sc-height) 1fr var(--sc-height); gap:var(--sc-dropdown-row-gap); }
+.pb-head strong { display:grid; place-items:center; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); }
+.pb-nav svg { width:var(--sc-chevron-size); height:var(--sc-chevron-size); fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; }
+.pb-week,.pb-g7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+.pb-week span,.pb-heads span { text-align:center; font-size:10px; font-weight:900; }
+.pb-heads { display:block; }
+
+/* Time lists: hours 1-12 and minutes in 5s, three per row, no scrolling. */
+.pb-g3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+
+/* Footer: status text and the library button. */
+.pb-foot { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-menu-padding); border-top:var(--sc-stroke) solid var(--sc-border); }
+.pb-foot > span { display:flex; align-items:center; justify-content:center; min-width:0; font:var(--sc-weight) calc(var(--sc-font-size) * .5)/1 var(--sc-font); text-transform:uppercase; }
+
+/* Narrow widths: the menu stacks date over time so library type sizes are never shrunk. */
+@container (max-width:640px) {
+  .pb-sides,.pb-foot { grid-template-columns:minmax(0,1fr); }
+  .pb-time { border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); }
+  .pb-foot > span { min-height:var(--sc-height); }
+}
+
+/* One row at every tier. Only when the container is narrower than the bar's own minimum
+   (four rail tracks plus the widest date and time) do the date and time parts stack. */
+@container (max-width:880px) { :root[data-size="titanic"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :root[data-size="titanic"] .pb-part { height:var(--sc-rail-size); } :root[data-size="titanic"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
+@container (max-width:730px) { :root[data-size="macro"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :root[data-size="macro"] .pb-part { height:var(--sc-rail-size); } :root[data-size="macro"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
+@container (max-width:580px) { :root[data-size="supreme"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :root[data-size="supreme"] .pb-part { height:var(--sc-rail-size); } :root[data-size="supreme"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
+@container (max-width:420px) { :root[data-size="standard"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :root[data-size="standard"] .pb-part { height:var(--sc-rail-size); } :root[data-size="standard"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
+@container (max-width:340px) { :root[data-size="medium"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :root[data-size="medium"] .pb-part { height:var(--sc-rail-size); } :root[data-size="medium"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }

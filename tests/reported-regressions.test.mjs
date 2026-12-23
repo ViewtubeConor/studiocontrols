@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const legendRuntime = readFileSync(new URL("../legend-multi.js", import.meta.url), "utf8");
 
 test("collapsing module headers use the shared right chevron rail for none and split-left", () => {
   const start = app.indexOf("const StudioCollapsingTopSplitModule");
@@ -26,10 +27,10 @@ test("dropdown triggers do not hide their right chevron in none or split-left la
 });
 
 test("Legend Multi dropdown keeps its right chevron visible in its none layout", () => {
-  const start = app.indexOf("const StudioLegendMultiDropdown");
-  const end = app.indexOf("\n};", start) + 3;
-  const factory = app.slice(start, end);
-  assert.match(factory, /const right = rail\("chevron",\s*"end",\s*'data-chevron-rail="true"'\)/);
-  assert.match(factory, /\$\{right\}/);
+  const start = legendRuntime.indexOf("const CHEVRON_RAIL =");
+  const end = legendRuntime.indexOf("\n", start);
+  const chevronRail = legendRuntime.slice(start, end);
+  assert.match(chevronRail, /data-rail="end"[^>]*data-chevron-rail="true"/);
+  assert.match(legendRuntime, /\$\{CHEVRON_RAIL\}/);
   assert.doesNotMatch(css, /\.sc-dropdown-trigger\[data-split="none"\][^}]*display:\s*none/);
 });

@@ -22,15 +22,14 @@ test("all dropdown split variants use the shared trailing chevron rail", async (
 
 test("Legend Multi-Select uses the shared chevron rail without losing its label or count badge", async () => {
   const app = await read("../app.js");
-  const start = app.indexOf("const StudioLegendMultiDropdown");
-  const end = app.indexOf("const StudioTopSplitModule", start);
-  const legend = app.slice(start, end);
-  assert.match(legend, /const right = rail\("chevron", "end", 'data-chevron-rail="true"'\)/);
-  assert.match(legend, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
-  assert.match(legend, /data-end-rail="true"/);
-  assert.match(legend, /class="sc-legend-label"/);
-  assert.match(legend, /class="sc-legend-count-badge"/);
-  assert.doesNotMatch(legend, /sc-dropdown-chevron-inline/);
+  const runtime = await read("../legend-multi.js");
+  assert.match(runtime, /const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail"[^']*data-rail="end"[^']*data-chevron-rail="true"/);
+  assert.match(runtime, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
+  assert.match(runtime, /data-end-rail="true"/);
+  assert.match(runtime, /class="sc-legend-label"/);
+  assert.match(runtime, /class="sc-legend-count-badge"/);
+  assert.doesNotMatch(runtime, /sc-dropdown-chevron-inline/);
+  assert.match(app, /StudioLegendMulti\.create\(\{/);
 });
 
 test("none and left collapsing modules use the reserved disclosure rail", async () => {

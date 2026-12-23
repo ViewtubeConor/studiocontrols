@@ -1,8 +1,4 @@
-/* StudioRectSwitch - split-left rectangular switch.
-   Same split shell, divider stroke and label face as every other split-left control, but the left section is a
-   2:1 switch track instead of a square rail: the rail face is two rail-sizes wide and one rail-size tall, the
-   divider stroke stays inside the track, and the knob is a square that slides between the left and right ends.
-   Everything derives from the shared tier tokens, so it follows the global tier and the component grid. */
+/* StudioRectSwitch — shared split-shell geometry with left, reverse-right and centered variants. */
 .sc-rect-switch {
   --sc-rect-switch-track: calc(var(--sc-rail-size) * 2 + var(--sc-stroke));
   --sc-rect-switch-inset: var(--sc-stroke);
@@ -65,6 +61,91 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
   gap: 8px;
 }
+
+/* Reverse split-right: label first, switch rail on the right with its divider facing inward. */
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] {
+  grid-template-columns: minmax(0, 1fr) var(--sc-rect-switch-track);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-rect-switch__track {
+  grid-column: 2;
+  grid-row: 1;
+  border-right: 0;
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-split-label {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-inline: 10px;
+  text-align: right;
+}
+
+/* Center track with endpoint labels on both sides. */
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] {
+  grid-template-columns: minmax(0, 1fr) var(--sc-rect-switch-track) minmax(0, 1fr);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--sc-rect-switch-track);
+  min-width: var(--sc-rect-switch-track);
+  max-width: var(--sc-rect-switch-track);
+  border-inline: var(--sc-stroke) solid var(--sc-border);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 8px;
+  overflow: hidden;
+  color: #000;
+  font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing: var(--sc-tracking);
+  text-transform: var(--sc-case);
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+  white-space: nowrap;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
+  background: var(--sc-secondary);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
+  grid-column: 3;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--end {
+  background: color-mix(in srgb, var(--sc-primary) 50%, white);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--end,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--start {
+  background: var(--sc-secondary);
+}
+
+/* Fixed and floating specimens reuse StudioFieldLabel's canonical host and tag.
+   The underlying switch remains the same three-column center layout in both cases. */
+.sc-fl--rect-switch-center {
+  --sc-fl-rail-start: 0px;
+  --sc-fl-rail-end: 0px;
+  overflow: visible;
+}
+.sc-fl--rect-switch-center > .sc-rect-switch {
+  width: 100%;
+}
+.sc-fl--rect-switch-center[data-label-kind="floating"] > .sc-fl-tag {
+  left: 50%;
+  translate: -50% -50%;
+}
+.sc-fl--rect-switch-center[data-label-kind="floating"]:focus-within > .sc-fl-tag {
+  left: 50%;
+  translate: -50% -50%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sc-rect-switch__knob, .sc-rect-switch__track { transition: none !important; }
 }

@@ -6,10 +6,12 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("Legend Multi-Select is one standard-sized specimen inside the 03 Dropdown family", async () => {
   const app = await read("../app.js");
-  assert.match(app, /const StudioLegendMultiDropdown = \(id, initialSelected = \["a"\]\)/);
+  const runtime = await read("../legend-multi.js");
+  assert.match(runtime, /globalThis\.StudioLegendMulti = Object\.freeze\(\{ create: createLegendMulti \}\)/);
+  assert.match(app, /StudioLegendMulti\.create\(\{\n\s+id: "legend-standard"/);
+  assert.match(app, /legendStage\.append\(StudioLegendMulti\.create/);
   assert.match(app, /dropdownExamples\.append\(legendStage\)/);
-  assert.match(app, /legendStage\.innerHTML = StudioLegendMultiDropdown\("legend-standard"\)/);
-  assert.doesNotMatch(app, /renderLegendDropdownFamily|sc-legend-family|sc-legend-specimen|sc-legend-intro/);
+  assert.doesNotMatch(app, /StudioLegendMultiDropdown|renderLegendDropdownFamily|sc-legend-family|sc-legend-specimen|sc-legend-intro/);
   assert.doesNotMatch(app, /data-fixed-size=/);
 });
 

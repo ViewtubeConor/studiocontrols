@@ -60,3 +60,13 @@ test("square icon counter badges are corner-centered circles with tier-matched s
   assert.match(badge, /border:var\\(--sc-stroke\\) solid/);
   assert.doesNotMatch(badge, /min-width:18px|height:18px|padding:0 4px|border:2px/);
 });
+
+test("square icon like feedback animates badge contents without moving the anchored counter", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /class="sc-square-badge"[^>]*data-vt-square-badge[^>]*><span class="sc-square-badge-content">/);
+  assert.match(css, /\.sc-square-icon-button\[data-icon-effect="like"\]\[data-pop="true"\] \[data-vt-square-badge\] \.sc-square-badge-content \{ animation:sc-square-like-pop/);
+  assert.doesNotMatch(css, /\[data-vt-square-badge\]\s*\{[^}]*animation:sc-square-like-pop/);
+  const badge = css.match(/\.sc-square-badge\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(badge, /transform:translate\(50%,-50%\)/);
+});
