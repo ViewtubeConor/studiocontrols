@@ -8,9 +8,10 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("uploaded assets occupy the full centered 16:9 media canvas without circular clipping", async () => {
   const css = await read("../upload-frame.css");
-  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc\s*\{[^}]*width:\s*100%[^}]*height:\s*100%[^}]*border-radius:\s*0/s);
-  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc img\s*\{[^}]*object-fit:\s*cover[^}]*border-radius:\s*0/s);
+  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0[^}]*border-radius:\s*0/s);
+  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc img\s*\{[^}]*object-fit:\s*cover[^}]*object-position:\s*center/s);
   assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc::before/);
+  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc::after/);
   assert.match(css, /display:\s*none/);
 });
 
