@@ -35,6 +35,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 ## Repository context
 - references/repository-map.md — current repository map and browser load order.
 - references/task-routing-and-playbooks.md — task-specific execution routes.
+- references/pr-reconciliation.md — stale/overlapping PR inventory, preservation and selective-port workflow.
 - references/skill-validation-benchmarks.md — benchmark assignments for validating skill behavior.
 
 ## Templates
@@ -42,6 +43,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - templates/variant-record.md
 - templates/change-plan.md
 - templates/prototype-review.md
+- templates/pr-reconciliation-record.md
 
 ## Authority reminder
 These references are guidance, not a checklist to execute wholesale. Follow explicit user instructions and protected contracts. Use discretion to skip or adapt flexible guidance when it is irrelevant or counterproductive. Never skip a canonical source that owns the concern being changed.

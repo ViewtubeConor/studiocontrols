@@ -68,7 +68,7 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 ## 46–50 Repository operations
 46. Safe branch workflow — master skill Git and delivery.
 47. PR scope enforcement — master skill Git and delivery.
-48. PR reconciliation — master skill Git and delivery.
+48. PR reconciliation — pr-reconciliation.md and templates/pr-reconciliation-record.md.
 49. Decision records/changelog — templates and repository docs.
 50. Continuous skill improvement — adaptive-rule-governance.md and legacy-migration-map.md.
 
