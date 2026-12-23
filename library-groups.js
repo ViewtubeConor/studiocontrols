@@ -135,7 +135,7 @@
       node.dataset.libraryIndex = String(specimenIndex + 1);
       const specimenHeading = node.querySelector(".sc-section-head h2");
       if (specimenHeading) {
-        specimenHeading.textContent = specimenHeading.textContent.replace(/^\\s*\\d{2}\\s*\\/\\s*/, "");
+        specimenHeading.textContent = specimenHeading.textContent.replace(/^\s*\d{2}\s*\/\s*/, "");
         specimenHeading.dataset.libraryNumber = String(specimenIndex + 1).padStart(2, "0");
       }
       section.append(node);
