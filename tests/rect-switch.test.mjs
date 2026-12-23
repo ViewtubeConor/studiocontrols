@@ -15,23 +15,12 @@ test("rect switch track is a 2:1 split-left rail built from the shared tier toke
   assert.doesNotMatch(css, /var\(--sc-height\)/, "geometry comes from rail-size and stroke only");
 });
 
-test("rect switch exposes split-left, centered, fixed-center and floating-center layouts", async () => {
+test("rect switch reuses the split shell classes and exposes switch semantics", async () => {
   const js = await read("../rect-switch.js");
-  for (const hook of ["role", "switchchange", "setChecked", "getChecked", "window.StudioRectSwitch", "dataset.layout", "startText", "endText", "fixed-center", "floating-center"]) {
-    assert.ok(js.includes(hook), "missing " + hook);
+  for (const hook of ["sc-control sc-split-shell sc-split-control sc-rect-switch", 'data-split', 'root.setAttribute("role", "switch")', "aria-checked", "sc-rail sc-split-rail sc-rect-switch__track", "sc-split-label sc-face", "switchchange", "setChecked", "getChecked", "window.StudioRectSwitch"]) {
+    assert.ok(js.includes(hook.replace("data-split", 'root.dataset.split = "left"')), "missing " + hook);
   }
-  for (const label of ["TAGS", "NOTES", "CENTERED SWITCH", "FIXED CENTER LABEL", "FLOATING FIXED CENTER LABEL"]) {
-    assert.ok(js.includes('"' + label + '"'), "missing specimen " + label);
-  }
-  assert.doesNotMatch(js, /"SIZE"|"LIFECYCLE RIBBON"|"STATUS CHIPS"|"DIMENSIONS"/);
-});
-
-test("rect switch styles include centered switch and centered label treatments", async () => {
-  const css = await read("../rect-switch.css");
-  assert.match(css, /data-layout="center"/);
-  assert.match(css, /data-layout="fixed-center"/);
-  assert.match(css, /data-layout="floating-center"/);
-  assert.match(css, /\.sc-rect-switch__center-label/);
+  for (const label of ["TAGS", "NOTES", "SIZE", "LIFECYCLE RIBBON", "STATUS CHIPS", "DIMENSIONS"]) assert.ok(js.includes('"' + label + '"'), "missing label " + label);
 });
 
 test("page loads the rect switch stylesheet and script, and the script parses", async () => {
