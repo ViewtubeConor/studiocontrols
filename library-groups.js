@@ -110,6 +110,7 @@
   navigation.setAttribute("aria-label", "Library groups");
 
   const fragment = document.createDocumentFragment();
+  let compositionGroup = null;
   resolved.forEach((group, groupIndex) => {
     const link = document.createElement("a");
     link.href = "#" + group.id;
@@ -134,16 +135,20 @@
       node.dataset.libraryIndex = String(specimenIndex + 1);
       const specimenHeading = node.querySelector(".sc-section-head h2");
       if (specimenHeading) {
-        specimenHeading.textContent = specimenHeading.textContent.replace(/^\s*\d{2}\s*\/\s*/, "");
+        specimenHeading.textContent = specimenHeading.textContent.replace(/^\\s*\\d{2}\\s*\\/\\s*/, "");
         specimenHeading.dataset.libraryNumber = String(specimenIndex + 1).padStart(2, "0");
       }
       section.append(node);
     });
 
-    fragment.append(section);
+    if (group.id === "compositions") compositionGroup = section;
+    else fragment.append(section);
   });
 
   host.replaceChildren(navigation, fragment);
+  // Keep the component grid outside #direct-primitives so the app's delegated
+  // primitive click handler does not intercept the grid's own interactions.
+  if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
   host.setAttribute("aria-label", "Confirmed primitive library, organized into seven groups");
 })();
