@@ -64,10 +64,10 @@ var D2=[
 {id:"26.3",c:"SettingsControlRow",n:"Value Chevron",r:function(){
  var levels=["Basic","Expert","Genius"], selected=levels.indexOf(ui.model);
  var rows=levels.map(function(level,index){
-  if(index===selected)return'<button type="button" class="ac-shell ac-model-option ac-model-current" role="option" aria-selected="true" data-model-toggle aria-expanded="'+ui.modelOpen+'" data-model-position="'+index+'" style="--cols:minmax(0,1fr) var(--sc-split-rail-track)"><span class="ac-lab">'+level+'</span><span class="ac-rail chev" data-rail="end" aria-hidden="true">'+CHEV+'</span></button>';
+  if(index===selected)return'<button type="button" class="ac-shell ac-model-option ac-model-current" role="option" aria-selected="true" data-model-toggle aria-haspopup="listbox" aria-controls="default-model-options" aria-expanded="'+ui.modelOpen+'" data-model-position="'+index+'" style="--cols:minmax(0,1fr) var(--sc-split-rail-track)"><span class="ac-lab">'+level+'</span><span class="ac-rail chev" data-rail="end" aria-hidden="true">'+CHEV+'</span></button>';
   return ui.modelOpen?'<button type="button" class="ac-shell ac-model-option" role="option" aria-selected="false" data-model-choice="'+level+'" data-model-position="'+index+'" style="--cols:minmax(0,1fr)"><span class="ac-lab">'+level+'</span></button>':"";
  }).join("");
- return'<div class="ac-model-selector" data-model-selector data-ac-model="'+ui.model+'"><div class="ac-model-list" role="listbox" aria-label="Default model">'+rows+'</div></div>';
+ return'<div class="ac-model-selector" data-model-selector data-ac-model="'+ui.model+'"><div class="ac-model-list" id="default-model-options" role="listbox" aria-label="Default model">'+rows+'</div></div>';
 }},
 {id:"65.2",c:"Style Profile Editor",n:"Dimension Sliders",r:function(){return'<div class="ac-rows" style="gap:8px">'+[["Pace",70,8],["Formality",35,9],["Density",55,6]].map(function(x){return'<div class="ac-dim"><div class="ac-t"><span>'+x[0]+'</span><span>'+x[1]+'</span></div><div class="ac-meter" role="img" aria-label="'+x[0]+' '+x[1]+' percent"><i style="width:'+x[1]+'%;background:'+PAL[x[2]]+'"></i></div></div>'}).join("")+'</div>'}},
 {id:"71.1",c:"Schedule Builder",n:"Form Row",r:function(){return'<div class="ac-shell" style="--cols:minmax(0,1fr) auto auto auto"><span class="ac-lab">Ideas</span><span class="ac-rail wide" data-rail="end">Mon</span><span class="ac-rail wide" data-rail="end">9:00</span><span class="ac-rail wide" data-rail="end">\u00d75</span></div>'}},
@@ -100,6 +100,9 @@ function mount(){
   section("tanks","AI credit tanks","T02 \u00b7 T04 \u00b7 T05 \u00b7 T07 \u00b7 T19",states)+
   section("settings","AI settings and scheduling","32.1 \u00b7 31.2 \u00b7 27.3 \u00b7 32.3 \u00b7 26.3 \u00b7 65.2 \u00b7 71.1 \u00b7 73.2")+
   section("admin","AI internal admin","83.1 \u00b7 85C.1 \u00b7 ADMIN ROUTE ONLY"));
+ host.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&ui.modelOpen&&e.target.closest("[data-model-selector]")){e.preventDefault();ui.modelOpen=false;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();}
+ });
  host.addEventListener("click",function(e){
   var b=e.target.closest("[data-ac-state],[data-ac-sw],[data-ac-radio],[data-ac-flag],[data-model-toggle],[data-model-choice]");if(!b||!host.contains(b))return;
   var d=b.dataset;
