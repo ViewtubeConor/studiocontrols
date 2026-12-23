@@ -533,12 +533,12 @@ test("Legend Multi Dropdown shows the 44px standard specimen and two fixed 28px 
 
 
 test("Legend Multi uses the source X-checkbox mark and exposes menu visibility to assistive technology", async () => {
-  const app = await read("../app.js");
+  const runtime = await read("../legend-multi.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes("M 10 10 L 40 40"));
-  assert.ok(app.includes("M 40 10 L 10 40"));
-  assert.ok(app.includes('aria-multiselectable="true" aria-hidden="true"'));
-  assert.ok(app.includes('setAttribute("aria-hidden", "false")'));
+  assert.ok(runtime.includes("M 10 10 L 40 40"));
+  assert.ok(runtime.includes("M 40 10 L 10 40"));
+  assert.ok(runtime.includes('aria-multiselectable="true" aria-hidden="true"'));
+  assert.ok(runtime.includes('setAttribute("aria-hidden", "false")'));
   assert.match(css, /\.sc-legend-checkbox svg\s*\{[^}]*stroke-dasharray:60;[^}]*stroke-dashoffset:60/s);
   assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox svg\s*\{[^}]*stroke-dashoffset:0/s);
   assert.match(css, /@keyframes sc-legend-menu-open/);

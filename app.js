@@ -83,34 +83,6 @@ const LEGEND_MULTI_OPTIONS = [
   { value:"b",label:"SERIES B" },
   { value:"c",label:"SERIES C" }
 ];
-const StudioLegendMultiDropdown = (id, initialSelected = ["a"]) => {
-  const right = rail("chevron", "end", 'data-chevron-rail="true"');
-  const optionMarkup = LEGEND_MULTI_OPTIONS.map((option) => {
-    const selected = initialSelected.includes(option.value);
-    return `<div class="sc-option sc-legend-option" role="option" tabindex="0" aria-selected="${selected}" data-selected="${selected}" data-value="${option.value}" data-legend-option>
-      <span class="sc-legend-checkbox" aria-hidden="true"><svg viewBox="0 0 50 50"><path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/></svg></span>
-      <span class="sc-legend-option-text">${option.label}</span>
-    </div>`;
-  }).join("");
-  const selectedLabels = LEGEND_MULTI_OPTIONS.filter((option) => initialSelected.includes(option.value)).map((option) => option.label);
-  const firstLabel = selectedLabels[0] || "ANY";
-  const extra = Math.max(0, selectedLabels.length - 1);
-  return `
-    <div class="sc-dropdown sc-legend-multi" data-split="none" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-size="standard" data-open="false" data-selected-values="${initialSelected.join(",")}" data-legend-id="${id}">
-      <div class="sc-legend-anchor">
-        <span class="sc-legend-label">LEGEND</span>
-        <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger" type="button" data-split="none" data-end-rail="true" data-legend-trigger aria-label="Legend filters" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
-          <span class="sc-dropdown-label sc-legend-trigger-text"><span data-legend-label>${firstLabel}</span></span>
-          <span class="sc-legend-count-badge" data-legend-count aria-label="${extra} more selected" ${extra ? "" : "hidden"}>+${extra}</span>
-          ${right}
-        </button>
-      </div>
-      <div class="sc-menu sc-legend-menu" id="${id}-menu" role="listbox" aria-label="Legend filters" aria-multiselectable="true" aria-hidden="true">
-        <div class="sc-legend-options">${optionMarkup}</div>
-        <button class="sc-control sc-button sc-legend-clear" type="button" data-legend-clear ${initialSelected.length ? "" : "disabled"}>CLEAR ALL</button>
-      </div>
-    </div>`;
-};
 const StudioTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("layers", "start") : "";
   const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
@@ -469,7 +441,14 @@ function render() {
   if (dropdownExamples) {
     const legendStage = document.createElement("div");
     legendStage.className = "sc-stage";
-    legendStage.innerHTML = StudioLegendMultiDropdown("legend-standard");
+    legendStage.append(StudioLegendMulti.create({
+      id: "legend-standard",
+      label: "LEGEND",
+      items: LEGEND_MULTI_OPTIONS,
+      selectedValues: ["a"],
+      triggerAriaLabel: "Legend filters",
+      menuAriaLabel: "Legend filters"
+    }));
     dropdownExamples.append(legendStage);
   }
   applyPalette();
@@ -483,54 +462,6 @@ document.querySelector("#header-tone").addEventListener("change", (event) => app
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
-
-const updateLegendDropdown = (dropdown) => {
-  const selected = (dropdown.dataset.selectedValues || "").split(",").filter(Boolean);
-  const selectedLabels = LEGEND_MULTI_OPTIONS.filter((option) => selected.includes(option.value)).map((option) => option.label);
-  const label = dropdown.querySelector("[data-legend-label]");
-  const count = dropdown.querySelector("[data-legend-count]");
-  const clear = dropdown.querySelector("[data-legend-clear]");
-  if (label) label.textContent = selectedLabels[0] || "ANY";
-  if (count) {
-    const extra = Math.max(0, selectedLabels.length - 1);
-    count.textContent = "+" + extra;
-    count.hidden = extra === 0;
-    if (extra > 0) count.setAttribute("aria-label", extra + " more selected");
-    else count.removeAttribute("aria-label");
-  }
-  if (clear) clear.disabled = selected.length === 0;
-  dropdown.querySelectorAll("[data-legend-option]").forEach((option) => {
-    const isSelected = selected.includes(option.dataset.value);
-    option.dataset.selected = String(isSelected);
-    option.setAttribute("aria-selected", String(isSelected));
-  });
-};
-const closeLegendDropdown = (dropdown, restoreFocus = false) => {
-  dropdown.dataset.open = "false";
-  dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "false");
-  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "true");
-  if (restoreFocus) dropdown.querySelector("[data-legend-trigger]")?.focus({ preventScroll: true });
-};
-const openLegendDropdown = (dropdown) => {
-  dropdown.dataset.open = "true";
-  dropdown.querySelector("[data-legend-trigger]")?.setAttribute("aria-expanded", "true");
-  dropdown.querySelector(".sc-legend-menu")?.setAttribute("aria-hidden", "false");
-};
-const toggleLegendOption = (option) => {
-  const dropdown = option.closest(".sc-legend-multi");
-  if (!dropdown) return;
-  const selected = new Set((dropdown.dataset.selectedValues || "").split(",").filter(Boolean));
-  const value = option.dataset.value;
-  if (selected.has(value)) selected.delete(value);
-  else selected.add(value);
-  dropdown.dataset.selectedValues = [...selected].join(",");
-  updateLegendDropdown(dropdown);
-};
-document.addEventListener("pointerdown", (event) => {
-  document.querySelectorAll(".sc-legend-multi[data-open='true']").forEach((dropdown) => {
-    if (!dropdown.contains(event.target)) closeLegendDropdown(dropdown);
-  });
-});
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const studioButton = event.target.closest("[data-vt-studio-button]");
@@ -649,45 +580,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     panel.querySelector(".sc-text-box").textContent = content[index];
     return;
   }
-  const legendTrigger = event.target.closest("[data-legend-trigger]");
-  if (legendTrigger) {
-    const dropdown = legendTrigger.closest(".sc-legend-multi");
-    dropdown.dataset.open === "true" ? closeLegendDropdown(dropdown) : openLegendDropdown(dropdown);
-    return;
-  }
-  const legendOption = event.target.closest("[data-legend-option]");
-  if (legendOption) {
-    toggleLegendOption(legendOption);
-    return;
-  }
-  const legendClear = event.target.closest("[data-legend-clear]");
-  if (legendClear) {
-    const dropdown = legendClear.closest(".sc-legend-multi");
-    dropdown.dataset.selectedValues = "";
-    updateLegendDropdown(dropdown);
-    dropdown.querySelector("[data-legend-trigger]")?.focus({ preventScroll: true });
-    return;
-  }
 });
-document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
-  const dropdown = event.target.closest(".sc-legend-multi");
-  if (!dropdown) return;
-  const options = [...dropdown.querySelectorAll("[data-legend-option]")];
-  const currentIndex = options.indexOf(event.target.closest("[data-legend-option]"));
-  if (event.key === "Escape" && dropdown.dataset.open === "true") {
-    event.preventDefault();
-    closeLegendDropdown(dropdown, true);
-  } else if ((event.key === "Enter" || event.key === " ") && currentIndex >= 0) {
-    event.preventDefault();
-    toggleLegendOption(options[currentIndex]);
-  } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-    event.preventDefault();
-    if (dropdown.dataset.open !== "true") openLegendDropdown(dropdown);
-    const next = Math.max(0, Math.min(options.length - 1, currentIndex + (event.key === "ArrowDown" ? 1 : -1)));
-    options[next]?.focus({ preventScroll: true });
-  }
-});
-
 const closeDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
   const trigger = dropdown.querySelector("[data-dropdown-trigger]");
