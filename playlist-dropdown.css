@@ -232,3 +232,12 @@
   letter-spacing: .04em;
 }
 @media (prefers-reduced-motion: reduce) { .sc-playlist-chevron { transition: none; } }
+
+/* The specimen occupies a full-width stage inside the existing Dropdown family. */
+.sc-playlist-stage {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+.sc-playlist-stage > .sc-playlist { width: 100%; }
