@@ -39,6 +39,7 @@
   --vt-im-rail:var(--vt-im-face);
   --vt-im-font:var(--sc-supreme-font);
   --vt-im-text-stroke:var(--sc-supreme-text-stroke);
+  --vt-im-copy-pad:12px;
   box-sizing:border-box;
   display:flex;
   flex-direction:column;
@@ -127,7 +128,7 @@
   display:flex;
   align-items:center;
   min-width:0;
-  padding:0 12px;
+  padding:0 var(--vt-im-copy-pad);
   overflow:hidden;
   white-space:nowrap;
   font-family:var(--sc-font);
@@ -170,6 +171,8 @@
   --sc-icon-stroke:var(--sc-standard-icon-stroke);
   --sc-focus:var(--sc-standard-focus);
   --sc-inner-section-rail:var(--sc-standard-height);
+  --sc-rail-size:calc(var(--sc-standard-height) - (var(--sc-standard-stroke) * 2));
+  --sc-split-rail-track:calc(var(--sc-rail-size) + var(--sc-standard-stroke));
   --sc-module-body-inset:0px;
   display:grid;
   grid-template-columns:minmax(0,1fr);
