@@ -39,7 +39,7 @@ test("StudioSliderInput follows the global tier and shared slider value-cell typ
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
   assert.ok(css.includes("var(--sc-split-rail-track)"));
   assert.ok(css.includes("var(--sc-font-size)"));
-  assert.ok(css.includes("var(--sc-stroke)"));
+  assert.ok(css.includes("var(--sc-text-stroke)"));
 });
 
 test("StudioSliderInput script parses as valid JavaScript", async () => {
