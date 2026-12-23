@@ -800,5 +800,68 @@ document.addEventListener("pointerdown", (event) => {
   });
 });
 
+
+const uploadFrames = document.querySelectorAll(".sc-upload-frame");
+uploadFrames.forEach((frame) => {
+  const input = frame.querySelector("[data-upload-input]");
+  const choose = () => input?.click();
+  frame.addEventListener("click", (event) => { if (event.target !== input) choose(); });
+  frame.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); choose(); }
+  });
+  input?.addEventListener("change", () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    const image = frame.querySelector("[data-upload-preview]");
+    const label = frame.querySelector("[data-upload-filename]");
+    frame.dataset.mode = file.type.startsWith("video/") ? "video" : "image";
+    label.textContent = file.name.toUpperCase();
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = () => { image.src = String(reader.result); };
+      reader.readAsDataURL(file);
+    } else image.removeAttribute("src");
+  });
+  ["dragenter","dragover"].forEach((type) => frame.addEventListener(type, (event) => {
+    event.preventDefault(); frame.dataset.dragging = "true";
+  }));
+  ["dragleave","drop"].forEach((type) => frame.addEventListener(type, (event) => {
+    event.preventDefault(); frame.dataset.dragging = "false";
+  }));
+  frame.addEventListener("drop", (event) => {
+    const files = event.dataTransfer?.files;
+    if (!files?.length || !input) return;
+    input.files = files;
+    input.dispatchEvent(new Event("change", { bubbles:true }));
+  });
+});
+const updateVideoCatalog = (catalog) => {
+  const query = (catalog.querySelector("[data-video-search]")?.value || "").trim().toLowerCase();
+  const format = catalog.querySelector("[data-video-format]")?.value || "all";
+  const sort = catalog.querySelector("[data-video-sort]")?.value || "date";
+  const list = catalog.querySelector("[data-video-list]");
+  const options = [...catalog.querySelectorAll("[data-video-option]")];
+  options.sort((a,b) => {
+    if (sort === "title") return a.dataset.title.localeCompare(b.dataset.title);
+    if (sort === "views") return Number(b.dataset.views.replace(/[^0-9.]/g,"")) - Number(a.dataset.views.replace(/[^0-9.]/g,""));
+    if (sort === "length") return b.dataset.duration.localeCompare(a.dataset.duration);
+    return new Date(b.dataset.date) - new Date(a.dataset.date);
+  });
+  options.forEach((option) => {
+    const visible = (format === "all" || option.dataset.format === format) && option.dataset.title.toLowerCase().includes(query);
+    option.hidden = !visible;
+    list.append(option);
+  });
+  let empty = list.querySelector(".sc-video-empty");
+  if (!options.some((option) => !option.hidden)) {
+    if (!empty) { empty = document.createElement("div"); empty.className = "sc-video-empty"; empty.textContent = "NO MATCHING VIDEOS"; list.append(empty); }
+  } else empty?.remove();
+};
+document.querySelectorAll(".sc-video-catalog").forEach((catalog) => {
+  catalog.querySelector("[data-video-search]")?.addEventListener("input", () => updateVideoCatalog(catalog));
+  catalog.querySelector("[data-video-format]")?.addEventListener("change", () => updateVideoCatalog(catalog));
+  catalog.querySelector("[data-video-sort]")?.addEventListener("change", () => updateVideoCatalog(catalog));
+});
+
 randomizePalette();
 render();
