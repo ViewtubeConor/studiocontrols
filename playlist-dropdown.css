@@ -1,0 +1,234 @@
+/* Playlist multi-dropdown: Legend Multi structure, with a creation row at the menu top.
+   All dimensions inherit the active Studio Controls tier. */
+.sc-playlist {
+  --sc-playlist-check: calc(var(--sc-height) * .62);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: calc(var(--sc-height) * .27);
+  color: #000;
+  font-family: var(--sc-font);
+  text-transform: uppercase;
+}
+.sc-playlist-label {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--sc-height) * -.2);
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--sc-height) * .4545);
+  padding: 0 10px;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: var(--sc-secondary);
+  color: #000;
+  font-size: calc(var(--sc-height) * .318);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: .055em;
+}
+.sc-playlist-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sc-height);
+  margin: 0;
+  padding: 0 calc(var(--sc-height) * .72) 0 12px;
+  overflow: hidden;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+}
+.sc-playlist-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-playlist-count {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: calc(var(--sc-height) * .48);
+  height: calc(var(--sc-height) * .48);
+  padding: 0 4px;
+  border-radius: max(2px, calc(var(--sc-height) * .08));
+  background: #000;
+  color: #fff;
+  font-size: calc(var(--sc-font-size) * .62);
+  -webkit-text-stroke: 0;
+}
+.sc-playlist-chevron {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: calc(var(--sc-height) * .64);
+  height: 100%;
+  transition: transform 160ms cubic-bezier(.2,.75,.2,1);
+}
+.sc-playlist-chevron svg {
+  display: block;
+  width: 70%;
+  height: 70%;
+  fill: none;
+  stroke: #000;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-playlist-trigger[aria-expanded="true"] .sc-playlist-chevron { transform: rotate(180deg); }
+.sc-playlist-trigger:focus-visible,
+.sc-playlist input:focus-visible,
+.sc-playlist button:focus-visible {
+  outline: calc(var(--sc-stroke) * .65) solid var(--sc-secondary);
+  outline-offset: 0;
+}
+.sc-playlist-menu {
+  position: absolute;
+  z-index: 3000;
+  top: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(440px, 72vh);
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: #fff;
+}
+.sc-playlist-menu[hidden] { display: none; }
+.sc-playlist-create {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(calc(var(--sc-height) * 1.55), auto);
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 4px;
+  border-bottom: var(--sc-stroke) solid #000;
+}
+.sc-playlist-input,
+.sc-playlist-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--sc-height);
+  margin: 0;
+  padding: 0 10px;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: #fff;
+  color: var(--sc-primary);
+  font: var(--sc-weight) calc(var(--sc-font-size) * .72)/1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: .2px currentColor;
+}
+.sc-playlist-input::placeholder,
+.sc-playlist-search::placeholder { color: #555; opacity: 1; }
+.sc-playlist-create-button,
+.sc-playlist-actions button {
+  box-sizing: border-box;
+  min-width: 0;
+  height: var(--sc-height);
+  margin: 0;
+  padding: 0 8px;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: var(--sc-secondary);
+  color: #000;
+  cursor: pointer;
+  font: var(--sc-weight) calc(var(--sc-font-size) * .7)/1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+}
+.sc-playlist-create-button:disabled { opacity: .5; cursor: wait; }
+.sc-playlist-search-row { width: 100%; }
+.sc-playlist-options {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  max-height: calc(var(--sc-height) * 5.5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sc-playlist-option {
+  display: grid;
+  grid-template-columns: var(--sc-playlist-check) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--sc-height);
+  margin: 0;
+  padding: 0 8px;
+  border: var(--sc-stroke) solid var(--sc-border, #000);
+  border-radius: var(--sc-radius);
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  text-align: left;
+  font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+}
+.sc-playlist-option[aria-selected="true"] { background: var(--sc-secondary); }
+.sc-playlist-option[data-active="true"],
+.sc-playlist-option:hover { outline: var(--sc-focus) solid var(--sc-secondary); outline-offset: 0; }
+.sc-playlist-check {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--sc-playlist-check);
+  height: var(--sc-playlist-check);
+  border: var(--sc-stroke) solid #000;
+  border-radius: max(2px, calc(var(--sc-playlist-check) * .15));
+  background: #fff;
+}
+.sc-playlist-check svg { width: 70%; height: 70%; fill: none; stroke: #000; stroke-width: 2; opacity: 0; }
+.sc-playlist-option[aria-selected="true"] .sc-playlist-check { background: var(--sc-primary); }
+.sc-playlist-option[aria-selected="true"] .sc-playlist-check svg { opacity: 1; }
+.sc-playlist-option-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-playlist-empty {
+  padding: 10px 8px;
+  border: var(--sc-stroke) solid #000;
+  border-radius: var(--sc-radius);
+  background: #fff;
+  font-size: calc(var(--sc-font-size) * .68);
+  font-weight: 1000;
+  text-align: center;
+}
+.sc-playlist-empty[hidden] { display: none; }
+.sc-playlist-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.sc-playlist-actions button { background: #fff; }
+.sc-playlist-status {
+  min-height: calc(var(--sc-height) * .35);
+  padding: 2px 4px 0;
+  font-size: max(9px, calc(var(--sc-font-size) * .42));
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+@media (prefers-reduced-motion: reduce) { .sc-playlist-chevron { transition: none; } }
