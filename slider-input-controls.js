@@ -126,7 +126,6 @@
     };
     root.getValue = current;
     root.destroy = () => slider.destroy?.();
-    root.append;
     root.dataset.value = String(initial);
     return root;
   }
