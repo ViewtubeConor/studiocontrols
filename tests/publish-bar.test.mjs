@@ -14,8 +14,9 @@ test("publish bar adds no tier values: geometry comes from tokens.css", () => {
 });
 
 test("rails reuse the split-rail track and divider stroke", () => {
-  assert.match(css, /\.pb-part\s*>\s*\.sc-rail\s*\{[^}]*flex:\s*0 0 var\(--sc-split-rail-track\)[^}]*border-right:\s*var\(--sc-stroke\)/s);
-  assert.match(css, /\.pb-bar \.pb-stack\s*\{[^}]*var\(--sc-split-rail-track\)[^}]*border-left:\s*var\(--sc-stroke\)/s);
+  assert.match(css, /\.pb-part\s*>\s*\.sc-rail,\s*\.pb-stack\s*\{[^}]*flex:\s*0 0 var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.pb-part\s*>\s*\.sc-rail\s*\{[^}]*border-right:\s*var\(--sc-stroke\)/s);
+  assert.match(css, /\.pb-bar \.pb-stack\s*\{[^}]*border-left:\s*var\(--sc-stroke\)/s);
 });
 
 test("trigger text inherits the library face and weight", () => {
@@ -39,4 +40,28 @@ test("press and hold matches the number-controls delay and repeat", () => {
 test("no pp- specimen classes, emoji or text-glyph chevrons", () => {
   assert.doesNotMatch(css + js, /\bpp-/);
   assert.doesNotMatch(js, /[\u2713\u2039\u203A]/);
+});
+
+test("rail tracks override the library rail-size cap so the face stays square", () => {
+  assert.match(css, /\.pb-part\s*>\s*\.sc-rail,\s*\.pb-stack\s*\{[^}]*min-width:\s*var\(--sc-split-rail-track\)[^}]*max-width:\s*var\(--sc-split-rail-track\)/s);
+});
+
+test("only the outer rails take the corner radius; interior rails are square", () => {
+  assert.match(js, /rail\(CLK, "inner"\)/);
+  assert.match(css, /\.pb-part\s*>\s*\.sc-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);
+  assert.match(css, /\.pb-stack\[data-rail="end"\]\s*\{[^}]*border-radius:/s);
+});
+
+test("rail icons are not nudged off-centre", () => {
+  assert.match(css, /\.pb-part\s*>\s*\.sc-rail \.sc-icon\s*\{[^}]*transform:\s*none/s);
+});
+
+test("date face shows month and day only", () => {
+  assert.match(js, /const faceText = \(iso\) => `\$\{MON\[utc\(iso\)\.getUTCMonth\(\)\]\} \$\{utc\(iso\)\.getUTCDate\(\)\}`/);
+  assert.match(js, /dateFace\.textContent = faceText\(s\.date\)/);
+});
+
+test("trigger stays one row: time part hugs content and stacked rows keep a square face", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*minmax\(max-content,1fr\) max-content/s);
+  assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
 });

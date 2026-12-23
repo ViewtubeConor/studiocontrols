@@ -26,13 +26,14 @@
   };
   const todayIso = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; };
 
+  const faceText = (iso) => `${MON[utc(iso).getUTCMonth()]} ${utc(iso).getUTCDate()}`;
   const dateText = (iso) => `${DOW[utc(iso).getUTCDay()]} ${MON[utc(iso).getUTCMonth()]} ${utc(iso).getUTCDate()}`;
   const clock = (t) => `${Math.floor(t / 60) % 12 || 12}:${pad(t % 60)}`;
   const half = (t) => (t < 720 ? "AM" : "PM");
   const wrap = (t) => ((t % 1440) + 1440) % 1440;
 
   const svg = (p, cls = "sc-icon") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
-  const rail = (p) => `<span class="sc-rail sc-split-rail" data-rail="start" aria-hidden="true">${svg(p)}</span>`;
+  const rail = (p, side = "start") => `<span class="sc-rail sc-split-rail" data-rail="${side}" aria-hidden="true">${svg(p)}</span>`;
   const face = () => `<button type="button" class="sc-split-label sc-face pb-face" data-toggle aria-expanded="false"></button>`;
   const CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>';
   const CLK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
@@ -49,10 +50,10 @@
     root.className = "pb";
     root.dataset.vtLibraryComponent = "StudioPublishBar";
     root.innerHTML = `
-      <div class="sc-control sc-split-shell pb-bar" data-geometry="shared-split">
+      <div class="sc-control sc-split-shell sc-split-control pb-bar" data-geometry="shared-split">
         <div class="pb-part">${rail(CAL)}${face()}</div>
-        <div class="pb-part">${rail(CLK)}${face()}
-          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-step="1" aria-label="One minute later">${svg(UP, "")}</button><button type="button" class="sc-side-action" data-step="-1" aria-label="One minute earlier">${svg(DOWN, "")}</button></span>
+        <div class="pb-part">${rail(CLK, "inner")}${face()}
+          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="inner"><button type="button" class="sc-side-action" data-step="1" aria-label="One minute later">${svg(UP, "")}</button><button type="button" class="sc-side-action" data-step="-1" aria-label="One minute earlier">${svg(DOWN, "")}</button></span>
           <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-half="AM">AM</button><button type="button" class="sc-side-action" data-half="PM">PM</button></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
@@ -82,7 +83,7 @@
       if (on) list.scrollTop = on.offsetTop - list.offsetTop - list.clientHeight / 2 + on.offsetHeight / 2;
     });
     const paintDate = () => {
-      dateFace.textContent = dateText(s.date);
+      dateFace.textContent = faceText(s.date);
       dateFace.setAttribute("aria-label", "Publish date " + dateText(s.date));
       const today = todayIso(), view = utc(s.view), month = view.getUTCMonth();
       const saturday = addDays(today, (6 - utc(today).getUTCDay() + 7) % 7 || 7);

@@ -13,6 +13,13 @@ A video publish date and time bar: a split trigger (date 2/3, time 1/3) that ope
 | Panel | `.sc-menu`; rows and days are `.sc-option` |
 | Schedule button | `.sc-control.sc-button` |
 
+## Geometry
+- Every rail is a square face (tier height minus both strokes) plus one divider stroke, so its track is `--sc-split-rail-track` wide. The library `.sc-rail` max-width cap is overridden so the divider fits inside the track.
+- Only the outer calendar rail and the AM/PM rail take the corner radius (`radius - stroke`). The clock and chevron rails are square.
+- Rail icons use `min(var(--sc-font-size), 90%)` with the tier icon stroke and no vertical offset.
+- The date face shows month and day only (for example `DEC 24`). The weekday stays in the aria label and the footer.
+- The time part sizes to its content and reserves the width of `12:58`, so stepping never moves the rails. The date part takes the remaining width. The parts stack only when the container is narrower than the bar's own minimum at that tier.
+
 ## Rules
 - No tier value is declared in `publish-bar.css`; all geometry comes from `tokens.css`.
 - Press and hold uses the number-controls timing (350ms delay, 100ms repeat), accelerating to 25ms.
