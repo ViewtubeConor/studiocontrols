@@ -99,7 +99,7 @@
       overlay.style.opacity="";
       overlay.style.background="";
       root.dataset.value=String(next);
-      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(next===(index===1))));
+      handle.dataset.active=String(next);\n      buttons.forEach((button,index)=>{button.setAttribute("aria-pressed",String(next===(index===1)));button.classList.toggle("is-active",next===(index===1));});
     };
     const cancel=()=>{
       cancelAnimationFrame(frame);
