@@ -2360,3 +2360,55 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
+
+/* Standalone square icon buttons use the global tier as both dimensions. */
+.sc-square-icon-family {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  width:100%;
+}
+.sc-square-icon-button {
+  display:grid;
+  place-items:center;
+  flex:0 0 var(--sc-height);
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  aspect-ratio:1 / 1;
+  padding:0;
+  background:var(--sc-primary);
+  color:#000;
+  -webkit-text-stroke:0;
+  transition:background-color 160ms ease, color 160ms ease;
+}
+.sc-square-icon-button .sc-icon {
+  display:block;
+  width:min(var(--sc-font-size),68%);
+  height:min(var(--sc-font-size),68%);
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.sc-square-icon-button[data-selected="true"] {
+  background:var(--sc-secondary);
+  color:#000;
+}
+.sc-square-icon-button:hover:not(:disabled) {
+  filter:brightness(.96);
+}
+.sc-square-icon-button:active:not(:disabled) {
+  filter:brightness(.9);
+}
+.sc-square-icon-button:disabled {
+  cursor:not-allowed;
+  opacity:.45;
+}
