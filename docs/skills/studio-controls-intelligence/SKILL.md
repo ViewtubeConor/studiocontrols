@@ -115,7 +115,7 @@ Inspect the actual default branch and current tip for each task. Follow the user
 
 ## Reference selection
 
-Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. If canonical sources conflict, stop and report the conflict.
+Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents; references/task-routing-and-playbooks.md provides end-to-end task routes. Validate the skill against references/skill-validation-benchmarks.md when improving the system. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. If canonical sources conflict, stop and report the conflict.
 
 ## Completion standard
 
