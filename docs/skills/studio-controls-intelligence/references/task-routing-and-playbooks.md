@@ -87,5 +87,17 @@ Read: production-promotion.md, primitive-engineering.md, component-family-engine
 5. Require explicit user authorization.
 6. Update catalog and run coverage/contract checks.
 
+## Reconcile open or stale pull requests
+Read: pr-reconciliation.md and templates/pr-reconciliation-record.md.
+1. Verify the actual default branch and current tip.
+2. Inventory relevant open PRs, base/head SHAs, changed paths, reviews and CI.
+3. Compare every relevant head against today's default branch.
+4. Build a shared-file and behavior overlap map.
+5. Classify each PR as keep, rebase candidate, selective port, superseded, blocked or close candidate.
+6. Inspect current source and complete relevant patches before preserving work.
+7. Port only missing, compatible behavior to a new current-base branch when authorized.
+8. Never merge, close, retarget, force-push or rewrite a PR without explicit authorization.
+9. Verify final PR status and report unresolved work.
+
 ## Documentation-only work
 Read only the references that own the facts being documented. Inspect current source for factual claims, update related navigation and registry entries, check links and avoid presenting historical notes as current authority.
