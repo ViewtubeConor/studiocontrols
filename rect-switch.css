@@ -1,8 +1,4 @@
-/* StudioRectSwitch - split-left rectangular switch.
-   Same split shell, divider stroke and label face as every other split-left control, but the left section is a
-   2:1 switch track instead of a square rail: the rail face is two rail-sizes wide and one rail-size tall, the
-   divider stroke stays inside the track, and the knob is a square that slides between the left and right ends.
-   Everything derives from the shared tier tokens, so it follows the global tier and the component grid. */
+/* StudioRectSwitch — shared split-shell geometry with left, reverse-right and centered variants. */
 .sc-rect-switch {
   --sc-rect-switch-track: calc(var(--sc-rail-size) * 2 + var(--sc-stroke));
   --sc-rect-switch-inset: var(--sc-stroke);
@@ -65,6 +61,92 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
   gap: 8px;
 }
+
+/* Reverse split-right: label first, switch rail on the right with its divider facing inward. */
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] {
+  grid-template-columns: minmax(0, 1fr) var(--sc-rect-switch-track);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-rect-switch__track {
+  grid-column: 2;
+  grid-row: 1;
+  border-right: 0;
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-split-label {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-inline: 10px;
+  text-align: right;
+}
+
+/* Center track with endpoint labels on both sides. */
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] {
+  grid-template-columns: minmax(0, 1fr) var(--sc-rect-switch-track) minmax(0, 1fr);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
+  grid-column: 2;
+  grid-row: 1;
+  width: var(--sc-rect-switch-track);
+  min-width: var(--sc-rect-switch-track);
+  max-width: var(--sc-rect-switch-track);
+  border-inline: var(--sc-stroke) solid var(--sc-border);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 8px;
+  overflow: hidden;
+  color: #000;
+  font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing: var(--sc-tracking);
+  text-transform: var(--sc-case);
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+  white-space: nowrap;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start { grid-column: 1; }
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end { grid-column: 3; }
+
+/* Fixed and floating center labels retain the split-left rail geometry. */
+.sc-rect-switch[data-layout="fixed-center"] > .sc-split-label,
+.sc-rect-switch[data-layout="floating-center"] > .sc-split-label { opacity: 0; }
+.sc-rect-switch__center-label {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--sc-rect-switch-track) + var(--sc-stroke));
+  right: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 8px;
+  overflow: hidden;
+  color: #000;
+  font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing: var(--sc-tracking);
+  text-transform: var(--sc-case);
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.sc-rect-switch[data-layout="floating-center"] { overflow: visible; }
+.sc-rect-switch[data-layout="floating-center"] .sc-rect-switch__center-label {
+  top: 0;
+  left: 50%;
+  right: auto;
+  width: max-content;
+  max-width: calc(100% - var(--sc-rect-switch-track) - var(--sc-stroke) * 2);
+  padding: 0 6px;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: calc(var(--sc-radius) * .5);
+  background: var(--sc-secondary);
+  font-size: calc(var(--sc-font-size) * .62);
+  transform: translate(-50%, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sc-rect-switch__knob, .sc-rect-switch__track { transition: none !important; }
 }
