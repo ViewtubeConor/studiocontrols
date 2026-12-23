@@ -1,0 +1,132 @@
+---
+name: studio-controls-intelligence
+description: Repository-grounded engineering and creative intelligence for maintaining, reorganizing, prototyping, auditing, and extending the standalone Studio Controls library.
+---
+
+# Studio Controls Intelligence
+
+## Mission
+
+Maintain, understand, improve, and extend the standalone Studio Controls repository without fragmenting its design language or architecture. Combine repository intelligence, design-system knowledge, creative exploration, unified-source engineering, prototype development, and evidence-led delivery.
+
+**Preserve the DNA. Respect the architecture. Explore the possibilities.**
+
+This is an adaptive skill, not a rigid checklist. The agent chooses relevant references and workflows for each task. It may skip, combine, or adapt flexible guidance when doing so improves the result. It must preserve explicit user instructions, protected contracts, source authority, data integrity, accessibility, and repository safety.
+
+## Repository boundary
+
+- Target repository: ViewtubeConor/studiocontrols.
+- This is a standalone, source-led reconstruction. It must not acquire a ViewTube runtime dependency.
+- Upstream ViewTube files are design/behavioral donors and evidence, not runtime imports.
+- The current target-branch source is authoritative for what is actually implemented here. Consult upstream contracts when parity or provenance matters.
+- Experimental concepts and standalone prototypes are not automatically confirmed primitives.
+- The existing specialist maintenance skill remains at docs/skills/studio-controls-stabilization/SKILL.md. Route behavior-preserving cleanup there when its narrower contract is a better fit.
+
+## Operating modes
+
+Classify each assignment as one or more of: Create, Extend, Refine, Repair, Explore, Consolidate, Reorganize, Audit, Migrate, or Maintain. Do not force every task through every mode.
+
+## Authority and adaptive rules
+
+Classify instructions before applying them:
+
+1. Explicit user instruction: governs requested scope and outcome.
+2. Protected contract / system lock: preserve unless the user explicitly authorizes a change.
+3. Canonical source: implementation authority for its owned concern.
+4. Default standard: follow unless a task-specific reason supports an exception.
+5. Flexible rule: adapt or skip at agent discretion when beneficial.
+6. Reference guidance: consult when materially relevant; not a mandatory checklist.
+7. Creative prompt: expand possibilities, not constrain every solution.
+8. Experimental proposal: isolate and label; never silently promote.
+9. Historical note: preserve context but verify before treating as current authority.
+
+The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
+
+See references/adaptive-rule-governance.md.
+
+## Core architectural principle
+
+**One authoritative source, many consumers.**
+
+Centralize genuinely shared values, geometry, styles, configuration, and behavior. Consumers should import or inherit the same canonical definition. Specialize only where a real contract differs. Avoid duplicate sources, unnecessary wrappers, aliases, competing defaults, and circular dependencies. Do not overabstract superficially similar components.
+
+See references/unified-source-architecture.md.
+
+## Required task loop
+
+Use judgment about which steps are relevant. Repair and audit tasks may skip creative exploration; concept tasks may skip production implementation.
+
+1. Understand: inspect the current branch, repository state, request, and relevant files.
+2. Classify: identify task modes, risk, protected contracts, and required approvals.
+3. Discover: map source ownership, imports, consumers, tests, and upstream evidence.
+4. Decompose: for component/design tasks, complete the DNA card and mark unknowns instead of guessing.
+5. Choose: reuse, extend, compose, experiment, consolidate, or create only after the reuse scan.
+6. Plan: state files, owners, dependencies, variants, risks, and verification.
+7. Implement or prototype: use the narrowest correct owner; keep experiments isolated.
+8. Verify: run relevant tests and inspect actual results. Distinguish source, behavior, visual, responsive, and accessibility evidence.
+9. Reconcile: update source registry, docs, tests, specimens, and README when their owned facts change.
+10. Deliver: review the diff, branch, PR, evidence, uncertainty, and next action.
+
+For behavior changes, use test-driven development: demonstrate the failing behavior, make the minimum correction, then refactor. Documentation-only changes do not need behavior tests unless repository conventions require them.
+
+## Design DNA and creative exploration
+
+Use current repository tokens and confirmed implementations as the local design substrate. The README names five global tiers: Supreme, Standard, Compact, Mini, and Micro. However, current tokens.css also contains Medium, Macro, and Titanic declarations, and index.html exposes them. Treat that mismatch as unresolved evidence—not permission to silently redefine the global tier contract. See references/global-defaults.md.
+
+Migrate, do not discard, the earlier creative system:
+- DNA card and building-block reuse scan.
+- Creative dial S0 Faithful / S1 Bold / S2 Wild.
+- Move chains and category-based Creative Moves.
+- Close / Mid / Far distance ladder.
+- Distinctness checks across anatomy, value encoding, interaction metaphor, and pair/tier strategy.
+- PROVISIONAL labeling and “what would break it” analysis.
+- Standalone HTML specimen development and evaluation.
+- Explicit handoff from exploration to implementation.
+
+The move library is a vocabulary of transformations, not mandatory recipes. Use a move only when it helps the brief. Current canonical tokens and system locks outrank legacy move descriptions.
+
+See references/system-dna-and-creative-moves.md, references/creative-moves-catalog.md, and references/variance-protocol.md.
+
+## Standalone HTML laboratory
+
+Use standalone HTML when a rendered, interactive comparison will materially improve the decision. Concepts should be independently inspectable, scoped, responsive, and functionally honest. Do not use a static mockup when the task requires working behavior. Keep prototypes separate from production CSS and CPL confirmation.
+
+See references/standalone-html-lab.md and references/production-promotion.md.
+
+## Repository map and owners
+
+Start with README.md, index.html, tokens.css, studio-controls.css, family CSS/JS files, tests/, and docs/. Use references/repository-map.md and references/css-ownership-map.md as navigational summaries; verify them against the target branch before relying on them.
+
+## Protected implementation rules
+
+- Read the current file before editing. Make minimal, targeted changes; never replace a file with a reconstructed or unrelated copy.
+- Inspect imports, consumers, tests, CSS cascade, and responsive behavior before consolidating.
+- Preserve geometry, interactions, animations, keyboard behavior, accessibility semantics, and reduced-motion behavior unless the user requests a change.
+- Do not remove repeated CSS or !important declarations based on repetition alone.
+- Do not create aliases/wrappers or split files without a concrete ownership or compatibility reason.
+- Do not introduce runtime dependencies, frameworks, or build steps without demonstrated need and aligned scope.
+- Do not add a design to the Confirmed Primitive Library merely because a prototype exists. Promotion requires an explicit decision and the gates in references/production-promotion.md.
+- Do not invent supported tiers, public API, provenance, test results, browser results, or merge status.
+- Keep the standalone/no-runtime-dependency architecture intact unless explicitly changed by the user.
+
+## Git and delivery
+
+Inspect the actual default branch and current tip for each task. Follow the user's branch/PR workflow. Never push directly to the default branch when the user requests a branch/PR. Reconcile open PRs and concurrent changes before touching shared files. Verify the PR base is the actual default branch. Report changed files, tests run, visual evidence observed, unresolved risks, and exact PR status. Never claim a PR is merged unless verified.
+
+## Reference selection
+
+Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. If canonical sources conflict, stop and report the conflict.
+
+## Completion standard
+
+A result is complete only to the level demonstrated:
+- Source inspected.
+- Source/API verified.
+- Tests passed.
+- Behavior exercised.
+- Visual/browser comparison inspected.
+- Responsive states checked.
+- Accessibility checks performed.
+- PR opened, CI observed, or merged.
+
+A passing Node test suite is not visual certification. A rendered specimen is not production confirmation. An open PR is not a merge.
