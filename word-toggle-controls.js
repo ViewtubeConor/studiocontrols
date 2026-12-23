@@ -1,166 +1,317 @@
 (() => {
   "use strict";
-  const tiers = ["supreme", "standard", "compact", "mini", "micro"];
-  const skins = ["solid", "color-swap", "white-indicator", "black-indicator"];
-  const verticalVariants = ["primary-secondary", "black-fill", "primary-white-handle", "white-fill"];
-  const labels = { solid:"V1 · PRIMARY / SECONDARY", "color-swap":"V2 · PRIMARY ↔ SECONDARY", "white-indicator":"V3 · WHITE INDICATOR", "black-indicator":"V4 · BLACK INDICATOR" };
-  const variantLabels = { "primary-secondary":"PRIMARY / SECONDARY", "black-fill":"BLACK FILL", "primary-white-handle":"PRIMARY + WHITE HANDLE", "white-fill":"WHITE FILL" };
-  const wordsFor = (skinIndex) => skinIndex === 0 ? ["WRITE","CREATE"] : ["OFF","ON"];
 
-  function installMotion(root, handle, overlay, getBounds, value, variant, vertical) {
-    let current = Boolean(value);
-    let frame = 0;
-    let busy = false;
-    let step = 0;
-    const reduced = () => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
-    const settle = () => {
-      const b = getBounds(current ? 1 : 0);
-      if (b) {
-        if (vertical) { handle.style.top = b.start + "px"; handle.style.height = b.size + "px"; }
-        else { handle.style.left = b.start + "px"; handle.style.width = b.size + "px"; }
-      }
-      root.dataset.value = String(current);
-      overlay.style.display = "none";
-      overlay.style.clipPath = "";
-      overlay.style.opacity = "";
-      handle.style.background = "";
+  const TIER = {
+    titanic: { height:92, font:80, stroke:6, radius:12, textStroke:1.4 },
+    macro: { height:76, font:66, stroke:5, radius:8, textStroke:1.2 },
+    supreme: { height:60, font:52, stroke:3, radius:6, textStroke:1 },
+    standard: { height:44, font:38, stroke:3, radius:6, textStroke:1 },
+    medium: { height:36, font:30, stroke:3, radius:6, textStroke:.8 },
+    compact: { height:28, font:24, stroke:2, radius:4, textStroke:.5 },
+    mini: { height:20, font:17.5, stroke:1.5, radius:3, textStroke:.4 },
+    micro: { height:12, font:10, stroke:1, radius:2, textStroke:.4 }
+  };
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const mix = (a,b,t) => a + (b-a)*t;
+  const smooth = n => { const t=clamp(n); return t*t*(3-2*t); };
+  const easeOut = n => 1-Math.pow(1-clamp(n),3);
+  const easeInOut = n => { const t=clamp(n); return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  const reducedMotion = () => typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tierName = () => TIER[document.querySelector("#size-tier")?.value] ? document.querySelector("#size-tier").value : "standard";
+  const setTier = (root, tier) => {
+    root.dataset.size = tier;
+    root.dataset.vtWordToggleSize = String(TIER[tier].height);
+    root.dataset.vtStudioControl = "true";
+    root.style.setProperty("--sc-height", TIER[tier].height + "px");
+    root.style.setProperty("--sc-font-size", TIER[tier].font + "px");
+    root.style.setProperty("--sc-stroke", TIER[tier].stroke + "px");
+    root.style.setProperty("--sc-radius", TIER[tier].radius + "px");
+    root.style.setProperty("--sc-text-stroke", TIER[tier].textStroke + "px");
+    root.classList.remove(...Object.keys(TIER).map(name => "is-" + name));
+    root.classList.add("is-" + tier);
+    root.measure?.();
+  };
+  const fireChange = (root, value) => {
+    root.dataset.value = String(value);
+    root.dispatchEvent(new CustomEvent("change", { bubbles:true, detail:{ value } }));
+    root.onValueChange?.(value);
+  };
+  const resolveColor = (root, color) => {
+    const probe=document.createElement("span");
+    probe.style.color=color;
+    root.append(probe);
+    const result=getComputedStyle(probe).color;
+    probe.remove();
+    const values=result.match(/[\\d.]+/g);
+    return values ? values.slice(0,3).map(Number) : null;
+  };
+  const blendColors = (root, first, second, progress) => {
+    if(first===second) return first;
+    const a=resolveColor(root,first), b=resolveColor(root,second);
+    if(!a||!b) return progress<1?first:second;
+    return "rgb("+a.map((channel,index)=>Math.round(mix(channel,b[index],progress))).join(" ")+")";
+  };
+
+  function createHorizontalWordToggle({ words=["OFF","ON"], value=false, skin="solid", size=tierName(), label="Word toggle" }={}) {
+    const root=document.createElement("div");
+    root.className="sc-source-word-toggle vt-studio-44-word-toggle is-"+skin;
+    root.dataset.horizontalWordToggle="true";
+    root.dataset.primitive="StudioWordToggle";
+    root.dataset.value=String(Boolean(value));
+    root.setAttribute("role","group");
+    root.setAttribute("aria-label",label);
+    root.setAttribute("data-vt-studio-width","content");
+    const handle=document.createElement("span");
+    handle.className="vt-studio-44-word-handle";
+    handle.setAttribute("aria-hidden","true");
+    const overlay=document.createElement("span");
+    overlay.className="vt-studio-44-word-handle-color";
+    overlay.setAttribute("aria-hidden","true");
+    handle.append(overlay);
+    const buttons=words.map((word,index)=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="sc-source-word-toggle__word";
+      button.textContent=word;
+      button.setAttribute("aria-pressed",String(Boolean(value)===(index===1)));
+      button.addEventListener("click",()=>animate(index===1));
+      return button;
+    });
+    root.append(handle,...buttons);
+    let current=Boolean(value), frame=0, busy=false, step=0, observer=null;
+    const insetFor=tier=>tier==="supreme"?5.5:tier==="compact"?2:tier==="mini"?1.5:tier==="micro"?1:2.75;
+    const getBounds=index=>{
+      const target=buttons[index], rootRect=root.getBoundingClientRect(), targetRect=target.getBoundingClientRect();
+      const tier=root.dataset.size, size=TIER[tier].height, inset=insetFor(tier);
+      const measured=Math.max(targetRect.width-inset*2,size*.272727);
+      return {left:targetRect.left-rootRect.left-root.clientLeft+(targetRect.width-measured)/2,width:measured};
     };
-    const color = (state) => {
-      if (vertical) {
-        if (variant === "primary-white-handle") return state ? "#fff" : "#000";
-        if (variant === "black-fill" || variant === "white-fill") return "#000";
-        return state ? "var(--sc-secondary)" : "var(--sc-primary)";
-      }
-      if (variant === "black-indicator") return "#000";
-      if (variant === "white-indicator") return "#fff";
-      if (variant === "color-swap" && state) return "var(--sc-primary)";
-      return "var(--sc-secondary)";
+    const setBounds=bounds=>{
+      handle.style.setProperty("--vt-word-toggle-handle-left",bounds.left+"px");
+      handle.style.setProperty("--vt-word-toggle-handle-width",bounds.width+"px");
     };
-    const activate = (next) => {
-      if (busy || next === current || root.getAttribute("aria-disabled") === "true") return;
-      const from = getBounds(current ? 1 : 0), to = getBounds(next ? 1 : 0);
-      current = next;
-      root.dataset.value = String(next);
-      root.setAttribute(vertical ? "aria-checked" : "aria-pressed", String(next));
-      root.querySelectorAll("[data-word-option]").forEach(option => {
-        if (!vertical) option.setAttribute("aria-pressed", String(option.dataset.wordOption === (next ? "1" : "0")));
-        option.dataset.active = String(option.dataset.wordOption === (next ? "1" : "0"));
-      });
-      root.dispatchEvent(new CustomEvent("change", { bubbles:true, detail:{ value:next } }));
-      if (!from || !to || reduced()) { settle(); return; }
-      busy = true;
-      step++;
-      const velvet = step % 2 === 0;
-      const duration = velvet ? 1500 : 1350;
-      const reachEnd = velvet ? .58 : .70;
-      const releaseStart = velvet ? .72 : .84;
-      const start = performance.now();
-      const low = Math.min(from.start, to.start);
-      const high = Math.max(from.start + from.size, to.start + to.size);
-      const extent = high - low;
-      const fromColor = color(!next), toColor = color(next);
-      handle.style.background = fromColor;
-      overlay.style.background = toColor;
-      overlay.style.display = "block";
-      overlay.style.opacity = velvet ? "1" : "0";
-      const clamp = n => Math.max(0, Math.min(1, n));
-      const smooth = n => { const t=clamp(n); return t*t*(3-2*t); };
-      const easeOut = n => 1-Math.pow(1-clamp(n),3);
-      const easeInOut = n => { const t=clamp(n); return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
-      const tick = now => {
-        const t=clamp((now-start)/duration);
+    const settle=next=>{
+      const bounds=getBounds(next?1:0);
+      if(bounds)setBounds(bounds);
+      handle.style.background="";
+      overlay.style.display="none";
+      overlay.style.clipPath="";
+      overlay.style.opacity="";
+      overlay.style.background="";
+      root.dataset.value=String(next);
+      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(next===(index===1))));
+    };
+    const cancel=()=>{
+      cancelAnimationFrame(frame);
+      busy=false;
+      settle(current);
+    };
+    const animate=to=>{
+      if(busy||to===current)return;
+      const from=current, source=getBounds(from?1:0), destination=getBounds(to?1:0);
+      if(!source||!destination){current=to;settle(to);fireChange(root,to);return;}
+      const velvet=Math.floor(step/2)%2===1;
+      const duration=velvet?1500:1350, reachEnd=velvet?.58:.70, releaseStart=velvet?.72:.84;
+      const colorFor=active=>{
+        if(root.classList.contains("is-black-indicator"))return "#000";
+        if(root.classList.contains("is-white-indicator"))return "#fff";
+        if(root.classList.contains("is-color-swap")&&active)return "var(--sc-primary)";
+        return "var(--sc-secondary)";
+      };
+      const fromColor=colorFor(from),toColor=colorFor(to);
+      const expandedLeft=Math.min(source.left,destination.left);
+      const expandedRight=Math.max(source.left+source.width,destination.left+destination.width);
+      const expandedWidth=expandedRight-expandedLeft;
+      step++;busy=true;current=to;
+      root.dataset.motion=velvet?"Velvet Release":"Late Silk";
+      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(to===(index===1))));
+      handle.style.background=fromColor;
+      overlay.style.background=toColor;
+      overlay.style.display=velvet?"block":"none";
+      overlay.style.opacity=velvet?"1":"0";
+      overlay.style.clipPath="";
+      fireChange(root,to);
+      if(reducedMotion()){busy=false;settle(to);return;}
+      const started=performance.now();
+      const tick=now=>{
+        const t=clamp((now-started)/duration);
         const reach=(velvet?easeOut:smooth)(t/reachEnd);
         const release=(velvet?smooth:easeInOut)((t-releaseStart)/(1-releaseStart));
-        const pos=t<releaseStart?from.start+(low-from.start)*reach+(t>=reachEnd?0:0):low+(to.start-low)*release;
-        const size=t<releaseStart?from.size+(extent-from.size)*reach:extent+(to.size-extent)*release;
-        if(vertical){handle.style.top=pos+"px";handle.style.height=size+"px";} else {handle.style.left=pos+"px";handle.style.width=size+"px";}
-        if(velvet) {
+        const left=t<releaseStart?mix(source.left,expandedLeft,reach):mix(expandedLeft,destination.left,release);
+        const width=t<releaseStart?mix(source.width,expandedWidth,reach):mix(expandedWidth,destination.width,release);
+        setBounds({left,width});
+        if(velvet){
+          handle.style.background=fromColor;
           const wipe=smooth((t-.45)/.55);
-          overlay.style.clipPath=vertical
-            ? (next ? "inset("+((1-wipe)*100)+"% 0 0 0)" : "inset(0 0 "+((1-wipe)*100)+"% 0)")
-            : (next ? "inset(0 0 0 "+((1-wipe)*100)+"%)" : "inset(0 "+((1-wipe)*100)+"% 0 0)");
-        } else overlay.style.opacity=String(smooth((t-.35)/.65));
-        if(t<1) frame=requestAnimationFrame(tick);
-        else { busy=false; settle(); }
+          overlay.style.clipPath=to&&!from?("inset(0 0 0 "+((1-wipe)*100)+"%)"):("inset(0 "+((1-wipe)*100)+"% 0 0)");
+        }else if(root.classList.contains("is-color-swap")){
+          handle.style.background=blendColors(root,fromColor,toColor,smooth((t-.35)/.65));
+        }else handle.style.background=fromColor;
+        if(t<1)frame=requestAnimationFrame(tick);
+        else{busy=false;settle(to);}
       };
       frame=requestAnimationFrame(tick);
     };
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { if(!busy) settle(); }) : null;
+    root.setValue=next=>{if(typeof next!=="boolean")return;current=next;cancel();};
+    root.destroy=()=>{cancelAnimationFrame(frame);observer?.disconnect();};
+    root.measure=()=>{if(!busy)settle(current);};
+    setTier(root,size);
+    observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>root.measure()):null;
     observer?.observe(root);
-    root.addEventListener("keydown", event => {
-      if(event.key===" " || event.key==="Enter") { event.preventDefault(); activate(!current); }
-      if(event.key==="ArrowLeft" || event.key==="ArrowUp") { event.preventDefault(); activate(false); }
-      if(event.key==="ArrowRight" || event.key==="ArrowDown") { event.preventDefault(); activate(true); }
+    buttons.forEach(button=>observer?.observe(button));
+    window.addEventListener("resize",root.measure);
+    document.fonts?.ready?.then(root.measure);
+    const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    motion?.addEventListener?.("change",()=>{if(busy)cancel();});
+    root.addEventListener("keydown",event=>{
+      if(event.key==="ArrowLeft"){event.preventDefault();animate(false);}
+      else if(event.key==="ArrowRight"){event.preventDefault();animate(true);}
     });
-    root.addEventListener("click", event => {
-      if(event.target.closest("[data-word-option]")) activate(event.target.closest("[data-word-option]").dataset.wordOption==="1");
-      else if(vertical) activate(!current);
-    });
-    settle();
-    return { setValue(next) { if(typeof next==="boolean") { current=next; settle(); } }, destroy() { cancelAnimationFrame(frame); observer?.disconnect(); } };
+    return root;
   }
 
-  function horizontal({ id, size, skin, words, value=false }) {
-    const root=document.createElement("div");
-    root.className="sc-word-toggle";
-    root.dataset.primitive="StudioWordToggle";
-    root.dataset.size=size;
-    root.dataset.skin=skin;
-    root.dataset.value=String(value);
-    root.setAttribute("role","group");
-    root.setAttribute("aria-label",id);
-    const handle=document.createElement("span"); handle.className="sc-word-toggle__handle"; handle.setAttribute("aria-hidden","true");
-    const overlay=document.createElement("span"); overlay.className="sc-word-toggle__overlay"; overlay.setAttribute("aria-hidden","true");
-    const options=words.map((word,index)=>{
-      const button=document.createElement("button"); button.type="button"; button.className="sc-word-toggle__word"; button.dataset.wordOption=String(index);
-      button.textContent=word; button.setAttribute("aria-pressed",String(Boolean(value)===(index===1))); button.dataset.active=String(Boolean(value)===(index===1));
-      return button;
+  function createVerticalWordToggle({ words=["WRITE","CREATE"], value=false, variant="primary-secondary", size=tierName(), label="Vertical word toggle" }={}) {
+    const root=document.createElement("button");
+    root.type="button";
+    root.className="sc-source-vertical-word-toggle vt-studio-vertical-word-toggle is-"+variant;
+    root.dataset.verticalWordToggle="true";
+    root.dataset.primitive="StudioVerticalWordToggle";
+    root.dataset.value=String(Boolean(value));
+    root.dataset.verticalWordToggleVariant=variant;
+    root.setAttribute("role","switch");
+    root.setAttribute("aria-checked",String(Boolean(value)));
+    root.setAttribute("aria-label",label);
+    root.setAttribute("data-vt-studio-width","content");
+    const handle=document.createElement("span");
+    handle.className="vt-studio-vertical-word-toggle__handle";
+    handle.setAttribute("aria-hidden","true");
+    const overlay=document.createElement("span");
+    overlay.className="vt-studio-vertical-word-toggle__handle-color";
+    overlay.setAttribute("aria-hidden","true");
+    handle.append(overlay);
+    const labels=words.map((word,index)=>{
+      const span=document.createElement("span");
+      span.className="vt-studio-vertical-word-toggle__word";
+      span.dataset.wordIndex=String(index);
+      span.textContent=word;
+      return span;
     });
-    root.append(handle,overlay,...options);
+    root.append(handle,...labels);
+    let current=Boolean(value),frame=0,busy=false,step=0,observer=null;
     const getBounds=index=>{
-      const target=options[index], r=root.getBoundingClientRect(), t=target.getBoundingClientRect();
-      const inset=size==="supreme"?5.5:size==="compact"?2:size==="mini"?1.5:size==="micro"?1:2.75;
-      return {start:t.left-r.left-root.clientLeft+(t.width-Math.max(t.width-inset*2,Number(size)*.272727))/2,size:Math.max(t.width-inset*2,Number(size)*.272727)};
+      const rootRect=root.getBoundingClientRect(),wordRect=labels[index].getBoundingClientRect();
+      return {top:wordRect.top-rootRect.top-root.clientTop,height:wordRect.height};
     };
-    const api=installMotion(root,handle,overlay,getBounds,value,skin,false);
-    root.setValue=api.setValue; root.destroy=api.destroy;
+    const settle=next=>{
+      const bounds=getBounds(next?1:0);
+      handle.style.bottom="auto";
+      handle.style.insetBlockEnd="auto";
+      handle.style.top=bounds.top+"px";
+      handle.style.height=bounds.height+"px";
+      handle.style.background="";
+      overlay.style.display="none";
+      overlay.style.opacity="";
+      overlay.style.clipPath="";
+      overlay.style.background="";
+      root.dataset.value=String(next);
+      root.setAttribute("aria-checked",String(next));
+    };
+    const cancel=()=>{
+      cancelAnimationFrame(frame);
+      busy=false;
+      settle(current);
+    };
+    const animate=to=>{
+      const from=current;
+      if(busy||to===from||root.disabled)return;
+      const source=getBounds(from?1:0),destination=getBounds(to?1:0);
+      const colorFor=state=>{
+        if(variant==="primary-white-handle")return state?"#fff":"#000";
+        if(variant==="white-fill"||variant==="black-fill")return "#000";
+        return state?"var(--sc-secondary)":"var(--sc-primary)";
+      };
+      const fromColor=colorFor(from),toColor=colorFor(to);
+      const expandedTop=Math.min(source.top,destination.top);
+      const expandedBottom=Math.max(source.top+source.height,destination.top+destination.height);
+      const expandedHeight=expandedBottom-expandedTop;
+      const velvet=Math.floor(step/2)%2===1;
+      const duration=velvet?1500:1350,reachEnd=velvet?.58:.70,releaseStart=velvet?.72:.84;
+      current=to;step++;busy=true;
+      root.dataset.motion=velvet?"Velvet Release":"Late Silk";
+      root.dataset.value=String(to);
+      root.setAttribute("aria-checked",String(to));
+      handle.style.background=fromColor;
+      overlay.style.background=toColor;
+      overlay.style.display="block";
+      overlay.style.opacity=velvet?"1":"0";
+      overlay.style.clipPath=velvet?"inset(100% 0 0 0)":"none";
+      fireChange(root,to);
+      if(reducedMotion()){busy=false;settle(to);return;}
+      const started=performance.now();
+      const tick=now=>{
+        const t=clamp((now-started)/duration);
+        const reach=(velvet?easeOut:smooth)(t/reachEnd);
+        const release=(velvet?smooth:easeInOut)((t-releaseStart)/(1-releaseStart));
+        const top=t<releaseStart?mix(source.top,expandedTop,reach):mix(expandedTop,destination.top,release);
+        const height=t<releaseStart?mix(source.height,expandedHeight,reach):mix(expandedHeight,destination.height,release);
+        handle.style.bottom="auto";
+        handle.style.insetBlockEnd="auto";
+        handle.style.top=top+"px";
+        handle.style.height=height+"px";
+        if(velvet){
+          handle.style.background=fromColor;
+          const wipe=smooth((t-.45)/.55);
+          overlay.style.clipPath=to?"inset("+((1-wipe)*100)+"% 0 0 0)":"inset(0 0 "+((1-wipe)*100)+"% 0)";
+        }else overlay.style.opacity=String(smooth((t-.35)/.65));
+        if(t<1)frame=requestAnimationFrame(tick);
+        else{busy=false;settle(to);}
+      };
+      frame=requestAnimationFrame(tick);
+    };
+    root.setValue=next=>{if(typeof next!=="boolean")return;current=next;cancel();};
+    root.destroy=()=>{cancelAnimationFrame(frame);observer?.disconnect();};
+    root.measure=()=>{if(!busy)settle(current);};
+    root.addEventListener("click",()=>animate(!current));
+    root.addEventListener("keydown",event=>{
+      if(event.key==="ArrowDown"){event.preventDefault();animate(true);}
+      else if(event.key==="ArrowUp"){event.preventDefault();animate(false);}
+      else if(event.key===" "||event.key==="Enter"){event.preventDefault();animate(!current);}
+    });
+    setTier(root,size);
+    observer=typeof ResizeObserver!=="undefined"?new ResizeObserver(()=>root.measure()):null;
+    observer?.observe(root);
+    labels.forEach(labelNode=>observer?.observe(labelNode));
+    window.addEventListener("resize",root.measure);
+    document.fonts?.ready?.then(root.measure);
+    const motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    motion?.addEventListener?.("change",()=>{if(busy)cancel();});
     return root;
   }
 
-  function vertical({ id, size, variant, words=["WRITE","CREATE"], value=false }) {
-    const root=document.createElement("button"); root.type="button";
-    root.className="sc-vertical-word-toggle";
-    root.dataset.primitive="StudioVerticalWordToggle"; root.dataset.size=size; root.dataset.variant=variant; root.dataset.value=String(value);
-    root.setAttribute("role","switch"); root.setAttribute("aria-checked",String(value)); root.setAttribute("aria-label",id);
-    const handle=document.createElement("span"); handle.className="sc-vertical-word-toggle__handle"; handle.setAttribute("aria-hidden","true");
-    const overlay=document.createElement("span"); overlay.className="sc-vertical-word-toggle__overlay"; overlay.setAttribute("aria-hidden","true");
-    const options=words.map((word,index)=>{const span=document.createElement("span");span.className="sc-vertical-word-toggle__word";span.dataset.wordOption=String(index);span.dataset.active=String(Boolean(value)===(index===1));span.textContent=word;return span;});
-    root.append(handle,overlay,...options);
-    const getBounds=index=>{const r=root.getBoundingClientRect(),t=options[index].getBoundingClientRect();return {start:t.top-r.top-root.clientTop,size:t.height};};
-    const api=installMotion(root,handle,overlay,getBounds,value,variant,true);
-    root.setValue=api.setValue; root.destroy=api.destroy;
-    return root;
-  }
+  window.StudioWordToggle=createHorizontalWordToggle;
+  window.StudioVerticalWordToggle=createVerticalWordToggle;
 
-  window.StudioWordToggle=horizontal;
-  window.StudioVerticalWordToggle=vertical;
   const host=document.querySelector("#direct-primitives");
-  if(!host || host.querySelector("[data-primitive-family='canonical-word-toggles']")) return;
+  if(!host)return;
+  const old=host.querySelector("[data-primitive-family='canonical-word-toggles']");
+  old?.remove();
   const section=document.createElement("section");
   section.className="sc-section sc-word-toggle-library";
   section.dataset.primitiveFamily="canonical-word-toggles";
-  section.innerHTML='<div class="sc-section-head"><h2>07 / Canonical word toggles</h2><p>VIEWTUBE CPL · SOURCE-LED PORT</p></div><p class="sc-word-toggle-intro">Independent horizontal and vertical word-toggle primitives. Every specimen has its own state and inherits the active Studio color pair.</p><div class="sc-word-toggle-family" data-horizontal-word-toggle-family><h3>WORD TOGGLE · FIVE SIZES × FOUR SKINS</h3></div><div class="sc-vertical-word-toggle-family" data-vertical-word-toggle-family><h3>VERTICAL WORD TOGGLE · FIVE SIZES × FOUR VARIANTS</h3></div>';
-  const horizontalHost=section.querySelector("[data-horizontal-word-toggle-family]");
-  const verticalHost=section.querySelector("[data-vertical-word-toggle-family]");
-  tiers.forEach(size=>{
-    const row=document.createElement("div");row.className="sc-word-toggle-size-row";row.innerHTML='<strong>'+size.toUpperCase()+' · WORD TOGGLE</strong><div class="sc-word-toggle-variants"></div>';
-    skins.forEach((skin,index)=>{const item=document.createElement("div");item.className="sc-word-toggle-specimen";item.innerHTML='<small>'+labels[skin]+'</small>';item.append(horizontal({id:size+" "+labels[skin],size,skin,words:wordsFor(index)}));row.querySelector(".sc-word-toggle-variants").append(item);});
-    horizontalHost.append(row);
-  });
-  tiers.forEach(size=>{
-    const row=document.createElement("div");row.className="sc-vertical-word-toggle-size-row";row.innerHTML='<strong>'+size.toUpperCase()+' · VERTICAL WORD TOGGLE</strong><div class="sc-vertical-word-toggle-variants"></div>';
-    verticalVariants.forEach(variant=>{const item=document.createElement("div");item.className="sc-vertical-word-toggle-specimen";item.innerHTML='<small>'+variantLabels[variant]+'</small>';item.append(vertical({id:size+" "+variant,size,variant,words:variant==="primary-secondary"?["WRITE","CREATE"]:["OFF","ON"]}));row.querySelector(".sc-vertical-word-toggle-variants").append(item);});
-    verticalHost.append(row);
-  });
+  section.innerHTML='<div class="sc-section-head"><h2>07 / WORD TOGGLES</h2><p>CANONICAL · ONE SPECIMEN PER PRIMITIVE</p></div><div class="sc-word-toggle-layout"><div class="sc-word-toggle-specimen"><div class="sc-word-toggle-specimen-head"><strong>HORIZONTAL WORD TOGGLE</strong><span data-word-toggle-size-label></span></div><div data-horizontal-word-toggle></div></div><div class="sc-word-toggle-specimen"><div class="sc-word-toggle-specimen-head"><strong>VERTICAL WORD TOGGLE</strong><span data-word-toggle-size-label></span></div><div data-vertical-word-toggle></div></div></div>';
+  const horizontalHost=section.querySelector("[data-horizontal-word-toggle]");
+  const verticalHost=section.querySelector("[data-vertical-word-toggle]");
+  const horizontal=createHorizontalWordToggle({words:["OFF","ON"],value:false,size:tierName(),label:"Word toggle"});
+  const vertical=createVerticalWordToggle({words:["WRITE","CREATE"],value:false,variant:"primary-secondary",size:tierName(),label:"Vertical word toggle"});
+  horizontalHost.append(horizontal);
+  verticalHost.append(vertical);
   host.append(section);
+  const updateTier=()=>{
+    const tier=tierName();
+    setTier(horizontal,tier);
+    setTier(vertical,tier);
+    section.querySelectorAll("[data-word-toggle-size-label]").forEach(node=>node.textContent=tier.toUpperCase()+" · "+TIER[tier].height+"PX");
+  };
+  updateTier();
+  document.querySelector("#size-tier")?.addEventListener("change",updateTier);
 })();
