@@ -346,6 +346,20 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   pointer-events:none;
 }
+/* Selected StudioSplitButton state: swap the text face and icon rail
+   backgrounds without changing the shared split geometry or palette tokens. */
+.sc-button[data-vt-studio-button="true"] .sc-split-label {
+  background:var(--sc-primary);
+  color:#000;
+}
+.sc-button[data-vt-studio-button="true"][data-selected="true"] .sc-split-label {
+  background:var(--sc-secondary);
+  color:#000;
+}
+.sc-button[data-vt-studio-button="true"][data-selected="true"] > .sc-rail {
+  background:var(--sc-primary);
+  color:#000;
+}
 .sc-button.sc-split-shell { cursor:pointer; }
 .sc-button.sc-split-shell:focus-visible,
 .sc-dropdown-trigger.sc-split-shell:focus-visible {
