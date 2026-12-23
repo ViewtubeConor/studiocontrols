@@ -15,20 +15,24 @@ test("playlist dropdown is loaded with its stylesheet and after the Studio found
 
 test("playlist dropdown exposes a reusable factory and controlled multi-select API", async () => {
   const js = await read("../playlist-dropdown.js");
+  const runtime = await read("../legend-multi.js");
   assert.match(js, /createPlaylistDropdown/);
   assert.match(js, /selectedValues/);
   assert.match(js, /onSelectionChange/);
   assert.match(js, /setSelected/);
   assert.match(js, /getSelected/);
-  assert.match(js, /destroy/);
+  assert.match(js, /root\.setPlaylists/);
+  assert.match(runtime, /root\.destroy = \(\) => \{/);
 });
 
 test("creation input is the first row in the open menu and creates then selects a playlist", async () => {
   const js = await read("../playlist-dropdown.js");
-  assert.ok(js.indexOf("data-playlist-create-row") < js.indexOf("data-playlist-options"));
+  const runtime = await read("../legend-multi.js");
+  assert.ok(js.indexOf("data-playlist-create-row") < js.indexOf("const menuBottom"));
+  assert.match(runtime, /menu\.insertBefore\(topSlot, optionsHost\)/);
   assert.match(js, /data-playlist-name/);
   assert.match(js, /data-playlist-create/);
-  assert.match(js, /selected\.add\(created\.id\)/);
+  assert.ok(js.includes("root.addItem({ value: created.id, label: created.title }, { select: true })"));
   assert.match(js, /onCreate/);
 });
 
@@ -49,9 +53,12 @@ test("menu supports filtering, clear selection, select all filtered, and empty s
 
 test("dropdown supports keyboard operation, outside dismissal, and synchronized ARIA state", async () => {
   const js = await read("../playlist-dropdown.js");
+  const runtime = await read("../legend-multi.js");
   for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected", "aria-multiselectable"]) {
-    assert.ok(js.includes(token), token);
+    assert.ok(runtime.includes(token), token);
   }
+  assert.match(js, /StudioLegendMulti\.create\(/);
+  assert.match(js, /root\.setSelected/);
 });
 
 test("playlist dropdown uses global Studio Controls geometry and avoids fixed control heights", async () => {

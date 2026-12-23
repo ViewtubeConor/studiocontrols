@@ -2,13 +2,24 @@
 
 Status: **prototype primitive in the Studio Controls library**  
 Branch: `feat/playlist-multi-dropdown`  
-Foundation: Legend Multi Dropdown interaction and visual structure, adapted for playlist selection and inline creation.
+Foundation: the shared `StudioLegendMulti` runtime (`legend-multi.js`). This dropdown is a data and adapter layer on top of it, adding playlist creation, search and playlist actions through the menu slots.
 
 ## Purpose
 
 A reusable multi-select dropdown for assigning one or more playlists. The open menu begins with a playlist-creation row: a text input on the left and a CREATE action on the right. Creating a playlist adds it to the available list and selects it immediately; the menu remains open so the user can continue selecting.
 
 The standalone library specimen is mounted in the existing StudioDropdown family. It uses local demonstration data only and is not connected to YouTube or any backend.
+
+## Shared foundation
+
+`StudioLegendMulti` owns the trigger, menu, selection state, count badge, keyboard model, ARIA contract and all shared styling. `StudioPlaylistDropdown` supplies only:
+
+- playlist data as `{ value, label }` items,
+- a `menuTop` slot holding the create row then the search field,
+- a `menuBottom` slot holding SELECT VISIBLE / CLEAR SELECTION and the live status line,
+- the summary formatter, the empty-state copy and the selection callback.
+
+`playlist-dropdown.css` keeps only playlist-specific rows: the create form, the search field, the action buttons, the status line and empty state. Trigger, menu, option, checkbox, badge and chevron styling come from `studio-controls.css`, so the playlist specimen and the Legend specimen cannot drift apart.
 
 ## Menu order
 
@@ -61,6 +72,8 @@ dropdown.setSelected(["history", "spline"]);
 dropdown.setPlaylists([{ id: "history", title: "History" }]);
 dropdown.destroy();
 ```
+
+The factory composes `StudioLegendMulti`, so the returned element also exposes the shared runtime API (`setSelected`, `getSelected`, `getItems`, `setItems`, `addItem`, `setFilter`, `getVisibleValues`, `open`, `close`, `destroy`).
 
 If `onCreate` is omitted, the standalone primitive creates an in-memory item for prototype use. When an application supplies `onCreate`, it should return the persisted playlist object. The primitive does not assume API permissions, create remote playlists, or perform YouTube writes.
 
