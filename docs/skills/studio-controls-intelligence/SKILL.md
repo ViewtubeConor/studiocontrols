@@ -50,7 +50,7 @@ See references/adaptive-rule-governance.md. For component creation, read referen
 
 Centralize genuinely shared values, geometry, styles, configuration, and behavior. Consumers should import or inherit the same canonical definition. Specialize only where a real contract differs. Avoid duplicate sources, unnecessary wrappers, aliases, competing defaults, and circular dependencies. Do not overabstract superficially similar components.
 
-See references/unified-source-architecture.md and references/source-registry-template.md.
+See references/unified-source-architecture.md, references/source-registry-template.md, and references/source-audit-procedure.md. Record material architecture choices with templates/architecture-decision-record.md and shared-owner migrations with templates/canonical-source-change-record.md.
 
 ## Required task loop
 
