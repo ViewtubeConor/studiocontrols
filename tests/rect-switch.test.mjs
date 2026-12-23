@@ -51,3 +51,18 @@ test("page loads the rect switch stylesheet and script, and the script parses", 
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+
+test("fixed and floating center specimens use canonical StudioFieldLabel tags over the center switch layout", async () => {
+  const js = await read("../rect-switch.js");
+  const css = await read("../rect-switch.css");
+  assert.match(js, /sc-fl--rect-switch-center/);
+  assert.match(js, /data-label-kind/);
+  assert.match(js, /sc-fl-tag/);
+  assert.match(js, /data-placement.*top-center/);
+  assert.match(js, /layout: "center"[\s\S]*?labelKind: "fixed"/);
+  assert.match(js, /layout: "center"[\s\S]*?labelKind: "floating"/);
+  assert.doesNotMatch(js, /sc-rect-switch__center-label/);
+  assert.match(css, /\.sc-fl--rect-switch-center\[data-label-kind="floating"\][\s\S]*?left:\s*50%/);
+  assert.match(css, /\.sc-fl--rect-switch-center\[data-label-kind="floating"\]:focus-within[\s\S]*?translate:\s*-50% -50%/);
+});
