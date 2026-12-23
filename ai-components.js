@@ -50,7 +50,7 @@ var D=[
   return'<div class="ac-cart" style="--ch:calc(var(--sc-height)*'+(x?2:1.2)+')">'+cells+'</div><div class="ac-cap">12 cartridges \u00b7 '+fmt(Math.round(m.cap/12))+' credits each</div>'+X(x,legend(m))}}
 ];
 
-var ui={sw:{v1:1,r1:1,c1:0,t0:1,t1:0,t2:1,t3:0},radio:0,flags:[1,1,1,0,1,1,1,1],model:"Expert",modelOpen:false};
+var ui={sw:{v1:1,r1:1,c1:0,t0:1,t1:0,t2:1,t3:0},radio:0,flags:[1,1,1,0,1,1,1,1]};
 var SEARCH='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>';
 var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>';
 var RADON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>';
@@ -61,14 +61,7 @@ var D2=[
 {id:"31.2",c:"Source + Ingest Mode Selector",n:"Radio Rows",r:function(){return'<div class="ac-rows" role="radiogroup" aria-label="Ingest source">'+["Connected channel \u00b7 full data","Public handle \u00b7 limited data","Upload CSV \u00b7 manual"].map(function(t,i){var on=ui.radio===i;return'<button type="button" class="ac-shell ac-rd" role="radio" aria-checked="'+on+'" data-ac-radio="'+i+'" style="--cols:var(--sc-split-rail-track) minmax(0,1fr)"><span class="ac-rail" data-rail="start" aria-hidden="true">'+(on?RADON:RADOFF)+'</span><span class="ac-lab">'+t+'</span></button>'}).join("")+'</div>'}},
 {id:"27.3",c:"SettingsStatusStrip",n:"LED Row",r:function(){return'<div class="ac-chips">'+["Account","YouTube","AI key","Billing"].map(function(x,i){var w=i===3;return'<span class="ac-chip'+(w?" warn":"")+'"><span class="ac-dot"></span>'+x+" "+(w?"!":"OK")+'</span>'}).join("")+'</div><div class="ac-note">Billing needs attention. The other three are ready.</div>'}},
 {id:"32.3",c:"Dashboard Widget Visibility List",n:"Two Column Rows",r:function(){return'<div class="ac-cols2">'+["Views","Watch time","RPM","Likes"].map(function(w,i){return rsw("t"+i,w)}).join("")+'</div>'}},
-{id:"26.3",c:"SettingsControlRow",n:"Value Chevron",r:function(){
- var levels=["Basic","Expert","Genius"], selected=levels.indexOf(ui.model);
- var rows=levels.map(function(level,index){
-  if(index===selected)return'<button type="button" class="ac-shell ac-model-option ac-model-current" role="option" aria-selected="true" data-model-toggle aria-haspopup="listbox" aria-controls="default-model-options" aria-expanded="'+ui.modelOpen+'" data-model-position="'+index+'" style="--cols:minmax(0,1fr) var(--sc-split-rail-track)"><span class="ac-lab">'+level+'</span><span class="ac-rail chev" data-rail="end" aria-hidden="true">'+CHEV+'</span></button>';
-  return ui.modelOpen?'<button type="button" class="ac-shell ac-model-option" role="option" aria-selected="false" data-model-choice="'+level+'" data-model-position="'+index+'" style="--cols:minmax(0,1fr)"><span class="ac-lab">'+level+'</span></button>':"";
- }).join("");
- return'<div class="ac-model-selector" data-model-selector data-ac-model="'+ui.model+'"><div class="ac-model-list" id="default-model-options" role="listbox" aria-label="Default model">'+rows+'</div></div>';
-}},
+{id:"26.3",c:"SettingsControlRow",n:"Value Chevron",r:function(){return'<div class="ac-shell" style="--cols:minmax(0,1fr) auto var(--sc-split-rail-track)"><span class="ac-lab">Default model</span><span class="ac-rail wide" data-rail="end">Expert</span><span class="ac-rail chev" data-rail="end" aria-hidden="true">'+CHEV+'</span></div>'}},
 {id:"65.2",c:"Style Profile Editor",n:"Dimension Sliders",r:function(){return'<div class="ac-rows" style="gap:8px">'+[["Pace",70,8],["Formality",35,9],["Density",55,6]].map(function(x){return'<div class="ac-dim"><div class="ac-t"><span>'+x[0]+'</span><span>'+x[1]+'</span></div><div class="ac-meter" role="img" aria-label="'+x[0]+' '+x[1]+' percent"><i style="width:'+x[1]+'%;background:'+PAL[x[2]]+'"></i></div></div>'}).join("")+'</div>'}},
 {id:"71.1",c:"Schedule Builder",n:"Form Row",r:function(){return'<div class="ac-shell" style="--cols:minmax(0,1fr) auto auto auto"><span class="ac-lab">Ideas</span><span class="ac-rail wide" data-rail="end">Mon</span><span class="ac-rail wide" data-rail="end">9:00</span><span class="ac-rail wide" data-rail="end">\u00d75</span></div>'}},
 {id:"73.2",c:"Quiet Hours + Frequency Caps",n:"24h Strip",r:function(){var h="";for(var i=0;i<24;i++)h+='<i style="background:'+(i>=22||i<7?PAL[9]:"#fff")+'"></i>';return'<div class="ac-strip" role="img" aria-label="24 hour strip, quiet hours 22:00 to 07:00">'+h+'</div><div class="ac-note">Purple = quiet hours (22:00 to 07:00)</div>'}}
@@ -100,15 +93,10 @@ function mount(){
   section("tanks","AI credit tanks","T02 \u00b7 T04 \u00b7 T05 \u00b7 T07 \u00b7 T19",states)+
   section("settings","AI settings and scheduling","32.1 \u00b7 31.2 \u00b7 27.3 \u00b7 32.3 \u00b7 26.3 \u00b7 65.2 \u00b7 71.1 \u00b7 73.2")+
   section("admin","AI internal admin","83.1 \u00b7 85C.1 \u00b7 ADMIN ROUTE ONLY"));
- host.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&ui.modelOpen&&e.target.closest("[data-model-selector]")){e.preventDefault();ui.modelOpen=false;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();}
- });
  host.addEventListener("click",function(e){
-  var b=e.target.closest("[data-ac-state],[data-ac-sw],[data-ac-radio],[data-ac-flag],[data-model-toggle],[data-model-choice]");if(!b||!host.contains(b))return;
+  var b=e.target.closest("[data-ac-state],[data-ac-sw],[data-ac-radio],[data-ac-flag]");if(!b||!host.contains(b))return;
   var d=b.dataset;
   if(d.acState){st.state=d.acState;paintTanks();return}
-  if(d.modelToggle!=null){ui.modelOpen=!ui.modelOpen;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();return}
-  if(d.modelChoice){ui.model=d.modelChoice;ui.modelOpen=false;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();return}
   if(d.acSw)ui.sw[d.acSw]=ui.sw[d.acSw]?0:1;
   else if(d.acFlag!=null){var i=+d.acFlag;ui.flags[i]=ui.flags[i]?0:1}
   else ui.radio=+d.acRadio;
