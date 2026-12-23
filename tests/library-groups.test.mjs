@@ -95,7 +95,7 @@ test("every specimen subgroup is nested in a collapsible Standard inner section"
 test("library intermodules occupy the full available viewport width and retain fixed size tiers", async () => {
   const css = await read("library-groups.css");
   assert.match(css, /\.sc-page\s*\{[^}]*max-width:\s*none/s);
-  assert.match(css, /\.sc-library-intermodule\s*\{[^}]*--sc-height:\s*var\(--sc-supreme-height\)/s);
+  assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*--vt-im-face:\s*var\(--sc-supreme-height\)/s);
   assert.match(css, /\.sc-library-subgroup\s*\{[^}]*--sc-height:\s*var\(--sc-standard-height\)/s);
 });
 
