@@ -323,7 +323,7 @@ const StudioContainer = () => `
 const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
-  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
+  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
   '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
