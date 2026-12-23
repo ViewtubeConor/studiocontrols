@@ -64,3 +64,32 @@ test("specimen resolution is limited to direct library sections", async () => {
   assert.match(source, /\[\.\.\.host\.children\]\.filter\(\(node\) => node\.matches\(selector\)\)/,
     "nested implementation markers must not be mistaken for top-level specimen sections");
 });
+
+
+test("every main group renders as a full-width Supreme collapsible intermodule", async () => {
+  const source = await read("library-groups.js");
+  assert.match(source, /className = "sc-library-intermodule sc-module sc-collapsing"/);
+  assert.match(source, /data-size="supreme"/);
+  assert.match(source, /<summary class="sc-module-head sc-split-control"/);
+  assert.match(source, /data-vt-studio-intermodule="true"/);
+  assert.match(source, /class="sc-module-body sc-library-intermodule-body"/);
+  assert.match(source, /resolved\.forEach\(\(group, groupIndex\) =>/);
+  assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/);
+});
+
+test("every specimen subgroup is nested in a collapsible Standard inner section", async () => {
+  const source = await read("library-groups.js");
+  assert.match(source, /className = "sc-library-subgroup sc-inner-section"/);
+  assert.match(source, /data-vt-studio-inner-section="true"/);
+  assert.match(source, /data-size="standard"/);
+  assert.match(source, /<summary class="sc-inner-section-head"/);
+  assert.match(source, /class="sc-inner-section-body sc-library-subgroup-body"/);
+  assert.match(source, /subgroupBody\.append\(node\)/);
+});
+
+test("library intermodules occupy the full available viewport width and retain fixed size tiers", async () => {
+  const css = await read("library-groups.css");
+  assert.match(css, /\.sc-page\s*\{[^}]*max-width:\s*none/s);
+  assert.match(css, /\.sc-library-intermodule\s*\{[^}]*--sc-height:\s*var\(--sc-supreme-height\)/s);
+  assert.match(css, /\.sc-library-subgroup\s*\{[^}]*--sc-height:\s*var\(--sc-standard-height\)/s);
+});
