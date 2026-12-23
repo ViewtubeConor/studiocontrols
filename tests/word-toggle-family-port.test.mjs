@@ -75,3 +75,13 @@ test("standalone integration retains the pre-existing legacy toggle family", asy
   assert.match(script, /ResizeObserver/);
   assert.match(script, /prefers-reduced-motion/);
 });
+
+
+test("primary-color background fades across the full handle-motion duration", async () => {
+  const script = await read("../word-toggle-controls.js");
+  assert.match(script, /backgroundFrom\s*=\s*getComputedStyle\(rootEl\)\.backgroundColor/);
+  assert.match(script, /backgroundTo\s*=\s*getComputedStyle\(rootEl\)\.backgroundColor/);
+  assert.match(script, /rootEl\.style\.backgroundColor\s*=\s*blendColors\(backgroundFrom,backgroundTo,smooth\(t\)\)/);
+  assert.match(script, /rootEl\.style\.backgroundColor\s*=/);
+  assert.match(script, /duration=velvet\?1500:1350/);
+});
