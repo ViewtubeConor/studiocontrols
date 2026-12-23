@@ -2456,7 +2456,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-square-icon-button[data-icon-effect="bell-ring"] [data-vt-square-alert-dot] { position:absolute; top:15%; right:15%; width:22%; height:22%; border:2px solid #000; border-radius:50%; background:var(--pair-b); pointer-events:none; }
 .sc-square-icon-button[data-icon-effect="bell-ring"][data-pop="true"] [data-vt-square-alert-dot] { animation:sc-square-pop 260ms cubic-bezier(.2,.8,.2,1); }
 .sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-icon-current] svg,
-.sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-badge] { animation:sc-square-like-pop 280ms cubic-bezier(.2,.8,.2,1); }
+.sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-badge] .sc-square-badge-content { display:inline-block; animation:sc-square-like-pop 280ms cubic-bezier(.2,.8,.2,1); }
 .sc-square-icon-button[data-icon-effect="refresh"][data-pop="true"] [data-vt-square-icon-current] svg { animation:sc-square-refresh-spin 460ms cubic-bezier(.2,.8,.2,1); }
 .sc-square-icon-button[data-icon-effect="download-success"] [data-vt-square-icon-current] { transition:opacity 120ms ease,transform 160ms ease; }
 .sc-square-icon-button[data-icon-effect="download-success"][data-success="true"] [data-vt-square-icon-current] { opacity:0; transform:scale(.65) rotate(-18deg); }
