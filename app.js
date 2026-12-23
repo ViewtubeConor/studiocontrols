@@ -206,8 +206,8 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
       ${effect==="download-success" ? `<span class="sc-square-icon-alternate">${icon("check")}</span>` : ""}
     </span>
     ${effect==="bell-ring" ? `<span class="sc-square-alert-dot" data-vt-square-alert-dot aria-hidden="true"></span>` : ""}
-    ${badge!=="" ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true">${badge}</span>` : ""}
-    ${counter ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true">0</span>` : ""}
+    ${badge!=="" ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true"><span class="sc-square-badge-content">${badge}</span></span>` : ""}
+    ${counter ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true"><span class="sc-square-badge-content">0</span></span>` : ""}
     ${tooltip ? `<span class="sc-square-tooltip" data-vt-square-tooltip role="tooltip">${tooltip}</span>` : ""}
     ${effect==="download-success" ? `<span class="sc-square-success-label" data-vt-square-success-label role="status" aria-live="polite">DOWNLOADED</span>` : ""}
   </button>`;
