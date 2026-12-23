@@ -54,6 +54,6 @@ test("group ownership keeps the agreed cross-family specimens in their assigned 
   assert.match(dropdowns, /StudioVideoCatalogDropdown/);
   assert.match(compositions, /StudioUploadFrame/);
   assert.match(compositions, /#component-grid/);
-  assert.match(source, /host\\.parentNode\\.insertBefore\\(compositionGroup, host\\.nextSibling\\)/,
+  assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/,
     "component grid must remain outside #direct-primitives to preserve its event boundary");
 });
