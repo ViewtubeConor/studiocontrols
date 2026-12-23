@@ -1,0 +1,25 @@
+# Variant: <name>
+
+- ID:
+- Distance: Close / Mid / Far / Wild Card
+- Status: CONFIRMED-PARTS / EXTENDED / PROVISIONAL
+- Creative dial:
+- Variance level and dimensions:
+- Lead move:
+- Supporting moves:
+- Source parts reused:
+- What's new:
+- Function / purpose:
+- Contract: inputs -> outputs/events
+- Anatomy:
+- States:
+- Tier support: supported / designed / untested / unsupported
+- Pair behavior:
+- Accessibility role / name / keyboard / focus:
+- Responsive behavior:
+- What must remain unchanged:
+- What would break it:
+- Production owner and estimated migration cost:
+- Faithful fallback:
+- Verification: specimen / lint / tests / browser / accessibility
+- Decision: proposed / selected / approved / rejected / archived
