@@ -84,6 +84,11 @@
 
 
 /* Seven-group library hierarchy uses the production StudioInterModule
+.sc-page {
+  width:100%;
+  max-width:none;
+}
+
    geometry from the bundled Studio Primitive Library. Main groups stay
    Supreme; nested specimen families stay Standard regardless of global size. */
 .vt-studio-inter-module {
