@@ -57,3 +57,10 @@ test("group ownership keeps the agreed cross-family specimens in their assigned 
   assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/,
     "component grid must remain outside #direct-primitives to preserve its event boundary");
 });
+
+
+test("specimen resolution is limited to direct library sections", async () => {
+  const source = await read("library-groups.js");
+  assert.match(source, /\[\.\.\.host\.children\]\.filter\(\(node\) => node\.matches\(selector\)\)/,
+    "nested implementation markers must not be mistaken for top-level specimen sections");
+});
