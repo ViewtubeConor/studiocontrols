@@ -3,8 +3,6 @@ const PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56
 // Lucide icon paths are embedded locally: no runtime CDN or icon-font dependency.
 const ICONS = {
   "sliders-horizontal": '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
-  play: '<path d="m7 4 14 8-14 8V4Z" fill="currentColor" stroke="none"/>',
-  pause: '<path d="M7 4h4v16H7z" fill="currentColor" stroke="none"/><path d="M15 4h4v16h-4z" fill="currentColor" stroke="none"/>',
   "panel-top": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   "scan-search": '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="11" cy="11" r="3"/><path d="m16 16-2.2-2.2"/>',
@@ -32,8 +30,6 @@ const StudioSplitButton = (split) => {
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
   return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI">${left}${splitLabel()}${right}</button>`;
 };
-
-const StudioSplitButtonPlayPause = () => `<button class="sc-control sc-split-shell sc-button sc-split-control sc-split-play-pause" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="left" data-split="left" data-size="standard" data-split-play-pause aria-label="Play" aria-pressed="false">${rail("play","start")}<span class="sc-split-label sc-face" data-play-pause-label>PLAY</span></button>`;
 
 const inputField = (id, variant, split) => {
   const left = split === "left" || split === "double" ? rail("search", "start") : "";
@@ -416,12 +412,10 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioSplitButton"
-      ? SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("") + `<div class="sc-stage">${StudioSplitButtonPlayPause()}</div>`
-      : name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown"
-        ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
-        : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section` class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown"
+      ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
+      : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
+    return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
@@ -513,17 +507,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     catalog.querySelector(".sc-video-menu").hidden = true;
     return;
   }
-    const playPauseButton = event.target.closest("[data-split-play-pause]");
-  if (playPauseButton) {
-    const selected = playPauseButton.getAttribute("aria-pressed") !== "true";
-    playPauseButton.classList.toggle("is-on", selected);
-    playPauseButton.setAttribute("aria-pressed", String(selected));
-    playPauseButton.setAttribute("aria-label", selected ? "Pause" : "Play");
-    playPauseButton.querySelector("[data-play-pause-label]").textContent = selected ? "PAUSE" : "PLAY";
-    playPauseButton.querySelector(".sc-split-rail").innerHTML = icon(selected ? "pause" : "play");
-    return;
-  }
-  const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
+    const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
   if (thumbnailTitleInput) {
     event.stopPropagation();
     return;
