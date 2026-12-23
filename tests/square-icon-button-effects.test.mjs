@@ -47,3 +47,16 @@ test("activation increments live counters and download success is a separate con
   assert.match(app, /studioButton\\.dataset\\.success = String\\(success\\)/);
   assert.match(app, /aria-live="polite"/);
 });
+
+test("square icon counter badges are corner-centered circles with tier-matched strokes", async () => {
+  const css = await read("../studio-controls.css");
+  const badge = css.match(/\\.sc-square-badge\\s*\\{([^}]*)\\}/s)?.[1] || "";
+  assert.match(badge, /top:0/);
+  assert.match(badge, /right:0/);
+  assert.match(badge, /transform:translate\\(50%,-50%\\)/);
+  assert.match(badge, /width:var\\(--sc-square-badge-size\\)/);
+  assert.match(badge, /height:var\\(--sc-square-badge-size\\)/);
+  assert.match(badge, /aspect-ratio:1 \\/ 1/);
+  assert.match(badge, /border:var\\(--sc-stroke\\) solid/);
+  assert.doesNotMatch(badge, /min-width:18px|height:18px|padding:0 4px|border:2px/);
+});
