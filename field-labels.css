@@ -109,3 +109,38 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-fl[data-label-kind="floating"] > .sc-fl-tag { transition: none; }
 }
+
+/* Style toggle (top of the Field labels section): CURRENT vs FLOATING-BASED fixed labels. */
+.sc-fl-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.sc-fl-switch button {
+  appearance: none;
+  padding: 4px 10px;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: #fff;
+  color: #000;
+  font: var(--sc-weight) 12px / 1 var(--sc-font);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sc-fl-switch button[aria-pressed="true"] { background: var(--sc-secondary); }
+
+/* FLOATING-BASED fixed labels: the raised floating-label chip (filled, borderless, 3px radius) hung on the inset stroke. */
+.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] {
+  margin-block: calc(var(--sc-fl-height) - var(--sc-stroke) * 2 + 2px);
+}
+.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag {
+  padding: 0 4.5px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sc-primary);
+}
+.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"] {
+  top: calc(var(--sc-stroke) * 2);
+  translate: 0 -100%;
+}
+.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"] {
+  bottom: calc(var(--sc-stroke) * 2);
+  translate: 0 100%;
+}

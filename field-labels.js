@@ -54,14 +54,38 @@
     return wrap;
   };
 
+  const STYLES = [["current", "CURRENT"], ["floating", "FLOATING-BASED"]];
+  const styleToggle = (section) => {
+    const bar = document.createElement("div");
+    bar.className = "sc-fl-switch";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Fixed label style");
+    const buttons = STYLES.map(([value, text]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.flStyle = value;
+      b.textContent = text;
+      b.setAttribute("aria-pressed", String(value === section.dataset.flStyle));
+      b.addEventListener("click", () => {
+        section.dataset.flStyle = value;
+        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
+      });
+      return b;
+    });
+    bar.append(...buttons);
+    return bar;
+  };
+
   const mount = () => {
     const root = document.querySelector("#direct-primitives");
     if (!root || root.querySelector('[data-primitive="StudioFieldLabel"]')) return;
     const section = document.createElement("section");
     section.className = "sc-section";
     section.dataset.primitive = "StudioFieldLabel";
+    section.dataset.flStyle = "current";
     section.innerHTML = `<div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel</p></div>
       <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA</div>`;
+    section.querySelector(".sc-section-head").after(styleToggle(section));
     PLACEMENTS.forEach(([placement, title]) => {
       const fixed = (split, make, control) => host({ kind: "fixed", placement, split, control, node: make(split), text: "LABEL" });
       section.append(group(`FIXED · ${title}`, [
