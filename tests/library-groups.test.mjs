@@ -68,11 +68,11 @@ test("specimen resolution is limited to direct library sections", async () => {
 
 test("every main group renders as a full-width Supreme collapsible intermodule", async () => {
   const source = await read("library-groups.js");
-  assert.match(source, /className = "sc-library-intermodule sc-module sc-collapsing"/);
-  assert.match(source, /data-size="supreme"/);
-  assert.match(source, /<summary class="sc-module-head sc-split-control"/);
-  assert.match(source, /data-vt-studio-intermodule="true"/);
-  assert.match(source, /class="sc-module-body sc-library-intermodule-body"/);
+  assert.match(source, /className = "sc-library-group sc-library-intermodule sc-module sc-collapsing"/);
+  assert.match(source, /setAttribute\("data-size", "supreme"\)/);
+  assert.match(source, /className = "sc-module-head sc-split-shell sc-split-control sc-library-intermodule-head"/);
+  assert.match(source, /dataset\.vtStudioIntermodule = "true"/);
+  assert.match(source, /className = "sc-module-body sc-library-intermodule-body"/);
   assert.match(source, /resolved\.forEach\(\(group, groupIndex\) =>/);
   assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/);
 });
@@ -80,10 +80,10 @@ test("every main group renders as a full-width Supreme collapsible intermodule",
 test("every specimen subgroup is nested in a collapsible Standard inner section", async () => {
   const source = await read("library-groups.js");
   assert.match(source, /className = "sc-library-subgroup sc-inner-section"/);
-  assert.match(source, /data-vt-studio-inner-section="true"/);
-  assert.match(source, /data-size="standard"/);
-  assert.match(source, /<summary class="sc-inner-section-head"/);
-  assert.match(source, /class="sc-inner-section-body sc-library-subgroup-body"/);
+  assert.match(source, /dataset\.vtStudioInnerSection = "true"/);
+  assert.match(source, /setAttribute\("data-size", "standard"\)/);
+  assert.match(source, /className = "sc-inner-section-head"/);
+  assert.match(source, /className = "sc-inner-section-body sc-library-subgroup-body"/);
   assert.match(source, /subgroupBody\.append\(node\)/);
 });
 
