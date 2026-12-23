@@ -80,7 +80,7 @@
       overlay.style.display=velvet||orientation==="vertical"?"block":"none";
       overlay.style.opacity=orientation==="vertical"&&!velvet?"0":(velvet?"1":"");
       overlay.style.clipPath=velvet?(orientation==="vertical"?"inset(100% 0 0 0)":""):"none";
-      onChange?.(next);
+      notify(next);
       if(reducedMotion()){busy=false;settle(next);return;}
       const started=performance.now();
       const tick=now=>{
