@@ -10,6 +10,7 @@
   let nextId = 1;
 
   const normalise = (value) => String(value ?? "").trim();
+  const escapeHTML = (value) => String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\x27/g, "&#39;");
   const makeId = () => `playlist-${nextId++}`;
 
   function createPlaylistDropdown({
@@ -28,12 +29,12 @@
     root.className = "sc-playlist";
     root.dataset.playlistDropdown = "";
     let items = playlists.map((item) => ({ id: String(item.id ?? makeId()), title: normalise(item.title ?? item.name) })).filter((item) => item.title);
-    const selected = new Set(selectedValues.map(String));
+    const selected = new Set((Array.isArray(selectedValues) ? selectedValues : []).map(String));
     let activeIndex = -1;
     let creating = false;
 
     root.innerHTML = `
-      <span class="sc-playlist-label">${label}</span>
+      <span class="sc-playlist-label">${escapeHTML(label)}</span>
       <button class="sc-playlist-trigger" type="button" aria-haspopup="listbox" aria-expanded="${String(!collapsed)}">
         <span class="sc-playlist-summary" data-playlist-summary>${placeholder}</span>
         <span class="sc-playlist-count" data-playlist-count hidden></span>
@@ -41,11 +42,11 @@
       </button>
       <div class="sc-playlist-menu" data-playlist-menu ${collapsed ? "hidden" : ""}>
         <form class="sc-playlist-create" data-playlist-create-row novalidate>
-          <input class="sc-playlist-input" data-playlist-name type="text" maxlength="150" autocomplete="off" aria-label="New playlist name" placeholder="${createPlaceholder}">
+          <input class="sc-playlist-input" data-playlist-name type="text" maxlength="150" autocomplete="off" aria-label="New playlist name" placeholder="${escapeHTML(createPlaceholder)}">
           <button class="sc-playlist-create-button" data-playlist-create type="submit">CREATE</button>
         </form>
         <div class="sc-playlist-search-row">
-          <input class="sc-playlist-search" data-playlist-search type="search" autocomplete="off" aria-label="Search playlists" placeholder="${searchPlaceholder}">
+          <input class="sc-playlist-search" data-playlist-search type="search" autocomplete="off" aria-label="Search playlists" placeholder="${escapeHTML(searchPlaceholder)}">
         </div>
         <div class="sc-playlist-options" data-playlist-options role="listbox" aria-multiselectable="true" aria-label="Available playlists" tabindex="0"></div>
         <div class="sc-playlist-empty" data-playlist-empty hidden></div>
@@ -225,15 +226,17 @@
     root.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !menu.hidden) { event.preventDefault(); closeMenu(true); }
     });
-    document.addEventListener("pointerdown", (event) => {
+    const onDocumentPointerDown = (event) => {
       if (!root.contains(event.target) && !menu.hidden) closeMenu();
-    });
+    };
+    document.addEventListener("pointerdown", onDocumentPointerDown);
 
     root.setSelected = setSelected;
     root.getSelected = getSelected;
     root.setPlaylists = setPlaylists;
     root.destroy = () => {
       closeMenu();
+      document.removeEventListener("pointerdown", onDocumentPointerDown);
       root.replaceChildren();
     };
     sync();
@@ -241,4 +244,26 @@
   }
 
   globalThis.StudioPlaylistDropdown = Object.freeze({ create: createPlaylistDropdown });
+
+  function mountPlaylistDropdown() {
+    const host = document.querySelector('[data-primitive="StudioDropdown"] .sc-family-container');
+    if (!host || host.querySelector("[data-playlist-dropdown-stage]")) return;
+    const stage = document.createElement("div");
+    stage.className = "sc-stage sc-playlist-stage";
+    stage.dataset.playlistDropdownStage = "";
+    const specimen = createPlaylistDropdown({
+      label: "PLAYLISTS",
+      playlists: [
+        { id: "history", title: "History" },
+        { id: "napoleonic", title: "Napoleonic History" },
+        { id: "spline", title: "Spline Tutorials" },
+        { id: "motion-design", title: "Motion Design" },
+      ],
+    });
+    stage.append(specimen);
+    host.append(stage);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPlaylistDropdown, { once: true });
+  else mountPlaylistDropdown();
 })();
