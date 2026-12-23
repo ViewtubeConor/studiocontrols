@@ -77,7 +77,7 @@ test("every main group uses the full-width StudioInterModule Supreme design", as
   assert.match(source, /className = "vt-studio-inter-module__title"/);
   assert.match(source, /className = "vt-studio-inter-module__body sc-library-intermodule-body"/);
   assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.vt-studio-inter-module__head\s*\{[^}]*grid-template-columns:\s*var\(--vt-im-rail\) minmax\(0, 1fr\) var\(--vt-im-rail\)/s);
+  assert.match(css, /\.vt-studio-inter-module__head\s*\{[^}]*grid-template-columns:\s*var\(--vt-im-rail\) minmax\\(0,1fr\\) var\(--vt-im-rail\)/s);
   assert.match(source, /resolved\.forEach\(\(group, groupIndex\) =>/);
   assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/);
 });
