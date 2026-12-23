@@ -690,5 +690,115 @@ const StudioTextBox = () => `
 SECOND LINE PRESERVES THE ORIGINAL LINE BREAK
 StudioTextBox is a display container, not an editable field.</div>`;
 
+
+/* Upload frame: native picker, drag/drop, local preview lifecycle and rotating multi-image previews. */
+const uploadFrameCleanups = new WeakMap();
+const showUploadFiles = (frame, files) => {
+  const prior = uploadFrameCleanups.get(frame);
+  if (prior) prior();
+  const images = files.filter((file) => file.type.startsWith("image/"));
+  const urls = images.map((file) => URL.createObjectURL(file));
+  const preview = frame.querySelector("[data-upload-preview]");
+  const label = frame.querySelector("[data-upload-filename]");
+  const glyph = frame.querySelector(".sc-upload-disc > svg");
+  let active = 0;
+  const paint = () => {
+    const file = files[active % files.length];
+    label.textContent = file.name;
+    if (urls.length) {
+      const imageIndex = active % urls.length;
+      preview.src = urls[imageIndex];
+      frame.dataset.mode = "image";
+    } else {
+      preview.removeAttribute("src");
+      frame.dataset.mode = "empty";
+    }
+    if (glyph) glyph.hidden = urls.length > 0;
+  };
+  paint();
+  const timer = files.length > 1 ? window.setInterval(() => { active = (active + 1) % files.length; paint(); }, 3000) : null;
+  uploadFrameCleanups.set(frame, () => {
+    if (timer) window.clearInterval(timer);
+    urls.forEach((url) => URL.revokeObjectURL(url));
+  });
+};
+document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const uploadFrame = event.target.closest(".sc-upload-frame");
+  if (uploadFrame && !event.target.matches("[data-upload-input]")) {
+    uploadFrame.querySelector("[data-upload-input]")?.click();
+  }
+});
+document.querySelector("#direct-primitives").addEventListener("change", (event) => {
+  const input = event.target.closest("[data-upload-input]");
+  if (input?.files?.length) showUploadFiles(input.closest(".sc-upload-frame"), Array.from(input.files));
+});
+document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+  const frame = event.target.closest(".sc-upload-frame");
+  if (frame && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    frame.querySelector("[data-upload-input]")?.click();
+  }
+});
+document.querySelector("#direct-primitives").addEventListener("dragover", (event) => {
+  const frame = event.target.closest(".sc-upload-frame");
+  if (frame) { event.preventDefault(); frame.dataset.dragging = "true"; }
+});
+document.querySelector("#direct-primitives").addEventListener("dragleave", (event) => {
+  const frame = event.target.closest(".sc-upload-frame");
+  if (frame && !frame.contains(event.relatedTarget)) frame.dataset.dragging = "false";
+});
+document.querySelector("#direct-primitives").addEventListener("drop", (event) => {
+  const frame = event.target.closest(".sc-upload-frame");
+  if (!frame) return;
+  event.preventDefault();
+  frame.dataset.dragging = "false";
+  const files = Array.from(event.dataTransfer?.files || []);
+  if (!files.length) return;
+  const input = frame.querySelector("[data-upload-input]");
+  try { const transfer = new DataTransfer(); files.forEach((file) => transfer.items.add(file)); input.files = transfer.files; } catch {}
+  showUploadFiles(frame, files);
+});
+
+/* Video catalog search, format filtering, sorting and selection. */
+const videoViews = (value) => Number.parseFloat(value.replace(/[^0-9.]/g,"")) * (/m/i.test(value) ? 1e6 : /k/i.test(value) ? 1e3 : 1);
+const videoDuration = (value) => value.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+const updateVideoCatalog = (catalog) => {
+  const query = (catalog.querySelector("[data-video-search]")?.value || "").trim().toLowerCase();
+  const format = catalog.querySelector("[data-video-format]")?.value || "all";
+  const sort = catalog.querySelector("[data-video-sort]")?.value || "date";
+  const list = catalog.querySelector("[data-video-list]");
+  const options = [...list.querySelectorAll("[data-video-option]")];
+  const visible = options.filter((option) => (!query || option.dataset.title.toLowerCase().includes(query)) && (format === "all" || option.dataset.format === format));
+  visible.sort((a,b) => {
+    if (sort === "views") return videoViews(b.dataset.views) - videoViews(a.dataset.views);
+    if (sort === "length") return videoDuration(b.dataset.duration) - videoDuration(a.dataset.duration);
+    if (sort === "title") return a.dataset.title.localeCompare(b.dataset.title);
+    return new Date(b.dataset.date) - new Date(a.dataset.date);
+  });
+  options.forEach((option) => { option.hidden = !visible.includes(option); });
+  visible.forEach((option) => list.append(option));
+  let status = list.querySelector("[data-video-empty]");
+  if (!visible.length) {
+    if (!status) { status = document.createElement("div"); status.dataset.videoEmpty = "true"; status.className = "sc-video-empty"; status.textContent = "NO VIDEOS FOUND"; list.append(status); }
+  } else status?.remove();
+};
+document.querySelector("#direct-primitives").addEventListener("input", (event) => {
+  const catalog = event.target.closest(".sc-video-catalog");
+  if (catalog && event.target.matches("[data-video-search]")) updateVideoCatalog(catalog);
+});
+document.querySelector("#direct-primitives").addEventListener("change", (event) => {
+  const catalog = event.target.closest(".sc-video-catalog");
+  if (catalog && (event.target.matches("[data-video-format]") || event.target.matches("[data-video-sort]"))) updateVideoCatalog(catalog);
+});
+document.addEventListener("pointerdown", (event) => {
+  document.querySelectorAll(".sc-video-catalog[data-open='true']").forEach((catalog) => {
+    if (!catalog.contains(event.target)) {
+      catalog.dataset.open = "false";
+      catalog.querySelector("[data-video-trigger]")?.setAttribute("aria-expanded","false");
+      catalog.querySelector(".sc-video-menu").hidden = true;
+    }
+  });
+});
+
 randomizePalette();
 render();
