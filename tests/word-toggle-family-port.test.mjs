@@ -79,3 +79,38 @@ test("library integration keeps the legacy toggle family intact and listens for 
   assert.match(script, /ResizeObserver/);
   assert.match(script, /prefers-reduced-motion/);
 });
+
+
+test("library renders exactly one specimen per word-toggle family and follows the global tier selector", async () => {
+  const script = await read("../word-toggle-controls.js");
+  assert.ok(script.includes('document.querySelector("#size-tier")'));
+  assert.ok(script.includes("syncWordToggleTier"));
+  assert.ok(script.includes("data-horizontal-word-toggle-family"));
+  assert.ok(script.includes("data-vertical-word-toggle-family"));
+  assert.ok(!script.includes('tiers.forEach(size =>'));
+  assert.ok(!script.includes('verticalVariants.forEach'));
+  assert.ok(!script.includes('skins.forEach'));
+});
+
+test("word-toggle motion preserves the ViewTube measured expansion and original timing curves", async () => {
+  const script = await read("../word-toggle-controls.js");
+  assert.ok(script.includes('const duration = velvet ? 1500 : 1350'));
+  assert.ok(script.includes('const reachEnd = velvet ? 0.58 : 0.70'));
+  assert.ok(script.includes('const releaseStart = velvet ? 0.72 : 0.84'));
+  assert.ok(script.includes('mix(source.left, expandedLeft, reach)'));
+  assert.ok(script.includes('mix(expandedLeft, destination.left, release)'));
+  assert.ok(script.includes('root.dataset.motion = velvet ? "Velvet Release" : "Late Silk"'));
+  assert.ok(script.includes('document.fonts?.ready'));
+});
+
+test("word-toggle styling uses the ViewTube source geometry while inheriting library typography and color tokens", async () => {
+  const css = await read("../word-toggle-controls.css");
+  assert.ok(css.includes("--vt-word-toggle-handle-left"));
+  assert.ok(css.includes("--vt-word-toggle-handle-width"));
+  assert.ok(css.includes("padding:0 20px"));
+  assert.ok(css.includes("-webkit-text-stroke:.5px currentColor"));
+  assert.ok(css.includes("--vt-studio-vertical-word-font-size"));
+  assert.ok(css.includes("height:auto"));
+  assert.ok(css.includes("var(--sc-primary)"));
+  assert.ok(css.includes("var(--sc-secondary)"));
+});
