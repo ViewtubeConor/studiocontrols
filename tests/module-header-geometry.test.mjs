@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("module header geometry loads after every stylesheet that sizes module headers", async () => {
+  const html = await read("../index.html");
+  const at = (name) => html.indexOf(`href="./${name}"`);
+  assert.ok(at("module-header-geometry.css") > 0, "module-header-geometry.css is linked");
+  for (const name of ["studio-controls.css", "module-controls.css", "module-body-typography.css"]) {
+    assert.ok(at(name) > 0 && at("module-header-geometry.css") > at(name), `module-header-geometry.css loads after ${name}`);
+  }
+});
+
+test("collapsed collapsing module is exactly one tier tall: header row is the inner rail size and the body adds no padding", async () => {
+  const geometry = await read("../module-header-geometry.css");
+  assert.match(geometry, /\.sc-collapsing:not\(\[open\]\)\s*\{[^}]*grid-template-rows:\s*var\(--sc-rail-size\)\s+0fr/s);
+  assert.match(geometry, /\.sc-collapsing:not\(\[open\]\)\s*>\s*\.sc-module-body\s*\{[^}]*padding-block:\s*0/s);
+  assert.match(geometry, /\.sc-collapsing\s*>\s*\.sc-module-head\.sc-split-control\s*\{[^}]*height:\s*var\(--sc-rail-size\)[^}]*max-height:\s*var\(--sc-rail-size\)/s);
+});
+
+test("multi-section header face equals its square icon rail height (inner rail size)", async () => {
+  const geometry = await read("../module-header-geometry.css");
+  const typography = await read("../module-body-typography.css");
+  const inner = "calc\\(var\\(--sc-ms-height\\) - 2 \\* var\\(--sc-ms-stroke\\)\\)";
+  assert.match(geometry, new RegExp(`\\.sc-multi-section \\.sc-ms-header\\s*\\{[^}]*height:\\s*${inner}[^}]*min-height:\\s*${inner}[^}]*max-height:\\s*${inner}`, "s"));
+  assert.match(geometry, /\.sc-ms-header\s*>\s*\.sc-ms-rail\s*\{[^}]*align-self:\s*stretch[^}]*height:\s*100%/s);
+  assert.match(typography, new RegExp(`height:${inner}`), "rail face stays the square inner size");
+  assert.match(typography, /width:calc\(var\(--sc-ms-height\) - var\(--sc-ms-stroke\)\)/);
+});

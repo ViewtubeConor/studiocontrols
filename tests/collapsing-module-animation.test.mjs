@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const css = await readFile(new URL("../studio-controls.css", import.meta.url), "utf8");
+const geometry = await readFile(new URL("../module-header-geometry.css", import.meta.url), "utf8");
 const rule = (selector) => {
   const start = css.indexOf(selector);
   assert.notEqual(start, -1, "missing CSS rule: " + selector);
@@ -16,10 +17,10 @@ test("collapsing modules use the StudioMultiSectionModule 220ms ease panel track
   assert.ok(css.includes("--sc-disclosure-duration:220ms"));
   const base = rule(".sc-collapsing {");
   assert.ok(base.includes("display:grid"));
-  assert.ok(base.includes("grid-template-rows:var(--sc-height) 0fr"));
   assert.ok(base.includes("transition:grid-template-rows var(--sc-disclosure-duration) ease"));
-  const open = rule(".sc-collapsing[open] {");
-  assert.ok(open.includes("grid-template-rows:var(--sc-height) 1fr"));
+  // Header row height is owned by module-header-geometry.css (inner rail size in both states).
+  assert.match(geometry, /\.sc-collapsing\s*\{[^}]*grid-template-rows:\s*var\(--sc-rail-size\)\s+0fr/s);
+  assert.match(geometry, /\.sc-collapsing\[open\]\s*\{\s*grid-template-rows:\s*var\(--sc-rail-size\)\s+1fr\s*;/s);
 });
 
 test("collapsing body remains in the grid and hides only after the closing transition", () => {

@@ -1,0 +1,32 @@
+/* Canonical module header geometry.
+   Every module header face is the inner rail size (tier height minus both perimeter strokes).
+   The module frame supplies the outer stroke, so frame + header + one seam equals the tier height.
+   Loaded after studio-controls.css, module-controls.css and module-body-typography.css. */
+
+/* Collapsing modules: the header row is the inner rail size in both states, so a closed module is
+   exactly one tier tall and the header rails/face fill the row with no leftover strip. */
+:root .sc-collapsing { grid-template-rows: var(--sc-rail-size) 0fr; }
+:root .sc-collapsing:not([open]) { grid-template-rows: var(--sc-rail-size) 0fr; }
+:root .sc-collapsing[open] { grid-template-rows: var(--sc-rail-size) 1fr; }
+:root .sc-collapsing > .sc-module-head.sc-split-control {
+  height: var(--sc-rail-size);
+  min-height: var(--sc-rail-size);
+  max-height: var(--sc-rail-size);
+}
+:root .sc-collapsing:not([open]) > .sc-module-body { padding-block: 0; }
+
+/* Multi-section module: each header face is the inner rail size and its icon rail spans the full
+   header height (square face plus one divider), so the divider and fill reach the section seams. */
+:root .sc-multi-section .sc-ms-header {
+  align-items: stretch;
+  height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+  min-height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+  max-height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+}
+:root .sc-multi-section .sc-ms-header > .sc-ms-rail {
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+:root .sc-multi-section .sc-ms-header > .sc-ms-label { height: 100%; }
