@@ -105,8 +105,27 @@
   -webkit-text-stroke: var(--sc-text-stroke) currentColor;
   white-space: nowrap;
 }
-:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start { grid-column: 1; }
-:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end { grid-column: 3; }
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
+  background: var(--sc-secondary);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
+  grid-column: 3;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--end {
+  background: color-mix(in srgb, var(--sc-primary) 50%, white);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--end,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--start {
+  background: var(--sc-secondary);
+}
 
 /* Fixed and floating specimens reuse StudioFieldLabel's canonical host and tag.
    The underlying switch remains the same three-column center layout in both cases. */
