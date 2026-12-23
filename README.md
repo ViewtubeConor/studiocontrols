@@ -43,7 +43,8 @@ npm test
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
 - `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
-- `docs/skills/studio-controls-stabilization/SKILL.md` — reusable future agent skill for cleanup and maintenance work
+- `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
+- `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
 The library keeps direct primitives and their related control families in one catalog. Binary Controls and Segmented Controls are separate families alongside the direct primitive specimens; both consume the same five global size tiers and shared geometry tokens.
