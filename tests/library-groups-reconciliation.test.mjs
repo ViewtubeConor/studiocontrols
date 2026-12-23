@@ -113,3 +113,27 @@ test("new mainline families are independent inner-section specimens", async () =
   assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
   assert.match(html, /studio-button-specimen\.js/);
 });
+
+test("organized mainline retains the PR 199 seven-group navigation and specimen descriptions", async () => {
+  const source = await read("library-groups.js");
+  const css = await read("library-groups.css");
+  assert.match(source, /className = "sc-library-group-nav"/);
+  assert.match(source, /navigation\.setAttribute\("aria-label", "Library groups"\)/);
+  assert.match(source, /specimenDescription = specimenHeading\?\.querySelector\("p"\)/);
+  assert.match(source, /className = "sc-library-subgroup-description"/);
+  assert.match(css, /\.sc-library-group-nav a:focus-visible/);
+  assert.match(css, /\.sc-library-subgroup-description/);
+});
+
+test("PR 199 intermodule rail geometry is retained alongside current mainline inventory", async () => {
+  const source = await read("library-groups.js");
+  const css = await read("library-groups.css");
+  assert.match(source, /startRail\.dataset\.rail = "start"/);
+  assert.match(source, /endRail\.dataset\.rail = "end"/);
+  assert.match(css, /--vt-im-copy-pad:12px/);
+  assert.match(css, /--sc-rail-size:calc\(var\(--sc-standard-height\) - \(var\(--sc-standard-stroke\) \* 2\)\)/);
+  assert.match(source, /StudioSquareIconButton/);
+  assert.match(source, /ai-tanks/);
+  assert.match(source, /rect-switch/);
+  assert.match(source, /\.sc-section:has\(\.sc-video-catalog\)/);
+});
