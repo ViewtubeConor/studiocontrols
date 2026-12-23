@@ -8,7 +8,7 @@
 
   function createStudioSlider({
     id, label = "Slider value", value = 50, min = 0, max = 100, step = 1,
-    precision, layout = "left", disabled = false
+    precision, layout = "left", disabled = false, resetValue: configuredResetValue
   }) {
     min = Number.isFinite(Number(min)) ? Number(min) : 0;
     max = Number.isFinite(Number(max)) ? Number(max) : 100;
@@ -23,7 +23,7 @@
       return Math.round(clamp(stepped, min, max) * factor) / factor;
     };
     let current = normalize(value);
-    const resetValue = current;
+    const resetValue = configuredResetValue === undefined ? current : normalize(configuredResetValue);
     let resetTimer = null;
     let resetAnimating = false;
     let focusTimer = null;

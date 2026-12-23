@@ -7,6 +7,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioSplitButton` — native button perimeter with shared face-only split geometry.
 - `StudioTextInput` — native simple, floating-label and fixed-label input variants.
 - `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces.
+- `StudioSliderInput` — reset-left slider with divided up/down chevrons and an editable numeric value cell sharing the slider value.
 - `StudioDropdown` — single-select listbox and split-rail arrangements.
 - `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.

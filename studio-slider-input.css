@@ -1,0 +1,52 @@
+/* StudioSliderInput reuses the slider's reset, divided chevrons, track and value-cell geometry.
+   The value cell becomes an editable Studio field without changing its rail dimensions. */
+.sc-slider-input { display:block; width:100%; min-width:0; }
+.sc-slider-input .sc-slider-control { width:100%; min-width:0; }
+.sc-slider-input__field {
+  display:block;
+  box-sizing:border-box;
+  appearance:none;
+  margin:0;
+  padding:0 3px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary));
+  caret-color:var(--sc-number-active-color);
+  font-family:var(--sc-font);
+  font-size:calc(var(--sc-font-size)*.72);
+  font-weight:1000;
+  line-height:.8;
+  letter-spacing:-.055em;
+  text-align:center;
+  text-transform:none;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  min-width:0;
+  width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+}
+.sc-slider-input__field:focus,
+.sc-slider-input__field:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(var(--sc-focus)*-1);
+  background:var(--sc-field-focus);
+  color:var(--sc-number-active-color);
+  -webkit-text-fill-color:var(--sc-number-active-color);
+  -webkit-text-stroke-color:var(--sc-number-active-stroke);
+}
+.sc-slider-input__field:disabled { cursor:not-allowed; opacity:.45; }
+.sc-visually-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+@media(max-width:700px) {
+  .sc-slider-input__field { font-size:16px; }
+}
