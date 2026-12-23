@@ -26,6 +26,7 @@
       }
       rootEl.dataset.value=String(next);
       handle.style.background="";
+      rootEl.style.backgroundColor="";
       overlay.style.display="none"; overlay.style.opacity=""; overlay.style.clipPath=""; overlay.style.background="";
       latest=next;
     };
@@ -52,6 +53,7 @@
       const source=measure(latest?1:0), destination=measure(next?1:0);
       if(!source||!destination){latest=next;onChange?.(next);return;}
       const fromState=latest;
+      const backgroundFrom=getComputedStyle(rootEl).backgroundColor;
       const velvet=Math.floor(step/2)%2===1;
       const duration=velvet ? 1500 : 1350, reachEnd=velvet ? 0.58 : 0.70, releaseStart=velvet ? 0.72 : 0.84;
       const fromColor=indicatorColor(fromState),toColor=indicatorColor(next);
@@ -62,6 +64,8 @@
       const expanded=high-low;
       step++;busy=true;rootEl.dataset.motion=velvet?"Velvet Release":"Late Silk";
       rootEl.dataset.value=String(next);
+      const backgroundTo=getComputedStyle(rootEl).backgroundColor;
+      rootEl.style.backgroundColor=backgroundFrom;
       if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));
       else rootEl.querySelectorAll("[data-word-index]").forEach((word,i)=>{const active=next===(i===1);word.setAttribute("aria-pressed",String(active));word.classList.toggle("is-active",active);});
       handle.style.background=fromColor;
@@ -74,6 +78,7 @@
       const started=performance.now();
       const tick=now=>{
         const t=clamp((now-started)/duration);
+        rootEl.style.backgroundColor=blendColors(backgroundFrom,backgroundTo,smooth(t));
         const reach=(velvet?easeOut:smooth)(t/reachEnd);
         const release=(velvet?smooth:easeInOut)((t-releaseStart)/(1-releaseStart));
         if(orientation==="vertical"){
