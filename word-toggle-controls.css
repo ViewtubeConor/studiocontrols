@@ -36,7 +36,7 @@
   font-weight:var(--sc-weight);
   font-variation-settings:"wght" 1000;
   letter-spacing:var(--sc-tracking);
-  line-height:.86;
+  line-height:calc(var(--sc-line,1)*.86);
   text-transform:var(--sc-case);
   box-shadow:none;
   touch-action:manipulation;
@@ -117,7 +117,7 @@
 .sc-source-word-toggle:focus-within { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:var(--sc-focus-offset); }
 .sc-source-word-toggle button:focus-visible { outline:0; }
 
-/* Vertical Word Toggle — content-driven stack and source-defined four variants. */
+/* Vertical Word Toggle — content-driven stack and source-defined four variants. Height is intrinsic, never forced to the selected horizontal tier height. */
 .sc-source-vertical-word-toggle.vt-studio-vertical-word-toggle {
   --vt-studio-vertical-word-font-size:var(--sc-font-size);
   --vt-studio-vertical-word-stroke:var(--sc-stroke);
@@ -239,7 +239,7 @@
   font-weight:1000;
   font-variation-settings:"wght" 1000;
   font-synthesis:none;
-  line-height:1;
+  line-height:var(--sc-line,1);
   letter-spacing:0;
   text-transform:uppercase;
   white-space:nowrap;
