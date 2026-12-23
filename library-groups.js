@@ -80,7 +80,7 @@
     nodes: group.specimens.map((selector) => {
       const matches = selector === "#component-grid"
         ? [document.querySelector(selector)].filter(Boolean)
-        : [...host.querySelectorAll(selector)];
+        : [...host.children].filter((node) => node.matches(selector));
       if (matches.length !== 1) {
         console.error("[library-groups] Expected exactly one specimen for", selector, "but found", matches.length);
         return null;
