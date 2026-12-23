@@ -540,7 +540,10 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
       studioButton.dataset.pop = "true";
       if (studioButton.dataset.counterEnabled === "true") {
         const counter = studioButton.querySelector("[data-vt-square-badge]");
-        if (counter) {\n          counter.textContent = String(Number(counter.textContent) + 1);\n          studioButton.setAttribute("aria-label", studioButton.dataset.baseLabel + ", " + counter.textContent);\n        }
+        if (counter) {
+          counter.textContent = String(Number(counter.textContent) + 1);
+          studioButton.setAttribute("aria-label", studioButton.dataset.baseLabel + ", " + counter.textContent);
+        }
       }
       if (effect === "download-success") {
         const success = studioButton.dataset.success !== "true";
