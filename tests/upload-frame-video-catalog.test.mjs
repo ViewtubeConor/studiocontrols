@@ -32,7 +32,7 @@ test("Video Catalog Dropdown is registered with searchable, filterable, sortable
   assert.match(app, /StudioVideoCatalogDropdown.*Video catalog dropdown/s);
   assert.match(html, /video-catalog-dropdown\.css/);
   assert.ok(css.includes("grid-template-columns:1fr 1fr"));
-  assert.match(css, /\.sc-video-catalog-option/);
+  assert.match(css, /\.sc-video-option/);
 });
 
 test("Upload Frame and Video Catalog use the global pair and size tokens", async () => {
