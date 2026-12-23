@@ -53,7 +53,7 @@
       if(!source||!destination){latest=next;onChange?.(next);return;}
       const fromState=latest;
       const velvet=Math.floor(step/2)%2===1;
-      const duration=velvet?1500:1350, reachEnd=velvet?.58:.70, releaseStart=velvet?.72:.84;
+      const duration=velvet ? 1500 : 1350, reachEnd=velvet ? 0.58 : 0.70, releaseStart=velvet ? 0.72 : 0.84;
       const fromColor=indicatorColor(fromState),toColor=indicatorColor(next);
       const low=orientation==="vertical"?Math.min(source.top,destination.top):Math.min(source.left,destination.left);
       const high=orientation==="vertical"
