@@ -6,6 +6,7 @@
   --sc-fl-inset: calc(var(--sc-radius) * 2);
   --sc-fl-pad: calc(var(--sc-fl-height) * .5);
   --sc-fl-font: calc(var(--sc-fl-height) * .7);
+  --sc-fl-side-font: calc(var(--sc-fl-height) * .95);
   --sc-fl-ease: cubic-bezier(.2, .8, .2, 1);
 }
 :root[data-size="titanic"] { --sc-fl-height: 42px; }
@@ -172,14 +173,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--sc-fl-height) * 1.4);
+  width: calc(var(--sc-fl-height) * 1.6);
   margin: 0;
   padding: 0;
   overflow: hidden;
   border: 0;
   border-radius: 0;
   font-family: var(--sc-font);
-  font-size: var(--sc-fl-font);
+  font-size: var(--sc-fl-side-font);
   font-weight: var(--sc-weight);
   line-height: var(--sc-line);
   letter-spacing: var(--sc-tracking);
