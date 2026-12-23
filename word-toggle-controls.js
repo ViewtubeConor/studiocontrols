@@ -51,10 +51,10 @@
       const x=rgb(a),y=rgb(b); if(!x||!y)return progress<1?a:b;
       return "rgb("+x.map((v,i)=>Math.round(v+(y[i]-v)*progress)).join(" ")+")";
     };
-    const activate = next => {
+    const notify = next => {\n      rootEl.dispatchEvent(new CustomEvent("change", { bubbles:true, detail:{ value:next } }));\n      onChange?.(next);\n    };\n    const activate = next => {
       if(busy || next===latest || rootEl.disabled || rootEl.getAttribute("aria-disabled")==="true")return;
       const source=measure(latest?1:0), destination=measure(next?1:0);
-      if(!source||!destination){latest=next;rootEl.dataset.value=String(next);if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));onChange?.(next);return;}
+      if(!source||!destination){latest=next;rootEl.dataset.value=String(next);if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));notify(next);return;}
       const fromState=latest;
       const backgroundFrom=getComputedStyle(rootEl).backgroundColor;
       const velvet=Math.floor(step/2)%2===1;
