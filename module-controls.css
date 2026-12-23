@@ -544,7 +544,7 @@
   padding:12px 10px;
   border:0;
   border-radius:0;
-  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline:0;
   outline-offset:0;
   background:var(--sc-field-rest);
   color:var(--sc-primary);
@@ -557,7 +557,7 @@
 }
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea:focus,
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] > .sc-thumbnail-notes.sc-textarea:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline:0;
   outline-offset:0;
   background:var(--sc-field-focus);
   color:#000;
