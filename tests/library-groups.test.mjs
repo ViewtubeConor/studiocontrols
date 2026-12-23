@@ -93,3 +93,18 @@ test("library intermodules occupy the full available viewport width and retain f
   assert.match(css, /\.sc-library-intermodule\s*\{[^}]*--sc-height:\s*var\(--sc-supreme-height\)/s);
   assert.match(css, /\.sc-library-subgroup\s*\{[^}]*--sc-height:\s*var\(--sc-standard-height\)/s);
 });
+
+
+test("Modules includes the two Library X2 widget-shell intermodule designs", async () => {
+  const source = await read("library-groups.js");
+  const css = await read("library-groups.css");
+  assert.match(source, /createLibraryX2IntermoduleDesigns/);
+  assert.match(source, /Community Post/);
+  assert.match(source, /Comment Responder/);
+  assert.match(source, /data-vt-library-x2-intermodule/);
+  assert.match(source, /data-library-x2-tabs/);
+  assert.match(source, /data-library-x2-controls/);
+  assert.match(css, /\.sc-library-x2-intermodule/);
+  assert.match(css, /rgba\(255,255,255,\.35\)/);
+  assert.match(css, /grid-template-columns:repeat\(2,24px\)/);
+});
