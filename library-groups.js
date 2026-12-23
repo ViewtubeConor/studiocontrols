@@ -129,7 +129,7 @@
     section.id = group.id;
     section.dataset.vtStudioControl = "true";
     section.dataset.vtStudioIntermodule = "true";
-    section.dataset.size = "supreme";
+    section.setAttribute("data-size", "supreme");
     section.dataset.tone = "default";
     section.setAttribute("aria-labelledby", group.id + "-title");
 
@@ -164,18 +164,26 @@
       const subgroup = document.createElement("details");
       subgroup.className = "sc-library-subgroup sc-inner-section";
       subgroup.dataset.vtStudioInnerSection = "true";
-      subgroup.dataset.size = "standard";
+      subgroup.setAttribute("data-size", "standard");
       subgroup.setAttribute("aria-label", specimenTitle);
 
       const subgroupSummary = document.createElement("summary");
       subgroupSummary.className = "sc-inner-section-head";
-      subgroupSummary.innerHTML =
-        innerRail("layers", "start") +
-        '<span class="sc-inner-section-title">' + specimenTitle + '</span>' +
-        innerRail("chevron", "end");
+      subgroupSummary.append(document.createRange().createContextualFragment(innerRail("layers", "start")));
+      const subgroupLabel = document.createElement("span");
+      subgroupLabel.className = "sc-inner-section-title";
+      const subgroupNumber = document.createElement("span");
+      subgroupNumber.className = "sc-library-subgroup-number";
+      subgroupNumber.textContent = String(specimenIndex + 1).padStart(2, "0");
+      const subgroupName = document.createElement("span");
+      subgroupName.textContent = specimenTitle;
+      subgroupLabel.append(subgroupNumber, subgroupName);
+      subgroupSummary.append(subgroupLabel, document.createRange().createContextualFragment(innerRail("chevron", "end")));
 
       const subgroupBody = document.createElement("div");
       subgroupBody.className = "sc-inner-section-body sc-library-subgroup-body";
+      subgroupBody.id = group.id + "-subgroup-" + (specimenIndex + 1) + "-body";
+      subgroupSummary.setAttribute("aria-controls", subgroupBody.id);
       if (specimenDescription) {
         const description = document.createElement("p");
         description.className = "sc-library-subgroup-description";
