@@ -33,3 +33,19 @@
 .ac-family .ac-state:focus-visible{outline:calc(var(--sc-compact-stroke,2px)*var(--sc-focus-ratio,.65)) solid var(--ac-border);outline-offset:2px}
 
 @media (prefers-reduced-motion: reduce){.ac-family *{transition:none!important}}
+
+
+/* 26.3 cascading model selector: rows remain in Basic / Expert / Genius order. */
+.ac-family .ac-model-selector { width:100%; min-width:0; }
+.ac-family .ac-model-list { display:flex; flex-direction:column; gap:var(--ac-space); width:100%; }
+.ac-family .ac-model-option {
+  display:grid; align-items:stretch; width:100%; min-width:0; min-height:var(--sc-height); padding:0;
+  border:var(--sc-stroke) solid var(--ac-border); border-radius:var(--sc-radius); background:var(--sc-primary);
+  color:#000; cursor:pointer; font:var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing:var(--sc-tracking); text-transform:var(--sc-case); -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.ac-family .ac-model-option .ac-lab { display:flex; align-items:center; justify-content:center; min-width:0; padding-inline:8px; }
+.ac-family .ac-model-option[aria-selected="true"] { background:var(--sc-secondary); }
+.ac-family .ac-model-option:focus-visible { outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--ac-border); outline-offset:2px; }
+.ac-family .ac-model-option .ac-rail { display:grid; place-items:center; background:var(--sc-secondary); border-left:var(--sc-stroke) solid var(--ac-border); }
+.ac-family .ac-model-current[aria-expanded="true"] .ac-rail svg { rotate:90deg; }
