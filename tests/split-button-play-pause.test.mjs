@@ -10,7 +10,7 @@ test("StudioSplitButton family appends an accessible play/pause color-swap varia
   assert.match(app, /data-split-play-pause/);
   assert.match(app, /aria-pressed="false"/);
   assert.match(app, /data-play-pause-label/);
-  assert.match(app, /data-library-icon="play"/);
+  assert.match(app, /rail\("play","start"\)/);
   assert.match(app, /icon\(selected \? "pause" : "play"\)/);
 });
 
