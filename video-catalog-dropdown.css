@@ -1,0 +1,28 @@
+/* StudioVideoCatalogDropdown — source layout adapted to Studio Controls' shared tokens. */
+.sc-video-catalog { position:relative; width:100%; min-width:0; }
+.sc-video-trigger { display:grid; grid-template-columns:calc((var(--sc-height) * 1.75 - 2 * var(--sc-stroke)) * 16 / 9 + var(--sc-stroke)) minmax(0,1fr) var(--sc-rail-size); align-items:stretch; width:100%; height:calc(var(--sc-height) * 1.75); min-height:calc(var(--sc-height) * 1.75); max-height:none; padding:0; overflow:hidden; }
+.sc-video-thumb { position:relative; display:grid; place-items:center; min-width:0; aspect-ratio:16 / 9; overflow:hidden; background:var(--thumb-tone,var(--pair-a)); }
+.sc-video-play { display:grid; place-items:center; width:26%; aspect-ratio:1; border:2px solid #000; border-radius:50%; background:#fff; color:#000; font-size:clamp(10px,1.2vw,20px); }
+.sc-video-trigger-title { display:flex; align-items:center; min-width:0; padding:0 8px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:calc(var(--sc-font-size) * .42); font-weight:1000; text-align:left; }
+.sc-video-trigger > .sc-rail { grid-column:3; }
+.sc-video-menu { position:absolute; z-index:20; top:calc(100% + 4px); left:0; display:flex; flex-direction:column; width:100%; max-height:calc(var(--sc-height) * 8); overflow:hidden; border:var(--sc-stroke) solid #000; border-radius:var(--sc-radius); background:#fff; }
+.sc-video-menu[hidden] { display:none; }
+.sc-video-menu-tools { flex:0 0 auto; padding:4px; border-bottom:var(--sc-stroke) solid #000; background:var(--pair-a); }
+.sc-video-search-wrap { display:flex; align-items:center; gap:8px; min-width:0; padding:0 8px; border:var(--sc-stroke) solid #000; background:color-mix(in srgb,var(--pair-a) 50%,white); }
+.sc-video-search-wrap svg { flex:0 0 20px; width:20px; height:20px; }
+.sc-video-search-wrap input { width:100%; min-width:0; height:var(--sc-height); padding:0; border:0; outline:0; background:transparent; color:var(--sc-primary); font-size:calc(var(--sc-font-size) * .5); font-weight:1000; text-transform:uppercase; }
+.sc-video-filter-row { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-top:4px; }
+.sc-video-filter-row label { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:5px; min-width:0; font-size:10px; font-weight:1000; }
+.sc-video-filter-row select { width:100%; min-width:0; height:var(--sc-compact-height); border:var(--sc-compact-stroke) solid #000; border-radius:var(--sc-compact-radius); background:var(--pair-a); font-size:clamp(9px,1vw,14px); font-weight:1000; text-transform:uppercase; }
+.sc-video-list { min-height:0; overflow:auto; }
+.sc-video-option { display:grid; grid-template-columns:calc(var(--sc-height) * 1.65 * 16 / 9 + var(--sc-stroke)) minmax(0,1fr); align-items:stretch; width:100%; min-height:calc(var(--sc-height) * 1.65); padding:0; border:0; border-radius:0; background:#fff; color:#000; text-align:left; cursor:pointer; }
+.sc-video-option + .sc-video-option { border-top:calc(var(--sc-stroke) * .65) solid #000; }
+.sc-video-option > .sc-video-thumb { grid-row:1; height:100%; }
+.sc-video-option-info { display:flex; flex-direction:column; justify-content:flex-end; min-width:0; padding:5px 8px; }
+.sc-video-option-info strong { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; overflow-wrap:anywhere; font-size:calc(var(--sc-font-size) * .42); font-weight:1000; line-height:1; }
+.sc-video-tags { display:flex; flex-wrap:nowrap; gap:4px; min-width:0; padding-top:5px; overflow:hidden; }
+.sc-video-tags span { flex:0 1 auto; min-width:0; padding:2px 4px; border:1px solid #000; border-radius:3px; background:color-mix(in srgb,var(--pair-a) 35%,white); font-size:9px; font-weight:900; white-space:nowrap; }
+.sc-video-tags span:nth-child(2) { background:color-mix(in srgb,var(--pair-b) 35%,white); }
+.sc-video-option[aria-selected="true"],.sc-video-option:hover { background:color-mix(in srgb,var(--pair-a) 25%,white); }
+.sc-video-option:focus-visible { position:relative; z-index:1; outline:calc(var(--sc-stroke) * .65) solid var(--pair-b); outline-offset:calc(-1 * var(--sc-stroke) * .65); }
+@media(max-width:600px) { .sc-video-trigger { grid-template-columns:minmax(72px,30%) minmax(0,1fr) var(--sc-rail-size); } .sc-video-option { grid-template-columns:minmax(76px,32%) minmax(0,1fr); } }
