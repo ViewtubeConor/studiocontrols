@@ -106,9 +106,9 @@ test("new mainline families are independent inner-section specimens", async () =
     '[data-primitive-family="publish-bar"]'
   ]) assert.ok(registry.includes(selector), selector + " must have its own subgroup");
 
-  assert.match(app, /data-primitive-family = "legend-multi-dropdown"/);
+  assert.match(app, /dataset\.primitiveFamily = "legend-multi-dropdown"/);
   assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
-  assert.match(playlist, /data-primitive-family = "playlist-multi-dropdown"/);
+  assert.match(playlist, /dataset\.primitiveFamily = "playlist-multi-dropdown"/);
   assert.match(wordToggle, /primitiveFamily = "word-toggle-controls"/);
   assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
   assert.match(html, /studio-button-specimen\.js/);
