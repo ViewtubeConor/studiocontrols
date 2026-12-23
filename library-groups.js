@@ -77,85 +77,6 @@
     }
   ];
 
-  const createLibraryX2IntermoduleDesigns = () => {
-    const subgroup = document.createElement("details");
-    subgroup.className = "sc-library-subgroup sc-inner-section";
-    subgroup.dataset.vtStudioInnerSection = "true";
-    subgroup.dataset.vtLibraryX2DesignFamily = "true";
-    subgroup.setAttribute("data-size", "standard");
-    subgroup.setAttribute("aria-label", "Library X2 intermodule designs");
-
-    const summary = document.createElement("summary");
-    summary.className = "sc-inner-section-head";
-    summary.append(document.createRange().createContextualFragment(innerRail("layers", "start")));
-    const label = document.createElement("span");
-    label.className = "sc-inner-section-title";
-    label.textContent = "LIBRARY X2 · INTERMODULE DESIGNS";
-    summary.append(label, document.createRange().createContextualFragment(innerRail("chevron", "end")));
-
-    const body = document.createElement("div");
-    body.className = "sc-inner-section-body sc-library-subgroup-body sc-library-x2-designs";
-    body.id = "modules-library-x2-intermodules";
-    summary.setAttribute("aria-controls", body.id);
-
-    const designs = [
-      { id: "community-post", title: "Community Post", icon: "layers", accent: "#FF1744", tabs: ["WRITE", "CREATE"] },
-      { id: "comment-responder", title: "Comment Responder", icon: "info", accent: "#FF83EA", tabs: ["NEW", "OLD"] }
-    ];
-
-    designs.forEach((design) => {
-      const shell = document.createElement("details");
-      shell.className = "sc-library-x2-intermodule";
-      shell.dataset.vtLibraryX2Intermodule = design.id;
-      shell.style.setProperty("--sc-x2-accent", design.accent);
-
-      const head = document.createElement("summary");
-      head.className = "sc-library-x2-intermodule-head";
-
-      const identity = document.createElement("span");
-      identity.className = "sc-library-x2-intermodule-identity";
-      const iconRail = document.createElement("span");
-      iconRail.className = "sc-library-x2-icon-rail";
-      iconRail.innerHTML = icon(design.icon);
-      const title = document.createElement("span");
-      title.className = "sc-library-x2-title";
-      title.textContent = design.title;
-      identity.append(iconRail, title);
-
-      const tabs = document.createElement("span");
-      tabs.className = "sc-library-x2-tabs";
-      tabs.dataset.libraryX2Tabs = "true";
-      design.tabs.forEach((tab, index) => {
-        const item = document.createElement("span");
-        item.className = "sc-library-x2-tab" + (index === 0 ? " is-active" : "");
-        item.textContent = tab;
-        tabs.append(item);
-      });
-
-      const controls = document.createElement("span");
-      controls.className = "sc-library-x2-controls";
-      controls.dataset.libraryX2Controls = "true";
-      ["?", "×", "⠿", "−"].forEach((glyph) => {
-        const control = document.createElement("span");
-        control.className = "sc-library-x2-shell-control";
-        control.textContent = glyph;
-        controls.append(control);
-      });
-
-      head.append(identity, tabs, controls);
-      const panel = document.createElement("div");
-      panel.className = "sc-library-x2-intermodule-body";
-      const note = document.createElement("p");
-      note.textContent = "White content surface · 10px inset · collapsible widget shell";
-      panel.append(note);
-      shell.append(head, panel);
-      body.append(shell);
-    });
-
-    subgroup.append(summary, body);
-    return subgroup;
-  };
-
   const host = document.querySelector("#direct-primitives");
   if (!host || host.dataset.groupsMounted === "true") return;
 
@@ -204,29 +125,43 @@
     navigation.append(link);
 
     const section = document.createElement("details");
-    section.className = "sc-library-group sc-library-intermodule sc-module sc-collapsing";
+    section.className = "vt-studio-inter-module sc-library-group sc-library-intermodule";
     section.id = group.id;
     section.dataset.vtStudioControl = "true";
-    section.dataset.vtStudioIntermodule = "true";
+    section.dataset.vtStudioInterModule = "true";
     section.setAttribute("data-size", "supreme");
     section.dataset.tone = "default";
     section.setAttribute("aria-labelledby", group.id + "-title");
 
     const summary = document.createElement("summary");
-    summary.className = "sc-module-head sc-split-shell sc-split-control sc-library-intermodule-head";
-    summary.dataset.split = "left";
-    summary.dataset.endRail = "true";
+    summary.className = "vt-studio-inter-module__head";
     summary.setAttribute("aria-controls", group.id + "-body");
-    summary.innerHTML =
-      rail(group.icon, "start") +
-      '<span class="sc-split-label sc-face sc-library-intermodule-label" id="' + group.id + '-title">' +
-        '<span class="sc-library-intermodule-number">' + String(groupIndex + 1).padStart(2, "0") + '</span>' +
-        '<span class="sc-library-intermodule-name">' + group.title + '</span>' +
-      '</span>' +
-      rail("chevron", "end", 'data-chevron-rail="true"');
+
+    const startRail = document.createElement("span");
+    startRail.className = "vt-studio-inter-module__rail";
+    startRail.dataset.rail = "start";
+    startRail.setAttribute("aria-hidden", "true");
+    startRail.innerHTML = icon(group.icon);
+
+    const title = document.createElement("span");
+    title.className = "vt-studio-inter-module__title";
+    title.id = group.id + "-title";
+    const number = document.createElement("span");
+    number.className = "sc-library-intermodule-number";
+    number.textContent = String(groupIndex + 1).padStart(2, "0");
+    const name = document.createElement("span");
+    name.className = "sc-library-intermodule-name";
+    name.textContent = group.title;
+    title.append(number, name);
+
+    const endRail = document.createElement("span");
+    endRail.className = "vt-studio-inter-module__rail";
+    endRail.dataset.rail = "end";
+    endRail.setAttribute("aria-hidden", "true");
+    summary.append(startRail, title, endRail);
 
     const body = document.createElement("div");
-    body.className = "sc-module-body sc-library-intermodule-body";
+    body.className = "vt-studio-inter-module__body sc-library-intermodule-body";
     body.id = group.id + "-body";
 
     group.nodes.forEach((node, specimenIndex) => {
@@ -275,7 +210,6 @@
       body.append(subgroup);
     });
 
-    if (group.id === "modules") body.append(createLibraryX2IntermoduleDesigns());
     section.append(summary, body);
     if (group.id === "compositions") compositionGroup = section;
     else fragment.append(section);
