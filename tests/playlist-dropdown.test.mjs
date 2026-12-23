@@ -49,7 +49,7 @@ test("menu supports filtering, clear selection, select all filtered, and empty s
 
 test("dropdown supports keyboard operation, outside dismissal, and synchronized ARIA state", async () => {
   const js = await read("../playlist-dropdown.js");
-  for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected", "aria-checked"]) {
+  for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected", "aria-multiselectable"]) {
     assert.ok(js.includes(token), token);
   }
 });
