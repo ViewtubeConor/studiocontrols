@@ -35,7 +35,7 @@
 
     const slider = window.StudioSlider.create({
       id: id + "-slider", label, value: initial, min: safeMin, max: safeMax,
-      step: safeStep, layout: "left-reset", disabled
+      step: safeStep, layout: "left-reset", resetValue: initialReset, disabled
     });
     slider.dataset.vtLibraryComponent = "StudioSliderInputSlider";
     const readout = slider.querySelector(".sc-slider-readout");
@@ -47,7 +47,7 @@
     field.spellcheck = false;
     field.value = String(initial);
     field.disabled = Boolean(disabled);
-    field.setAttribute("aria-label", label.replace(/\\s+value$/i, "") + " number input");
+    field.setAttribute("aria-label", label.replace(/\s+value$/i, "") + " number input");
     field.setAttribute("aria-describedby", id + "-slider-description");
     field.dataset.vtStudioControl = "true";
     field.dataset.vtStudioFieldKind = "number";
@@ -88,7 +88,7 @@
     slider.addEventListener("sliderchange", syncField);
     field.addEventListener("focus", () => { skipBlurCommit = false; field.select(); });
     field.addEventListener("input", () => {
-      if (/^-?\\d*[.,]?\\d*$/.test(field.value)) draft = field.value;
+      if (/^-?\d*[.,]?\d*$/.test(field.value)) draft = field.value;
       else field.value = draft ?? display();
     });
     field.addEventListener("blur", () => {
