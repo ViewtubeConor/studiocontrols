@@ -1,0 +1,22 @@
+# Prototype review
+
+- Experiment:
+- Artifact path:
+- Mode: Faithful / Exploration
+- Concepts compared:
+- DNA preserved:
+- Variance level:
+- Interactions actually implemented:
+- States actually tested:
+- Desktop viewport findings:
+- Mobile viewport findings:
+- Keyboard/accessibility findings:
+- Reduced-motion findings:
+- Distinctness assessment:
+- Strongest practical concept:
+- Bravest concept:
+- What would break each:
+- Production reuse/extend/create recommendation:
+- Canonical sources affected:
+- User decision:
+- Not verified:
