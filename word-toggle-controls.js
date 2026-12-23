@@ -63,7 +63,7 @@
       step++;busy=true;rootEl.dataset.motion=velvet?"Velvet Release":"Late Silk";
       rootEl.dataset.value=String(next);
       if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));
-      else rootEl.querySelectorAll("[data-word-index]").forEach((word,i)=>word.setAttribute("aria-pressed",String(next===(i===1))));
+      else rootEl.querySelectorAll("[data-word-index]").forEach((word,i)=>{const active=next===(i===1);word.setAttribute("aria-pressed",String(active));word.classList.toggle("is-active",active);});
       handle.style.background=fromColor;
       overlay.style.background=toColor;
       overlay.style.display=velvet||orientation==="vertical"?"block":"none";
@@ -127,7 +127,7 @@
     window.addEventListener("resize",resize);
     document.fonts?.ready?.then(resize);
     settle(Boolean(from));
-    return {setValue(next){if(typeof next==="boolean"&&!busy){latest=next;rootEl.dataset.value=String(next);if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));else rootEl.querySelectorAll("[data-word-index]").forEach((word,i)=>word.setAttribute("aria-pressed",String(next===(i===1))));settle(next);}},destroy(){cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",resize);rootEl.removeEventListener("keydown",keydown);}};
+    return {setValue(next){if(typeof next==="boolean"&&!busy){latest=next;rootEl.dataset.value=String(next);if(orientation==="vertical")rootEl.setAttribute("aria-checked",String(next));else rootEl.querySelectorAll("[data-word-index]").forEach((word,i)=>{const active=next===(i===1);word.setAttribute("aria-pressed",String(active));word.classList.toggle("is-active",active);});settle(next);}},destroy(){cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener("resize",resize);rootEl.removeEventListener("keydown",keydown);}};
   }
 
   function horizontal({words=["WRITE","CREATE"],value=false,skin="solid",size="standard"}){
