@@ -281,6 +281,7 @@
     return root;
   }
 
+  window.StudioWordToggles = Object.freeze({ createWordControl, doubleSideToggle, labeledDoubleSideToggle, barToggle });
   const host=document.querySelector("#direct-primitives");
   if(!host || document.querySelector("[data-primitive-family='word-toggles']")) return;
   const section=document.createElement("section");

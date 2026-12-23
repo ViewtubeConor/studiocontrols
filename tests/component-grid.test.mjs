@@ -36,23 +36,47 @@ test("open dropdowns lift above neighbouring cells and the grid has no secondary
   assert.match(css, /outline:\s*0 !important/);
 });
 
-test("component grid is a 2 x 2 matrix with four compact cell pickers", async () => {
-  const js = await read("../component-grid.js");
-  assert.ok(js.includes('data-cols="2" data-rows="2"'));
-  assert.ok(js.includes("const CELLS = 4"));
-  assert.ok(js.includes('data-size="compact" data-fixed-size="compact"'));
-  assert.ok(js.includes("data-grid-picker"));
-  assert.match(js, /aria-haspopup="listbox"/);
+test("a full-width row cell spans both columns", async () => {
+  const css = await read("../studio-component-grid.css");
+  assert.match(css, /\.sc-component-grid__cell\[data-span="full"\]\s*\{[^}]*grid-column:\s*1 \/ -1/s);
 });
 
-test("cell pickers offer only direct primitives built by the library generators", async () => {
+test("the grid offers 2 or 3 rows and a per-row choice of two half cells or one full cell", async () => {
   const js = await read("../component-grid.js");
-  for (const generator of ["StudioSplitButton(split)", "inputField(id, \"simple\", split)", "StudioDropdown(split, id)"]) {
+  assert.ok(js.includes('data-cols="2" data-rows="${state.rows}"'));
+  assert.ok(js.includes('{ value: "2", label: "2 ROWS" }'));
+  assert.ok(js.includes('{ value: "3", label: "3 ROWS" }'));
+  assert.ok(js.includes("const MAX_ROWS = 3"));
+  assert.ok(js.includes('{ value: "half", label: "TWO HALF CELLS" }'));
+  assert.ok(js.includes('{ value: "full", label: "ONE FULL CELL" }'));
+  assert.ok(js.includes('cell.dataset.span = full ? "full" : "half"'));
+  assert.ok(js.includes('grid.style.setProperty("--scg-rows"'));
+  assert.ok(js.includes('data-size="compact" data-fixed-size="compact"'));
+});
+
+test("cell pickers offer the direct primitives, sliders, word toggles, counters and the bar toggle", async () => {
+  const js = await read("../component-grid.js");
+  for (const generator of ["StudioSplitButton(option.split)", "inputField(id, \"simple\", option.split)", "StudioDropdown(option.split, id)"]) {
     assert.ok(js.includes(generator), `missing generator call: ${generator}`);
   }
-  for (const kind of ["button", "input", "dropdown"]) assert.ok(js.includes(`kind: "${kind}"`), `missing picker kind: ${kind}`);
+  for (const kind of ["button", "input", "dropdown", "slider", "word", "counter", "bar"]) assert.ok(js.includes(`kind: "${kind}"`), `missing picker kind: ${kind}`);
   assert.ok(js.includes('{ value: "empty", label: "EMPTY" }'));
-  assert.doesNotMatch(js, /StudioSlider|StudioCheckbox|StudioSwitch/);
+  for (const variant of ["left", "right", "left-reset"]) assert.ok(js.includes(`kind: "slider", variant: "${variant}"`), `missing slider variant ${variant}`);
+  for (const kind of ["word", "counter"]) {
+    for (const variant of ["left", "right", "arrow", "double", "labeled"]) assert.ok(js.includes(`kind: "${kind}", variant: "${variant}"`), `missing ${kind} variant ${variant}`);
+  }
+  for (const api of ["window.StudioSlider", "window.StudioWordToggles", "window.StudioNumberControls", "barToggle("]) assert.ok(js.includes(api), `missing factory use: ${api}`);
+});
+
+test("word toggle, counter and slider factories are exported for the grid", async () => {
+  const words = await read("../word-toggles.js");
+  const numbers = await read("../number-controls.js");
+  const sliders = await read("../slider-controls.js");
+  assert.match(words, /window\.StudioWordToggles = Object\.freeze\(\{[^}]*createWordControl[^}]*doubleSideToggle[^}]*labeledDoubleSideToggle[^}]*barToggle[^}]*\}\)/);
+  assert.match(numbers, /window\.StudioNumberControls = Object\.freeze\(\{[^}]*createNumberControl[^}]*doubleSideNumberCounter[^}]*labeledDoubleSideNumberCounter[^}]*\}\)/);
+  assert.match(sliders, /window\.StudioSlider = Object\.freeze\(\{ create: createStudioSlider \}\)/);
+  assert.ok(words.indexOf("window.StudioWordToggles") < words.indexOf('document.querySelector("#direct-primitives")'), "export must run before the specimen early return");
+  assert.ok(numbers.indexOf("window.StudioNumberControls") < numbers.indexOf('document.querySelector("#direct-primitives")'), "export must run before the specimen early return");
 });
 
 test("component grid script supports keyboard selection and parses", async () => {
@@ -65,12 +89,14 @@ test("component grid script supports keyboard selection and parses", async () =>
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
 
-test("library page loads the grid stylesheet, mount point and script after app.js", async () => {
+test("library page loads the grid stylesheet, mount point and script after the control scripts", async () => {
   const html = await read("../index.html");
   assert.ok(html.includes('href="./studio-component-grid.css"'));
   assert.ok(html.includes('<section id="component-grid"'));
-  const app = html.indexOf('src="./app.js"');
   const grid = html.indexOf('src="./component-grid.js"');
-  assert.ok(app >= 0 && grid > app, "component-grid.js must load after app.js");
+  for (const script of ["app.js", "word-toggles.js", "number-controls.js", "slider-controls.js"]) {
+    const at = html.indexOf(`src="./${script}"`);
+    assert.ok(at >= 0 && grid > at, `component-grid.js must load after ${script}`);
+  }
   assert.doesNotMatch(html, /type="module"/);
 });

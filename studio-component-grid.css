@@ -103,25 +103,33 @@
   box-shadow: none !important;
 }
 
-/* Cell pickers: four compact dropdowns under the grid. */
-.sc-grid-pickers {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-}
+/* A full-width row cell spans both columns (ViewTube: StudioComponentGridRow, grid-column: 1 / -1). */
+.sc-component-grid__cell[data-span="full"] { grid-column: 1 / -1; }
+
+/* Layout controls and cell pickers: compact dropdowns under the grid. */
+.sc-grid-controls { display: grid; gap: 16px; margin-top: 16px; }
+.sc-grid-layout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sc-grid-pickers { display: grid; gap: 12px; }
+.sc-grid-picker-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sc-grid-picker-row[data-layout="full"] { grid-template-columns: minmax(0, 1fr); }
 .sc-grid-picker {
   display: flex;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
 }
+.sc-grid-picker[hidden] { display: none; }
 .sc-grid-picker .sc-dropdown { position: relative; width: 100%; min-width: 0; }
-.sc-grid-pickers .sc-menu {
+.sc-grid-picker .sc-dropdown[data-open="true"] { z-index: 40; }
+.sc-grid-controls .sc-menu {
   top: auto;
   bottom: calc(100% + var(--sc-dropdown-menu-gap));
-  max-height: none;
+  max-height: calc(var(--sc-height) * 10);
+  overflow-y: auto;
 }
 @media (max-width: 1000px) {
-  .sc-grid-pickers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-grid-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .sc-grid-picker-row { grid-template-columns: minmax(0, 1fr); }
 }

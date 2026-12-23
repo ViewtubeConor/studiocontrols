@@ -241,6 +241,7 @@
     return root;
   }
 
+  window.StudioNumberControls = Object.freeze({ createNumberControl, doubleSideNumberCounter, labeledDoubleSideNumberCounter });
   const host = document.querySelector("#direct-primitives");
   if (!host || document.querySelector("[data-primitive-family='number-controls']")) return;
   const section = document.createElement("section");
