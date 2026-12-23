@@ -66,13 +66,18 @@ test("specimen resolution is limited to direct library sections", async () => {
 });
 
 
-test("every main group renders as a full-width Supreme collapsible intermodule", async () => {
+test("every main group uses the full-width StudioInterModule Supreme design", async () => {
   const source = await read("library-groups.js");
-  assert.match(source, /className = "sc-library-group sc-library-intermodule sc-module sc-collapsing"/);
+  const css = await read("library-groups.css");
+  assert.match(source, /className = "vt-studio-inter-module sc-library-group sc-library-intermodule"/);
+  assert.match(source, /dataset\.vtStudioInterModule = "true"/);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
-  assert.match(source, /className = "sc-module-head sc-split-shell sc-split-control sc-library-intermodule-head"/);
-  assert.match(source, /dataset\.vtStudioIntermodule = "true"/);
-  assert.match(source, /className = "sc-module-body sc-library-intermodule-body"/);
+  assert.match(source, /className = "vt-studio-inter-module__head"/);
+  assert.match(source, /className = "vt-studio-inter-module__rail"/);
+  assert.match(source, /className = "vt-studio-inter-module__title"/);
+  assert.match(source, /className = "vt-studio-inter-module__body sc-library-intermodule-body"/);
+  assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.vt-studio-inter-module__head\s*\{[^}]*grid-template-columns:\s*var\(--vt-im-rail\) minmax\(0, 1fr\) var\(--vt-im-rail\)/s);
   assert.match(source, /resolved\.forEach\(\(group, groupIndex\) =>/);
   assert.match(source, /host\.parentNode\.insertBefore\(compositionGroup, host\.nextSibling\)/);
 });
@@ -95,16 +100,10 @@ test("library intermodules occupy the full available viewport width and retain f
 });
 
 
-test("Modules includes the two Library X2 widget-shell intermodule designs", async () => {
+test("the library does not substitute miniature widget shells for Studio intermodules", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
-  assert.match(source, /createLibraryX2IntermoduleDesigns/);
-  assert.match(source, /Community Post/);
-  assert.match(source, /Comment Responder/);
-  assert.match(source, /data-vt-library-x2-intermodule/);
-  assert.match(source, /data-library-x2-tabs/);
-  assert.match(source, /data-library-x2-controls/);
-  assert.match(css, /\.sc-library-x2-intermodule/);
-  assert.match(css, /rgba\(255,255,255,\.35\)/);
-  assert.match(css, /grid-template-columns:repeat\(2,24px\)/);
+  assert.doesNotMatch(source, /createLibraryX2IntermoduleDesigns/);
+  assert.doesNotMatch(source, /Community Post|Comment Responder/);
+  assert.doesNotMatch(css, /\.sc-library-x2-intermodule/);
 });
