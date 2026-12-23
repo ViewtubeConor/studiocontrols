@@ -93,8 +93,9 @@
   letter-spacing:var(--sc-tracking); text-transform:var(--sc-case); -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   white-space:nowrap; transform:translateY(-50%); pointer-events:none;
 }
+.sc-rect-switch[data-layout="floating-center"] { overflow:visible; }
 .sc-rect-switch[data-layout="floating-center"] .sc-rect-switch__center-label {
   top:0; left:50%; right:auto; width:max-content; max-width:calc(100% - var(--sc-rect-switch-track) - var(--sc-stroke) * 2);
   padding:0 6px; border:var(--sc-stroke) solid var(--sc-border); border-radius:calc(var(--sc-radius) * .5);
-  background:var(--sc-secondary); font-size:calc(var(--sc-font-size) * .62); transform:translate(-50%,-50%);
+  background:var(--sc-secondary); font-size:calc(var(--sc-font-size) * .62); transform:translate(-50%,0);
 }
