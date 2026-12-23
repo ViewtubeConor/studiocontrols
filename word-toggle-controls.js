@@ -46,7 +46,7 @@
       const rgb=color=>{
         const probe=document.createElement("span"); probe.style.color=color; rootEl.appendChild(probe);
         const resolved=getComputedStyle(probe).color; probe.remove();
-        const channels=resolved.match(/[\\d.]+/g); return channels?channels.slice(0,3).map(Number):null;
+        const channels=resolved.match(/[\d.]+/g); return channels?channels.slice(0,3).map(Number):null;
       };
       const x=rgb(a),y=rgb(b); if(!x||!y)return progress<1?a:b;
       return "rgb("+x.map((v,i)=>Math.round(v+(y[i]-v)*progress)).join(" ")+")";
