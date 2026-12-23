@@ -166,7 +166,7 @@
         const hasMatrixSelection = Boolean(dropdown?._selected?.size);
         const selectedAttached = attachedSelected();
         const removeMode = !hasMatrixSelection && selectedAttached.length > 0;
-        const actionFace = applyButton.querySelector("[data-thumbnail-action-face]");
+        const actionFace = applyButton.querySelector("[data-thumbnail-apply-label]");
         const title = actionFace?.querySelector(".sc-text-title");
         const subtitle = actionFace?.querySelector(".sc-text-subtitle");
         if (title) title.textContent = removeMode ? "REMOVE" : "APPLY";
