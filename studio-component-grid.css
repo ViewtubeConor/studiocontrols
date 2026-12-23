@@ -133,3 +133,23 @@
 @media (max-width: 700px) {
   .sc-grid-picker-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Slider cells. The slider's own shell reserves --sc-height columns because it draws its own outer border.
+   Inside the grid there is no outer border and the rail face is the full row height, so every split rail
+   in a cell is one --sc-split-rail-track wide (face plus one divider). Slider rails, the value readout and
+   the reset cell use the same track as button, dropdown, input, word toggle and counter cells. */
+.sc-component-grid .sc-slider-control[data-layout="left"],
+.sc-component-grid .sc-slider-control[data-layout="right"] {
+  grid-template-columns: var(--sc-split-rail-track) minmax(0, 1fr) var(--sc-split-rail-track);
+}
+.sc-component-grid .sc-slider-control[data-layout="left-reset"] {
+  grid-template-columns: var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0, 1fr) var(--sc-split-rail-track);
+}
+.sc-component-grid .sc-slider-control > :is(.sc-word-rail, .sc-slider-readout, .sc-slider-reset-rail) {
+  box-sizing: border-box;
+  width: var(--sc-split-rail-track);
+  min-width: var(--sc-split-rail-track);
+  max-width: var(--sc-split-rail-track);
+  height: 100%;
+  min-height: 0;
+}
