@@ -26,9 +26,11 @@ test("library registry defines seven ordered groups and assigns each specimen on
     "compositions"
   ]);
 
-  const selectors = [...registry.matchAll(/["']([^"']*(?:\[data-[^"']+\]|#component-grid)[^"']*)["']/g)]
-    .map((match) => match[1])
-    .filter((value) => value.startsWith("[data-") || value === "#component-grid");
+  const quotedValues = [
+    ...registry.matchAll(/'([^']+)'/g),
+    ...registry.matchAll(/"([^"]+)"/g)
+  ].map((match) => match[1]);
+  const selectors = quotedValues.filter((value) => value.startsWith("[data-") || value === "#component-grid");
 
   assert.equal(selectors.length, 26, "all 26 specimen sections must be assigned");
   assert.equal(new Set(selectors).size, selectors.length, "a specimen selector must not be assigned twice");
