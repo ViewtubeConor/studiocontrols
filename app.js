@@ -186,6 +186,20 @@ const StudioMultiSectionModule = (id) => {
   </div>`;
 };
 
+const StudioSquareIconButtons = () => {
+  const items = [
+    { icon:"search", label:"SEARCH" },
+    { icon:"list-filter", label:"FILTER" },
+    { icon:"layers", label:"LAYERS" },
+    { icon:"settings", label:"SETTINGS" }
+  ];
+  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon buttons">
+    ${items.map((item) => `<button class="sc-control sc-button sc-square-icon-button" type="button" data-icon-button data-selected="false" aria-label="${item.label}" title="${item.label}" aria-pressed="false">
+      ${icon(item.icon)}
+    </button>`).join("")}
+  </div>`;
+};
+
 const StudioPanelModule = (id) => {
   const items = [
     { label:"INFO", icon:"info", content:"INFORMATION PANEL\nThe selected panel fills the remaining width beside the square icon rail." },
@@ -346,6 +360,7 @@ const StudioVideoCatalogDropdown = (id) => [
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioSquareIconButton", "Square icon buttons", () => StudioSquareIconButtons(), "SQUARE · ICON ONLY · COLOR-PAIR SELECT / UNSELECT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
@@ -412,7 +427,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
@@ -486,6 +501,13 @@ document.addEventListener("pointerdown", (event) => {
 });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const iconButton = event.target.closest("[data-icon-button]");
+  if (iconButton) {
+    const selected = iconButton.dataset.selected !== "true";
+    iconButton.dataset.selected = String(selected);
+    iconButton.setAttribute("aria-pressed", String(selected));
+    return;
+  }
   const videoTrigger = event.target.closest("[data-video-trigger]");
   if (videoTrigger) {
     const catalog = videoTrigger.closest(".sc-video-catalog");
