@@ -7,15 +7,15 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("square icon button exposes four independent visual skins", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-    for (const variant of ["v1", "v2", "v3", "v4"]) assert.match(app, new RegExp("variant:" + variant));
+  for (const variant of ["v1", "v2", "v3", "v4"]) assert.match(app, new RegExp(`variant:"${variant}"`));
   assert.match(css, /\.sc-square-icon-button\[data-icon-variant="v2"\][^{]*\{[^}]*background:var\(--pair-b\)/s);
   assert.match(css, /\.sc-square-icon-button\[data-icon-variant="v4"\][^{]*\{[^}]*background:#000/s);
 });
 
 test("heart, bell, refresh, like, and download-check specimens expose activation feedback and counters", async () => {
   const app = await read("../app.js");
-    for (const preset of ["heart", "bell", "refresh", "like", "download-check"]) assert.match(app, new RegExp("preset:" + preset));
-    for (const effect of ["heart-pop", "bell-ring", "refresh", "like", "download-success"]) assert.match(app, new RegExp("effect:" + effect));
+  for (const preset of ["heart", "bell", "refresh", "like", "download-check"]) assert.match(app, new RegExp(`preset:"${preset}"`));
+  for (const effect of ["heart-pop", "bell-ring", "refresh", "like", "download-success"]) assert.match(app, new RegExp(`effect:"${effect}"`));
   assert.match(app, /data-vt-square-badge/);
   assert.match(app, /data-vt-square-tooltip/);
   assert.match(app, /data-vt-square-alert-dot/);
