@@ -30,9 +30,9 @@ test("horizontal handle uses measured word geometry and the original alternating
   assert.match(script, /getBoundingClientRect/);
   assert.match(script, /source\.width/);
   assert.match(script, /expanded/);
-  assert.match(script, /duration=velvet\\s*\\?\\s*1500\\s*:\\s*1350/);
-  assert.match(script, /reachEnd=velvet\\s*\\?\\s*0\\.58\\s*:\\s*0\\.70/);
-  assert.match(script, /releaseStart=velvet\\s*\\?\\s*0\\.72\\s*:\\s*0\\.84/);
+  assert.ok(script.includes("duration=velvet ? 1500 : 1350"));
+  assert.ok(script.includes("reachEnd=velvet ? 0.58 : 0.70"));
+  assert.ok(script.includes("releaseStart=velvet ? 0.72 : 0.84"));
   assert.match(script, /Late Silk/);
   assert.match(script, /Velvet Release/);
   assert.match(css, /--vt-word-toggle-handle-left/);
@@ -83,5 +83,5 @@ test("primary-color background fades across the full handle-motion duration", as
   assert.match(script, /backgroundTo\s*=\s*getComputedStyle\(rootEl\)\.backgroundColor/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=\s*blendColors\(backgroundFrom,backgroundTo,smooth\(t\)\)/);
   assert.match(script, /rootEl\.style\.backgroundColor\s*=/);
-  assert.match(script, /duration=velvet\\s*\\?\\s*1500\\s*:\\s*1350/);
+  assert.ok(script.includes("duration=velvet ? 1500 : 1350"));
 });
