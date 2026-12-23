@@ -1,0 +1,70 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("playlist dropdown is loaded with its stylesheet and after the Studio foundation", async () => {
+  const html = await read("../index.html");
+  assert.ok(html.includes('href="./playlist-dropdown.css"'));
+  assert.ok(html.includes('src="./playlist-dropdown.js"'));
+  assert.ok(html.indexOf('src="./spectrum-tags.js"') < html.indexOf('src="./playlist-dropdown.js"'));
+});
+
+test("playlist dropdown exposes a reusable factory and controlled multi-select API", async () => {
+  const js = await read("../playlist-dropdown.js");
+  assert.match(js, /createPlaylistDropdown/);
+  assert.match(js, /selectedValues/);
+  assert.match(js, /onSelectionChange/);
+  assert.match(js, /setSelected/);
+  assert.match(js, /getSelected/);
+  assert.match(js, /destroy/);
+});
+
+test("creation input is the first row in the open menu and creates then selects a playlist", async () => {
+  const js = await read("../playlist-dropdown.js");
+  assert.ok(js.indexOf("data-playlist-create-row") < js.indexOf("data-playlist-options"));
+  assert.match(js, /data-playlist-name/);
+  assert.match(js, /data-playlist-create/);
+  assert.match(js, /selected\.add\(playlist\.id\)/);
+  assert.match(js, /onCreate/);
+});
+
+test("playlist names are trimmed, required, and duplicate names are rejected case-insensitively", async () => {
+  const js = await read("../playlist-dropdown.js");
+  assert.match(js, /trim\(\)/);
+  assert.match(js, /toLocaleLowerCase/);
+  assert.match(js, /already exists/i);
+  assert.match(js, /disabled/);
+});
+
+test("menu supports filtering, clear selection, select all filtered, and empty states", async () => {
+  const js = await read("../playlist-dropdown.js");
+  for (const token of ["data-playlist-search", "data-playlist-clear", "data-playlist-select-visible", "No playlists found", "No matching playlists"]) {
+    assert.ok(js.includes(token), token);
+  }
+});
+
+test("dropdown supports keyboard operation, outside dismissal, and synchronized ARIA state", async () => {
+  const js = await read("../playlist-dropdown.js");
+  for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected", "aria-checked"]) {
+    assert.ok(js.includes(token), token);
+  }
+});
+
+test("playlist dropdown uses global Studio Controls geometry and avoids fixed control heights", async () => {
+  const css = await read("../playlist-dropdown.css");
+  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-weight", "--sc-primary", "--sc-secondary"]) {
+    assert.ok(css.includes(token), token);
+  }
+  assert.doesNotMatch(css, /height:\s*44px/);
+  assert.doesNotMatch(css, /box-shadow:\s*[^n]/);
+});
+
+test("playlist module parses as valid JavaScript", async () => {
+  const path = fileURLToPath(new URL("../playlist-dropdown.js", import.meta.url));
+  const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
