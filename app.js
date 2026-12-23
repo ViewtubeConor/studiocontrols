@@ -15,6 +15,14 @@ const ICONS = {
   database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+  refresh: '<path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/>',
+  "thumbs-up": '<path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"/><path d="M7 10 12 2a3 3 0 0 1 3 3l-1 5h5a3 3 0 0 1 3 3l-2 7a3 3 0 0 1-3 2H7"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  "thumbs-up": '<path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"/><path d="M7 10 12 2a3 3 0 0 1 3 3l-1 5h5a3 3 0 0 1 3 3l-2 7a3 3 0 0 1-3 2H7"/>',
+
   settings: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>'
 };
 const icon = (kind) => {
@@ -186,17 +194,41 @@ const StudioMultiSectionModule = (id) => {
   </div>`;
 };
 
+const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
+  <button class="sc-control sc-button sc-square-icon-button" type="button"
+    data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton"
+    data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
+    data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
+    data-pop="false" data-counter-enabled="${counter}" data-success="false"
+    aria-label="${label}" aria-pressed="false">
+    <span class="sc-square-icon-stage" data-vt-square-icon-stage>
+      <span data-vt-square-icon-current>${icon(kind)}</span>
+      ${effect==="download-success" ? `<span class="sc-square-icon-alternate">${icon("check")}</span>` : ""}
+    </span>
+    ${effect==="bell-ring" ? `<span class="sc-square-alert-dot" data-vt-square-alert-dot aria-hidden="true"></span>` : ""}
+    ${badge!=="" ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true">${badge}</span>` : ""}
+    ${counter ? `<span class="sc-square-badge" data-vt-square-badge aria-hidden="true">0</span>` : ""}
+    ${tooltip ? `<span class="sc-square-tooltip" data-vt-square-tooltip role="tooltip">${tooltip}</span>` : ""}
+    ${effect==="download-success" ? `<span class="sc-square-success-label" data-vt-square-success-label role="status" aria-live="polite">DOWNLOADED</span>` : ""}
+  </button>`;
 const StudioSquareIconButtons = () => {
-  const items = [
-    { icon:"search", label:"SEARCH" },
-    { icon:"list-filter", label:"FILTER" },
-    { icon:"layers", label:"LAYERS" },
-    { icon:"settings", label:"SETTINGS" }
-  ];
-  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon buttons">
-    ${items.map((item) => `<button class="sc-control sc-button sc-square-icon-button" type="button" data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton" data-vt-studio-button="true" data-selected="false" aria-label="${item.label}" title="${item.label}" aria-pressed="false">
-      ${icon(item.icon)}
-    </button>`).join("")}
+  const skins = [{variant:"v1",icon:"search"},{variant:"v2",icon:"list-filter"},{variant:"v3",icon:"layers"},{variant:"v4",icon:"settings"}];
+  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects">
+    <div class="sc-square-icon-row" aria-label="Visual variants">
+      ${skins.map((skin)=>StudioSquareIconButton({icon:skin.icon,label:skin.icon.toUpperCase()+" "+skin.variant.toUpperCase(),variant:skin.variant,effect:skin.variant==="v3"?"toggle":"standard",preset:skin.icon})).join("")}
+    </div>
+    <div class="sc-square-icon-row" aria-label="Activation effects">
+      ${StudioSquareIconButton({icon:"heart",label:"HEART POP WITH RIPPLE",preset:"heart",effect:"heart-pop",tooltip:"FAVORITE"})}
+      ${StudioSquareIconButton({icon:"bell",label:"BELL RING WITH ALERT COUNTER",preset:"bell",effect:"bell-ring",counter:true,tooltip:"NOTIFICATIONS"})}
+      ${StudioSquareIconButton({icon:"refresh",label:"SPINNING REFRESH",preset:"refresh",effect:"refresh",tooltip:"REFRESH"})}
+      ${StudioSquareIconButton({icon:"thumbs-up",label:"LIKE WITH LIVE COUNTER",preset:"like",effect:"like",counter:true,tooltip:"LIKE"})}
+      ${StudioSquareIconButton({icon:"download",label:"DOWNLOAD TO CHECK SUCCESS DEMO",preset:"download-check",effect:"download-success",tooltip:"DOWNLOAD"})}
+    </div>
+    <div class="sc-square-icon-row" aria-label="Tooltip and badge variants">
+      ${StudioSquareIconButton({icon:"info",label:"TOOLTIP ON HOVER OR FOCUS",preset:"info",effect:"tooltip",tooltip:"EDIT ITEM"})}
+      ${StudioSquareIconButton({icon:"bell",label:"NOTIFICATION BADGE",preset:"bell",effect:"notification",badge:"3",tooltip:"3 NEW"})}
+      ${StudioSquareIconButton({icon:"check",label:"ACTIVATION POP",preset:"check",effect:"pop-on-activation",tooltip:"ACTIVATED"})}
+    </div>
   </div>`;
 };
 
@@ -503,6 +535,30 @@ document.addEventListener("pointerdown", (event) => {
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const studioButton = event.target.closest("[data-vt-studio-button]");
   if (studioButton) {
+    const effect = studioButton.dataset.iconEffect;
+    if (studioButton.matches("[data-vt-studio-square-icon-button]")) {
+      studioButton.dataset.pop = "false";
+      void studioButton.offsetWidth;
+      studioButton.dataset.pop = "true";
+      if (studioButton.dataset.counterEnabled === "true") {
+        const counter = studioButton.querySelector("[data-vt-square-badge]");
+        if (counter) {
+          counter.textContent = String(Number(counter.textContent) + 1);
+          studioButton.setAttribute("aria-label", studioButton.dataset.baseLabel + ", " + counter.textContent);
+        }
+      }
+      if (effect === "download-success") {
+        const success = studioButton.dataset.success !== "true";
+        studioButton.dataset.success = String(success);
+        studioButton.setAttribute("aria-label", success ? "DOWNLOAD COMPLETE" : "DOWNLOAD");
+      }
+      if (effect === "toggle" || studioButton.dataset.iconVariant === "v3") {
+        const selected = studioButton.dataset.selected !== "true";
+        studioButton.dataset.selected = String(selected);
+        studioButton.setAttribute("aria-pressed", String(selected));
+      }
+      return;
+    }
     const selected = studioButton.dataset.selected !== "true";
     studioButton.dataset.selected = String(selected);
     studioButton.setAttribute("aria-pressed", String(selected));
