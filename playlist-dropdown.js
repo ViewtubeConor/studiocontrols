@@ -26,7 +26,8 @@
     collapsed = true,
   } = {}) {
     const root = document.createElement("div");
-    root.className = "sc-playlist";
+    root.className = "sc-dropdown sc-legend-multi sc-playlist";
+    root.dataset.open = String(!collapsed);
     root.dataset.playlistDropdown = "";
     let items = playlists.map((item) => ({ id: String(item.id ?? makeId()), title: normalise(item.title ?? item.name) })).filter((item) => item.title);
     const selected = new Set((Array.isArray(selectedValues) ? selectedValues : []).map(String));
@@ -37,7 +38,7 @@
       <span class="sc-playlist-label">${escapeHTML(label)}</span>
       <button class="sc-playlist-trigger" type="button" aria-haspopup="listbox" aria-expanded="${String(!collapsed)}">
         <span class="sc-playlist-summary" data-playlist-summary>${placeholder}</span>
-        <span class="sc-playlist-count" data-playlist-count hidden></span>
+        <span class="sc-legend-count-badge sc-playlist-count" data-playlist-count hidden></span>
         <span class="sc-playlist-chevron">${CHEVRON}</span>
       </button>
       <div class="sc-playlist-menu" data-playlist-menu ${collapsed ? "hidden" : ""}>
@@ -48,7 +49,7 @@
         <div class="sc-playlist-search-row">
           <input class="sc-playlist-search" data-playlist-search type="search" autocomplete="off" aria-label="Search playlists" placeholder="${escapeHTML(searchPlaceholder)}">
         </div>
-        <div class="sc-playlist-options" data-playlist-options role="listbox" aria-multiselectable="true" aria-label="Available playlists" tabindex="0"></div>
+        <div class="sc-legend-options sc-playlist-options" data-playlist-options role="listbox" aria-multiselectable="true" aria-label="Available playlists" tabindex="0"></div>
         <div class="sc-playlist-empty" data-playlist-empty hidden></div>
         <div class="sc-playlist-actions">
           ${allowSelectAll ? '<button type="button" data-playlist-select-visible>SELECT VISIBLE</button>' : ""}
@@ -89,13 +90,13 @@
       visible.forEach((item, index) => {
         const row = document.createElement("button");
         row.type = "button";
-        row.className = "sc-playlist-option";
+        row.className = "sc-option sc-legend-option sc-playlist-option";
         row.dataset.playlistId = item.id;
         row.setAttribute("role", "option");
         row.setAttribute("aria-selected", String(selected.has(item.id)));
         row.dataset.active = String(index === activeIndex);
         const check = document.createElement("span");
-        check.className = "sc-playlist-check";
+        check.className = "sc-legend-checkbox sc-playlist-check";
         check.innerHTML = CHECK;
         const title = document.createElement("span");
         title.className = "sc-playlist-option-title";
@@ -189,7 +190,7 @@
       event.preventDefault();
       void createPlaylist();
     });
-    search.addEventListener("input", () => { activeIndex = -1; renderOptions(); });
+    search.addEventListener("input", () => { activeIndex = -1; renderOptions(); });\n    search.addEventListener("keydown", (event) => {\n      if (event.key === "ArrowDown" && filteredItems().length) { event.preventDefault(); activeIndex = 0; renderOptions(); optionsHost.querySelector("[data-playlist-id]")?.focus(); }\n      else if (event.key === "Escape") { event.preventDefault(); closeMenu(true); }\n    });
     optionsHost.addEventListener("click", (event) => {
       const row = event.target.closest("[data-playlist-id]");
       if (!row) return;
