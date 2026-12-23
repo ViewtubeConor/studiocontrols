@@ -107,8 +107,8 @@ test("word-toggle styling uses the ViewTube source geometry while inheriting lib
   const css = await read("../word-toggle-controls.css");
   assert.ok(css.includes("--vt-word-toggle-handle-left"));
   assert.ok(css.includes("--vt-word-toggle-handle-width"));
-  assert.ok(css.includes("padding:0 20px"));
-  assert.ok(css.includes("-webkit-text-stroke:.5px currentColor"));
+  assert.ok(css.includes("--wt-pad:20px"));
+  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
   assert.ok(css.includes("--vt-studio-vertical-word-font-size"));
   assert.ok(css.includes("height:auto"));
   assert.ok(css.includes("var(--sc-primary)"));
