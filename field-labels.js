@@ -42,6 +42,27 @@
   const button = (split) => parse(StudioSplitButton(split));
   const textarea = () => parse(StudioTextArea(`sc-fl-src-${serial += 1}`)).querySelector(".sc-textarea");
 
+  /* Side labels for text areas: a vertical word beside the field, not on its edge. */
+  const side = (variant, text) => {
+    const area = textarea();
+    const wrapper = document.createElement("div");
+    wrapper.className = "sc-fl-side";
+    wrapper.dataset.side = variant;
+    const tag = document.createElement("label");
+    tag.className = "sc-fl-side-tag";
+    const word = document.createElement("span");
+    word.textContent = text;
+    tag.append(word);
+    area.id = `sc-fl-${serial += 1}`;
+    area.removeAttribute("aria-label");
+    tag.htmlFor = area.id;
+    wrapper.append(tag, area);
+    const stage = document.createElement("div");
+    stage.className = "sc-stage";
+    stage.append(wrapper);
+    return stage;
+  };
+
   const group = (title, stages) => {
     const wrap = document.createElement("div");
     const heading = document.createElement("div");
@@ -84,7 +105,7 @@
     section.dataset.primitive = "StudioFieldLabel";
     section.dataset.flStyle = "current";
     section.innerHTML = `<div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel</p></div>
-      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA</div>`;
+      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · SIDE · TEXT AREA</div>`;
     section.querySelector(".sc-section-head").after(styleToggle(section));
     PLACEMENTS.forEach(([placement, title]) => {
       const fixed = (split, make, control) => host({ kind: "fixed", placement, split, control, node: make(split), text: "LABEL" });
@@ -98,6 +119,10 @@
     section.append(group("FIXED + FLOATING · TEXT AREA", [
       host({ kind: "fixed", placement: "top-start", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
       host({ kind: "floating", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
+    ]));
+    section.append(group("SIDE · TEXT AREA · L7 SPINE · L24 EDGE TAPE", [
+      side("spine", "NOTES"),
+      side("tape", "SCRIPT"),
     ]));
     root.append(section);
     if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier").value);

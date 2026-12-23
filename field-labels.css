@@ -144,3 +144,67 @@
   bottom: calc(var(--sc-stroke) * 2);
   translate: 0 100%;
 }
+
+/* Side labels for text areas. A vertical word beside the field.
+   L7 Spine: a strip inside the field shell. L24 Edge Tape: black tape fused to the outside left edge. */
+.sc-section .sc-fl-side {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin-block: 4px;
+}
+.sc-section .sc-fl-side > .sc-fl-side-tag {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: hidden;
+  font: var(--sc-weight) var(--sc-fl-font) / 1 var(--sc-font);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+  cursor: pointer;
+}
+.sc-section .sc-fl-side > .sc-fl-side-tag > span {
+  max-height: 100%;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.sc-section .sc-fl-side > .sc-textarea {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+}
+
+.sc-section .sc-fl-side[data-side="spine"] {
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+}
+.sc-section .sc-fl-side[data-side="spine"] > .sc-fl-side-tag {
+  width: calc(var(--sc-fl-height) * 1.6);
+  border-right: var(--sc-stroke) solid var(--sc-border);
+  background: var(--sc-secondary);
+  color: #000;
+}
+.sc-section .sc-fl-side[data-side="spine"] > .sc-textarea {
+  border: 0;
+  border-radius: 0;
+}
+
+.sc-section .sc-fl-side[data-side="tape"] > .sc-fl-side-tag {
+  width: calc(var(--sc-fl-height) * 1.5);
+  border-radius: var(--sc-radius) 0 0 var(--sc-radius);
+  background: #000;
+  color: #fff;
+}
+.sc-section .sc-fl-side[data-side="tape"] > .sc-textarea {
+  border-left-width: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
