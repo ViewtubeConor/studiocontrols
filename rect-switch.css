@@ -1,0 +1,70 @@
+/* StudioRectSwitch - split-left rectangular switch.
+   Same split shell, divider stroke and label face as every other split-left control, but the left section is a
+   2:1 switch track instead of a square rail: the rail face is two rail-sizes wide and one rail-size tall, the
+   divider stroke stays inside the track, and the knob is a square that slides between the left and right ends.
+   Everything derives from the shared tier tokens, so it follows the global tier and the component grid. */
+.sc-rect-switch {
+  --sc-rect-switch-track: calc(var(--sc-rail-size) * 2 + var(--sc-stroke));
+  --sc-rect-switch-inset: var(--sc-stroke);
+  --sc-rect-switch-knob: calc(var(--sc-rail-size) - var(--sc-stroke) * 2);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sc-font);
+}
+:root .sc-split-shell.sc-rect-switch { grid-template-columns: var(--sc-rect-switch-track) minmax(0, 1fr); }
+:root .sc-split-shell.sc-rect-switch > .sc-rect-switch__track {
+  position: relative;
+  display: block;
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: var(--sc-rect-switch-track);
+  min-width: var(--sc-rect-switch-track);
+  max-width: var(--sc-rect-switch-track);
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-right: var(--sc-stroke) solid var(--sc-border);
+  background: #fff;
+  transition: background-color 180ms ease;
+}
+.sc-rect-switch__knob {
+  position: absolute;
+  top: 50%;
+  left: var(--sc-rect-switch-inset);
+  display: block;
+  width: var(--sc-rect-switch-knob);
+  height: var(--sc-rect-switch-knob);
+  border-radius: calc(var(--sc-radius) * .34);
+  background: #000;
+  transform: translateY(-50%);
+  transition: left 180ms ease;
+}
+.sc-split-shell.sc-rect-switch[aria-checked="true"] > .sc-rect-switch__track { background: var(--sc-secondary); }
+.sc-rect-switch[aria-checked="true"] .sc-rect-switch__knob {
+  left: calc(100% - var(--sc-rect-switch-knob) - var(--sc-rect-switch-inset));
+}
+:root .sc-split-shell.sc-rect-switch > .sc-split-label {
+  grid-column: 2;
+  justify-content: flex-start;
+  padding-inline: 10px;
+  text-align: left;
+}
+.sc-rect-switch:focus-visible {
+  outline: var(--sc-focus) solid var(--sc-secondary);
+  outline-offset: var(--sc-focus-offset);
+  z-index: 3;
+}
+.sc-rect-switch:disabled { cursor: not-allowed; opacity: .45; }
+
+/* Specimen layout */
+.sc-rect-switch-family { min-width: 0; }
+.sc-rect-switch-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
+  gap: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-rect-switch__knob, .sc-rect-switch__track { transition: none !important; }
+}
