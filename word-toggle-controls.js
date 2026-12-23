@@ -42,6 +42,10 @@
       current = next;
       root.dataset.value = String(next);
       root.setAttribute(vertical ? "aria-checked" : "aria-pressed", String(next));
+      root.querySelectorAll("[data-word-option]").forEach(option => {
+        if (!vertical) option.setAttribute("aria-pressed", String(option.dataset.wordOption === (next ? "1" : "0")));
+        option.dataset.active = String(option.dataset.wordOption === (next ? "1" : "0"));
+      });
       root.dispatchEvent(new CustomEvent("change", { bubbles:true, detail:{ value:next } }));
       if (!from || !to || reduced()) { settle(); return; }
       busy = true;
@@ -109,7 +113,7 @@
     const overlay=document.createElement("span"); overlay.className="sc-word-toggle__overlay"; overlay.setAttribute("aria-hidden","true");
     const options=words.map((word,index)=>{
       const button=document.createElement("button"); button.type="button"; button.className="sc-word-toggle__word"; button.dataset.wordOption=String(index);
-      button.textContent=word; button.setAttribute("aria-pressed",String(Boolean(value)===(index===1)));
+      button.textContent=word; button.setAttribute("aria-pressed",String(Boolean(value)===(index===1))); button.dataset.active=String(Boolean(value)===(index===1));
       return button;
     });
     root.append(handle,overlay,...options);
@@ -130,7 +134,7 @@
     root.setAttribute("role","switch"); root.setAttribute("aria-checked",String(value)); root.setAttribute("aria-label",id);
     const handle=document.createElement("span"); handle.className="sc-vertical-word-toggle__handle"; handle.setAttribute("aria-hidden","true");
     const overlay=document.createElement("span"); overlay.className="sc-vertical-word-toggle__overlay"; overlay.setAttribute("aria-hidden","true");
-    const options=words.map((word,index)=>{const span=document.createElement("span");span.className="sc-vertical-word-toggle__word";span.dataset.wordOption=String(index);span.textContent=word;return span;});
+    const options=words.map((word,index)=>{const span=document.createElement("span");span.className="sc-vertical-word-toggle__word";span.dataset.wordOption=String(index);span.dataset.active=String(Boolean(value)===(index===1));span.textContent=word;return span;});
     root.append(handle,overlay,...options);
     const getBounds=index=>{const r=root.getBoundingClientRect(),t=options[index].getBoundingClientRect();return {start:t.top-r.top-root.clientTop,size:t.height};};
     const api=installMotion(root,handle,overlay,getBounds,value,variant,true);
