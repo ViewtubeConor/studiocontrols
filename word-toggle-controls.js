@@ -56,7 +56,7 @@
       const backgroundFrom=getComputedStyle(rootEl).backgroundColor;
       const velvet=Math.floor(step/2)%2===1;
       const duration=velvet ? 1500 : 1350, reachEnd=velvet ? 0.58 : 0.70, releaseStart=velvet ? 0.72 : 0.84;
-      const fromColor=indicatorColor(fromState),toColor=indicatorColor(next);
+      const fromColor=indicatorColor(fromState),toColor=indicatorColor(next);\n      const backgroundFrom=getComputedStyle(rootEl).backgroundColor;
       const low=orientation==="vertical"?Math.min(source.top,destination.top):Math.min(source.left,destination.left);
       const high=orientation==="vertical"
         ? Math.max(source.top+source.height,destination.top+destination.height)
