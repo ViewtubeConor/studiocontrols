@@ -148,8 +148,10 @@
     words.forEach((word,index)=>{const b=document.createElement("button");b.type="button";b.className="sc-word-toggle__word";b.dataset.wordIndex=String(index);b.textContent=word;b.setAttribute("aria-pressed",String(Boolean(value)===(index===1)));if(Boolean(value)===(index===1))b.classList.add("is-active");el.append(b);});
     const measure=index=>{
       const target=el.querySelectorAll("[data-word-index]")[index],r=el.getBoundingClientRect(),t=target.getBoundingClientRect();
-      const inset=size==="supreme"?5.5:size==="compact"?2:size==="mini"?1.5:size==="micro"?1:2.75;
-      const sourceSizePx=({titanic:92,macro:76,supreme:60,standard:44,medium:36,compact:28,mini:20,micro:12})[size]||44;\n      const minWidth=sourceSizePx*.272727;
+      const currentSize=el.dataset.size||size;
+      const inset=({titanic:5.5,macro:4,supreme:5.5,standard:2.75,medium:2.25,compact:2,mini:1.5,micro:1})[currentSize]||2.75;
+      const sourceSizePx=({titanic:92,macro:76,supreme:60,standard:44,medium:36,compact:28,mini:20,micro:12})[currentSize]||44;
+      const minWidth=sourceSizePx*.272727;
       const width=Math.max(t.width-inset*2,minWidth);
       return {left:t.left-r.left-el.clientLeft+(t.width-width)/2,width};
     };
