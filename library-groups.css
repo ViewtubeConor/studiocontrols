@@ -196,3 +196,17 @@
     transition:none;
   }
 }
+
+.sc-library-subgroup-number {
+  flex:0 0 auto;
+  font-size:12px;
+  -webkit-text-stroke:0;
+}
+.sc-library-subgroup-title {
+  min-width:0;
+  overflow:hidden;
+  text-overflow:clip;
+}
+@media(max-width:520px) {
+  .sc-library-subgroup-number { font-size:10px; }
+}
