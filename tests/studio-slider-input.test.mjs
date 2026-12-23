@@ -13,7 +13,7 @@ test("StudioSliderInput composes the canonical reset, divided-chevron slider and
   assert.ok(js.includes('layout: "left-reset"'));
   assert.ok(js.includes('readout.replaceWith(field)'));
   assert.ok(js.includes('field.className = "sc-slider-readout sc-slider-input__field"'));
-  assert.ok(js.includes('data-vt-library-component = "StudioSliderInput"'));
+  assert.ok(js.includes('root.dataset.vtLibraryComponent = "StudioSliderInput"'));
   assert.ok(css.includes(".sc-slider-input__field"));
   assert.ok(html.includes('<link rel="stylesheet" href="./studio-slider-input.css">'));
   assert.ok(html.includes('<script defer src="./slider-input-controls.js"></script>'));
@@ -21,6 +21,9 @@ test("StudioSliderInput composes the canonical reset, divided-chevron slider and
 
 test("StudioSliderInput exposes bounded min-anchored numeric snapping and decimal input", async () => {
   const js = await read("../slider-input-controls.js");
+  const slider = await read("../slider-controls.js");
+  assert.ok(slider.includes("resetValue: configuredResetValue"));
+  assert.ok(slider.includes("configuredResetValue === undefined ? current : normalize(configuredResetValue)"));
   assert.ok(js.includes("Math.round((parsed - bounds.min) / step) * step"));
   assert.ok(js.includes("Math.min(bounds.max, Math.max(bounds.min"));
   assert.ok(js.includes('field.inputMode = "decimal"'));
