@@ -85,3 +85,13 @@ test("primary-color background fades across the full handle-motion duration", as
   assert.match(script, /rootEl\.style\.backgroundColor\s*=/);
   assert.ok(script.includes("duration=velvet ? 1500 : 1350"));
 });
+
+test("word toggles preserve independent state, keyboard activation, change events and reduced-motion support", async () => {
+  const script = await read("../word-toggle-controls.js");
+  assert.match(script, /aria-pressed/);
+  assert.match(script, /aria-checked/);
+  assert.match(script, /addEventListener\("keydown"/);
+  assert.match(script, /CustomEvent\("change"/);
+  assert.match(script, /setValue\(next\)/);
+  assert.match(script, /prefers-reduced-motion/);
+});
