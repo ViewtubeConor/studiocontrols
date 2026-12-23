@@ -2360,3 +2360,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
+
+
+/* Play/pause split-button variant: selected state reverses the global pair. */
+.sc-split-play-pause .sc-split-label { color:var(--sc-secondary); }
+.sc-split-play-pause.is-on { background:var(--sc-secondary); }
+.sc-split-play-pause.is-on .sc-split-label { color:var(--sc-primary); }
+.sc-split-play-pause.is-on > .sc-rail { background:var(--sc-primary); }
+.sc-split-play-pause > .sc-rail > svg { width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%); }
