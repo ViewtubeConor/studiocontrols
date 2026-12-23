@@ -68,3 +68,33 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-rect-switch__knob, .sc-rect-switch__track { transition: none !important; }
 }
+
+
+/* Additional StudioRectSwitch arrangements use the shared tier tokens. */
+.sc-rect-switch[data-layout="center"] { grid-template-columns:minmax(0,1fr) var(--sc-rect-switch-track) minmax(0,1fr); }
+.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
+  grid-column:2; grid-row:1; width:var(--sc-rect-switch-track); min-width:var(--sc-rect-switch-track);
+  max-width:var(--sc-rect-switch-track); border-inline:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track[data-rail="center"] { border-left:var(--sc-stroke) solid var(--sc-border); border-right:var(--sc-stroke) solid var(--sc-border); }
+.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint {
+  display:flex; align-items:center; justify-content:center; min-width:0; padding-inline:8px; overflow:hidden;
+  color:#000; font:var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing:var(--sc-tracking); text-transform:var(--sc-case); -webkit-text-stroke:var(--sc-text-stroke) currentColor; white-space:nowrap;
+}
+.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start { grid-column:1; }
+.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end { grid-column:3; }
+.sc-rect-switch[data-layout="fixed-center"] > .sc-split-label,
+.sc-rect-switch[data-layout="floating-center"] > .sc-split-label { opacity:0; }
+.sc-rect-switch__center-label {
+  position:absolute; z-index:3; left:calc(var(--sc-rect-switch-track) + var(--sc-stroke)); right:0; top:50%;
+  display:flex; align-items:center; justify-content:center; min-width:0; padding-inline:8px; overflow:hidden;
+  color:#000; font:var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
+  letter-spacing:var(--sc-tracking); text-transform:var(--sc-case); -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  white-space:nowrap; transform:translateY(-50%); pointer-events:none;
+}
+.sc-rect-switch[data-layout="floating-center"] .sc-rect-switch__center-label {
+  top:0; left:50%; right:auto; width:max-content; max-width:calc(100% - var(--sc-rect-switch-track) - var(--sc-stroke) * 2);
+  padding:0 6px; border:var(--sc-stroke) solid var(--sc-border); border-radius:calc(var(--sc-radius) * .5);
+  background:var(--sc-secondary); font-size:calc(var(--sc-font-size) * .62); transform:translate(-50%,-50%);
+}
