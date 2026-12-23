@@ -210,10 +210,10 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
     ${effect==="download-success" ? `<span class="sc-square-success-label" data-vt-square-success-label role="status" aria-live="polite">DOWNLOADED</span>` : ""}
   </button>`;
 const StudioSquareIconButtons = () => {
-  const skins = ["v1","v2","v3","v4"];
+  const skins = [{variant:"v1",icon:"search"},{variant:"v2",icon:"list-filter"},{variant:"v3",icon:"layers"},{variant:"v4",icon:"settings"}];
   return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects">
     <div class="sc-square-icon-row" aria-label="Visual variants">
-      ${skins.map((variant)=>StudioSquareIconButton({icon:"settings",label:"SETTINGS "+variant.toUpperCase(),variant,effect:variant==="v3"?"toggle":"standard",preset:"settings"})).join("")}
+      ${skins.map((skin)=>StudioSquareIconButton({icon:skin.icon,label:skin.icon.toUpperCase()+" "+skin.variant.toUpperCase(),variant:skin.variant,effect:skin.variant==="v3"?"toggle":"standard",preset:skin.icon})).join("")}
     </div>
     <div class="sc-square-icon-row" aria-label="Activation effects">
       ${StudioSquareIconButton({icon:"heart",label:"HEART POP WITH RIPPLE",preset:"heart",effect:"heart-pop",tooltip:"FAVORITE"})}
