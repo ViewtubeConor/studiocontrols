@@ -44,6 +44,7 @@ npm test
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
 - `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
+- `docs/publishing-controls-master-spec.md` — publishing controls inventory, reuse decisions, proposed primitive contracts and implementation phases
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
