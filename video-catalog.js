@@ -7,7 +7,17 @@
     { id: "video-02", title: "SPLINE \u00b7 AMBIENT GEOMETRY STUDY", viewCount: "42.6K", duration: "0:58", publishedAt: "2026-12-12", format: "short" },
     { id: "video-03", title: "THE VISUAL HISTORY OF THE EMPIRE", viewCount: "9.4K", duration: "08:16", publishedAt: "2026-11-29", format: "long" },
     { id: "video-04", title: "MOTION DESIGN PROCESS / STUDY 04", viewCount: "3.2K", duration: "1:24", publishedAt: "2026-11-21", format: "short" },
+    { id: "video-05", title: "CAVALRY CHARGE EXPLAINED", viewCount: "21.8K", duration: "14:02", publishedAt: "2026-11-15", format: "long" },
+    { id: "video-06", title: "WINTER CAMPAIGN MYTH BUSTED", viewCount: "64.1K", duration: "0:47", publishedAt: "2026-11-09", format: "short" },
+    { id: "video-07", title: "SUPPLY LINES DEEP DIVE", viewCount: "5.6K", duration: "22:31", publishedAt: "2026-11-02", format: "long" },
+    { id: "video-08", title: "GENERALS RANKED IN 60 SECONDS", viewCount: "88.3K", duration: "0:59", publishedAt: "2026-10-27", format: "short" },
+    { id: "video-09", title: "THE FINAL RETREAT DEEP DIVE", viewCount: "17.2K", duration: "31:15", publishedAt: "2026-10-19", format: "long" },
+    { id: "video-10", title: "SIEGE WARFARE FAST FACT", viewCount: "2.4K", duration: "0:33", publishedAt: "2026-10-11", format: "short" },
+    { id: "video-11", title: "NAVAL TACTICS THE FULL STORY", viewCount: "11.9K", duration: "27:44", publishedAt: "2026-10-03", format: "long" },
+    { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
+  const MAX_PINS = 5;
+  const PINS_KEY = "sc-video-catalog-pins";
   const FALLBACK_PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
   const palette = typeof PALETTE !== "undefined" ? PALETTE : FALLBACK_PALETTE;
   if (typeof ICONS === "object") {
@@ -15,8 +25,20 @@
       x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
       eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
       clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      pin: '<path d="M9 3h6l-1 7 3 3H7l3-3-1-7zM12 13v8"/>',
     });
   }
+
+  // Pinned videos persist across reloads; storage may be unavailable, so every access is guarded.
+  const loadPins = () => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(PINS_KEY) || "[]");
+      return Array.isArray(saved) ? saved.filter((id) => VIDEOS.some((video) => video.id === id)).slice(0, MAX_PINS) : [];
+    } catch (error) { return []; }
+  };
+  const savePins = (pins) => {
+    try { window.localStorage.setItem(PINS_KEY, JSON.stringify(pins)); } catch (error) { /* storage unavailable */ }
+  };
 
   // Formatting helpers, ported from StudioVideoCatalogDropdown.tsx.
   const parseSeconds = (duration) => (duration ? duration.split(":").reduce((total, part) => total * 60 + (Number.parseFloat(part) || 0), 0) : 0);
@@ -158,7 +180,7 @@
   let sequence = 0;
   const create = () => {
     const uid = "video-catalog-" + (++sequence);
-    const state = { open: false, query: "", selected: VIDEOS[0].id, format: FORMATS[0], sort: SORTS[0] };
+    const state = { open: false, query: "", selected: VIDEOS[0].id, format: FORMATS[0], sort: SORTS[0], pins: loadPins(), message: "" };
     const root = document.createElement("div");
     root.className = "sc-video-catalog sc-scope";
     root.dataset.vtStudioControl = "true";
@@ -174,19 +196,25 @@
         rail("chevron", "end", 'data-chevron-rail="true"') +
       '</button>' +
       '<div class="sc-video-catalog-menu" data-vc-menu hidden>' +
-        '<div class="sc-video-catalog-menu__search">' + searchField(uid + "-search") + '<div class="sc-video-catalog-menu__filters" data-vc-filters></div></div>' +
+        '<div class="sc-video-catalog-menu__search">' + searchField(uid + "-search") + '<div class="sc-video-catalog-menu__filters" data-vc-filters></div>' +
+          '<div class="sc-video-catalog-reel" data-vc-reelbox><div class="sc-video-catalog-reel__track" data-vc-reel role="listbox" aria-label="Film strip"></div><div class="sc-video-catalog-reel__bar" aria-hidden="true"><i data-vc-bar></i></div></div>' +
+        '</div>' +
         '<div class="sc-video-catalog-menu__list" id="' + uid + '-list" role="listbox" aria-label="Video catalog" data-vc-list></div>' +
+        '<div class="sc-video-catalog-menu__footer" data-vc-footer></div>' +
       '</div>';
     const $ = (selector) => root.querySelector(selector);
     const trigger = $("[data-vc-trigger]");
     const menu = $("[data-vc-menu]");
     const list = $("[data-vc-list]");
+    const reel = $("[data-vc-reel]");
+    const reelBar = $("[data-vc-bar]");
+    const footer = $("[data-vc-footer]");
     const title = $("[data-vc-title]");
     const input = $(".sc-input");
     $("[data-vc-filters]").append(labeledFilterToggle({
       id: uid + "-filter",
-      onFormat: (value) => { state.format = value; renderList(); },
-      onSort: (value) => { state.sort = value; renderList(); },
+      onFormat: (value) => { state.format = value; renderAll(true); },
+      onSort: (value) => { state.sort = value; renderAll(true); },
     }));
 
     const visible = () => {
@@ -202,21 +230,53 @@
         });
     };
     const toneOf = (video) => VIDEOS.indexOf(video);
+    const isPinned = (id) => state.pins.includes(id);
 
+    // Film strip: flush 16:9 thumbnails, only the selected one carries the primary border.
+    function renderReel(resetScroll) {
+      const rows = visible();
+      const keep = reel.scrollLeft;
+      const stop = rows.some((video) => video.id === state.selected) ? state.selected : rows[0]?.id;
+      reel.innerHTML = rows.length
+        ? rows.map((video) =>
+            '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === stop ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>').join("")
+        : '<div class="sc-video-catalog-reel__empty">NO VIDEOS FOUND</div>';
+      reel.scrollLeft = resetScroll ? 0 : keep;
+      updateBar();
+    }
+    function updateBar() {
+      const total = reel.scrollWidth || 1;
+      reelBar.style.width = Math.min(100, (reel.clientWidth / total) * 100) + "%";
+      reelBar.style.left = (reel.scrollLeft / total) * 100 + "%";
+    }
     function renderList() {
       const rows = visible();
       list.innerHTML = rows.length
-        ? rows.map((video, index) =>
-            '<button type="button" role="option" class="sc-video-catalog-option" aria-selected="' + (video.id === state.selected) + '" data-video-option="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' +
+        ? rows.map((video, index) => {
+            const pinned = isPinned(video.id);
+            return '<button type="button" role="option" class="sc-video-catalog-option" aria-selected="' + (video.id === state.selected) + '" data-video-option="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' +
               '<span class="sc-video-catalog-option__thumb">' + standIn(toneOf(video)) + '<span class="sc-video-catalog-option__index" aria-hidden="true">' + (index + 1) + '</span></span>' +
               '<span class="sc-video-catalog-option__title">' + video.title + '</span>' +
               '<span class="sc-video-catalog-option__tags">' +
                 tag("eye", formatViewCount(video.viewCount), formatViewCount(video.viewCount) + " views") +
                 tag("clock", formatClock(video.duration), "Length " + formatClock(video.duration)) +
                 tag("calendar", formatDate(video.publishedAt), "Published " + formatDate(video.publishedAt)) +
+                '<span class="sc-video-catalog-pin" role="button" tabindex="0" data-vc-pin="' + video.id + '" aria-pressed="' + pinned + '" aria-label="' + (pinned ? "Unpin " : "Pin ") + video.title + '">' + icon("pin") + '</span>' +
               '</span>' +
-            '</button>').join("")
+            '</button>';
+          }).join("")
         : '<div class="sc-video-catalog-menu__status" role="status">NO VIDEOS FOUND</div>';
+    }
+    function renderFooter() {
+      footer.innerHTML = (state.message ? '<div class="sc-video-catalog-menu__message" role="status">' + state.message + '</div>' : "") +
+        '<div class="sc-video-catalog-menu__count">' + visible().length + " OF " + VIDEOS.length + " VIDEOS \u00b7 " + state.pins.length + "/" + MAX_PINS + " PINNED</div>";
+    }
+    function renderAll(resetScroll) {
+      const listTop = list.scrollTop;
+      renderReel(Boolean(resetScroll));
+      renderList();
+      renderFooter();
+      list.scrollTop = resetScroll ? 0 : listTop;
     }
     const renderTrigger = () => {
       const selected = VIDEOS.find((video) => video.id === state.selected);
@@ -234,31 +294,112 @@
       root.dataset.open = String(open);
       menu.hidden = !open;
       trigger.setAttribute("aria-expanded", String(open));
-      if (open) { input.focus(); }
+      if (open) { input.focus(); updateBar(); }
       else {
-        if (state.query) { state.query = ""; input.value = ""; renderList(); }
+        if (state.query) { state.query = ""; input.value = ""; renderAll(true); }
         if (restoreFocus) trigger.focus();
       }
     };
-    const choose = (id) => { state.selected = id; renderTrigger(); renderList(); setOpen(false, true); };
+    const choose = (id) => { state.selected = id; renderTrigger(); renderAll(false); setOpen(false, true); };
+    const togglePin = (id) => {
+      const at = state.pins.indexOf(id);
+      if (at > -1) { state.pins.splice(at, 1); state.message = ""; }
+      else if (state.pins.length < MAX_PINS) { state.pins.push(id); state.message = ""; }
+      else state.message = MAX_PINS + " OF " + MAX_PINS + " PINNED. UNPIN ONE FIRST.";
+      savePins(state.pins);
+      renderList();
+      renderFooter();
+    };
+
+    // Reel input. Touch and pen scroll natively (momentum plus CSS scroll snap); only a mouse drags by script.
+    const stepWidth = () => {
+      const first = reel.firstElementChild;
+      return first ? first.getBoundingClientRect().width + (Number.parseFloat(getComputedStyle(reel).columnGap) || 0) : 1;
+    };
+    let frameRequest = 0;
+    reel.addEventListener("scroll", () => {
+      if (frameRequest) return;
+      frameRequest = window.requestAnimationFrame(() => { frameRequest = 0; updateBar(); });
+    }, { passive: true });
+    let drag = null;
+    let suppressClick = false;
+    const endDrag = () => {
+      if (!drag) return;
+      drag = null;
+      reel.classList.remove("is-dragging");
+      const width = stepWidth();
+      reel.style.scrollSnapType = "none";
+      reel.scrollTo({ left: Math.round(reel.scrollLeft / width) * width, behavior: "smooth" });
+      window.setTimeout(() => { reel.style.scrollSnapType = ""; }, 350);
+      window.removeEventListener("pointermove", onDragMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+    };
+    function onDragMove(event) {
+      if (!drag) return;
+      const delta = event.clientX - drag.x;
+      if (Math.abs(delta) > 4) suppressClick = true;
+      reel.scrollLeft = drag.left - delta;
+    }
+    reel.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = { x: event.clientX, left: reel.scrollLeft };
+      suppressClick = false;
+      reel.classList.add("is-dragging");
+      window.addEventListener("pointermove", onDragMove);
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+    });
+    reel.addEventListener("click", (event) => {
+      if (suppressClick) { event.stopPropagation(); event.preventDefault(); suppressClick = false; }
+    }, true);
+    reel.addEventListener("dragstart", (event) => event.preventDefault());
+    // A vertical mouse wheel scrolls the reel sideways until it reaches an end, then the page takes over.
+    reel.addEventListener("wheel", (event) => {
+      if (!event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const atStart = event.deltaY < 0 && reel.scrollLeft <= 0;
+      const atEnd = event.deltaY > 0 && reel.scrollLeft >= reel.scrollWidth - reel.clientWidth - 1;
+      if (atStart || atEnd) return;
+      event.preventDefault();
+      reel.scrollLeft += event.deltaY;
+    }, { passive: false });
+    reel.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const frames = [...reel.querySelectorAll("[data-vc-frame]")];
+      const index = frames.indexOf(document.activeElement);
+      if (index < 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const next = frames[Math.max(0, Math.min(frames.length - 1, index + (event.key === "ArrowRight" ? 1 : -1)))];
+      frames.forEach((frame) => { frame.tabIndex = frame === next ? 0 : -1; });
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    });
 
     // Stop clicks here so the library's delegated dropdown handlers never see these options.
     root.addEventListener("click", (event) => {
       event.stopPropagation();
       if (event.target.closest("[data-vc-trigger]")) { setOpen(!state.open, false); return; }
-      if (event.target.closest("[data-vc-clear]")) { state.query = ""; input.value = ""; renderList(); input.focus(); return; }
+      if (event.target.closest("[data-vc-clear]")) { state.query = ""; input.value = ""; renderAll(true); input.focus(); return; }
       if (event.target.closest("[data-vc-search]")) { input.focus(); return; }
+      const pin = event.target.closest("[data-vc-pin]");
+      if (pin) { togglePin(pin.dataset.vcPin); return; }
+      const frame = event.target.closest("[data-vc-frame]");
+      if (frame) { choose(frame.dataset.vcFrame); return; }
       const option = event.target.closest("[data-video-option]");
       if (option) choose(option.dataset.videoOption);
     });
-    input.addEventListener("input", () => { state.query = input.value; renderList(); });
+    input.addEventListener("input", () => { state.query = input.value; renderAll(true); });
     trigger.addEventListener("keydown", (event) => {
       if (event.key === "ArrowDown") { event.preventDefault(); if (!state.open) setOpen(true, false); }
     });
     menu.addEventListener("keydown", (event) => {
+      const target = event.target;
       if (event.key === "Escape") { event.preventDefault(); setOpen(false, true); return; }
+      if (target.matches("[data-vc-pin]") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.stopPropagation(); togglePin(target.dataset.vcPin); return; }
+      if ((event.key === "p" || event.key === "P") && target.matches("[data-video-option],[data-vc-frame]")) { event.preventDefault(); togglePin(target.dataset.videoOption || target.dataset.vcFrame); return; }
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-      if (event.target.closest(".sc-word-control")) return;
+      if (target.closest(".sc-word-control")) return;
       const rows = [...list.querySelectorAll("[role=option]")];
       const index = rows.indexOf(document.activeElement);
       event.preventDefault();
@@ -267,8 +408,8 @@
       else rows[index - 1]?.focus();
     });
     document.addEventListener("pointerdown", (event) => { if (state.open && !root.contains(event.target)) setOpen(false, false); });
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(measureTitle).observe(root);
-    renderList();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { measureTitle(); updateBar(); }).observe(root);
+    renderAll(true);
     renderTrigger();
     return root;
   };
