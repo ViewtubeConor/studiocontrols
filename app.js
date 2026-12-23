@@ -196,7 +196,7 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
   <button class="sc-control sc-button sc-square-icon-button" type="button"
     data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton"
     data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
-    data-icon-preset="${preset}" data-vt-studio-button="true" data-selected="false"
+    data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
     aria-label="${label}" aria-pressed="false">
     <span class="sc-square-icon-stage" data-vt-square-icon-stage>
@@ -540,7 +540,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
       studioButton.dataset.pop = "true";
       if (studioButton.dataset.counterEnabled === "true") {
         const counter = studioButton.querySelector("[data-vt-square-badge]");
-        if (counter) counter.textContent = String(Number(counter.textContent) + 1);
+        if (counter) {\n          counter.textContent = String(Number(counter.textContent) + 1);\n          studioButton.setAttribute("aria-label", studioButton.dataset.baseLabel + ", " + counter.textContent);\n        }
       }
       if (effect === "download-success") {
         const success = studioButton.dataset.success !== "true";
