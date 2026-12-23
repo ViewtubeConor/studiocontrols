@@ -38,7 +38,7 @@
     face.dataset.textBase = label;
     face.textContent = label;
 
-    if (layout === "center") {
+    if (layout === "center" || layout === "fixed-center" || layout === "floating-center") {
       const start = document.createElement("span");
       start.className = "sc-rect-switch__endpoint sc-rect-switch__endpoint--start";
       start.textContent = startText;
@@ -52,13 +52,6 @@
       root.append(face, track);
     } else {
       root.append(track, face);
-      if (layout === "fixed-center" || layout === "floating-center") {
-        const centerLabel = document.createElement("span");
-        centerLabel.className = "sc-rect-switch__center-label";
-        centerLabel.textContent = label;
-        centerLabel.setAttribute("aria-hidden", "true");
-        root.append(centerLabel);
-      }
     }
 
     const paint = () => {
@@ -90,8 +83,8 @@
     { label: "TAGS", checked: true, layout: "split-left" },
     { label: "NOTES", checked: true, layout: "split-right" },
     { label: "CENTER SWITCH", checked: true, layout: "center", startText: "AUTOMATIC", endText: "MANUAL" },
-    { label: "FIXED CENTER", checked: false, layout: "fixed-center" },
-    { label: "FLOATING CENTER", checked: true, layout: "floating-center" },
+    { label: "FIXED CENTER", checked: false, layout: "center", labelKind: "fixed", placement: "top-center" },
+    { label: "FLOATING CENTER", checked: true, layout: "center", labelKind: "floating" },
   ];
 
   const section = document.createElement("section");
@@ -104,14 +97,30 @@
 
   const examples = section.querySelector("[data-rect-switch-examples]");
   FIELDS.forEach((field, index) => {
-    examples.append(createStudioRectSwitch({
+    const control = createStudioRectSwitch({
       id: "studio-rect-switch-" + index,
       label: field.label,
       checked: field.checked,
       layout: field.layout,
       startText: field.startText,
       endText: field.endText,
-    }));
+    });
+    if (field.labelKind) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "sc-fl sc-fl--rect-switch-center";
+      wrapper.dataset.labelKind = field.labelKind;
+      wrapper.dataset.labelControl = "switch";
+      wrapper.dataset.split = "none";
+      const tag = document.createElement("span");
+      tag.className = "sc-fl-tag";
+      tag.textContent = field.label;
+      tag.setAttribute("aria-hidden", "true");
+      if (field.placement) tag.dataset.placement = field.placement;
+      wrapper.append(tag, control);
+      examples.append(wrapper);
+    } else {
+      examples.append(control);
+    }
   });
   host.append(section);
 })();

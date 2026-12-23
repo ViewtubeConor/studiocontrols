@@ -105,46 +105,45 @@
   -webkit-text-stroke: var(--sc-text-stroke) currentColor;
   white-space: nowrap;
 }
-:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start { grid-column: 1; }
-:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end { grid-column: 3; }
-
-/* Fixed and floating center labels retain the split-left rail geometry. */
-.sc-rect-switch[data-layout="fixed-center"] > .sc-split-label,
-.sc-rect-switch[data-layout="floating-center"] > .sc-split-label { opacity: 0; }
-.sc-rect-switch__center-label {
-  position: absolute;
-  z-index: 3;
-  left: calc(var(--sc-rect-switch-track) + var(--sc-stroke));
-  right: 0;
-  top: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding-inline: 8px;
-  overflow: hidden;
-  color: #000;
-  font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
-  letter-spacing: var(--sc-tracking);
-  text-transform: var(--sc-case);
-  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
-  white-space: nowrap;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.sc-rect-switch[data-layout="floating-center"] { overflow: visible; }
-.sc-rect-switch[data-layout="floating-center"] .sc-rect-switch__center-label {
-  top: 0;
-  left: 50%;
-  right: auto;
-  width: max-content;
-  max-width: calc(100% - var(--sc-rect-switch-track) - var(--sc-stroke) * 2);
-  padding: 0 6px;
-  border: var(--sc-stroke) solid var(--sc-border);
-  border-radius: calc(var(--sc-radius) * .5);
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__track {
   background: var(--sc-secondary);
-  font-size: calc(var(--sc-font-size) * .62);
-  transform: translate(-50%, 0);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
+  grid-column: 1;
+  justify-content: flex-end;
+  padding-right: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
+  grid-column: 3;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--end {
+  background: color-mix(in srgb, var(--sc-primary) 50%, white);
+}
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--end,
+:root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--start {
+  background: var(--sc-secondary);
+}
+
+/* Fixed and floating specimens reuse StudioFieldLabel's canonical host and tag.
+   The underlying switch remains the same three-column center layout in both cases. */
+.sc-fl--rect-switch-center {
+  --sc-fl-rail-start: 0px;
+  --sc-fl-rail-end: 0px;
+  overflow: visible;
+}
+.sc-fl--rect-switch-center > .sc-rect-switch {
+  width: 100%;
+}
+.sc-fl--rect-switch-center[data-label-kind="floating"] > .sc-fl-tag {
+  left: 50%;
+  translate: -50% -50%;
+}
+.sc-fl--rect-switch-center[data-label-kind="floating"]:focus-within > .sc-fl-tag {
+  left: 50%;
+  translate: -50% -50%;
 }
 
 @media (prefers-reduced-motion: reduce) {
