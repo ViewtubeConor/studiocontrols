@@ -1,0 +1,57 @@
+# Primitive engineering
+
+## Primitive definition
+A primitive is the smallest independently meaningful, reusable control or structural building block with a stable contract. A composition is not automatically a primitive. A catalog specimen is not an API. A CSS treatment is not proof of a reusable control.
+
+## Primitive admission test
+Create or promote a primitive only when it:
+- Owns a distinct user task or reusable interaction contract.
+- Has a stable, explainable API or configuration.
+- Is independently testable.
+- Has clear state, keyboard, accessibility and responsive behavior.
+- Reuses canonical shared sources without duplicating them.
+- Has multiple plausible consumers, or a compelling standalone reason.
+- Cannot be represented cleanly as an existing primitive variant or composition.
+
+If the proposal fails these tests, prefer an existing primitive, supported variant, family composition, or isolated specimen.
+
+## Anatomy contract
+For each primitive document:
+1. Semantic root element and role.
+2. Public inputs, defaults, constraints and outputs/events.
+3. Internal shell and ownership of perimeter/dividers.
+4. Faces, rails, labels, icons and value regions.
+5. State model and transitions.
+6. Focus, keyboard and assistive-technology behavior.
+7. Tier support and responsive rules.
+8. Pair/color semantics.
+9. Motion and reduced-motion fallback.
+10. CSS/JS canonical owner and dependencies.
+
+A shell must have one clear perimeter owner. Shared boundaries must not accidentally double stroke. Interactive regions must not create nested native interactive controls unless semantics and event behavior are explicitly valid.
+
+## Reuse and extension decision
+- Reuse: the existing API and contract already solve the task.
+- Configure: existing supported configuration expresses the needed difference.
+- Compose: existing primitives combine without ambiguous ownership or nested tab stops.
+- Extend: a difference belongs to the current primitive's responsibility and preserves backward compatibility.
+- New primitive: a distinct contract cannot be expressed cleanly by the above.
+- Reject: the idea duplicates behavior, has no distinct user value, or breaks essential contracts.
+
+## Variant architecture
+Variants should describe stable meaningful dimensions, not encode every possible combination as a separate component. Prefer a small set of orthogonal properties when they can be combined predictably. Avoid boolean-prop explosions, contradictory combinations, and undocumented fallback states.
+
+For split controls, verify whether split position and count are genuine shared configuration or family-specific behavior. For example, a split button may use none/left/right/double while a module may own a disclosure rail with a different contract. Similar geometry does not make them the same component.
+
+## Test contract
+Every primitive needs tests for:
+- Default markup and semantic root.
+- Supported variants/configuration.
+- State transitions and boundary values.
+- Keyboard and focus behavior.
+- Accessibility attributes and labels.
+- Shared token/source inheritance.
+- CSS geometry and responsive constraints.
+- No duplicate competing owner for shared behavior.
+
+Test observable contracts, not incidental implementation details, unless a source-ownership invariant is itself intentional and documented.
