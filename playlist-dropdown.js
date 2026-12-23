@@ -10,8 +10,14 @@
   "use strict";
 
   let nextId = 1;
+  let nextFieldId = 1;
 
   const normalise = (value) => String(value ?? "").trim();
+  const escapeHTML = (value) => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
   const makeId = () => `playlist-${nextId++}`;
   const toPlaylist = (item) => ({
     value: String(item?.value ?? item?.id ?? makeId()),
@@ -23,8 +29,8 @@
     playlists = [],
     selectedValues = [],
     placeholder = "SELECT PLAYLISTS",
-    createPlaceholder = "NEW PLAYLIST NAME",
-    searchPlaceholder = "SEARCH PLAYLISTS",
+    createPlaceholder = "NEW PLAYLIST",
+    searchPlaceholder = "SEARCH",
     onSelectionChange = null,
     onCreate = null,
     allowSelectAll = true,
@@ -33,17 +39,36 @@
     const items = (Array.isArray(playlists) ? playlists : []).map(toPlaylist).filter((item) => item.label);
     let creating = false;
 
+    // Shared Studio Controls field primitives, composed exactly as the video catalog does:
+    // the name field is one Studio text input, the search field is the fixed double-split
+    // search shell with the clear rail on the left and the magnifier rail on the right.
+    const nameField = inputField(`playlist-name-${nextFieldId++}`, "simple", "none")
+      .replace('value="STUDIO UI"', 'value=""')
+      .replace('placeholder=" "', `placeholder="${escapeHTML(createPlaceholder)}" autocomplete="off" maxlength="150" data-playlist-name`)
+      .replace('aria-label="STUDIO UI"', 'aria-label="New playlist name"');
+    const searchField = inputField(`playlist-search-${nextFieldId++}`, "simple", "double")
+      .replace(rail("search", "start"), `<button class="sc-rail sc-split-rail" type="button" data-rail="start" data-playlist-search-clear aria-label="Clear search">${icon("x")}</button>`)
+      .replace(rail("scan-search", "end"), `<button class="sc-rail sc-split-rail" type="button" data-rail="end" data-playlist-search-go aria-label="Search playlists">${icon("search")}</button>`)
+      .replace('value="STUDIO UI"', 'value=""')
+      .replace('placeholder=" "', `placeholder="${escapeHTML(searchPlaceholder)}" autocomplete="off" data-playlist-search`)
+      .replace('aria-label="STUDIO UI"', 'aria-label="Search playlists"');
+
+    // The create action is the shared single-face button primitive, not a playlist one-off.
+    const createButtonMarkup = StudioButton.markup({
+      label: "CREATE",
+      type: "submit",
+      attributes: { "data-playlist-create": "" },
+    });
+
     // Extension slots: the create row is the first row in the open menu, followed by search.
     const menuTop = document.createElement("div");
     menuTop.className = "sc-playlist-menu-top";
     menuTop.innerHTML = `
       <form class="sc-playlist-create" data-playlist-create-row novalidate>
-        <input class="sc-playlist-input" data-playlist-name type="text" maxlength="150" autocomplete="off" aria-label="New playlist name" placeholder="${createPlaceholder}">
-        <button class="sc-playlist-create-button" data-playlist-create type="submit">CREATE</button>
+        ${nameField}
+        ${createButtonMarkup}
       </form>
-      <div class="sc-playlist-search-row">
-        <input class="sc-playlist-search" data-playlist-search type="search" autocomplete="off" aria-label="Search playlists" placeholder="${searchPlaceholder}">
-      </div>`;
+      <div class="sc-playlist-search">${searchField}</div>`;
 
     const menuBottom = document.createElement("div");
     menuBottom.className = "sc-playlist-menu-bottom";
@@ -89,6 +114,13 @@
     const createButton = root.querySelector("[data-playlist-create]");
     const status = root.querySelector("[data-playlist-status]");
 
+    // The button face owns a stable label hook so pending states never rebuild the primitive.
+    const createFace = createButton.querySelector("[data-studio-button-label]");
+    const setCreateLabel = (text) => {
+      if (createFace) createFace.textContent = text;
+      createButton.setAttribute("aria-label", text);
+    };
+
     function setStatus(message) {
       status.textContent = message;
     }
@@ -128,7 +160,7 @@
       }
       creating = true;
       createButton.disabled = true;
-      createButton.textContent = "ADDING…";
+      setCreateLabel("ADDING…");
       setStatus("CREATING PLAYLIST");
       try {
         const proposed = { id: makeId(), title };
@@ -155,7 +187,7 @@
       } finally {
         creating = false;
         createButton.disabled = false;
-        createButton.textContent = "CREATE";
+        setCreateLabel("CREATE");
       }
     }
 
@@ -168,6 +200,13 @@
       void createPlaylist();
     });
     searchInput.addEventListener("input", applySearch);
+    // The clear and magnifier rails behave exactly like the video catalog search rails.
+    root.querySelector("[data-playlist-search-clear]").addEventListener("click", () => {
+      searchInput.value = "";
+      applySearch();
+      searchInput.focus();
+    });
+    root.querySelector("[data-playlist-search-go]").addEventListener("click", () => searchInput.focus());
     root.querySelector("[data-playlist-clear]").addEventListener("click", clearSelection);
     root.querySelector("[data-playlist-select-visible]")?.addEventListener("click", selectVisible);
 
