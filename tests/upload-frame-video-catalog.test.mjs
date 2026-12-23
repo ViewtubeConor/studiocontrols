@@ -31,7 +31,7 @@ test("Video Catalog Dropdown is registered with searchable, filterable, sortable
   assert.match(app, /data-video-option/);
   assert.match(app, /StudioVideoCatalogDropdown.*Video catalog dropdown/s);
   assert.match(html, /video-catalog-dropdown\.css/);
-  assert.match(css, /grid-template-columns:\\s*1fr\\s+1fr/);
+  assert.match(css, /grid-template-columns:1fr 1fr/);
   assert.match(css, /\.sc-video-catalog-option/);
 });
 
