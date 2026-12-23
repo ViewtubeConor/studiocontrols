@@ -141,7 +141,7 @@
     const measure=index=>{
       const target=el.querySelectorAll("[data-word-index]")[index],r=el.getBoundingClientRect(),t=target.getBoundingClientRect();
       const inset=size==="supreme"?5.5:size==="compact"?2:size==="mini"?1.5:size==="micro"?1:2.75;
-      const minWidth=Number.parseFloat(getComputedStyle(el).fontSize)*.272727;
+      const sourceSizePx=({titanic:92,macro:76,supreme:60,standard:44,medium:36,compact:28,mini:20,micro:12})[size]||44;\n      const minWidth=sourceSizePx*.272727;
       const width=Math.max(t.width-inset*2,minWidth);
       return {left:t.left-r.left-el.clientLeft+(t.width-width)/2,width};
     };
