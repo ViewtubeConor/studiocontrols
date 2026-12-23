@@ -342,7 +342,7 @@ const StudioContainer = () => `
 const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
-  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
+  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video-preview muted playsinline loop></video></div>',
   '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
@@ -669,29 +669,45 @@ const uploadFrameCleanups = new WeakMap();
 const showUploadFiles = (frame, files) => {
   const prior = uploadFrameCleanups.get(frame);
   if (prior) prior();
-  const images = files.filter((file) => file.type.startsWith("image/"));
-  const urls = images.map((file) => URL.createObjectURL(file));
+  const media = files.filter((file) => file.type.startsWith("image/") || file.type.startsWith("video/"));
+  const urls = media.map((file) => URL.createObjectURL(file));
   const preview = frame.querySelector("[data-upload-preview]");
+  const video = frame.querySelector("[data-upload-video-preview]");
   const label = frame.querySelector("[data-upload-filename]");
   const glyph = frame.querySelector(".sc-upload-disc > svg");
   let active = 0;
   const paint = () => {
-    const file = files[active % files.length];
+    if (!media.length) {
+      label.textContent = files[0]?.name || "UNSUPPORTED FILE";
+      preview.removeAttribute("src");
+      video.pause();
+      video.removeAttribute("src");
+      frame.dataset.mode = "empty";
+      if (glyph) glyph.hidden = false;
+      return;
+    }
+    const file = media[active % media.length];
+    const url = urls[active % urls.length];
     label.textContent = file.name;
-    if (urls.length) {
-      const imageIndex = active % urls.length;
-      preview.src = urls[imageIndex];
+    if (file.type.startsWith("image/")) {
+      preview.src = url;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
       frame.dataset.mode = "image";
     } else {
       preview.removeAttribute("src");
-      frame.dataset.mode = "empty";
+      video.src = url;
+      frame.dataset.mode = "video";
+      video.play().catch(() => {});
     }
-    if (glyph) glyph.hidden = urls.length > 0;
+    if (glyph) glyph.hidden = true;
   };
   paint();
-  const timer = files.length > 1 ? window.setInterval(() => { active = (active + 1) % files.length; paint(); }, 3000) : null;
+  const timer = media.length > 1 ? window.setInterval(() => { active = (active + 1) % media.length; paint(); }, 3000) : null;
   uploadFrameCleanups.set(frame, () => {
     if (timer) window.clearInterval(timer);
+    if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
     urls.forEach((url) => URL.revokeObjectURL(url));
   });
 };
