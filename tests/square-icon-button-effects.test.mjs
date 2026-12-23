@@ -8,8 +8,16 @@ test("square icon button exposes four independent visual skins", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const variant of ["v1", "v2", "v3", "v4"]) assert.match(app, new RegExp(`variant:"${variant}"`));
-  assert.match(css, /\.sc-square-icon-button\[data-icon-variant="v2"\][^{]*\{[^}]*background:var\(--pair-b\)/s);
-  assert.match(css, /\.sc-square-icon-button\[data-icon-variant="v4"\][^{]*\{[^}]*background:#000/s);
+  assert.match(css, /\\.sc-square-icon-button\\[data-icon-variant="v2"\\][^{]*\\{[^}]*background:var\\(--pair-b\\)/s);
+  assert.match(css, /\\.sc-square-icon-button\\[data-icon-variant="v4"\\][^{]*\\{[^}]*background:#000/s);
+});
+
+test("square icon button glyphs inherit the global 90-percent tier sizing used by split rails", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\\.sc-square-icon-button \\.sc-icon \\{[^}]*width:min\\(var\\(--sc-font-size\\),90%\\)[^}]*height:min\\(var\\(--sc-font-size\\),90%\\)/s);
+  assert.match(css, /\\.sc-square-icon-stage \\.sc-icon \\{[^}]*width:min\\(var\\(--sc-font-size\\),90%\\)[^}]*height:min\\(var\\(--sc-font-size\\),90%\\)/s);
+  assert.doesNotMatch(css, /\\.sc-square-icon-(?:button|stage) \\.sc-icon \\{[^}]*68%/s);
+  assert.match(css, /\\.sc-split-shell > \\.sc-rail > svg \\{[^}]*width:min\\(var\\(--sc-font-size\\),90%\\)[^}]*height:min\\(var\\(--sc-font-size\\),90%\\)/s);
 });
 
 test("heart, bell, refresh, like, and download-check specimens expose activation feedback and counters", async () => {
@@ -24,18 +32,18 @@ test("heart, bell, refresh, like, and download-check specimens expose activation
 
 test("square icon animations are activation-triggered, keep outer geometry fixed, and respect reduced motion", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-square-icon-button\[data-pop="true"\]/);
+  assert.match(css, /\\.sc-square-icon-button\\[data-pop="true"\\]/);
   for (const keyframe of ["sc-square-heart-fill", "sc-square-ripple", "sc-square-bell-ring", "sc-square-like-pop", "sc-square-refresh-spin", "sc-square-pop"]) {
     assert.match(css, new RegExp('@keyframes '+keyframe));
   }
-  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.sc-square-icon-button/);
-  assert.match(css, /\.sc-square-icon-button\s*\{[^}]*aspect-ratio:1 \/ 1/s);
+  assert.match(css, /@media\\s*\\(prefers-reduced-motion:\\s*reduce\\)[\\s\\S]*\\.sc-square-icon-button/);
+  assert.match(css, /\\.sc-square-icon-button\\s*\\{[^}]*aspect-ratio:1 \\/ 1/s);
 });
 
 test("activation increments live counters and download success is a separate confirmed state", async () => {
   const app = await read("../app.js");
   assert.match(app, /counter:true/);
-  assert.match(app, /counter\.textContent = String\(Number\(counter\.textContent\) \+ 1\)/);
-  assert.match(app, /studioButton\.dataset\.success = String\(success\)/);
+  assert.match(app, /counter\\.textContent = String\\(Number\\(counter\\.textContent\\) \\+ 1\\)/);
+  assert.match(app, /studioButton\\.dataset\\.success = String\\(success\\)/);
   assert.match(app, /aria-live="polite"/);
 });
