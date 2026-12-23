@@ -17,7 +17,7 @@ test("rect switch track is a 2:1 split-left rail built from the shared tier toke
 
 test("rect switch exposes split-left, centered, fixed-center and floating-center layouts", async () => {
   const js = await read("../rect-switch.js");
-  for (const hook of ["role", "switchchange", "setChecked", "getChecked", "window.StudioRectSwitch", "data-layout", "startText", "endText", "fixed-center", "floating-center"]) {
+  for (const hook of ["role", "switchchange", "setChecked", "getChecked", "window.StudioRectSwitch", "dataset.layout", "startText", "endText", "fixed-center", "floating-center"]) {
     assert.ok(js.includes(hook), "missing " + hook);
   }
   for (const label of ["TAGS", "NOTES", "CENTERED SWITCH", "FIXED CENTER LABEL", "FLOATING FIXED CENTER LABEL"]) {
