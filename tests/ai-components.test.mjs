@@ -41,6 +41,31 @@ test("rectangular switch track is two rail faces wide plus one divider", async (
   assert.match(css, /--rs-knob:\s*calc\(var\(--sc-rail-size\) - var\(--sc-stroke\)\*2\)/);
 });
 
+test("26.3 model selector exposes Basic, Expert, Genius in ordered cascading positions", async () => {
+  const js = await read("../ai-components.js");
+  assert.match(js, /data-model-toggle/);
+  assert.match(js, /data-model-choice/);
+  assert.match(js, /\["Basic","Expert","Genius"\]/);
+  assert.match(js, /modelOpen/);
+  assert.match(js, /data-model-selector/);
+  assert.match(js, /data-model-position/);
+  assert.match(js, /data-ac-model/);
+});
+
+test("26.3 model selector uses an accessible button and listbox option semantics", async () => {
+  const js = await read("../ai-components.js");
+  assert.match(js, /aria-expanded=/);
+  assert.match(js, /role="listbox"/);
+  assert.match(js, /role="option"/);
+  assert.match(js, /aria-selected=/);
+});
+
+test("AI component stylesheet provides the ordered model menu layout", async () => {
+  const css = await read("../ai-components.css");
+  assert.match(css, /\.ac-family \.ac-model-selector/);
+  assert.match(css, /\.ac-family \.ac-model-option/);
+});
+
 test("index loads the AI component stylesheet and script, and the script parses", async () => {
   const html = await read("../index.html");
   assert.ok(html.indexOf("./ai-components.css") > html.indexOf("./studio-controls.css"));
