@@ -29,7 +29,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
     '[data-primitive="StudioDropdown"]',
-    '[data-primitive="StudioVideoCatalogDropdown"]',
+    '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
     '[data-primitive="StudioCloseableBadge"]',
     '[data-primitive="StudioTagEditor"]',
@@ -71,6 +71,8 @@ test("all seven groups retain fixed Supreme and Standard Studio tiers", async ()
   const css = await read("library-groups.css");
   assert.equal((source.match(/id: "(buttons|text-fields|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 7);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
+  assert.match(source, /section\.dataset\.fixedSize = "supreme"/);
+  assert.match(source, /subgroup\.dataset\.fixedSize = "standard"/);
   assert.match(source, /setAttribute\("data-size", "standard"\)/);
   assert.match(css, /--vt-im-face:\s*var\(--sc-supreme-height\)/);
   assert.match(css, /grid-template-rows:\s*var\(--sc-standard-height\) 0fr/);
