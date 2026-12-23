@@ -124,7 +124,7 @@
       const expandedWidth=expandedRight-expandedLeft;
       step++;busy=true;current=to;
       root.dataset.motion=velvet?"Velvet Release":"Late Silk";
-      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(to===(index===1))));
+      handle.dataset.active=String(to);\n      buttons.forEach((button,index)=>{button.setAttribute("aria-pressed",String(to===(index===1)));button.classList.toggle("is-active",to===(index===1));});
       handle.style.background=fromColor;
       overlay.style.background=toColor;
       overlay.style.display=velvet?"block":"none";
