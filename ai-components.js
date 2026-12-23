@@ -104,8 +104,8 @@ function mount(){
   var b=e.target.closest("[data-ac-state],[data-ac-sw],[data-ac-radio],[data-ac-flag],[data-model-toggle],[data-model-choice]");if(!b||!host.contains(b))return;
   var d=b.dataset;
   if(d.acState){st.state=d.acState;paintTanks();return}
-  if(d.modelToggle!=null){ui.modelOpen=!ui.modelOpen;paint2();return}
-  if(d.modelChoice){ui.model=d.modelChoice;ui.modelOpen=false;paint2();return}
+  if(d.modelToggle!=null){ui.modelOpen=!ui.modelOpen;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();return}
+  if(d.modelChoice){ui.model=d.modelChoice;ui.modelOpen=false;paint2();q("settings").querySelector("[data-model-toggle]")?.focus();return}
   if(d.acSw)ui.sw[d.acSw]=ui.sw[d.acSw]?0:1;
   else if(d.acFlag!=null){var i=+d.acFlag;ui.flags[i]=ui.flags[i]?0:1}
   else ui.radio=+d.acRadio;
