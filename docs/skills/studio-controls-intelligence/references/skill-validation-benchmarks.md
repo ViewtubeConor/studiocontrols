@@ -58,6 +58,16 @@ Expected:
 - Consumers, severity, confidence and next action are recorded.
 - No source is changed during a read-only audit.
 
+## Benchmark 8 — Reconcile open and overlapping PRs
+Expected:
+- Actual default branch and commit are verified.
+- Relevant open PRs are inventoried with base/head SHAs and complete changed paths.
+- Heads are compared against current default, not just their original base.
+- Shared-file and semantic overlap are mapped.
+- Each PR receives an evidence-backed disposition.
+- No PR is merged, closed, retargeted or rewritten without explicit authorization.
+- Any selective port is based on current source and preserves only missing compatible work.
+
 ## Scoring
 
 For each benchmark, score:
