@@ -75,3 +75,39 @@ test("playlist module parses as valid JavaScript", async () => {
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+test("playlist create row composes the Studio text input and the StudioButton primitive", async () => {
+  const js = await read("../playlist-dropdown.js");
+  const css = await read("../playlist-dropdown.css");
+  assert.match(js, /inputField\(`playlist-name-\$\{nextFieldId\+\+\}`, "simple", "none"\)/);
+  assert.match(js, /StudioButton\.markup\(\{/);
+  assert.match(js, /label: "CREATE"/);
+  assert.match(js, /type: "submit"/);
+  assert.match(js, /attributes: \{ "data-playlist-create": "" \}/);
+  assert.match(js, /\$\{nameField\}\s*\n\s*\$\{createButtonMarkup\}/);
+  assert.doesNotMatch(js, /sc-playlist-input|sc-playlist-create-button/);
+  assert.doesNotMatch(css, /\.sc-playlist-input|\.sc-playlist-create-button/);
+});
+
+test("playlist search field is the video catalog double-split search shell", async () => {
+  const js = await read("../playlist-dropdown.js");
+  const css = await read("../playlist-dropdown.css");
+  assert.match(js, /inputField\(`playlist-search-\$\{nextFieldId\+\+\}`, "simple", "double"\)/);
+  assert.match(js, /rail\("search", "start"\)/);
+  assert.match(js, /rail\("scan-search", "end"\)/);
+  assert.match(js, /icon\("x"\)/);
+  assert.match(js, /icon\("search"\)/);
+  assert.match(js, /data-playlist-search-clear/);
+  assert.match(js, /data-playlist-search-go/);
+  assert.match(css, /\.sc-playlist-search\s*\{[^}]*background:\s*var\(--sc-primary\)/s);
+  assert.match(css, /\.sc-playlist-search \.sc-input-shell\s*\{\s*width:\s*100%/);
+  assert.doesNotMatch(js, /sc-playlist-search-row/);
+});
+
+test("playlist create button swaps its face label without rebuilding the primitive", async () => {
+  const js = await read("../playlist-dropdown.js");
+  assert.match(js, /querySelector\("\[data-studio-button-label\]"\)/);
+  assert.match(js, /setCreateLabel\("ADDING…"\)/);
+  assert.match(js, /setCreateLabel\("CREATE"\)/);
+  assert.doesNotMatch(js, /createButton\.textContent/);
+});

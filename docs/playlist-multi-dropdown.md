@@ -6,7 +6,7 @@ Foundation: the shared `StudioLegendMulti` runtime (`legend-multi.js`). This dro
 
 ## Purpose
 
-A reusable multi-select dropdown for assigning one or more playlists. The open menu begins with a playlist-creation row: a text input on the left and a CREATE action on the right. Creating a playlist adds it to the available list and selects it immediately; the menu remains open so the user can continue selecting.
+A reusable multi-select dropdown for assigning one or more playlists. The open menu begins with a playlist-creation row: a Studio text input followed by a CREATE action, each full-row as the global Studio Controls width rule requires. Creating a playlist adds it to the available list and selects it immediately; the menu remains open so the user can continue selecting.
 
 The standalone library specimen is mounted in the existing StudioDropdown family. It uses local demonstration data only and is not connected to YouTube or any backend.
 
@@ -19,11 +19,17 @@ The standalone library specimen is mounted in the existing StudioDropdown family
 - a `menuBottom` slot holding SELECT VISIBLE / CLEAR SELECTION and the live status line,
 - the summary formatter, the empty-state copy and the selection callback.
 
-`playlist-dropdown.css` keeps only playlist-specific rows: the create form, the search field, the action buttons, the status line and empty state. Trigger, menu, option, checkbox, badge and chevron styling come from `studio-controls.css`, so the playlist specimen and the Legend specimen cannot drift apart.
+The create row and the search field are compositions of the shared Studio Controls primitives, not playlist copies of them:
+
+- the name field is one Studio text input (`inputField(id, "simple", "none")`),
+- the search field is the same fixed double-split search shell the video catalog uses: clear rail with the X glyph on the left, magnifier rail on the right, `inputField(id, "simple", "double")` with the rails replaced,
+- the CREATE action is `StudioButton` (`studio-button.js`), the single-face Studio button primitive.
+
+`playlist-dropdown.css` keeps only playlist-specific rows: the create form layout, the primary search band, the action buttons, the status line and empty state. Trigger, menu, option, checkbox, badge, chevron, field and button styling come from `studio-controls.css` and `studio-button.js`, so the playlist specimen and the Legend specimen cannot drift apart.
 
 ## Menu order
 
-1. **Create row** — new playlist name input and CREATE button. This is the first row in the open menu.
+1. **Create row** — the Studio text input for the new playlist name above the StudioButton CREATE action. This is the first row in the open menu.
 2. Search field — filters playlist names without changing selection.
 3. Multi-select options — checkbox state and selected row state remain synchronized.
 4. Actions — SELECT VISIBLE and CLEAR SELECTION.
