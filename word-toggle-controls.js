@@ -112,7 +112,7 @@
       const from=current, source=getBounds(from?1:0), destination=getBounds(to?1:0);
       if(!source||!destination){current=to;settle(to);fireChange(root,to);return;}
       const velvet=Math.floor(step/2)%2===1;
-      const duration=velvet?1500:1350, reachEnd=velvet?.58:.70, releaseStart=velvet?.72:.84;
+      const duration=velvet ? 1500 : 1350, reachEnd=velvet ? 0.58 : 0.70, releaseStart=velvet ? 0.72 : 0.84;
       const colorFor=active=>{
         if(root.classList.contains("is-black-indicator"))return "#000";
         if(root.classList.contains("is-white-indicator"))return "#fff";
