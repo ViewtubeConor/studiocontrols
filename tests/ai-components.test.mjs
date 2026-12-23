@@ -55,6 +55,9 @@ test("26.3 model selector exposes Basic, Expert, Genius in ordered cascading pos
 test("26.3 model selector uses an accessible button and listbox option semantics", async () => {
   const js = await read("../ai-components.js");
   assert.match(js, /aria-expanded=/);
+  assert.match(js, /aria-haspopup="listbox"/);
+  assert.match(js, /aria-controls="default-model-options"/);
+  assert.match(js, /e.key==="Escape"/);
   assert.match(js, /role="listbox"/);
   assert.match(js, /role="option"/);
   assert.match(js, /aria-selected=/);
