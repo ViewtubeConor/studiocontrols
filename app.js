@@ -342,7 +342,7 @@ const StudioContainer = () => `
 const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
-  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
+  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video muted loop playsinline preload="metadata"></video></div>',
   '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
@@ -669,30 +669,45 @@ const uploadFrameCleanups = new WeakMap();
 const showUploadFiles = (frame, files) => {
   const prior = uploadFrameCleanups.get(frame);
   if (prior) prior();
-  const images = files.filter((file) => file.type.startsWith("image/"));
-  const urls = images.map((file) => URL.createObjectURL(file));
+  const media = files.map((file) => {
+    const kind = file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : null;
+    return { file, kind, url: kind ? URL.createObjectURL(file) : null };
+  });
+  const previewable = media.filter((item) => item.kind);
+  const slides = previewable.length ? previewable : media;
   const preview = frame.querySelector("[data-upload-preview]");
+  const video = frame.querySelector("[data-upload-video]");
   const label = frame.querySelector("[data-upload-filename]");
   const glyph = frame.querySelector(".sc-upload-disc > svg");
+  const clearMedia = () => {
+    preview.removeAttribute("src");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  };
   let active = 0;
   const paint = () => {
-    const file = files[active % files.length];
-    label.textContent = file.name;
-    if (urls.length) {
-      const imageIndex = active % urls.length;
-      preview.src = urls[imageIndex];
+    const slide = slides[active % slides.length];
+    label.textContent = slide.file.name;
+    clearMedia();
+    if (slide.url && slide.kind === "image") {
+      preview.src = slide.url;
       frame.dataset.mode = "image";
+    } else if (slide.url && slide.kind === "video") {
+      video.src = slide.url;
+      frame.dataset.mode = "video";
+      video.play().catch(() => {});
     } else {
-      preview.removeAttribute("src");
       frame.dataset.mode = "empty";
     }
-    if (glyph) glyph.hidden = urls.length > 0;
+    if (glyph) glyph.hidden = !slide.url;
   };
   paint();
-  const timer = files.length > 1 ? window.setInterval(() => { active = (active + 1) % files.length; paint(); }, 3000) : null;
+  const timer = slides.length > 1 ? window.setInterval(() => { active = (active + 1) % slides.length; paint(); }, 3000) : null;
   uploadFrameCleanups.set(frame, () => {
     if (timer) window.clearInterval(timer);
-    urls.forEach((url) => URL.revokeObjectURL(url));
+    clearMedia();
+    media.forEach((item) => { if (item.url) URL.revokeObjectURL(item.url); });
   });
 };
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
