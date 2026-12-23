@@ -105,7 +105,7 @@
     section.dataset.primitive = "StudioFieldLabel";
     section.dataset.flStyle = "current";
     section.innerHTML = `<div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel</p></div>
-      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · SIDE · TEXT AREA</div>`;
+      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · TEXT AREA SIDE LABELS</div>`;
     section.querySelector(".sc-section-head").after(styleToggle(section));
     PLACEMENTS.forEach(([placement, title]) => {
       const fixed = (split, make, control) => host({ kind: "fixed", placement, split, control, node: make(split), text: "LABEL" });
@@ -116,11 +116,9 @@
     });
     const floating = (split) => host({ kind: "floating", split, control: "input", node: input(split), text: "LABEL" });
     section.append(group("FLOATING · TEXT INPUT · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT", ["none", "left", "right", "double"].map(floating)));
-    section.append(group("FIXED + FLOATING · TEXT AREA", [
+    section.append(group("TEXT AREA · FIXED · FLOATING · L7 SPINE · L24 EDGE TAPE", [
       host({ kind: "fixed", placement: "top-start", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
       host({ kind: "floating", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
-    ]));
-    section.append(group("SIDE · TEXT AREA · L7 SPINE · L24 EDGE TAPE", [
       side("spine", "NOTES"),
       side("tape", "SCRIPT"),
     ]));
