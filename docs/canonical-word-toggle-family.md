@@ -1,41 +1,49 @@
 # Canonical Word Toggle Family
 
-## Source authority
+## Source contract
 
-This standalone implementation is a fidelity port of the X2 HTML design at `ViewtubeConor/Viewtube/docs/domains/studio-controls/libraryx 2.html` and the production primitives in:
+This library port follows the production ViewTube implementations:
 
-- `src/studio-ui/primitives/StudioControls.tsx` — `Studiotoggle` / `StudioWordToggle` and `StudioVerticalWordToggle`
-- `src/styles/studio-control-system.css` — original handle geometry, typography, color variants and focus treatment
-- `src/studio-ui/tokens.ts` — global size, type, spacing and focus contracts
+- `StudioWordToggle` / `Studiotoggle` and `StudioVerticalWordToggle` in `src/studio-ui/primitives/StudioControls.tsx`.
+- Their geometry, text styling, color variants and focus rules in `src/styles/studio-control-system.css`.
+- The standalone Studio Controls global size and color-pair tokens in `tokens.css`.
 
-## Library presentation
+The original X2 HTML specimen was not available in the current Library search, so this revision does not claim an independent pixel comparison against that file. Its ViewTube implementation is the executable source used for measured geometry and motion.
 
-The library displays exactly one live horizontal Word Toggle and one live Vertical Word Toggle. Both begin at Standard and follow the single Global Size selector. The page does not render a matrix of size/skin/variant specimens. The legacy Arrow, Side, Double Side and Bar Toggle family remains separate and unchanged.
+## One specimen per primitive
 
-- Horizontal default: OFF / ON, Solid skin.
-- Vertical default: WRITE / CREATE, Primary / Secondary variant.
-- Both have independent state.
+The library renders exactly one horizontal and one vertical word toggle. Both use the currently selected GLOBAL SIZE tier. No 20- or 40-item variant matrix is rendered. Each specimen owns its own state.
 
-## Shared system defaults
+## Global defaults vs. preserved design
 
-The controls consume the Studio global palette pair, Inter font family, 1000 weight, uppercase casing, zero tracking, size-tier font/stroke/radius tokens, border color, focus color/width, and reduced-motion preference. The horizontal 0.86 line-height and the vertical 1.0 line-height are retained from their original source designs. Vertical height remains content-driven.
+Global Studio tokens supply the Inter family, 1000 weight, tracking, size-tier font/stroke/radius defaults where compatible, primary/secondary color pair, and focus outline behavior.
 
-The global selector supports Titanic 92, Macro 76, Supreme 60, Standard 44, Medium 36, Compact 28, Mini 20 and Micro 12. The original source's specific vertical compact/mini/micro geometry remains an explicit family exception.
+The original ViewTube toggle design remains authoritative for:
 
-## Original motion retained
+- Horizontal intrinsic two-word width, label padding, measured active-word handle width and inset ratios.
+- Vertical content-driven height, two stacked word blocks, per-tier spacing, padding and handle inset.
+- Variant-specific handle and face colors.
+- Measured handle expansion/release animation and overlay behavior.
 
-Both controls measure the active word block from the rendered DOM and move the handle through the original expand-and-release path. Motion alternates in two-click pairs:
+The vertical control intentionally does not collapse to the ordinary one-row 60/44/28/20/12px height lattice: it is a two-word content-driven stack.
 
-- Late Silk: 1,350 ms; reach completes at 70%; release begins at 84%.
-- Velvet Release: 1,500 ms; reach completes at 58%; release begins at 72%; the destination color wipes across the expanded handle during the release.
+## Motion contract
 
-Horizontal handle width remains derived from the selected word's measured width, the original size-specific inset, and the source minimum-width ratio (0.272727 × size). Vertical handle height follows the exact measured word-block height; its horizontal inset is size-specific. Original vertical color variants remain available through the primitive factory: Primary / Secondary, Black Fill, Primary + White Handle, and White Fill.
+Both controls alternate the original motion sequence:
 
-Reduced motion settles immediately. Resize/font changes remeasure the handle without changing its proportions.
+- Late Silk: 1,350 ms; reach phase ends at 70%; release begins at 84%.
+- Velvet Release: 1,500 ms; reach phase ends at 58%; release begins at 72%.
 
-## Integration and verification
+The handle expands to the combined source/destination bounds, then releases to the measured destination word. The vertical control uses the original vertical expansion and color wipe; the horizontal control uses the original horizontal travel and its skin-specific blend/wipe behavior. Reduced-motion preference settles immediately. Resize and font readiness remeasure the handle.
+
+## Integration
 
 - `word-toggle-controls.js` exports `window.StudioWordToggle` and `window.StudioVerticalWordToggle`.
-- `word-toggle-controls.css` uses the shared Studio tokens while retaining source-specific word-toggle geometry.
-- `index.html` loads the family after the existing app and legacy toggle scripts.
-- `tests/word-toggle-family-port.test.mjs` checks one specimen per family, global-tier propagation, source handle measurements, timing constants, variants and integration.
+- `word-toggle-controls.css` contains isolated family styles.
+- `index.html` loads both assets.
+- The existing Arrow / Side / Double Side / Bar Toggle family remains unchanged.
+- The existing GLOBAL SIZE selector updates both specimens.
+
+## Verification
+
+Run `npm test`. The dedicated `tests/word-toggle-family-port.test.mjs` checks source motion constants, measured geometry, global tier integration, one specimen per family, reduced-motion behavior and preservation of legacy toggles.
