@@ -59,7 +59,7 @@ test("fixed and floating center specimens use canonical StudioFieldLabel tags ov
   assert.match(js, /sc-fl--rect-switch-center/);
   assert.match(js, /data-label-kind/);
   assert.match(js, /sc-fl-tag/);
-  assert.match(js, /data-placement.*top-center/);
+  assert.match(js, /placement: "top-center"/);
   assert.match(js, /layout: "center"[\s\S]*?labelKind: "fixed"/);
   assert.match(js, /layout: "center"[\s\S]*?labelKind: "floating"/);
   assert.doesNotMatch(js, /sc-rect-switch__center-label/);
