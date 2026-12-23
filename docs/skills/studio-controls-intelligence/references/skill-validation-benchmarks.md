@@ -50,6 +50,14 @@ Expected:
 - Scope and tests are documented.
 - PR base, head, CI and final status are independently verified.
 
+## Benchmark 7 — Source consistency audit
+Expected:
+- Audit scope, branch and commit are recorded.
+- Tokens, selectors, import/load order, shared behavior and documentation are checked where relevant.
+- Findings distinguish confirmed duplicates from specializations and candidates.
+- Consumers, severity, confidence and next action are recorded.
+- No source is changed during a read-only audit.
+
 ## Scoring
 
 For each benchmark, score:
