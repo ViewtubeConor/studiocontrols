@@ -74,6 +74,8 @@ test("every main group uses the full-width StudioInterModule Supreme design", as
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
   assert.match(source, /className = "vt-studio-inter-module__head"/);
   assert.match(source, /className = "vt-studio-inter-module__rail"/);
+  assert.match(source, /startRail\.dataset\.rail = "start"/);
+  assert.match(source, /endRail\.dataset\.rail = "end"/);
   assert.match(source, /className = "vt-studio-inter-module__title"/);
   assert.match(source, /className = "vt-studio-inter-module__body sc-library-intermodule-body"/);
   assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*width:\s*100%/s);
