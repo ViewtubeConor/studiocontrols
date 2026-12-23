@@ -28,7 +28,7 @@ const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt
 const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI">${left}${splitLabel()}${right}</button>`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI" aria-pressed="false" data-selected="false">${left}${splitLabel()}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
@@ -486,6 +486,13 @@ document.addEventListener("pointerdown", (event) => {
 });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const studioButton = event.target.closest("[data-vt-studio-button]");
+  if (studioButton) {
+    const selected = studioButton.dataset.selected !== "true";
+    studioButton.dataset.selected = String(selected);
+    studioButton.setAttribute("aria-pressed", String(selected));
+    return;
+  }
   const videoTrigger = event.target.closest("[data-video-trigger]");
   if (videoTrigger) {
     const catalog = videoTrigger.closest(".sc-video-catalog");
