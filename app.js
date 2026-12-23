@@ -318,6 +318,32 @@ const StudioContainer = () => `
     aria-label="Container"
   ></div>`;
 
+
+/** Canonical 16:9 media upload canvas with local image previews and native file selection. */
+const StudioUploadFrame = (id) => [
+  '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
+  '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
+  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
+  '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
+].join("");
+
+const VIDEO_CATALOG_SAMPLE = [
+  {id:"video-01",title:"NAPOLEONIC MILITARY AESTHETICS",views:"128K",duration:"12:48",date:"12/18/26",format:"long",tone:0},
+  {id:"video-02",title:"SPLINE · AMBIENT GEOMETRY STUDY",views:"42.6K",duration:"0:58",date:"12/12/26",format:"short",tone:3},
+  {id:"video-03",title:"THE VISUAL HISTORY OF THE EMPIRE",views:"9.4K",duration:"08:16",date:"11/29/26",format:"long",tone:6},
+  {id:"video-04",title:"MOTION DESIGN PROCESS / STUDY 04",views:"3.2K",duration:"1:24",date:"11/21/26",format:"short",tone:9}
+];
+const videoThumb = (tone) => '<span class="sc-video-thumb" style="--thumb-tone:' + PALETTE[tone % PALETTE.length] + '"><span class="sc-video-play" aria-hidden="true">▶</span></span>';
+const StudioVideoCatalogDropdown = (id) => [
+  '<div class="sc-video-catalog" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-vt-library-component="StudioVideoCatalogDropdown" data-size="standard" data-open="false" data-selected-video="video-01">',
+  '<button class="sc-control sc-video-trigger" type="button" data-video-trigger aria-expanded="false" aria-haspopup="listbox" aria-controls="' + id + '-menu">' + videoThumb(0) + '<span class="sc-video-trigger-title" data-video-current-title>NAPOLEONIC MILITARY AESTHETICS</span>' + rail("chevron","end") + '</button>',
+  '<div class="sc-video-menu" id="' + id + '-menu" role="group" aria-label="Video catalog" hidden>',
+  '<div class="sc-video-menu-tools"><label class="sc-video-search-wrap">' + icon("search") + '<input data-video-search type="search" placeholder="SEARCH BY TITLE" aria-label="Search videos"></label>',
+  '<div class="sc-video-filter-row"><label>FORMAT <select data-video-format><option value="all">ALL VIDEOS</option><option value="short">SHORTS ONLY</option><option value="long">LONG FORM ONLY</option></select></label><label>SORT BY <select data-video-sort><option value="date">DATE</option><option value="views">VIEWS</option><option value="length">LENGTH</option><option value="title">TITLE</option></select></label></div></div>',
+  '<div class="sc-video-list" role="listbox" aria-label="Available videos" data-video-list>' + VIDEO_CATALOG_SAMPLE.map((video,index) => '<button class="sc-video-option" type="button" role="option" aria-selected="' + String(index===0) + '" data-video-option="' + video.id + '" data-format="' + video.format + '" data-views="' + video.views + '" data-duration="' + video.duration + '" data-date="' + video.date + '" data-title="' + video.title + '" data-tone="' + video.tone + '">' + videoThumb(video.tone) + '<span class="sc-video-option-info"><strong>' + video.title + '</strong><span class="sc-video-tags"><span>' + video.views + ' VIEWS</span><span>' + video.duration + '</span><span>' + video.date + '</span></span></span></button>').join("") + '</div></div></div>'
+].join("");
+
+
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -327,6 +353,8 @@ const designs = [
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
   ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 PREVIEW · INFO / TAGS / NOTES · COLLAPSING BODY"],
   ["StudioThumbnailTextInputHeaderModule", "Thumbnail module · text input header", (_split,id) => StudioThumbnailTextInputHeaderModule(id), "EDITABLE HEADER · INFO / TAGS / NOTES"],
+  ["StudioUploadFrame", "Upload frame", (_split,id) => StudioUploadFrame(id), "16:9 MEDIA CANVAS · DRAG / DROP · IMAGE PREVIEW"],
+  ["StudioVideoCatalogDropdown", "Video catalog dropdown", (_split,id) => StudioVideoCatalogDropdown(id), "SEARCH · FORMAT FILTER · SORT · THUMBNAIL ROWS"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -384,7 +412,7 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
@@ -456,7 +484,29 @@ document.addEventListener("pointerdown", (event) => {
     if (!dropdown.contains(event.target)) closeLegendDropdown(dropdown);
   });
 });
+
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const videoTrigger = event.target.closest("[data-video-trigger]");
+  if (videoTrigger) {
+    const catalog = videoTrigger.closest(".sc-video-catalog");
+    const open = catalog.dataset.open !== "true";
+    catalog.dataset.open = String(open);
+    videoTrigger.setAttribute("aria-expanded", String(open));
+    catalog.querySelector(".sc-video-menu").hidden = !open;
+    if (open) catalog.querySelector("[data-video-search]")?.focus({ preventScroll: true });
+    return;
+  }
+  const videoOption = event.target.closest("[data-video-option]");
+  if (videoOption) {
+    const catalog = videoOption.closest(".sc-video-catalog");
+    catalog.dataset.selectedVideo = videoOption.dataset.videoOption;
+    catalog.querySelector("[data-video-current-title]").textContent = videoOption.dataset.title;
+    catalog.querySelectorAll("[data-video-option]").forEach((option) => option.setAttribute("aria-selected", String(option === videoOption)));
+    catalog.dataset.open = "false";
+    catalog.querySelector("[data-video-trigger]").setAttribute("aria-expanded", "false");
+    catalog.querySelector(".sc-video-menu").hidden = true;
+    return;
+  }
     const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
   if (thumbnailTitleInput) {
     event.stopPropagation();
