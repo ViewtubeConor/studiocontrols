@@ -56,9 +56,27 @@ test("rail icons are not nudged off-centre", () => {
   assert.match(css, /\.pb-part\s*>\s*\.sc-rail \.sc-icon\s*\{[^}]*transform:\s*none/s);
 });
 
-test("date face shows month and day only", () => {
-  assert.match(js, /const faceText = \(iso\) => `\$\{MON\[utc\(iso\)\.getUTCMonth\(\)\]\} \$\{utc\(iso\)\.getUTCDate\(\)\}`/);
+test("date face shows month/day numerals only", () => {
+  assert.match(js, /const faceText = \(iso\) => `\$\{utc\(iso\)\.getUTCMonth\(\) \+ 1\}\/\$\{utc\(iso\)\.getUTCDate\(\)\}`/);
   assert.match(js, /dateFace\.textContent = faceText\(s\.date\)/);
+});
+
+test("hours and minutes are three-per-row grids with no scrolling", () => {
+  assert.match(js, /length: 12 \}, \(_, i\) => btn\(`data-h="\$\{i \+ 1\}"`/);
+  assert.match(js, /length: 12 \}, \(_, i\) => btn\(`data-m="\$\{i \* 5\}"`/);
+  assert.match(css, /\.pb-g3\s*\{[^}]*repeat\(3,minmax\(0,1fr\)\)/s);
+  assert.doesNotMatch(css + js, /pb-scroll/);
+});
+
+test("quick days are tall with the name above a larger M/D date", () => {
+  assert.match(js, /class="pb-q-label"/);
+  assert.match(js, /class="pb-q-date"/);
+  assert.match(css, /\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.9\)/s);
+  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
+});
+
+test("month and year header uses the full tier font size", () => {
+  assert.match(css, /\.pb-head strong\s*\{[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)\/1/s);
 });
 
 test("trigger stays one row: time part hugs content and stacked rows keep a square face", () => {

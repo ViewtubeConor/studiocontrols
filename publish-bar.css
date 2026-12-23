@@ -17,10 +17,10 @@
 .pb-part > .sc-rail .sc-icon { transform:none; }
 .pb-part > .sc-rail[data-rail="start"] { border-radius:var(--sc-pb-inner-radius) 0 0 var(--sc-pb-inner-radius); }
 .pb-stack[data-rail="end"] { border-radius:0 var(--sc-pb-inner-radius) var(--sc-pb-inner-radius) 0; }
-.pb-bar button.pb-face { flex:1 1 auto; min-width:max-content; padding:0 var(--sc-stroke); border:0; pointer-events:auto; cursor:pointer; background:var(--sc-primary); font-variant-numeric:tabular-nums; }
+.pb-bar button.pb-face { flex:1 1 auto; min-width:max-content; padding:0 calc(var(--sc-stroke) * .5); border:0; pointer-events:auto; cursor:pointer; background:var(--sc-primary); font-variant-numeric:tabular-nums; }
 
 /* Reserve the widest value ("MAY 28", "12:58") so stepping never moves the rails. */
-.pb-part:first-child > .pb-face { min-width:calc(var(--sc-font-size) * 3.8); }
+.pb-part:first-child > .pb-face { min-width:calc(var(--sc-font-size) * 2.6); }
 .pb-part + .pb-part > .pb-face { min-width:calc(var(--sc-font-size) * 2.75); }
 
 /* Up/down chevron stepper and AM/PM stack: two library side-actions per split-rail track. */
@@ -42,15 +42,19 @@
 
 /* Calendar header, weekdays, day grid, quick days. */
 .pb-quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+/* Tall quick-day buttons: name on top, larger M/D date underneath. */
+.pb .sc-option.pb-quick-option { flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--sc-stroke) * .5); height:auto; min-height:calc(var(--sc-height) * 1.9); padding:0 2px; }
+.pb-q-label { font-size:calc(var(--sc-font-size) * .42); line-height:1; }
+.pb-q-date { font-size:var(--sc-font-size); line-height:1; }
 .pb-head { display:grid; grid-template-columns:var(--sc-height) 1fr var(--sc-height); gap:var(--sc-dropdown-row-gap); }
-.pb-head strong { display:grid; place-items:center; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); font:var(--sc-weight) calc(var(--sc-font-size) * .55)/1 var(--sc-font); }
+.pb-head strong { display:grid; place-items:center; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); }
 .pb-nav svg { width:var(--sc-chevron-size); height:var(--sc-chevron-size); fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; }
 .pb-week,.pb-g7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
 .pb-week span,.pb-heads span { text-align:center; font-size:10px; font-weight:900; }
+.pb-heads { display:block; }
 
-/* Time lists. */
-.pb-g2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
-.pb-scroll { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); max-height:calc(var(--sc-height) * 8 + var(--sc-dropdown-row-gap) * 8); overflow-y:auto; overscroll-behavior:contain; padding:2px; }
+/* Time lists: hours 1-12 and minutes in 5s, three per row, no scrolling. */
+.pb-g3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
 
 /* Footer: status text and the library button. */
 .pb-foot { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-menu-padding); border-top:var(--sc-stroke) solid var(--sc-border); }
@@ -60,7 +64,6 @@
 @container (max-width:640px) {
   .pb-sides,.pb-foot { grid-template-columns:minmax(0,1fr); }
   .pb-time { border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); }
-  .pb-time .pb-scroll { max-height:calc(var(--sc-height) * 5 + var(--sc-dropdown-row-gap) * 5); }
   .pb-foot > span { min-height:var(--sc-height); }
 }
 
