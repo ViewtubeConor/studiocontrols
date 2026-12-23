@@ -5,11 +5,13 @@
     {
       id: "buttons",
       title: "Buttons",
+      icon: "panel-top",
       specimens: ['[data-primitive="StudioSplitButton"]']
     },
     {
       id: "text-fields",
       title: "Text fields",
+      icon: "search",
       specimens: [
         '[data-primitive="StudioTextInput"]',
         '[data-primitive="StudioTextArea"]',
@@ -20,6 +22,7 @@
     {
       id: "modules",
       title: "Modules",
+      icon: "layers",
       specimens: [
         '[data-primitive="StudioContainer"]',
         '[data-primitive="StudioMultiSectionModule"]',
@@ -35,6 +38,7 @@
     {
       id: "controls",
       title: "Controls",
+      icon: "sliders-horizontal",
       specimens: [
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive-family="binary-controls"]',
@@ -46,6 +50,7 @@
     {
       id: "dropdowns",
       title: "Dropdowns",
+      icon: "list-filter",
       specimens: [
         '[data-primitive="StudioDropdown"]',
         '[data-primitive="StudioVideoCatalogDropdown"]'
@@ -54,6 +59,7 @@
     {
       id: "tags-badges",
       title: "Tags and badges",
+      icon: "info",
       specimens: [
         '[data-primitive="StudioSpectrumTag"]',
         '[data-primitive="StudioCloseableBadge"]',
@@ -63,6 +69,7 @@
     {
       id: "compositions",
       title: "Compositions",
+      icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         "#component-grid"
@@ -117,30 +124,70 @@
     link.textContent = group.title;
     navigation.append(link);
 
-    const section = document.createElement("section");
-    section.className = "sc-library-group";
+    const section = document.createElement("details");
+    section.className = "sc-library-group sc-library-intermodule sc-module sc-collapsing";
     section.id = group.id;
+    section.dataset.vtStudioControl = "true";
+    section.dataset.vtStudioIntermodule = "true";
+    section.dataset.size = "supreme";
+    section.dataset.tone = "default";
     section.setAttribute("aria-labelledby", group.id + "-title");
 
-    const heading = document.createElement("div");
-    heading.className = "sc-library-group-heading";
-    heading.innerHTML =
-      '<span class="sc-library-group-number">' + String(groupIndex + 1).padStart(2, "0") + '</span>' +
-      '<h2 id="' + group.id + '-title">' + group.title + '</h2>' +
-      '<span class="sc-library-group-count">' + String(group.nodes.length).padStart(2, "0") + ' SPECIMENS</span>';
-    section.append(heading);
+    const summary = document.createElement("summary");
+    summary.className = "sc-module-head sc-split-shell sc-split-control sc-library-intermodule-head";
+    summary.dataset.split = "left";
+    summary.dataset.endRail = "true";
+    summary.setAttribute("aria-controls", group.id + "-body");
+    summary.innerHTML =
+      rail(group.icon, "start") +
+      '<span class="sc-split-label sc-face sc-library-intermodule-label" id="' + group.id + '-title">' +
+        '<span class="sc-library-intermodule-number">' + String(groupIndex + 1).padStart(2, "0") + '</span>' +
+        '<span class="sc-library-intermodule-name">' + group.title + '</span>' +
+      '</span>' +
+      rail("chevron", "end", 'data-chevron-rail="true"');
+
+    const body = document.createElement("div");
+    body.className = "sc-module-body sc-library-intermodule-body";
+    body.id = group.id + "-body";
 
     group.nodes.forEach((node, specimenIndex) => {
       node.dataset.libraryGroup = group.id;
       node.dataset.libraryIndex = String(specimenIndex + 1);
-      const specimenHeading = node.querySelector(".sc-section-head h2");
-      if (specimenHeading) {
-        specimenHeading.textContent = specimenHeading.textContent.replace(/^\s*\d{2}\s*\/\s*/, "");
-        specimenHeading.dataset.libraryNumber = String(specimenIndex + 1).padStart(2, "0");
+
+      const specimenHeading = node.querySelector(".sc-section-head");
+      const specimenTitle = specimenHeading?.querySelector("h2")?.textContent
+        .replace(/^\s*\d{2}\s*\/\s*/, "")
+        .trim() || node.dataset.primitive || node.dataset.primitiveFamily || "Specimen";
+      const specimenDescription = specimenHeading?.querySelector("p")?.textContent.trim() || "";
+      specimenHeading?.remove();
+
+      const subgroup = document.createElement("details");
+      subgroup.className = "sc-library-subgroup sc-inner-section";
+      subgroup.dataset.vtStudioInnerSection = "true";
+      subgroup.dataset.size = "standard";
+      subgroup.setAttribute("aria-label", specimenTitle);
+
+      const subgroupSummary = document.createElement("summary");
+      subgroupSummary.className = "sc-inner-section-head";
+      subgroupSummary.innerHTML =
+        innerRail("layers", "start") +
+        '<span class="sc-inner-section-title">' + specimenTitle + '</span>' +
+        innerRail("chevron", "end");
+
+      const subgroupBody = document.createElement("div");
+      subgroupBody.className = "sc-inner-section-body sc-library-subgroup-body";
+      if (specimenDescription) {
+        const description = document.createElement("p");
+        description.className = "sc-library-subgroup-description";
+        description.textContent = specimenDescription;
+        subgroupBody.append(description);
       }
-      section.append(node);
+      subgroupBody.append(node);
+      subgroup.append(subgroupSummary, subgroupBody);
+      body.append(subgroup);
     });
 
+    section.append(summary, body);
     if (group.id === "compositions") compositionGroup = section;
     else fragment.append(section);
   });
