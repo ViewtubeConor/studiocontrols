@@ -1,0 +1,47 @@
+# Studio Controls Intelligence Skill
+
+Master entry: SKILL.md
+
+This is a modular, adaptive skill. Start with the master file, classify the assignment, and load only the specialist references needed for the task.
+
+## Core operating references
+- references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
+- references/capability-map.md — 80-capability reference router.
+- references/unified-source-architecture.md — one authoritative source, many consumers.
+- references/source-registry-template.md — living canonical ownership register.
+
+## Design and creative system
+- references/global-defaults.md — local design tokens and tier caveats.
+- references/building-blocks.md — repository component/family reuse index.
+- references/system-dna-and-creative-moves.md — DNA card, creative dial, move process, distance ladder.
+- references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
+- references/variance-protocol.md — controlled variance, provisional status and system-lock rules.
+
+## Engineering references
+- references/primitive-engineering.md — primitive admission, anatomy, variants and test contracts.
+- references/component-family-engineering.md — family inventory, inheritance and regression.
+- references/composition-architecture.md — modules, split structures and composition ownership.
+- references/unified-source-architecture.md — shared sources, imports, dependencies and consolidation.
+- references/css-ownership-map.md — current CSS/JS ownership summary.
+- references/css-audit-and-change-control.md — cascade, duplication and minimal CSS edits.
+- references/quality-and-regression.md — test selection, evidence categories and Definition of Done.
+- references/repository-reorganization.md — staged catalog/file organization and migration.
+
+## Prototyping and promotion
+- references/standalone-html-lab.md — independent interactive HTML experiments.
+- references/production-promotion.md — explicit gates from experiment to production/CPL.
+- references/legacy-migration-map.md — migration crosswalk from the previous Studio Controls skill system.
+
+## Repository context
+- references/repository-map.md — current repository map and browser load order.
+- references/task-routing-and-playbooks.md — task-specific execution routes.
+- references/skill-validation-benchmarks.md — benchmark assignments for validating skill behavior.
+
+## Templates
+- templates/design-brief.md
+- templates/variant-record.md
+- templates/change-plan.md
+- templates/prototype-review.md
+
+## Authority reminder
+These references are guidance, not a checklist to execute wholesale. Follow explicit user instructions and protected contracts. Use discretion to skip or adapt flexible guidance when it is irrelevant or counterproductive. Never skip a canonical source that owns the concern being changed.
