@@ -214,8 +214,10 @@ Preserve every unique, intended design and behavior from the repository's active
 - Added full-width page/intermodule rules, nested subgroup edge-to-edge geometry, and shared adjacent divider behavior.
 - Added a native Popover API controller and styles for supported dropdown families; wired it into `index.html`.
 - Added regression tests for the new library/layout/overlay contracts.
+- Reconciled the full 36-item specimen inventory: StudioButton, word-toggle-controls, publish-bar, slider-input, legend-multi-dropdown and playlist-multi-dropdown are now assigned to their appropriate families; every expected selector appears exactly once inside the GROUPS registry.
 - Added the standalone layout preview HTML and its test.
-- Closed overlapping PRs #235, #238 and the temporary integration PR #240 after porting their intended changes into this branch. None were merged to `main`.
+- Closed overlapping PRs #235, #238 and temporary integration PR #240 after porting their intended changes into this branch. Also closed historical PRs #199, #203 and #204 after preserving their relevant organization and preview work. None were merged to `main`.
+- Still-open component PRs #142, #144, #129, #71 and #42 remain under slider/binary/split-rail reconciliation; do not merge their stale branches wholesale.
 - Source-level checks on the integration branch passed. This is not a substitute for running `npm test` or browser verification.
 
 A branch is not considered integrated merely because a related PR was merged into another feature branch. Confirm its actual content exists in this integration branch before marking it complete.
