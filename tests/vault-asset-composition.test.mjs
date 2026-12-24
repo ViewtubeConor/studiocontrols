@@ -28,8 +28,8 @@ test("composition reuses the canonical X checkbox, split icon rail, text input a
 test("list view keeps shared selection and pin state, spectrum tags, type-only icon cells and ratio control", async () => {
   const source = await read("vault-asset-composition.js");
   for (const token of [
-    "data-ratio", "data-asset-select", "data-asset-pin",
-    "data-asset-type", "data-asset-tags", "data-asset-name",
+    "data-ratio", "assetSelect", "assetPin",
+    "assetType", "assetTags", "assetName",
     "aria-checked", "aria-pressed", "16:9", "1:1"
   ]) assert.ok(source.includes(token), token + " must be present");
   assert.match(source, /data-view-kind=["']list["']/);
