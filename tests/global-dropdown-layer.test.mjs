@@ -22,7 +22,7 @@ test("legacy video menu uses the shared top layer and preserves reachable scroll
 
 test("shared dropdown layer uses CSS anchors and native popovers, not scroll-position polling", () => {
   assert.match(layer, /menu\.showPopover\(\)/);
-  assert.match(layer, /top:\s*"anchor\(bottom\)"/);
-  assert.match(layer, /position:\s*"fixed"/);
+  assert.match(layer, /menu\\.style\\.top = "anchor\\(bottom\\)"/);
+  assert.match(layer, /menu\\.style\\.position = "fixed"/);
   assert.doesNotMatch(layer, /getBoundingClientRect|requestAnimationFrame|scrollTo\(|scrollIntoView/);
 });
