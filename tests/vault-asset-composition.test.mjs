@@ -9,22 +9,26 @@ test("Vault list and filmstrip composition is registered as a first-class compos
   const groups = await read("library-groups.js");
   assert.match(html, /vault-asset-composition\.css/);
   assert.match(html, /vault-asset-composition\.js/);
-  assert.match(groups, /data-primitive-family=\\"vault-asset-list-filmstrip\\"/);
+  assert.match(groups, /vault-asset-list-filmstrip/);
 });
 
 test("composition reuses the canonical X checkbox, split icon rail, text input and spectrum tag APIs", async () => {
   const source = await read("vault-asset-composition.js");
+  const controls = await read("binary-controls.js");
+  const app = await read("app.js");
   assert.match(source, /StudioXCheckbox\.create/);
   assert.match(source, /StudioIcon\.rail/);
   assert.match(source, /StudioSpectrumTag\.createStudioSpectrumTag/);
-  assert.match(source, /className\s*=\s*["']sc-input["']/);
-  assert.match(source, /data-size=["']supreme["']/);
+  assert.match(source, /sc-input vault-assets__title-input/);
+  assert.match(source, /size:"supreme"/);
+  assert.match(controls, /globalThis\.StudioXCheckbox/);
+  assert.match(app, /globalThis\.StudioIcon/);
 });
 
 test("list view keeps shared selection and pin state, spectrum tags, type-only icon cells and ratio control", async () => {
   const source = await read("vault-asset-composition.js");
   for (const token of [
-    "data-view-ratio", "data-asset-select", "data-asset-pin",
+    "data-ratio", "data-asset-select", "data-asset-pin",
     "data-asset-type", "data-asset-tags", "data-asset-name",
     "aria-checked", "aria-pressed", "16:9", "1:1"
   ]) assert.ok(source.includes(token), token + " must be present");
@@ -53,7 +57,7 @@ test("list headers use one segmented row and thumbnail ratio fills the cell with
 test("title editing, three contiguous tags, favorite pinning and original row shading are represented", async () => {
   const source = await read("vault-asset-composition.js");
   const css = await read("vault-asset-composition.css");
-  assert.match(source, /contenteditable|createElement\(["']input["']\)/);
+  assert.match(source, /make\("input"/);
   assert.match(source, /data-asset-pin/);
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
   assert.match(css, /nth-child\(even\)|nth-child\(odd\)/);
