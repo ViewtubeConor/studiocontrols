@@ -41,7 +41,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 32, "the current library inventory contains 36 assigned specimens");
+  assert.equal(expectedSelectors.length, 32, "the current direct-section inventory contains 32 assigned selectors");
   const groupStart = registry.indexOf("const GROUPS = [");
   const groupEnd = registry.indexOf("\n  ];", groupStart);
   const inventory = registry.slice(groupStart, groupEnd);
