@@ -39,13 +39,14 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive="StudioCloseableBadge"]',
     '[data-primitive="StudioTagEditor"]',
     '[data-primitive="StudioUploadFrame"]',
+    '[data-primitive-family="vault-asset-list-filmstrip"]',
     '[data-primitive-family="ai-tanks"]',
     '[data-primitive-family="ai-settings"]',
     '[data-primitive-family="ai-admin"]',
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 36, "the current library inventory contains 36 assigned specimens");
+  assert.equal(expectedSelectors.length, 37, "the current library inventory contains 36 assigned specimens");
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
     count: registry.split(selector).length - 1
