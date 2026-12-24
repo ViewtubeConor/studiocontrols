@@ -204,7 +204,7 @@ Preserve every unique, intended design and behavior from the repository's active
 - [x] Preserve the standalone seven-group layout review prototype and its regression test.
 - [x] Port the unique Upload Frame video-preview behavior: local video selection, muted inline preview, playback cleanup, object-URL revocation, and video-specific display styles; add regression coverage.
 - [ ] Port or explicitly mark superseded the unique work from remaining component-family branches.
-- [ ] Run focused and full test suites. The test command is known, but this environment cannot clone GitHub (DNS/network unavailable), so no local test execution has occurred.
+- [ ] Obtain a successful CI run for the full test suite. The workflow is committed, but GitHub has not reported a run yet; local clone/test execution is unavailable in this environment.
 - [ ] Deploy and visually inspect preview.
 - [ ] Final PR to main and reviewed merge.
 
@@ -215,6 +215,7 @@ Preserve every unique, intended design and behavior from the repository's active
 - Added full-width page/intermodule rules, nested subgroup edge-to-edge geometry, and shared adjacent divider behavior.
 - Added a native Popover API controller and styles for supported dropdown families; wired it into `index.html`.
 - Added regression tests for the new library/layout/overlay contracts.
+- Added a GitHub Actions workflow to run the repository's `npm test` suite on integration-branch pushes and PRs to `main`.
 - Reconciled the full 36-item specimen inventory: StudioButton, word-toggle-controls, publish-bar, slider-input, legend-multi-dropdown and playlist-multi-dropdown are now assigned to their appropriate families; every expected selector appears exactly once inside the GROUPS registry.
 - Added the standalone layout preview HTML and its test.
 - Added local video preview support to StudioUploadFrame while retaining the existing image preview and rotating multi-file behavior.
