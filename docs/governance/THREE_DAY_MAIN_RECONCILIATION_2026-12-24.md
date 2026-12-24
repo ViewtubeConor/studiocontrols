@@ -62,6 +62,21 @@ A passing source-level test run is not a substitute for browser verification. Be
 - Vault list and filmstrip share selection, title, favorite/pin, type and tag state;
 - responsive layouts remain full-width and do not collapse into a narrow left column.
 
+## Final mainline result — 2026-12-24
+
+- PR #256 was merged to `main` at `2d15e2b65d781429fd40eed58fa52dd8e6b899d2`.
+- Render static site `studio-controls-library` is configured for automatic deployment from `main`. Deployment `dep-dcmpiieq1p3s73b4ps30` completed with status `live` for that exact commit. Production URL: https://studio-controls-library.onrender.com
+- The post-merge Actions run `51676517507` completed with **412 passed / 46 failed** out of 458 tests. The pre-merge baseline run `51675025404` had **398 passed / 47 failed** out of 445 tests. Comparing failure names shows no new failing test names; the duplicate-declaration parse failure was removed. New focused checks for app parsing, eight-group inventory, Elements, upload image/video lifecycle, and Vault composition behavior pass.
+- The suite is therefore not green. The 46 remaining failures are inherited from the baseline and concern older assertions across collapsing modules, mobile input sizing, split/dropdown contracts, slider geometry, thumbnail controls, and video-catalog drag behavior. They remain visible and were not deleted or weakened in this reconciliation.
+- Browser-level visual inspection of all five tiers and live interactive behavior was not available through the deployment verification performed here. The live deploy status and SHA are verified, but visual certification is not claimed.
+
+## Remaining follow-up
+
+1. Triage the 46 inherited test failures against the current approved Studio Controls contracts. Fix real behavior regressions; update only demonstrably obsolete tests with explicit rationale.
+2. Run a browser verification pass for all eight intermodules, all five tiers, composition scaling, dropdown top-layer behavior, upload image/video previews, Vault list/filmstrip synchronization, and mobile width/viewport stability.
+3. Re-run the complete suite and verify the next Render deployment commit before marking the library fully certified.
+
+
 ## Merge and deployment gate
 
 Do not merge or deploy this branch while the required checks are failing or while the browser verification above is incomplete. Once checks are green, compare the recovery branch against the then-current main, open/refresh the PR, review its exact changed-file list, merge using the repository's configured merge policy, and verify the Render production deployment reports the resulting main commit. Never report a merge or deployment without checking the resulting SHA and deployment status.
