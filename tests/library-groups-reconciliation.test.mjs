@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("mainline primitive inventory is fully represented in the seven library groups", async () => {
+test("mainline primitive inventory is assigned exactly once across the expandable library families", async () => {
   const registry = await read("library-groups.js");
   const expectedSelectors = [
     '[data-primitive="StudioSplitButton"]',
@@ -46,9 +46,10 @@ test("mainline primitive inventory is fully represented in the seven library gro
   ];
 
   assert.equal(expectedSelectors.length, 36, "the current library inventory contains 36 assigned specimens");
+  const groupRegistry = registry.slice(registry.indexOf("const GROUPS = ["), registry.indexOf("\n  ];"));
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
-    count: registry.split(selector).length - 1
+    count: groupRegistry.split(selector).length - 1
   }));
   assert.deepEqual(
     selectorCounts.filter(({ count }) => count !== 1),
@@ -57,7 +58,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
   );
 });
 
-test("seven-group integration loads after every mainline specimen factory", async () => {
+test("library grouping loads after every mainline specimen factory", async () => {
   const html = await read("index.html");
   const styles = html.indexOf('<link rel="stylesheet" href="./library-groups.css">');
   const lastFactory = html.indexOf('<script defer src="./component-grid.js"></script>');
