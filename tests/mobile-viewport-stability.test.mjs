@@ -20,6 +20,13 @@ test("video catalog opening never auto-focuses search or moves the viewport", as
   assert.doesNotMatch(js, /list\.scrollTop\s*=/);
 });
 
+test("open video catalog menu escapes module and section clipping", async () => {
+  const css = await read("../video-catalog-dropdown.css");
+  assert.match(css, /\\.sc-video-catalog\\[data-open="true"\\]\\s*\\{[^}]*z-index/s);
+  assert.match(css, /\\.sc-module:has\\(\\.sc-video-catalog\\[data-open="true"\\]\\)\\s*\\{[^}]*overflow:\\s*visible/s);
+  assert.match(css, /\\.sc-section:has\\(\\.sc-video-catalog\\[data-open="true"\\]\\)\\s*\\{[^}]*overflow:\\s*visible/s);
+});
+
 test("dropdown menu layering does not install a viewport-repositioning system", async () => {
   const html = await read("../index.html");
   assert.doesNotMatch(html, /dropdown-top-layer\.js/);
