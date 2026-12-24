@@ -49,12 +49,12 @@ test("filmstrip navigation glides and honors reduced motion", async () => {
   assert.match(css, /prefers-reduced-motion/);
 });
 
-test("list columns use Standard labels, Supreme rows and edge-to-edge thumbnails", async () => {
+test("list columns use tier-scaled labels, rows and edge-to-edge thumbnails", async () => {
   const css = await read("vault-asset-composition.css");
   assert.match(css, /\.vault-assets__column-heads/);
-  assert.match(css, /height:var\(--sc-standard-height\)/);
+  assert.match(css, /height:var\(--vault-label-height\)/);
   assert.match(css, /height:var\(--vault-row-height\)/);
-  assert.match(css, /--vault-row-height:var\(--sc-supreme-height\)/);
+  assert.match(css, /--vault-row-height:var\(--sc-height\)/);
   assert.match(css, /object-fit:\s*cover/);
   assert.match(css, /padding:\s*0/);
   assert.match(css, /border-radius:\s*0/);
