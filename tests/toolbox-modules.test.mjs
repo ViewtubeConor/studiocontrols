@@ -125,3 +125,12 @@ test("toolbox levels use progressively denser interior tiers and shared Studio c
   assert.match(script, /<select/);
   assert.match(script, /sc-vt-action/);
 });
+
+
+test("Macro and Titanic remain composition baselines, not global picker options", async () => {
+  const app = await read("../app.js");
+  const html = await read("../index.html");
+  assert.match(app, /SIZE_TIERS\s*=\s*Object\.freeze\(\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]\)/);
+  assert.match(app, /COMPOSITION_BASE_METRICS/);
+  assert.doesNotMatch(html, /<option value="(?:macro|titanic)">/);
+});
