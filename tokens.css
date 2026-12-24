@@ -55,6 +55,7 @@
   --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
   --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
   --sc-space: calc(4px * var(--sc-composition-scale, 1));
+  --sc-gap: var(--sc-space);
   --sc-dropdown-menu-gap: calc(var(--sc-height) * .181818 * var(--sc-composition-scale, 1));
   --sc-dropdown-menu-padding: calc(var(--sc-height) * .090909 * var(--sc-composition-scale, 1));
   --sc-dropdown-row-gap: calc(var(--sc-height) * .068182 * var(--sc-composition-scale, 1));
