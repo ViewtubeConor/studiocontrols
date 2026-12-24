@@ -51,7 +51,8 @@
         '[data-primitive-family="word-toggles"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
-        '[data-primitive-family="rect-switch"]'
+        '[data-primitive-family="rect-switch"]',
+        '.sc-word-toggle-library'
       ]
     },
     {
@@ -79,6 +80,7 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
+        '[data-primitive-family="publish-bar"]',
         "#component-grid"
       ]
     }
