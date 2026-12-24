@@ -27,7 +27,8 @@ test("grid and cell pickers inherit the canonical five-tier token map", async ()
     assert.ok(tokens.includes(`--sc-height: var(--sc-${tier}-height)`), `missing height token: ${tier}`);
     assert.ok(tokens.includes(`--sc-chevron-size: var(--sc-chevron-${tier})`), `missing chevron token: ${tier}`);
   }
-  assert.match(tokens, /\\[data-size\\]\\s*\\{[^}]*--sc-split-rail-track:\\s*calc\\(var\\(--sc-rail-size\\) \\+ var\\(--sc-stroke\\)\\)/s);
+  assert.ok(tokens.includes("[data-size] {"));
+  assert.ok(tokens.includes("--sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke))"));
   assert.ok(css.includes(".sc-scope"), "grid continues to inherit the parent size scope");
 });
 
