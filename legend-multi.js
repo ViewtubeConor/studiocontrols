@@ -84,7 +84,7 @@
           ${CHEVRON_RAIL}
         </button>
       </div>
-      <div class="sc-menu sc-legend-menu" id="${escapeHTML(menuId)}" role="listbox" aria-label="${escapeHTML(menuAriaLabel ?? `${label} filters`)}" aria-multiselectable="true" aria-hidden="true">
+      <div class="sc-menu sc-legend-menu" popover="manual" id="${escapeHTML(menuId)}" role="listbox" aria-label="${escapeHTML(menuAriaLabel ?? `${label} filters`)}" aria-multiselectable="true" aria-hidden="true">
         <div class="sc-legend-options" data-legend-options></div>
         <div class="sc-legend-empty" data-legend-empty hidden></div>
         ${allowClear ? `<button class="sc-control sc-button sc-legend-clear" type="button" data-legend-clear disabled>${escapeHTML(clearLabel)}</button>` : ""}
@@ -92,6 +92,7 @@
 
     const trigger = root.querySelector("[data-legend-trigger]");
     const menu = root.querySelector(".sc-legend-menu");
+    globalThis.StudioDropdownLayer?.attach(trigger, menu);
     const optionsHost = root.querySelector("[data-legend-options]");
     const empty = root.querySelector("[data-legend-empty]");
     const badge = root.querySelector("[data-legend-count]");
@@ -232,12 +233,14 @@
       root.dataset.open = "true";
       trigger.setAttribute("aria-expanded", "true");
       menu.setAttribute("aria-hidden", "false");
+      globalThis.StudioDropdownLayer?.open(menu);
     }
 
     function closeMenu(restoreFocus = false) {
       root.dataset.open = "false";
       trigger.setAttribute("aria-expanded", "false");
       menu.setAttribute("aria-hidden", "true");
+      globalThis.StudioDropdownLayer?.close(menu);
       if (restoreFocus) trigger.focus({ preventScroll: true });
     }
 
