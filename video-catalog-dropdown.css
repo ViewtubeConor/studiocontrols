@@ -237,10 +237,10 @@
 .sc-video-catalog[data-open="true"] { z-index:100; }
 .sc-stage:has(.sc-video-catalog[data-open="true"]),
 .sc-family-container:has(.sc-video-catalog[data-open="true"]),
-.sc-module:has(.sc-video-catalog[data-open="true"]),
 .sc-module-body:has(.sc-video-catalog[data-open="true"]) {
   overflow:visible;
 }
+.sc-module:has(.sc-video-catalog[data-open="true"]) { overflow:visible; }
 .sc-section:has(.sc-video-catalog[data-open="true"]) {
   position:relative;
   z-index:100;
