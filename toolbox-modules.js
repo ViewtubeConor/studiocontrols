@@ -32,7 +32,7 @@
         <span class="sc-vt-subtoolbox-title">${title}</span>
         ${disclosure(id, title, 30, open)}
       </header>
-      <div class="sc-vt-module-content" id="${id}">
+      <div class="sc-vt-module-content" id="${id}" aria-hidden="${!open}" ${open ? "" : "inert"}>
         <div class="sc-vt-subtoolbox-body">${body}</div>
       </div>
     </section>`;
