@@ -29,7 +29,7 @@
     <section class="sc-vt-subtoolbox" data-vt-demo-shell data-open="${open}" aria-label="${title}">
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
-        <span class="sc-vt-subtoolbox-title">${title}</span>
+        <h4 class="sc-vt-subtoolbox-title">${title}</h4>
         ${disclosure(id, title, 30, open)}
       </header>
       <div class="sc-vt-module-content" id="${id}" aria-hidden="${!open}" ${open ? "" : "inert"}>
@@ -72,7 +72,7 @@
       <section class="sc-vt-toolbox" data-vt-demo-shell data-open="true">
         <header class="sc-vt-toolbox-header">
           <span class="sc-vt-toolbox-rail" aria-hidden="true">${icon("layers", 34)}</span>
-          <span class="sc-vt-toolbox-title">STUDIO SYSTEMS TOOLBOX</span>
+          <h3 class="sc-vt-toolbox-title">STUDIO SYSTEMS TOOLBOX</h3>
           ${disclosure("vt-demo-main-body", "Studio Systems Toolbox", 34)}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-main-body"><div class="sc-vt-toolbox-body">${mainBody}</div></div>
@@ -93,7 +93,7 @@
       <section class="sc-vt-subtoolbox sc-vt-subtoolbox-standalone" data-vt-demo-shell data-open="true">
         <header class="sc-vt-subtoolbox-header">
           <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon("sliders", 28)}</span>
-          <span class="sc-vt-subtoolbox-title">SUB-TOOLBOX MODULE</span>
+          <h4 class="sc-vt-subtoolbox-title">SUB-TOOLBOX MODULE</h4>
           ${disclosure("vt-demo-sub-body", "SubToolbox Module", 30)}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-sub-body">
