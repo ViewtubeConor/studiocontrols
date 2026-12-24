@@ -33,19 +33,37 @@ Title and icon contracts remain at their level-owned desktop sizes; the header l
 
 ## Global size-tier mapping
 
-Both reference compositions use **Supreme** as their source base tier. This is intentional: the largest structural header (80px) is above the Studio Controls Supreme primitive height (60px), so Supreme is the closest available base. The SubToolbox remains T1 geometry inside the same family and does not become a separate global composition tier.
+The five selectable global tiers remain Supreme (60), Standard (44), Compact (28), Mini (20) and Micro (12). Macro and Titanic are **structural composition baselines only** for these source-scale Toolbox shells; they are not options in the global picker and do not change the canonical five-tier control contract.
 
-The global selector scales every geometry value from the same composition ratio:
+| Composition | Desktop base | Mobile base | Source reason |
+|---|---|---|---|
+| Main Toolbox (T0) | Titanic (92px) | Macro (76px) | Largest outer shell; the 80px source header is closest to the Titanic structural baseline on desktop and the Macro baseline on mobile |
+| SubToolbox (T1) | Macro (76px) | Supreme (60px) | Nested shell; its 56px source header maps to Macro on desktop and Supreme on mobile |
 
-`composition scale = selected tier height / 60px`
+The global selector scales every geometry value from the responsive composition baseline:
 
-That ratio applies to header height, border/stroke, radius, shadow, title and text stroke, icon and disclosure-glyph dimensions, square icon rails, padding, gaps and interior control anatomy. It is not a width-only adjustment. The main and nested SubToolbox shells share the same scale when nested; the standalone SubToolbox specimen has its own Supreme-based composition scope.
+`composition scale = selected global tier height / active composition baseline height`
 
-The specimens are deliberately not marked fixed-size. They remain responsive to Supreme, Standard, Compact, Mini and Micro.
+Macro and Titanic baseline heights are 76px and 92px. The ratio applies to header and interior heights, border/stroke, radius, shadow, title and text stroke, icon and disclosure-glyph dimensions, square icon rails, padding, gaps and interior controls. The baseline changes at the 767px responsive breakpoint; the global selected tier does not.
+
+The specimens are not fixed-size. They remain responsive to Supreme, Standard, Compact, Mini and Micro, and the selector changes their complete geometry rather than width alone.
+
+## Composition hierarchy and interior tiers
+
+- **Level 0:** the main Toolbox shell and its two-column SubToolbox collection.
+- **Level 1:** SubToolbox shells. Desktop rows use two equal columns; each row stretches to equal height so corresponding headers and body boundaries align.
+- **Level 2:** framed interior modules, field frames and native select/dropdown controls. Their geometry is reduced relative to the outer shell using a shared level scale.
+- **Level 3:** action buttons and dense utility controls, with a smaller height, stroke, radius, typography and icon scale than Level 2.
+
+The examples cover generation, asset handoff, review/analytics and publishing. Every row uses the active primary/secondary pair. Main and SubToolbox headers use primary/secondary face ordering; level-two frames and action buttons continue that pattern. All strokes derive from the active Studio palette pair. The four-direction disclosure glyph remains on the right rail.
+
+## Header divider invariant
+
+The header's bottom border is the horizontal divider. It is part of the header's fixed box and stays at the same coordinate in expanded and collapsed states. Collapse animates only the body row below it. The border is never hidden, translated, removed, or replaced by a body border, so the collapsed header edge and expanded header/body divider remain exactly aligned.
 
 ## Composition classification
 
-The Toolbox composition is classified by its largest structural primitive (T0). The SubToolbox composition is classified by its largest structural primitive (T1). Both therefore use the Supreme base for ratio-preserving global adjustment.
+The Toolbox and SubToolbox are separate composition scopes because they have different structural base tiers at each breakpoint. Their internal Level 1/2/3 geometry scales from the parent composition ratio; it does not introduce new global picker options.
 
 ## Scope boundary
 
