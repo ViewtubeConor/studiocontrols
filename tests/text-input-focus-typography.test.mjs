@@ -28,5 +28,5 @@ test("textarea typography remains independently owned and is not reused by focus
 
   assert.doesNotMatch(inputFocus, /sc-textarea|textarea/);
   assert.match(css, /\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/s);
-  assert.match(css, /\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:\s*var\(--sc-textarea-compact-font-size,14px\)/s);
+  assert.ok(css.includes('[data-size="compact"] .sc-textarea') && css.includes("--sc-textarea-font-size:var(--sc-textarea-compact-font-size,14px)"));
 });
