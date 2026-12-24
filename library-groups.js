@@ -19,7 +19,15 @@
       specimens: [
         '[data-primitive="StudioTextInput"]',
         '[data-primitive="StudioTextArea"]',
-        '[data-primitive="StudioTextBox"]',
+        '[data-primitive="StudioTextBox"]'
+      ]
+    },
+    {
+      id: "elements",
+      title: "Elements",
+      icon: "shapes",
+      // Reusable labels, helper text, tooltips and indicators belong here.
+      specimens: [
         '[data-primitive="StudioFieldLabel"]'
       ]
     },
@@ -85,6 +93,7 @@
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive-family="publish-bar"]',
+        '[data-primitive-family="vault-asset-list-filmstrip"]',
         "#component-grid"
       ]
     }
@@ -115,7 +124,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the existing seven groups. A
+  // Classify newly added direct sections into the existing eight groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
@@ -124,12 +133,13 @@
       section.className
     ].filter(Boolean).join(" ").toLowerCase();
     if (/button/.test(identity)) return 0;
-    if (/text-input|textarea|text-area|text-box|field-label/.test(identity)) return 1;
-    if (/dropdown|catalog/.test(identity)) return 4;
-    if (/tag|badge/.test(identity)) return 5;
-    if (/upload|publish|composition/.test(identity)) return 6;
-    if (/binary|word|toggle|number|slider|rect-switch|segmented|control/.test(identity)) return 3;
-    return 2;
+    if (/text-input|textarea|text-area|text-box/.test(identity)) return 1;
+    if (/field-label|helper-text|tooltip|indicator|element/.test(identity)) return 2;
+    if (/dropdown|catalog/.test(identity)) return 5;
+    if (/tag|badge/.test(identity)) return 6;
+    if (/upload|publish|composition|vault/.test(identity)) return 7;
+    if (/binary|word|toggle|number|slider|rect-switch|segmented|control/.test(identity)) return 4;
+    return 3;
   }
 
   const unassigned = originalSections.filter((section) => !claimed.has(section));

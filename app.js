@@ -24,6 +24,15 @@ const ICONS = {
   check: '<path d="m5 12 4 4L19 6"/>',
   "thumbs-up": '<path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"/><path d="M7 10 12 2a3 3 0 0 1 3 3l-1 5h5a3 3 0 0 1 3 3l-2 7a3 3 0 0 1-3 2H7"/>',
 
+  "image": '<rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  "video": '<rect x="3" y="5" width="13" height="14" rx="1"/><path d="m16 10 5-3v10l-5-3"/>',
+  "file-text": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  "music": '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  "file": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  "folder": '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+  "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+  "shapes": '<circle cx="8" cy="8" r="3"/><rect x="13" y="4" width="7" height="7" rx="1"/><path d="m5 20 4-7 4 7H5Z"/>',
   settings: '<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/>'
 };
 const icon = (kind) => {
@@ -32,6 +41,8 @@ const icon = (kind) => {
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail sc-split-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
 const innerRail = (kind, side) => rail(kind, side).replace('class="sc-rail sc-split-rail"', 'class="sc-inner-section-rail sc-rail sc-split-rail"');
+
+globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const StudioSplitButton = (split) => {
@@ -342,7 +353,7 @@ const StudioContainer = () => `
 const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
-  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""></div>',
+  '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video muted loop playsinline preload="metadata"></video></div>',
   '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
@@ -507,8 +518,6 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const videoMenu = catalog.querySelector(".sc-video-menu");
     globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     catalog.dataset.open = String(open);
-    const videoMenu = catalog.querySelector(".sc-video-menu");
-    globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     videoTrigger.setAttribute("aria-expanded", String(open));
     if (open) globalThis.StudioDropdownLayer?.open(videoMenu);
     else globalThis.StudioDropdownLayer?.close(videoMenu);
@@ -637,7 +646,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     closeDropdown(dropdown, true);
   }
 });
-document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
   const dropdown = event.target.closest(".sc-dropdown");
   if (!dropdown) return;
   const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
@@ -681,30 +690,60 @@ const uploadFrameCleanups = new WeakMap();
 const showUploadFiles = (frame, files) => {
   const prior = uploadFrameCleanups.get(frame);
   if (prior) prior();
-  const images = files.filter((file) => file.type.startsWith("image/"));
-  const urls = images.map((file) => URL.createObjectURL(file));
+
+  const media = files.map((file) => {
+    const kind = file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : null;
+    return { file, kind, url: kind ? URL.createObjectURL(file) : null };
+  });
+  const previewable = media.filter((item) => item.kind);
+  const slides = previewable.length ? previewable : media;
   const preview = frame.querySelector("[data-upload-preview]");
+  const video = frame.querySelector("[data-upload-video]");
   const label = frame.querySelector("[data-upload-filename]");
   const glyph = frame.querySelector(".sc-upload-disc > svg");
+
+  const clearMedia = () => {
+    preview.removeAttribute("src");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  };
   let active = 0;
   const paint = () => {
-    const file = files[active % files.length];
-    label.textContent = file.name;
-    if (urls.length) {
-      const imageIndex = active % urls.length;
-      preview.src = urls[imageIndex];
+    if (!slides.length) {
+      label.textContent = "UNSUPPORTED FILE";
+      clearMedia();
+      frame.dataset.mode = "empty";
+      if (glyph) glyph.hidden = false;
+      return;
+    }
+    const slide = slides[active % slides.length];
+    label.textContent = slide.file.name;
+    clearMedia();
+    if (slide.url && slide.kind === "image") {
+      preview.src = slide.url;
       frame.dataset.mode = "image";
+    } else if (slide.url && slide.kind === "video") {
+      video.src = slide.url;
+      frame.dataset.mode = "video";
+      video.play().catch(() => {});
     } else {
-      preview.removeAttribute("src");
       frame.dataset.mode = "empty";
     }
-    if (glyph) glyph.hidden = urls.length > 0;
+    if (glyph) glyph.hidden = Boolean(slide.url);
   };
   paint();
-  const timer = files.length > 1 ? window.setInterval(() => { active = (active + 1) % files.length; paint(); }, 3000) : null;
+  const timer = slides.length > 1 ? window.setInterval(() => {
+    active = (active + 1) % slides.length;
+    paint();
+  }, 3000) : null;
+
   uploadFrameCleanups.set(frame, () => {
     if (timer) window.clearInterval(timer);
-    urls.forEach((url) => URL.revokeObjectURL(url));
+    clearMedia();
+    media.forEach((item) => {
+      if (item.url) URL.revokeObjectURL(item.url);
+    });
   });
 };
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
@@ -724,7 +763,7 @@ document.querySelector("#direct-primitives").addEventListener("keydown", (event)
     frame.querySelector("[data-upload-input]")?.click();
   }
 });
-document.querySelector("#direct-primitives").addEventListener("dragover", (event) => {
+document.addEventListener("dragover", (event) => {
   const frame = event.target.closest(".sc-upload-frame");
   if (frame) { event.preventDefault(); frame.dataset.dragging = "true"; }
 });

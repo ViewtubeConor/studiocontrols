@@ -4,11 +4,12 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("mainline primitive inventory is fully represented in the seven library groups", async () => {
+test("mainline primitive inventory is fully represented in the eight library groups", async () => {
   const registry = await read("library-groups.js");
   const expectedSelectors = [
     '[data-primitive="StudioSplitButton"]',
     '[data-primitive="StudioSquareIconButton"]',
+    '[data-primitive="StudioButton"]',
     '[data-primitive="StudioTextInput"]',
     '[data-primitive="StudioTextArea"]',
     '[data-primitive="StudioTextBox"]',
@@ -35,13 +36,14 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive="StudioCloseableBadge"]',
     '[data-primitive="StudioTagEditor"]',
     '[data-primitive="StudioUploadFrame"]',
+    '[data-primitive-family="vault-asset-list-filmstrip"]',
     '[data-primitive-family="ai-tanks"]',
     '[data-primitive-family="ai-settings"]',
     '[data-primitive-family="ai-admin"]',
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 32, "the current direct-section inventory contains 32 assigned selectors");
+  assert.equal(expectedSelectors.length, 34, "the current direct-section inventory contains 34 assigned selectors");
   const groupStart = registry.indexOf("const GROUPS = [");
   const groupEnd = registry.indexOf("\n  ];", groupStart);
   const inventory = registry.slice(groupStart, groupEnd);
@@ -56,7 +58,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
   );
 });
 
-test("seven-group integration loads after every mainline specimen factory", async () => {
+test("eight-group integration loads after every mainline specimen factory", async () => {
   const html = await read("index.html");
   const styles = html.indexOf('<link rel="stylesheet" href="./library-groups.css">');
   const lastFactory = html.indexOf('<script defer src="./component-grid.js"></script>');
@@ -71,10 +73,10 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all seven groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all eight groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
-  assert.equal((source.match(/id: "(buttons|text-fields|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 7);
+  assert.equal((source.match(/id: "(buttons|text-fields|elements|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 8);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
   assert.match(source, /section\.dataset\.fixedSize = "supreme"/);
   assert.match(source, /subgroup\.dataset\.fixedSize = "standard"/);
@@ -111,4 +113,15 @@ test("composed dropdown and button factories remain mounted through their real o
   assert.match(button, /data-vt-studio-button="true"/);
   assert.match(html, /studio-button\.js/);
   assert.match(publishBar, /primitiveFamily = "publish-bar"/);
+});
+
+
+test("Elements is a dedicated intermodule for reusable labels and interface details", async () => {
+  const source = await read("library-groups.js");
+  const elements = source.slice(source.indexOf('id: "elements"'), source.indexOf('id: "modules"'));
+  const textFields = source.slice(source.indexOf('id: "text-fields"'), source.indexOf('id: "elements"'));
+  assert.match(elements, /title: "Elements"/);
+  assert.match(elements, /StudioFieldLabel/);
+  assert.doesNotMatch(textFields, /StudioFieldLabel/);
+  assert.match(source, /helper-text|tooltip|indicator|element/);
 });
