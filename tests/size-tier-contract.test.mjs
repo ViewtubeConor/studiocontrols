@@ -82,3 +82,22 @@ test("retired experimental tiers are absent from all active tier systems", async
     assert.doesNotMatch(source, /titanic|macro|medium/);
   }
 });
+
+test("textarea remains outside the one-line height lattice but scales its own full writing-surface contract", async () => {
+  const tokens = await read("../tokens.css");
+  const css = await read("../studio-controls.css");
+  for (const [tier, font, stroke] of [
+    ["supreme", "25px", ".68px"],
+    ["standard", "18px", ".5px"],
+    ["compact", "14px", ".35px"],
+    ["mini", "17.5px", ".4px"],
+    ["micro", "10px", ".4px"],
+  ]) {
+    assert.ok(tokens.includes("--sc-textarea-" + tier + "-font-size: " + font));
+    assert.ok(tokens.includes("--sc-textarea-" + tier + "-text-stroke: " + stroke));
+    assert.ok(css.includes('[data-size="' + tier + '"] .sc-textarea'));
+  }
+  assert.match(tokens, /--sc-textarea-min-height: 92px/);
+  assert.match(tokens, /--sc-textarea-line-height: \.85/);
+  assert.match(css, /padding:calc\(var\(--sc-textarea-font-size\)\*\.666667\) calc\(var\(--sc-textarea-font-size\)\*\.555556\)/);
+});
