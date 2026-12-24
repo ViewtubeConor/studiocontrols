@@ -404,9 +404,39 @@ function applyTextFormat(format) {
     node.replaceChildren(title, detail);
   });
 }
+const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
+const SIZE_METRICS = Object.freeze({ supreme:{height:60}, standard:{height:44}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+function resolveCompositionBase(scope) {
+  const existing = scope.dataset.sizeTierBase;
+  if (SIZE_TIERS.includes(existing)) return existing;
+  const policy = scope.dataset.sizeTierPolicy === "dominant" ? "dominant" : "largest";
+  const counts = new Map(SIZE_TIERS.map((size) => [size, 0]));
+  scope.querySelectorAll("[data-size]").forEach((node) => {
+    if (node.dataset.fixedSize || node.hasAttribute("data-size-tier-scope")) return;
+    const size = node.dataset.size;
+    if (counts.has(size)) counts.set(size, counts.get(size) + 1);
+  });
+  const populated = [...counts].filter(([, count]) => count > 0);
+  if (!populated.length) return SIZE_TIERS.includes(scope.dataset.size) ? scope.dataset.size : "standard";
+  if (policy === "dominant") {
+    populated.sort((a,b) => b[1] - a[1] || SIZE_TIERS.indexOf(a[0]) - SIZE_TIERS.indexOf(b[0]));
+    return populated[0][0];
+  }
+  return populated.map(([size]) => size).sort((a,b) => SIZE_TIERS.indexOf(a) - SIZE_TIERS.indexOf(b))[0];
+}
 function applyTier(tier) {
-  document.documentElement.dataset.size = tier;
-  document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = node.dataset.fixedSize || tier; });
+  const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
+  document.documentElement.dataset.size = selected;
+  document.querySelectorAll("[data-size-tier-scope]").forEach((scope) => {
+    const base = resolveCompositionBase(scope);
+    scope.dataset.sizeTierBase = base;
+    scope.dataset.size = selected;
+    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[selected].height / SIZE_METRICS[base].height).toFixed(6));
+  });
+  document.querySelectorAll("[data-size]").forEach((node) => {
+    if (node.hasAttribute("data-size-tier-scope")) return;
+    node.dataset.size = node.dataset.fixedSize || selected;
+  });
 }
 function randomizePalette() {
   const pairA = document.querySelector("#pair-a");
@@ -435,7 +465,7 @@ function render() {
     const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
+    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
@@ -463,6 +493,7 @@ document.querySelector("#header-tone").addEventListener("change", (event) => app
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
+document.addEventListener("DOMContentLoaded", () => applyTier(document.querySelector("#size-tier").value), { once:true });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const studioButton = event.target.closest("[data-vt-studio-button]");
