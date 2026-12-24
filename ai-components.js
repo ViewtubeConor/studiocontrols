@@ -5,7 +5,7 @@ var PAL=["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","
 var PN=["Rose","Coral","Orange","Yellow","Lime","Green","Teal","Cyan","Royal","Purple","Magenta","Pink"];
 var CAT=[["Video","V",310],["Image & Audio","I",220],["Projects","P",180],["Metadata","M",90],["Chat","C",260],["Strategy","S",140],["Analytics","A",110],["Research","R",80],["Audience","U",60],["Planning","L",40],["Assistance","H",30],["Other","O",20]];
 var STATES={ready:"Ready",low:"Low balance",loading:"Loading",empty:"Empty (real zero)",partial:"Partial",stale:"Stale",error:"Error",unauthorized:"Unauthorized"};
-var TIERS=["supreme","standard","compact","mini","micro"];
+var TIERS=["titanic","macro","supreme","standard","medium","compact","mini","micro"];
 var st={state:"ready"};
 var fmt=function(n){return n.toLocaleString("en-US")};
 function M(){var s=st.state,cap=2780,avail=1240,res=15;
