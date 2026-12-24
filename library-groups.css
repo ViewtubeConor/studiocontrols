@@ -1,4 +1,5 @@
 .sc-page {
+  padding:0;
   width:100%;
   min-width:0;
   max-width:none;
@@ -46,7 +47,7 @@
   width:100%;
   max-width:none;
   min-width:0;
-  margin:0 0 24px;
+  margin:0;
   border:0;
   border-radius:0;
   background:transparent;
@@ -182,7 +183,7 @@
   min-width:0;
   min-height:0;
   margin:0;
-  overflow:hidden;
+  overflow:visible;
   border:0;
   transition:grid-template-rows var(--sc-disclosure-duration,220ms) ease;
 }
@@ -202,7 +203,7 @@
   min-width:0;
   min-height:0;
   margin:0;
-  padding:12px;
+  padding:0;
   border:var(--sc-standard-stroke) solid #000;
   border-top:0;
   background:#fff;
@@ -216,6 +217,7 @@
 }
 .sc-library-subgroup-description {
   margin:0 0 10px;
+  padding:12px 12px 0;
   color:#555;
   font-size:11px;
   font-weight:900;
@@ -240,8 +242,9 @@
 .sc-library-subgroup > .sc-inner-section-head { cursor:pointer; list-style:none; user-select:none; }
 
 @media(max-width:700px) {
-  .sc-page { padding:12px; }
-  .vt-studio-inter-module { margin-bottom:18px; }
+  .sc-head { padding:18px 12px; }
+  .sc-library-group-nav { padding-inline:12px; }
+  .sc-foot { padding-inline:12px; }
   .vt-studio-inter-module__title { padding-inline:8px; }
   .sc-library-intermodule-number { margin-right:8px; font-size:14px; }
   .sc-library-subgroup-body { padding:9px; }
