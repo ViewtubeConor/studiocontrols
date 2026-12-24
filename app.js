@@ -507,6 +507,8 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const videoMenu = catalog.querySelector(".sc-video-menu");
     globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     catalog.dataset.open = String(open);
+    const videoMenu = catalog.querySelector(".sc-video-menu");
+    globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     videoTrigger.setAttribute("aria-expanded", String(open));
     if (open) globalThis.StudioDropdownLayer?.open(videoMenu);
     else globalThis.StudioDropdownLayer?.close(videoMenu);
@@ -778,7 +780,7 @@ document.addEventListener("pointerdown", (event) => {
     if (!catalog.contains(event.target)) {
       catalog.dataset.open = "false";
       catalog.querySelector("[data-video-trigger]")?.setAttribute("aria-expanded","false");
-      catalog.querySelector(".sc-video-menu").hidden = true;
+      globalThis.StudioDropdownLayer?.close(catalog.querySelector(".sc-video-menu"));
     }
   });
 });
