@@ -1126,7 +1126,16 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   -webkit-text-stroke-width:var(--sc-text-stroke)!important;
 }
 
-/* Textarea typography is owned by its own tokenized writing-surface family. Focus changes color/outline only. */
+/* Textarea focus retains its smaller, dedicated writing-surface scale. */
+:root[data-focus-mode] .sc-textarea:focus,
+:root[data-focus-mode] .sc-textarea:focus-visible {
+  font-size:var(--sc-textarea-font-size)!important;
+  font-weight:var(--sc-weight)!important;
+  line-height:var(--sc-textarea-line-height,.85)!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+  -webkit-text-stroke:var(--sc-textarea-text-stroke) var(--sc-primary)!important;
+}
 
 /* Focus mode never decorates a collapsing module or its disclosure header. */
 :root[data-focus-mode] .sc-collapsing > .sc-module-head:focus,
