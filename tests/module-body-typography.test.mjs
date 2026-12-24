@@ -8,8 +8,8 @@ test("module body typography is sourced once and reused by every non-panel modul
   const shared = await read("../module-body-typography.css");
   const app = await read("../app.js");
   assert.ok(html.includes('href="./module-body-typography.css"'));
-  assert.match(shared, /\.sc-module-body-title[\s\S]*font-size:13px/);
-  assert.match(shared, /\.sc-module-body-subtitle[\s\S]*font-size:15px/);
+  assert.match(shared, /\.sc-module-body-title[\s\S]*font-size:max(9px,calc(var(--sc-font-size)*.342105))/);
+  assert.match(shared, /\.sc-module-body-subtitle[\s\S]*font-size:max(10px,calc(var(--sc-font-size)*.394737))/);
   assert.match(app, /class="sc-module-body-title"/);
   assert.match(app, /class="sc-module-body-subtitle"/);
   assert.match(app, /class="sc-ms-panel-inner"[\s\S]*class="sc-module-body-content"/);
