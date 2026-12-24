@@ -394,6 +394,7 @@
 .sc-vt-toolbox-grid > .sc-vt-subtoolbox {
   height:100%;
   min-height:0;
+  padding-block:0;
 }
 .sc-vt-subtoolbox-body {
   height:100%;
