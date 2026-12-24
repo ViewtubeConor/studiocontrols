@@ -37,11 +37,8 @@
       <div class="sc-controls">
         <label class="sc-tier" for="size-tier">GLOBAL SIZE
           <select id="size-tier">
-            <option value="titanic">TITANIC · 92</option>
-            <option value="macro">MACRO · 76</option>
             <option value="supreme">SUPREME · 60</option>
             <option value="standard" selected>STANDARD · 44</option>
-            <option value="medium">MEDIUM · 36</option>
             <option value="compact">COMPACT · 28</option>
             <option value="mini">MINI · 20</option>
             <option value="micro">MICRO · 12</option>
@@ -71,7 +68,7 @@
       </div>
     </header>
     <div id="direct-primitives" aria-label="Direct primitive specimens"></div>
-    <section id="component-grid" class="sc-section" aria-label="Studio component grid"></section>
+    <section id="component-grid" class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="composition" data-size-tier-policy="dominant" aria-label="Studio component grid"></section>
     <footer class="sc-foot">INDEPENDENT IMPLEMENTATION · VIEWTUBE SOURCE CONTRACT · DIRECT PRIMITIVES + CONTROL FAMILIES</footer>
   </main>
   <script defer src="./dropdown-layer.js"></script>
