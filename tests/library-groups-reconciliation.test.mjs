@@ -42,9 +42,10 @@ test("mainline primitive inventory is fully represented in the seven library gro
   ];
 
   assert.equal(expectedSelectors.length, 32, "the current library inventory contains 36 assigned specimens");
+  const inventory = registry.match(/const GROUPS = \\[([\\s\\S]*?)\\n  \\];/)?.[1] || "";
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
-    count: registry.split(selector).length - 1
+    count: inventory.split(selector).length - 1
   }));
   assert.deepEqual(
     selectorCounts.filter(({ count }) => count !== 1),
@@ -91,7 +92,7 @@ test("composed dropdown and button factories remain mounted through their real o
   const html = await read("index.html");
   const app = await read("app.js");
   const playlist = await read("playlist-dropdown.js");
-  const wordToggle = await read("word-toggles.js");
+  const wordToggle = await read("word-toggle-controls.js");
   const button = await read("studio-button.js");
   const publishBar = await read("publish-bar.js");
 
