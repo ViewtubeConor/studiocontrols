@@ -231,16 +231,33 @@
     root.dataset.ratio = state.ratio;
     sync();
   };
+  let glideFrame = 0;
+  let glideTarget = 0;
   const glide = direction => {
     const first = strip.firstElementChild;
     if (!first) return;
-    const distance = first.getBoundingClientRect().width + 3;
-    const target = Math.max(0, Math.min(strip.scrollWidth - strip.clientWidth, strip.scrollLeft + direction * distance));
+    const distance = first.getBoundingClientRect().width;
+    const max = Math.max(0, strip.scrollWidth - strip.clientWidth);
+    const from = strip.scrollLeft;
+    const target = Math.max(0, Math.min(max, (glideFrame ? glideTarget : from) + direction * distance));
+    glideTarget = target;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      strip.scrollTo({ left:target, behavior:"auto" });
+      if (glideFrame) cancelAnimationFrame(glideFrame);
+      glideFrame = 0;
+      strip.scrollLeft = target;
       return;
     }
-    strip.scrollTo({ left:target, behavior:"smooth" });
+    if (glideFrame) cancelAnimationFrame(glideFrame);
+    const start = strip.scrollLeft;
+    const startedAt = performance.now();
+    const tick = now => {
+      const progress = Math.max(0, Math.min(1, (now - startedAt) / 420));
+      const eased = progress < .5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      strip.scrollLeft = start + (target - start) * eased;
+      if (progress < 1) glideFrame = requestAnimationFrame(tick);
+      else { strip.scrollLeft = target; glideFrame = 0; }
+    };
+    glideFrame = requestAnimationFrame(tick);
   };
 
   root.addEventListener("click", event => {
