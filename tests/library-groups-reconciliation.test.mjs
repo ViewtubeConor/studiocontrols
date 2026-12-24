@@ -30,6 +30,7 @@ test("mainline primitive inventory is fully represented in the eight library gro
     '[data-primitive-family="number-controls"]',
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
+    '[data-primitive-family="slider-input"],
     '[data-primitive="StudioDropdown"]',
     '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
@@ -43,7 +44,7 @@ test("mainline primitive inventory is fully represented in the eight library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 34, "the current direct-section inventory contains 34 assigned selectors");
+  assert.equal(expectedSelectors.length, 35, "the current direct-section inventory contains 35 assigned selectors");
   const groupStart = registry.indexOf("const GROUPS = [");
   const groupEnd = registry.indexOf("\n  ];", groupStart);
   const inventory = registry.slice(groupStart, groupEnd);
@@ -65,6 +66,7 @@ test("eight-group integration loads after every mainline specimen factory", asyn
   const registry = html.indexOf('<script defer src="./library-groups.js"></script>');
   assert.ok(styles > html.indexOf('<link rel="stylesheet" href="./ai-components.css">'));
   assert.ok(registry > lastFactory);
+  assert.match(await read("library-groups.js"), /document\.readyState === "loading"\) document\.addEventListener\("DOMContentLoaded", mountLibraryGroups/);
 });
 
 test("the full-width page override is active CSS rather than commented-out text", async () => {
