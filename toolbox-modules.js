@@ -31,7 +31,7 @@
       <div class="sc-vt-level-2-body">
         <div class="sc-vt-field"><span>ACTIVE VALUE</span><strong>${value}</strong></div>
         <label class="sc-vt-select-frame"><span>MODE</span><select aria-label="${title} mode"><option>${option}</option><option>STANDARD</option><option>ADVANCED</option></select></label>
-        <div class="sc-vt-level-2-actions">
+        <div class="sc-vt-level-2-actions" data-vt-demo-level="3">
           <button class="sc-vt-action" type="button">OPEN</button>
           <button class="sc-vt-action is-secondary" type="button">CONFIGURE</button>
         </div>
