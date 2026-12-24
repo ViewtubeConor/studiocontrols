@@ -411,8 +411,8 @@ function resolveCompositionBase(scope) {
   if (SIZE_TIERS.includes(existing)) return existing;
   const policy = scope.dataset.sizeTierPolicy === "dominant" ? "dominant" : "largest";
   const counts = new Map(SIZE_TIERS.map((size) => [size, 0]));
-  scope.querySelectorAll("[data-size]").forEach((node) => {
-    if (node.dataset.fixedSize || node.hasAttribute("data-size-tier-scope")) return;
+  scope.querySelectorAll("[data-size]:not([data-size-tier-scope])").forEach((node) => {
+    if (node.closest("[data-size-tier-scope]") !== scope || node.dataset.fixedSize) return;
     const size = node.dataset.size;
     if (counts.has(size)) counts.set(size, counts.get(size) + 1);
   });
@@ -426,10 +426,21 @@ function resolveCompositionBase(scope) {
 }
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
+  const scopes = [...document.querySelectorAll("[data-size-tier-scope]")];
+  // Snapshot every scope's original tier before mutating its parent or siblings.
+  scopes.forEach((scope) => {
+    if (!SIZE_TIERS.includes(scope.dataset.sizeTierBase)) {
+      scope.dataset.sizeTierBase = resolveCompositionBase(scope);
+    }
+  });
   document.documentElement.dataset.size = selected;
-  document.querySelectorAll("[data-size-tier-scope]").forEach((scope) => {
-    const base = resolveCompositionBase(scope);
-    scope.dataset.sizeTierBase = base;
+  scopes.forEach((scope) => {
+    if (scope.dataset.fixedSize) {
+      scope.dataset.size = scope.dataset.fixedSize;
+      scope.style.setProperty("--sc-composition-scale", "1");
+      return;
+    }
+    const base = scope.dataset.sizeTierBase;
     scope.dataset.size = selected;
     scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[selected].height / SIZE_METRICS[base].height).toFixed(6));
   });
