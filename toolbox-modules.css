@@ -105,7 +105,7 @@
   cursor:pointer;
 }
 .sc-vt-module-toggle:focus-visible {
-  outline:calc(var(--sc-focus) * var(--vt-ref-scale)) solid var(--sc-secondary);
+  outline:calc(1.95px * var(--vt-ref-scale)) solid var(--sc-secondary);
   outline-offset:calc(-1 * var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale));
   z-index:2;
 }
