@@ -65,7 +65,7 @@ test("hours and minutes are adjacent two-column sections with two-column option 
   assert.match(js, /pb-time-group pb-hours/);
   assert.match(js, /pb-time-group pb-minutes/);
   assert.match(css, /\.pb-time\s*\{[^}]*grid-template-columns:\s*repeat\(2,max-content\)/s);
-  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,max-content\)/s);
   assert.doesNotMatch(css + js, /pb-g3|pb-scroll/);
 });
 
@@ -83,7 +83,7 @@ test("publisher menu omits the redundant date status row and labels its action S
 
 test("publisher sections size naturally without fixed date/time or footer ratios", () => {
   assert.match(css, /\.pb-sides\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
-  assert.match(css, /\.pb-foot\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
+  assert.match(css, /\.pb-foot\s*\{[^}]*display:\s*flex/);
   assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(0,2fr\) minmax\(0,1fr\)/);
 });
 
