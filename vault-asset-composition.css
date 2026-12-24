@@ -272,11 +272,20 @@
   margin:0;
   padding:0;
   overflow:hidden;
-  border:0;
+  border:var(--sc-supreme-stroke) solid #000;
   border-radius:0;
-  background:var(--sc-secondary);
+  background:var(--sc-primary);
   color:#000;
 }
+.vault-assets__type-cell .sc-rail,
+.vault-assets__filmstrip-type .sc-rail {
+  width:calc(var(--sc-supreme-height) - var(--sc-supreme-stroke)*2);
+  min-width:calc(var(--sc-supreme-height) - var(--sc-supreme-stroke)*2);
+  height:calc(var(--sc-supreme-height) - var(--sc-supreme-stroke)*2);
+  border-right:0;
+}
+.vault-assets__type-cell-wrap { border-left:0; }
+.vault-assets__tags-cell { border-left:0; }
 .vault-assets__type-cell .sc-icon,
 .vault-assets__filmstrip-type .sc-icon {
   display:block;
@@ -435,7 +444,7 @@
   scrollbar-width:thin;
 }
 .vault-assets__frame {
-  --vault-frame-width:176px;
+  --vault-frame-width:180px;
   display:flex;
   flex:0 0 var(--vault-frame-width);
   flex-direction:column;
@@ -482,7 +491,7 @@
 .vault-assets__filmstrip-title:focus-visible { outline:0; }
 .vault-assets__frame .vault-assets__preview {
   width:100%;
-  height:176px;
+  height:180px;
   flex:none;
   border:0;
   border-bottom:var(--sc-supreme-stroke) solid #000;
@@ -490,7 +499,7 @@
 .vault-assets[data-ratio="16:9"] .vault-assets__frame .vault-assets__preview { height:144px; }
 .vault-assets__frame-controls {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(3,var(--sc-supreme-height));
   flex:none;
   width:100%;
   height:var(--sc-supreme-height);
@@ -503,7 +512,6 @@
   height:var(--sc-supreme-height);
   overflow:hidden;
   border:0;
-  border-left:var(--sc-supreme-stroke) solid #000;
 }
 .vault-assets__frame-controls > *:first-child { border-left:0; }
 .vault-assets__frame-select .sc-binary-control { justify-self:stretch; }
@@ -528,7 +536,7 @@
   max-width:none;
   padding:0 2px;
   border-radius:0;
-  font-size:12px;
+  font-size:16px;
 }
 .vault-assets__frame.is-selected .vault-assets__filmstrip-title { background:var(--sc-secondary); }
 .vault-assets__frame.is-pinned .vault-assets__filmstrip-title { box-shadow:inset 0 -4px 0 #000; }
