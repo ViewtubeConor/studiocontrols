@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const root = document.documentElement;
-  const tiers = ["titanic","macro","supreme","standard","medium","compact","mini","micro"];
+  const tiers = ["supreme","standard","compact","mini","micro"];
   const classForSize = value => tiers.includes(value) ? value : "standard";
   const readSize = () => classForSize(document.querySelector("#size-tier")?.value || root.dataset.size || "standard");
   const clamp = n => Math.max(0, Math.min(1, n));
