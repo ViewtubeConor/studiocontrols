@@ -49,7 +49,7 @@ test("close button follows the Library X2 ratios and colors", () => {
   assert.match(css, /border-radius:\s*50%/);
   assert.match(css, /background:\s*var\(--sc-secondary\);\s*color:\s*var\(--sc-primary\)/);
   assert.match(css, /width:\s*60%;\s*height:\s*60%/);
-  assert.match(css, /stroke-width:\s*2\.5/);
+  assert.match(css, /stroke-width:\s*var\(--sc-icon-stroke\)/);
 });
 
 test("click swaps colors three times at 180ms, then fades for 1s and removes", () => {
