@@ -130,7 +130,8 @@
     toggle.setAttribute("aria-expanded", String(next));
     toggle.setAttribute("aria-label", (next ? "Collapse " : "Expand ") + toggle.getAttribute("aria-label").replace(/^(Collapse|Expand) /, ""));
     shell.dataset.open = String(next);
-    panel?.setAttribute("aria-hidden", String(!next));\n    panel?.toggleAttribute("inert", !next);
+    panel?.setAttribute("aria-hidden", String(!next));
+    panel?.toggleAttribute("inert", !next);
   });
 
 
