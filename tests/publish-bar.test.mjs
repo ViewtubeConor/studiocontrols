@@ -125,3 +125,13 @@ test("calendar day cells use half spacing and larger tier-scaled numerals withou
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
 });
+
+
+test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three-column row", () => {
+  assert.match(js, /\[\[\"TODAY\", today\], \[\"TOMORROW\", addDays\(today, 1\)\], \[\"NEXT DAY\", addDays\(today, 2\)\]\]/);
+  assert.doesNotMatch(js, /\+1 WEEK|\[\"SATURDAY\"/);
+  assert.match(css, /\.pb-quick\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb \.sc-option\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.2\)/s);
+  assert.match(css, /\.pb-q-label\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.36\)/s);
+  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.72\)/s);
+});
