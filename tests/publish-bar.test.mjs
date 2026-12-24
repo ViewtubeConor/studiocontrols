@@ -77,6 +77,7 @@ test("hour and minute labels are centered above their own grids", () => {
 
 test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
   assert.match(js, /data-go>SCHEDULE NOW<\/button>/);
+  assert.match(js, /q\("\[data-go\]"\)\.textContent = "SCHEDULE NOW"/);
   assert.match(js, /pb-foot span.*THAT TIME HAS PASSED/);
   assert.doesNotMatch(js, /dateText\(s\.date\).*pb-foot/);
 });
