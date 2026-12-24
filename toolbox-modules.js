@@ -20,8 +20,8 @@
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths[kind]}</svg>`;
   };
 
-  const disclosure = (id, label, size) => `
-    <button class="sc-vt-module-toggle" type="button" data-vt-demo-toggle aria-expanded="true" aria-controls="${id}" aria-label="Collapse ${label}">
+  const disclosure = (id, label, size, open = true) => `
+    <button class="sc-vt-module-toggle" type="button" data-vt-demo-toggle aria-expanded="${open}" aria-controls="${id}" aria-label="${open ? "Collapse" : "Expand"} ${label}">
       <span class="sc-vt-disclosure-stack">${expandIcon(size, "expand")}${expandIcon(size, "shrink")}</span>
     </button>`;
 
@@ -30,7 +30,7 @@
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <span class="sc-vt-subtoolbox-title">${title}</span>
-        ${disclosure(id, title, 30)}
+        ${disclosure(id, title, 30, open)}
       </header>
       <div class="sc-vt-module-content" id="${id}">
         <div class="sc-vt-subtoolbox-body">${body}</div>
@@ -130,7 +130,7 @@
     toggle.setAttribute("aria-expanded", String(next));
     toggle.setAttribute("aria-label", (next ? "Collapse " : "Expand ") + toggle.getAttribute("aria-label").replace(/^(Collapse|Expand) /, ""));
     shell.dataset.open = String(next);
-    panel?.setAttribute("aria-hidden", String(!next));
+    panel?.setAttribute("aria-hidden", String(!next));\n    panel?.toggleAttribute("inert", !next);
   });
 
 
