@@ -68,10 +68,11 @@
         <span class="sc-tagdd-value" data-tagdd-value></span>
         <span class="sc-tagdd-chevron">${CHEVRON}</span>
       </button>
-      <div class="sc-tagdd-menu" data-tagdd-menu ${collapsed ? "hidden" : ""}>${design.menu()}</div>`;
+      <div class="sc-tagdd-menu" data-tagdd-menu popover="manual" ${collapsed ? "hidden" : ""}>${design.menu()}</div>`;
 
     const menu = root.querySelector("[data-tagdd-menu]");
     const trigger = root.querySelector(".sc-tagdd-trigger");
+    globalThis.StudioDropdownLayer?.attach(trigger, menu);
 
     const value = root.querySelector("[data-tagdd-value]");
 
@@ -114,7 +115,8 @@
     trigger.addEventListener("click", () => {
       const open = trigger.getAttribute("aria-expanded") !== "true";
       trigger.setAttribute("aria-expanded", String(open));
-      menu.hidden = !open;
+      if (open) globalThis.StudioDropdownLayer?.open(menu);
+      else globalThis.StudioDropdownLayer?.close(menu);
     });
     root.addEventListener("click", (event) => {
       if (event.target.closest("[data-tagdd-clear]")) { selected.clear(); sync(); return; }
