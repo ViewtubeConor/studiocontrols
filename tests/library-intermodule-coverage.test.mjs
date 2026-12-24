@@ -8,8 +8,8 @@ test("every additional library section is assigned to an intermodule group", asy
   const groups = await read("../library-groups.js");
   assert.match(groups, /\.sc-word-toggle-library/);
   assert.match(groups, /data-primitive-family=["']publish-bar["']/);
-  assert.match(groups, /id: "additional-components"/);
-  assert.match(groups, /if \(unassigned\.length\) \{/);
+  assert.match(groups, /function classifyUnassignedSection/);
+  assert.match(groups, /unassigned\.forEach\(\(section\) => \{/);
   assert.doesNotMatch(groups, /if \(unassigned\.length \|\| resolved\.some/);
 });
 
@@ -17,4 +17,14 @@ test("the seven-group organizer remains loaded after all specimen modules", asyn
   const html = await read("../index.html");
   assert.match(html, /<script defer src="\.\/library-groups\.js"><\/script>/);
   assert.ok(html.indexOf('src="./library-groups.js"') > html.indexOf('src="./publish-bar.js"'));
+});
+
+
+test("a missing or newly added specimen cannot abort the seven intermodule groups", async () => {
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /function classifyUnassignedSection/);
+  assert.match(groups, /resolved\[targetIndex\]\.nodes\.push\(section\)/);
+  assert.doesNotMatch(groups, /if \(resolved\.some\(\(group\) => group\.nodes\.some\(\(node\) => !node\)\)\)[\s\S]{0,400}return;/);
+  assert.doesNotMatch(groups, /id: "additional-components"/);
+  assert.equal((groups.match(/id: "(buttons|text-fields|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 7);
 });

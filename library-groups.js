@@ -8,7 +8,8 @@
       icon: "panel-top",
       specimens: [
         '[data-primitive="StudioSplitButton"]',
-        '[data-primitive="StudioSquareIconButton"]'
+        '[data-primitive="StudioSquareIconButton"]',
+        '[data-primitive="StudioButton"]',
       ]
     },
     {
@@ -49,6 +50,7 @@
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive-family="binary-controls"]',
         '[data-primitive-family="word-toggles"]',
+        '[data-primitive-family="word-toggle-controls"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
         '[data-primitive-family="rect-switch"]',
@@ -61,6 +63,8 @@
       icon: "list-filter",
       specimens: [
         '[data-primitive="StudioDropdown"]',
+        '[data-primitive-family="legend-multi-dropdown"]',
+        '[data-primitive-family="playlist-multi-dropdown"]',
         '.sc-section:has(.sc-video-catalog)'
       ]
     },
@@ -98,39 +102,42 @@
         ? [document.querySelector(selector)].filter(Boolean)
         : [...host.children].filter((node) => node.matches(selector));
       if (matches.length !== 1) {
-        console.error("[library-groups] Expected exactly one specimen for", selector, "but found", matches.length);
+        console.warn("[library-groups] Optional specimen selector did not resolve; continuing with remaining inventory:", selector, matches.length);
         return null;
       }
       const node = matches[0];
       if (claimed.has(node)) {
-        console.error("[library-groups] Specimen assigned more than once:", selector);
+        console.warn("[library-groups] Specimen already assigned; ignoring duplicate selector:", selector);
         return null;
       }
       claimed.add(node);
       return node;
-    })
+    }).filter(Boolean)
   }));
 
-  const unassigned = originalSections.filter((section) => !claimed.has(section));
-  if (resolved.some((group) => group.nodes.some((node) => !node))) {
-    console.error("[library-groups] Grouping stopped; a required specimen is missing or duplicated.", {
-      expected: GROUPS.reduce((total, group) => total + group.specimens.length, 0),
-      claimed: claimed.size
-    });
-    return;
+  // Classify newly added direct sections into the existing seven groups. A
+  // partial selector inventory must never prevent the intermodules mounting.
+  function classifyUnassignedSection(section) {
+    const identity = [
+      section.dataset.primitive,
+      section.dataset.primitiveFamily,
+      section.className
+    ].filter(Boolean).join(" ").toLowerCase();
+    if (/button/.test(identity)) return 0;
+    if (/text-input|textarea|text-area|text-box|field-label/.test(identity)) return 1;
+    if (/dropdown|catalog/.test(identity)) return 4;
+    if (/tag|badge/.test(identity)) return 5;
+    if (/upload|publish|composition/.test(identity)) return 6;
+    if (/binary|word|toggle|number|slider|rect-switch|segmented|control/.test(identity)) return 3;
+    return 2;
   }
 
-  // New specimens must never disable the entire organization system. Keep any
-  // newly introduced direct section inside a standard nested subgroup until it
-  // is assigned to its permanent category above.
-  if (unassigned.length) {
-    resolved.push({
-      id: "additional-components",
-      title: "Additional components",
-      icon: "layers",
-      nodes: unassigned
-    });
-  }
+  const unassigned = originalSections.filter((section) => !claimed.has(section));
+  unassigned.forEach((section) => {
+    const targetIndex = classifyUnassignedSection(section);
+    resolved[targetIndex].nodes.push(section);
+    claimed.add(section);
+  });
 
   const navigation = document.createElement("nav");
   navigation.className = "sc-library-group-nav";
