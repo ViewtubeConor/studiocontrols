@@ -1571,7 +1571,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-number-grid > [data-toggle-wide="true"] { grid-column:2; }
 @media(max-width:700px) { .sc-number-grid { grid-template-columns:1fr; gap:6px; } .sc-number-grid .sc-toggle-label,.sc-number-grid > :not(.sc-toggle-label) { grid-column:1; } }
 @media(prefers-reduced-motion:reduce) {
-  .sc-number-control,.sc-double-number-counter,.sc-number-control .sc-value-arrow svg,.sc-number-control .sc-side-action svg { transition:none!important; animation:none!important; }
+  .sc-number-control,.sc-double-number-counter,.sc-number-control .sc-value-arrow svg,.sc-number-control .sc-side-action > svg { transition:none!important; animation:none!important; }
 }
 
 /* Final text-input stroke geometry: the primary inset outline follows the
