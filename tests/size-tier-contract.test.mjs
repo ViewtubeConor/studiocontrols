@@ -17,6 +17,7 @@ test("global tier application updates every responsive size surface but preserve
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
   assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
   assert.match(app, /querySelectorAll\("\[data-size\]"\)/);
+  assert.match(app, /querySelectorAll\("\[data-size\]"\)/);
   assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
   assert.match(app, /function resolveCompositionBase\(scope\)/);
   assert.match(app, /scope\.dataset\.sizeTierPolicy === "dominant"/);
@@ -65,7 +66,7 @@ test("scoped compositions inherit all five complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    const rule = tokens.match(new RegExp("\\.sc-tier-scope\\[data-size=\\\"" + tier + "\\\"\\] \\{([^}]+)\\}"));
+    const rule = tokens.match(new RegExp(":is\\\\(\\\\.sc-tier-scope,\\\\.sc-scope\\\\)\\\\[data-size=\\\\\\"" + tier + "\\\\\\"] \\\\{([^}]+)\\\\}"));
     assert.ok(rule, "missing scoped tier rule: " + tier);
     for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
       assert.ok(rule[1].includes(metric), tier + " is missing " + metric);
