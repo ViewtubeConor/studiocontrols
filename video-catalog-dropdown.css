@@ -5,6 +5,7 @@
    then full-width divider-only video rows.
    Film strip: a full-bleed drag-and-snap reel closes the search area (see the reel block at the end). */
 .sc-video-catalog {
+  --sc-vc-divider-width: var(--sc-stroke);
   --sc-vc-closed-h: calc(var(--sc-height) * 1.75);
   --sc-vc-thumb-track: calc((var(--sc-vc-closed-h) - 2 * var(--sc-stroke)) * 16 / 9 + var(--sc-stroke));
   --sc-vc-row-h: calc(var(--sc-height) * 1.65);
@@ -90,12 +91,13 @@
   font-family: var(--sc-font);
   font-size: calc(var(--sc-font-size) * .5); font-weight: 1000; white-space: normal; text-align: left; cursor: pointer;
 }
-.sc-video-catalog-option + .sc-video-catalog-option { border-top: calc(var(--sc-stroke) * var(--sc-focus-ratio, .65)) solid #000; }
+.sc-video-catalog-option + .sc-video-catalog-option { border-top: var(--sc-vc-divider-width) solid #000; }
 .sc-video-catalog-option__thumb {
   grid-column: 1; grid-row: 1 / -1; position: relative;
   display: grid; place-items: center; overflow: hidden; box-sizing: border-box;
   width: 100%; height: 100%;
   background: var(--sc-secondary);
+  border-right: var(--sc-vc-divider-width) solid #000;
 }
 .sc-video-catalog-option__index {
   position: absolute; top: 0; left: 0; z-index: 1;
