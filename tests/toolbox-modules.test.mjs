@@ -21,6 +21,7 @@ test("both compositions declare responsive structural baselines without becoming
   assert.match(script, /main\.dataset\.sizeTierBaseMobile = "macro"/);
   assert.match(script, /sub\.dataset\.sizeTierBaseDesktop = "macro"/);
   assert.match(script, /sub\.dataset\.sizeTierBaseMobile = "supreme"/);
+  assert.match(script, /data-size-tier-scope="composition" data-size-tier-base="macro" data-size-tier-base-desktop="macro" data-size-tier-base-mobile="supreme"/);
   assert.equal((script.match(/dataset\.sizeTierPolicy = "largest"/g) || []).length, 2);
   assert.doesNotMatch(script, /data-fixed-size/);
   assert.match(script, /dispatchEvent\(new Event\(['"]change['"]/);
