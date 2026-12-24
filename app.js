@@ -404,9 +404,13 @@ function applyTextFormat(format) {
     node.replaceChildren(title, detail);
   });
 }
+const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
 function applyTier(tier) {
-  document.documentElement.dataset.size = tier;
-  document.querySelectorAll("[data-size]").forEach((node) => { node.dataset.size = node.dataset.fixedSize || tier; });
+  const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
+  document.documentElement.dataset.size = selected;
+  document.querySelectorAll("[data-size], [data-size-tier-scope]").forEach((node) => {
+    node.dataset.size = node.dataset.fixedSize || selected;
+  });
 }
 function randomizePalette() {
   const pairA = document.querySelector("#pair-a");
