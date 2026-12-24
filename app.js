@@ -444,6 +444,7 @@ function responsiveCompositionBase(scope) {
 }
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
+  const selectedIndex = SIZE_TIERS.indexOf(selected);
   const scopes = [...document.querySelectorAll("[data-size-tier-scope]")];
   document.documentElement.dataset.size = selected;
   scopes.forEach((scope) => {
@@ -453,9 +454,13 @@ function applyTier(tier) {
       return;
     }
     const base = responsiveCompositionBase(scope);
+    const offsetValue = Number.parseInt(scope.dataset.sizeTierOffset || "0", 10);
+    const offset = Number.isFinite(offsetValue) ? offsetValue : 0;
+    const scopedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, selectedIndex + offset));
+    const scopedTier = SIZE_TIERS[scopedIndex];
     scope.dataset.activeSizeTierBase = base;
-    scope.dataset.size = selected;
-    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[selected].height / COMPOSITION_BASE_METRICS[base].height).toFixed(6));
+    scope.dataset.size = scopedTier;
+    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / COMPOSITION_BASE_METRICS[base].height).toFixed(6));
   });
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
