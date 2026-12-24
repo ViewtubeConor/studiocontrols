@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const TIERS = ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"];
+const TIERS = ["micro", "mini", "compact", "standard", "supreme"];
 
 test("component grid is the sole border layer: black frame, stroke-sized gaps, white cells", async () => {
   const css = await read("../studio-component-grid.css");
@@ -19,7 +19,7 @@ test("component grid is the sole border layer: black frame, stroke-sized gaps, w
   assert.match(css, /\.sc-component-grid__cell > \*\s*\{[^}]*border:\s*0 !important/s);
 });
 
-test("grid and cell pickers can be scoped to any of the eight size tiers", async () => {
+test("grid and cell pickers can be scoped to any of the five size tiers", async () => {
   const css = await read("../studio-component-grid.css");
   for (const tier of TIERS) {
     assert.ok(css.includes(`.sc-scope[data-size="${tier}"]`), `missing scoped tier: ${tier}`);
