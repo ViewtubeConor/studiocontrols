@@ -119,7 +119,6 @@ test("toolbox levels use progressively denser interior tiers and shared Studio c
   assert.match(script, /data-vt-demo-level="1"/);
   assert.match(script, /data-vt-demo-level="2"/);
   assert.match(script, /data-vt-demo-level="3"/);
-  assert.match(script, /data-vt-demo-level="2"/);
   assert.match(css, /--vt-ref-level-2-scale/);
   assert.match(css, /\.sc-vt-level-2[\s\S]*var\(--vt-ref-level-2-scale\)/);
   assert.match(script, /<select/);
