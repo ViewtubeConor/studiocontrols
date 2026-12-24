@@ -29,7 +29,7 @@
   --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
   --sc-field-focus: color-mix(in srgb, white 70%, var(--sc-primary) 30%);
   --sc-split-input-clearance: 4px;
-  --sc-micro-height: 12px; --sc-micro-stroke: 1px; --sc-micro-radius: 2px; --sc-micro-font: 10px; --sc-micro-text-stroke: .4px; --sc-micro-icon-stroke: 1.5; --sc-micro-focus: .65px;
+  --sc-micro-height: 12px; --sc-micro-stroke: 1.5px; --sc-micro-radius: 3px; --sc-micro-font: 10px; --sc-micro-text-stroke: .4px; --sc-micro-icon-stroke: 1.6; --sc-micro-focus: .975px;
   --sc-mini-height: 20px; --sc-mini-stroke: 1.5px; --sc-mini-radius: 3px; --sc-mini-font: 17.5px; --sc-mini-text-stroke: .4px; --sc-mini-icon-stroke: 1.6; --sc-mini-focus: .975px;
   --sc-compact-height: 28px; --sc-compact-stroke: 2px; --sc-compact-radius: 4px; --sc-compact-font: 24px; --sc-compact-text-stroke: .5px; --sc-compact-icon-stroke: 2; --sc-compact-focus: 1.3px;
   --sc-standard-height: 44px; --sc-standard-stroke: 3px; --sc-standard-radius: 6px; --sc-standard-font: 38px; --sc-standard-text-stroke: 1px; --sc-standard-icon-stroke: 1.9; --sc-standard-focus: 1.95px;
@@ -44,10 +44,6 @@
 :root[data-size="mini"] { --sc-height: var(--sc-mini-height); --sc-stroke: var(--sc-mini-stroke); --sc-radius: var(--sc-mini-radius); --sc-font-size: var(--sc-mini-font); --sc-text-stroke: var(--sc-mini-text-stroke); --sc-icon-stroke: var(--sc-mini-icon-stroke); --sc-focus: var(--sc-mini-focus); --sc-chevron-size: var(--sc-chevron-mini); }
 :root[data-size="micro"] { --sc-height: var(--sc-micro-height); --sc-stroke: var(--sc-micro-stroke); --sc-radius: var(--sc-micro-radius); --sc-font-size: var(--sc-micro-font); --sc-text-stroke: var(--sc-micro-text-stroke); --sc-icon-stroke: var(--sc-micro-icon-stroke); --sc-focus: var(--sc-micro-focus); --sc-chevron-size: var(--sc-chevron-micro); }
 
-.sc-tier-scope {
-  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
-  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
-}
 .sc-tier-scope[data-size="supreme"] { --sc-height: var(--sc-supreme-height); --sc-stroke: var(--sc-supreme-stroke); --sc-radius: var(--sc-supreme-radius); --sc-font-size: var(--sc-supreme-font); --sc-text-stroke: var(--sc-supreme-text-stroke); --sc-icon-stroke: var(--sc-supreme-icon-stroke); --sc-focus: var(--sc-supreme-focus); --sc-chevron-size: var(--sc-chevron-supreme); --sc-icon-size: var(--sc-supreme-font); --sc-scale-ratio: 1.363636; }
 .sc-tier-scope[data-size="standard"] { --sc-height: var(--sc-standard-height); --sc-stroke: var(--sc-standard-stroke); --sc-radius: var(--sc-standard-radius); --sc-font-size: var(--sc-standard-font); --sc-text-stroke: var(--sc-standard-text-stroke); --sc-icon-stroke: var(--sc-standard-icon-stroke); --sc-focus: var(--sc-standard-focus); --sc-chevron-size: var(--sc-chevron-standard); --sc-icon-size: var(--sc-standard-font); --sc-scale-ratio: 1; }
 .sc-tier-scope[data-size="compact"] { --sc-height: var(--sc-compact-height); --sc-stroke: var(--sc-compact-stroke); --sc-radius: var(--sc-compact-radius); --sc-font-size: var(--sc-compact-font); --sc-text-stroke: var(--sc-compact-text-stroke); --sc-icon-stroke: var(--sc-compact-icon-stroke); --sc-focus: var(--sc-compact-focus); --sc-chevron-size: var(--sc-chevron-compact); --sc-icon-size: var(--sc-compact-font); --sc-scale-ratio: .636364; }
