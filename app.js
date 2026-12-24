@@ -617,7 +617,9 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     return;
   }
   const option = event.target.closest('[role="option"]');
-  if (option) {
+  const optionDropdown = option?.closest(".sc-dropdown");
+  // Shared dropdowns (Legend/Playlist) own their own option handling; only legacy dropdowns use this path.
+  if (option && optionDropdown?.querySelector("[data-vt-studio-dropdown-value]")) {
     const dropdown = option.closest(".sc-dropdown");
     dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;
     applyTextFormat(document.querySelector("#text-format").value);
@@ -627,7 +629,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
 });
 document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
   const dropdown = event.target.closest(".sc-dropdown");
-  if (!dropdown) return;
+  if (!dropdown || !dropdown.querySelector("[data-vt-studio-dropdown-value]")) return;
   const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
   const active = Number(dropdown.dataset.activeIndex ?? -1);
   if (event.key === "ArrowDown" || event.key === "ArrowUp") {
