@@ -85,6 +85,7 @@ test("Vault composition participates in the five-tier global selector", async ()
   const binary = await read("binary-controls.js");
   assert.match(source, /root\.className = "sc-section sc-tier-scope vault-assets"/);
   assert.match(source, /root\.dataset\.sizeTierScope = "composition"/);
+  assert.match(source, /applyTier\(document\.querySelector\("#size-tier"\)\?\.value \|\| "standard"\)/);
   assert.match(css, /--vault-row-height:var\(--sc-height\)/);
   assert.match(css, /--vault-label-height:calc\(var\(--sc-height\)\*\.733333\)/);
   assert.doesNotMatch(css, /--sc-(?:supreme|standard)-[a-z-]+/);
