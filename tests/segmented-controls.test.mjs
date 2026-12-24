@@ -152,8 +152,8 @@ test("split icon sections use the divider-inclusive global rail track and shared
   assert.doesNotMatch(iconSection[1], /--sc-rail-size/);
   const icon = css.match(/\.sc-segment-icon\s*\{([^}]+)\}/);
   assert.ok(icon, "split icon rule exists");
-  assert.match(icon[1], /width:min\(var\(--sc-font-size\),90%\)/);
-  assert.match(icon[1], /height:min\(var\(--sc-font-size\),90%\)/);
+  assert.match(icon[1], /width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/);
+  assert.match(icon[1], /height:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/);
 });
 
 test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
