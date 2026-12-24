@@ -437,7 +437,10 @@ function responsiveCompositionBase(scope) {
   const responsiveBase = isMobile ? scope.dataset.sizeTierBaseMobile : scope.dataset.sizeTierBaseDesktop;
   if (hasCompositionBase(responsiveBase)) return responsiveBase;
   if (hasCompositionBase(scope.dataset.sizeTierBase)) return scope.dataset.sizeTierBase;
-  return resolveCompositionBase(scope);
+  // Preserve the initial inferred composition class before child data-size
+  // values are rewritten to the user's active selection.
+  scope.dataset.sizeTierBase = resolveCompositionBase(scope);
+  return scope.dataset.sizeTierBase;
 }
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
