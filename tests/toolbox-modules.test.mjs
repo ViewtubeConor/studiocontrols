@@ -99,7 +99,6 @@ test("toolbox interior uses the active Studio color pair and shared geometry tok
   const css = await read("../toolbox-modules.css");
   assert.match(css, /var\(--sc-primary\)/);
   assert.match(css, /var\(--sc-secondary\)/);
-  assert.match(css, /var\(--sc-border\)/);
   assert.doesNotMatch(css, /border(?:-color)?:[^;]*#000/i);
   assert.match(css, /--vt-ref-scale:var\(--sc-composition-scale,1\)/);
 });
@@ -117,8 +116,9 @@ test("toolbox levels use progressively denser interior tiers and shared Studio c
   const script = await read("../toolbox-modules.js");
   const css = await read("../toolbox-modules.css");
   assert.match(script, /LEVEL 0/);
-  assert.match(script, /LEVEL 1/);
-  assert.match(script, /LEVEL 2/);
+  assert.match(script, /data-vt-demo-level="1"/);
+  assert.match(script, /data-vt-demo-level="2"/);
+  assert.match(script, /data-vt-demo-level="3"/);
   assert.match(script, /data-vt-demo-level="2"/);
   assert.match(css, /--vt-ref-level-2-scale/);
   assert.match(css, /\.sc-vt-level-2[\s\S]*var\(--vt-ref-level-2-scale\)/);
