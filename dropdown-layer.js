@@ -7,7 +7,7 @@
   function attach(trigger, menu) {
     if (!trigger || !menu || menu.dataset.scLayerAttached === "true") return;
     menu.dataset.scLayerAttached = "true";
-    if (typeof menu.showPopover !== "function" || !globalThis.CSS?.supports?.("top", "anchor(bottom)") || !globalThis.CSS?.supports?.("width", "anchor-size(width)")) { menu.removeAttribute("popover"); return; }
+    if (typeof menu.showPopover !== "function" || !globalThis.CSS?.supports?.("position-anchor", "--sc-dropdown-anchor-test") || !globalThis.CSS?.supports?.("top", "anchor(bottom)") || !globalThis.CSS?.supports?.("width", "anchor-size(width)")) { menu.removeAttribute("popover"); return; }
     const anchorName = "--sc-dropdown-anchor-" + (++sequence);
     trigger.style.setProperty("anchor-name", anchorName);
     menu.style.setProperty("position-anchor", anchorName);
