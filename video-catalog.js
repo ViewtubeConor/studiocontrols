@@ -233,15 +233,13 @@
     const isPinned = (id) => state.pins.includes(id);
 
     // Film strip: flush 16:9 thumbnails, only the selected one carries the primary border.
-    function renderReel(resetScroll) {
+    function renderReel() {
       const rows = visible();
-      const keep = reel.scrollLeft;
       const stop = rows.some((video) => video.id === state.selected) ? state.selected : rows[0]?.id;
       reel.innerHTML = rows.length
         ? rows.map((video) =>
             '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === stop ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>').join("")
         : '<div class="sc-video-catalog-reel__empty">NO VIDEOS FOUND</div>';
-      reel.scrollLeft = resetScroll ? 0 : keep;
       updateBar();
     }
     function updateBar() {
@@ -272,11 +270,9 @@
         '<div class="sc-video-catalog-menu__count">' + visible().length + " OF " + VIDEOS.length + " VIDEOS \u00b7 " + state.pins.length + "/" + MAX_PINS + " PINNED</div>";
     }
     function renderAll(resetScroll) {
-      const listTop = list.scrollTop;
-      renderReel(Boolean(resetScroll));
+      renderReel();
       renderList();
       renderFooter();
-      list.scrollTop = resetScroll ? 0 : listTop;
     }
     const renderTrigger = () => {
       const selected = VIDEOS.find((video) => video.id === state.selected);
@@ -294,10 +290,10 @@
       root.dataset.open = String(open);
       menu.hidden = !open;
       trigger.setAttribute("aria-expanded", String(open));
-      if (open) { input.focus(); updateBar(); }
+      if (open) updateBar();
       else {
         if (state.query) { state.query = ""; input.value = ""; renderAll(true); }
-        if (restoreFocus) trigger.focus();
+        if (restoreFocus) trigger.focus({ preventScroll: true });
       }
     };
     const choose = (id) => { state.selected = id; renderTrigger(); renderAll(false); setOpen(false, true); };
@@ -311,70 +307,8 @@
       renderFooter();
     };
 
-    // Reel input. Touch and pen scroll natively (momentum plus CSS scroll snap); only a mouse drags by script.
-    const stepWidth = () => {
-      const first = reel.firstElementChild;
-      return first ? first.getBoundingClientRect().width + (Number.parseFloat(getComputedStyle(reel).columnGap) || 0) : 1;
-    };
-    let frameRequest = 0;
-    reel.addEventListener("scroll", () => {
-      if (frameRequest) return;
-      frameRequest = window.requestAnimationFrame(() => { frameRequest = 0; updateBar(); });
-    }, { passive: true });
-    let drag = null;
-    let suppressClick = false;
-    const endDrag = () => {
-      if (!drag) return;
-      drag = null;
-      reel.classList.remove("is-dragging");
-      const width = stepWidth();
-      reel.style.scrollSnapType = "none";
-      reel.scrollTo({ left: Math.round(reel.scrollLeft / width) * width, behavior: "smooth" });
-      window.setTimeout(() => { reel.style.scrollSnapType = ""; }, 350);
-      window.removeEventListener("pointermove", onDragMove);
-      window.removeEventListener("pointerup", endDrag);
-      window.removeEventListener("pointercancel", endDrag);
-    };
-    function onDragMove(event) {
-      if (!drag) return;
-      const delta = event.clientX - drag.x;
-      if (Math.abs(delta) > 4) suppressClick = true;
-      reel.scrollLeft = drag.left - delta;
-    }
-    reel.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
-      drag = { x: event.clientX, left: reel.scrollLeft };
-      suppressClick = false;
-      reel.classList.add("is-dragging");
-      window.addEventListener("pointermove", onDragMove);
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
-    });
-    reel.addEventListener("click", (event) => {
-      if (suppressClick) { event.stopPropagation(); event.preventDefault(); suppressClick = false; }
-    }, true);
-    reel.addEventListener("dragstart", (event) => event.preventDefault());
-    // A vertical mouse wheel scrolls the reel sideways until it reaches an end, then the page takes over.
-    reel.addEventListener("wheel", (event) => {
-      if (!event.deltaY || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      const atStart = event.deltaY < 0 && reel.scrollLeft <= 0;
-      const atEnd = event.deltaY > 0 && reel.scrollLeft >= reel.scrollWidth - reel.clientWidth - 1;
-      if (atStart || atEnd) return;
-      event.preventDefault();
-      reel.scrollLeft += event.deltaY;
-    }, { passive: false });
-    reel.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      const frames = [...reel.querySelectorAll("[data-vc-frame]")];
-      const index = frames.indexOf(document.activeElement);
-      if (index < 0) return;
-      event.preventDefault();
-      event.stopPropagation();
-      const next = frames[Math.max(0, Math.min(frames.length - 1, index + (event.key === "ArrowRight" ? 1 : -1)))];
-      frames.forEach((frame) => { frame.tabIndex = frame === next ? 0 : -1; });
-      next.focus({ preventScroll: true });
-      next.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-    });
+    // The reel is user-scrollable through native touch/trackpad gestures only.
+    // No scripted drag, wheel conversion, snapping, or viewport movement is installed.
 
     // Stop clicks here so the library's delegated dropdown handlers never see these options.
     root.addEventListener("click", (event) => {
@@ -403,9 +337,9 @@
       const rows = [...list.querySelectorAll("[role=option]")];
       const index = rows.indexOf(document.activeElement);
       event.preventDefault();
-      if (event.key === "ArrowDown") rows[Math.min(rows.length - 1, index + 1)]?.focus();
-      else if (index <= 0) input.focus();
-      else rows[index - 1]?.focus();
+      if (event.key === "ArrowDown") rows[Math.min(rows.length - 1, index + 1)]?.focus({ preventScroll: true });
+      else if (index <= 0) input.focus({ preventScroll: true });
+      else rows[index - 1]?.focus({ preventScroll: true });
     });
     document.addEventListener("pointerdown", (event) => { if (state.open && !root.contains(event.target)) setOpen(false, false); });
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { measureTitle(); updateBar(); }).observe(root);
