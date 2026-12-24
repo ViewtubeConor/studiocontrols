@@ -12,6 +12,7 @@ test("StudioTextArea remains a direct primitive with a simple writing surface", 
 
 test("textarea preserves ViewTube writing-surface sizing and multiline behavior", async () => {
   const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
   const app = await read("../app.js");
   assert.match(app, /rows="4"/);
   assert.match(app, /spellcheck="false"/i);
