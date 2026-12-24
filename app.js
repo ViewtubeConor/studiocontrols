@@ -404,8 +404,8 @@ function applyTextFormat(format) {
     node.replaceChildren(title, detail);
   });
 }
-const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
-const SIZE_METRICS = Object.freeze({ supreme:{height:60}, standard:{height:44}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
+const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
   if (SIZE_TIERS.includes(existing)) return existing;
