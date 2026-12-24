@@ -26,12 +26,12 @@
     </button>`;
 
   const levelTwo = ({ title, iconName, id, value, option }) => `
-    <section class="sc-vt-level-2" data-vt-demo-level="2" aria-label="${title}">
+    <section class="sc-vt-level-2 sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="2" data-size-tier-scope="composition" data-size-tier-base="supreme" data-size-tier-base-desktop="supreme" data-size-tier-base-mobile="standard" data-size-tier-offset="-2" data-size-tier-policy="largest" aria-label="${title}">
       <header class="sc-vt-level-2-head"><span>${icon(iconName, 18)}</span><strong>${title}</strong></header>
       <div class="sc-vt-level-2-body">
         <div class="sc-vt-field"><span>ACTIVE VALUE</span><strong>${value}</strong></div>
         <label class="sc-vt-select-frame"><span>MODE</span><select aria-label="${title} mode"><option>${option}</option><option>STANDARD</option><option>ADVANCED</option></select></label>
-        <div class="sc-vt-level-2-actions" data-vt-demo-level="3">
+        <div class="sc-vt-level-2-actions sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="3" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-base-desktop="standard" data-size-tier-base-mobile="compact" data-size-tier-offset="-3" data-size-tier-policy="largest">
           <button class="sc-vt-action" type="button">OPEN</button>
           <button class="sc-vt-action is-secondary" type="button">CONFIGURE</button>
         </div>
@@ -39,7 +39,7 @@
     </section>`;
 
   const subToolbox = ({ id, title, glyph, open = true, body }) => `
-    <section class="sc-vt-subtoolbox sc-tier-scope sc-vt-reference-scope" data-vt-demo-shell data-vt-demo-level="1" data-size-tier-scope="composition" data-size-tier-base="macro" data-size-tier-base-desktop="macro" data-size-tier-base-mobile="supreme" data-size-tier-policy="largest" data-open="${open}" aria-label="${title}">
+    <section class="sc-vt-subtoolbox sc-tier-scope sc-vt-reference-scope" data-vt-demo-shell data-vt-demo-level="1" data-size-tier-scope="composition" data-size-tier-base="macro" data-size-tier-base-desktop="macro" data-size-tier-base-mobile="supreme" data-size-tier-offset="-1" data-size-tier-policy="largest" data-open="${open}" aria-label="${title}">
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <h4 class="sc-vt-subtoolbox-title">${title}</h4>
