@@ -8,7 +8,7 @@ test("every additional library section is assigned to an intermodule group", asy
   const groups = await read("../library-groups.js");
   assert.match(groups, /\.sc-word-toggle-library/);
   assert.match(groups, /data-primitive-family=["']publish-bar["']/);
-  assert.match(groups, /id: "additional-components"/);
+  assert.match(groups, /function classifyUnassignedSection/);
   assert.match(groups, /if \(unassigned\.length\) \{/);
   assert.doesNotMatch(groups, /if \(unassigned\.length \|\| resolved\.some/);
 });
