@@ -37,7 +37,7 @@ test("global tier offsets cascade down through level one, two and three", async 
   assert.match(app, /selectedIndex \+ offset/);
   assert.match(app, /Math\.max\(0, Math\.min\(SIZE_TIERS\.length - 1/);
   assert.match(script, /data-size-tier-offset="-1"/);
-  assert.match(script, /data-size-tier-offset="-2"/);
+  assert.match(script, /tierOffset = -2/);
   assert.match(script, /data-size-tier-offset="\$\{tierOffset - 1\}"/);
   assert.match(script, /tierOffset:-1/);
 });
