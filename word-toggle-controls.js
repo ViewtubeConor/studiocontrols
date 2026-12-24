@@ -187,7 +187,7 @@
     requestAnimationFrame(()=>{horizontalNode?.setValue(horizontalNode.dataset.value==="true");verticalNode?.setValue(verticalNode.dataset.value==="true");});
   }
   const section=document.createElement("section");
-  section.className="sc-section sc-word-toggle-library";section.dataset.size=readSize();
+  section.className="sc-section sc-word-toggle-library";section.dataset.size=readSize();section.dataset.primitiveFamily = "word-toggle-controls";
   section.innerHTML='<div class="sc-section-head"><h2>07 / Word toggles</h2><p>VIEWTUBE ORIGINAL GEOMETRY + GLOBAL STUDIO TOKENS</p></div><p class="sc-word-toggle-intro">One live horizontal and one live vertical primitive. Change GLOBAL SIZE above to update both specimens.</p><div class="sc-word-toggle-specimen"><h3>HORIZONTAL WORD TOGGLE</h3><div data-horizontal-word-toggle></div></div><div class="sc-vertical-word-toggle-specimen"><h3>VERTICAL WORD TOGGLE</h3><div data-vertical-word-toggle></div></div>';
   horizontalNode=horizontal({size:readSize()});verticalNode=vertical({size:readSize()});
   section.querySelector("[data-horizontal-word-toggle]").append(horizontalNode);

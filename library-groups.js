@@ -58,6 +58,8 @@
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive-family="binary-controls"]',
         '[data-primitive-family="word-toggles"]',
+        '[data-primitive-family="word-toggle-controls"]',
+        '[data-primitive-family="publish-bar"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
         '[data-primitive-family="rect-switch"]'
