@@ -14,7 +14,7 @@ test("global size picker exposes only the five canonical ViewTube tiers", async 
 test("global tier application updates every responsive size surface but preserves explicit local overrides", async () => {
   const app = await read("../app.js");
   assert.match(app, /function applyTier\(tier\)/);
-  assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*tier/);
+  assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
   assert.match(app, /querySelectorAll\("\[data-size\], \[data-size-tier-scope\]"\)/);
   assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
   assert.match(app, /data-size-tier-scope/);
@@ -44,6 +44,9 @@ test("compositions declare an inheritable tier scope while their internal fixed-
   assert.match(grid, /data-size-tier-scope/);
   assert.match(publish, /dataset\.sizeTierScope\s*=\s*"composition"/);
   assert.match(app, /dataset\.fixedSize/);
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /section\.dataset\.fixedSize = "supreme"/);
+  assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
 });
 
 test("scoped compositions inherit all five complete tier metrics", async () => {
