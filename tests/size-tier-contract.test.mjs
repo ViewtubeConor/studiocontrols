@@ -104,3 +104,9 @@ test("textarea remains outside the one-line height lattice but scales its own fu
   assert.match(tokens, /--sc-textarea-line-height: \.85/);
   assert.match(css, /padding:calc\(var\(--sc-textarea-font-size\)\*\.666667\) calc\(var\(--sc-textarea-font-size\)\*\.555556\)/);
 });
+
+test("the size picker rejects unsupported values and falls back to Standard", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /const SIZE_TIERS = Object\.freeze\(\["supreme", "standard", "compact", "mini", "micro"\]\)/);
+  assert.match(app, /const selected = SIZE_TIERS\.includes\(tier\) \? tier : "standard"/);
+});
