@@ -17,10 +17,13 @@
   const state = { assets: demoAssets.map(asset => ({ ...asset, tags: [...asset.tags] })), selected:new Set(), pinned:new Set(), ratio:"1:1", anchor:null };
   const typeIcons = { image:"image", video:"video", document:"file-text", audio:"music" };
   const root = document.createElement("section");
-  root.className = "sc-section vault-assets";
+  root.className = "sc-section sc-tier-scope vault-assets";
   root.dataset.primitiveFamily = "vault-asset-list-filmstrip";
   root.dataset.vtStudioComposition = "true";
   root.dataset.size = "supreme";
+  root.dataset.sizeTierScope = "composition";
+  root.dataset.sizeTierPolicy = "largest";
+  root.dataset.sizeTierBase = "supreme";
   root.innerHTML = [
     '<div class="sc-section-head"><h2>VAULT ASSET LIST + FILMSTRIP</h2><p>SHARED SELECTION · EDITABLE TITLES · PINNED ASSETS · SPECTRUM TAGS</p></div>',
     '<div class="vault-assets__toolbar">',
