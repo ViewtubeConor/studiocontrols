@@ -51,7 +51,8 @@
         '[data-primitive-family="word-toggles"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
-        '[data-primitive-family="rect-switch"]'
+        '[data-primitive-family="rect-switch"]',
+        '.sc-word-toggle-library'
       ]
     },
     {
@@ -79,6 +80,7 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
+        '[data-primitive-family="publish-bar"]',
         "#component-grid"
       ]
     }
@@ -110,13 +112,24 @@
   }));
 
   const unassigned = originalSections.filter((section) => !claimed.has(section));
-  if (unassigned.length || resolved.some((group) => group.nodes.some((node) => !node))) {
-    console.error("[library-groups] Grouping stopped; specimen inventory did not reconcile.", {
-      unassigned: unassigned.map((node) => node.dataset.primitive || node.dataset.primitiveFamily || node.id),
+  if (resolved.some((group) => group.nodes.some((node) => !node))) {
+    console.error("[library-groups] Grouping stopped; a required specimen is missing or duplicated.", {
       expected: GROUPS.reduce((total, group) => total + group.specimens.length, 0),
       claimed: claimed.size
     });
     return;
+  }
+
+  // New specimens must never disable the entire organization system. Keep any
+  // newly introduced direct section inside a standard nested subgroup until it
+  // is assigned to its permanent category above.
+  if (unassigned.length) {
+    resolved.push({
+      id: "additional-components",
+      title: "Additional components",
+      icon: "layers",
+      nodes: unassigned
+    });
   }
 
   const navigation = document.createElement("nav");
@@ -229,5 +242,5 @@
   // primitive click handler does not intercept the grid's own interactions.
   if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
-  host.setAttribute("aria-label", "Confirmed primitive library, organized into seven groups");
+  host.setAttribute("aria-label", "Confirmed primitive library, organized into " + resolved.length + " groups");
 })();
