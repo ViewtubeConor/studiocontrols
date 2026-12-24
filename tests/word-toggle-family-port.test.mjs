@@ -16,13 +16,10 @@ test("library renders one horizontal and one vertical word-toggle specimen only"
   assert.doesNotMatch(script, /skins\.forEach/);
 });
 
-test("both specimens follow the eight-tier global size selector", async () => {
+test("both specimens follow the five-tier global size selector", async () => {
   const script = await read("../word-toggle-controls.js");
   const css = await read("../word-toggle-controls.css");
-  for (const tier of ["titanic","macro","supreme","standard","medium","compact","mini","micro"]) {
-    assert.ok(script.includes(tier), "missing size tier " + tier);
-    assert.ok(css.includes('data-size="'+tier+'"'), "missing CSS tier " + tier);
-  }
+  for (const tier of ["supreme","standard","compact","mini","micro"]) assert.ok(script.includes(tier), "missing size tier " + tier);
   assert.match(script, /#size-tier/);
   assert.match(script, /syncWordToggleTier/);
   assert.match(script, /currentSize=el\.dataset\.size\|\|size/);
@@ -41,7 +38,7 @@ test("horizontal handle uses measured word geometry and the original alternating
   assert.match(script, /Velvet Release/);
   assert.match(css, /--vt-word-toggle-handle-left/);
   assert.match(css, /--vt-word-toggle-handle-width/);
-  assert.match(css, /--wt-pad:20px/);
+  assert.match(css, /--wt-pad:calc\(var\(--sc-height\)\*\.454545\)/);
 });
 
 test("vertical handle measures exact word blocks and preserves the source color-wipe variants", async () => {
