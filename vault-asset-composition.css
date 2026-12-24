@@ -556,3 +556,4 @@
   font-size:var(--sc-standard-font);
   -webkit-text-stroke:var(--sc-standard-text-stroke) currentColor;
 }
+.vault-assets .vt-studio-spectrum-tag.vault-assets__tag { border-radius:0; }
