@@ -77,3 +77,16 @@ test("title editing, favorite pinning and alternating row shading are represente
   assert.match(css, /nth-child\(even\)|nth-child\(odd\)/);
   assert.match(css, /\.vault-assets__title-input--filmstrip/);
 });
+
+
+test("Vault composition participates in the five-tier global selector", async () => {
+  const source = await read("vault-asset-composition.js");
+  const css = await read("vault-asset-composition.css");
+  const binary = await read("binary-controls.js");
+  assert.match(source, /root\.className = "sc-section sc-tier-scope vault-assets"/);
+  assert.match(source, /root\.dataset\.sizeTierScope = "composition"/);
+  assert.match(css, /--vault-row-height:var\(--sc-height\)/);
+  assert.match(css, /--vault-label-height:calc\(var\(--sc-height\)\*\.733333\)/);
+  assert.doesNotMatch(css, /--sc-(?:supreme|standard)-[a-z-]+/);
+  assert.doesNotMatch(binary, /control\.dataset\.fixedSize = size/);
+});
