@@ -29,7 +29,7 @@ A tier change must update the entire related geometry set, not just width:
 - Focus outline width and any derived glow/offset, without changing layout dimensions.
 - Derived split geometry: `--sc-rail-size = height - 2 × stroke`; `--sc-split-rail-track = rail-size + stroke`.
 
-The page/module row remains full-width. Fixed ratios apply to the actual face, mark, rail, or segment—not to the surrounding row. Square controls and split rails remain 1:1; the remaining label/value region flexes.
+The page/module row remains full-width. Fixed ratios apply to the actual face, mark, rail, or segment—not to the surrounding row. Square controls and split rails remain 1:1; the remaining label/value region flexes. Textareas are a documented family exception outside the one-line height lattice: they keep a 92px minimum writing surface and line-height 0.85, while their type/text stroke follow the dedicated five-tier tokens (Supreme 25px/.68px, Standard 18px/.5px, Compact 14px/.35px, Mini 17.5px/.4px, Micro 10px/.4px). Their inner padding scales from the textarea type size; border, radius, and focus still follow the selected tier.
 
 ## Composition behavior
 
