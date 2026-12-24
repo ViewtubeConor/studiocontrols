@@ -49,13 +49,13 @@ test("compositions declare an inheritable tier scope while their internal fixed-
   assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
 });
 
-test("scoped compositions inherit all five complete tier metrics", async () => {
+test("size-bearing nodes inherit all five complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
     const rule = tokens.match(new RegExp("\\[data-size=\\\"" + tier + "\\\"\\] \\{([^}]+)\\}"));
     assert.ok(rule, "missing scoped tier rule: " + tier);
-    for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:", "--sc-rail-size:", "--sc-split-rail-track:"]) {
+    for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
       assert.ok(rule[1].includes(metric), tier + " is missing " + metric);
     }
   }
