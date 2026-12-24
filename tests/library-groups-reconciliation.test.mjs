@@ -72,10 +72,10 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all seven groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all library groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
-  assert.equal((source.match(/id: "(buttons|text-fields|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 7);
+  assert.equal((source.match(/id: "(buttons|text-fields|elements|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 8);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
   assert.match(source, /section\.dataset\.fixedSize = "supreme"/);
   assert.match(source, /subgroup\.dataset\.fixedSize = "standard"/);
@@ -112,4 +112,77 @@ test("new mainline families are independent inner-section specimens", async () =
   assert.match(wordToggle, /primitiveFamily = "word-toggle-controls"/);
   assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
   assert.match(html, /studio-button-specimen\.js/);
+});
+
+test("organized mainline retains the PR 199 intermodule navigation and specimen descriptions", async () => {
+  const source = await read("library-groups.js");
+  const css = await read("library-groups.css");
+  assert.match(source, /className = "sc-library-group-nav"/);
+  assert.match(source, /navigation\.setAttribute\("aria-label", "Library groups"\)/);
+  assert.match(source, /specimenDescription = specimenHeading\?\.querySelector\("p"\)/);
+  assert.match(source, /className = "sc-library-subgroup-description"/);
+  assert.match(css, /\.sc-library-group-nav a:focus-visible/);
+  assert.match(css, /\.sc-library-subgroup-description/);
+});
+
+test("PR 199 intermodule rail geometry is retained alongside current mainline inventory", async () => {
+  const source = await read("library-groups.js");
+  const css = await read("library-groups.css");
+  assert.match(source, /startRail\.dataset\.rail = "start"/);
+  assert.match(source, /endRail\.dataset\.rail = "end"/);
+  assert.match(css, /--vt-im-copy-pad:12px/);
+  assert.match(css, /--sc-rail-size:calc\(var\(--sc-standard-height\) - \(var\(--sc-standard-stroke\) \* 2\)\)/);
+  assert.match(source, /StudioSquareIconButton/);
+  assert.match(source, /ai-tanks/);
+  assert.match(source, /rect-switch/);
+  assert.match(source, /\.sc-section:has\(\.sc-video-catalog\)/);
+});
+
+
+test("Elements owns reusable interface details rather than standalone controls", async () => {
+  const source = await read("library-groups.js");
+  const elementsStart = source.indexOf('id: "elements"');
+  const modulesStart = source.indexOf('id: "modules"');
+  const textFieldsStart = source.indexOf('id: "text-fields"');
+  assert.ok(elementsStart > textFieldsStart && elementsStart < modulesStart, "Elements is a first-class group after Text fields");
+  const elementsBlock = source.slice(elementsStart, modulesStart);
+  const textFieldsBlock = source.slice(textFieldsStart, elementsStart);
+  assert.match(elementsBlock, /title: "Elements"/);
+  assert.match(elementsBlock, /\[data-primitive="StudioFieldLabel"\]/);
+  assert.doesNotMatch(textFieldsBlock, /StudioFieldLabel/);
+  assert.match(source, /tooltips|tooltip/i, "the Elements taxonomy documents tooltip-style reusable details");
+});
+
+
+test("zero-level intermodules are flush to the viewport and stacked borders are shared", async () => {
+  const css = await read("library-groups.css");
+  assert.match(css, /\.sc-page\s*\{[^}]*padding:\s*0(?:px)?[^}]*\}/s);
+  assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*margin:\s*0[^}]*\}/s);
+  assert.match(css, /\.vt-studio-inter-module\s*\+\s*\.vt-studio-inter-module\s*>\s*\.vt-studio-inter-module__head\s*\{[^}]*border-top:\s*0[^}]*\}/s);
+  assert.match(css, /\.sc-library-subgroup\s*\{[^}]*width:\s*100%[^}]*\}/s);
+});
+
+test("dropdown menus use a shared top-layer controller instead of relying on local z-index", async () => {
+  const html = await read("index.html");
+  const controller = await read("dropdown-top-layer.js");
+  assert.ok(html.indexOf("dropdown-top-layer.js") > html.indexOf("video-catalog.js"));
+  assert.match(controller, /showPopover/);
+  assert.match(controller, /hidePopover/);
+  assert.match(controller, /getBoundingClientRect/);
+  assert.match(controller, /\.sc-menu/);
+  assert.match(controller, /\.sc-video-menu/);
+  assert.match(controller, /\.sc-tagdd-menu/);
+  assert.match(controller, /\.sc-video-catalog-menu/);
+  assert.match(controller, /data-vc-menu/);
+  assert.match(controller, /ResizeObserver|addEventListener\(["']resize/);
+  assert.match(controller, /addEventListener\(["']scroll/);
+});
+
+test("dropdown overlay styles escape clipping without changing module content clipping globally", async () => {
+  const css = await read("library-groups.css");
+  assert.match(css, /:popover-open/);
+  assert.match(css, /position:\s*fixed/);
+  assert.match(css, /z-index:\s*2147483647/);
+  assert.match(css, /max-height:\s*min\(/);
+  assert.match(css, /\.sc-library-subgroup\s*\{[^}]*overflow:\s*visible[^}]*\}/s);
 });
