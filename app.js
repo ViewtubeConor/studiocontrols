@@ -435,7 +435,7 @@ function render() {
     const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
+    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
