@@ -191,8 +191,11 @@ test("five-row segmented geometry stays consistent with every global size tier",
     ["micro", 12, 1, 10, 11, 56],
     ["mini", 20, 1.5, 17, 18.5, 94],
     ["compact", 28, 2, 24, 26, 132],
+    ["medium", 36, 3, 30, 33, 168],
     ["standard", 44, 3, 38, 41, 208],
-    ["supreme", 60, 3, 54, 57, 288]
+    ["supreme", 60, 3, 54, 57, 288],
+    ["macro", 76, 5, 66, 71, 360],
+    ["titanic", 92, 6, 80, 86, 436]
   ];
   for (const [tier, outer, stroke, expectedFace, expectedFollowingRow, expectedFiveRowGroup] of tiers) {
     const face = outer - 2 * stroke;
