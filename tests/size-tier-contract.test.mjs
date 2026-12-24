@@ -37,8 +37,10 @@ test("all five tiers define complete global and scoped geometry tokens", async (
     }
   }
   assert.ok(css.includes("var(--sc-icon-size, var(--sc-font-size))"));
-  assert.ok(css.includes("--sc-textarea-font-size:clamp("));
-  assert.ok(css.includes("--sc-textarea-min-height:calc(var(--sc-height)*"));
+  assert.ok(tokens.includes("--sc-textarea-font-size: clamp("));
+  assert.ok(tokens.includes("--sc-textarea-min-height: calc(var(--sc-height)*"));
+  assert.ok(css.includes("width:var(--sc-chevron-size); height:var(--sc-chevron-size);"));
+  assert.ok(tokens.includes("[data-fixed-size] { --sc-composition-scale: 1;"));
 });
 
 test("tier ratios preserve the documented 60, 44, 28, 20 and 12 pixel height lattice", async () => {
