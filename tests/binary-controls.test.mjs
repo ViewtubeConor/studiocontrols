@@ -125,9 +125,9 @@ test("radio build, orbit and spiral modes have explicit visible motion styling",
 
 test("bar tooltip and side word face match library x2 geometry", async () => {
   const css = await read("../studio-controls.css");
-  assert.ok(css.includes("width:96px"));
-  assert.ok(css.includes("height:40px"));
-  assert.ok(css.includes("font:1000 28px/40px"));
+  assert.ok(css.includes("width:calc(var(--sc-height)*2.181818)"));
+  assert.ok(css.includes("height:calc(var(--sc-height)*.909091)"));
+  assert.ok(css.includes("font:1000 calc(var(--sc-font-size)*.736842)/calc(var(--sc-height)*.909091)"));
   assert.ok(css.includes("--sc-tooltip-spout:12px"));
   assert.ok(css.includes("padding:0 calc(var(--sc-stroke)*1.33)"));
   assert.ok(css.includes('justify-content:flex-start'));

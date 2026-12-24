@@ -44,7 +44,7 @@ test("inner sections use the shared tier geometry and ViewTube intermodule rail 
 
 test("inner sections bleed to the collapsing module's inner edges without nesting another accordion", () => {
   assert.match(css, /\.sc-collapsing\s*>\s*\.sc-module-body\s*>\s*\.sc-inner-section/);
-  assert.match(css, /\.sc-inner-section-body\s*\{[^}]*padding:8px 0/s);
+  assert.ok(css.includes("padding:max(2px, calc(var(--sc-height) * .181818)) 0;"));
   assert.match(app, /<details class="sc-inner-section"[^>]*open>/);
   assert.match(app, /<summary class="sc-inner-section-head">/);
   assert.match(app, /MODULE CONTENT/);
@@ -74,7 +74,7 @@ test("inner sections import the StudioMultiSectionModule 220ms ease disclosure a
   const bodyStart = css.indexOf(bodySelector);
   assert.notEqual(bodyStart, -1, "inner section body motion rule exists");
   const body = css.slice(bodyStart, css.indexOf("}", bodyStart));
-  for (const expected of ["display:block", "min-height:0", "overflow:hidden", "visibility:hidden", "pointer-events:none", "transition:visibility 0s var(--sc-disclosure-duration)", "padding:0 12px"]) {
+  for (const expected of ["display:block", "min-height:0", "overflow:hidden", "visibility:hidden", "pointer-events:none", "transition:visibility 0s var(--sc-disclosure-duration)", "padding:0 var(--sc-module-body-inset"]) {
     assert.ok(body.includes(expected), "inner section closed state includes " + expected);
   }
   assert.equal(css.includes(".sc-inner-section:not([open]) > .sc-inner-section-body { display:none; }"), false);
@@ -83,7 +83,7 @@ test("inner sections import the StudioMultiSectionModule 220ms ease disclosure a
   const openBodyStart = css.indexOf(openBodySelector);
   assert.notEqual(openBodyStart, -1, "inner section open body motion rule exists");
   const openBody = css.slice(openBodyStart, css.indexOf("}", openBodyStart));
-  for (const expected of ["visibility:visible", "pointer-events:auto", "transition:visibility 0s", "padding:12px"]) {
+  for (const expected of ["visibility:visible", "pointer-events:auto", "transition:visibility 0s", "padding:var(--sc-module-body-inset"]) {
     assert.ok(openBody.includes(expected), "inner section open state includes " + expected);
   }
 });
