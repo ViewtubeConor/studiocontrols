@@ -202,6 +202,7 @@ Preserve every unique, intended design and behavior from the repository's active
 - [ ] Complete the branch-by-branch comparison and record a disposition for every source branch.
 - [x] Port batch 1: organized library groups, Elements family, intermodule full-width/shared-divider rules, and dropdown top-layer controller.
 - [x] Preserve the standalone seven-group layout review prototype and its regression test.
+- [x] Port the unique Upload Frame video-preview behavior: local video selection, muted inline preview, playback cleanup, object-URL revocation, and video-specific display styles; add regression coverage.
 - [ ] Port or explicitly mark superseded the unique work from remaining component-family branches.
 - [ ] Run focused and full test suites. The test command is known, but this environment cannot clone GitHub (DNS/network unavailable), so no local test execution has occurred.
 - [ ] Deploy and visually inspect preview.
@@ -216,6 +217,7 @@ Preserve every unique, intended design and behavior from the repository's active
 - Added regression tests for the new library/layout/overlay contracts.
 - Reconciled the full 36-item specimen inventory: StudioButton, word-toggle-controls, publish-bar, slider-input, legend-multi-dropdown and playlist-multi-dropdown are now assigned to their appropriate families; every expected selector appears exactly once inside the GROUPS registry.
 - Added the standalone layout preview HTML and its test.
+- Added local video preview support to StudioUploadFrame while retaining the existing image preview and rotating multi-file behavior.
 - Closed overlapping PRs #235, #238 and temporary integration PR #240 after porting their intended changes into this branch. Also closed historical PRs #199, #203 and #204 after preserving their relevant organization and preview work. None were merged to `main`.
 - Still-open component PRs #142, #144, #129, #71 and #42 remain under slider/binary/split-rail reconciliation; do not merge their stale branches wholesale.
 - Source-level checks on the integration branch passed. This is not a substitute for running `npm test` or browser verification.
