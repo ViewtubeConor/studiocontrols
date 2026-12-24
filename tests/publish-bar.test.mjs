@@ -64,7 +64,7 @@ test("date face shows month/day numerals only", () => {
 test("hours and minutes are adjacent two-column sections with two-column option grids", () => {
   assert.match(js, /pb-time-group pb-hours/);
   assert.match(js, /pb-time-group pb-minutes/);
-  assert.match(css, /\.pb-time\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*grid-template-columns:\s*repeat\(2,max-content\)/s);
   assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css + js, /pb-g3|pb-scroll/);
 });
