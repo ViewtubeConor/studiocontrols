@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const mountLibraryGroups = () => {
   const GROUPS = [
     {
       id: "buttons",
@@ -61,6 +62,7 @@
         '[data-primitive-family="word-toggle-controls"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
+        '[data-primitive-family="slider-input"],
         '[data-primitive-family="rect-switch"]',
         '.sc-word-toggle-library'
       ]
@@ -260,4 +262,8 @@
   if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
   host.setAttribute("aria-label", "Confirmed primitive library, organized into " + resolved.length + " groups");
+  };
+  // Mount after all deferred family scripts have had a chance to register their sections.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountLibraryGroups, { once: true });
+  else mountLibraryGroups();
 })();
