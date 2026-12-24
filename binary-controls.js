@@ -246,7 +246,6 @@
     create({ label = "Select asset", checked = false, size = "supreme" } = {}) {
       const control = makeControl({ kind: "x-checkbox", skin: "solid", checked });
       control.dataset.size = size;
-      control.dataset.fixedSize = size;
       control.setAttribute("aria-label", label);
       control.addEventListener("click", () => {
         const next = control.getAttribute("aria-checked") !== "true";
