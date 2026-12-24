@@ -33,7 +33,7 @@ The page/module row remains full-width. Fixed ratios apply to the actual face, m
 
 ## Composition behavior
 
-Every primitive specimen is a `.sc-tier-scope`. Composite layouts declare `data-size-tier-scope="composition"` and use the same inherited token map. The global picker updates every `[data-size]` node and every declared tier scope.
+Every primitive specimen is a `.sc-tier-scope`. Composite layouts declare `data-size-tier-scope="composition"` and use the same inherited token map. The global picker updates every `[data-size]` node and every declared tier scope. Each size-bearing node receives the full token map itself, so an explicit `data-fixed-size` exception also receives its own correct height, stroke, radius, typography, icon, focus, and split-rail ratios rather than only retaining a label attribute.
 
 Composition policy labels describe how the composition's base tier is chosen:
 
