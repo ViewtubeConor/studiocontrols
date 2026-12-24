@@ -133,10 +133,5 @@
     panel?.setAttribute("aria-hidden", String(!next));
   });
 
-  host.addEventListener("keydown", (event) => {
-    if (event.target.closest("[data-vt-demo-toggle]") && (event.key === "Enter" || event.key === " ")) {
-      event.preventDefault();
-      event.target.closest("[data-vt-demo-toggle]").click();
-    }
-  });
+
 })();
