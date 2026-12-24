@@ -43,11 +43,11 @@
 .pb .pb-out:not([aria-selected="true"]) { background:color-mix(in srgb,var(--sc-primary) 22%,white); }
 
 /* Calendar header, weekdays, day grid, quick days. */
-.pb-quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+.pb-quick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
 /* Tall quick-day buttons: name on top, larger M/D date underneath. */
-.pb .sc-option.pb-quick-option { flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--sc-stroke) * .5); height:auto; min-height:calc(var(--sc-height) * 1.9); padding:0 2px; }
-.pb-q-label { font-size:calc(var(--sc-font-size) * .42); line-height:1; }
-.pb-q-date { font-size:var(--sc-font-size); line-height:1; }
+.pb .sc-option.pb-quick-option { box-sizing:border-box; min-width:0; flex-direction:column; align-items:center; justify-content:center; gap:calc(var(--sc-stroke) * .35); height:auto; min-height:calc(var(--sc-height) * 1.2); padding:0 2px; }
+.pb-q-label { font-size:calc(var(--sc-font-size) * .36); line-height:1; white-space:nowrap; }
+.pb-q-date { font-size:calc(var(--sc-font-size) * .72); line-height:1; }
 .pb-head { display:grid; grid-template-columns:var(--sc-height) 1fr var(--sc-height); gap:var(--sc-dropdown-row-gap); }
 .pb-head strong { display:grid; place-items:center; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); }
 .pb-nav svg { width:var(--sc-chevron-size); height:var(--sc-chevron-size); fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; }
