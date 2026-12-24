@@ -1928,7 +1928,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   display:flex;
   align-items:center;
   min-width:0;
-  padding:0 12px;
+  padding:0 calc(var(--sc-height)*.272727);
   overflow:hidden;
   color:#000;
   font-family:var(--sc-font);
@@ -2350,7 +2350,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   overflow:hidden;
   visibility:hidden;
   pointer-events:none;
-  padding:0 12px;
+  padding:0 var(--sc-module-body-inset, max(2px, calc(var(--sc-height)*.272727)));
   transition:visibility 0s var(--sc-disclosure-duration);
 }
 .sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body {
