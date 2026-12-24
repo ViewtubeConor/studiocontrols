@@ -9,7 +9,6 @@ test("mainline primitive inventory is fully represented in the seven library gro
   const expectedSelectors = [
     '[data-primitive="StudioSplitButton"]',
     '[data-primitive="StudioSquareIconButton"]',
-    '[data-primitive="StudioButton"]',
     '[data-primitive="StudioTextInput"]',
     '[data-primitive="StudioTextArea"]',
     '[data-primitive="StudioTextBox"]',
@@ -26,14 +25,11 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive="StudioSegmentedControls"]',
     '[data-primitive-family="binary-controls"]',
     '[data-primitive-family="word-toggles"]',
-    '[data-primitive-family="word-toggle-controls"]',
     '[data-primitive-family="publish-bar"]',
     '[data-primitive-family="number-controls"]',
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
     '[data-primitive="StudioDropdown"]',
-    '[data-primitive-family="legend-multi-dropdown"]',
-    '[data-primitive-family="playlist-multi-dropdown"]',
     '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
     '[data-primitive="StudioCloseableBadge"]',
@@ -45,7 +41,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 36, "the current library inventory contains 36 assigned specimens");
+  assert.equal(expectedSelectors.length, 32, "the current library inventory contains 36 assigned specimens");
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
     count: registry.split(selector).length - 1
@@ -90,26 +86,26 @@ test("the component grid is moved outside the delegated primitive event host", a
   assert.match(source, /#component-grid/);
 });
 
-test("new mainline families are independent inner-section specimens", async () => {
+test("composed dropdown and button factories remain mounted through their real owners", async () => {
   const registry = await read("library-groups.js");
   const html = await read("index.html");
   const app = await read("app.js");
   const playlist = await read("playlist-dropdown.js");
-  const wordToggle = await read("word-toggle-controls.js");
-  const buttonSpecimen = await read("studio-button-specimen.js");
+  const wordToggle = await read("word-toggles.js");
+  const button = await read("studio-button.js");
+  const publishBar = await read("publish-bar.js");
 
   for (const selector of [
-    '[data-primitive="StudioButton"]',
-    '[data-primitive-family="legend-multi-dropdown"]',
-    '[data-primitive-family="playlist-multi-dropdown"]',
-    '[data-primitive-family="word-toggle-controls"]',
+    '[data-primitive="StudioDropdown"]',
+    '.sc-word-toggle-library',
     '[data-primitive-family="publish-bar"]'
-  ]) assert.ok(registry.includes(selector), selector + " must have its own subgroup");
+  ]) assert.ok(registry.includes(selector), selector + " must have a library group");
 
-  assert.match(app, /dataset\.primitiveFamily = "legend-multi-dropdown"/);
-  assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
-  assert.match(playlist, /dataset\.primitiveFamily = "playlist-multi-dropdown"/);
-  assert.match(wordToggle, /primitiveFamily = "word-toggle-controls"/);
-  assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
-  assert.match(html, /studio-button-specimen\.js/);
+  assert.match(app, /StudioLegendMulti\.create/);
+  assert.match(playlist, /data-playlist-dropdown-stage/);
+  assert.match(playlist, /\[data-primitive="StudioDropdown"\] \.sc-family-container/);
+  assert.match(wordToggle, /sc-word-toggle-library/);
+  assert.match(button, /data-vt-studio-button="true"/);
+  assert.match(html, /studio-button\.js/);
+  assert.match(publishBar, /primitiveFamily = "publish-bar"/);
 });
