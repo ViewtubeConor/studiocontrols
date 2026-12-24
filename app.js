@@ -448,21 +448,19 @@ function render() {
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
-  const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
-  const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
-  if (dropdownExamples) {
-    const legendStage = document.createElement("div");
-    legendStage.className = "sc-stage";
-    legendStage.append(StudioLegendMulti.create({
-      id: "legend-standard",
-      label: "LEGEND",
-      items: LEGEND_MULTI_OPTIONS,
-      selectedValues: ["a"],
-      triggerAriaLabel: "Legend filters",
-      menuAriaLabel: "Legend filters"
-    }));
-    dropdownExamples.append(legendStage);
-  }
+  const legendSection = document.createElement("section");
+  legendSection.className = "sc-section sc-legend-multi-specimen";
+  legendSection.dataset.primitiveFamily = "legend-multi-dropdown";
+  legendSection.innerHTML = '<div class="sc-section-head"><h2>LEGEND MULTI-DROPDOWN</h2><p>SHARED MULTI-SELECT DROPDOWN · KEYBOARD + ARIA</p></div><div class="sc-family-versions">STANDARD · MULTI-SELECT · CLEAR ALL</div><div class="sc-stage" data-legend-multi-stage></div>';
+  legendSection.querySelector("[data-legend-multi-stage]").append(StudioLegendMulti.create({
+    id: "legend-standard",
+    label: "LEGEND",
+    items: LEGEND_MULTI_OPTIONS,
+    selectedValues: ["a"],
+    triggerAriaLabel: "Legend filters",
+    menuAriaLabel: "Legend filters"
+  }));
+  host.append(legendSection);
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);
