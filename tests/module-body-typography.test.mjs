@@ -19,9 +19,9 @@ test("module body typography is sourced once and reused by every non-panel modul
 
 test("panel icons use global icon defaults and multi-section rail faces are square", async () => {
   const shared = await read("../module-body-typography.css");
-  assert.match(shared, /width:min\(var\(--sc-font-size\),90%\)/);
+  assert.match(shared, /width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/);
   assert.match(shared, /stroke-width:var\(--sc-icon-stroke\)/);
-  assert.match(shared, /transform:translateY\(-3px\)/);
+  assert.match(shared, /transform:translateY\(calc\(var\(--sc-height\)\*-.068182\)\)/);
   assert.match(shared, /height:calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)/);
   assert.match(shared, /width:calc\(var\(--sc-ms-height\) - var\(--sc-ms-stroke\)\)/);
 });
