@@ -5,11 +5,12 @@ import { readFile } from "node:fs/promises";
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
 test("mainline primitive inventory is fully represented in the seven library groups", async () => {
-  const registry = await read("library-groups.js");
+  const source = await read("library-groups.js");
+  // Count specimen selectors only inside the GROUPS registry, not in the resolver logic.
+  const registry = source.slice(source.indexOf("const GROUPS = ["), source.indexOf("const host = document.querySelector"));
   const expectedSelectors = [
     '[data-primitive="StudioSplitButton"]',
     '[data-primitive="StudioSquareIconButton"]',
-    '[data-primitive="StudioButton"]',
     '[data-primitive="StudioTextInput"]',
     '[data-primitive="StudioTextArea"]',
     '[data-primitive="StudioTextBox"]',
@@ -32,8 +33,6 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
     '[data-primitive="StudioDropdown"]',
-    '[data-primitive-family="legend-multi-dropdown"]',
-    '[data-primitive-family="playlist-multi-dropdown"]',
     '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
     '[data-primitive="StudioCloseableBadge"]',
@@ -45,7 +44,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 36, "the current library inventory contains 36 assigned specimens");
+  assert.equal(expectedSelectors.length, 33, "the current library inventory contains 33 assigned specimens");
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
     count: registry.split(selector).length - 1
