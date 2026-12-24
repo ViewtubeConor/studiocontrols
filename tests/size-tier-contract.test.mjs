@@ -15,7 +15,8 @@ test("global tier application updates every responsive size surface but preserve
   const app = await read("../app.js");
   assert.match(app, /function applyTier\(tier\)/);
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
-  assert.match(app, /querySelectorAll\("\[data-size\], \[data-size-tier-scope\]"\)/);
+  assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
+  assert.match(app, /querySelectorAll\("\[data-size\]"\)/);
   assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
   assert.match(app, /function resolveCompositionBase\(scope\)/);
   assert.match(app, /scope\.dataset\.sizeTierPolicy === "dominant"/);
