@@ -49,10 +49,17 @@
       : Math.min(viewportHeight - 8, rect.bottom + 4) + "px";
   }
 
+  function isOpen(menu) {
+    if (menu.hidden) return false;
+    const dropdown = menu.closest(".sc-dropdown, .sc-video-catalog");
+    if (dropdown) return dropdown.dataset.open === "true";
+    return true;
+  }
+
   function sync(menu) {
     if (!supportsPopover || !menu.isConnected) return;
     if (!menu.hasAttribute("popover")) menu.setAttribute("popover", "manual");
-    if (menu.hidden) {
+    if (!isOpen(menu)) {
       if (menu.matches(":popover-open")) menu.hidePopover();
       openMenus.delete(menu);
       return;
@@ -72,7 +79,7 @@
 
   function reposition() {
     openMenus.forEach((menu) => {
-      if (!menu.isConnected || menu.hidden || !menu.matches(":popover-open")) {
+      if (!menu.isConnected || !isOpen(menu) || !menu.matches(":popover-open")) {
         openMenus.delete(menu);
         return;
       }
@@ -86,7 +93,9 @@
       for (const record of records) {
         if (record.type === "attributes" && record.target instanceof Element) {
           if (record.target.matches(MENU_SELECTOR)) sync(record.target);
-          else scan(record.target);
+          else if (record.target.matches(".sc-dropdown, .sc-video-catalog")) {
+            record.target.querySelectorAll(MENU_SELECTOR).forEach(sync);
+          } else scan(record.target);
         }
         for (const node of record.addedNodes) scan(node);
       }
@@ -95,7 +104,7 @@
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ["hidden"]
+      attributeFilter: ["hidden", "data-open"]
     });
     window.addEventListener("resize", reposition, { passive: true });
     window.addEventListener("scroll", reposition, { passive: true, capture: true });
