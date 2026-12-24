@@ -31,3 +31,29 @@ test("dropdown menu layering does not install a viewport-repositioning system", 
   const html = await read("../index.html");
   assert.doesNotMatch(html, /dropdown-top-layer\.js/);
 });
+
+test("every dropdown family uses the shared native top layer when supported", async () => {
+  const layer = await read("../dropdown-layer.js");
+  const legend = await read("../legend-multi.js");
+  const video = await read("../video-catalog.js");
+  const spectrum = await read("../spectrum-tag-dropdowns.js");
+  const html = await read("../index.html");
+  assert.match(layer, /showPopover/);
+  assert.match(layer, /position-anchor/);
+  assert.doesNotMatch(layer, /getBoundingClientRect|scrollIntoView|scrollTo\s*\(/);
+  assert.match(legend, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
+  assert.match(video, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
+  assert.match(spectrum, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
+  assert.ok(html.indexOf('src="./dropdown-layer.js"') < html.indexOf('src="./legend-multi.js"'));
+});
+
+test("global dropdown layer uses browser top-layer and anchor positioning instead of parent overflow exceptions", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-menu\[data-sc-native-top-layer="true"\]/);
+  assert.match(css, /\.sc-video-catalog-menu\[data-sc-native-top-layer="true"\]/);
+  assert.match(css, /\.sc-tagdd-menu\[data-sc-native-top-layer="true"\]/);
+  assert.match(css, /top:\s*anchor\(bottom\)/);
+  assert.match(css, /left:\s*anchor\(left\)/);
+  assert.match(css, /width:\s*anchor-size\(width\)/);
+  assert.match(css, /position-try-fallbacks:\s*flip-block,\s*flip-inline/);
+});
