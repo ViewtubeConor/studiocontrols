@@ -77,6 +77,6 @@ A passing source-level test run is not a substitute for browser verification. Be
 3. Re-run the complete suite and verify the next Render deployment commit before marking the library fully certified.
 
 
-## Merge and deployment gate
+## Merge and deployment record
 
-Do not merge or deploy this branch while the required checks are failing or while the browser verification above is incomplete. Once checks are green, compare the recovery branch against the then-current main, open/refresh the PR, review its exact changed-file list, merge using the repository's configured merge policy, and verify the Render production deployment reports the resulting main commit. Never report a merge or deployment without checking the resulting SHA and deployment status.
+The recovery PR has been merged and the corresponding Render deployment is live; the exact commit and verification limitations are recorded in the Final mainline result section above. Do not treat the merge as evidence that the full suite or browser-level visual certification is complete. Continue with the listed follow-up work before declaring the library fully certified.
