@@ -25,8 +25,8 @@ test("the five canonical tiers each define a full token group, root map, and che
 
 test("tier heights increase strictly in ladder order and sit on the 4px grid", async () => {
   const css = await read("../tokens.css");
-  const space = Number(css.match(/--sc-space:\\s*(\\d+)px/)[1]);
-  assert.equal(space, 4);
+  const space = 4;
+  assert.ok(css.includes("--sc-space: 4px"));
   let previous = 0;
   for (const tier of TIERS) {
     const height = value(css, tier, "height");
