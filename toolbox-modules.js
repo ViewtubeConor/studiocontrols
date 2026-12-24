@@ -25,8 +25,21 @@
       <span class="sc-vt-disclosure-stack">${expandIcon(size, "expand")}${expandIcon(size, "shrink")}</span>
     </button>`;
 
+  const levelTwo = ({ title, iconName, id, value, option }) => `
+    <section class="sc-vt-level-2" data-vt-demo-level="2" aria-label="${title}">
+      <header class="sc-vt-level-2-head"><span>${icon(iconName, 18)}</span><strong>${title}</strong></header>
+      <div class="sc-vt-level-2-body">
+        <div class="sc-vt-field"><span>ACTIVE VALUE</span><strong>${value}</strong></div>
+        <label class="sc-vt-select-frame"><span>MODE</span><select aria-label="${title} mode"><option>${option}</option><option>STANDARD</option><option>ADVANCED</option></select></label>
+        <div class="sc-vt-level-2-actions">
+          <button class="sc-vt-action" type="button">OPEN</button>
+          <button class="sc-vt-action is-secondary" type="button">CONFIGURE</button>
+        </div>
+      </div>
+    </section>`;
+
   const subToolbox = ({ id, title, glyph, open = true, body }) => `
-    <section class="sc-vt-subtoolbox" data-vt-demo-shell data-open="${open}" aria-label="${title}">
+    <section class="sc-vt-subtoolbox" data-vt-demo-shell data-vt-demo-level="1" data-open="${open}" aria-label="${title}">
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <h4 class="sc-vt-subtoolbox-title">${title}</h4>
@@ -38,32 +51,50 @@
     </section>`;
 
   const mainBody = `
-    <div class="sc-vt-toolbox-intro">
-      <span class="sc-vt-eyebrow">WORKSPACE / TOOL COLLECTION</span>
+    <div class="sc-vt-toolbox-intro" data-vt-demo-level="0">
+      <span class="sc-vt-eyebrow">LEVEL 0 / CREATOR WORKSPACE</span>
       <strong>One toolbox. Connected creator systems.</strong>
-      <p>Level 0 owns the tool shell. SubToolboxes group related controls and workflows beneath it.</p>
+      <p>The outer Toolbox owns the workspace. Two-column SubToolboxes organize Level 1 workflows; Level 2 modules contain the actual controls.</p>
     </div>
-    ${subToolbox({
-      id: "vt-demo-generation",
-      title: "GENERATION CONTROLS",
-      glyph: "sparkles",
-      open: true,
-      body: '<div class="sc-vt-control-grid"><div class="sc-vt-field"><span>ACTIVE MODEL</span><strong>GEMINI FLASH</strong></div><div class="sc-vt-field"><span>OUTPUT MODE</span><strong>VIDEO PACKAGE</strong></div><button class="sc-vt-action" type="button">CONFIGURE GENERATION</button><button class="sc-vt-action is-secondary" type="button">VIEW PROMPT</button></div>'
-    })}
-    ${subToolbox({
-      id: "vt-demo-assets",
-      title: "ASSET HANDOFF",
-      glyph: "archive",
-      open: false,
-      body: '<div class="sc-vt-control-grid"><div class="sc-vt-field"><span>DESTINATION</span><strong>CREATOR VAULT</strong></div><div class="sc-vt-field"><span>LINKED PROJECT</span><strong>NAPOLEONIC SERIES</strong></div></div>'
-    })}`;
+    <div class="sc-vt-toolbox-grid" data-vt-demo-level="1">
+      ${subToolbox({
+        id: "vt-demo-generation", title: "GENERATION CONTROLS", glyph: "sparkles", open: true,
+        body: `<div class="sc-vt-level-2-grid">
+          ${levelTwo({title:"MODEL",iconName:"sparkles",id:"model",value:"GEMINI FLASH",option:"FAST GENERATION"})}
+          ${levelTwo({title:"OUTPUT PACKAGE",iconName:"layers",id:"output",value:"VIDEO PACKAGE",option:"VIDEO"})}
+        </div>`
+      })}
+      ${subToolbox({
+        id: "vt-demo-assets", title: "ASSET HANDOFF", glyph: "archive", open: true,
+        body: `<div class="sc-vt-level-2-grid">
+          ${levelTwo({title:"DESTINATION",iconName:"archive",id:"destination",value:"CREATOR VAULT",option:"VAULT"})}
+          ${levelTwo({title:"PROJECT LINK",iconName:"folder-tree",id:"project",value:"NAPOLEONIC SERIES",option:"CURRENT PROJECT"})}
+        </div>`
+      })}
+      ${subToolbox({
+        id: "vt-demo-review", title: "REVIEW & ANALYTICS", glyph: "sliders", open: false,
+        body: `<div class="sc-vt-level-2-grid">
+          ${levelTwo({title:"QUALITY CHECK",iconName:"check",id:"quality",value:"READY",option:"FULL REVIEW"})}
+          ${levelTwo({title:"PERFORMANCE",iconName:"chart",id:"performance",value:"RETENTION",option:"ANALYTICS"})}
+        </div>`
+      })}
+      ${subToolbox({
+        id: "vt-demo-publishing", title: "PUBLISHING", glyph: "layers", open: false,
+        body: `<div class="sc-vt-level-2-grid">
+          ${levelTwo({title:"SCHEDULE",iconName:"calendar",id:"schedule",value:"NEXT AVAILABLE",option:"SCHEDULE"})}
+          ${levelTwo({title:"DESTINATION",iconName:"download",id:"publish-destination",value:"YOUTUBE",option:"CHANNEL"})}
+        </div>`
+      })}
+    </div>`;
 
   const main = document.createElement("section");
   main.className = "sc-section sc-tier-scope sc-vt-reference-scope";
   main.dataset.primitive = "StudioToolboxModule";
   main.dataset.size = "supreme";
   main.dataset.sizeTierScope = "composition";
-  main.dataset.sizeTierBase = "supreme";
+  main.dataset.sizeTierBase = "titanic";
+  main.dataset.sizeTierBaseDesktop = "titanic";
+  main.dataset.sizeTierBaseMobile = "macro";
   main.dataset.sizeTierPolicy = "largest";
   main.setAttribute("aria-label", "ViewTube main Toolbox module recreation");
   main.innerHTML = `
@@ -84,7 +115,9 @@
   sub.dataset.primitive = "StudioSubToolboxModule";
   sub.dataset.size = "supreme";
   sub.dataset.sizeTierScope = "composition";
-  sub.dataset.sizeTierBase = "supreme";
+  sub.dataset.sizeTierBase = "macro";
+  sub.dataset.sizeTierBaseDesktop = "macro";
+  sub.dataset.sizeTierBaseMobile = "supreme";
   sub.dataset.sizeTierPolicy = "largest";
   sub.setAttribute("aria-label", "ViewTube SubToolbox module recreation");
   sub.innerHTML = `
