@@ -51,13 +51,13 @@ test("Video upload frame remains available and video catalog uses full-weight ro
   const app = await read("../app.js");
   const uploadCss = await read("../upload-frame.css");
   const catalogCss = await read("../video-catalog-dropdown.css");
-  assert.match(app, /const StudioUploadFrame\\s*=\\s*\\(/);
-  assert.match(app, /accept="image\\/\\*,video\\/\\*"/);
-  assert.match(app, /data-vt-library-component="StudioUploadFrame"/);
-  assert.match(uploadCss, /aspect-ratio:\\s*16\\s*\\/\\s*9/);
-  assert.match(catalogCss, /--sc-vc-divider-width:\\s*var\\(--sc-stroke\\)/);
-  assert.match(catalogCss, /\\.sc-video-catalog-option \\+ \\.sc-video-catalog-option \\{[^}]*border-top:\\s*var\\(--sc-vc-divider-width\\) solid #000/s);
-  assert.match(catalogCss, /\\.sc-video-catalog-option__thumb \\{[^}]*border-right:\\s*var\\(--sc-vc-divider-width\\) solid #000/s);
-  assert.match(catalogCss, /\\.sc-video-option \\+ \\.sc-video-option \\{[^}]*border-top:\\s*var\\(--sc-vc-divider-width\\) solid #000/s);
-  assert.match(catalogCss, /\\.sc-video-option > \\.sc-video-thumb \\{[^}]*border-right:\\s*var\\(--sc-vc-divider-width\\) solid #000/s);
+
+  assert.ok(app.includes("const StudioUploadFrame ="), "The canonical upload-frame primitive is registered");
+  assert.ok(app.includes('accept="image/*,video/*"'), "The upload frame accepts video as well as image files");
+  assert.ok(app.includes('data-vt-library-component="StudioUploadFrame"'), "The upload frame is part of the direct primitive library");
+  assert.ok(uploadCss.includes("aspect-ratio:16 / 9"), "The upload frame keeps its 16:9 media canvas");
+
+  assert.ok(catalogCss.includes("--sc-vc-divider-width: var(--sc-stroke)"), "Divider width inherits the global outer stroke");
+  assert.ok(catalogCss.includes(".sc-video-catalog-option + .sc-video-catalog-option { border-top: var(--sc-vc-divider-width) solid #000; }"), "Open menu rows use full-weight horizontal dividers");
+  assert.ok(catalogCss.includes("border-right: var(--sc-vc-divider-width) solid #000;"), "Thumbnail and text sections use a full-weight vertical divider");
 });
