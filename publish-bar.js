@@ -59,10 +59,10 @@
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
         <div class="pb-sides"><section class="pb-cal"></section><section class="pb-time">
-          <div class="pb-heads"><span>HOUR</span></div><div class="pb-g3" data-hours></div>
-          <div class="pb-heads"><span>MIN</span></div><div class="pb-g3" data-mins></div>
+          <div class="pb-time-group pb-hours"><div class="pb-heads"><span>HOUR</span></div><div class="pb-time-options" data-hours></div></div>
+          <div class="pb-time-group pb-minutes"><div class="pb-heads"><span>MIN</span></div><div class="pb-time-options" data-mins></div></div>
         </section></div>
-        <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE</button></div>
+        <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
       </div>`;
     const q = (sel) => root.querySelector(sel);
     const [dateFace, timeFace] = root.querySelectorAll(".pb-face");
@@ -76,7 +76,7 @@
       root.querySelectorAll("[data-h]").forEach((b) => { const on = String(Number(b.dataset.h) % 12 === Math.floor(s.t / 60) % 12); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       root.querySelectorAll("[data-m]").forEach((b) => { const on = String(Number(b.dataset.m) === s.t % 60); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();
-      q(".pb-foot span").textContent = past ? "THAT TIME HAS PASSED" : `${dateText(s.date)} · ${clock(s.t)} ${half(s.t)}`;
+      q(".pb-foot span").textContent = past ? "THAT TIME HAS PASSED" : "";
       q("[data-go]").disabled = past;
       q("[data-go]").textContent = "SCHEDULE";
     };
@@ -119,7 +119,12 @@
 
     const setOpen = (next) => {
       s.open = next;
-      q(".pb-panel").hidden = !next;
+      const panel = q(".pb-panel");
+      const anchor = q(".pb-bar");
+      globalThis.StudioDropdownLayer?.attach(anchor, panel);
+      panel.style.width = "max-content";
+      if (next) globalThis.StudioDropdownLayer?.open(panel);
+      else globalThis.StudioDropdownLayer?.close(panel);
       root.querySelectorAll("[data-toggle]").forEach((b) => b.setAttribute("aria-expanded", String(next)));
     };
     root.addEventListener("click", (e) => {
@@ -127,7 +132,13 @@
       if (!b || b.disabled || b.dataset.step) return;
       const d = b.dataset;
       if (d.toggle !== undefined) return setOpen(!s.open);
-      if (d.go !== undefined) { b.textContent = "SCHEDULED"; emit("publishschedule"); return; }
+      if (d.go !== undefined) {
+        const selected = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`);
+        if (selected <= new Date()) { paintTime(); return; }
+        b.textContent = "SCHEDULED";
+        emit("publishschedule");
+        return;
+      }
       if (d.date) { s.date = d.date; s.view = d.date.slice(0, 8) + "01"; }
       else if (d.month) s.view = addMonths(s.view, Number(d.month));
       else if (d.half) s.t = (s.t % 720) + (d.half === "PM" ? 720 : 0);
