@@ -405,10 +405,43 @@ function applyTextFormat(format) {
   });
 }
 const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
+const SIZE_METRICS = Object.freeze({
+  supreme: Object.freeze({ height:60 }),
+  standard: Object.freeze({ height:44 }),
+  compact: Object.freeze({ height:28 }),
+  mini: Object.freeze({ height:20 }),
+  micro: Object.freeze({ height:12 })
+});
+function resolveCompositionBase(scope) {
+  const existing = scope.dataset.sizeTierBase;
+  if (SIZE_TIERS.includes(existing)) return existing;
+  const policy = scope.dataset.sizeTierPolicy === "dominant" ? "dominant" : "largest";
+  const counts = new Map(SIZE_TIERS.map((size) => [size, 0]));
+  scope.querySelectorAll("[data-size]").forEach((node) => {
+    if (node.dataset.fixedSize || node.hasAttribute("data-size-tier-scope")) return;
+    const size = node.dataset.size;
+    if (counts.has(size)) counts.set(size, counts.get(size) + 1);
+  });
+  const populated = [...counts].filter(([, count]) => count > 0);
+  if (!populated.length) return SIZE_TIERS.includes(scope.dataset.size) ? scope.dataset.size : "standard";
+  if (policy === "dominant") {
+    populated.sort((a, b) => b[1] - a[1] || SIZE_TIERS.indexOf(a[0]) - SIZE_TIERS.indexOf(b[0]));
+    return populated[0][0];
+  }
+  return populated.map(([size]) => size).sort((a, b) => SIZE_TIERS.indexOf(a) - SIZE_TIERS.indexOf(b))[0];
+}
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
   document.documentElement.dataset.size = selected;
-  document.querySelectorAll("[data-size], [data-size-tier-scope]").forEach((node) => {
+  document.querySelectorAll("[data-size-tier-scope]").forEach((scope) => {
+    const base = resolveCompositionBase(scope);
+    scope.dataset.sizeTierBase = base;
+    scope.dataset.size = selected;
+    const ratio = SIZE_METRICS[selected].height / SIZE_METRICS[base].height;
+    scope.style.setProperty("--sc-composition-scale", ratio.toFixed(6));
+  });
+  document.querySelectorAll("[data-size]").forEach((node) => {
+    if (node.hasAttribute("data-size-tier-scope")) return;
     node.dataset.size = node.dataset.fixedSize || selected;
   });
 }
@@ -467,6 +500,7 @@ document.querySelector("#header-tone").addEventListener("change", (event) => app
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
+document.addEventListener("DOMContentLoaded", () => applyTier(document.querySelector("#size-tier").value), { once:true });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const studioButton = event.target.closest("[data-vt-studio-button]");
