@@ -12,12 +12,15 @@ test("Toolbox and SubToolbox specimens mount after rendering and before intermod
   assert.ok(at('href="./toolbox-modules.css"') > at('href="./module-header-geometry.css"'));
 });
 
-test("both compositions use Supreme as their source-matched, scalable baseline", async () => {
+test("both compositions declare responsive structural baselines without becoming fixed-size specimens", async () => {
   const script = await read("../toolbox-modules.js");
   assert.ok(script.includes('main.dataset.primitive = "StudioToolboxModule"'));
   assert.ok(script.includes('sub.dataset.primitive = "StudioSubToolboxModule"'));
   assert.equal((script.match(/dataset\.sizeTierScope = "composition"/g) || []).length, 2);
-  assert.equal((script.match(/dataset\.sizeTierBase = "supreme"/g) || []).length, 2);
+  assert.match(script, /main\.dataset\.sizeTierBaseDesktop = "titanic"/);
+  assert.match(script, /main\.dataset\.sizeTierBaseMobile = "macro"/);
+  assert.match(script, /sub\.dataset\.sizeTierBaseDesktop = "macro"/);
+  assert.match(script, /sub\.dataset\.sizeTierBaseMobile = "supreme"/);
   assert.equal((script.match(/dataset\.sizeTierPolicy = "largest"/g) || []).length, 2);
   assert.doesNotMatch(script, /data-fixed-size/);
   assert.match(script, /dispatchEvent\(new Event\(['"]change['"]/);
