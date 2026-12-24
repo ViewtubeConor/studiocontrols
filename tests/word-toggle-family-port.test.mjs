@@ -41,7 +41,7 @@ test("horizontal handle uses measured word geometry and the original alternating
   assert.match(script, /Velvet Release/);
   assert.match(css, /--vt-word-toggle-handle-left/);
   assert.match(css, /--vt-word-toggle-handle-width/);
-  assert.match(css, /--wt-pad:calc\\(var\\(--sc-height\\)\\*\\.454545\\)/);
+  assert.ok(css.includes("--wt-pad:calc(var(--sc-height)*.454545)"));
 });
 
 test("vertical handle measures exact word blocks and preserves the source color-wipe variants", async () => {
