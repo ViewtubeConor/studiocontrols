@@ -507,8 +507,6 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const videoMenu = catalog.querySelector(".sc-video-menu");
     globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     catalog.dataset.open = String(open);
-    const videoMenu = catalog.querySelector(".sc-video-menu");
-    globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     videoTrigger.setAttribute("aria-expanded", String(open));
     if (open) globalThis.StudioDropdownLayer?.open(videoMenu);
     else globalThis.StudioDropdownLayer?.close(videoMenu);
