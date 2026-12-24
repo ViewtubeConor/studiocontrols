@@ -89,3 +89,30 @@ test("intermodule organizer is not part of size-tier changes", async () => {
   assert.match(groups, /section\.dataset\.fixedSize = "supreme"/);
   assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
 });
+
+test("nested modules and secondary primitive families scale all geometry, type and icon strokes", async () => {
+  const modules = await read("../module-controls.css");
+  const core = await read("../studio-controls.css");
+  const tagEditor = await read("../tag-editor.css");
+  const rectSwitch = await read("../rect-switch.css");
+  const badges = await read("../closeable-badges.css");
+  const publish = await read("../publish-bar.css");
+  assert.ok(modules.includes("--sc-ms-height:var(--sc-height)"));
+  assert.ok(modules.includes("gap:var(--sc-composition-space,var(--sc-space,4px))"));
+  assert.ok(modules.includes("padding:calc(var(--sc-height)*.272727)"));
+  assert.ok(core.includes("var(--sc-icon-size, var(--sc-font-size))"));
+  assert.ok(core.includes("var(--sc-textarea-text-stroke)"));
+  assert.ok(tagEditor.includes("padding:0 calc(var(--sc-height)*.272727)"));
+  assert.ok(tagEditor.includes("stroke-width:var(--sc-icon-stroke)"));
+  assert.ok(rectSwitch.includes("padding-inline: calc(var(--sc-height)*.227273)"));
+  assert.ok(badges.includes("stroke-width: var(--sc-icon-stroke)"));
+  for (const tier of TIERS) assert.ok(publish.includes('data-size="' + tier + '"'));
+});
+
+test("registered spectrum tag remains an explicit fixed-size donor exception", async () => {
+  const tags = await read("../spectrum-tags.css");
+  const doc = await read("../docs/SIZE-TIER-SCALING.md");
+  assert.ok(tags.includes("height: 16px"));
+  assert.ok(tags.includes(".is-20px"));
+  assert.ok(doc.includes("Named donor exceptions such as the Vault Spectrum Tag"));
+});
