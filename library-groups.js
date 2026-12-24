@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const COMPONENT_GRID_SELECTOR = "#component-grid";
+
   const GROUPS = [
     {
       id: "buttons",
@@ -8,7 +10,8 @@
       icon: "panel-top",
       specimens: [
         '[data-primitive="StudioSplitButton"]',
-        '[data-primitive="StudioSquareIconButton"]'
+        '[data-primitive="StudioSquareIconButton"]',
+        '[data-primitive="StudioButton"]'
       ]
     },
     {
@@ -58,6 +61,8 @@
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive-family="binary-controls"]',
         '[data-primitive-family="word-toggles"]',
+        '[data-primitive-family="word-toggle-controls"]',
+        '[data-primitive-family="publish-bar"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
         '[data-primitive-family="rect-switch"]'
@@ -69,6 +74,8 @@
       icon: "list-filter",
       specimens: [
         '[data-primitive="StudioDropdown"]',
+        '[data-primitive-family="legend-multi-dropdown"]',
+        '[data-primitive-family="playlist-multi-dropdown"]',
         '.sc-section:has(.sc-video-catalog)'
       ]
     },
@@ -88,7 +95,8 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
-        "#component-grid"
+        '[data-primitive-family="vault-asset-list-filmstrip"]',
+        COMPONENT_GRID_SELECTOR
       ]
     }
   ];
@@ -101,7 +109,7 @@
   const resolved = GROUPS.map((group) => ({
     ...group,
     nodes: group.specimens.map((selector) => {
-      const matches = selector === "#component-grid"
+      const matches = selector === COMPONENT_GRID_SELECTOR
         ? [document.querySelector(selector)].filter(Boolean)
         : [...host.children].filter((node) => node.matches(selector));
       if (matches.length !== 1) {
