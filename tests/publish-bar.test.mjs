@@ -92,7 +92,7 @@ test("publisher panel uses the shared native top layer and stable anchor positio
   assert.match(js, /StudioDropdownLayer\?\.open\(q\("\.pb-panel"\)\)/);
   assert.match(js, /StudioDropdownLayer\?\.close\(q\("\.pb-panel"\)\)/);
   assert.match(css, /:popover-open[^}]*animation:\s*pb-panel-enter/);
-  assert.match(shell, /position-try-fallbacks:\\s*flip-block/);
+  assert.match(shell, /position-try-fallbacks:\s*flip-block/);
   assert.doesNotMatch(js, /getBoundingClientRect|scrollTo\(|scrollIntoView/);
 });
 
