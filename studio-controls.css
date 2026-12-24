@@ -2495,8 +2495,3 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   position-try-fallbacks:flip-block, flip-inline;
   z-index:auto;
 }
-.sc-menu:popover-open,
-.sc-video-catalog-menu:popover-open,
-.sc-tagdd-menu:popover-open {
-  display:flex;
-}
