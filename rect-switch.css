@@ -44,7 +44,7 @@
 :root .sc-split-shell.sc-rect-switch > .sc-split-label {
   grid-column: 2;
   justify-content: flex-start;
-  padding-inline: calc(var(--sc-height)*.227273);
+  padding-inline: calc(var(--sc-rail-size)*.263158);
   text-align: left;
 }
 .sc-rect-switch:focus-visible {
@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding-inline: calc(var(--sc-height)*.181818);
+  padding-inline: calc(var(--sc-rail-size)*.210526);
   overflow: hidden;
   color: #000;
   font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
@@ -111,12 +111,12 @@
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
   grid-column: 1;
   justify-content: flex-end;
-  padding-right: calc(var(--sc-height)*.090909);
+  padding-right: 4px;
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
   grid-column: 3;
   justify-content: flex-start;
-  padding-left: calc(var(--sc-height)*.090909);
+  padding-left: 4px;
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,
 :root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--end {
