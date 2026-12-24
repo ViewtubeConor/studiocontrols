@@ -159,7 +159,7 @@
     host.innerHTML = `
       <div class="sc-section-head"><h2>COMPONENT GRID</h2><p>StudioComponentGrid \u00b7 2 \u00d7 2 OR 2 \u00d7 3</p></div>
       <div class="sc-family-versions">THE GRID OWNS THE FRAME AND DIVIDERS \u00b7 EACH CELL HOLDS A REAL PRIMITIVE \u00b7 CHOOSE ROWS, ROW LAYOUT AND PRIMITIVES BELOW</div>
-      <div class="sc-component-grid sc-scope" data-component-grid data-vt-studio-component-grid="true" data-size="${currentTier()}" data-cols="2" data-rows="${state.rows}" role="group" aria-label="Studio control grid"></div>
+      <div class="sc-component-grid sc-scope" data-component-grid data-vt-studio-component-grid="true" data-size-tier-scope="composition" data-size-tier-policy="dominant" data-size="${currentTier()}" data-cols="2" data-rows="${state.rows}" role="group" aria-label="Studio control grid"></div>
       <div class="sc-grid-controls">
         <div class="sc-grid-layout" data-grid-layout></div>
         <div class="sc-grid-pickers" data-grid-pickers></div>

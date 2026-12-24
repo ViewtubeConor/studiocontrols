@@ -6,8 +6,8 @@
   --sc-te-w:calc(var(--sc-stroke) * var(--sc-focus-ratio));
   --sc-te-pale:color-mix(in srgb,var(--sc-primary) 50%,white);
   display:block;height:auto;white-space:normal;line-height:1;cursor:default;-webkit-text-stroke:0;text-transform:uppercase}
-.sc-te-head{margin:0 0 8px;padding:0 2px;font-size:10px;font-weight:900;letter-spacing:.06em}
-.sc-te-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:flex-start;min-width:0}
+.sc-te-head{margin:0 0 calc(var(--sc-height)*.181818);padding:0 calc(var(--sc-height)*.045455);font-size:max(7px,calc(var(--sc-font-size)*.263158));font-weight:900;letter-spacing:.06em}
+.sc-te-list{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--sc-space,4px);align-items:flex-start;min-width:0}
 
 /* ---------- row = one tag; as many as fit share a line ---------- */
 .sc-te-row{flex:0 0 auto;max-width:100%;min-width:0;overflow:visible;
@@ -28,7 +28,7 @@
 .sc-te-item[data-state="input"] .sc-te-shell:focus-within{background-color:var(--sc-field-focus)}
 .sc-te-input{
   --sc-te-txt:var(--sc-primary);
-  display:block;flex:none;min-width:0;height:100%;margin:0;padding:0 12px;border:0;border-radius:0;outline:0;background:transparent;
+  display:block;flex:none;min-width:0;height:100%;margin:0;padding:0 calc(var(--sc-height)*.272727);border:0;border-radius:0;outline:0;background:transparent;
   color:var(--sc-te-txt);-webkit-text-fill-color:var(--sc-te-txt);-webkit-text-stroke:var(--sc-text-stroke) var(--sc-te-txt);caret-color:var(--sc-primary);
   font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);letter-spacing:0;text-transform:uppercase;text-overflow:clip;
   box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
@@ -43,7 +43,7 @@
 .sc-te-plus{flex:0 0 auto;display:grid;place-items:center;width:calc(var(--sc-rail-size) + var(--sc-stroke));height:100%;margin:0;padding:0;
   border:0;border-left:var(--sc-stroke) solid #000;border-radius:0;background:var(--sc-secondary);color:#000;cursor:pointer;
   transition:opacity var(--sc-focus-fade) ease-out}
-.sc-te-plus svg{display:block;width:min(var(--sc-font-size),90%);height:min(var(--sc-font-size),90%);fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke,1.9);stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%}
+.sc-te-plus svg{display:block;width:min(var(--sc-icon-size, var(--sc-font-size)),90%);height:min(var(--sc-icon-size, var(--sc-font-size)),90%);fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke,1.9);stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%}
 .sc-te-plus[aria-disabled="true"]{cursor:default}
 .sc-te-plus[aria-disabled="true"] svg{opacity:.45}
 .sc-te-plus:focus-visible{outline:var(--sc-te-w) solid #000;outline-offset:calc(var(--sc-stroke) * -1)}
@@ -63,7 +63,7 @@
   background:var(--sc-secondary);color:var(--sc-primary);cursor:pointer;opacity:0;visibility:hidden;transition:opacity var(--sc-focus-fade) ease-out,visibility 0s linear var(--sc-focus-fade)}
 .sc-te-item[data-state="tag"] .sc-te-x{opacity:1;visibility:visible;transition:opacity var(--sc-focus-fade) ease-out}
 .sc-te-x svg{width:60%;height:60%;display:block;pointer-events:none}
-.sc-te-x svg line{stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.sc-te-x svg line{stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round}
 .sc-te-x:focus-visible{outline:var(--sc-te-w) solid #000;outline-offset:1px}
 .sc-te-x[data-swapping]{animation:sc-te-swap 180ms linear 3}
 @keyframes sc-te-swap{0%,100%{background:var(--sc-secondary);color:var(--sc-primary)}50%{background:var(--sc-primary);color:var(--sc-secondary)}}
