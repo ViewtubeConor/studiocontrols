@@ -153,7 +153,7 @@
     const measure=index=>{
       const target=el.querySelectorAll("[data-word-index]")[index],r=el.getBoundingClientRect(),t=target.getBoundingClientRect();
       const currentSize=el.dataset.size||size;
-      const inset=({titanic:8,macro:6.5,supreme:5.5,standard:2.75,medium:2.25,compact:2,mini:1.5,micro:1})[currentSize]||2.75;
+      const inset=({titanic:5.5,macro:4,supreme:5.5,standard:2.75,medium:2.25,compact:2,mini:1.5,micro:1})[currentSize]||2.75;
       const sourceSizePx=({titanic:92,macro:76,supreme:60,standard:44,medium:36,compact:28,mini:20,micro:12})[currentSize]||44;
       const minWidth=sourceSizePx*.272727;
       const width=Math.max(t.width-inset*2,minWidth);
