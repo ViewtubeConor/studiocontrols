@@ -116,3 +116,12 @@ test("trigger stays one row: time part hugs content and stacked rows keep a squa
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*minmax\(max-content,1fr\) max-content/s);
   assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
 });
+
+
+test("calendar day cells use half spacing and larger tier-scaled numerals without changing cell height", () => {
+  assert.match(css, /\.pb-g7\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* 1\.2\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:var\(--sc-height\)[^}]*min-height:var\(--sc-height\)/s);
+  assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
+  assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
+});
