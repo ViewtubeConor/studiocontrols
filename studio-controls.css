@@ -2478,3 +2478,20 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media(prefers-reduced-motion:reduce) {
   .sc-square-icon-button,.sc-square-icon-button * { transition:none!important; animation:none!important; }
 }
+
+
+/* Global native top-layer contract: all supported dropdown menus escape every ancestor
+   stacking context and overflow clip. CSS anchors keep them attached without JS viewport movement. */
+.sc-menu[data-sc-native-top-layer="true"],
+.sc-video-catalog-menu[data-sc-native-top-layer="true"],
+.sc-tagdd-menu[data-sc-native-top-layer="true"] {
+  position:fixed;
+  inset:auto;
+  top:anchor(bottom);
+  left:anchor(left);
+  width:anchor-size(width);
+  max-width:calc(100vw - 16px);
+  margin:4px 0 0;
+  position-try-fallbacks:flip-block, flip-inline;
+  z-index:auto;
+}

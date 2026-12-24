@@ -228,3 +228,21 @@
 }
 .sc-video-catalog-menu__message { background: #000; color: var(--sc-primary); }
 .sc-video-catalog-menu__count { background: #fff; color: #000; border-top: var(--sc-stroke) solid #000; }
+
+
+/* Open catalog menus must escape surrounding module/card clipping without
+   moving the page or dynamically repositioning the menu. The trigger remains
+   in place; the menu simply paints over the lower module edge and following
+   sections while open. */
+.sc-video-catalog[data-open="true"] { z-index:100; }
+.sc-stage:has(.sc-video-catalog[data-open="true"]),
+.sc-family-container:has(.sc-video-catalog[data-open="true"]),
+.sc-module-body:has(.sc-video-catalog[data-open="true"]) {
+  overflow:visible;
+}
+.sc-module:has(.sc-video-catalog[data-open="true"]) { overflow:visible; }
+.sc-section:has(.sc-video-catalog[data-open="true"]) {
+  position:relative;
+  z-index:100;
+  overflow:visible;
+}
