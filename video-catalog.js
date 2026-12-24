@@ -338,8 +338,7 @@
       const index = rows.indexOf(document.activeElement);
       event.preventDefault();
       if (event.key === "ArrowDown") rows[Math.min(rows.length - 1, index + 1)]?.focus({ preventScroll: true });
-      else if (index <= 0) input.focus({ preventScroll: true });
-      else rows[index - 1]?.focus({ preventScroll: true });
+      else if (index > 0) rows[index - 1]?.focus({ preventScroll: true });
     });
     document.addEventListener("pointerdown", (event) => { if (state.open && !root.contains(event.target)) setOpen(false, false); });
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { measureTitle(); updateBar(); }).observe(root);
