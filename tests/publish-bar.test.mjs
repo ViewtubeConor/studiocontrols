@@ -101,13 +101,13 @@ test("publisher panel has a restrained primary-and-black lower shadow", () => {
   assert.match(css, /box-shadow:[^;]*color-mix\(in srgb,var\(--sc-primary\)[^;]*#000/s);
 });
 
-test("quick days are tall with the name above a larger M/D date", () => {
+test("quick dates use compact stacked labels and dates", () => {
   assert.match(js, /class="pb-q-label"/);
   assert.match(js, /class="pb-q-date"/);
-  assert.match(css, /\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.9\)/s);
-  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
+  assert.match(css, /\\.pb \\.sc-option\\.pb-quick-option\\s*\\{[^}]*min-height:calc\\(var\\(--sc-height\\) \\* 1\\.2\\)/s);
+  assert.match(css, /\\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.36\\)/s);
+  assert.match(css, /\\.pb-q-date\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.72\\)/s);
 });
-
 test("month and year header uses the full tier font size", () => {
   assert.match(css, /\.pb-head strong\s*\{[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)\/1/s);
 });
