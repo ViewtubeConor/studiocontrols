@@ -242,6 +242,23 @@
     return button;
   }
 
+  globalThis.StudioXCheckbox = Object.freeze({
+    create({ label = "Select asset", checked = false, size = "supreme" } = {}) {
+      const control = makeControl({ kind: "x-checkbox", skin: "solid", checked });
+      control.dataset.size = size;
+      control.dataset.fixedSize = size;
+      control.setAttribute("aria-label", label);
+      control.addEventListener("click", () => {
+        const next = control.getAttribute("aria-checked") !== "true";
+        control.classList.toggle("is-on", next);
+        control.setAttribute("aria-checked", String(next));
+        control.setAttribute("aria-pressed", String(next));
+        control.dataset.state = next ? "on" : "off";
+      });
+      return control;
+    }
+  });
+
   function addRow(parent, component, controls) {
     const row = document.createElement("div");
     row.className = "sc-binary-matrix-row";
