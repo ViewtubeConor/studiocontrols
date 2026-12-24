@@ -10,6 +10,8 @@ test("Vault list and filmstrip composition is registered as a first-class compos
   assert.match(html, /vault-asset-composition\.css/);
   assert.match(html, /vault-asset-composition\.js/);
   assert.match(groups, /vault-asset-list-filmstrip/);
+  assert.ok(html.indexOf("spectrum-tags.js") < html.indexOf("vault-asset-composition.js"));
+  assert.ok(html.indexOf("vault-asset-composition.js") < html.indexOf("library-groups.js"));
 });
 
 test("composition reuses the canonical X checkbox, split icon rail, text input and spectrum tag APIs", async () => {
@@ -25,7 +27,7 @@ test("composition reuses the canonical X checkbox, split icon rail, text input a
   assert.match(app, /globalThis\.StudioIcon/);
 });
 
-test("list view keeps shared selection and pin state, spectrum tags, type-only icon cells and ratio control", async () => {
+test("list and filmstrip share selection, title, favorite and asset type state", async () => {
   const source = await read("vault-asset-composition.js");
   for (const token of [
     "data-ratio", "assetSelect", "assetPin",
@@ -34,6 +36,8 @@ test("list view keeps shared selection and pin state, spectrum tags, type-only i
   ]) assert.ok(source.includes(token), token + " must be present");
   assert.match(source, /data-view-kind=["']list["']/);
   assert.match(source, /data-view-kind=["']filmstrip["']/);
+  assert.match(source, /state\.selected/);
+  assert.match(source, /state\.pinned/);
 });
 
 test("filmstrip navigation glides and honors reduced motion", async () => {
@@ -45,20 +49,31 @@ test("filmstrip navigation glides and honors reduced motion", async () => {
   assert.match(css, /prefers-reduced-motion/);
 });
 
-test("list headers use one segmented row and thumbnail ratio fills the cell without inset whitespace", async () => {
+test("list columns use Standard labels, Supreme rows and edge-to-edge thumbnails", async () => {
   const css = await read("vault-asset-composition.css");
   assert.match(css, /\.vault-assets__column-heads/);
-  assert.match(css, /grid-template-columns/);
+  assert.match(css, /height:var\(--sc-standard-height\)/);
+  assert.match(css, /height:var\(--vault-row-height\)/);
+  assert.match(css, /--vault-row-height:var\(--sc-supreme-height\)/);
   assert.match(css, /object-fit:\s*cover/);
   assert.match(css, /padding:\s*0/);
   assert.match(css, /border-radius:\s*0/);
 });
 
-test("title editing, three contiguous tags, favorite pinning and original row shading are represented", async () => {
+test("list tags stack vertically, filmstrip tags run horizontally, and tags have no spacing or corner radius", async () => {
+  const css = await read("vault-asset-composition.css");
+  assert.match(css, /\.vault-assets__list-tags\s*\{[^}]*grid-template-rows:\s*repeat\(3/s);
+  assert.match(css, /\.vault-assets__filmstrip-tags\s*\{[^}]*grid-template-columns:\s*repeat\(3/s);
+  assert.match(css, /\.vault-assets \.vt-studio-spectrum-tag\.vault-assets__tag\s*\{\s*border-radius:0/);
+  assert.match(css, /\.vault-assets__list-tags\s*\{[^}]*gap:0/s);
+  assert.match(css, /\.vault-assets__filmstrip-tags\s*\{[^}]*gap:0/s);
+});
+
+test("title editing, favorite pinning and alternating row shading are represented", async () => {
   const source = await read("vault-asset-composition.js");
   const css = await read("vault-asset-composition.css");
   assert.match(source, /make\("input"/);
-  assert.match(source, /data-asset-pin/);
-  assert.match(css, /grid-template-columns:\s*repeat\(3/);
+  assert.match(source, /data-asset-pin|assetPin/);
   assert.match(css, /nth-child\(even\)|nth-child\(odd\)/);
+  assert.match(css, /\.vault-assets__title-input--filmstrip/);
 });
