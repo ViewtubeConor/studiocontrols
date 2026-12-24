@@ -75,6 +75,8 @@
     const cell = make("span", (filmstrip ? "vault-assets__filmstrip-type" : "vault-assets__type-cell") + " sc-control");
     cell.dataset.assetType = asset.id;
     cell.dataset.type = asset.type;
+    cell.dataset.vtStudioControl = "true";
+    cell.dataset.size = "supreme";
     cell.setAttribute("role", "img");
     cell.setAttribute("aria-label", asset.type + " asset");
     cell.innerHTML = globalThis.StudioIcon.rail(typeIcons[asset.type] || "file", "start");
@@ -98,6 +100,8 @@
     const button = make("button", "sc-binary-control sc-binary-choice is-solid is-checkbox vault-assets__star");
     button.type = "button";
     button.dataset.assetPin = asset.id;
+    button.dataset.vtStudioControl = "true";
+    button.dataset.size = "supreme";
     button.setAttribute("aria-pressed", String(state.pinned.has(asset.id)));
     button.setAttribute("aria-label", (state.pinned.has(asset.id) ? "Unpin " : "Pin ") + asset.name);
     button.classList.toggle("is-on", state.pinned.has(asset.id));
