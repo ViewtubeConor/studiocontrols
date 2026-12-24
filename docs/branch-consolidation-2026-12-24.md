@@ -1,0 +1,208 @@
+# Studio Controls — Complete Branch Consolidation
+
+**Integration branch:** `integration/studio-controls-complete-consolidation-2026-12-24`  
+**Target:** `main`  
+**Main baseline SHA:** `d187c5014f2b557c3ecda1304fa395c52de9f352`  
+**Inventory date:** 2026-12-24
+
+## Objective
+
+Preserve every unique, intended design and behavior from the repository's active and historical branches while integrating them into one coherent library on `main`. Do not merge stale branches wholesale. Reconcile against the main baseline, preserve current canonical imports and global defaults, and retire duplicates only after their unique changes are accounted for.
+
+## Safety rules
+
+1. Work only on this integration branch until a single final PR is ready.
+2. Never force-push, reset, or rewrite `main`.
+3. Never delete a branch as part of this audit.
+4. For each source branch, compare its diff against the integration baseline and current main; classify it as already present, unique work to port, superseded, or unresolved.
+5. Port only reviewed changes. Keep source appearance while reusing canonical primitives, tokens, and shared imports.
+6. Add or update tests for behavioral changes. Run focused tests and then `npm test` (Node test runner, `node --test tests/*.test.mjs`) before promotion.
+7. Keep the final promotion in one reviewed PR to `main`; do not merge it automatically.
+
+## Current repository test contract
+
+`package.json` defines `npm test` as `node --test tests/*.test.mjs`. The repository README specifies Node.js 18+ and dependency-free source-contract tests.
+
+## Integration batches
+
+### 1. Library organization and architecture
+- Organized library baseline / PR #216 work already present on main: verify exact mainline content.
+- PR #232 reconciliation of the original PR #199 intermodule design.
+- PR #233 Elements family and supporting-element taxonomy.
+- PR #234 full-width intermodules, shared borders, and dropdown top-layer behavior.
+- PR #203/#204 preview work: retain useful standalone review assets and tests, not stale app rewrites.
+- Preserve expandable taxonomy; do not freeze the library at seven or eight groups.
+
+### 2. Canonical primitives and global defaults
+- Buttons, split buttons, square icon buttons.
+- Text input, textarea, text box, field labels, focus modes.
+- Global tiers, typography, palette pairs, shared split geometry, icon/rail defaults.
+
+### 3. Interactive control families
+- Sliders and reset variants.
+- Binary, radio, checkbox, switch and rect-switch families.
+- Segmented controls and word toggles.
+- Dropdowns, multi-select, spectrum/tag dropdowns and legend dropdowns.
+
+### 4. Modules and compositions
+- Containers, panels, multi-section and collapsing modules.
+- Top-split input and textarea headers.
+- Thumbnail modules, upload frame, video catalog, component grid, publish bar.
+
+### 5. Supporting elements and polish
+- Tags, badges, labels, tooltip/helper/indicator details.
+- Animation, spacing, alignment, responsive and accessibility fixes.
+
+### 6. Final reconciliation and verification
+- Re-audit every branch against the final integration tree.
+- Verify canonical imports and no duplicate aliases/competing implementations.
+- Run focused and full tests.
+- Deploy a standalone preview and visually verify mobile and desktop.
+- Open one final PR to main with a branch-by-branch disposition report.
+
+## Open pull-request triage (snapshot)
+
+- #235 and #238: overlapping integration PRs targeting the old seven-group branch. Reconcile their content into this branch; close only after verification.
+- #199: stale seven-group source branch. Use as design reference; do not merge wholesale.
+- #203 and #204: preserve useful standalone preview assets/tests after review.
+- #144, #142, #129: slider family/reset/typography work; compare against canonical slider implementation and port only missing behavior.
+- #71: binary-control parity; compare against current binary family and port missing behavior.
+- #42: split-rail contract tests; preserve any coverage not already on main.
+
+## Branch inventory
+
+- [ ] `add-studio-container-module-primitive` — audit against main and classify
+- [ ] `build/standalone-studio-controls-library` — audit against main and classify
+- [ ] `feat/binary-controls-current-main` — audit against main and classify
+- [ ] `feat/binary-controls-library-variants` — audit against main and classify
+- [ ] `feat/collapsing-module-open-close-animation-2026-12-21` — audit against main and classify
+- [ ] `feat/dropdown-family-spectrum-closeable-single-2026-12-22` — audit against main and classify
+- [ ] `feat/focus-modes-interaction-polish` — audit against main and classify
+- [ ] `feat/legend-multi-shared-dropdown-current-main` — audit against main and classify
+- [ ] `feat/library-elements-family-2026-12-23` — audit against main and classify
+- [ ] `feat/multi-section-panel-modules-viewtube-library` — audit against main and classify
+- [ ] `feat/playlist-multi-dropdown` — audit against main and classify
+- [ ] `feat/pr-reconciliation-intelligence-2026-12-22` — audit against main and classify
+- [ ] `feat/randomize-library-color-pair-on-load-2026-12-21` — audit against main and classify
+- [ ] `feat/rect-switch-five-layouts-reverse-notes` — audit against main and classify
+- [ ] `feat/rect-switch-model-selector-upload-frame` — audit against main and classify
+- [ ] `feat/seven-group-library-display-organization` — audit against main and classify
+- [ ] `feat/seven-group-library-display-with-preview` — audit against main and classify
+- [ ] `feat/slider-track-geometry-double-reset-variant-2026-12-21` — audit against main and classify
+- [ ] `feat/spectrum-tag-dropdowns-1-3-4` — audit against main and classify
+- [ ] `feat/split-button-play-pause-color-swap` — audit against main and classify
+- [ ] `feat/square-icon-button-effects` — audit against main and classify
+- [ ] `feat/square-icon-buttons` — audit against main and classify
+- [ ] `feat/square-icon-buttons-main` — audit against main and classify
+- [ ] `feat/studio-button-selected-color-swap` — audit against main and classify
+- [ ] `feat/studio-controls-intelligence-skill-2026-12-22` — audit against main and classify
+- [ ] `feat/studio-slider-family-2026-12-21` — audit against main and classify
+- [ ] `feat/studio-slider-input` — audit against main and classify
+- [ ] `feat/studio-spectrum-tags-50-selectable` — audit against main and classify
+- [ ] `feat/studio-spectrum-tags-alphabetical-color` — audit against main and classify
+- [ ] `feat/studio-text-area-libraryx2-viewtube-parity` — audit against main and classify
+- [ ] `feat/studio-text-box-viewtube-libraryx2-current-main` — audit against main and classify
+- [ ] `feat/studio-text-box-viewtube-libraryx2-parity` — audit against main and classify
+- [ ] `feat/tag-editor` — audit against main and classify
+- [ ] `feat/top-split-module-text-input-header` — audit against main and classify
+- [ ] `feat/top-split-module-textarea-body-2026-12-22` — audit against main and classify
+- [ ] `feat/unify-legend-multi-dropdown` — audit against main and classify
+- [ ] `feat/upload-frame-video-catalog-library-2026-12-22` — audit against main and classify
+- [ ] `feature/labeled-word-toggle-legend-multi-2026-12-21` — audit against main and classify
+- [ ] `feature/labeled-word-toggle-legend-multi-main` — audit against main and classify
+- [ ] `feature/labeled-word-toggle-legend-multi-reconciled` — audit against main and classify
+- [ ] `feature/main-current-labeled-word-toggle-legend-multi-2026-12-21-v2` — audit against main and classify
+- [ ] `feature/size-tiers-medium-macro-titanic` — audit against main and classify
+- [ ] `feature/studio-component-grid-2x2` — audit against main and classify
+- [ ] `feature/studio-publish-bar` — audit against main and classify
+- [ ] `feature/thumbnail-info-tags-notes-input-header` — audit against main and classify
+- [ ] `feature/thumbnail-segmented-module` — audit against main and classify
+- [ ] `feature/video-catalog-viewtube-parity` — audit against main and classify
+- [ ] `feature/word-toggle-family-port` — audit against main and classify
+- [ ] `field-label-style-toggle` — audit against main and classify
+- [ ] `fix/binary-choice-marks-radio-motion-tooltip-side-spacing-2026-12-21` — audit against main and classify
+- [ ] `fix/collapsing-module-column-width` — audit against main and classify
+- [ ] `fix/control-heights-and-split-ratios` — audit against main and classify
+- [ ] `fix/field-labels-restore-pr186` — audit against main and classify
+- [ ] `fix/input-labels-above-split-rails` — audit against main and classify
+- [ ] `fix/intermodule-fullwidth-shared-dividers-dropdown-top-layer-2026-12-24` — audit against main and classify
+- [ ] `fix/legend-dropdown-global-chevron-label-badge-2026-12-21` — audit against main and classify
+- [ ] `fix/legend-dropdown-single-standard-family-member-2026-12-21` — audit against main and classify
+- [ ] `fix/legend-multiselect-dropdown-family-global-styles-2026-12-21` — audit against main and classify
+- [ ] `fix/library-x2-studio-control-parity-2026-12-21` — audit against main and classify
+- [ ] `fix/library-x2-visual-parity-2026-12-21` — audit against main and classify
+- [ ] `fix/libraryx2-slider-geometry-2026-12-22` — audit against main and classify
+- [ ] `fix/module-global-icons-rails-typography` — audit against main and classify
+- [ ] `fix/module-header-height-divider` — audit against main and classify
+- [ ] `fix/reconcile-stale-prs-10-15` — audit against main and classify
+- [ ] `fix/rect-switch-center-field-labels` — audit against main and classify
+- [ ] `fix/remediation-2f94b9d5-afd8c1` — audit against main and classify
+- [ ] `fix/remediation-47a0345e-f1540d` — audit against main and classify
+- [ ] `fix/segmented-alignment-square-icon-rails-2026-12-21` — audit against main and classify
+- [ ] `fix/shared-chevron-black-default-2026-12-22` — audit against main and classify
+- [ ] `fix/shared-disclosure-motion` — audit against main and classify
+- [ ] `fix/shared-split-geometry-current-main` — audit against main and classify
+- [ ] `fix/shared-split-geometry-library-icons` — audit against main and classify
+- [ ] `fix/slider-family-split-layout-color-reset-2026-12-22` — audit against main and classify
+- [ ] `fix/slider-global-handle-value-styling-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-handle-fill-values-and-legend-badge-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-rebuild-libraryx2-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-rectangle-global-number-states-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-rectangle-global-number-states-v2-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-regression-test-followup-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-source-fidelity-chevron-rails-2026-12-21` — audit against main and classify
+- [ ] `fix/slider-track-95-percent-width` — audit against main and classify
+- [ ] `fix/split-rail-single-grid-geometry` — audit against main and classify
+- [ ] `fix/square-counter-badge-animation-anchor` — audit against main and classify
+- [ ] `fix/square-inner-split-rails-geometry` — audit against main and classify
+- [ ] `fix/text-input-focus-mode-typography` — audit against main and classify
+- [ ] `fix/text-input-focus-outer-perimeter` — audit against main and classify
+- [ ] `fix/text-input-focus-ring-outside-border` — audit against main and classify
+- [ ] `fix/text-input-inset-stroke-corner-geometry` — audit against main and classify
+- [ ] `fix/text-input-inset-stroke-radius` — audit against main and classify
+- [ ] `fix/text-input-split-rails-visible` — audit against main and classify
+- [ ] `fix/textarea-focus-mode-and-size` — audit against main and classify
+- [ ] `fix/textarea-focus-mode-outline` — audit against main and classify
+- [ ] `fix/thumbnail-info-badges-natural-tags-2026-12-22` — audit against main and classify
+- [ ] `fix/thumbnail-module-full-width-info-tags-notes` — audit against main and classify
+- [ ] `fix/thumbnail-module-notes-row-xcheck` — audit against main and classify
+- [ ] `fix/thumbnail-module-notes-row-xcheck-followup` — audit against main and classify
+- [ ] `fix/thumbnail-notes-and-spectrum-tag-states` — audit against main and classify
+- [ ] `fix/thumbnail-notes-spectrum-tag-states-current` — audit against main and classify
+- [ ] `fix/thumbnail-segment-divider-alignment` — audit against main and classify
+- [ ] `fix/thumbnail-spectrum-tag-grid-parity` — audit against main and classify
+- [ ] `fix/thumbnail-tags-actions-row-spacing-2026-12-22` — audit against main and classify
+- [ ] `fix/thumbnail-tags-menu-info-notes-2026-12-22` — audit against main and classify
+- [ ] `fix/thumbnail-two-line-actions-right-inset-2026-12-22` — audit against main and classify
+- [ ] `fix/two-line-text-balance` — audit against main and classify
+- [ ] `fix/up-down-word-rail-reverse-geometry-chevron-50-2026-12-21` — audit against main and classify
+- [ ] `fix/word-toggle-shared-split-rail-geometry-2026-12-21` — audit against main and classify
+- [ ] `fix/word-toggle-source-faithful-layout` — audit against main and classify
+- [ ] `fix/word-toggle-source-fidelity` — audit against main and classify
+- [ ] `fix/word-toggle-source-fidelity-mainline` — audit against main and classify
+- [ ] `fix-textarea-default-focus-outline` — audit against main and classify
+- [ ] `fix-thumbnail-module-right-rail-defaults` — audit against main and classify
+- [ ] `integrate/pr199-seven-group-design-into-organized-mainline` — audit against main and classify
+- [ ] `integration/studio-controls-complete-consolidation-2026-12-24` — audit against main and classify
+- [ ] `prototype/seven-group-full-width-library-review` — audit against main and classify
+- [ ] `rebuild-thumbnail-header-from-top-split-input` — audit against main and classify
+- [ ] `reconcile/pr-3-palette-controls-on-current-main` — audit against main and classify
+- [ ] `reconcile/seven-group-library-mainline-2026-12-23` — audit against main and classify
+- [ ] `reconcile/studio-text-area-current-main` — audit against main and classify
+- [ ] `refactor/studio-controls-stability-phase-1-2026-12-21` — audit against main and classify
+- [ ] `remove-retired-closable-badges-family` — audit against main and classify
+- [ ] `revert/pr-195-play-pause-split-button` — audit against main and classify
+- [ ] `revert/pr-226-studio-controls-changes` — audit against main and classify
+
+## Status
+
+- [x] Main baseline identified and integration branch created.
+- [x] Branch inventory captured (122 non-main branches).
+- [x] Test command and runtime identified from repository package metadata and README.
+- [ ] Compare every branch and record a disposition.
+- [ ] Port unique work by batch.
+- [ ] Run focused and full test suites.
+- [ ] Deploy and visually inspect preview.
+- [ ] Final PR to main and reviewed merge.
+
+A branch is not considered integrated merely because a related PR was merged into another feature branch. Confirm its actual content exists in this integration branch before marking it complete.
