@@ -72,10 +72,10 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all seven groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all library groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
-  assert.equal((source.match(/id: "(buttons|text-fields|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 7);
+  assert.equal((source.match(/id: "(buttons|text-fields|elements|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 8);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
   assert.match(source, /section\.dataset\.fixedSize = "supreme"/);
   assert.match(source, /subgroup\.dataset\.fixedSize = "standard"/);
@@ -114,7 +114,7 @@ test("new mainline families are independent inner-section specimens", async () =
   assert.match(html, /studio-button-specimen\.js/);
 });
 
-test("organized mainline retains the PR 199 seven-group navigation and specimen descriptions", async () => {
+test("organized mainline retains the PR 199 intermodule navigation and specimen descriptions", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
   assert.match(source, /className = "sc-library-group-nav"/);
@@ -136,4 +136,19 @@ test("PR 199 intermodule rail geometry is retained alongside current mainline in
   assert.match(source, /ai-tanks/);
   assert.match(source, /rect-switch/);
   assert.match(source, /\.sc-section:has\(\.sc-video-catalog\)/);
+});
+
+
+test("Elements owns reusable interface details rather than standalone controls", async () => {
+  const source = await read("library-groups.js");
+  const elementsStart = source.indexOf('id: "elements"');
+  const modulesStart = source.indexOf('id: "modules"');
+  const textFieldsStart = source.indexOf('id: "text-fields"');
+  assert.ok(elementsStart > textFieldsStart && elementsStart < modulesStart, "Elements is a first-class group after Text fields");
+  const elementsBlock = source.slice(elementsStart, modulesStart);
+  const textFieldsBlock = source.slice(textFieldsStart, elementsStart);
+  assert.match(elementsBlock, /title: "Elements"/);
+  assert.match(elementsBlock, /\[data-primitive="StudioFieldLabel"\]/);
+  assert.doesNotMatch(textFieldsBlock, /StudioFieldLabel/);
+  assert.match(source, /tooltips|tooltip/i, "the Elements taxonomy documents tooltip-style reusable details");
 });
