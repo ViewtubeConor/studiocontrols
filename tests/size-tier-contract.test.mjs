@@ -86,5 +86,6 @@ test("retired tiers are absent from active size systems", async () => {
 
 test("intermodule organizer is not part of size-tier changes", async () => {
   const groups = await read("../library-groups.js");
-  assert.ok(groups.includes("data-fixed-size"));
+  assert.match(groups, /section\.dataset\.fixedSize = "supreme"/);
+  assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
 });
