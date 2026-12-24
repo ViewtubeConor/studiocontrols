@@ -25,13 +25,13 @@
       <span class="sc-vt-disclosure-stack">${expandIcon(size, "expand")}${expandIcon(size, "shrink")}</span>
     </button>`;
 
-  const levelTwo = ({ title, iconName, id, value, option }) => `
-    <section class="sc-vt-level-2 sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="2" data-size-tier-scope="composition" data-size-tier-base="supreme" data-size-tier-base-desktop="supreme" data-size-tier-base-mobile="standard" data-size-tier-offset="-2" data-size-tier-policy="largest" aria-label="${title}">
+  const levelTwo = ({ title, iconName, id, value, option, tierOffset = -2 }) => `
+    <section class="sc-vt-level-2 sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="2" data-size-tier-scope="composition" data-size-tier-base="supreme" data-size-tier-base-desktop="supreme" data-size-tier-base-mobile="standard" data-size-tier-offset="${tierOffset}" data-size-tier-policy="largest" aria-label="${title}">
       <header class="sc-vt-level-2-head"><span>${icon(iconName, 18)}</span><strong>${title}</strong></header>
       <div class="sc-vt-level-2-body">
         <div class="sc-vt-field"><span>ACTIVE VALUE</span><strong>${value}</strong></div>
         <label class="sc-vt-select-frame"><span>MODE</span><select aria-label="${title} mode"><option>${option}</option><option>STANDARD</option><option>ADVANCED</option></select></label>
-        <div class="sc-vt-level-2-actions sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="3" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-base-desktop="standard" data-size-tier-base-mobile="compact" data-size-tier-offset="-3" data-size-tier-policy="largest">
+        <div class="sc-vt-level-2-actions sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="3" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-base-desktop="standard" data-size-tier-base-mobile="compact" data-size-tier-offset="${tierOffset - 1}" data-size-tier-policy="largest">
           <button class="sc-vt-action" type="button">OPEN</button>
           <button class="sc-vt-action is-secondary" type="button">CONFIGURE</button>
         </div>
@@ -136,11 +136,9 @@
               <strong>Related controls live together.</strong>
               <p>SubToolbox is the canonical child shell, not a smaller copy of the main Toolbox.</p>
             </div>
-            <div class="sc-vt-control-grid">
-              <div class="sc-vt-field"><span>SECTION</span><strong>CONTENT SETTINGS</strong></div>
-              <div class="sc-vt-field"><span>CONTROL DENSITY</span><strong>STANDARD</strong></div>
-              <button class="sc-vt-action" type="button">OPEN SETTINGS</button>
-              <button class="sc-vt-action is-secondary" type="button">VIEW DETAILS</button>
+            <div class="sc-vt-level-2-grid" data-vt-demo-level="2">
+              ${levelTwo({title:"CONTENT SETTINGS",iconName:"layers",id:"standalone-content",value:"CONTENT",option:"EDIT METADATA",tierOffset:-1})}
+              ${levelTwo({title:"CONTROL DENSITY",iconName:"sliders",id:"standalone-density",value:"STANDARD",option:"STANDARD",tierOffset:-1})}
             </div>
           </div>
         </div>
