@@ -60,7 +60,10 @@
         '[data-primitive-family="word-toggles"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
-        '[data-primitive-family="rect-switch"]'
+        '[data-primitive-family="rect-switch"]',
+        '[data-primitive-family="slider-input"]',
+        '[data-primitive-family="word-toggle-controls"]',
+        '[data-primitive-family="publish-bar"]'
       ]
     },
     {
@@ -239,4 +242,8 @@
   if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
   host.setAttribute("aria-label", "Confirmed primitive library, organized by component family and reusable elements");
+  };
+  // Other family scripts mount on DOMContentLoaded; this script is last, so its listener runs after theirs.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountLibraryGroups, { once: true });
+  else mountLibraryGroups();
 })();
