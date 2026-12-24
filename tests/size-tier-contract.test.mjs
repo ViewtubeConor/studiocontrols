@@ -22,12 +22,18 @@ test("global tier application updates every responsive size surface but preserve
 
 test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
   const tokens = await read("../tokens.css");
+  const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
     for (const property of ["height", "stroke", "radius", "font", "text-stroke", "icon-stroke", "focus"]) {
       assert.match(tokens, new RegExp("--sc-" + tier + "-" + property + ":"));
     }
     assert.match(tokens, new RegExp(':root\\[data-size="' + tier + '"\\]'));
   }
+  assert.match(tokens, /\.sc-tier-scope\[data-size="supreme"\]/);
+  assert.match(tokens, /\.sc-tier-scope\[data-size="micro"\]/);
+  assert.match(css, /var\(--sc-icon-size, var\(--sc-font-size\)\)/);
+  assert.match(css, /--sc-textarea-font-size:clamp\(/);
+  assert.match(css, /--sc-textarea-min-height:calc\(var\(--sc-height\)\*/);
   for (const retired of ["titanic", "macro", "medium"]) {
     assert.doesNotMatch(tokens, new RegExp("--sc-" + retired + "-height:"));
     assert.doesNotMatch(tokens, new RegExp(':root\\[data-size="' + retired + '"\\]'));
@@ -42,6 +48,7 @@ test("compositions declare an inheritable tier scope while their internal fixed-
   assert.match(html, /data-size-tier-scope/);
   assert.match(app, /data-size-tier-scope/);
   assert.match(grid, /data-size-tier-scope/);
+  assert.match(grid, /data-size-tier-policy="dominant"/);
   assert.match(publish, /dataset\.sizeTierScope\s*=\s*"composition"/);
   assert.match(app, /dataset\.fixedSize/);
   const groups = await read("../library-groups.js");
