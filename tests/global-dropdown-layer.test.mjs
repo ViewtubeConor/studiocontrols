@@ -12,12 +12,12 @@ test("direct StudioDropdown uses the shared native top-layer helper on open and 
   assert.match(app, /StudioDropdownLayer\?\.close\(dropdown\.querySelector\("\.sc-menu"\)\)/);
 });
 
-  assert.match(layer, /menu\.style\.top = "anchor\(bottom\)"/);
+test("legacy video menu uses the shared top layer and preserves reachable scrolling", () => {
   assert.match(app, /StudioDropdownLayer\?\.attach\(videoTrigger, videoMenu\)/);
   assert.match(app, /StudioDropdownLayer\?\.open\(videoMenu\)/);
   assert.match(app, /StudioDropdownLayer\?\.close\(videoMenu\)/);
-  assert.match(layer, /menu\.style\.top = "anchor\(bottom\)"/);
-  assert.match(layer, /menu\.style\.top = "anchor\(bottom\)"/);
+  assert.match(css, /\.sc-video-menu\[data-sc-native-top-layer="true"\]/);
+  assert.match(css, /\.sc-video-menu\[data-sc-native-top-layer="true"\][^{]*\{[^}]*max-height:[^}]*overflow-y:\s*auto/s);
 });
 
 test("shared dropdown layer uses CSS anchors and native popovers, not scroll-position polling", () => {
