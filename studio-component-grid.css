@@ -8,8 +8,6 @@
 /* Tier tokens scoped to an element, so the grid and the compact cell pickers
    can sit at their own size inside a page that has a different global tier. */
 .sc-scope {
-  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
-  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
 }
 
 .sc-component-grid {
