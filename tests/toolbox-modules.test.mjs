@@ -20,7 +20,7 @@ test("both compositions use Supreme as their source-matched, scalable baseline",
   assert.equal((script.match(/dataset\.sizeTierBase = "supreme"/g) || []).length, 2);
   assert.equal((script.match(/dataset\.sizeTierPolicy = "largest"/g) || []).length, 2);
   assert.doesNotMatch(script, /data-fixed-size/);
-  assert.match(script, /dispatchEvent\(new Event\("change"/);
+  assert.match(script, /dispatchEvent\(new Event\(['"]change['"]/);
 });
 
 test("main Toolbox matches the ViewTube T0 desktop geometry", async () => {
