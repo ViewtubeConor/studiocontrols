@@ -127,7 +127,7 @@ test("thumbnail notes panel and textarea use one balanced eight-pixel inset", ()
   assert.ok(panelRules.length);
   const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
   const notesRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
-  assert.match(detailRules.at(-1)[1], /padding:8px/);
+  assert.match(detailRules.at(-1)[1], /padding:calc\\(var\\(--sc-height\\)\\*\\.181818\\)/g);
   assert.match(notesRules.at(-1)[1], /padding:0/);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
@@ -234,7 +234,7 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
 
 test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
   const tagsRules = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)];
-  assert.match(tagsRules.at(-1)[1], /gap:8px/);
+  assert.match(tagsRules.at(-1)[1], /gap:var\\(--sc-composition-space,var\\(--sc-space,4px\\)\\)/g);
   assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
   assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*flex:0 0 auto/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%/s);
@@ -270,7 +270,7 @@ test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and c
   const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
   const tagsRule = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)].at(-1);
   const actionsRule = [...css.matchAll(/\.sc-thumbnail-tag-actions\s*\{([^}]+)\}/g)].at(-1);
-  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:8px/);
+  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:var\\(--sc-composition-space,var\\(--sc-space,4px\\))/g);
   assert.match(panelRule[1], /padding:0/);
   assert.match(infoRule[1], /gap:8px/);
   assert.match(tagsRule[1], /gap:8px/);
