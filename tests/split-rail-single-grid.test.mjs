@@ -40,8 +40,8 @@ test("button, dropdown and collapsed module rails use square visible faces", () 
 
 test("all split rail icons, including menu and disclosure chevrons, share one size and stroke", () => {
   const icon = rule(".sc-split-shell > .sc-rail > svg");
-  assert.match(icon, /width:\s*min\(var\(--sc-font-size\),90%\)/);
-  assert.match(icon, /height:\s*min\(var\(--sc-font-size\),90%\)/);
+  assert.match(icon, /width:\s*min(var(--sc-icon-size, var(--sc-font-size)),90%)/);
+  assert.match(icon, /height:\s*min(var(--sc-icon-size, var(--sc-font-size)),90%)/);
   assert.match(icon, /stroke-width:\s*var\(--sc-icon-stroke\)/);
   const chevron = rule('.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg');
   assert.doesNotMatch(chevron, /(?:^|[;\s])(?:width|height)\s*:/);
@@ -57,7 +57,7 @@ test("the same split-shell markup powers buttons, menu triggers and collapsed he
   assert.match(app, /data-chevron-rail="true"/);
 });
 
-test("shared split rail sizing retains the five-tier token and removes the obsolete alias", () => {
+test("shared split rail sizing retains the eight-tier token and removes the obsolete alias", () => {
   assert.equal((tokens.match(/--sc-rail-size\s*:/g) || []).length, 1);
   assert.doesNotMatch(tokens, /--sc-inner-height/);
   assert.doesNotMatch(css, /\.sc-split-control\s*>\s*\.sc-rail\s*\{[^}]*position:absolute/);
