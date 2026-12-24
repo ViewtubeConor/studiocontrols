@@ -11,7 +11,7 @@ test("upload frame renders image and video previews in the same full 16:9 canvas
   assert.match(app, /frame\.dataset\.mode = "video"/);
   assert.match(app, /video\.src = slide\.url/);
   assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc,\.sc-upload-frame\[data-mode="video"\] \.sc-upload-disc\s*\{[^}]*position:absolute[^}]*inset:0[^}]*border-radius:0/s);
-  assert.match(css, /\.sc-upload-frame\[data-mode="image"\] \.sc-upload-disc img,\.sc-upload-frame\[data-mode="video"\] \.sc-upload-disc video\s*\{[^}]*object-fit:cover[^}]*object-position:center/s);
+  assert.match(css, /\.sc-upload-disc img,\.sc-upload-disc video\s*\{[^}]*object-fit:cover[^}]*object-position:center/s);
 });
 
 test("upload preview rotates only supported media and revokes paired object URLs on cleanup", async () => {
