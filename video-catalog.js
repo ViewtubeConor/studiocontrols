@@ -195,7 +195,7 @@
         '<span class="sc-split-label sc-face"><span class="sc-video-trigger-title" data-vc-title></span></span>' +
         rail("chevron", "end", 'data-chevron-rail="true"') +
       '</button>' +
-      '<div class="sc-video-catalog-menu" data-vc-menu hidden>' +
+      '<div class="sc-video-catalog-menu" data-vc-menu popover="manual" hidden>' +
         '<div class="sc-video-catalog-menu__search">' + searchField(uid + "-search") + '<div class="sc-video-catalog-menu__filters" data-vc-filters></div>' +
           '<div class="sc-video-catalog-reel" data-vc-reelbox><div class="sc-video-catalog-reel__track" data-vc-reel role="listbox" aria-label="Film strip"></div><div class="sc-video-catalog-reel__bar" aria-hidden="true"><i data-vc-bar></i></div></div>' +
         '</div>' +
@@ -205,6 +205,7 @@
     const $ = (selector) => root.querySelector(selector);
     const trigger = $("[data-vc-trigger]");
     const menu = $("[data-vc-menu]");
+    globalThis.StudioDropdownLayer?.attach(trigger, menu);
     const list = $("[data-vc-list]");
     const reel = $("[data-vc-reel]");
     const reelBar = $("[data-vc-bar]");
@@ -288,7 +289,8 @@
     const setOpen = (open, restoreFocus) => {
       state.open = open;
       root.dataset.open = String(open);
-      menu.hidden = !open;
+      if (open) globalThis.StudioDropdownLayer?.open(menu);
+      else globalThis.StudioDropdownLayer?.close(menu);
       trigger.setAttribute("aria-expanded", String(open));
       if (open) updateBar();
       else {
