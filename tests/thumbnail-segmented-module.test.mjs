@@ -122,12 +122,12 @@ test("thumbnail segmented group has no exposed colored backing row beneath its s
   assert.match(css, /\.sc-thumbnail-module-segments\s*\{[^}]*padding:0/s);
 });
 
-test("thumbnail notes panel and textarea use one balanced eight-pixel inset", () => {
+test("thumbnail notes panel and textarea use one balanced tier-scaled inset", () => {
   const panelRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
   assert.ok(panelRules.length);
   const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
   const notesRules = [...css.matchAll(/\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{([^}]+)\}/g)];
-  assert.match(detailRules.at(-1)[1], /padding:8px/);
+  assert.match(detailRules.at(-1)[1], /padding:calc\(var\(--sc-height\)\*\.181818\)/);
   assert.match(notesRules.at(-1)[1], /padding:0/);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
@@ -153,7 +153,7 @@ test("thumbnail tag matrix supports the complete alphabetical spectrum and appli
 
 
 test("thumbnail spectrum matrix menu opens above its trigger", () => {
-  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ 4px\)/s);
+  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ \(var\(--sc-height\)\*\.090909\)\)/s);
   assert.doesNotMatch(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:calc\(100%/s);
 });
 
@@ -202,7 +202,7 @@ test("thumbnail APPLY and REMOVE use the shared global two-line Studio button fa
   assert.match(coreCss, /\.sc-text-subtitle\s*\{[^}]*font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
 });
 
-test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel inset on both sides", () => {
+test("thumbnail detail and shared INFO TAGS NOTES panels use tier-scaled insets on both sides", () => {
   const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detailRule);
@@ -234,7 +234,7 @@ test("thumbnail header X control exposes checkbox state and uses the square spli
 
 test("thumbnail tag grid uses the natural-width wrapping layout from the dropdown matrix", () => {
   const tagsRules = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)];
-  assert.match(tagsRules.at(-1)[1], /gap:8px/);
+  assert.match(tagsRules.at(-1)[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
   assert.match(css, /\.sc-thumbnail-asset-tags\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
   assert.match(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*flex:0 0 auto/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*width:100%/s);
@@ -260,19 +260,19 @@ test("thumbnail X checkbox overrides the shared split-rail stretch rule with a l
   assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-label",\s*checked\s*\?\s*"Deselect thumbnail"\s*:\s*"Select thumbnail"\)/);
 });
 
-test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and consistent internal spacing", () => {
+test("thumbnail INFO, TAGS, and NOTES body content uses balanced composition-relative spacing", () => {
   const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detail);
   assert.match(detail[1], /box-sizing:border-box/);
-  assert.match(detail[1], /padding:8px/);
+  assert.match(detail[1], /padding:calc\(var\(--sc-height\)\*\.181818\)/);
   const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
   const tagsRule = [...css.matchAll(/\.sc-thumbnail-asset-tags\s*\{([^}]+)\}/g)].at(-1);
   const actionsRule = [...css.matchAll(/\.sc-thumbnail-tag-actions\s*\{([^}]+)\}/g)].at(-1);
-  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:8px/);
+  assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
   assert.match(panelRule[1], /padding:0/);
-  assert.match(infoRule[1], /gap:8px/);
-  assert.match(tagsRule[1], /gap:8px/);
-  assert.match(actionsRule[1], /gap:8px/);
+  assert.match(infoRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
+  assert.match(tagsRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
+  assert.match(actionsRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
 });
