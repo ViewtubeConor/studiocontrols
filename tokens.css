@@ -64,3 +64,4 @@
   --sc-textarea-min-height: calc(var(--sc-height)*2.090909);
   --sc-chevron-stroke: calc(var(--sc-chevron-size)*.089286);
 }
+:is(.sc-tier-scope,.sc-scope)[data-fixed-size] { --sc-composition-scale: 1; }
