@@ -18,7 +18,16 @@
       specimens: [
         '[data-primitive="StudioTextInput"]',
         '[data-primitive="StudioTextArea"]',
-        '[data-primitive="StudioTextBox"]',
+        '[data-primitive="StudioTextBox"]'
+      ]
+    },
+    {
+      id: "elements",
+      title: "Elements",
+      icon: "shapes",
+      // Reusable interface details; never a bucket for standalone controls.
+      // Tooltips, helper text, indicators and labels belong here when present.
+      specimens: [
         '[data-primitive="StudioFieldLabel"]'
       ]
     },
@@ -229,5 +238,5 @@
   // primitive click handler does not intercept the grid's own interactions.
   if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
-  host.setAttribute("aria-label", "Confirmed primitive library, organized into seven groups");
+  host.setAttribute("aria-label", "Confirmed primitive library, organized by component family and reusable elements");
 })();
