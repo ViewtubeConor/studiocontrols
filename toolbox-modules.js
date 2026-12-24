@@ -116,6 +116,10 @@
 
   host.append(main, sub);
 
+  // app.js rendered the base specimens before this file mounted; re-apply the
+  // selected tier so these late-mounted compositions start at the active size.
+  document.querySelector('#size-tier')?.dispatchEvent(new Event('change', { bubbles: true }));
+
   host.addEventListener("click", (event) => {
     const toggle = event.target.closest("[data-vt-demo-toggle]");
     if (!toggle || !host.contains(toggle)) return;
