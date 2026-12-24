@@ -45,3 +45,16 @@ test("Upload Frame and Video Catalog use the global pair and size tokens", async
   assert.match(catalogCss, /var\(--sc-height\)/);
   assert.match(catalogCss, /var\(--sc-stroke\)/);
 });
+
+
+test("Upload Frame previews local video files and releases media resources when replaced", async () => {
+  const app = await read("../app.js");
+  const uploadCss = await read("../upload-frame.css");
+  assert.match(app, /data-upload-video/);
+  assert.match(app, /file\.type\.startsWith\("video\/"\)/);
+  assert.match(app, /video\.play\(\)\.catch/);
+  assert.match(app, /video\.pause\(\)/);
+  assert.match(app, /URL\.revokeObjectURL/);
+  assert.match(uploadCss, /\.sc-upload-disc video/);
+  assert.match(uploadCss, /data-mode="video"/);
+});
