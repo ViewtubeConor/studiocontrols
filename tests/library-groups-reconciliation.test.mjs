@@ -30,7 +30,7 @@ test("mainline primitive inventory is fully represented in the eight library gro
     '[data-primitive-family="number-controls"]',
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
-    '[data-primitive-family="slider-input"],
+    '[data-primitive-family="slider-input"]',
     '[data-primitive="StudioDropdown"]',
     '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
