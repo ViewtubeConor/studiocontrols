@@ -52,6 +52,9 @@
 .pb-head strong { display:grid; place-items:center; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); }
 .pb-nav svg { width:var(--sc-chevron-size); height:var(--sc-chevron-size); fill:none; stroke:currentColor; stroke-width:var(--sc-chevron-stroke); stroke-linecap:round; stroke-linejoin:round; }
 .pb-week,.pb-g7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
+/* Day numerals grow within the existing tier-sized cells; halved grid gaps reclaim the space. */
+.pb-g7 { gap:calc(var(--sc-dropdown-row-gap) * .5); }
+.pb-g7 .sc-option { box-sizing:border-box; height:var(--sc-height); min-height:var(--sc-height); font-size:calc(var(--sc-font-size) * 1.2); padding:0; }
 .pb-week span,.pb-heads span { text-align:center; font-size:10px; font-weight:900; }
 .pb-heads { display:block; }
 
