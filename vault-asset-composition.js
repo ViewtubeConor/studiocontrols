@@ -129,7 +129,8 @@
     return button;
   };
   const editTitle = (button, asset) => {
-    const input = make("input", "sc-input vault-assets__title-input");
+    const filmstripTitle = button.classList.contains("vault-assets__filmstrip-title");
+    const input = make("input", "sc-input vault-assets__title-input" + (filmstripTitle ? " vault-assets__title-input--filmstrip" : ""));
     input.type = "text";
     input.value = asset.name;
     input.setAttribute("aria-label", "Asset title");
