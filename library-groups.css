@@ -52,7 +52,7 @@
   background:transparent;
   color:#000;
 }
-.vt-studio-inter-module__head {
+.vt-studio-inter-module + .vt-studio-inter-module > .vt-studio-inter-module__head {\n  border-top:0;\n}\n.vt-studio-inter-module__head {
   box-sizing:border-box;
   display:grid;
   grid-template-columns:var(--vt-im-rail) minmax(0,1fr) var(--vt-im-rail);
@@ -249,4 +249,23 @@
 @media(prefers-reduced-motion:reduce) {
   .sc-library-subgroup,
   .sc-library-subgroup .sc-inner-section-head .sc-chevron { transition:none; }
+}
+
+
+/* Open dropdowns use the browser top layer: ancestor overflow and stacking contexts cannot clip them. */
+.sc-menu:popover-open,
+.sc-video-menu:popover-open,
+.sc-tagdd-menu:popover-open,
+.sc-legend-menu:popover-open,
+.sc-video-catalog-menu:popover-open,
+.sc-video-catalog-menu[data-vc-menu]:popover-open {
+  position:fixed;
+  inset:auto;
+  z-index:2147483647;
+  box-sizing:border-box;
+  margin:0;
+  max-width:calc(100vw - 16px);
+  max-height:min(70vh, 640px);
+  overflow:auto;
+  overscroll-behavior:contain;
 }
