@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const COMPONENT_GRID_SELECTOR = "#" + "component-grid";
+
   const GROUPS = [
     {
       id: "buttons",
@@ -94,7 +96,7 @@
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive-family="vault-asset-list-filmstrip"]',
-        "#component-grid"
+        COMPONENT_GRID_SELECTOR
       ]
     }
   ];
@@ -107,7 +109,7 @@
   const resolved = GROUPS.map((group) => ({
     ...group,
     nodes: group.specimens.map((selector) => {
-      const matches = selector === "#component-grid"
+      const matches = selector === COMPONENT_GRID_SELECTOR
         ? [document.querySelector(selector)].filter(Boolean)
         : [...host.children].filter((node) => node.matches(selector));
       if (matches.length !== 1) {
