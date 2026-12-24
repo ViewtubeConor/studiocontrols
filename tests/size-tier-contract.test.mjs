@@ -36,9 +36,9 @@ test("all five tiers define complete global and scoped geometry tokens", async (
       assert.ok(rule[1].includes(metric), tier + " is missing " + metric);
     }
   }
-  assert.match(css, /var\\(--sc-icon-size, var\\(--sc-font-size\\)\\)/);
-  assert.match(css, /--sc-textarea-font-size:clamp\\(/);
-  assert.match(css, /--sc-textarea-min-height:calc\\(var\\(--sc-height\\)\\*/);
+  assert.ok(css.includes("var(--sc-icon-size, var(--sc-font-size))"));
+  assert.ok(css.includes("--sc-textarea-font-size:clamp("));
+  assert.ok(css.includes("--sc-textarea-min-height:calc(var(--sc-height)*"));
 });
 
 test("tier ratios preserve the documented 60, 44, 28, 20 and 12 pixel height lattice", async () => {
@@ -68,9 +68,9 @@ test("compositions participate in the global selector without changing intermodu
 
 test("word toggles use the shared tier tokens instead of independent hardcoded scales", async () => {
   const css = await read("../word-toggle-controls.css");
-  assert.match(css, /data-size="compact"\\]\\{--vwt-font:var\\(--sc-compact-font\\);--vwt-stroke:var\\(--sc-compact-stroke\\);--vwt-radius:var\\(--sc-compact-radius\\)/);
-  assert.match(css, /data-size="micro"\\]\\{--vwt-font:var\\(--sc-micro-font\\);--vwt-stroke:var\\(--sc-micro-stroke\\);--vwt-radius:var\\(--sc-micro-radius\\)/);
-  assert.doesNotMatch(css, /data-size="compact"\\]\\{--vwt-font:29\\.333333px/);
+  assert.ok(css.includes('.sc-vertical-word-toggle[data-size="compact"]{--vwt-font:var(--sc-compact-font);--vwt-stroke:var(--sc-compact-stroke);--vwt-radius:var(--sc-compact-radius);'));
+  assert.ok(css.includes('.sc-vertical-word-toggle[data-size="micro"]{--vwt-font:var(--sc-micro-font);--vwt-stroke:var(--sc-micro-stroke);--vwt-radius:var(--sc-micro-radius);'));
+  assert.ok(!css.includes('--vwt-font:29.333333px'));
 });
 
 test("retired experimental tiers are absent from active tier systems", async () => {
