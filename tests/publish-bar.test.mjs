@@ -61,11 +61,44 @@ test("date face shows month/day numerals only", () => {
   assert.match(js, /dateFace\.textContent = faceText\(s\.date\)/);
 });
 
-test("hours and minutes are three-per-row grids with no scrolling", () => {
-  assert.match(js, /length: 12 \}, \(_, i\) => btn\(`data-h="\$\{i \+ 1\}"`/);
-  assert.match(js, /length: 12 \}, \(_, i\) => btn\(`data-m="\$\{i \* 5\}"`/);
-  assert.match(css, /\.pb-g3\s*\{[^}]*repeat\(3,minmax\(0,1fr\)\)/s);
-  assert.doesNotMatch(css + js, /pb-scroll/);
+test("hours and minutes are adjacent two-column sections with two-column option grids", () => {
+  assert.match(js, /pb-time-group pb-hours/);
+  assert.match(js, /pb-time-group pb-minutes/);
+  assert.match(css, /\.pb-time\s*\{[^}]*grid-template-columns:\s*repeat\(2,max-content\)/s);
+  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,max-content\)/s);
+  assert.doesNotMatch(css + js, /pb-g3|pb-scroll/);
+});
+
+test("hour and minute labels are centered above their own grids", () => {
+  assert.match(js, /pb-heads[^>]*><span>HOUR<\/span>/);
+  assert.match(js, /pb-heads[^>]*><span>MIN<\/span>/);
+  assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);
+});
+
+test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
+  assert.match(js, /data-go>SCHEDULE NOW<\/button>/);
+  assert.match(js, /q\("\[data-go\]"\)\.textContent = "SCHEDULE NOW"/);
+  assert.match(js, /pb-foot span.*THAT TIME HAS PASSED/);
+  assert.doesNotMatch(js, /dateText\(s\.date\).*pb-foot/);
+});
+
+test("publisher sections size naturally without fixed date/time or footer ratios", () => {
+  assert.match(css, /\.pb-sides\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
+  assert.match(css, /\.pb-foot\s*\{[^}]*display:\s*flex/);
+  assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(0,2fr\) minmax\(0,1fr\)/);
+});
+
+test("publisher panel uses the shared native top layer and stable anchor positioning", () => {
+  assert.match(js, /StudioDropdownLayer\?\.attach\(anchor, panel\)/);
+  assert.match(js, /StudioDropdownLayer\?\.open\(panel\)/);
+  assert.match(js, /StudioDropdownLayer\?\.close\(panel\)/);
+  assert.match(css, /:popover-open[^}]*animation:\s*pb-panel-enter/);
+  assert.match(shell, /position-try-fallbacks:\s*flip-block/);
+  assert.doesNotMatch(js, /getBoundingClientRect|scrollTo\(|scrollIntoView/);
+});
+
+test("publisher panel has a restrained primary-and-black lower shadow", () => {
+  assert.match(css, /box-shadow:[^;]*color-mix\(in srgb,var\(--sc-primary\)[^;]*#000/s);
 });
 
 test("quick days are tall with the name above a larger M/D date", () => {
@@ -82,4 +115,13 @@ test("month and year header uses the full tier font size", () => {
 test("trigger stays one row: time part hugs content and stacked rows keep a square face", () => {
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*minmax\(max-content,1fr\) max-content/s);
   assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+});
+
+
+test("calendar day cells use half spacing and larger tier-scaled numerals without changing cell height", () => {
+  assert.match(css, /\.pb-g7\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* 1\.2\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:var\(--sc-height\)[^}]*min-height:var\(--sc-height\)/s);
+  assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
+  assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
 });

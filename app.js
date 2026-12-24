@@ -500,10 +500,12 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
   if (videoTrigger) {
     const catalog = videoTrigger.closest(".sc-video-catalog");
     const open = catalog.dataset.open !== "true";
+    const videoMenu = catalog.querySelector(".sc-video-menu");
+    globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
     catalog.dataset.open = String(open);
     videoTrigger.setAttribute("aria-expanded", String(open));
-    catalog.querySelector(".sc-video-menu").hidden = !open;
-    if (open) catalog.querySelector("[data-video-search]")?.focus({ preventScroll: true });
+    if (open) globalThis.StudioDropdownLayer?.open(videoMenu);
+    else globalThis.StudioDropdownLayer?.close(videoMenu);
     return;
   }
   const videoOption = event.target.closest("[data-video-option]");
@@ -514,7 +516,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     catalog.querySelectorAll("[data-video-option]").forEach((option) => option.setAttribute("aria-selected", String(option === videoOption)));
     catalog.dataset.open = "false";
     catalog.querySelector("[data-video-trigger]").setAttribute("aria-expanded", "false");
-    catalog.querySelector(".sc-video-menu").hidden = true;
+    globalThis.StudioDropdownLayer?.close(catalog.querySelector(".sc-video-menu"));
     return;
   }
     const thumbnailTitleInput = event.target.closest("[data-thumbnail-title-input]");
@@ -585,13 +587,17 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
 const closeDropdown = (dropdown, restoreFocus = false) => {
   dropdown.dataset.open = "false";
   const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+  globalThis.StudioDropdownLayer?.close(dropdown.querySelector(".sc-menu"));
   trigger?.setAttribute("aria-expanded", "false");
   dropdown.querySelectorAll('[role="option"]').forEach((option) => option.dataset.active = "false");
   if (restoreFocus) trigger?.focus({ preventScroll: true });
 };
 const openDropdown = (dropdown) => {
-  dropdown.dataset.open = "true";
   const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+  const menu = dropdown.querySelector(".sc-menu");
+  globalThis.StudioDropdownLayer?.attach(trigger, menu);
+  dropdown.dataset.open = "true";
+  globalThis.StudioDropdownLayer?.open(menu);
   trigger?.setAttribute("aria-expanded", "true");
   const options = [...dropdown.querySelectorAll('[role="option"]:not(:disabled)')];
   const selected = options.findIndex((option) => option.getAttribute("aria-selected") === "true");
