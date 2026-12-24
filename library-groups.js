@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const COMPONENT_GRID_SELECTOR = "#" + "component-grid";
+  const COMPONENT_GRID_SELECTOR = "#component-grid";
 
   const GROUPS = [
     {
