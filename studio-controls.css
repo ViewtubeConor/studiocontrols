@@ -2483,6 +2483,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Global native top-layer contract: all supported dropdown menus escape every ancestor
    stacking context and overflow clip. CSS anchors keep them attached without JS viewport movement. */
 .sc-menu[data-sc-native-top-layer="true"],
+.sc-video-menu[data-sc-native-top-layer="true"],
 .sc-video-catalog-menu[data-sc-native-top-layer="true"],
 .sc-tagdd-menu[data-sc-native-top-layer="true"] {
   position:fixed;
@@ -2494,4 +2495,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   margin:4px 0 0;
   position-try-fallbacks:flip-block, flip-inline;
   z-index:auto;
+}
+.sc-video-menu[data-sc-native-top-layer="true"] {
+  max-height:calc(100dvh - 24px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
 }
