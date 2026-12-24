@@ -78,7 +78,7 @@
       const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();
       q(".pb-foot span").textContent = past ? "THAT TIME HAS PASSED" : "";
       q("[data-go]").disabled = past;
-      q("[data-go]").textContent = "SCHEDULE";
+      q("[data-go]").textContent = "SCHEDULE NOW";
     };
     const paintDate = () => {
       dateFace.textContent = faceText(s.date);
