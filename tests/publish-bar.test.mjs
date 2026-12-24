@@ -135,6 +135,7 @@ test("responsive trigger stacking follows the publish bar composition's resolved
     ["micro", 260]
   ];
   for (const [tier, width] of thresholds) {
-    assert.match(css, new RegExp(String.raw`@container \\(max-width:\\s*${width}px\\)[\\s\\S]*?:is\\(\\.sc-tier-scope,\\.sc-scope\\)\\[data-size="${tier}"\\]\\s+\\.pb\\s+\\.pb-bar\\s*\\{[^}]*grid-template-columns:\\s*minmax\\(0,1fr\\)`));
+    const rule = `@container (max-width:${width}px) { :is(.sc-tier-scope,.sc-scope)[data-size="${tier}"] .pb .pb-bar { grid-template-columns:minmax(0,1fr);`;
+    assert.ok(css.includes(rule), `missing ${tier} composition responsive rule`);
   }
 });
