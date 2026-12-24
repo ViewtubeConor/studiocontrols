@@ -153,7 +153,10 @@
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='publish-bar']")) return;
   const section = document.createElement("section");
-  section.className = "sc-section";
+  section.className = "sc-section sc-tier-scope";
+  section.dataset.size = document.documentElement.dataset.size || "standard";
+  section.dataset.sizeTierScope = "composition";
+  section.dataset.sizeTierPolicy = "largest";
   section.dataset.primitiveFamily = "publish-bar";
   section.innerHTML = '<div class="sc-section-head"><h2>PUBLISH BAR</h2><p>StudioPublishBar</p></div><div class="sc-family-versions">DATE · TIME · MINUTE STEPPER · AM/PM</div><div data-publish-bar></div>';
   const bar = create({ open: true });
