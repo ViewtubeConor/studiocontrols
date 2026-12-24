@@ -20,7 +20,7 @@
   root.className = "sc-section sc-tier-scope vault-assets";
   root.dataset.primitiveFamily = "vault-asset-list-filmstrip";
   root.dataset.vtStudioComposition = "true";
-  root.dataset.size = "supreme";
+  root.dataset.size = document.querySelector("#size-tier")?.value || "standard";
   root.dataset.sizeTierScope = "composition";
   root.dataset.sizeTierPolicy = "largest";
   root.dataset.sizeTierBase = "supreme";
@@ -312,6 +312,7 @@
 
   render();
   host.append(root);
+  if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
   globalThis.VaultAssetComposition = Object.freeze({
     mount(target, assets) {
       if (assets) {
