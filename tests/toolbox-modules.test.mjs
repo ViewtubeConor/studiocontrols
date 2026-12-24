@@ -19,7 +19,7 @@ test("the reference recreations use Supreme as their source-matched base tier an
   }
   assert.equal((script.match(/dataset\\.sizeTierScope = "composition"/g) || []).length, 2);
   assert.equal((script.match(/dataset\\.sizeTierBase = "supreme"/g) || []).length, 2);
-  assert.match(script, /data-size-tier-policy="largest"/);
+  assert.match(script, /dataset\.sizeTierPolicy = "largest"/);
   assert.doesNotMatch(script, /data-fixed-size/);
 });
 
