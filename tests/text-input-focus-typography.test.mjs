@@ -9,7 +9,7 @@ test("text input focus mode preserves the canonical input typography at every si
   const tokens = await read("../tokens.css");
   const marker = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
   const focusStart = css.indexOf(":root[data-focus-mode] :is(", marker);
-  const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
+  const focusEnd = css.indexOf("/* Textarea focus retains its smaller, dedicated writing-surface scale.", focusStart);
   const inputFocus = css.slice(focusStart, focusEnd);
 
   assert.match(inputFocus, /font-size:\s*var\(--sc-font-size\)\s*!important/);
@@ -27,6 +27,6 @@ test("textarea typography remains independently owned and is not reused by focus
   const inputFocus = css.slice(focusStart, focusEnd);
 
   assert.doesNotMatch(inputFocus, /sc-textarea|textarea/);
-  assert.match(css, /\.sc-textarea\s*\{[^}]*font-size:\s*var\(--sc-textarea-standard-font-size,\s*18px\)/s);
-  assert.match(css, /:root\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*font-size:\s*var\(--sc-textarea-compact-font-size,\s*14px\)/s);
+  assert.match(css, /\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/s);
+  assert.match(css, /\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:\s*var\(--sc-textarea-compact-font-size,14px\)/s);
 });
