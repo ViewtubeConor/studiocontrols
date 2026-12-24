@@ -22,6 +22,8 @@ The source defines a structural hierarchy separate from ordinary control-size va
 
 The source's collapse affordance uses the animated four-direction Expand/Shrink symbol. Disclosure motion is 600ms ease-out; reduced-motion users receive no transition.
 
+These values describe the ViewTube donor design. In the Studio library, each rendered header face now resolves to the exact active Studio tier geometry rather than retaining independent 80px/56px sizing. The source dimensions remain the design reference for shell proportions, spacing and motion.
+
 ## Mobile shell overrides
 
 The source master resource explicitly defines responsive header faces:
@@ -33,19 +35,50 @@ Title and icon contracts remain at their level-owned desktop sizes; the header l
 
 ## Global size-tier mapping
 
-Both reference compositions use **Supreme** as their source base tier. This is intentional: the largest structural header (80px) is above the Studio Controls Supreme primitive height (60px), so Supreme is the closest available base. The SubToolbox remains T1 geometry inside the same family and does not become a separate global composition tier.
+The five selectable global tiers remain Supreme (60), Standard (44), Compact (28), Mini (20) and Micro (12). Macro and Titanic are **structural composition baselines only** for these source-scale Toolbox shells; they are not options in the global picker and do not change the canonical five-tier control contract.
 
-The global selector scales every geometry value from the same composition ratio:
+| Composition | Desktop base | Mobile base | Source reason |
+|---|---|---|---|
+| Main Toolbox (T0) | Titanic (92px) | Macro (76px) | Largest outer shell; the 80px source header is closest to the Titanic structural baseline on desktop and the Macro baseline on mobile |
+| SubToolbox (T1) | Macro (76px) | Supreme (60px) | Nested shell; its 56px source header maps to Macro on desktop and Supreme on mobile |
 
-`composition scale = selected tier height / 60px`
+The global selector scales every geometry value from the responsive composition baseline:
 
-That ratio applies to header height, border/stroke, radius, shadow, title and text stroke, icon and disclosure-glyph dimensions, square icon rails, padding, gaps and interior control anatomy. It is not a width-only adjustment. The main and nested SubToolbox shells share the same scale when nested; the standalone SubToolbox specimen has its own Supreme-based composition scope.
+`composition scale = selected global tier height / active composition baseline height`
 
-The specimens are deliberately not marked fixed-size. They remain responsive to Supreme, Standard, Compact, Mini and Micro.
+Macro and Titanic baseline heights are 76px and 92px. The ratio applies to header and interior heights, border/stroke, radius, shadow, title and text stroke, icon and disclosure-glyph dimensions, square icon rails, padding, gaps and interior controls. The baseline changes at the 767px responsive breakpoint; the global selected tier does not.
+
+The specimens are not fixed-size. They remain responsive to Supreme, Standard, Compact, Mini and Micro, and the selector changes their complete geometry rather than width alone.
+
+## Composition hierarchy and interior tiers
+
+- **Level 0:** the main Toolbox shell; its active tier is the selected global tier.
+- **Level 1:** SubToolbox shells; each uses one tier below Level 0.
+- **Level 2:** framed interior modules, field frames and native select/dropdown controls; each uses two tiers below Level 0.
+- **Level 3:** action buttons and dense utility controls; each uses three tiers below Level 0.
+
+The level offsets are actual Studio size tiers, not approximate percentage reductions. For example, when the global picker is Standard, Level 0 is Standard, Level 1 is Compact, Level 2 is Mini and Level 3 is Micro. At the top of the ladder the same sequence becomes Supreme → Standard → Compact → Mini. Offsets clamp at Micro rather than creating unsupported sizes. Each level reads the canonical tier's exact height, stroke, radius, typography, text stroke, icon size/stroke, focus and rail tokens; the composition ratio is reserved for custom spacing and shadow.
+
+The structural base references vary by breakpoint:
+
+| Level | Desktop structural base | Mobile structural base |
+|---|---|---|
+| Level 0 Toolbox | Titanic (92px) | Macro (76px) |
+| Level 1 SubToolbox | Macro (76px) | Supreme (60px) |
+| Level 2 frames | Supreme (60px) | Standard (44px) |
+| Level 3 actions | Standard (44px) | Compact (28px) |
+
+Desktop rows use two equal columns. Grid rows stretch to equal height so paired SubToolboxes, Level 2 frames and their header/body boundaries align. The standalone SubToolbox sample uses its own Level 1 base and cascades its interior controls down from that base.
+
+The examples cover generation, asset handoff, review/analytics and publishing. Every row uses the active primary/secondary pair. Main and SubToolbox headers use primary/secondary face ordering; level-two frames and action buttons continue that pattern. All strokes derive from the active Studio palette pair. The four-direction disclosure glyph remains on the right rail.
+
+## Header divider invariant
+
+The header's bottom border is the horizontal divider. It is part of the header's fixed box and stays at the same coordinate in expanded and collapsed states. Collapse animates only the body row below it. The border is never hidden, translated, removed, or replaced by a body border, so the collapsed header edge and expanded header/body divider remain exactly aligned.
 
 ## Composition classification
 
-The Toolbox composition is classified by its largest structural primitive (T0). The SubToolbox composition is classified by its largest structural primitive (T1). Both therefore use the Supreme base for ratio-preserving global adjustment.
+The Toolbox and SubToolbox are separate composition scopes because they have different structural base tiers at each breakpoint. Their internal Level 1/2/3 geometry scales from the parent composition ratio; it does not introduce new global picker options.
 
 ## Scope boundary
 

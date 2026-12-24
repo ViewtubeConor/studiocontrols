@@ -406,6 +406,14 @@ function applyTextFormat(format) {
 }
 const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
 const SIZE_METRICS = Object.freeze({ supreme:{height:60}, standard:{height:44}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+// Macro and Titanic are structural composition baselines only. They are not
+// selectable global tiers and therefore do not appear in SIZE_TIERS or the picker.
+const COMPOSITION_BASE_METRICS = Object.freeze({
+  ...SIZE_METRICS,
+  macro:{height:76},
+  titanic:{height:92}
+});
+const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(COMPOSITION_BASE_METRICS, tier);
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
   if (SIZE_TIERS.includes(existing)) return existing;
@@ -424,15 +432,20 @@ function resolveCompositionBase(scope) {
   }
   return populated.map(([size]) => size).sort((a,b) => SIZE_TIERS.indexOf(a) - SIZE_TIERS.indexOf(b))[0];
 }
+function responsiveCompositionBase(scope) {
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+  const responsiveBase = isMobile ? scope.dataset.sizeTierBaseMobile : scope.dataset.sizeTierBaseDesktop;
+  if (hasCompositionBase(responsiveBase)) return responsiveBase;
+  if (hasCompositionBase(scope.dataset.sizeTierBase)) return scope.dataset.sizeTierBase;
+  // Preserve the initial inferred composition class before child data-size
+  // values are rewritten to the user's active selection.
+  scope.dataset.sizeTierBase = resolveCompositionBase(scope);
+  return scope.dataset.sizeTierBase;
+}
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
+  const selectedIndex = SIZE_TIERS.indexOf(selected);
   const scopes = [...document.querySelectorAll("[data-size-tier-scope]")];
-  // Snapshot every scope's original tier before mutating its parent or siblings.
-  scopes.forEach((scope) => {
-    if (!SIZE_TIERS.includes(scope.dataset.sizeTierBase)) {
-      scope.dataset.sizeTierBase = resolveCompositionBase(scope);
-    }
-  });
   document.documentElement.dataset.size = selected;
   scopes.forEach((scope) => {
     if (scope.dataset.fixedSize) {
@@ -440,9 +453,14 @@ function applyTier(tier) {
       scope.style.setProperty("--sc-composition-scale", "1");
       return;
     }
-    const base = scope.dataset.sizeTierBase;
-    scope.dataset.size = selected;
-    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[selected].height / SIZE_METRICS[base].height).toFixed(6));
+    const base = responsiveCompositionBase(scope);
+    const offsetValue = Number.parseInt(scope.dataset.sizeTierOffset || "0", 10);
+    const offset = Number.isFinite(offsetValue) ? offsetValue : 0;
+    const scopedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, selectedIndex + offset));
+    const scopedTier = SIZE_TIERS[scopedIndex];
+    scope.dataset.activeSizeTierBase = base;
+    scope.dataset.size = scopedTier;
+    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / COMPOSITION_BASE_METRICS[base].height).toFixed(6));
   });
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
@@ -499,6 +517,7 @@ function render() {
   applyFocusMode(document.querySelector("#focus-mode").value);
 }
 document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
+window.addEventListener("resize", () => applyTier(document.querySelector("#size-tier").value), { passive:true });
 document.querySelector("#text-format").addEventListener("change", (event) => applyTextFormat(event.target.value));
 document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
