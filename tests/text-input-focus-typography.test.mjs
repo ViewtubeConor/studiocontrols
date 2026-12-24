@@ -21,6 +21,7 @@ test("text input focus mode preserves the canonical input typography at every si
 
 test("textarea typography remains independently owned and is not reused by focused text inputs", async () => {
   const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
   const marker = css.indexOf("/* Text input focus mode keeps the canonical single-line input scale.");
   const focusStart = css.indexOf(":root[data-focus-mode] :is(", marker);
   const focusEnd = css.indexOf("/* Textarea focus retains its smaller", focusStart);
@@ -28,5 +29,5 @@ test("textarea typography remains independently owned and is not reused by focus
 
   assert.doesNotMatch(inputFocus, /sc-textarea|textarea/);
   assert.match(css, /\.sc-textarea\s*\{[^}]*font-size:\s*var\(--sc-textarea-font-size\)/s);
-  assert.match(css, /--sc-textarea-font-size:\s*clamp\(7px,calc\(var\(--sc-font-size\)\*\.473684\),24\.6px\)/);
+  assert.match(tokens, /--sc-textarea-font-size:\s*clamp\(7px,calc\(var\(--sc-font-size\)\*\.473684\),24\.6px\)/);
 });
