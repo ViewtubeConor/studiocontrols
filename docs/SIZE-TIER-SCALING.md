@@ -46,7 +46,7 @@ The component grid is registered as a `dominant` composition. The Publish Bar is
 
 ## Intermodule preservation
 
-The Supreme outer intermodules and Standard nested subgroup shells are intentionally outside the tier-scope mechanism. Their existing fixed dimensions and group organization remain unchanged. The tier picker must not rewrite `library-groups.js` or `library-groups.css`; only the specimen/composition contents inherit the selected tier.
+The Supreme outer intermodules and Standard nested subgroup shells remain fixed-size exceptions through their existing `data-fixed-size` values and group-specific CSS. The global updater preserves those values; it must not flatten the shells to the selected tier. Their existing group organization and shell dimensions remain unchanged. The tier work must not rewrite `library-groups.js` or `library-groups.css`; specimen/composition contents follow the selected tier unless explicitly fixed.
 
 ## Verification requirements
 
