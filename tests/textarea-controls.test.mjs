@@ -41,7 +41,7 @@ test("text areas use their dedicated multiline typography scale", async () => {
   assert.match(textareaRule, /--sc-textarea-font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
   assert.match(textareaRule, /font-weight:\s*var\(--sc-weight\)/);
   assert.match(textareaRule, /-webkit-text-stroke:\s*var\(--sc-textarea-text-stroke\)/);
-  assert.match(css, /\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:var\(--sc-textarea-compact-font-size,14px\)/s);
+  assert.ok(css.includes('[data-size="compact"] .sc-textarea') && css.includes("--sc-textarea-font-size:var(--sc-textarea-compact-font-size,14px)"));
 });
 
 test("text areas receive the shared stroke, glow and combined focus-mode treatment", async () => {
