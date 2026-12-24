@@ -22,6 +22,8 @@ The source defines a structural hierarchy separate from ordinary control-size va
 
 The source's collapse affordance uses the animated four-direction Expand/Shrink symbol. Disclosure motion is 600ms ease-out; reduced-motion users receive no transition.
 
+These values describe the ViewTube donor design. In the Studio library, each rendered header face now resolves to the exact active Studio tier geometry rather than retaining independent 80px/56px sizing. The source dimensions remain the design reference for shell proportions, spacing and motion.
+
 ## Mobile shell overrides
 
 The source master resource explicitly defines responsive header faces:
@@ -50,10 +52,23 @@ The specimens are not fixed-size. They remain responsive to Supreme, Standard, C
 
 ## Composition hierarchy and interior tiers
 
-- **Level 0:** the main Toolbox shell and its two-column SubToolbox collection.
-- **Level 1:** SubToolbox shells. Desktop rows use two equal columns; each row stretches to equal height so corresponding headers and body boundaries align.
-- **Level 2:** framed interior modules, field frames and native select/dropdown controls. Their geometry is reduced relative to the outer shell using a shared level scale.
-- **Level 3:** action buttons and dense utility controls, with a smaller height, stroke, radius, typography and icon scale than Level 2.
+- **Level 0:** the main Toolbox shell; its active tier is the selected global tier.
+- **Level 1:** SubToolbox shells; each uses one tier below Level 0.
+- **Level 2:** framed interior modules, field frames and native select/dropdown controls; each uses two tiers below Level 0.
+- **Level 3:** action buttons and dense utility controls; each uses three tiers below Level 0.
+
+The level offsets are actual Studio size tiers, not approximate percentage reductions. For example, when the global picker is Standard, Level 0 is Standard, Level 1 is Compact, Level 2 is Mini and Level 3 is Micro. At the top of the ladder the same sequence becomes Supreme → Standard → Compact → Mini. Offsets clamp at Micro rather than creating unsupported sizes. Each level reads the canonical tier's exact height, stroke, radius, typography, text stroke, icon size/stroke, focus and rail tokens; the composition ratio is reserved for custom spacing and shadow.
+
+The structural base references vary by breakpoint:
+
+| Level | Desktop structural base | Mobile structural base |
+|---|---|---|
+| Level 0 Toolbox | Titanic (92px) | Macro (76px) |
+| Level 1 SubToolbox | Macro (76px) | Supreme (60px) |
+| Level 2 frames | Supreme (60px) | Standard (44px) |
+| Level 3 actions | Standard (44px) | Compact (28px) |
+
+Desktop rows use two equal columns. Grid rows stretch to equal height so paired SubToolboxes, Level 2 frames and their header/body boundaries align. The standalone SubToolbox sample uses its own Level 1 base and cascades its interior controls down from that base.
 
 The examples cover generation, asset handoff, review/analytics and publishing. Every row uses the active primary/secondary pair. Main and SubToolbox headers use primary/secondary face ordering; level-two frames and action buttons continue that pattern. All strokes derive from the active Studio palette pair. The four-direction disclosure glyph remains on the right rail.
 
