@@ -43,7 +43,7 @@ test("mainline primitive inventory is fully represented in the eight library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 34, "the current direct-section inventory contains 32 assigned selectors");
+  assert.equal(expectedSelectors.length, 34, "the current direct-section inventory contains 34 assigned selectors");
   const groupStart = registry.indexOf("const GROUPS = [");
   const groupEnd = registry.indexOf("\n  ];", groupStart);
   const inventory = registry.slice(groupStart, groupEnd);
@@ -58,7 +58,7 @@ test("mainline primitive inventory is fully represented in the eight library gro
   );
 });
 
-test("seven-group integration loads after every mainline specimen factory", async () => {
+test("eight-group integration loads after every mainline specimen factory", async () => {
   const html = await read("index.html");
   const styles = html.indexOf('<link rel="stylesheet" href="./library-groups.css">');
   const lastFactory = html.indexOf('<script defer src="./component-grid.js"></script>');
