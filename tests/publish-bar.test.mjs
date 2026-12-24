@@ -89,9 +89,9 @@ test("publisher sections size naturally without fixed date/time or footer ratios
 });
 
 test("publisher panel uses the shared native top layer and stable anchor positioning", () => {
-  assert.match(js, /StudioDropdownLayer\\?\\.attach\\(anchor, panel\\)/);
-  assert.match(js, /StudioDropdownLayer\\?\\.open\\(panel\\)/);
-  assert.match(js, /StudioDropdownLayer\\?\\.close\\(panel\\)/);
+  assert.match(js, /StudioDropdownLayer\?\.attach\(anchor, panel\)/);
+  assert.match(js, /StudioDropdownLayer\?\.open\(panel\)/);
+  assert.match(js, /StudioDropdownLayer\?\.close\(panel\)/);
   assert.match(css, /:popover-open[^}]*animation:\s*pb-panel-enter/);
   assert.match(shell, /position-try-fallbacks:\s*flip-block/);
   assert.doesNotMatch(js, /getBoundingClientRect|scrollTo\(|scrollIntoView/);
