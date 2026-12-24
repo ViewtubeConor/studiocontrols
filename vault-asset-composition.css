@@ -83,7 +83,7 @@
 .vault-assets__column-heads,
 .vault-assets__row {
   display:grid;
-  grid-template-columns:60px var(--vault-preview-width) minmax(180px,1fr) 60px minmax(180px,240px) 100px 60px;
+  grid-template-columns:60px var(--vault-preview-width) minmax(180px,1fr) 60px minmax(180px,240px) 148px 60px;
   align-items:stretch;
   width:100%;
   min-width:760px;
@@ -557,3 +557,7 @@
   -webkit-text-stroke:var(--sc-standard-text-stroke) currentColor;
 }
 .vault-assets .vt-studio-spectrum-tag.vault-assets__tag { border-radius:0; }
+
+.vault-assets__frame-controls > .vault-assets__filmstrip-type {
+  border:var(--sc-supreme-stroke) solid #000;
+}
