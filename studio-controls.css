@@ -1927,7 +1927,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   display:flex;
   align-items:center;
   min-width:0;
-  padding:0 12px;
+  padding:0 calc(var(--sc-height)*.272727);
   overflow:hidden;
   color:#000;
   font-family:var(--sc-font);
@@ -1948,7 +1948,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   min-width:0;
   min-height:var(--sc-height);
   margin:0;
-  padding:calc(var(--sc-height)*.181818) 0;
+  padding:max(2px, calc(var(--sc-height) * .181818)) 0;
   background:#fff;
   color:#000;
   font-size:max(10px,calc(var(--sc-font-size)*.315789));
@@ -1966,8 +1966,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
    reference's final (late override) implementation, not its superseded early
    pill-handle version. */
 .sc-slider-family { width:100%; min-width:0; }
-.sc-slider-intro,.sc-slider-footnote { margin:0 0 12px; color:#555; font-size:12px; font-weight:700; line-height:1.4; }
-.sc-slider-footnote { margin:12px 0 0; }
+.sc-slider-intro,.sc-slider-footnote { margin:0 0 calc(var(--sc-height)*.272727); color:#555; font-size:max(10px,calc(var(--sc-font-size)*.315789)); font-weight:700; line-height:1.4; }
+.sc-slider-footnote { margin:calc(var(--sc-height)*.272727) 0 0; }
 .sc-slider-examples { display:grid; grid-template-columns:1fr; gap:14px; width:100%; min-width:0; }
 .sc-slider-specimen { display:grid; grid-template-columns:minmax(130px,220px) minmax(0,1fr); align-items:center; gap:12px; width:100%; min-width:0; }
 .sc-slider-specimen .sc-toggle-label { margin:0; }
@@ -2234,7 +2234,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-inner-section-body { align-items:flex-start; padding:calc(var(--sc-height)*.272727); }
 .sc-inner-section-content { width:100%; min-width:0; }
 .sc-inner-section-content p { font-size:max(10px,calc(var(--sc-font-size)*.342105)); font-weight:600; line-height:1.45; }
-.sc-inner-section:not([open]) { margin-bottom:calc(-1 * (var(--sc-module-body-inset) + (var(--sc-height)*.090909))); }
+.sc-inner-section:not([open]) { margin-bottom:calc(-1 * (var(--sc-module-body-inset) + 4px)); }
 .sc-inner-section:not([open]) > .sc-inner-section-head,.sc-inner-section[open] > .sc-inner-section-head { border-bottom:var(--sc-stroke) solid var(--sc-border); }
 @media(max-width:700px) { .sc-inner-section-body { padding:calc(var(--sc-height)*.227273); } }
 
