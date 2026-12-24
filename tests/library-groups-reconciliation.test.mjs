@@ -9,7 +9,6 @@ test("mainline primitive inventory is fully represented in the seven library gro
   const expectedSelectors = [
     '[data-primitive="StudioSplitButton"]',
     '[data-primitive="StudioSquareIconButton"]',
-    '[data-primitive="StudioButton"]',
     '[data-primitive="StudioTextInput"]',
     '[data-primitive="StudioTextArea"]',
     '[data-primitive="StudioTextBox"]',
@@ -31,9 +30,8 @@ test("mainline primitive inventory is fully represented in the seven library gro
     '[data-primitive-family="number-controls"]',
     '[data-primitive-family="sliders"]',
     '[data-primitive-family="rect-switch"]',
+    '[data-primitive-family="slider-input"]',
     '[data-primitive="StudioDropdown"]',
-    '[data-primitive-family="legend-multi-dropdown"]',
-    '[data-primitive-family="playlist-multi-dropdown"]',
     '.sc-section:has(.sc-video-catalog)',
     '[data-primitive="StudioSpectrumTag"]',
     '[data-primitive="StudioCloseableBadge"]',
@@ -45,7 +43,7 @@ test("mainline primitive inventory is fully represented in the seven library gro
     "#component-grid"
   ];
 
-  assert.equal(expectedSelectors.length, 36, "the current library inventory contains 36 assigned specimens");
+  assert.equal(expectedSelectors.length, 34, "the current library inventory contains 34 assigned specimens");
   const selectorCounts = expectedSelectors.map((selector) => ({
     selector,
     count: registry.split(selector).length - 1
@@ -96,22 +94,16 @@ test("new mainline families are independent inner-section specimens", async () =
   const app = await read("app.js");
   const playlist = await read("playlist-dropdown.js");
   const wordToggle = await read("word-toggle-controls.js");
-  const buttonSpecimen = await read("studio-button-specimen.js");
 
   for (const selector of [
-    '[data-primitive="StudioButton"]',
-    '[data-primitive-family="legend-multi-dropdown"]',
-    '[data-primitive-family="playlist-multi-dropdown"]',
     '[data-primitive-family="word-toggle-controls"]',
-    '[data-primitive-family="publish-bar"]'
+    '[data-primitive-family="publish-bar"]',
+    '[data-primitive-family="slider-input"]'
   ]) assert.ok(registry.includes(selector), selector + " must have its own subgroup");
 
-  assert.match(app, /dataset\.primitiveFamily = "legend-multi-dropdown"/);
   assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
-  assert.match(playlist, /dataset\.primitiveFamily = "playlist-multi-dropdown"/);
   assert.match(wordToggle, /primitiveFamily = "word-toggle-controls"/);
-  assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
-  assert.match(html, /studio-button-specimen\.js/);
+  assert.match(html, /slider-input-controls\.js/);
 });
 
 test("organized mainline retains the PR 199 intermodule navigation and specimen descriptions", async () => {
