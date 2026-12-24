@@ -111,7 +111,7 @@ test("new mainline families are independent inner-section specimens", async () =
   assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
   assert.match(playlist, /dataset\.primitiveFamily = "playlist-multi-dropdown"/);
   assert.match(wordToggle, /primitiveFamily = "word-toggle-controls"/);
-  assert.match(buttonSpecimen, /data-primitive = "StudioButton"/);
+  assert.match(buttonSpecimen, /setAttribute\("data-primitive", "StudioButton"\)/);
   assert.match(html, /studio-button-specimen\.js/);
 });
 
