@@ -153,7 +153,7 @@ test("thumbnail tag matrix supports the complete alphabetical spectrum and appli
 
 
 test("thumbnail spectrum matrix menu opens above its trigger", () => {
-  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ 4px\)/s);
+  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ \(var\(--sc-height\)\*\.090909\)\)/s);
   assert.doesNotMatch(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:calc\(100%/s);
 });
 
@@ -212,7 +212,7 @@ test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel i
   assert.match(panelRule[1], /width:100%/);
   assert.match(panelRule[1], /padding:0/);
   const detailRules = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)];
-  assert.match(detailRules.at(-1)[1], /padding:8px/);
+  assert.match(detailRules.at(-1)[1], /padding:calc\(var\(--sc-height\)\*\.181818\)/);
 });
 
 
@@ -264,7 +264,7 @@ test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and c
   const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detail);
   assert.match(detail[1], /box-sizing:border-box/);
-  assert.match(detail[1], /padding:8px/);
+  assert.match(detail[1], /padding:calc\(var\(--sc-height\)\*\.181818\)/);
   const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
@@ -272,7 +272,7 @@ test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and c
   const actionsRule = [...css.matchAll(/\.sc-thumbnail-tag-actions\s*\{([^}]+)\}/g)].at(-1);
   assert.match(detailRule[1], /display:flex[^]*flex-direction:column[^]*gap:var\\(--sc-composition-space,var\\(--sc-space,4px\\))/g);
   assert.match(panelRule[1], /padding:0/);
-  assert.match(infoRule[1], /gap:8px/);
-  assert.match(tagsRule[1], /gap:8px/);
-  assert.match(actionsRule[1], /gap:8px/);
+  assert.match(infoRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
+  assert.match(tagsRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
+  assert.match(actionsRule[1], /gap:var\(--sc-composition-space,var\(--sc-space,4px\)\)/);
 });
