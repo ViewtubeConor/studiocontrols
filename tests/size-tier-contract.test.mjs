@@ -116,3 +116,13 @@ test("registered spectrum tag remains an explicit fixed-size donor exception", a
   assert.ok(tags.includes(".is-20px"));
   assert.ok(doc.includes("Named donor exceptions such as the Vault Spectrum Tag"));
 });
+
+test("all composition base tiers are captured before global tier mutation", async () => {
+  const app = await read("../app.js");
+  const capture = app.indexOf("const scopes = [...document.querySelectorAll");
+  const rootMutation = app.indexOf('document.documentElement.dataset.size = selected');
+  const scopeMutation = app.indexOf("scope.dataset.size = selected");
+  assert.ok(capture >= 0 && capture < rootMutation && rootMutation < scopeMutation);
+  assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\) !== scope/);
+  assert.match(app, /if \(scope\.dataset\.fixedSize\)/);
+});
