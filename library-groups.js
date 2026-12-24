@@ -88,6 +88,7 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
+        '[data-primitive-family="vault-asset-list-filmstrip"]',
         "#component-grid"
       ]
     }
