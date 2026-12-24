@@ -199,10 +199,23 @@ Preserve every unique, intended design and behavior from the repository's active
 - [x] Main baseline identified and integration branch created.
 - [x] Branch inventory captured (122 non-main branches).
 - [x] Test command and runtime identified from repository package metadata and README.
-- [ ] Compare every branch and record a disposition.
-- [ ] Port unique work by batch.
-- [ ] Run focused and full test suites.
+- [ ] Complete the branch-by-branch comparison and record a disposition for every source branch.
+- [x] Port batch 1: organized library groups, Elements family, intermodule full-width/shared-divider rules, and dropdown top-layer controller.
+- [x] Preserve the standalone seven-group layout review prototype and its regression test.
+- [ ] Port or explicitly mark superseded the unique work from remaining component-family branches.
+- [ ] Run focused and full test suites. The test command is known, but this environment cannot clone GitHub (DNS/network unavailable), so no local test execution has occurred.
 - [ ] Deploy and visually inspect preview.
 - [ ] Final PR to main and reviewed merge.
+
+## Work performed on the integration branch
+
+- Initial branch created from `main` SHA `d187c5014f2b557c3ecda1304fa395c52de9f352`.
+- Added Elements as a first-class library family and moved `StudioFieldLabel` out of Text fields.
+- Added full-width page/intermodule rules, nested subgroup edge-to-edge geometry, and shared adjacent divider behavior.
+- Added a native Popover API controller and styles for supported dropdown families; wired it into `index.html`.
+- Added regression tests for the new library/layout/overlay contracts.
+- Added the standalone layout preview HTML and its test.
+- Closed overlapping PRs #235, #238 and the temporary integration PR #240 after porting their intended changes into this branch. None were merged to `main`.
+- Source-level checks on the integration branch passed. This is not a substitute for running `npm test` or browser verification.
 
 A branch is not considered integrated merely because a related PR was merged into another feature branch. Confirm its actual content exists in this integration branch before marking it complete.
