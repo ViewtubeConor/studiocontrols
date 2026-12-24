@@ -104,9 +104,9 @@ test("publisher panel has a restrained primary-and-black lower shadow", () => {
 test("quick dates use compact stacked labels and dates", () => {
   assert.match(js, /class="pb-q-label"/);
   assert.match(js, /class="pb-q-date"/);
-  assert.match(css, /\\.pb \\.sc-option\\.pb-quick-option\\s*\\{[^}]*min-height:calc\\(var\\(--sc-height\\) \\* 1\\.2\\)/s);
-  assert.match(css, /\\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.36\\)/s);
-  assert.match(css, /\\.pb-q-date\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.72\\)/s);
+  assert.match(css, /\.pb \.sc-option\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.2\)/s);
+  assert.match(css, /\.pb-q-label\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.36\)/s);
+  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.72\)/s);
 });
 test("month and year header uses the full tier font size", () => {
   assert.match(css, /\.pb-head strong\s*\{[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)\/1/s);
@@ -131,7 +131,4 @@ test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three
   assert.match(js, /\[\[\"TODAY\", today\], \[\"TOMORROW\", addDays\(today, 1\)\], \[\"NEXT DAY\", addDays\(today, 2\)\]\]/);
   assert.doesNotMatch(js, /\+1 WEEK|\[\"SATURDAY\"/);
   assert.match(css, /\.pb-quick\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
-  assert.match(css, /\.pb \.sc-option\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.2\)/s);
-  assert.match(css, /\.pb-q-label\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.36\)/s);
-  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.72\)/s);
 });
