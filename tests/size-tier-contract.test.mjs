@@ -17,6 +17,10 @@ test("global tier application updates every responsive size surface but preserve
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
   assert.match(app, /querySelectorAll\("\[data-size\], \[data-size-tier-scope\]"\)/);
   assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
+  assert.match(app, /function resolveCompositionBase\(scope\)/);
+  assert.match(app, /scope\.dataset\.sizeTierPolicy === "dominant"/);
+  assert.match(app, /SIZE_METRICS\[selected\]\.height \/ SIZE_METRICS\[base\]\.height/);
+  assert.match(app, /--sc-composition-scale/);
   assert.match(app, /data-size-tier-scope/);
 });
 
@@ -29,8 +33,8 @@ test("canonical tier token contract includes all geometry and typographic dimens
     }
     assert.match(tokens, new RegExp(':root\\[data-size="' + tier + '"\\]'));
   }
-  assert.match(tokens, /\.sc-tier-scope\[data-size="supreme"\]/);
-  assert.match(tokens, /\.sc-tier-scope\[data-size="micro"\]/);
+  assert.match(tokens, /:is\(\.sc-tier-scope,\.sc-scope\)\[data-size="supreme"\]/);
+  assert.match(tokens, /:is\(\.sc-tier-scope,\.sc-scope\)\[data-size="micro"\]/);
   assert.match(css, /var\(--sc-icon-size, var\(--sc-font-size\)\)/);
   assert.match(css, /--sc-textarea-font-size:clamp\(/);
   assert.match(css, /--sc-textarea-min-height:calc\(var\(--sc-height\)\*/);
