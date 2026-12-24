@@ -21,12 +21,14 @@ test("component grid is the sole border layer: black frame, stroke-sized gaps, w
 
 test("grid and cell pickers can be scoped to any of the eight size tiers", async () => {
   const css = await read("../studio-component-grid.css");
+  const tokens = await read("../tokens.css");
   for (const tier of TIERS) {
-    assert.ok(css.includes(`.sc-scope[data-size="${tier}"]`), `missing scoped tier: ${tier}`);
-    assert.ok(css.includes(`--sc-height: var(--sc-${tier}-height)`), `missing height token: ${tier}`);
-    assert.ok(css.includes(`--sc-chevron-size: var(--sc-chevron-${tier})`), `missing chevron token: ${tier}`);
+    assert.ok(tokens.includes(`:is(.sc-tier-scope,.sc-scope)[data-size="${tier}"]`), `missing scoped tier: ${tier}`);
+    assert.ok(tokens.includes(`--sc-height: var(--sc-${tier}-height)`), `missing height token: ${tier}`);
+    assert.ok(tokens.includes(`--sc-chevron-size: var(--sc-chevron-${tier})`), `missing chevron token: ${tier}`);
   }
-  assert.match(css, /\.sc-scope\s*\{[^}]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/s);
+  assert.match(tokens, /--sc-split-rail-track:\\s*calc\\(var\\(--sc-rail-size\\) \\+ var\\(--sc-stroke\\)\\)/);
+  assert.match(css, /\.sc-scope\\s*\\{/);
 });
 
 test("open dropdowns lift above neighbouring cells and the grid has no secondary focus ring", async () => {
