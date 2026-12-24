@@ -5,7 +5,7 @@
 
 ## Canonical tiers
 
-The global picker exposes exactly five tiers. The numeric values below follow the live ViewTube token source; do not revive the experimental Titanic, Macro, or Medium tiers.
+The global picker exposes exactly five tiers. The numeric values below follow the live ViewTube TypeScript token source, which the ViewTube index explicitly identifies as the only sizing authority. Where an older generated table or historical CSS example differs, the TypeScript token object wins. Do not revive the experimental Titanic, Macro, or Medium tiers.
 
 | Tier | Height | Border stroke | Radius | Text / icon size | Text stroke | Icon stroke | Focus outline |
 |---|---:|---:|---:|---:|---:|---:|---:|
