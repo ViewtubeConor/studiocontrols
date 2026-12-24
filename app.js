@@ -32,6 +32,9 @@ const icon = (kind) => {
 };
 const rail = (kind, side, extra = "") => `<span class="sc-rail sc-split-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="${side}" aria-hidden="true" ${extra}>${icon(kind)}</span>`;
 const innerRail = (kind, side) => rail(kind, side).replace('class="sc-rail sc-split-rail"', 'class="sc-inner-section-rail sc-rail sc-split-rail"');
+
+// Shared icon and split-rail building blocks for compositions outside the primitive host.
+globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const StudioSplitButton = (split) => {
