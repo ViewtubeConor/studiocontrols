@@ -194,6 +194,68 @@ Preserve every unique, intended design and behavior from the repository's active
 - [ ] `revert/pr-195-play-pause-split-button` — audit against main and classify
 - [ ] `revert/pr-226-studio-controls-changes` — audit against main and classify
 
+## Audit update — 2026-12-24, second pass
+
+### Current-main reconciliation required
+
+The integration branch was created from `d187c5014f2b557c3ecda1304fa395c52de9f352`. Current `main` has since advanced: PR #244 (browser width) and PR #245 (upload-frame/video-catalog dividers) are merged. A compare against current `main` reports this integration branch as 18 commits ahead and 10 behind. Do not promote the branch until it is reconciled with those ten mainline commits and the resulting diff is reviewed.
+
+### Branch ancestry and family checks
+
+A source branch with zero commits ahead of this integration branch is already an ancestor of the integration history; it is not a candidate for wholesale re-merge. This was confirmed for:
+- `feat/dropdown-family-spectrum-closeable-single-2026-12-22`
+- `feat/multi-section-panel-modules-viewtube-library`
+- `feat/rect-switch-model-selector-upload-frame`
+- `feat/spectrum-tag-dropdowns-1-3-4`
+- `feat/split-button-play-pause-color-swap`
+- `feat/square-icon-button-effects`
+- `feat/studio-button-selected-color-swap`
+- `feat/studio-slider-input`
+- `feat/studio-spectrum-tags-50-selectable`
+- `feat/studio-text-box-viewtube-libraryx2-current-main`
+- `feat/tag-editor`
+- `feat/top-split-module-textarea-body-2026-12-22`
+- `feature/studio-component-grid-2x2`
+- `feature/studio-publish-bar`
+- `feature/thumbnail-info-tags-notes-input-header`
+- `feature/video-catalog-viewtube-parity`
+- `field-label-style-toggle`
+- `fix/collapsing-module-column-width`
+- `fix/field-labels-restore-pr186`
+- `fix/libraryx2-slider-geometry-2026-12-22`
+- `fix/module-global-icons-rails-typography`
+- `fix/rect-switch-center-field-labels`
+- `fix/shared-chevron-black-default-2026-12-22`
+- `fix/shared-disclosure-motion`
+- `fix/slider-family-split-layout-color-reset-2026-12-22`
+
+This is an ancestry result, not a visual sign-off; retain the family-level tests and inspect the final rendered specimens.
+
+### Distinct commits requiring selective reconciliation
+
+The following branches have commits not reachable from the integration branch. Do not merge them wholesale; compare their unique changes with the current implementation and port only missing behavior:
+- Binary controls: `feat/binary-controls-current-main`, `feat/binary-controls-library-variants`, `fix/binary-choice-marks-radio-motion-tooltip-side-spacing-2026-12-21`.
+- Modules and disclosure: `feat/collapsing-module-open-close-animation-2026-12-21`, `feature/thumbnail-segmented-module`, `fix/module-header-height-divider`.
+- Dropdown and legend: `feat/legend-multi-shared-dropdown-current-main`, `feat/unify-legend-multi-dropdown`, `fix/legend-dropdown-global-chevron-label-badge-2026-12-21`, `fix/legend-dropdown-single-standard-family-member-2026-12-21`, `fix/legend-multiselect-dropdown-family-global-styles-2026-12-21`.
+- Slider: `feat/slider-track-geometry-double-reset-variant-2026-12-21`, `feat/studio-slider-family-2026-12-21`.
+- Split geometry and icon buttons: `feat/square-icon-buttons`, `fix/shared-split-geometry-current-main`, `fix/shared-split-geometry-library-icons`, `fix/input-labels-above-split-rails`, `fix/control-heights-and-split-ratios`.
+- Text fields and modules: `feat/studio-text-area-libraryx2-viewtube-parity`, `feat/top-split-module-text-input-header`, `fix/module-header-height-divider`.
+- Word toggles: `feature/word-toggle-family-port`.
+- Rect switch: `feat/rect-switch-five-layouts-reverse-notes`.
+- Palette, upload and thumbnail details: `feat/randomize-library-color-pair-on-load-2026-12-21`, `feat/upload-frame-video-catalog-library-2026-12-22`, `fix/remediation-2f94b9d5-afd8c1`, `fix/remediation-47a0345e-f1540d`.
+
+### Family-level findings already visible in the integration tree
+
+- Word Toggle: the integration implementation is a later evolution of `feature/word-toggle-family-port`. It adds a bubbling change event and `onValueChange` callback, corrects fallback state/ARIA handling, uses the selected current size for measurement, and aligns CSS with global line-height, case, focus-offset and text-stroke tokens. Preserve the integration version rather than replacing it with the older source branch.
+- Slider: the integration implementation is a later evolution of `feat/studio-slider-family-2026-12-21`. It adds the reset-to-original-value rail and animated reset, supports the current left/right/reset layouts, and uses the current 0–99 specimen values. Preserve this evolved implementation; inspect its remaining CSS and test differences before closing the slider audit.
+- Upload frame: PR #245 is merged to `main`; the integration branch predates it. Reconcile the merged full-weight horizontal and thumbnail dividers from current `main` rather than reapplying its feature branch.
+
+### PR and branch state corrections
+
+- PR #244 and PR #245 are now merged into `main`; the initial integration snapshot predates both.
+- PR #242's Vault List + Filmstrip composition was merged into its feature branch; PR #243 is a separate open merge PR and must be inspected before any promotion decision.
+- Do not mark the whole branch inventory complete until each remaining unique-commit branch has a recorded disposition and tests.
+
 ## Status
 
 - [x] Main baseline identified and integration branch created.
