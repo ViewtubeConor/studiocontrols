@@ -1125,8 +1125,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 /* Textarea focus retains its smaller, dedicated writing-surface scale. */
-:root[data-focus-mode] :is(.sc-tier-scope,.sc-scope) .sc-textarea:focus,
-:root[data-focus-mode] :is(.sc-tier-scope,.sc-scope) .sc-textarea:focus-visible {
+:root[data-focus-mode] .sc-textarea:focus,
+:root[data-focus-mode] .sc-textarea:focus-visible {
   font-size:var(--sc-textarea-font-size)!important;
   line-height:var(--sc-textarea-line-height)!important;
   -webkit-text-stroke-width:var(--sc-textarea-text-stroke)!important;
