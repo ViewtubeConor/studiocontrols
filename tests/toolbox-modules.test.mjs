@@ -15,10 +15,10 @@ test("Toolbox and SubToolbox reference specimens are mounted before intermodule 
 test("the reference recreations use Supreme as their source-matched base tier and remain globally scalable", async () => {
   const script = await read("../toolbox-modules.js");
   for (const primitive of ["StudioToolboxModule", "StudioSubToolboxModule"]) {
-    assert.match(script, new RegExp('data-primitive="' + primitive + '"'));
+    assert.match(script, new RegExp('dataset\\.primitive = "' + primitive + '"'));
   }
-  assert.equal((script.match(/data-size-tier-scope="composition"/g) || []).length, 2);
-  assert.equal((script.match(/data-size-tier-base="supreme"/g) || []).length, 2);
+  assert.equal((script.match(/dataset\\.sizeTierScope = "composition"/g) || []).length, 2);
+  assert.equal((script.match(/dataset\\.sizeTierBase = "supreme"/g) || []).length, 2);
   assert.match(script, /data-size-tier-policy="largest"/);
   assert.doesNotMatch(script, /data-fixed-size/);
 });
