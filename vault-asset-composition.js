@@ -72,12 +72,12 @@
   };
   const iconMarkup = (asset) => globalThis.StudioIcon.markup(typeIcons[asset.type] || "file");
   const typeCell = (asset, filmstrip = false) => {
-    const cell = make("span", filmstrip ? "vault-assets__filmstrip-type" : "vault-assets__type-cell");
+    const cell = make("span", (filmstrip ? "vault-assets__filmstrip-type" : "vault-assets__type-cell") + " sc-control");
     cell.dataset.assetType = asset.id;
     cell.dataset.type = asset.type;
     cell.setAttribute("role", "img");
     cell.setAttribute("aria-label", asset.type + " asset");
-    cell.innerHTML = iconMarkup(asset);
+    cell.innerHTML = globalThis.StudioIcon.rail(typeIcons[asset.type] || "file", "start");
     return cell;
   };
   const tagMarkup = (label) => globalThis.StudioSpectrumTag.createStudioSpectrumTag({
