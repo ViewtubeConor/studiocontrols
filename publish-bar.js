@@ -84,8 +84,7 @@
       dateFace.textContent = faceText(s.date);
       dateFace.setAttribute("aria-label", "Publish date " + dateText(s.date));
       const today = todayIso(), view = utc(s.view), month = view.getUTCMonth();
-      const saturday = addDays(today, (6 - utc(today).getUTCDay() + 7) % 7 || 7);
-      const quick = [["TODAY", today], ["TOMORROW", addDays(today, 1)], ["SATURDAY", saturday], ["+1 WEEK", addDays(today, 7)]];
+      const quick = [["TODAY", today], ["TOMORROW", addDays(today, 1)], ["NEXT DAY", addDays(today, 2)]];
       const quickFace = (name, iso) => `<span class="pb-q-label">${name}</span><span class="pb-q-date">${slash(iso)}</span>`;
       q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
         <div class="pb-head">${btn('data-month="-1" data-key="prev" aria-label="Previous month"' + (s.view <= today ? " disabled" : ""), svg(LEFT, "sc-icon"), false, "pb-nav")}<strong>${MON[month]} ${view.getUTCFullYear()}</strong>${btn('data-month="1" data-key="next" aria-label="Next month"', svg(RIGHT, "sc-icon"), false, "pb-nav")}</div>
