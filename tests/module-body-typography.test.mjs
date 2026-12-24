@@ -8,8 +8,8 @@ test("module body typography is sourced once and reused by every non-panel modul
   const shared = await read("../module-body-typography.css");
   const app = await read("../app.js");
   assert.ok(html.includes('href="./module-body-typography.css"'));
-  assert.match(shared, /\.sc-module-body-title[\s\S]*font-size:13px/);
-  assert.match(shared, /\.sc-module-body-subtitle[\s\S]*font-size:15px/);
+  assert.match(shared, /\.sc-module-body-title[\s\S]*font-size:max(9px,calc(var(--sc-font-size)*.342105))/);
+  assert.match(shared, /\.sc-module-body-subtitle[\s\S]*font-size:max(10px,calc(var(--sc-font-size)*.394737))/);
   assert.match(app, /class="sc-module-body-title"/);
   assert.match(app, /class="sc-module-body-subtitle"/);
   assert.match(app, /class="sc-ms-panel-inner"[\s\S]*class="sc-module-body-content"/);
@@ -19,9 +19,9 @@ test("module body typography is sourced once and reused by every non-panel modul
 
 test("panel icons use global icon defaults and multi-section rail faces are square", async () => {
   const shared = await read("../module-body-typography.css");
-  assert.match(shared, /width:min\(var\(--sc-font-size\),90%\)/);
+  assert.match(shared, /width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/);
   assert.match(shared, /stroke-width:var\(--sc-icon-stroke\)/);
-  assert.match(shared, /transform:translateY\(-3px\)/);
+  assert.match(shared, /transform:translateY\(calc\(var\(--sc-height\)\*-.068182\)\)/);
   assert.match(shared, /height:calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)/);
   assert.match(shared, /width:calc\(var\(--sc-ms-height\) - var\(--sc-ms-stroke\)\)/);
 });
