@@ -125,3 +125,16 @@ test("calendar day cells use half spacing and larger tier-scaled numerals withou
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
 });
+
+test("responsive trigger stacking follows the publish bar composition's resolved size tier", () => {
+  const thresholds = [
+    ["supreme", 580],
+    ["standard", 420],
+    ["compact", 340],
+    ["mini", 300],
+    ["micro", 260]
+  ];
+  for (const [tier, width] of thresholds) {
+    assert.match(css, new RegExp(String.raw`@container \\(max-width:\\s*${width}px\\)[\\s\\S]*?:is\\(\\.sc-tier-scope,\\.sc-scope\\)\\[data-size="${tier}"\\]\\s+\\.pb\\s+\\.pb-bar\\s*\\{[^}]*grid-template-columns:\\s*minmax\\(0,1fr\\)`));
+  }
+});
