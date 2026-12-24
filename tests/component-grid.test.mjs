@@ -27,8 +27,8 @@ test("grid and cell pickers can be scoped to any of the eight size tiers", async
     assert.ok(tokens.includes(`--sc-height: var(--sc-${tier}-height)`), `missing height token: ${tier}`);
     assert.ok(tokens.includes(`--sc-chevron-size: var(--sc-chevron-${tier})`), `missing chevron token: ${tier}`);
   }
-  assert.match(tokens, /--sc-split-rail-track:\\s*calc\\(var\\(--sc-rail-size\\) \\+ var\\(--sc-stroke\\)\\)/);
-  assert.match(css, /\.sc-scope\\s*\\{/);
+  assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+  assert.match(css, /\.sc-scope\s*\{/);
 });
 
 test("open dropdowns lift above neighbouring cells and the grid has no secondary focus ring", async () => {
