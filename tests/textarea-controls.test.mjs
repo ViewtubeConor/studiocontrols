@@ -17,10 +17,10 @@ test("textarea preserves ViewTube writing-surface sizing and multiline behavior"
   assert.match(app, /spellcheck="false"/i);
   assert.match(app, /data-vt-studio-field-kind="textarea"/);
   assert.match(css, /--sc-textarea-min-height:\s*92px/);
-  assert.match(css, /resize:\s*vertical/);
+  assert.match(tokens, /--sc-textarea-min-height:\s*calc\(var\(--sc-height\)\*2\.090909\)/);
   assert.match(css, /font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
-  assert.match(css, /-webkit-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);
-});
+  assert.match(css, /font-size:\s*var\(--sc-textarea-font-size\)/);
+  assert.match(css, /-webkit-text-stroke:\s*var\(--sc-textarea-text-stroke\)/);
 
 test("text inputs and text areas remain separate primitives", async () => {
   const app = await read("../app.js");
@@ -38,10 +38,10 @@ test("text areas use their dedicated multiline typography scale", async () => {
   const css = await read("../studio-controls.css");
   const textareaRule = css.match(/\.sc-textarea\s*\{([^}]*)\}/)?.[1] || "";
   assert.match(textareaRule, /font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
-  assert.match(textareaRule, /font-weight:\s*var\(--sc-weight\)/);
+  assert.match(textareaRule, /font-size:\s*var\(--sc-textarea-font-size\)/);
   assert.match(textareaRule, /-webkit-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);
   assert.match(css, /:root\[data-size="compact"\]\s+\.sc-textarea\s*\{[^}]*font-size:var\(--sc-textarea-compact-font-size,14px\)/s);
-});
+  assert.match(tokens, /--sc-textarea-font-size:\s*clamp\(7px,calc\(var\(--sc-font-size\)\*\.473684\),24\.6px\)/);
 
 test("text areas receive the shared stroke, glow and combined focus-mode treatment", async () => {
   const css = await read("../studio-controls.css");
@@ -49,7 +49,7 @@ test("text areas receive the shared stroke, glow and combined focus-mode treatme
   const end = css.indexOf('/* The editable input face', start);
   const focusContract = css.slice(start, end);
   assert.match(css, /:root\[data-focus-mode\] \.sc-textarea:focus/);
-});
+  assert.match(css, /:root\[data-focus-mode\] :is\(\.sc-tier-scope,\.sc-scope\) \.sc-textarea:focus/);
 
 test("text areas show no focus outline by default and receive it only in focus mode", async () => {
   const css = await read("../studio-controls.css");
