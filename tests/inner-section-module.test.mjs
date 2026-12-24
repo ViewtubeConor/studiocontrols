@@ -44,7 +44,7 @@ test("inner sections use the shared tier geometry and ViewTube intermodule rail 
 
 test("inner sections bleed to the collapsing module's inner edges without nesting another accordion", () => {
   assert.match(css, /\.sc-collapsing\s*>\s*\.sc-module-body\s*>\s*\.sc-inner-section/);
-  assert.match(css, /\.sc-inner-section-body\s*\{[^}]*padding:8px 0/s);
+  assert.match(css, /\.sc-inner-section-body\s*\{[^}]*padding:calc\(var\(--sc-height\)\*\.181818\) 0/s);
   assert.match(app, /<details class="sc-inner-section"[^>]*open>/);
   assert.match(app, /<summary class="sc-inner-section-head">/);
   assert.match(app, /MODULE CONTENT/);
