@@ -39,7 +39,7 @@
     </section>`;
 
   const subToolbox = ({ id, title, glyph, open = true, body }) => `
-    <section class="sc-vt-subtoolbox" data-vt-demo-shell data-vt-demo-level="1" data-open="${open}" aria-label="${title}">
+    <section class="sc-vt-subtoolbox sc-tier-scope sc-vt-reference-scope" data-vt-demo-shell data-vt-demo-level="1" data-size-tier-scope="composition" data-size-tier-base="macro" data-size-tier-base-desktop="macro" data-size-tier-base-mobile="supreme" data-size-tier-policy="largest" data-open="${open}" aria-label="${title}">
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <h4 class="sc-vt-subtoolbox-title">${title}</h4>
