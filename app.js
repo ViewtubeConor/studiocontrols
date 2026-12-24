@@ -705,14 +705,14 @@ document.querySelector("#direct-primitives").addEventListener("change", (event) 
   const input = event.target.closest("[data-upload-input]");
   if (input?.files?.length) showUploadFiles(input.closest(".sc-upload-frame"), Array.from(input.files));
 });
-document.querySelector("#direct-primitives").addEventListener("keydown", (event) => {
+document.addEventListener("keydown", (event) => {
   const frame = event.target.closest(".sc-upload-frame");
   if (frame && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
     frame.querySelector("[data-upload-input]")?.click();
   }
 });
-document.querySelector("#direct-primitives").addEventListener("dragover", (event) => {
+document.addEventListener("dragover", (event) => {
   const frame = event.target.closest(".sc-upload-frame");
   if (frame) { event.preventDefault(); frame.dataset.dragging = "true"; }
 });
