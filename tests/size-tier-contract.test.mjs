@@ -59,6 +59,9 @@ test("size-bearing nodes inherit all five complete tier metrics", async () => {
       assert.ok(rule[1].includes(metric), tier + " is missing " + metric);
     }
   }
+  assert.ok(tokens.includes("[data-size] {"));
+  assert.ok(tokens.includes("--sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2))"));
+  assert.ok(tokens.includes("--sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke))"));
   assert.match(css, /font-size:max\(10px, calc\(var\(--sc-font-size\) \* \.368421\)\)/);
   assert.match(css, /-webkit-text-stroke:calc\(var\(--sc-text-stroke\) \* \.2\) currentColor/);
 });
