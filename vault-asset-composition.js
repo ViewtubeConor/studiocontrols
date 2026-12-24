@@ -43,6 +43,8 @@
     '</section>'
   ].join("");
 
+  root.querySelector('[data-glide="-1"]').innerHTML = globalThis.StudioIcon.markup("chevron-left");
+  root.querySelector('[data-glide="1"]').innerHTML = globalThis.StudioIcon.markup("chevron-right");
   const list = root.querySelector(".vault-assets__list");
   const strip = root.querySelector(".vault-assets__filmstrip");
   const count = root.querySelector(".vault-assets__count");
