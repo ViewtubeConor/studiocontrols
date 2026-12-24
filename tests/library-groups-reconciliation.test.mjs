@@ -152,3 +152,37 @@ test("Elements owns reusable interface details rather than standalone controls",
   assert.doesNotMatch(textFieldsBlock, /StudioFieldLabel/);
   assert.match(source, /tooltips|tooltip/i, "the Elements taxonomy documents tooltip-style reusable details");
 });
+
+
+test("zero-level intermodules are flush to the viewport and stacked borders are shared", async () => {
+  const css = await read("library-groups.css");
+  assert.match(css, /\.sc-page\s*\{[^}]*padding:\s*0(?:px)?[^}]*\}/s);
+  assert.match(css, /\.vt-studio-inter-module\s*\{[^}]*margin:\s*0[^}]*\}/s);
+  assert.match(css, /\.vt-studio-inter-module\s*\+\s*\.vt-studio-inter-module\s*>\s*\.vt-studio-inter-module__head\s*\{[^}]*border-top:\s*0[^}]*\}/s);
+  assert.match(css, /\.sc-library-subgroup\s*\{[^}]*width:\s*100%[^}]*\}/s);
+});
+
+test("dropdown menus use a shared top-layer controller instead of relying on local z-index", async () => {
+  const html = await read("index.html");
+  const controller = await read("dropdown-top-layer.js");
+  assert.ok(html.indexOf("dropdown-top-layer.js") > html.indexOf("video-catalog.js"));
+  assert.match(controller, /showPopover/);
+  assert.match(controller, /hidePopover/);
+  assert.match(controller, /getBoundingClientRect/);
+  assert.match(controller, /\.sc-menu/);
+  assert.match(controller, /\.sc-video-menu/);
+  assert.match(controller, /\.sc-tagdd-menu/);
+  assert.match(controller, /\.sc-video-catalog-menu/);
+  assert.match(controller, /data-vc-menu/);
+  assert.match(controller, /ResizeObserver|addEventListener\(["']resize/);
+  assert.match(controller, /addEventListener\(["']scroll/);
+});
+
+test("dropdown overlay styles escape clipping without changing module content clipping globally", async () => {
+  const css = await read("library-groups.css");
+  assert.match(css, /:popover-open/);
+  assert.match(css, /position:\s*fixed/);
+  assert.match(css, /z-index:\s*2147483647/);
+  assert.match(css, /max-height:\s*min\(/);
+  assert.match(css, /\.sc-library-subgroup\s*\{[^}]*overflow:\s*visible[^}]*\}/s);
+});
