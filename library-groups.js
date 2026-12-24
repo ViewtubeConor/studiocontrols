@@ -8,7 +8,8 @@
       icon: "panel-top",
       specimens: [
         '[data-primitive="StudioSplitButton"]',
-        '[data-primitive="StudioSquareIconButton"]'
+        '[data-primitive="StudioSquareIconButton"]',
+        '[data-primitive="StudioButton"]'
       ]
     },
     {
