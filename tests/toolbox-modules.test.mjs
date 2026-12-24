@@ -78,3 +78,47 @@ test("the documented source geometry distinguishes structural shells from inner 
   assert.match(doc, /Supreme/);
   assert.match(doc, /composition scale/);
 });
+
+
+test("responsive Toolbox baselines use Titanic/Macro on desktop and Macro/Supreme on mobile", async () => {
+  const script = await read("../toolbox-modules.js");
+  const app = await read("../app.js");
+  assert.match(script, /sizeTierBaseDesktop\s*=\s*"titanic"/);
+  assert.match(script, /sizeTierBaseMobile\s*=\s*"macro"/);
+  assert.match(script, /sizeTierBaseDesktop\s*=\s*"macro"/);
+  assert.match(script, /sizeTierBaseMobile\s*=\s*"supreme"/);
+  assert.match(app, /COMPOSITION_BASE_METRICS[\s\S]*macro:\s*\{\s*height:\s*76\s*\}[\s\S]*titanic:\s*\{\s*height:\s*92\s*\}/);
+  assert.match(app, /matchMedia\(["']\(max-width:\s*767px\)["']\)/);
+  assert.match(app, /addEventListener\(["']resize["']/);
+});
+
+test("toolbox interior uses the active Studio color pair and shared geometry tokens", async () => {
+  const css = await read("../toolbox-modules.css");
+  assert.match(css, /var\(--sc-primary\)/);
+  assert.match(css, /var\(--sc-secondary\)/);
+  assert.match(css, /var\(--sc-border\)/);
+  assert.doesNotMatch(css, /border(?:-color)?:[^;]*#000/i);
+  assert.match(css, /--vt-ref-scale:var\(--sc-composition-scale,1\)/);
+});
+
+test("two-column toolbox rows stretch to equal height and retain fixed header-divider geometry", async () => {
+  const css = await read("../toolbox-modules.css");
+  assert.match(css, /\.sc-vt-toolbox-grid[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-auto-rows:1fr/);
+  assert.match(css, /\.sc-vt-toolbox-header[\s\S]*border-bottom:/);
+  assert.match(css, /\.sc-vt-subtoolbox-header[\s\S]*border-bottom:/);
+  assert.match(css, /\.sc-vt-module-content[\s\S]*grid-template-rows:1fr/);
+});
+
+test("toolbox levels use progressively denser interior tiers and shared Studio controls", async () => {
+  const script = await read("../toolbox-modules.js");
+  const css = await read("../toolbox-modules.css");
+  assert.match(script, /LEVEL 0/);
+  assert.match(script, /LEVEL 1/);
+  assert.match(script, /LEVEL 2/);
+  assert.match(script, /data-vt-demo-level="2"/);
+  assert.match(css, /--vt-ref-level-2-scale/);
+  assert.match(css, /\.sc-vt-level-2[\s\S]*var\(--vt-ref-level-2-scale\)/);
+  assert.match(script, /<select/);
+  assert.match(script, /sc-vt-action/);
+});
