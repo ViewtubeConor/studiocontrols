@@ -549,3 +549,10 @@
   .vault-assets__star-icon { transition:none; }
   .vault-assets__filmstrip { scroll-behavior:auto; }
 }
+.vault-assets__title-input--filmstrip {
+  --sc-height:var(--sc-standard-height);
+  --sc-font-size:var(--sc-standard-font);
+  --sc-text-stroke:var(--sc-standard-text-stroke);
+  font-size:var(--sc-standard-font);
+  -webkit-text-stroke:var(--sc-standard-text-stroke) currentColor;
+}
