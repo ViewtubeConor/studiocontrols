@@ -70,8 +70,8 @@ test("fixed and floating center specimens use canonical StudioFieldLabel tags ov
 
 test("center switch aligns endpoint labels toward the rail with a 4px gap and preserves secondary track fill", async () => {
   const css = await read("../rect-switch.css");
-  assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*padding-right:\s*4px/s);
-  assert.match(css, /endpoint--end\s*\{[^}]*justify-content:\s*flex-start[^}]*padding-left:\s*4px/s);
+  assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*gap:\s*4px[^}]*padding-right:\s*calc\(var\(--sc-height\)\*\.090909\)/s);
+  assert.match(css, /endpoint--end\s*\{[^}]*justify-content:\s*flex-start[^}]*gap:\s*4px[^}]*padding-left:\s*calc\(var\(--sc-height\)\*\.090909\)/s);
   assert.match(css, /data-layout="center"\]\s*>\s*\.sc-rect-switch__track\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="true"\][^}]*endpoint--start[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="false"\][^}]*endpoint--end[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
