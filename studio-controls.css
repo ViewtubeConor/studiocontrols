@@ -58,19 +58,29 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-collapsing {
   display:grid;
-  grid-template-rows:var(--sc-height) 0fr;
+  grid-template-rows:var(--sc-rail-size) 0fr;
   transition:grid-template-rows var(--sc-disclosure-duration) ease;
 }
 .sc-collapsing,
 .sc-inner-section[data-vt-studio-inner-section="true"] {
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-rows:var(--sc-height) 0fr;
+  grid-template-rows:var(--sc-rail-size) 0fr;
   min-height:0;
   overflow:hidden;
   transition:grid-template-rows var(--sc-disclosure-duration) ease;
 }
 
+.sc-collapsing[open] { grid-template-rows:var(--sc-rail-size) 1fr; }
+.sc-collapsing > .sc-module-body {
+  grid-row:2;
+  min-height:0;
+  overflow:hidden;
+  padding-block:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:visibility 0s linear var(--sc-disclosure-duration);
+}
 .sc-collapsing[open] > .sc-module-body {
   padding-block:8px;
   visibility:visible;
@@ -2332,7 +2342,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-collapsing,
 .sc-inner-section[data-vt-studio-inner-section="true"] {
   display:grid;
-  grid-template-rows:var(--sc-height) 0fr;
+  grid-template-rows:var(--sc-rail-size) 0fr;
   min-height:0;
   overflow:hidden;
   transition:grid-template-rows var(--sc-disclosure-duration) ease;
@@ -2357,7 +2367,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Shared 220ms ease disclosure motion for nested inner sections. */
 .sc-inner-section[data-vt-studio-inner-section="true"] {
   display:grid;
-  grid-template-rows:var(--sc-height) 0fr;
+  grid-template-rows:var(--sc-rail-size) 0fr;
   min-height:0;
   overflow:hidden;
   transition:grid-template-rows var(--sc-disclosure-duration) ease;
