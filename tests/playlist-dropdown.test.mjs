@@ -113,10 +113,14 @@ test("playlist create button swaps its face label without rebuilding the primiti
 });
 
 
-test("playlist creation validation returns focus to the name field without auto-focusing on menu open", async () => {
+test("playlist creation validation returns focus only on errors and does not auto-open the mobile keyboard", async () => {
   const js = await read("../playlist-dropdown.js");
   assert.ok(js.includes('setStatus("ENTER A PLAYLIST NAME");\n        nameInput.focus();'));
   assert.ok(js.includes('setStatus("A PLAYLIST WITH THAT NAME ALREADY EXISTS");\n        nameInput.focus();'));
-  assert.ok(js.includes('setStatus(`CREATED AND SELECTED: ${created.title.toLocaleUpperCase()}`);\n        nameInput.focus();'));
+  const successIndex = js.indexOf("CREATED AND SELECTED:");
+  const successEnd = js.indexOf(";", successIndex);
+  const success = js.slice(successIndex, successEnd);
+  assert.notEqual(successIndex, -1);
+  assert.doesNotMatch(success, /nameInput\.focus/);
   assert.ok(!js.includes('trigger.addEventListener("click", () => {\n      if (root.dataset.open === "true") searchInput.focus();'));
 });
