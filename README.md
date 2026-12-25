@@ -48,7 +48,7 @@ npm test
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
-The library keeps direct primitives and their related control families in one catalog. Binary Controls and Segmented Controls are separate families alongside the direct primitive specimens; both consume the same five global size tiers and shared geometry tokens.
+The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same five global size tiers and shared geometry tokens.
 
 ## Inventory groups and cross-classification
 

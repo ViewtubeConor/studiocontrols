@@ -44,4 +44,6 @@ test("composition cross-references link to the primary specimen instead of dupli
   assert.match(groups, /secondaryReferences/);
   assert.match(groups, /href = reference\.href/);
   assert.match(groups, /subgroup\.id = specimenId/);
+  assert.match(groups, /primaryGroup\.open = true/);
+  assert.match(groups, /target\.open = true/);
 });

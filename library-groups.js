@@ -142,7 +142,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the existing eight groups. A
+  // Classify newly added direct sections into the nine primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
@@ -287,6 +287,15 @@
         link.className = "sc-library-secondary-reference";
         link.href = reference.href;
         link.textContent = reference.label + " · " + reference.note;
+        link.addEventListener("click", (event) => {
+          const target = document.getElementById(reference.href.slice(1));
+          if (!target) return;
+          event.preventDefault();
+          const primaryGroup = target.closest(".sc-library-group");
+          if (primaryGroup) primaryGroup.open = true;
+          target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         references.append(link);
       });
       body.append(references);

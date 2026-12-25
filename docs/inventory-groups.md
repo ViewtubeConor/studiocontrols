@@ -31,7 +31,7 @@ Publisher Bar has two valid identities:
 - **Primary: Dropdowns.** Its user-facing interaction is an anchored trigger that opens and closes a menu/dialog surface.
 - **Secondary: Compositions.** Its complete date/time scheduler composes a date picker, time selection, minute steppers, AM/PM controls and a scheduling action.
 
-Therefore it is physically mounted under Dropdowns, marked with `data-library-secondary-groups="compositions"`, and linked from the Compositions group. The Compositions link targets the one Dropdowns specimen. This is the canonical pattern for future cross-family compositions.
+Therefore it is physically mounted under Dropdowns, marked with `data-library-secondary-groups="compositions"`, and linked from the Compositions group. The Compositions link targets the one Dropdowns specimen and opens both its primary group and the Publisher Bar subgroup before scrolling to it. This is the canonical pattern for future cross-family compositions.
 
 ## Placement rules
 
