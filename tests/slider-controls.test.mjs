@@ -9,18 +9,15 @@ const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "ut
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
-test("StudioSlider exposes only full split-left, mirrored split-right, and split-left reset designs", () => {
-  assert.ok(app.includes('["Slider Split Left", "left"'));
-  assert.ok(app.includes('["Slider Split Right", "right"'));
-  assert.ok(app.includes('["Slider Split Left Reset", "left-reset"'));
-  assert.ok(!app.includes('["Slider Double Split", "double"'));
-  assert.ok(!app.includes('["Slider Double Split Reset", "double-reset"'));
-  assert.ok(app.includes('if (layout === "right") root.append(readout, track, makeRail("end"))'));
+test("StudioSliderInput composes the reset, divided-chevron rail, track and editable value cell", () => {
+  const input = readFileSync(new URL("../slider-input-controls.js", import.meta.url), "utf8");
+  assert.ok(input.includes('heading.textContent = "Slider Input · Reset + Divided Chevrons"'));
+  assert.ok(input.includes('layout: "left-reset", resetValue: initialReset'));
+  assert.ok(input.includes('id: "studio-slider-input-standard"') || input.includes("createStudioSlider({"));
   assert.ok(app.includes('else if (layout === "left-reset") root.append(resetRail, makeRail("start"), track, readout)'));
+  assert.ok(app.includes('if (layout === "right") root.append(readout, track, makeRail("end"))'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
-  assert.ok(app.includes('root.dataset.vtStudioSlider = layout === "left-reset" ? "split-left-reset" : "split-" + layout'));
 });
-
 test("slider values snap to min-anchored steps and expose accessible range state", () => {
   for (const contract of ["aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext", "sliderchange", "slidercommit", "root.setValue", "root.getValue"]) {
     assert.ok(app.includes(contract), "missing slider contract: " + contract);
@@ -30,9 +27,10 @@ test("slider values snap to min-anchored steps and expose accessible range state
   assert.ok(app.includes("--sc-slider-pct"));
 });
 
-test("slider rails reuse the shared counter chevrons with the default black glyph color", () => {
+test("slider rails reuse the shared counter chevrons with the lighter secondary glyph color", () => {
   assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
+  assert.ok(css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
   assert.ok(app.includes('button.className = "sc-side-action"'));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
@@ -120,8 +118,9 @@ test("slider remains keyboard-accessible, disabled-safe and reduced-motion aware
   assert.ok(tokens.includes("--sc-supreme-height") && tokens.includes("--sc-standard-height"));
 });
 
-test("slider script is loaded after the base application script", () => {
-  assert.ok(html.indexOf("./app.js") < html.indexOf("./slider-controls.js"));
+test("slider factories load before the app renderer mounts StudioSliderInput", () => {
+  assert.ok(html.indexOf("./slider-controls.js") < html.indexOf("./slider-input-controls.js"));
+  assert.ok(html.indexOf("./slider-input-controls.js") < html.indexOf("./app.js"));
   assert.ok(html.includes('<script defer src="./slider-controls.js"></script>'));
   assert.ok(html.indexOf("./slider-controls.js") < html.indexOf("./slider-input-controls.js"));
   assert.ok(html.includes('<script defer src="./slider-input-controls.js"></script>'));
