@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIEWTUBE Vault — Shared Alphabetical Spectrum Tags</title>
+<style>
+:root{
+  --module-w:276px;
+  --module-h:189px;
+  --stroke:2px;
+  --inner-w:272px;
+  --inner-h:185px;
+  --header-h:30px;
+  --header-h-double:60px;
+  --landscape-w:184px;
+  --landscape-h:103.5px;
+  --portrait-h:185px;
+  --portrait-w:104.0625px;
+  --portrait-left:167.9375px;
+  --tag-bg:#c1c1c1;
+  --ink:#000;
+  --paper:#f5f5f2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:24px;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+h1{margin:0 0 8px;font-size:26px;line-height:1}
+.sub{margin:0 0 24px;font-size:12px;font-weight:700}
+.section{margin-bottom:36px}
+.style-label{
+  display:inline-block;
+  margin:0 0 12px;
+  padding:5px 8px;
+  border:2px solid #000;
+  background:#fff;
+  font-size:10px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.module-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,var(--module-w));
+  gap:24px;
+  align-items:start;
+}
+.vt-mod{
+  width:var(--module-w);
+  height:var(--module-h);
+  overflow:hidden;
+  border:var(--stroke) solid var(--ink);
+  border-radius:10px;
+  background:#fff;
+}
+
+/* Header */
+.module-header{
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) 26px;
+  height:var(--header-h);
+  background:var(--header);
+  border-bottom:var(--stroke) solid var(--ink);
+}
+.icon-box{
+  width:30px;
+  height:100%;
+  display:grid;
+  place-items:center;
+  background:var(--icon);
+  border-right:var(--stroke) solid var(--ink);
+}
+.icon-box svg{width:22px;height:22px;stroke-width:2}
+.module-title{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  padding:0 10px;
+  margin-bottom:1px;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:12px;
+  line-height:1;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+}
+.module-check{
+  width:20px;height:20px;align-self:center;justify-self:end;margin:0 2px 0 0;
+  appearance:none;border:var(--stroke) solid var(--ink);border-radius:4px;
+  background:#fff;cursor:pointer
+}
+.module-check:checked{background:var(--check);box-shadow:none}
+.landscape .module-check{margin-right:4px}
+
+/* Media */
+.media-frame{position:relative;overflow:hidden;background:#111}
+.media-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.play-button{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:30px;height:21px;padding:0;
+  border:2px solid #fff;border-radius:5px;background:#ff4d6f;
+  display:grid;place-items:center;cursor:pointer;
+}
+.play-button svg{width:10px;height:10px;fill:#fff;stroke:none;transform:translateX(.6px)}
+
+/* Tag system */
+.tag-panel{
+  min-width:0;
+  min-height:0;
+  padding:5px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow:auto;
+  background:var(--tag-bg);
+}
+.tag-control-row{
+  position:relative;
+  min-height:20px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:4px;
+  overflow:visible;
+}
+.add-tag{
+  width:54px;
+  height:20px;
+  flex:0 0 54px;
+  padding:0 5px;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  background:#fff;
+  color:#000;
+  font-size:8px;
+  line-height:1;
+  font-weight:900;
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.new-tag-input{
+  display:none;
+  width:54px;
+  height:20px;
+  flex:0 0 54px;
+  padding:0 5px;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  outline:0;
+  background:#fff;
+  color:#000;
+  font-size:8px;
+  line-height:1;
+  font-weight:900;
+  text-transform:uppercase;
+}
+.new-tag-input:focus{
+  box-shadow:inset 0 0 0 2px var(--header);
+}
+.existing-tag-select{
+  display:none;
+  width:76px;
+  min-width:76px;
+  height:20px;
+  flex:0 0 76px;
+  padding:0 18px 0 5px;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  background:#fff;
+  color:#000;
+  font-size:8px;
+  line-height:1;
+  font-weight:900;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.tag-submit{
+  display:none;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  padding:0;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  background:var(--header);
+  color:#000;
+  font-size:11px;
+  line-height:1;
+  font-weight:900;
+  cursor:pointer;
+}
+.tag-panel.editing .add-tag{display:none}
+.tag-panel.editing .existing-tag-select,
+.tag-panel.editing .new-tag-input,
+.tag-panel.editing .tag-submit{display:block}
+
+/* Editing order: existing-tag dropdown, new-tag input, colored submit check. */
+.tag-panel.editing .tag-control-row{
+  justify-content:flex-end;
+}
+
+.remove-selected{
+  display:none;
+  width:22px;
+  height:20px;
+  flex:0 0 22px;
+  padding:0;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  background:#ff7f6b;
+  color:#000;
+  font-size:12px;
+  line-height:1;
+  font-weight:900;
+  cursor:pointer;
+}
+.tag-panel.has-selection:not(.editing) .remove-selected{display:block}
+
+.tag-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  align-content:flex-start;
+}
+
+/* Spectrum badges */
+.tb{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  height:15px;
+  padding:1px 3px;
+  border:2px solid var(--tag-stroke);
+  border-radius:4px;
+  background:var(--tag-fill);
+  color:var(--tag-stroke);
+  font-size:8px;
+  line-height:1.3;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+  cursor:pointer;
+  user-select:none;
+  transition:box-shadow .12s ease,transform .12s ease;
+}
+.tb.selected{
+  transform:translateY(-1px);
+  box-shadow:
+    0 0 4px #fff,
+    0 0 8px color-mix(in srgb,var(--tag-fill) 92%,#fff),
+    0 0 14px color-mix(in srgb,var(--tag-fill) 78%,#fff),
+    0 0 22px color-mix(in srgb,var(--tag-stroke) 42%,#fff);
+}
+
+recolorAllTags();
+
+
+/* Notes */
+.note-panel{position:relative;min-width:0;min-height:0;background:#fff}
+.note-input{
+  width:100%;height:100%;resize:none;border:0;outline:0;
+  padding:8px 7px 25px;background:#fff;color:#333;
+  text-align:left;text-transform:uppercase;
+  font-size:10px;line-height:1.15;font-weight:800;
+}
+.note-input::placeholder{color:#666;opacity:1;text-align:left}
+.note-input:focus{box-shadow:inset 0 0 0 2px var(--header)}
+.save-note{
+  position:absolute;right:5px;bottom:5px;display:none;height:20px;
+  padding:0 8px;border:var(--stroke) solid var(--ink);border-radius:4px;
+  background:var(--header);font-size:8px;font-weight:900;text-transform:uppercase;
+}
+.note-panel.dirty .save-note{display:block}
+
+/* Landscape */
+.landscape{
+  display:grid;
+  grid-template-rows:var(--header-h) var(--landscape-h) calc(var(--inner-h) - var(--header-h) - var(--landscape-h));
+}
+.landscape-middle{
+  display:grid;
+  grid-template-columns:var(--landscape-w) calc(var(--inner-w) - var(--landscape-w));
+  width:var(--inner-w);height:var(--landscape-h);
+}
+.landscape .media-frame{width:var(--landscape-w);height:var(--landscape-h)}
+.landscape .tag-panel{height:var(--landscape-h);border-left:var(--stroke) solid var(--ink)}
+.landscape .note-panel{border-top:var(--stroke) solid var(--ink)}
+
+
+/* Landscape alternate:
+   header full width
+   middle row = thumbnail + notes
+   bottom row = full-width tags
+*/
+.landscape-swapped{
+  display:grid;
+  grid-template-rows:
+    var(--header-h)
+    var(--landscape-h)
+    calc(var(--inner-h) - var(--header-h) - var(--landscape-h));
+}
+.landscape-swapped .landscape-middle{
+  display:grid;
+  grid-template-columns:var(--landscape-w) calc(var(--inner-w) - var(--landscape-w));
+  width:var(--inner-w);
+  height:var(--landscape-h);
+}
+.landscape-swapped .media-frame{
+  grid-column:1;
+  width:var(--landscape-w);
+  height:var(--landscape-h);
+}
+.landscape-swapped .side-note-panel{
+  grid-column:2;
+  height:var(--landscape-h);
+  border-left:var(--stroke) solid var(--ink);
+}
+.landscape-swapped > .tag-panel{
+  width:var(--inner-w);
+  min-height:0;
+  border-top:var(--stroke) solid var(--ink);
+  overflow:visible;
+}
+.landscape-swapped > .tag-panel .tag-control-row{
+  justify-content:flex-end;
+}
+
+/* Portrait */
+.portrait{
+  display:grid;
+  grid-template-columns:var(--portrait-left) var(--portrait-w);
+  grid-template-rows:var(--inner-h);
+}
+.portrait-left{
+  width:var(--portrait-left);
+  height:var(--inner-h);
+  display:grid;
+  border-right:var(--stroke) solid var(--ink);
+}
+.portrait .media-frame{width:var(--portrait-w);height:var(--portrait-h)}
+.portrait-single .portrait-left{
+  grid-template-rows:var(--header-h)
+    calc((var(--inner-h) - var(--header-h))/2)
+    calc((var(--inner-h) - var(--header-h))/2);
+}
+.portrait-single .module-header{grid-template-columns:30px minmax(0,1fr)}
+.thumb-check{
+  position:absolute;top:5px;right:5px;z-index:3;margin:0;background:#fff;
+}
+.thumb-check:checked{background:var(--icon)}
+
+.portrait-double .portrait-left{
+  grid-template-rows:var(--header-h-double)
+    calc((var(--inner-h) - var(--header-h-double))/2)
+    calc((var(--inner-h) - var(--header-h-double))/2);
+}
+.portrait-double .module-header{
+  height:var(--header-h-double);
+  grid-template-columns:30px minmax(0,1fr);
+}
+.portrait-double .module-title{
+  align-items:flex-start;
+  height:var(--header-h-double);
+  padding:8px 7px 5px 10px;
+  white-space:normal;
+  overflow:hidden;
+  text-overflow:clip;
+  line-height:1.15;
+  font-size:11px;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  display:block;
+}
+.portrait-double .icon-box{
+  height:var(--header-h-double);
+  grid-template-rows:30px 30px;
+  border-bottom:var(--stroke) solid var(--ink);
+}
+.icon-stack-top,.icon-stack-bottom{
+  width:100%;height:30px;display:grid;place-items:center;
+}
+.icon-stack-top{border-bottom-width:0}
+.icon-stack-bottom{margin-bottom:4px}.icon-stack-bottom .module-check{margin:0;justify-self:center}
+.icon-stack-bottom .module-check:checked{background:var(--header)}
+.portrait .tag-panel + .note-panel{border-top:var(--stroke) solid var(--ink)}
+
+/* Half-height audio and document modules */
+.half-module{
+  width:var(--module-w);
+  height:94.5px;
+  display:grid;
+  grid-template-rows:var(--header-h) 60.5px;
+  overflow:hidden;
+  border:var(--stroke) solid var(--ink);
+  border-radius:10px;
+  background:#fff;
+}
+.half-module .module-header{
+  width:100%;
+}
+.half-module .module-check{
+  margin-right:4px;
+}
+.half-body{
+  min-width:0;
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 72px;
+}
+.half-left{
+  min-width:0;
+  min-height:0;
+  display:grid;
+  grid-template-rows:1fr 1fr;
+}
+.half-left .tag-panel{
+  min-width:0;
+  min-height:0;
+  border-right:0;
+  border-bottom:var(--stroke) solid var(--ink);
+}
+.half-left .note-panel{
+  min-width:0;
+  min-height:0;
+}
+.half-preview{
+  position:relative;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border-left:var(--stroke) solid var(--ink);
+  background:#111;
+}
+.half-module .tag-panel{
+  padding:4px;
+  gap:3px;
+  overflow:visible;
+}
+.half-module .tag-control-row{
+  min-height:18px;
+  gap:3px;
+}
+.half-module .add-tag{
+  width:50px;
+  height:18px;
+  flex-basis:50px;
+  font-size:7px;
+  white-space:nowrap;
+}
+.half-module .existing-tag-select{
+  width:72px;
+  min-width:72px;
+  height:18px;
+  flex-basis:72px;
+  font-size:7px;
+}
+.half-module .new-tag-input{
+  width:48px;
+  height:18px;
+  flex-basis:48px;
+  font-size:7px;
+}
+.half-module .tag-submit,
+.half-module .remove-selected{
+  width:18px;
+  height:18px;
+  flex-basis:18px;
+}
+.half-module .note-panel{
+  height:auto;
+}
+.half-module .note-input{
+  padding:5px;
+  font-size:9px;
+  text-align:left;
+}
+.half-module .note-input::placeholder{
+  text-align:left;
+}
+.half-module .save-note{
+  right:4px;
+  bottom:4px;
+  height:18px;
+  padding:0 6px;
+  font-size:7px;
+}
+
+/* Audio style */
+.audio-preview{
+  display:grid;
+  grid-template-rows:1fr 18px;
+  background:linear-gradient(135deg,#171717,#2a2a2a);
+}
+.waveform{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:6px 5px 2px;
+}
+.waveform i{
+  display:block;
+  width:3px;
+  border-radius:2px;
+  background:var(--header);
+}
+.waveform i:nth-child(1){height:10px}
+.waveform i:nth-child(2){height:22px}
+.waveform i:nth-child(3){height:15px}
+.waveform i:nth-child(4){height:30px}
+.waveform i:nth-child(5){height:18px}
+.waveform i:nth-child(6){height:26px}
+.waveform i:nth-child(7){height:12px}
+.audio-time{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-top:var(--stroke) solid var(--ink);
+  background:var(--icon);
+  font-size:8px;
+  font-weight:900;
+}
+.audio-mini-play{
+  position:absolute;
+  right:5px;
+  top:5px;
+  width:22px;
+  height:16px;
+  display:grid;
+  place-items:center;
+  border:2px solid #fff;
+  border-radius:4px;
+  background:#ff4d6f;
+  color:#fff;
+  font-size:8px;
+  font-weight:900;
+}
+
+/* Document style */
+.document-preview{
+  display:grid;
+  place-items:center;
+  background:var(--icon);
+}
+.document-sheet{
+  position:relative;
+  width:36px;
+  height:44px;
+  padding:8px 5px 4px;
+  border:var(--stroke) solid var(--ink);
+  border-radius:4px;
+  background:#fff;
+}
+.document-sheet::after{
+  content:"";
+  position:absolute;
+  top:-2px;
+  right:-2px;
+  width:12px;
+  height:12px;
+  border-left:var(--stroke) solid var(--ink);
+  border-bottom:var(--stroke) solid var(--ink);
+  background:var(--header);
+  clip-path:polygon(0 0,100% 100%,0 100%);
+}
+.document-line{
+  height:3px;
+  margin-bottom:4px;
+  border-radius:2px;
+  background:#222;
+}
+.document-line:nth-child(2){width:78%}
+.document-line:nth-child(3){width:58%}
+.file-type{
+  position:absolute;
+  left:4px;
+  bottom:3px;
+  padding:1px 3px;
+  border:1.5px solid var(--ink);
+  border-radius:3px;
+  background:var(--header);
+  font-size:6px;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+
+/* Narrow landscape tag columns use an overlay-width editor so controls remain readable. */
+.landscape .tag-panel,
+.half-module .tag-panel{
+  position:relative;
+  overflow:visible;
+}
+.landscape .tag-panel.editing .tag-control-row{
+  position:absolute;
+  z-index:20;
+  top:5px;
+  right:5px;
+  width:max-content;
+  padding:3px;
+  border:var(--stroke) solid var(--ink);
+  border-radius:5px;
+  background:var(--tag-bg);
+  box-shadow:3px 3px 0 rgba(0,0,0,.2);
+}
+
+
+.existing-tag-select,
+.existing-tag-select:focus,
+.existing-tag-select:active{
+  border-color:#000;
+  outline:0;
+  box-shadow:none;
+}
+
+
+.module-title[contenteditable="true"]{
+  cursor:text;
+  white-space:normal;
+  overflow:auto;
+  text-overflow:clip;
+  background:rgba(255,255,255,.35);
+  box-shadow:inset 0 0 0 2px #000;
+}
+
+
+/* Solid black 8px scrollbars with transparent tracks */
+*{
+  scrollbar-width:auto;
+  scrollbar-color:#000 transparent;
+}
+*::-webkit-scrollbar{
+  width:8px;
+  height:8px;
+}
+*::-webkit-scrollbar-track{
+  background:transparent;
+  margin:0;
+  border:0;
+}
+*::-webkit-scrollbar-thumb{
+  background:#000;
+  border:0;
+  border-radius:0;
+}
+*::-webkit-scrollbar-corner{
+  background:transparent;
+}
+
+
+.tb{
+  border-color:var(--tag-stroke);
+  color:var(--tag-stroke);
+  background:
+    linear-gradient(var(--tag-fill),var(--tag-fill)),
+    #fff;
+}
+
+
+/* Flush square scrollbars */
+*{scrollbar-width:auto;scrollbar-color:#000 #fff}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#fff;margin:0;padding:0;border:0;border-radius:0}
+*::-webkit-scrollbar-thumb{background:#000;margin:0;padding:0;border:0;border-radius:0;min-height:20px}
+*::-webkit-scrollbar-button{display:none;width:0;height:0}
+*::-webkit-scrollbar-corner{background:#fff}
+
+/* Editable transparent title textareas */
+.module-title{
+  width:100%;height:100%;min-width:0;resize:none;border:0;outline:0;
+  padding:7px 10px 5px;margin:0;overflow:auto;background:transparent;color:inherit;
+  white-space:pre-wrap;text-overflow:clip;
+  font:800 12px/1.05 Inter,ui-sans-serif,system-ui,sans-serif;
+  text-transform:uppercase;letter-spacing:.02em;cursor:text
+}
+.module-title:focus{box-shadow:inset 0 0 0 2px #000;background:rgba(255,255,255,.18)}
+.portrait-double .module-title{
+  height:var(--header-h-double);padding:7px 7px 5px 10px;overflow:auto;
+  word-break:break-word;overflow-wrap:anywhere
+}
+
+/* Tags header and scrollable regions */
+.tag-panel,.note-panel{overflow:auto}
+.tag-control-row{justify-content:flex-start;flex-wrap:wrap;align-content:flex-start}
+.tag-label{
+  display:inline-flex;align-items:center;height:20px;
+  font-size:9px;font-weight:900;text-transform:uppercase
+}
+.add-tag{
+  width:20px;min-width:20px;height:20px;flex:0 0 20px;padding:0;
+  border:var(--stroke) solid var(--ink);border-radius:4px;
+  background:#3FEE56;color:#000;font-size:14px;line-height:1;font-weight:900
+}
+.tag-panel.has-tags .tag-label{display:none}
+.note-input::placeholder{text-align:left}
+
+
+.module-header,
+.module-title,
+.icon-box{
+  overflow:hidden !important;
+  scrollbar-width:none !important;
+}
+.module-header::-webkit-scrollbar,
+.module-title::-webkit-scrollbar,
+.icon-box::-webkit-scrollbar{
+  display:none !important;
+  width:0 !important;
+  height:0 !important;
+}
+
+.note-panel{
+  overflow:hidden;
+}
+.note-input{
+  overflow:auto;
+  scrollbar-gutter:auto;
+}
+.note-input:not(:focus){
+  scrollbar-color:transparent transparent;
+}
+.note-input:not(:focus)::-webkit-scrollbar-thumb{
+  background:transparent;
+}
+.note-input:not(:focus)::-webkit-scrollbar-track{
+  background:transparent;
+}
+
+.tag-panel{
+  overflow:auto;
+}
+.tag-control-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.tag-label{
+  height:15px;
+  line-height:15px;
+}
+.add-tag{
+  width:15px;
+  min-width:15px;
+  height:15px;
+  flex:0 0 15px;
+  padding:0;
+  border:1.5px solid #000;
+  border-radius:4px;
+  background:#3FEE56;
+  color:#000;
+  font-size:11px;
+  line-height:1;
+  display:inline-grid;
+  place-items:center;
+}
+.tag-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  align-items:flex-start;
+  align-content:flex-start;
+}
+.tag-panel.has-tags{
+  display:block;
+}
+.tag-panel.has-tags .tag-control-row{
+  display:contents;
+}
+.tag-panel.has-tags .tag-label{
+  display:none;
+}
+.tag-panel.has-tags .tag-list{
+  display:flex;
+}
+.tag-panel.has-tags .add-tag{
+  order:9999;
+  align-self:flex-start;
+}
+
+
+.tag-inline-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:4px;
+}
+.tag-panel .tag-control-row{
+  display:none;
+  margin-top:4px;
+}
+.tag-panel.editing .tag-control-row{
+  display:flex;
+}
+.tag-panel.editing .tag-inline-row{
+  display:none;
+}
+
+
+.note-panel:not(.has-overflow) .note-input{
+  overflow:hidden;
+}
+.note-panel.has-overflow .note-input{
+  overflow:auto;
+  scrollbar-color:#000 #fff;
+}
+.note-panel.has-overflow .note-input::-webkit-scrollbar{
+  width:8px;
+}
+.note-panel.has-overflow .note-input::-webkit-scrollbar-thumb{
+  background:#000;
+  border:0;
+  border-radius:0;
+}
+.note-panel.has-overflow .note-input::-webkit-scrollbar-track{
+  background:#fff;
+  border:0;
+  border-radius:0;
+}
+
+</style>
+</head>
+<body>
+<h1>VIEWTUBE VAULT MODULE SET</h1>
+<p class="sub">Shared 20-tag library, automatic alphabetical spectrum colors, selection glow, and contextual removal.</p>
+
+<section class="section">
+  <div class="style-label">Landscape</div>
+  <div class="module-grid" id="landscapeGrid"></div>
+</section>
+
+<section class="section">
+  <div class="style-label">Landscape · Tags Left / Notes Bottom</div>
+  <div class="module-grid" id="landscapeSwappedGrid"></div>
+</section>
+
+<section class="section">
+  <div class="style-label">Portrait · Single Header</div>
+  <div class="module-grid" id="portraitSingleGrid"></div>
+</section>
+<section class="section">
+  <div class="style-label">Portrait · Double Header</div>
+  <div class="module-grid" id="portraitDoubleGrid"></div>
+</section>
+
+
+<section class="section">
+  <div class="style-label">Audio Files · Half Height</div>
+  <div class="module-grid" id="audioGrid"></div>
+</section>
+
+<section class="section">
+  <div class="style-label">Documents · Half Height</div>
+  <div class="module-grid" id="documentGrid"></div>
+</section>
+
+<script>
+const palette=[
+  ['ROSE','#FA61BA'],['CORAL','#FF7F6B'],['ORANGE','#FFA85C'],
+  ['YELLOW','#FFDA47'],['LIME','#C0F240'],['GREEN','#3FEE56'],
+  ['TEAL','#4EE4BE'],['CYAN','#36E0F6'],['ROYAL','#528FFA'],['PURPLE','#A467F4']
+];
+
+const sharedTagLibrary=[
+  'APPLE','BALL','BATTLE','CAMERA','DESIGN',
+  'EDIT','EXPORT','FINAL','HISTORY','INTRO',
+  'LANDSCAPE','NAPOLEON','PORTRAIT','ROUGH','SHORTS',
+  'SOCIAL','THUMBNAIL','TUTORIAL','VIDEO','YOUTUBE'
+];
+
+const lands=[
+  'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=640&h=360&fit=crop',
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=640&h=360&fit=crop'
+];
+const ports=[
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=360&h=640&fit=crop',
+  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=360&h=640&fit=crop'
+];
+
+const icon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+  <rect width="18" height="18" x="3" y="3" rx="2"/>
+  <circle cx="9" cy="9" r="2"/>
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+</svg>`;
+const play=`<svg viewBox="0 0 12 12"><path d="M3 2.2 9.2 6 3 9.8Z"/></svg>`;
+
+function pair(i){return palette[(i+3)%palette.length][1]}
+
+function tagControls(){
+  const options=sharedTagLibrary.map(t=>`<option value="${t}">${t}</option>`).join('');
+  return `<div class="tag-panel">
+    <div class="tag-inline-row">
+      <span class="tag-label">TAGS:</span>
+      <div class="tag-list"></div>
+      <button class="add-tag" type="button" aria-label="Add tag">+</button>
+    </div>
+    <div class="tag-control-row">
+      <select class="existing-tag-select" aria-label="Existing tags">
+        <option value="">TAGS</option>${options}
+      </select>
+      <input class="new-tag-input" type="text" placeholder="NEW TAG" aria-label="New tag">
+      <button class="tag-submit" type="button" aria-label="Add tag">✓</button>
+      <button class="remove-selected" type="button" aria-label="Remove selected tag">×</button>
+    </div>
+  </div>`;
+}
+function notes(){
+  return `<div class="note-panel">
+    <textarea class="note-input" placeholder="NOTES:"></textarea>
+    <button class="save-note" type="button">SAVE</button>
+  </div>`;
+}
+function media(src,check,title){
+  return `<div class="media-frame">
+    <img src="${src}" alt="">
+    ${check?`<input class="module-check thumb-check" type="checkbox" checked aria-label="Select ${title}">`:''}
+    <button class="play-button" type="button">${play}</button>
+  </div>`;
+}
+function land([n,c],i){
+  const ic=pair(i),t=`${n}_THUMBNAIL_${i+1}.PNG`;
+  return `<article class="vt-mod landscape" style="--header:${c};--icon:${ic};--check:${ic}">
+    <div class="module-header"><div class="icon-box">${icon}</div><textarea class="module-title" aria-label="Asset title">${t}</textarea><input class="module-check" type="checkbox" checked></div>
+    <div class="landscape-middle">${media(lands[i%2],false,t)}${tagControls()}</div>${notes()}
+  </article>`;
+}
+
+function landSwapped([n,c],i){
+  const ic=pair(i),t=`${n}_THUMBNAIL_ALT_${i+1}.PNG`;
+  return `<article class="vt-mod landscape-swapped" style="--header:${c};--icon:${ic};--check:${ic}">
+    <div class="module-header">
+      <div class="icon-box">${icon}</div>
+      <div class="module-title" title="Double-click to edit">${t}</div>
+      <input class="module-check" type="checkbox" checked>
+    </div>
+    <div class="landscape-middle">
+      ${media(lands[(i+1)%2],false,t)}
+      <div class="note-panel side-note-panel">
+        <textarea class="note-input" placeholder="NOTES:"></textarea>
+        <button class="save-note" type="button">SAVE</button>
+      </div>
+    </div>
+    ${tagControls()}
+  </article>`;
+}
+
+function single([n,c],i){
+  const ic=pair(i),t=`${n}_PORTRAIT_${i+1}.PNG`;
+  return `<article class="vt-mod portrait portrait-single" style="--header:${c};--icon:${ic};--check:${ic}">
+    <div class="portrait-left">
+      <div class="module-header"><div class="icon-box">${icon}</div><textarea class="module-title" aria-label="Asset title">${t}</textarea></div>
+      ${tagControls()}${notes()}
+    </div>${media(ports[i%2],true,t)}
+  </article>`;
+}
+function dbl([n,c],i){
+  const ic=pair(i),t=`${n}_PORTRAIT_EXTENDED_ASSET_NAME_${i+1}.PNG`;
+  return `<article class="vt-mod portrait portrait-double" style="--header:${c};--icon:${ic};--check:${c}">
+    <div class="portrait-left">
+      <div class="module-header">
+        <div class="icon-box">
+          <div class="icon-stack-top">${icon}</div>
+          <div class="icon-stack-bottom"><input class="module-check" type="checkbox" checked></div>
+        </div>
+        <textarea class="module-title" aria-label="Asset title">${t}</textarea>
+      </div>
+      ${tagControls()}${notes()}
+    </div>${media(ports[(i+1)%2],false,t)}
+  </article>`;
+}
+
+
+function audioIcon(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>
+  </svg>`;
+}
+
+function documentIcon(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+    <path d="M14 2v6h6"></path><path d="M8 13h8M8 17h6"></path>
+  </svg>`;
+}
+
+function audioModule([name,color],index){
+  const iconColor=pair(index);
+  const title=`${name}_AUDIO_${String(index+1).padStart(2,'0')}.WAV`;
+  return `<article class="half-module audio-module" style="--header:${color};--icon:${iconColor};--check:${iconColor}">
+    <div class="module-header">
+      <div class="icon-box">${audioIcon()}</div>
+      <div class="module-title">${title}</div>      <input class="module-check" type="checkbox" checked aria-label="Select ${title}">
+    </div>
+    <div class="half-body">
+      <div class="half-left">
+        ${tagControls()}
+        ${notes()}
+      </div>
+      <div class="half-preview audio-preview">
+        <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="audio-time">01:24</div>
+        <button class="audio-mini-play" type="button" aria-label="Play audio">▶</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function documentModule([name,color],index){
+  const iconColor=pair(index);
+  const extensions=['TXT','PDF','MD','DOCX','RTF','CSV','JSON','XML','SRT','VTT'];
+  const ext=extensions[index%extensions.length];
+  const title=`${name}_DOCUMENT_${String(index+1).padStart(2,'0')}.${ext}`;
+  return `<article class="half-module document-module" style="--header:${color};--icon:${iconColor};--check:${iconColor}">
+    <div class="module-header">
+      <div class="icon-box">${documentIcon()}</div>
+      <div class="module-title">${title}</div>
+      <input class="module-check" type="checkbox" checked aria-label="Select ${title}">
+    </div>
+    <div class="half-body">
+      <div class="half-left">
+        ${tagControls()}
+        ${notes()}
+      </div>
+      <div class="half-preview document-preview">
+        <div class="document-sheet">
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+        </div>
+        <span class="file-type">${ext}</span>
+      </div>
+    </div>
+  </article>`;
+}
+
+landscapeGrid.innerHTML=palette.map(land).join('');
+landscapeSwappedGrid.innerHTML=palette.map(landSwapped).join('');
+portraitSingleGrid.innerHTML=palette.map(single).join('');
+portraitDoubleGrid.innerHTML=palette.map(dbl).join('');
+audioGrid.innerHTML=palette.map(audioModule).join('');
+documentGrid.innerHTML=palette.map(documentModule).join('');
+
+/* Alphabetical spectrum:
+   A starts rose/red, B moves through orange, C reaches yellow,
+   then the spectrum continues through green, cyan, royal and purple at Z.
+   Additional letters create fine-grained shades within each letter band.
+*/
+const exactTagPalette=[
+  {name:'ROSE',    hex:'#FA618A'},
+  {name:'CORAL',   hex:'#FF7F6B'},
+  {name:'ORANGE',  hex:'#FFA85C'},
+  {name:'YELLOW',  hex:'#FFDA47'},
+  {name:'LIME',    hex:'#C0F240'},
+  {name:'GREEN',   hex:'#3FEE56'},
+  {name:'TEAL',    hex:'#4EE4BE'},
+  {name:'CYAN',    hex:'#36E0F6'},
+  {name:'ROYAL',   hex:'#528FFA'},
+  {name:'PURPLE',  hex:'#A467F4'},
+  {name:'MAGENTA', hex:'#F55EFC'},
+  {name:'PINK',    hex:'#FF7AC8'}
+];
+
+function sortedLibrary(){
+  return [...new Set(sharedTagLibrary.map(v=>v.toUpperCase()))]
+    .sort((a,b)=>a.localeCompare(b));
+}
+
+function hexToRgb(hex){
+  const value=hex.replace('#','');
+  return {
+    r:parseInt(value.slice(0,2),16),
+    g:parseInt(value.slice(2,4),16),
+    b:parseInt(value.slice(4,6),16)
+  };
+}
+
+function mixHex(a,b,t){
+  const A=hexToRgb(a), B=hexToRgb(b);
+  const r=Math.round(A.r+(B.r-A.r)*t);
+  const g=Math.round(A.g+(B.g-A.g)*t);
+  const bl=Math.round(A.b+(B.b-A.b)*t);
+  return `#${[r,g,bl].map(v=>v.toString(16).padStart(2,'0')).join('')}`;
+}
+
+function rgbaFromHex(hex,alpha){
+  const {r,g,b}=hexToRgb(hex);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function tagColors(word){
+  const library=sortedLibrary();
+  const key=word.toUpperCase();
+  const index=Math.max(0,library.indexOf(key));
+  const position=library.length<=1 ? 0 : index/(library.length-1);
+
+  const scaled=position*(exactTagPalette.length-1);
+  const lower=Math.floor(scaled);
+  const upper=Math.min(exactTagPalette.length-1,Math.ceil(scaled));
+  const t=scaled-lower;
+
+  const stroke=mixHex(exactTagPalette[lower].hex,exactTagPalette[upper].hex,t);
+
+  return {
+    stroke,
+    fill:rgbaFromHex(stroke,.35)
+  };
+}
+
+function recolorAllTags(){
+  document.querySelectorAll('.tb').forEach(badge=>{
+    const colors=tagColors(badge.dataset.tag);
+    badge.style.setProperty('--tag-stroke',colors.stroke);
+    badge.style.setProperty('--tag-fill',colors.fill);
+  });
+}
+
+function sortBadges(list){
+  [...list.children]
+    .sort((a,b)=>a.dataset.tag.localeCompare(b.dataset.tag))
+    .forEach(node=>list.appendChild(node));
+}
+
+document.querySelectorAll('.tag-panel').forEach(panel=>{
+  const addButton=panel.querySelector('.add-tag');
+  const input=panel.querySelector('.new-tag-input');
+  const select=panel.querySelector('.existing-tag-select');
+  const submit=panel.querySelector('.tag-submit');
+  const remove=panel.querySelector('.remove-selected');
+  const list=panel.querySelector('.tag-list');
+  let selected=null;
+
+  function startEditing(){
+    if(selected){
+      selected.classList.remove('selected');
+      selected=null;
+      panel.classList.remove('has-selection');
+    }
+    panel.classList.add('editing');
+    input.focus();
+  }
+
+  function finishEditing(){
+    panel.classList.remove('editing');
+    input.value='';
+    select.value='';
+  }
+
+  function addTag(){
+    const value=(input.value.trim() || select.value).toUpperCase();
+    if(!value)return;
+
+    const existing=[...list.children].find(node=>node.dataset.tag===value);
+    if(existing){
+      existing.click();
+      finishEditing();
+      return;
+    }
+
+    const colors=tagColors(value);
+    const badge=document.createElement('span');
+    badge.className='tb';
+    badge.dataset.tag=value;
+    badge.textContent=value;
+    badge.style.setProperty('--tag-stroke',colors.stroke);
+    badge.style.setProperty('--tag-fill',colors.fill);
+
+    badge.addEventListener('click',()=>{
+      if(selected===badge){
+        badge.classList.remove('selected');
+        selected=null;
+        panel.classList.remove('has-selection');
+        return;
+      }
+      if(selected)selected.classList.remove('selected');
+      selected=badge;
+      badge.classList.add('selected');
+      panel.classList.add('has-selection');
+    });
+
+    list.appendChild(badge);
+    panel.classList.toggle('has-tags', list.children.length > 0);
+    sortBadges(list);
+    recolorAllTags();
+    finishEditing();
+
+    if(!sharedTagLibrary.includes(value)){
+      sharedTagLibrary.push(value);
+      sharedTagLibrary.sort();
+      document.querySelectorAll('.existing-tag-select').forEach(menu=>{
+        if(![...menu.options].some(option=>option.value===value)){
+          const option=document.createElement('option');
+          option.value=value;
+          option.textContent=value;
+          menu.appendChild(option);
+          [...menu.options].slice(1)
+            .sort((a,b)=>a.value.localeCompare(b.value))
+            .forEach(option=>menu.appendChild(option));
+        }
+      });
+      recolorAllTags();
+    }
+  }
+
+  addButton.addEventListener('click',startEditing);
+  submit.addEventListener('click',addTag);
+  select.addEventListener('change',()=>{
+    if(select.value) input.value='';
+  });
+  input.addEventListener('input',()=>{
+    if(input.value) select.value='';
+  });
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Enter'){event.preventDefault();addTag()}
+    if(event.key==='Escape')finishEditing();
+  });
+  remove.addEventListener('click',()=>{
+    if(!selected)return;
+    selected.remove();
+    panel.classList.toggle('has-tags', list.children.length > 0);
+    selected=null;
+    panel.classList.remove('has-selection');
+  });
+});
+
+/* Notes */
+document.querySelectorAll('.note-panel').forEach(panel=>{
+  const noteArea=panel.querySelector('.note-input');
+  const updateOverflow=()=>{
+    panel.classList.toggle('has-overflow', noteArea.scrollHeight > noteArea.clientHeight + 1);
+  };
+  noteArea.addEventListener('input', updateOverflow);
+  window.addEventListener('resize', updateOverflow);
+  requestAnimationFrame(updateOverflow);
+  const input=panel.querySelector('.note-input');
+  const save=panel.querySelector('.save-note');
+  let stored=input.value;
+  input.addEventListener('input',()=>panel.classList.toggle('dirty',input.value!==stored));
+  save.addEventListener('click',()=>{
+    stored=input.value;
+    panel.classList.remove('dirty');
+    save.textContent='SAVED';
+    setTimeout(()=>save.textContent='SAVE',700);
+  });
+});
+</script>
+</body>
+</html>
