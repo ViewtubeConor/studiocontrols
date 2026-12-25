@@ -475,7 +475,8 @@ function applyTier(tier) {
   });
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
-    node.dataset.size = node.dataset.fixedSize || selected;
+    const owner = node.closest("[data-size-tier-scope]");
+    node.dataset.size = node.dataset.fixedSize || owner?.dataset.size || selected;
   });
 }
 function randomizePalette() {
