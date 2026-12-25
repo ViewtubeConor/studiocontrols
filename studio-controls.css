@@ -2547,3 +2547,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Inner sections use the full module tier height; collapsing outer modules use the rail face. */
 .sc-inner-section { grid-template-rows:var(--sc-height) 0fr; }
 .sc-inner-section[open] { grid-template-rows:var(--sc-height) 1fr; }
+
+
+.sc-binary-choice.is-color-swap.is-on { background:var(--pair-b); }
