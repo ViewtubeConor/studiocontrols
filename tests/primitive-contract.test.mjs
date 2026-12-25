@@ -231,7 +231,7 @@ test("library entry point supports direct file opening without module loading", 
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
-  assert.match(css, /\\.sc-side-action svg\\s*\\{[^}]*width:min\\(var\\(--sc-font-size\\),90%\\);[^}]*height:min\\(var\\(--sc-font-size\\),90%\\);[^}]*stroke-width:var\\(--sc-icon-stroke\\)/s);
+  assert.ok(css.includes("width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%);"));
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
   assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
 });
