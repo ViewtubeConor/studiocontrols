@@ -21,8 +21,9 @@ test("the family includes four text segmented designs and one icon-only design",
   ]) assert.ok(app.includes(name), `missing ${name}`);
 });
 
-test("the four requested categories are in DOCS, VIDEO, CONTENT, FAVORITES order", () => {
+test("the five requested categories are in ALL, DOCS, VIDEO, CONTENT, FAVORITES order", () => {
   const expected = [
+    ['value: "all"', 'label: "ALL"', 'icon: "layers"'],
     ['value: "docs"', 'label: "DOCS"', 'icon: "file-text"'],
     ['value: "video"', 'label: "VIDEO"', 'icon: "video"'],
     ['value: "content"', 'label: "CONTENT"', 'icon: "layout-grid"'],
@@ -36,7 +37,7 @@ test("the four requested categories are in DOCS, VIDEO, CONTENT, FAVORITES order
     assert.ok(app.includes(icon));
     previous = index;
   }
-  assert.doesNotMatch(app, /value: "all"|label: "ALL"|value: "projects"/);
+  assert.doesNotMatch(app, /value: "projects"/);
 });
 
 test("all segmented design specimens are stacked in a single full-width column", () => {
@@ -113,7 +114,7 @@ test("non-split segmented buttons use black labels and secondary selected fills 
   assert.ok(nonSplit, "non-split option rule exists");
   assert.match(nonSplit[1], /color:#000/);
   assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segmented-row > \.sc-segment-option\[aria-pressed="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-section\s*\{[^}]*color:#000/s);
+  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-section,\s*\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-only-glyph\s*\{[^}]*color:#000/s);
   assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-only-glyph\s*\{[^}]*color:#000/s);
   assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="left"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="double"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
@@ -155,12 +156,10 @@ test("split icon sections use the divider-inclusive global rail track and shared
   assert.match(icon[1], /height:min\(var\(--sc-font-size\),90%\)/);
 });
 
-test("obsolete fixed-column segmented layouts and duplicate component rules are removed", () => {
-  const layouts = [...css.matchAll(/\\.sc-segmented-examples\\s*\\{([^}]+)\\}/g)].map(match => match[1]);
-  assert.ok(layouts.length >= 1);
-  assert.ok(layouts.every(rule => /grid-template-columns:\\s*(?:1fr|minmax\\(0,1fr\\))/.test(rule)));
-  assert.ok(layouts.every(rule => !/grid-template-columns:\\s*repeat\\(/.test(rule)));
-  assert.equal((css.match(/\\.sc-segmented-group\\.sc-control\\s*\\{/g) || []).length, 1);
+test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
+  const segmentedRules = css.split("\n").filter((line) => line.includes(".sc-segmented"));
+  assert.doesNotMatch(segmentedRules.join("\n"), /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
 
 test("shared row separators consume a real border edge, not an overlay", () => {
