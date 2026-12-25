@@ -867,3 +867,13 @@
   transition:visibility 0s;
   padding:var(--sc-module-body-inset);
 }
+
+/* Thumbnail actions keep the shared global two-line Studio button face. */
+.sc-thumbnail-apply-tags .sc-split-label {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+}
