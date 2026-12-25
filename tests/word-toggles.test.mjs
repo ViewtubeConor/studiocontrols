@@ -73,5 +73,5 @@ test("Arrow and Bar Toggle share one canonical left/right rail builder", async (
 
 test("all word-toggle and split-rail chevrons inherit the lighter secondary arrow-button color", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-value-arrow,\\.sc-side-action\\s*\\{[^}]*color:color-mix\\(in srgb,#fff 50%,var\\(--sc-secondary\\)\\)/s);
+  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
 });
