@@ -9,6 +9,7 @@ test("every additional library section is assigned to an intermodule group", asy
   assert.match(groups, /\.sc-word-toggle-library/);
   assert.match(groups, /data-primitive-family=["']publish-bar["']/);
   assert.match(groups, /data-primitive-family=["']vault-asset-list-filmstrip["']/);
+  assert.match(groups, /data-primitive-family=["\']slider-input["\']/);
   assert.match(groups, /function classifyUnassignedSection/);
   assert.match(groups, /unassigned\.forEach\(\(section\) => \{/);
   assert.doesNotMatch(groups, /if \(unassigned\.length \|\| resolved\.some/);
