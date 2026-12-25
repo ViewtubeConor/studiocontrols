@@ -14,6 +14,9 @@ test("Toolbox specimens mount after component rendering and before intermodule g
 
 test("the main Toolbox and nested SubToolboxes declare responsive structural baselines", async () => {
   const script = await read("../toolbox-modules.js");
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /StudioToolboxModule/);
+  assert.match(groups, /StudioSubToolboxModule/);
   assert.match(script, /main\.dataset\.sizeTierBaseDesktop = "titanic"/);
   assert.match(script, /main\.dataset\.sizeTierBaseMobile = "macro"/);
   assert.match(script, /sub\.dataset\.sizeTierBaseDesktop = "macro"/);
