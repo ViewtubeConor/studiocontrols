@@ -8,8 +8,9 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("rect switch retains shared 2:1 rail geometry and defines reverse-right and center layouts", async () => {
   const css = await read("../rect-switch.css");
-  const baseRule = css.match(/\\.sc-rect-switch\\s*\\{([^}]+)\\}/)?.[1] ?? "";\n  assert.match(css, /--sc-rect-switch-track:\\s*calc\\(var\\(--sc-rail-size\\)\\s*\\*\\s*2\\s*\\+\\s*var\\(--sc-stroke\\)\\)/);
-  assert.match(css, /--sc-rect-switch-knob:\\s*calc\\(var\\(--sc-rail-size\\)\\s*-\\s*var\\(--sc-stroke\\)\\s*\\*\\s*2\\)/);
+  const baseRule = css.match(/\.sc-rect-switch\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.match(css, /--sc-rect-switch-track:\s*calc\(var\(--sc-rail-size\)\s*\*\s*2\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.match(css, /--sc-rect-switch-knob:\s*calc\(var\(--sc-rail-size\)\s*-\s*var\(--sc-stroke\)\s*\*\s*2\)/);
   assert.match(css, /\.sc-split-shell\.sc-rect-switch\s*\{\s*grid-template-columns:\s*var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
@@ -52,12 +53,11 @@ test("page loads the rect switch stylesheet and script, and the script parses", 
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
 
-
 test("fixed and floating center specimens use canonical StudioFieldLabel tags over the center switch layout", async () => {
   const js = await read("../rect-switch.js");
   const css = await read("../rect-switch.css");
   assert.match(js, /sc-fl--rect-switch-center/);
-  assert.match(js, /wrapper\\.dataset\\.labelKind = field\\.labelKind/);
+  assert.match(js, /wrapper\.dataset\.labelKind = field\.labelKind/);
   assert.match(js, /sc-fl-tag/);
   assert.match(js, /placement: "top-center"/);
   assert.match(js, /layout: "center"[\s\S]*?labelKind: "fixed"/);
@@ -67,7 +67,6 @@ test("fixed and floating center specimens use canonical StudioFieldLabel tags ov
   assert.match(css, /\.sc-fl--rect-switch-center\[data-label-kind="floating"\]:focus-within[\s\S]*?translate:\s*-50% -50%/);
 });
 
-
 test("center switch aligns endpoint labels toward the rail with tier-scaled gaps and preserves secondary track fill", async () => {
   const css = await read("../rect-switch.css");
   assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*padding-right:\s*calc\(var\(--sc-height\)\*\.090909\)/s);
@@ -76,7 +75,6 @@ test("center switch aligns endpoint labels toward the rail with tier-scaled gaps
   assert.match(css, /data-layout="center"\]\[aria-checked="true"\][^}]*endpoint--start[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="false"\][^}]*endpoint--end[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
 });
-
 
 test("rect switch labels and specimen spacing scale with the selected global tier", async () => {
   const css = await read("../rect-switch.css");
