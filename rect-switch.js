@@ -109,6 +109,7 @@
       const wrapper = document.createElement("div");
       wrapper.className = "sc-fl sc-fl--rect-switch-center";
       wrapper.dataset.labelKind = field.labelKind;
+      wrapper.setAttribute("data-label-kind", field.labelKind);
       wrapper.dataset.labelControl = "switch";
       wrapper.dataset.split = "none";
       const tag = document.createElement("span");
