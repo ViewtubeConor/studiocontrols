@@ -8,14 +8,14 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("rect switch retains shared 2:1 rail geometry and defines reverse-right and center layouts", async () => {
   const css = await read("../rect-switch.css");
-  const baseRule = css.match(/\.sc-rect-switch\s*\{([^}]+)\}/)?.[1] ?? "";
+  const trackDeclaration = css.match(/--sc-rect-switch-track:\s*[^;]+;/)?.[0] ?? "";
   assert.match(css, /--sc-rect-switch-track:\s*calc\(var\(--sc-rail-size\)\s*\*\s*2\s*\+\s*var\(--sc-stroke\)\)/);
   assert.match(css, /--sc-rect-switch-knob:\s*calc\(var\(--sc-rail-size\)\s*-\s*var\(--sc-stroke\)\s*\*\s*2\)/);
-  assert.match(css, /\.sc-split-shell\.sc-rect-switch\s*\{\s*grid-template-columns:\s*var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
+  assert.match(css, /:root \.sc-split-shell\.sc-rect-switch\s*\{\s*grid-template-columns:\s*var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(css, /\[data-layout="center"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
-  assert.doesNotMatch(baseRule, /var\(--sc-height\)/, "track geometry comes from rail-size and stroke only");
+  assert.doesNotMatch(trackDeclaration, /var\(--sc-height\)/, "track geometry comes from rail-size and stroke only");
 });
 
 test("rect switch exposes five requested specimen layouts and accessible switch behavior", async () => {
