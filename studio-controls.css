@@ -808,7 +808,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-word-rail[data-rail="start"] { grid-column:1; border-right:var(--sc-stroke) solid #000; }
 .sc-word-rail[data-rail="end"] { grid-column:-2/-1; border-left:var(--sc-stroke) solid #000; }
 /* Canonical chevron-button appearance shared by word toggles, counters, split rails and sliders. */
-.sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--sc-secondary); cursor:pointer; }
+.sc-value-arrow,.sc-side-action { display:grid; place-items:center; flex:1 1 0; width:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:transparent; color:#000; cursor:pointer; }
 .sc-value-arrow svg { display:block; width:82%; height:82%; stroke:currentColor; stroke-width:var(--sc-icon-stroke); fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-side-action svg { display:block; flex:0 0 auto; width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%); min-width:0; min-height:0; max-width:100%; max-height:100%; stroke:currentColor; stroke-width:var(--sc-icon-stroke); fill:none; stroke-linecap:round; stroke-linejoin:round; transform-origin:center; }
 .sc-value-arrow:focus,.sc-value-arrow:focus-visible,.sc-side-action:focus,.sc-side-action:focus-visible { outline:none; }
@@ -1866,10 +1866,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   flex-direction:column;
   /* Bleed through the module body's full inset (including the 4px visual
      gutter) so the section reaches the containing module's outer edges. */
-  width:calc(100% + (var(--sc-module-body-inset) + 4px) + (var(--sc-module-body-inset) + 4px));
+  width:calc(100% + (var(--sc-module-body-inset) + (var(--sc-height)*.090909)) + (var(--sc-module-body-inset) + (var(--sc-height)*.090909)));
   max-width:none;
   min-width:0;
-  margin-inline:calc(0px - (var(--sc-module-body-inset) + 4px));
+  margin-inline:calc(0px - (var(--sc-module-body-inset) + (var(--sc-height)*.090909)));
   border:0;
   background:#fff;
   color:#000;
