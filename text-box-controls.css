@@ -1,31 +1,12 @@
 
 /* StudioTextBox — read-only multiline display ported from ViewTube's
    .vt-studio-text-box contract. This is a div, never an input or textarea. */
-:root {
-  --sc-textbox-min-height:92px;
-  --sc-textbox-font-size:18px;
-  --sc-textbox-padding-block:10px;
-  --sc-textbox-padding-inline:12px;
-}
-:root[data-size="supreme"] {
-  --sc-textbox-font-size:24.55px;
-  --sc-textbox-padding-block:13.63636px;
-  --sc-textbox-padding-inline:16.36363px;
-}
-:root[data-size="compact"] {
-  --sc-textbox-font-size:14px;
-  --sc-textbox-padding-block:8px;
-  --sc-textbox-padding-inline:10px;
-}
-:root[data-size="mini"] {
-  --sc-textbox-font-size:17.5px;
-  --sc-textbox-padding-block:8px;
-  --sc-textbox-padding-inline:10px;
-}
-:root[data-size="micro"] {
-  --sc-textbox-font-size:10px;
-  --sc-textbox-padding-block:4px;
-  --sc-textbox-padding-inline:5px;
+:root,
+:is(.sc-tier-scope,.sc-scope) {
+  --sc-textbox-min-height:calc(var(--sc-height)*2.090909);
+  --sc-textbox-font-size:clamp(7px,calc(var(--sc-font-size)*.473684),24.6px);
+  --sc-textbox-padding-block:calc(var(--sc-height)*.227273);
+  --sc-textbox-padding-inline:calc(var(--sc-height)*.272727);
 }
 .sc-text-box {
   position:relative;
