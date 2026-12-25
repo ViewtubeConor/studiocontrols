@@ -70,6 +70,6 @@ test("StudioContainer is an empty text-box-surface primitive classified in the m
   assert.match(factory, /data-vt-studio-control-family="module"/);
   assert.match(factory, /data-family="module"/);
   assert.match(factory, /aria-label="Container"/);
-  assert.doesNotMatch(factory, />\s*\S[^<]*</);
+  assert.doesNotMatch(factory, />\s*[^<\s][^<]*</);
   assert.match(app, /\["StudioContainer",\s*"Container"/);
 });
