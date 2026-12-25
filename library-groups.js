@@ -37,6 +37,8 @@
       icon: "layers",
       specimens: [
         '[data-primitive="StudioContainer"]',
+        '[data-primitive="StudioToolboxModule"]',
+        '[data-primitive="StudioSubToolboxModule"]',
         '[data-primitive="StudioMultiSectionModule"]',
         '[data-primitive="StudioThumbnailSegmentedModule"]',
         '[data-primitive="StudioThumbnailTextInputHeaderModule"]',
