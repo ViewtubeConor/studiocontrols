@@ -123,6 +123,7 @@
   sub.dataset.sizeTierBase = "macro";
   sub.dataset.sizeTierBaseDesktop = "macro";
   sub.dataset.sizeTierBaseMobile = "supreme";
+  sub.dataset.sizeTierOffset = "-1";
   sub.dataset.sizeTierPolicy = "largest";
   sub.setAttribute("aria-label", "ViewTube SubToolbox module recreation");
   sub.innerHTML = `
@@ -142,8 +143,8 @@
               <p>SubToolbox is the canonical child shell, not a smaller copy of the main Toolbox.</p>
             </div>
             <div class="sc-vt-level-2-grid" data-vt-demo-level="2">
-              ${levelTwo({title:"CONTENT SETTINGS",iconName:"layers",id:"standalone-content",value:"CONTENT",option:"EDIT METADATA",tierOffset:-1})}
-              ${levelTwo({title:"CONTROL DENSITY",iconName:"sliders",id:"standalone-density",value:"STANDARD",option:"STANDARD",tierOffset:-1})}
+              ${levelTwo({title:"CONTENT SETTINGS",iconName:"layers",id:"standalone-content",value:"CONTENT",option:"EDIT METADATA",tierOffset:-2})}
+              ${levelTwo({title:"CONTROL DENSITY",iconName:"sliders",id:"standalone-density",value:"STANDARD",option:"STANDARD",tierOffset:-2})}
             </div>
           </div>
         </div>
