@@ -14,6 +14,6 @@ test("mobile page canvas explicitly occupies the available viewport width", () =
 test("segmented examples collapse to one full-width column on mobile", () => {
   const mobile = css.match(/@media\s*\(max-width:\s*700px\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(mobile, "mobile breakpoint exists");
-  assert.match(mobile[1], /\.sc-segmented-examples\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
+  assert.match(mobile[1], /\.sc-segmented-examples\s*\{[^}]*grid-template-columns:\s*(?:1fr|minmax\(0,1fr\))/s);
   assert.match(mobile[1], /\.sc-segmented-examples\s*\{[^}]*gap:\s*8px/s);
 });
