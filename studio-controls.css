@@ -1960,6 +1960,21 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   font-weight:700;
   line-height:1.35;
 }
+.sc-inner-section[data-vt-studio-inner-section="true"] > .sc-inner-section-body {
+  display:block;
+  min-height:0;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  padding:0 var(--sc-module-body-inset);
+  transition:visibility 0s var(--sc-disclosure-duration);
+}
+.sc-inner-section[data-vt-studio-inner-section="true"][open] > .sc-inner-section-body {
+  visibility:visible;
+  pointer-events:auto;
+  padding:var(--sc-module-body-inset);
+  transition:visibility 0s;
+}
 .sc-collapsing > .sc-module-body > .sc-inner-section {
   position:relative;
   isolation:isolate;
