@@ -20,9 +20,34 @@ test("legacy video menu uses the shared top layer and preserves reachable scroll
   assert.match(css, /\.sc-video-menu\[data-sc-native-top-layer="true"\][^{]*\{[^}]*max-height:[^}]*overflow-y:\s*auto/s);
 });
 
-test("shared dropdown layer uses CSS anchors and native popovers, not scroll-position polling", () => {
+test("shared dropdown layer prefers CSS anchors and native popovers without viewport polling", () => {
   assert.match(layer, /menu\.showPopover\(\)/);
   assert.match(layer, /menu\.style\.top = "anchor\(bottom\)"/);
   assert.match(layer, /menu\.style\.position = "fixed"/);
-  assert.doesNotMatch(layer, /getBoundingClientRect|requestAnimationFrame|scrollTo\(|scrollIntoView/);
+  assert.match(layer, /supportsAnchors\(\)/);
+  assert.match(layer, /menu\.dataset\.scAnchorPositioned = "true"/);
+  const nativePath = layer.slice(layer.indexOf("function supportsAnchors"), layer.indexOf("function positionFallback"));
+  assert.doesNotMatch(nativePath, /getBoundingClientRect|requestAnimationFrame/);
+  assert.doesNotMatch(layer, /scrollTo\(|scrollIntoView/);
+});
+
+test("unsupported CSS anchor positioning still keeps menus in the native top layer", () => {
+  assert.doesNotMatch(layer, /menu\.removeAttribute\(["']popover["']\)/);
+  assert.match(layer, /menu\.setAttribute\(["']popover["'],\s*["']manual["']\)/);
+  assert.match(layer, /menu\.showPopover\(\)/);
+  assert.match(layer, /getBoundingClientRect\(\)/);
+  assert.match(layer, /requestAnimationFrame/);
+});
+
+test("fallback menu anchoring tracks trigger scroll without scripted page movement", () => {
+  assert.match(layer, /addEventListener\(["']scroll["']/);
+  assert.match(layer, /addEventListener\(["']resize["']/);
+  assert.match(layer, /trigger\.getBoundingClientRect\(\)/);
+  assert.doesNotMatch(layer, /scrollTo\(|scrollIntoView\(/);
+});
+
+test("native popovers are opened in interaction order so the newest menu occupies the top layer", () => {
+  assert.match(layer, /menu\.showPopover\(\)/);
+  assert.match(layer, /menu\.matches\(["']:popover-open["']\)/);
+  assert.match(layer, /menu\.hidePopover\(\)/);
 });
