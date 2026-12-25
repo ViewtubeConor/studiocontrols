@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("StudioSquareIconButton is registered as a standalone direct primitive", async () => {
   const app = await read("../app.js");
   assert.match(app, /const StudioSquareIconButtons = \(\) =>/);
-  assert.match(app, /\["StudioSquareIconButton", "Square icon buttons"/);
+  assert.match(app, /\["StudioSquareIconButton", "Square Icon Button"/);
   assert.match(app, /name === "StudioSquareIconButton"/);
   assert.match(app, /data-vt-library-component="StudioSquareIconButton"/);
 });
