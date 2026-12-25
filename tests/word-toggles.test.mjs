@@ -73,10 +73,6 @@ test("Arrow and Bar Toggle share one canonical left/right rail builder", async (
 
 test("word-toggle and split-rail chevrons inherit the lighter secondary arrow color", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\\.sc-value-arrow,\\.sc-side-action\\s*\\{[^}]*color:color-mix\\(in srgb,#fff 50%,var\\(--sc-secondary\\)\\)/s);
-  assert.ok(!css.includes(".sc-slider-control > .sc-word-rail .sc-side-action { color:#000; }"));
-});test("word-toggle and split-rail chevrons inherit the lighter secondary arrow color", async () => {
-  const css = await read("../studio-controls.css");
   const start = css.indexOf(".sc-value-arrow,.sc-side-action {");
   const rule = css.slice(start, css.indexOf("}", start));
   assert.ok(start >= 0 && rule.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
