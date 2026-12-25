@@ -67,9 +67,9 @@ test("fallback uses trigger width for width-100 menus and preserves explicit wid
 });
 
 test("fallback registry contains only open menus and releases detached menu references", () => {
-  assert.match(layer, /const fallbackAnchors = new Set\(\)/);
-  assert.match(layer, /fallbackAnchors\.add\(menu\)/);
-  assert.match(layer, /fallbackAnchors\.delete\(menu\)/);
+  assert.match(layer, /const fallbackMenus = new Set\(\)/);
+  assert.match(layer, /fallbackMenus\.add\(menu\)/);
+  assert.match(layer, /fallbackMenus\.delete\(menu\)/);
   assert.match(layer, /function detach\(menu\)/);
   assert.match(layer, /StudioDropdownLayer = Object\.freeze\(\{ attach, open, close, detach \}\)/);
   assert.match(legend, /StudioDropdownLayer\?\.detach\(menu\)/);
