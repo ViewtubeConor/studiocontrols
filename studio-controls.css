@@ -2516,3 +2516,39 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-input { font-size:16px; }
   .sc-tier select { font-size:16px; }
 }
+
+
+/* Legend Multi Dropdown specimens live inside the canonical Dropdown family. */
+.sc-legend-family { width:100%; margin-top:calc(var(--sc-height)*.181818); }
+.sc-legend-examples {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:calc(var(--sc-height)*.181818);
+  width:100%;
+  min-width:0;
+}
+.sc-legend-specimen { display:grid; grid-template-rows:auto auto; gap:calc(var(--sc-height)*.090909); min-width:0; }
+.sc-legend-specimen-label {
+  color:var(--sc-secondary);
+  font-family:var(--sc-font);
+  font-size:max(8px,calc(var(--sc-font-size)*.342105));
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.sc-legend-multi[data-size="compact"] {
+  --sc-height:var(--sc-compact-height);
+  --sc-stroke:var(--sc-compact-stroke);
+  --sc-radius:var(--sc-compact-radius);
+  --sc-font-size:var(--sc-compact-font);
+  --sc-text-stroke:var(--sc-compact-text-stroke);
+  --sc-icon-stroke:var(--sc-compact-icon-stroke);
+  --sc-focus:var(--sc-compact-focus);
+  --sc-icon-size:var(--sc-compact-font);
+  --sc-chevron-size:var(--sc-chevron-compact);
+  --sc-scale-ratio:.636364;
+}
+@media (max-width:700px) {
+  .sc-legend-examples { grid-template-columns:minmax(0,1fr); }
+}
