@@ -34,7 +34,12 @@ test("panel module uses square global-tier rails and the read-only StudioTextBox
 
 test("module designs render once as compositions, not four split-button variants", async () => {
   const app = await read("../app.js");
-  assert.match(app, /\["StudioMultiSectionModule", "Multi section module"/);
-  assert.match(app, /\["StudioPanelModule", "Panel module"/);
-  assert.match(app, /name === "StudioMultiSectionModule" \|\| name === "StudioPanelModule"/);
+  assert.match(app, /const compositionNames = new Set\(/);
+  for (const name of [
+    "StudioMultiSectionModule", "StudioPanelModule", "StudioThumbnailSegmentedModule",
+    "StudioThumbnailTextInputHeaderModule", "StudioTopSplitModule", "StudioTopSplitInputModule",
+    "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
+  ]) assert.ok(app.includes(`"${name}"`), "missing composition registration " + name);
+  assert.match(app, /const splitCompositionNames = new Set\(/);
+  assert.match(app, /splitCompositionNames\.has\(name\) \? make\("double", `input-\$\{index\}`\) : make(`input-\$\{index\}`)/);
 });

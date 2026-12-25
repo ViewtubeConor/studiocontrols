@@ -209,6 +209,45 @@
     const list = $("[data-vc-list]");
     const reel = $("[data-vc-reel]");
     const reelBar = $("[data-vc-bar]");
+    let dragPointer = null;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let mouseDragged = false;
+    let suppressReelClick = false;
+    reel.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (event.target.closest("a,input,select,textarea,[data-no-drag]")) return;
+      dragPointer = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartScroll = reel.scrollLeft;
+      mouseDragged = false;
+      reel.setPointerCapture(event.pointerId);
+      reel.classList.add("is-mouse-dragging");
+    });
+    reel.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || event.pointerId !== dragPointer) return;
+      const delta = event.clientX - dragStartX;
+      if (Math.abs(delta) > 3) mouseDragged = true;
+      if (!mouseDragged) return;
+      event.preventDefault();
+      reel.scrollLeft = dragStartScroll - delta;
+    });
+    const stopMouseDrag = (event) => {
+      if (event.pointerId !== dragPointer) return;
+      if (mouseDragged) suppressReelClick = true;
+      if (reel.hasPointerCapture(event.pointerId)) reel.releasePointerCapture(event.pointerId);
+      dragPointer = null;
+      reel.classList.remove("is-mouse-dragging");
+    };
+    reel.addEventListener("pointerup", stopMouseDrag);
+    reel.addEventListener("pointercancel", stopMouseDrag);
+    reel.addEventListener("lostpointercapture", stopMouseDrag);
+    reel.addEventListener("click", (event) => {
+      if (!suppressReelClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressReelClick = false;
+    }, true);
     const footer = $("[data-vc-footer]");
     const title = $("[data-vc-title]");
     const input = $(".sc-input");

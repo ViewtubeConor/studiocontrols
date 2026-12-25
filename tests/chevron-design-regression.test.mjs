@@ -32,12 +32,15 @@ test("Legend Multi-Select uses the shared chevron rail without losing its label 
   assert.match(app, /StudioLegendMulti\.create\(\{/);
 });
 
-test("none and left collapsing modules use the reserved disclosure rail", async () => {
+test("none and left collapsing modules keep the shared trailing chevron rail", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /const disclosure = split === "none" \|\| split === "left" \?[^;]*sc-disclosure/s);
-  assert.match(app, /\$\{left\}\$\{splitLabel\(\)\}\$\{right\}\$\{disclosure\}/);
-  assert.match(css, /\.sc-collapsing \.sc-module-head\[data-split="none"\][^\n]*grid-template-columns/);
-  assert.match(css, /\.sc-collapsing \.sc-module-head\[data-split="left"\][^\n]*grid-template-columns/);
-  assert.match(css, /\.sc-disclosure\s*\{/);
+  const start = app.indexOf("const StudioCollapsingTopSplitModule");
+  const end = app.indexOf("const StudioTopSplitInputModule", start);
+  const collapsing = app.slice(start, end);
+  assert.match(collapsing, /const right = rail\("chevron", "end", 'data-chevron-rail="true"'\)/);
+  assert.match(collapsing, /data-end-rail="true"/);
+  assert.doesNotMatch(collapsing, /sc-disclosure/);
+  assert.match(css, /\.sc-split-shell\[data-split="none"\]\[data-end-rail="true"\][^}]*grid-template-columns/);
+  assert.match(css, /\.sc-split-shell\[data-split="left"\]\[data-end-rail="true"\][^}]*grid-template-columns/);
 });

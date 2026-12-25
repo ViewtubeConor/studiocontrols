@@ -40,9 +40,14 @@ test("Bar Toggle matches the adaptive 0–100 meter and timed hold-repeat contra
 test("value toggle chevrons and shared focus mode use ViewTube sizing, stroke and timing", async () => {
   const js = await read("../word-toggles.js");
   const css = await read("../studio-controls.css");
+  const wordCss = await read("../word-toggle-controls.css");
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
-  for (const rule of ["width:82%", "stroke-width:var(--sc-icon-stroke)", "width:min(var(--sc-font-size),90%)", "height:min(var(--sc-font-size),90%)", "stroke-width:var(--sc-icon-stroke)", "sc-counter-pop", "sc-counter-hold-pulse", "outline:var(--sc-focus) solid var(--sc-secondary)", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule), "missing " + rule);
+  for (const rule of ["width:min(var(--sc-font-size),90%)", "height:min(var(--sc-font-size),90%)", "stroke-width:var(--sc-icon-stroke)", "sc-counter-pop", "sc-counter-hold-pulse", "outline:var(--sc-focus-outline)", "box-shadow:var(--sc-focus-halo)", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule), "missing " + rule);
+  assert.ok(css.includes(".sc-word-toggle,"));
+  assert.ok(css.includes(".sc-vertical-word-toggle,"));
+  assert.ok(css.includes(".sc-value-arrow,"));
+  assert.doesNotMatch(wordCss, /\.sc-word-toggle:focus-within\s*\{/);
   assert.ok(js.includes("focusHoldMs = 1500"));
   assert.ok(js.includes("vtInteractionFocus"));
 });

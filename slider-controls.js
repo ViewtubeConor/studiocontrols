@@ -71,7 +71,7 @@
     resetButton.setAttribute("data-vt-studio-counter-reset", "true");
     resetButton.dataset.size = "standard";
     resetButton.disabled = Boolean(disabled) || current === resetValue;
-    resetButton.innerHTML = '<span class="vt-studio-side-counter__reset-icon" aria-hidden="true"><svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>';
+    resetButton.innerHTML = '<span class="vt-studio-side-counter__reset-icon" aria-hidden="true"><svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span>';
     const cancelResetAnimation = () => {
       if (resetTimer !== null) window.clearTimeout(resetTimer);
       resetTimer = null;
@@ -268,7 +268,7 @@
   const specimens = [
     ["Slider Split Left", "left", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
     ["Slider Split Right", "right", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
-    ["Slider Split Left Reset", "left-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
+    ["Slider Double Split Reset", "left-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
   ];
   specimens.forEach(([title, layout, config], index) => {
     const specimen = document.createElement("div");

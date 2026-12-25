@@ -111,11 +111,13 @@
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
   grid-column: 1;
   justify-content: flex-end;
+  gap: 4px;
   padding-right: calc(var(--sc-height)*.090909);
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
   grid-column: 3;
   justify-content: flex-start;
+  gap: 4px;
   padding-left: calc(var(--sc-height)*.090909);
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,

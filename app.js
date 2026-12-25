@@ -166,7 +166,7 @@ const StudioMultiSectionModule = (id) => {
     { key:"schedule", label:"SCHEDULE", icon:"calendar", body:"SCHEDULE CONTENT\nEach section can remain open while another section is expanded." },
     { key:"metadata", label:"METADATA", icon:"database", body:"METADATA CONTENT\nThe section list stays visible in both open and collapsed states." }
   ];
-  return `<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">
+  return `<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-studio-control-family="module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">
     ${sections.map((section,index)=>`<section class="sc-ms-section" data-open="${index===0}" data-section-index="${index}">
       <button class="sc-ms-header" type="button" aria-expanded="${index===0}" aria-controls="${id}-panel-${section.key}" id="${id}-header-${section.key}">
         <span class="sc-ms-rail" aria-hidden="true">${icon(section.icon)}</span><span class="sc-ms-label">${section.label}</span>
@@ -180,7 +180,7 @@ const StudioMultiSectionModule = (id) => {
 
 const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
   <button class="sc-control sc-button sc-square-icon-button" type="button"
-    data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton"
+    data-vt-studio-control="true" data-vt-studio-control-family="icon-button" data-vt-library-component="StudioSquareIconButton"
     data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
     data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
@@ -197,7 +197,7 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
   </button>`;
 const StudioSquareIconButtons = () => {
   const skins = [{variant:"v1",icon:"search"},{variant:"v2",icon:"list-filter"},{variant:"v3",icon:"layers"},{variant:"v4",icon:"settings"}];
-  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects">
+  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects"><div class="sc-square-icon-family-title">STUDIO UI</div>
     <div class="sc-square-icon-row" aria-label="Visual variants">
       ${skins.map((skin)=>StudioSquareIconButton({icon:skin.icon,label:skin.icon.toUpperCase()+" "+skin.variant.toUpperCase(),variant:skin.variant,effect:skin.variant==="v3"?"toggle":"standard",preset:skin.icon})).join("")}
     </div>
@@ -222,7 +222,7 @@ const StudioPanelModule = (id) => {
     { label:"ANALYTICS", icon:"chart", content:"ANALYTICS PANEL\nSwitching rails replaces the active read-only display surface." },
     { label:"SETTINGS", icon:"settings", content:"SETTINGS PANEL\nThe icon rail remains a consistent one-to-one square at every global tier." }
   ];
-  return `<section class="sc-panel-module" data-vt-studio-control="true" data-vt-studio-control-kind="panel-module" data-vt-library-component="StudioPanelModule" data-size="standard" data-active-index="0">
+  return `<section class="sc-panel-module" data-vt-studio-control="true" data-vt-studio-control-kind="panel-module" data-vt-studio-control-family="module" data-vt-library-component="StudioPanelModule" data-size="standard" data-active-index="0">
     <div class="sc-panel-rails" role="group" aria-label="Choose panel">
       ${items.map((item,index)=>`<button class="sc-panel-rail" type="button" aria-label="${item.label}" aria-expanded="${index===0}" aria-pressed="${index===0}" aria-controls="${id}-content" data-active="${index===0}" data-panel-index="${index}">
         <span class="sc-panel-icon" aria-hidden="true">${icon(item.icon)}</span><span class="sc-panel-tooltip" aria-hidden="true">${item.label}</span>
@@ -326,7 +326,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
               </div>
             </section>
             <section class="sc-thumbnail-module-panel" data-thumbnail-panel="notes" hidden>
-              <textarea id="${id}-notes" class="sc-textarea sc-thumbnail-notes" data-thumbnail-notes rows="4" spellcheck="false" placeholder="ADD NOTES ABOUT THIS ASSET..." aria-label="Asset notes"></textarea>
+              <textarea id="${id}-notes" class="sc-textarea sc-module-body-textarea sc-thumbnail-notes" data-thumbnail-notes rows="4" spellcheck="false" placeholder="ADD NOTES ABOUT THIS ASSET..." aria-label="Asset notes"></textarea>
             </section>
           </div>
         </div>
@@ -341,6 +341,8 @@ const StudioContainer = () => `
     class="sc-text-box sc-container"
     data-vt-studio-control="true"
     data-vt-studio-control-kind="module"
+    data-vt-studio-control-family="module"
+    data-vt-library-component="StudioContainer"
     data-family="module"
     data-vt-library-component="StudioContainer"
     data-size="standard"
@@ -376,7 +378,8 @@ const StudioVideoCatalogDropdown = (id) => [
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
-  ["StudioSquareIconButton", "Square icon buttons", () => StudioSquareIconButtons(), "SQUARE · ICON ONLY · COLOR-PAIR SELECT / UNSELECT"],
+  ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
+  ["StudioSquareIconButtonEffects", "Square Icon Button Effects", () => StudioSquareIconButtons(), "V1–V4 · HEART · BELL · REFRESH · LIKE · DOWNLOAD"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
@@ -503,8 +506,17 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton"
-      ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
+    const compositionNames = new Set([
+      "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
+      "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
+      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects",
+      "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
+    ]);
+    const splitCompositionNames = new Set([
+      "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
+    ]);
+    const variants = compositionNames.has(name)
+      ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");

@@ -177,6 +177,8 @@
 .sc-video-catalog-reel__track::-webkit-scrollbar { display: none; }
 .sc-video-catalog-reel__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .sc-video-catalog-reel__frame {
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
   position: relative; display: block; box-sizing: border-box; overflow: hidden;
   flex: 0 0 calc((100% - (var(--sc-vc-per) - 1) * var(--sc-vc-gap)) / var(--sc-vc-per));
   aspect-ratio: 16 / 9; margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
@@ -246,3 +248,7 @@
   z-index:100;
   overflow:visible;
 }
+
+
+.sc-video-catalog-reel { cursor:grab; }
+.sc-video-catalog-reel.is-mouse-dragging { cursor:grabbing; user-select:none; }

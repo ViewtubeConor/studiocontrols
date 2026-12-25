@@ -4,31 +4,38 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("dropdown split variants return to their pre-PR-100 rail configuration", async () => {
+test("dropdown split variants retain the shared trailing chevron rail across all layouts", async () => {
   const app = await read("../app.js");
-  assert.match(app, /const right = split === "right" \|\| split === "double" \? rail\("chevron", "end", 'data-chevron-rail="true"'\) : "";/);
-  assert.match(app, /data-end-rail="\$\{split === "right" \|\| split === "double"\}"/);
+  const start = app.indexOf("const StudioDropdown =");
+  const end = app.indexOf("const LEGEND_MULTI_OPTIONS", start);
+  const dropdown = app.slice(start, end);
+  assert.match(dropdown, /const right = rail\("chevron", "end", 'data-chevron-rail="true"'\)/);
+  assert.match(dropdown, /data-end-rail="true" data-dropdown-trigger/);
+  assert.doesNotMatch(dropdown, /const right = split === "right"/);
 });
 
-test("Legend Multi-Select returns to its pre-PR-100 trigger and inline chevron", async () => {
-  const app = await read("../app.js");
-  const start = app.indexOf("const StudioLegendMultiDropdown");
-  const end = app.indexOf("const StudioTopSplitModule", start);
-  const legend = app.slice(start, end);
-  assert.match(legend, /class="sc-control sc-dropdown-trigger sc-legend-trigger"/);
-  assert.match(legend, /sc-dropdown-chevron-inline/);
-  assert.doesNotMatch(legend, /sc-split-shell/);
+test("Legend Multi uses the shared dropdown trigger and trailing rail", async () => {
+  const runtime = await read("../legend-multi.js");
+  assert.match(runtime, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
+  assert.match(runtime, /const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail"/);
+  assert.match(runtime, /data-end-rail="true"/);
+  assert.doesNotMatch(runtime, /sc-dropdown-chevron-inline/);
 });
 
-test("the original top split module specimen and collapsing module markup are restored", async () => {
+test("top split and collapsing module compositions remain registered and render as modules", async () => {
   const app = await read("../app.js");
   assert.match(app, /const StudioTopSplitModule = \(split\) =>/);
-  assert.doesNotMatch(app, /const disclosure = split === "none" \|\| split === "left"/);
-  assert.match(app, /data-end-rail="\$\{split === "right" \|\| split === "double"\}" data-size="standard">\$\{left\}\$\{splitLabel\(\)\}\$\{right\}<\/summary>/);
+  assert.match(app, /const StudioCollapsingTopSplitModule = \(split\) =>/);
+  assert.match(app, /"StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"/);
+  assert.match(app, /splitCompositionNames\.has\(name\) \? make\("double"/);
 });
 
-test("the original end-rail hiding rule is restored without a Legend override", async () => {
+test("only ordinary split buttons hide unused end rails; dropdown and collapsing modules keep theirs", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-dropdown-trigger\[data-split="none"\] > \.sc-rail\[data-rail="end"\],[\s\S]*?\.sc-dropdown-trigger\[data-split="left"\] > \.sc-rail\[data-rail="end"\] \{ display:none; \}/);
-  assert.doesNotMatch(css, /\.sc-legend-trigger > \.sc-rail\[data-rail="end"\]/);
+  const app = await read("../app.js");
+  assert.match(app, /data-end-rail="true" data-dropdown-trigger/);
+  assert.match(css, /\.sc-split-shell\[data-split="none"\]\[data-end-rail="true"\]/);
+  assert.match(css, /\.sc-split-shell\[data-split="left"\]\[data-end-rail="true"\]/);
+  assert.doesNotMatch(css, /\.sc-dropdown-trigger\[data-split="none"\][\s\S]*?display:none/);
+  assert.doesNotMatch(css, /\.sc-collapsing[^\n]*data-split="left"[^\n]*display:none/);
 });
