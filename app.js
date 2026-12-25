@@ -272,7 +272,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         .replace("</label>", "</summary>")
         .replace(
           'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
-          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head sc-thumbnail-module-header-input"'
         )
         .replace(
           'value="STUDIO UI"',
@@ -391,6 +391,7 @@ const designs = [
   ["StudioVideoCatalogDropdown", "Video catalog dropdown", (_split,id) => StudioVideoCatalogDropdown(id), "SEARCH · FORMAT FILTER · SORT · THUMBNAIL ROWS"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioSliderInput", "Slider input", () => "", "RESET · DIVIDED CHEVRONS · EDITABLE VALUE"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitTextAreaModule", "Top split module · text area body", (split, id) => StudioTopSplitTextAreaModule(split, id), "TEXT AREA BODY · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -509,7 +510,7 @@ function render() {
     const compositionNames = new Set([
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
-      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects",
+      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioSliderInput",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const splitCompositionNames = new Set([
@@ -520,20 +521,53 @@ function render() {
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
+  const sliderInputStage = host.querySelector('[data-primitive="StudioSliderInput"] .sc-stage');
+  if (sliderInputStage && globalThis.StudioSliderInput?.create) {
+    const sliderInput = globalThis.StudioSliderInput.create({
+      id: "studio-slider-input-standard",
+      label: "Slider value",
+      value: 50,
+      min: 0,
+      max: 99,
+      step: 1,
+      resetValue: 50
+    });
+    sliderInput.dataset.primitiveFamily = "slider-input";
+    sliderInputStage.append(sliderInput);
+  }
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
-  if (dropdownExamples) {
-    const legendStage = document.createElement("div");
-    legendStage.className = "sc-stage";
-    legendStage.append(StudioLegendMulti.create({
-      id: "legend-standard",
-      label: "LEGEND",
-      items: LEGEND_MULTI_OPTIONS,
-      selectedValues: ["a"],
-      triggerAriaLabel: "Legend filters",
-      menuAriaLabel: "Legend filters"
-    }));
-    dropdownExamples.append(legendStage);
+  if (dropdownExamples && globalThis.StudioLegendMulti?.create) {
+    const legendFamily = document.createElement("div");
+    legendFamily.className = "sc-legend-family";
+    legendFamily.innerHTML = '<div class="sc-legend-examples"></div>';
+    const examples = legendFamily.querySelector(".sc-legend-examples");
+    const specs = [
+      { id: "legend-standard", size: "standard", selectedValues: ["a"] },
+      { id: "legend-compact-one", size: "compact", selectedValues: ["a", "b"] },
+      { id: "legend-compact-two", size: "compact", selectedValues: [] }
+    ];
+    specs.forEach((spec) => {
+      const specimen = document.createElement("div");
+      specimen.className = "sc-legend-specimen sc-legend-specimen-" + spec.size;
+      const label = document.createElement("div");
+      label.className = "sc-legend-specimen-label";
+      label.textContent = spec.size === "standard" ? "STANDARD" : "COMPACT";
+      const control = globalThis.StudioLegendMulti.create({
+        id: spec.id,
+        label: "LEGEND",
+        items: LEGEND_MULTI_OPTIONS,
+        selectedValues: spec.selectedValues,
+        triggerAriaLabel: "Legend filters",
+        menuAriaLabel: "Legend filters"
+      });
+      control.dataset.size = spec.size;
+      control.dataset.vtLibraryComponent = "StudioLegendMultiDropdown";
+      if (spec.size === "compact") control.dataset.fixedSize = "compact";
+      specimen.append(label, control);
+      examples.append(specimen);
+    });
+    dropdownExamples.after(legendFamily);
   }
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
