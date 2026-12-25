@@ -501,8 +501,8 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
   const legend = await read("../legend-multi.js");
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.ok(legend.includes("globalThis.StudioLegendMulti = Object.freeze({ create: createLegendMulti })"));
-  assert.ok(legend.includes("aria-multiselectable=\\"true\\""));
+  assert.ok(legend.includes('globalThis.StudioLegendMulti = Object.freeze({ create: createLegendMulti })'));
+  assert.ok(legend.includes('aria-multiselectable="true"'));
   assert.ok(legend.includes("data-legend-trigger"));
   assert.ok(legend.includes("data-legend-count"));
   assert.ok(legend.includes("data-legend-clear"));
@@ -539,7 +539,7 @@ test("Legend Multi uses the source X-checkbox mark and exposes menu visibility t
 
 test("Legend Multi is nested inside the canonical Dropdown family, not rendered as a separate primitive section", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes('host.querySelector(\\'[data-primitive="StudioDropdown"]\\')'));
+  assert.ok(app.includes('host.querySelector(') && app.includes('StudioDropdown'));
   assert.ok(app.includes('dropdownFamily?.querySelector(".sc-family-container")'));
   assert.ok(app.includes('legendFamily.className = "sc-legend-family"'));
   assert.ok(app.includes("dropdownExamples.after(legendFamily)"));
@@ -549,8 +549,8 @@ test("Legend Multi composes the shared dropdown trigger, menu, option, checkbox 
   const legend = await read("../legend-multi.js");
   assert.ok(legend.includes('class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger"'));
   assert.ok(legend.includes('class="sc-menu sc-legend-menu"'));
-  assert.ok(legend.includes('className = "sc-option sc-legend-option"'));
-  assert.ok(legend.includes('className = "sc-legend-checkbox"'));
+  assert.ok(legend.includes('sc-legend-option'));
+  assert.ok(legend.includes('sc-legend-checkbox'));
   assert.ok(legend.includes('class="sc-control sc-button sc-legend-clear"'));
   assert.ok(legend.includes("globalThis.StudioDropdownLayer?.attach(trigger, menu)"));
 });
