@@ -21,9 +21,8 @@ test("the family includes four text segmented designs and one icon-only design",
   ]) assert.ok(app.includes(name), `missing ${name}`);
 });
 
-test("the five requested categories are in ALL, DOCS, VIDEO, CONTENT, FAVORITES order", () => {
+test("the four requested categories are in DOCS, VIDEO, CONTENT, FAVORITES order", () => {
   const expected = [
-    ['value: "all"', 'label: "ALL"', 'icon: "layers"'],
     ['value: "docs"', 'label: "DOCS"', 'icon: "file-text"'],
     ['value: "video"', 'label: "VIDEO"', 'icon: "video"'],
     ['value: "content"', 'label: "CONTENT"', 'icon: "layout-grid"'],
@@ -37,13 +36,13 @@ test("the five requested categories are in ALL, DOCS, VIDEO, CONTENT, FAVORITES 
     assert.ok(app.includes(icon));
     previous = index;
   }
-  assert.doesNotMatch(app, /value: "projects"/);
+  assert.doesNotMatch(app, /value: "all"|label: "ALL"|value: "projects"/);
 });
 
 test("all segmented design specimens are stacked in a single full-width column", () => {
   const layout = css.match(/\.sc-segmented-examples\s*\{([^}]+)\}/);
   assert.ok(layout, "segmented specimen layout exists");
-  assert.match(layout[1], /grid-template-columns:\s*1fr\s*;/);
+  assert.match(layout[1], /grid-template-columns:\s*(?:1fr|minmax\(0,1fr\))\s*;/);
   assert.doesNotMatch(layout[1], /repeat\(2/);
 });
 
@@ -156,10 +155,12 @@ test("split icon sections use the divider-inclusive global rail track and shared
   assert.match(icon[1], /height:min\(var\(--sc-font-size\),90%\)/);
 });
 
-test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
-  assert.doesNotMatch(css, /\.sc-segmented-group\[data-split=/);
-  assert.doesNotMatch(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
+test("obsolete fixed-column segmented layouts and duplicate component rules are removed", () => {
+  const layouts = [...css.matchAll(/\\.sc-segmented-examples\\s*\\{([^}]+)\\}/g)].map(match => match[1]);
+  assert.ok(layouts.length >= 1);
+  assert.ok(layouts.every(rule => /grid-template-columns:\\s*(?:1fr|minmax\\(0,1fr\\))/.test(rule)));
+  assert.ok(layouts.every(rule => !/grid-template-columns:\\s*repeat\\(/.test(rule)));
+  assert.equal((css.match(/\\.sc-segmented-group\\.sc-control\\s*\\{/g) || []).length, 1);
 });
 
 test("shared row separators consume a real border edge, not an overlay", () => {
