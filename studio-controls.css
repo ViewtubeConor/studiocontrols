@@ -2022,7 +2022,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border-left:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
 }
-.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:2; }
+.sc-slider-control[data-layout="right"] > .sc-slider-track { grid-column:2; background:var(--sc-primary); }
 .sc-slider-control[data-layout="right"] > .sc-word-rail[data-rail="end"] { grid-column:3; }
 
 .sc-slider-control[data-layout="left-reset"] {
