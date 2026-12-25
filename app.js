@@ -272,7 +272,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
         .replace("</label>", "</summary>")
         .replace(
           'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
-          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head sc-thumbnail-module-header-input"'
         )
         .replace(
           'value="STUDIO UI"',
