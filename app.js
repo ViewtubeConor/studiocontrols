@@ -510,18 +510,35 @@ function render() {
   }).join("");
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
-  if (dropdownExamples) {
-    const legendStage = document.createElement("div");
-    legendStage.className = "sc-stage";
-    legendStage.append(StudioLegendMulti.create({
-      id: "legend-standard",
-      label: "LEGEND",
-      items: LEGEND_MULTI_OPTIONS,
-      selectedValues: ["a"],
-      triggerAriaLabel: "Legend filters",
-      menuAriaLabel: "Legend filters"
-    }));
-    dropdownExamples.append(legendStage);
+  if (dropdownExamples && globalThis.StudioLegendMulti?.create) {
+    const legendFamily = document.createElement("div");
+    legendFamily.className = "sc-legend-family";
+    legendFamily.innerHTML = '<div class="sc-legend-examples"></div>';
+    const examples = legendFamily.querySelector(".sc-legend-examples");
+    const specs = [
+      { id: "legend-standard", size: "standard", selectedValues: ["planning"] },
+      { id: "legend-compact-one", size: "compact", selectedValues: ["planning", "research"] },
+      { id: "legend-compact-two", size: "compact", selectedValues: [] },
+    ];
+    specs.forEach((spec) => {
+      const specimen = document.createElement("div");
+      specimen.className = "sc-legend-specimen sc-legend-specimen-" + spec.size;
+      const label = document.createElement("div");
+      label.className = "sc-legend-specimen-label";
+      label.textContent = spec.size === "standard" ? "STANDARD" : "COMPACT";
+      const control = globalThis.StudioLegendMulti.create({
+        id: spec.id,
+        label: "LEGENDS",
+        options: LEGEND_MULTI_OPTIONS,
+        selectedValues: spec.selectedValues,
+      });
+      control.dataset.size = spec.size;
+      control.dataset.vtLibraryComponent = "StudioLegendMultiDropdown";
+      if (spec.size === "compact") control.dataset.fixedSize = "compact";
+      specimen.append(label, control);
+      examples.append(specimen);
+    });
+    dropdownExamples.after(legendFamily);
   }
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
