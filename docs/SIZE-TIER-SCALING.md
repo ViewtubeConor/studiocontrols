@@ -31,6 +31,13 @@ A tier change must update the entire related geometry set, not just width:
 
 The page/module row remains full-width. Fixed ratios apply to the actual face, mark, rail, or segment—not to the surrounding row. Square controls and split rails remain 1:1; the remaining label/value region flexes. Textareas are a documented family exception outside the one-line height lattice: they keep a 92px minimum writing surface and line-height 0.85, while their type/text stroke follow the dedicated five-tier tokens (Supreme 25px/.68px, Standard 18px/.5px, Compact 14px/.35px, Mini 17.5px/.4px, Micro 10px/.4px). Their inner padding scales from the textarea type size; border, radius, and focus still follow the selected tier.
 
+
+### Additional family geometry
+
+- Word/number value arrows and side actions use the global font-size and icon-stroke tokens; their glyph color is the lighter secondary pair. Disclosure chevrons inherit the same icon stroke and the split-rail face size rather than declaring a separate local size.
+- Multi-section body text keeps its tier-derived type size and a small proportional text stroke. Inner-section bodies use the shared 220ms disclosure duration, retain horizontal body inset while closed, and use the full module-body inset while open; their bleed and closed-state spacing scale from the active height.
+- StudioRectSwitch label insets, centered endpoint insets, and specimen gaps use height ratios (Standard baselines 10px, 8px, 4px and 8px respectively), not fixed pixel values.
+
 ## Composition behavior
 
 Every primitive specimen is a `.sc-tier-scope`. Composite layouts declare `data-size-tier-scope="composition"` and use the same inherited token map. The global picker updates every declared `[data-size-tier-scope]` from the selected tier and its optional `data-size-tier-offset`. Offsets move by actual steps in the five-tier ladder and clamp at Micro. A size-bearing descendant inherits the tier of its nearest composition scope; a local `data-fixed-size` remains explicit. Each scope receives the complete token map and a composition ratio, so height, stroke, radius, typography, icon, focus, split rails, and ratio-derived spacing move together rather than only changing a label attribute.
