@@ -11,15 +11,19 @@ test("global size picker exposes only the five canonical ViewTube tiers", async 
   assert.equal(options.filter((value) => ["titanic", "macro", "medium"].includes(value)).length, 0);
 });
 
-test("global tier application updates every responsive size surface but preserves explicit local overrides", async () => {
+test("global tier application propagates responsive nested scopes and preserves fixed overrides", async () => {
   const app = await read("../app.js");
   assert.match(app, /function applyTier\(tier\)/);
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
-  assert.match(app, /querySelectorAll\("\[data-size\], \[data-size-tier-scope\]"\)/);
-  assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
-  assert.match(app, /data-size-tier-scope/);
+  assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
+  assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*owner\?\.dataset\.size\s*\|\|\s*selected/);
+  assert.match(app, /function responsiveCompositionBase\(scope\)/);
+  assert.match(app, /scope\.dataset\.sizeTierOffset/);
+  assert.match(app, /--sc-composition-scale/);
+  assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\)/);
+  assert.match(app, /window\.addEventListener\("resize"/);
+  assert.match(app, /responsiveTierIsMobile/);
 });
-
 test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
@@ -53,10 +57,14 @@ test("size-bearing nodes inherit all five complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    const rule = tokens.split("\n").find((line) => line.startsWith('[data-size="' + tier + '"]'));
-    assert.ok(rule, "missing scoped tier rule: " + tier);
-    for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
-      assert.ok(rule.includes(metric), tier + " is missing " + metric);
+    const rootRule = tokens.split("\n").find((line) => line.startsWith(':root[data-size="' + tier + '"]'));
+    const scopeRule = tokens.split("\n").find((line) => line.startsWith(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
+    assert.ok(rootRule, "missing root tier rule: " + tier);
+    assert.ok(scopeRule, "missing nested scope tier rule: " + tier);
+    for (const rule of [rootRule, scopeRule]) {
+      for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
+        assert.ok(rule.includes(metric), tier + " is missing " + metric);
+      }
     }
   }
   assert.ok(tokens.includes("[data-size] {"));
