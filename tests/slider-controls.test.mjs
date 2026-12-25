@@ -90,8 +90,8 @@ test("slider center field stays fully primary while the unfilled range uses a 50
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:1000"));
-  assert.ok(css.includes("line-height:.8"));
+  assert.ok(css.includes("font-weight:var(--sc-font-weight)"));
+  assert.ok(css.includes("line-height:inherit"));
   assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
   assert.ok(css.includes("color:var(--sc-number-active-color)"));
@@ -121,6 +121,8 @@ test("slider remains keyboard-accessible, disabled-safe and reduced-motion aware
 test("slider script is loaded after the base application script", () => {
   assert.ok(html.indexOf("./app.js") < html.indexOf("./slider-controls.js"));
   assert.ok(html.includes('<script defer src="./slider-controls.js"></script>'));
+  assert.ok(html.indexOf("./slider-controls.js") < html.indexOf("./slider-input-controls.js"));
+  assert.ok(html.includes('<script defer src="./slider-input-controls.js"></script>'));
 });
 
 test("slider module parses as valid JavaScript", () => {
