@@ -242,6 +242,11 @@
     reel.addEventListener("pointerup", stopMouseDrag);
     reel.addEventListener("pointercancel", stopMouseDrag);
     reel.addEventListener("lostpointercapture", stopMouseDrag);
+    reel.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      reel.scrollLeft += event.deltaY;
+    }, { passive: false });
     reel.addEventListener("click", (event) => {
       if (!suppressReelClick) return;
       event.preventDefault();
