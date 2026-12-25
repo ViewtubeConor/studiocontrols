@@ -36,5 +36,10 @@ test("module designs render once as compositions, not four split-button variants
   const app = await read("../app.js");
   assert.match(app, /\["StudioMultiSectionModule", "Multi section module"/);
   assert.match(app, /\["StudioPanelModule", "Panel module"/);
-  assert.match(app, /name === "StudioMultiSectionModule" \|\| name === "StudioPanelModule"/);
+  const start = app.indexOf("const variants = name ===");
+  const end = app.indexOf("return", start);
+  const variants = app.slice(start, end);
+  assert.ok(variants.includes('name === "StudioMultiSectionModule"'));
+  assert.ok(variants.includes('name === "StudioPanelModule"'));
+  assert.ok(variants.includes("SPLITS.map"), "only non-module controls receive split variants");
 });
