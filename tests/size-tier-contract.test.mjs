@@ -13,14 +13,14 @@ test("global size picker exposes only the five canonical ViewTube tiers", async 
 
 test("global tier application propagates responsive nested scopes and preserves fixed overrides", async () => {
   const app = await read("../app.js");
-  assert.match(app, /function applyTier\\(tier\\)/);
-  assert.match(app, /document\\.documentElement\\.dataset\\.size\\s*=\\s*selected/);
-  assert.match(app, /querySelectorAll\\("\\[data-size-tier-scope\\]"\\)/);
-  assert.match(app, /node\\.dataset\\.fixedSize\\s*\\|\\|\\s*owner\\?\\.dataset\\.size\\s*\\|\\|\\s*selected/);
-  assert.match(app, /function responsiveCompositionBase\\(scope\\)/);
-  assert.match(app, /scope\\.dataset\\.sizeTierOffset/);
+  assert.match(app, /function applyTier\(tier\)/);
+  assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
+  assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
+  assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*owner\?\.dataset\.size\s*\|\|\s*selected/);
+  assert.match(app, /function responsiveCompositionBase\(scope\)/);
+  assert.match(app, /scope\.dataset\.sizeTierOffset/);
   assert.match(app, /--sc-composition-scale/);
-  assert.match(app, /node\\.closest\\("\\[data-size-tier-scope\\]"\\)/);
+  assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\)/);
 });
 test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
   const tokens = await read("../tokens.css");
