@@ -529,6 +529,13 @@ function render() {
   applyFocusMode(document.querySelector("#focus-mode").value);
 }
 document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
+let responsiveTierIsMobile = window.matchMedia("(max-width: 767px)").matches;
+window.addEventListener("resize", () => {
+  const nextIsMobile = window.matchMedia("(max-width: 767px)").matches;
+  if (nextIsMobile === responsiveTierIsMobile) return;
+  responsiveTierIsMobile = nextIsMobile;
+  applyTier(document.querySelector("#size-tier").value);
+});
 document.querySelector("#text-format").addEventListener("change", (event) => applyTextFormat(event.target.value));
 document.querySelector("#header-tone").addEventListener("change", (event) => applyTone(event.target.value));
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
