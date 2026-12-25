@@ -8,10 +8,10 @@ test("Vault asset list and filmstrip are registered as a global tier composition
   const js = await read("../vault-asset-composition.js");
   const css = await read("../vault-asset-composition.css");
   assert.match(js, /dataset\.sizeTierScope\s*=\s*"composition"/);
-  assert.match(js, /dataset\.sizeTierBase\s*=\s*"supreme"/);
+  assert.match(js, /dataset\.sizeTierBase\s*=\s*"standard"/);\n  assert.match(js, /dataset\.sizeTierPolicy\s*=\s*"dominant"/);
   assert.match(css, /var\(--sc-height\)/);
   assert.match(css, /var\(--sc-stroke\)/);
-  assert.match(css, /var\(--sc-radius\)/);
+  assert.match(css, /var\(--sc-radius\)/);\n  assert.match(css, /var\(--sc-composition-space/);\n  assert.doesNotMatch(css, /min-width:760px/);
 });
 
 test("Publisher remains tier-aware while retaining the three-day quick-date row", async () => {
