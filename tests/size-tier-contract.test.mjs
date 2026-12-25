@@ -57,10 +57,14 @@ test("size-bearing nodes inherit all five complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    const rule = tokens.split("\n").find((line) => line.startsWith('[data-size="' + tier + '"]'));
-    assert.ok(rule, "missing scoped tier rule: " + tier);
-    for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
-      assert.ok(rule.includes(metric), tier + " is missing " + metric);
+    const rootRule = tokens.split("\n").find((line) => line.startsWith(':root[data-size="' + tier + '"]'));
+    const scopeRule = tokens.split("\n").find((line) => line.startsWith(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
+    assert.ok(rootRule, "missing root tier rule: " + tier);
+    assert.ok(scopeRule, "missing nested scope tier rule: " + tier);
+    for (const rule of [rootRule, scopeRule]) {
+      for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
+        assert.ok(rule.includes(metric), tier + " is missing " + metric);
+      }
     }
   }
   assert.ok(tokens.includes("[data-size] {"));
