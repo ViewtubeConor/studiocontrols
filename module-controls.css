@@ -539,6 +539,7 @@
   display:block;
   box-sizing:border-box;
   width:100%;
+  max-width:560px;
   min-width:0;
   min-height:var(--sc-textarea-min-height);
   height:var(--sc-textarea-min-height);
