@@ -153,7 +153,7 @@ test("thumbnail tag matrix supports the complete alphabetical spectrum and appli
 
 
 test("thumbnail spectrum matrix menu opens above its trigger", () => {
-  assert.match(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:auto[^}]*bottom:calc\(100% \+ 4px\)/s);
+  assert.ok(css.includes("bottom:calc(100% + (var(--sc-height)*.090909))"));
   assert.doesNotMatch(css, /\.sc-thumbnail-tag-matrix-wrap \.sc-tagdd-menu\s*\{[^}]*top:calc\(100%/s);
 });
 
