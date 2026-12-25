@@ -150,12 +150,10 @@
       const title = normalise(nameInput.value);
       if (!title) {
         setStatus("ENTER A PLAYLIST NAME");
-        nameInput.focus();
         return;
       }
       if (root.getItems().some((item) => item.label.toLocaleLowerCase() === title.toLocaleLowerCase())) {
         setStatus("A PLAYLIST WITH THAT NAME ALREADY EXISTS");
-        nameInput.focus();
         return;
       }
       creating = true;
@@ -181,7 +179,6 @@
         searchInput.value = "";
         root.setFilter(null);
         setStatus(`CREATED AND SELECTED: ${created.title.toLocaleUpperCase()}`);
-        nameInput.focus();
       } catch (error) {
         setStatus(error?.message ? String(error.message) : "COULD NOT CREATE PLAYLIST");
       } finally {
@@ -191,10 +188,6 @@
       }
     }
 
-    // Focus the search field only when the shared runtime opens the menu.
-    trigger.addEventListener("click", () => {
-      if (root.dataset.open === "true") searchInput.focus();
-    });
     root.querySelector("[data-playlist-create-row]").addEventListener("submit", (event) => {
       event.preventDefault();
       void createPlaylist();
@@ -220,13 +213,11 @@
   globalThis.StudioPlaylistDropdown = Object.freeze({ create: createPlaylistDropdown });
 
   function mountPlaylistDropdown() {
-    const host = document.querySelector("#direct-primitives");
-    if (!host || host.querySelector('[data-primitive-family="playlist-multi-dropdown"]')) return;
-    const section = document.createElement("section");
-    section.className = "sc-section sc-playlist-specimen";
-    section.dataset.primitiveFamily = "playlist-multi-dropdown";
-    section.innerHTML = '<div class="sc-section-head"><h2>PLAYLIST MULTI-DROPDOWN</h2><p>PLAYLIST DATA · SEARCH · CREATE · MULTI-SELECT</p></div><div class="sc-family-versions">STANDARD · SEARCH · CREATE PLAYLIST · SELECT ALL</div><div class="sc-stage sc-playlist-stage" data-playlist-dropdown-stage></div>';
-    const stage = section.querySelector("[data-playlist-dropdown-stage]");
+    const host = document.querySelector('[data-primitive="StudioDropdown"] .sc-family-container');
+    if (!host || host.querySelector("[data-playlist-dropdown-stage]")) return;
+    const stage = document.createElement("div");
+    stage.className = "sc-stage sc-playlist-stage";
+    stage.dataset.playlistDropdownStage = "";
     const specimen = createPlaylistDropdown({
       label: "PLAYLISTS",
       playlists: [
@@ -237,7 +228,7 @@
       ],
     });
     stage.append(specimen);
-    host.append(section);
+    host.append(stage);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountPlaylistDropdown, { once: true });
