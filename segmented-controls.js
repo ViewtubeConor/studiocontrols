@@ -1,5 +1,4 @@
 const SEGMENTED_OPTIONS = [
-  { value: "all", label: "ALL", icon: "layers" },
   { value: "docs", label: "DOCS", icon: "file-text" },
   { value: "video", label: "VIDEO", icon: "video" },
   { value: "content", label: "CONTENT", icon: "layout-grid" },
@@ -31,7 +30,7 @@ function segmentedIconOptionMarkup({ value, label, icon }, selected) {
 }
 
 function segmentedIconGroup(id, title) {
-  const options = SEGMENTED_OPTIONS.map(option => segmentedIconOptionMarkup(option, option.value === "all")).join("");
+  const options = SEGMENTED_OPTIONS.map(option => segmentedIconOptionMarkup(option, option.value === "docs")).join("");
   return `
     <div class="sc-segmented-specimen">
       <div class="sc-segmented-label">${title}</div>
@@ -40,7 +39,7 @@ function segmentedIconGroup(id, title) {
           id="${id}" data-geometry="shared-split" data-vt-studio-control="true"
           data-vt-studio-control-family="segmented-icon" data-size="standard"
           data-split="none" data-segment-mode="single" data-segment-icon-only="true"
-          data-selected-values="all" role="group" aria-label="${title}">
+          data-selected-values="docs" role="group" aria-label="${title}">
           <div class="sc-segment-measure" aria-hidden="true">${options}</div>
           <div class="sc-segment-rows" data-segment-rows>${options}</div>
         </div>
