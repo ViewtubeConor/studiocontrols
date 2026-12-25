@@ -526,7 +526,9 @@
 /* Thumbnail NOTES uses the same full-bleed writing surface as
    13 / Top split module · text area body design. */
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   box-sizing:border-box;
   width:100%;
   min-width:0;
