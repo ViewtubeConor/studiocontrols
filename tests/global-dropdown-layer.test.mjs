@@ -21,14 +21,14 @@ test("legacy video menu uses the shared top layer and preserves reachable scroll
 });
 
 test("shared dropdown layer prefers CSS anchors and native popovers without viewport polling", () => {
-  assert.match(layer, /menu\\.showPopover\\(\\)/);
-  assert.match(layer, /menu\\.style\\.top = "anchor\\(bottom\\)"/);
-  assert.match(layer, /menu\\.style\\.position = "fixed"/);
-  assert.match(layer, /supportsAnchors\\(\\)/);
-  assert.match(layer, /menu\\.dataset\\.scAnchorPositioned = "true"/);
+  assert.match(layer, /menu\.showPopover\(\)/);
+  assert.match(layer, /menu\.style\.top = "anchor\(bottom\)"/);
+  assert.match(layer, /menu\.style\.position = "fixed"/);
+  assert.match(layer, /supportsAnchors\(\)/);
+  assert.match(layer, /menu\.dataset\.scAnchorPositioned = "true"/);
   const nativePath = layer.slice(layer.indexOf("function supportsAnchors"), layer.indexOf("function positionFallback"));
   assert.doesNotMatch(nativePath, /getBoundingClientRect|requestAnimationFrame/);
-  assert.doesNotMatch(layer, /scrollTo\\(|scrollIntoView/);
+  assert.doesNotMatch(layer, /scrollTo\(|scrollIntoView/);
 });
 
 test("unsupported CSS anchor positioning still keeps menus in the native top layer", () => {
