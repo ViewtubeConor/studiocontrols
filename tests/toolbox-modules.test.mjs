@@ -42,9 +42,9 @@ test("global tier offsets cascade down through level one, two and three", async 
   assert.match(script, /data-size-tier-offset="-1"/);
   assert.match(script, /tierOffset\s*=\s*-2/);
   assert.match(script, /data-size-tier-offset="\$\{tierOffset - 1\}"/);
-  assert.match(script, /sub\\.dataset\\.sizeTierOffset = "-1"/);\n  assert.match(script, /tierOffset:-2/);
+  assert.match(script, /sub\.dataset\.sizeTierOffset = "-1"/);
+  assert.match(script, /tierOffset:-2/);
 });
-
 test("all Toolbox header geometry uses the exact active Studio tier tokens", async () => {
   const css = await read("../toolbox-modules.css");
   for (const token of ["--sc-height","--sc-stroke","--sc-radius","--sc-font-size","--sc-text-stroke","--sc-icon-size","--sc-icon-stroke"]) {
