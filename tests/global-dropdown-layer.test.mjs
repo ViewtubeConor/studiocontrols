@@ -26,3 +26,24 @@ test("shared dropdown layer uses CSS anchors and native popovers, not scroll-pos
   assert.match(layer, /menu\.style\.position = "fixed"/);
   assert.doesNotMatch(layer, /getBoundingClientRect|requestAnimationFrame|scrollTo\(|scrollIntoView/);
 });
+
+test("unsupported CSS anchor positioning still keeps menus in the native top layer", () => {
+  assert.doesNotMatch(layer, /menu\.removeAttribute\(["']popover["']\)/);
+  assert.match(layer, /menu\.setAttribute\(["']popover["'],\s*["']manual["']\)/);
+  assert.match(layer, /menu\.showPopover\(\)/);
+  assert.match(layer, /getBoundingClientRect\(\)/);
+  assert.match(layer, /requestAnimationFrame/);
+});
+
+test("fallback menu anchoring tracks trigger scroll without scripted page movement", () => {
+  assert.match(layer, /addEventListener\(["']scroll["']/);
+  assert.match(layer, /addEventListener\(["']resize["']/);
+  assert.match(layer, /trigger\.getBoundingClientRect\(\)/);
+  assert.doesNotMatch(layer, /scrollTo\(|scrollIntoView\(/);
+});
+
+test("native popovers are opened in interaction order so the newest menu occupies the top layer", () => {
+  assert.match(layer, /menu\.showPopover\(\)/);
+  assert.match(layer, /menu\.matches\(["']:popover-open["']\)/);
+  assert.match(layer, /menu\.hidePopover\(\)/);
+});
