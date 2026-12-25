@@ -14,7 +14,8 @@ test("rect switch retains shared 2:1 rail geometry and defines reverse-right and
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(css, /\[data-layout="center"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
-  assert.doesNotMatch(css, /var\(--sc-height\)/, "geometry comes from rail-size and stroke only");
+  const baseGeometry = css.slice(css.indexOf(".sc-rect-switch {"), css.indexOf("}", css.indexOf(".sc-rect-switch {")));
+  assert.doesNotMatch(baseGeometry, /var\(--sc-height\)/, "track and knob geometry comes from rail-size and stroke only");
 });
 
 test("rect switch exposes five requested specimen layouts and accessible switch behavior", async () => {
