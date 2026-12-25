@@ -519,7 +519,7 @@ function render() {
     const variants = compositionNames.has(name)
       ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
+    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}" data-vt-library-component="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
   const sliderInputStage = host.querySelector('[data-primitive="StudioSliderInput"] .sc-stage');
   if (sliderInputStage && globalThis.StudioSliderInput?.create) {
