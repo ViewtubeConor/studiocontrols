@@ -1,0 +1,48 @@
+# Vault HTML references — import and provenance ledger
+
+This folder is the canonical repository location for standalone Vault HTML prototypes, including Vault Grid/compact-grid concepts, Vault List, Vault Asset modules, media variants, tags/notes, scrollbars, toolboxes and dashboards.
+
+## Agent requirement
+
+When an agent redesigns any Vault surface in the Studio Controls style, it must:
+1. Commit the complete standalone HTML to this folder.
+2. Preserve earlier iterations instead of overwriting them.
+3. Add the file to this ledger and `../README.md`.
+4. Include the committed path in its task/PR handoff.
+5. State whether the HTML is exploratory, approved, superseded, or a source donor; do not imply production parity from a prototype alone.
+
+## Imported originals
+
+Thirteen original HTML files are committed in this directory:
+- `ViewTube_VaultAssetModule_Production_Parity_Standalone_2026-09-25.html`
+- `ViewTube_Vault_10_Compact_Grid_Asset_Module_Concepts_2026-09-25.html`
+- `ViewTube_Vault_10_New_Image_Video_Asset_Module_Concepts_2026-09-25.html`
+- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_MATCHED_HEADERS_2026-09-26.html`
+- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_2026-09-26.html`
+- `viewtube_vault_asset_module_10_design_study.html`
+- `viewtube_vault_10_new_asset_modules_main_audit.html`
+- `viewtube_vault_compact_modules_adjusted(1).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(1).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(2).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(3).html`
+- `viewtube_vault_toolbox_functional(1).html`
+- `viewtube_vault_mega_dashboard 1 3.html`
+
+These files were imported from original Library artifacts. Preserve their bytes and original names; treat them as historical donor/reference material until separately audited.
+
+## Remaining recovery targets
+
+The broader inventory in `../README.md` lists additional historical filenames for core modules, tags/notes/scrollbars, and dashboards. Those original bytes were not available in the retrieved source set during this pass. Do not recreate or mark them imported without locating the actual originals.
+
+A separately named Vault List HTML prototype was not located in this pass. Continue searching the original project/library artifact set; once found, import the original file and update both indexes.
+
+## Required metadata in newly authored HTML
+
+Add an HTML comment near the document start with:
+- purpose and component family;
+- original source filename, if imported;
+- source conversation/PR/issue/commit, if known;
+- created/revised date;
+- status: exploratory, approved, superseded, or donor-reference.
+
+Keep the document independently openable, with responsive viewport metadata and self-contained CSS/JS where practical.
