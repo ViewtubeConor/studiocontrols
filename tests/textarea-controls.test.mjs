@@ -17,7 +17,7 @@ test("textarea preserves ViewTube writing-surface sizing and multiline behavior"
   assert.match(app, /rows="4"/);
   assert.match(app, /spellcheck="false"/i);
   assert.match(app, /data-vt-studio-field-kind="textarea"/);
-  assert.match(tokens, /--sc-textarea-min-height:\s*92px/);
+  assert.match(tokens, /--sc-textarea-min-height:\s*calc\(var\(--sc-height\)\*2\.090909\)/);
   assert.match(css, /resize:\s*vertical/);
   assert.match(css, /--sc-textarea-font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/);
   assert.match(css, /--sc-textarea-text-stroke:\s*var\(--sc-textarea-standard-text-stroke,.5px\)/);

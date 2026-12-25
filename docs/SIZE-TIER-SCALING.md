@@ -33,7 +33,9 @@ The page/module row remains full-width. Fixed ratios apply to the actual face, m
 
 ## Composition behavior
 
-Every primitive specimen is a `.sc-tier-scope`. Composite layouts declare `data-size-tier-scope="composition"` and use the same inherited token map. The global picker updates every `[data-size]` node and every declared tier scope. Each size-bearing node receives the full token map itself, so an explicit `data-fixed-size` exception also receives its own correct height, stroke, radius, typography, icon, focus, and split-rail ratios rather than only retaining a label attribute.
+Every primitive specimen is a `.sc-tier-scope`. Composite layouts declare `data-size-tier-scope="composition"` and use the same inherited token map. The global picker updates every declared `[data-size-tier-scope]` from the selected tier and its optional `data-size-tier-offset`. Offsets move by actual steps in the five-tier ladder and clamp at Micro. A size-bearing descendant inherits the tier of its nearest composition scope; a local `data-fixed-size` remains explicit. Each scope receives the complete token map and a composition ratio, so height, stroke, radius, typography, icon, focus, split rails, and ratio-derived spacing move together rather than only changing a label attribute.
+
+Scopes may declare `data-size-tier-base` or responsive `data-size-tier-base-desktop` / `data-size-tier-base-mobile` baselines. Their `--sc-composition-scale` is the active scoped tier height divided by that baseline height. Use it for custom spacing and shadows; use the shared tier tokens for actual control geometry. Nested scopes calculate their offsets from the global selection and then become the nearest token owner for their descendants.
 
 Composition policy labels describe how the composition's base tier is chosen:
 
@@ -42,11 +44,11 @@ Composition policy labels describe how the composition's base tier is chosen:
 
 These labels are descriptive policy metadata; the actual base tier follows the global picker. A genuine outlier is kept local with `data-fixed-size`. The global update preserves that explicit local tier rather than flattening every component to the selected value.
 
-The component grid is registered as a `dominant` composition. The Publish Bar is registered as a `largest` composition. Dynamic compositions must initialize their `data-size` from the current root tier when inserted after initial render.
+The Component Grid and Vault Asset List + Filmstrip are registered as `dominant` compositions; the Vault composition's base is Standard. The Publish Bar is registered as a `largest` composition. The Toolbox recreation uses responsive structural baselines: main Toolbox Titanic desktop / Macro mobile; SubToolbox Macro desktop / Supreme mobile. Its Level 1, 2, and 3 descendants step down through the actual five-tier ladder. Macro and Titanic are structural baselines only, never global picker options. Dynamic compositions must initialize their `data-size` from the current root tier when inserted after initial render.
 
 ## Intermodule preservation
 
-The Supreme outer intermodules and Standard nested subgroup shells remain fixed-size exceptions through their existing `data-fixed-size` values and group-specific CSS. The global updater preserves those values; it must not flatten the shells to the selected tier. Their existing group organization and shell dimensions remain unchanged. The tier work must not rewrite `library-groups.js` or `library-groups.css`; specimen/composition contents follow the selected tier unless explicitly fixed.
+The Supreme outer intermodules and Standard nested subgroup shells remain fixed-size exceptions through their existing `data-fixed-size` values and group-specific CSS. The global updater preserves those values; it must not flatten the shells to the selected tier. Their existing group organization and shell dimensions remain unchanged. Do not alter `library-groups.css` or the intermodule shell geometry. `library-groups.js` may register new specimens in the appropriate existing group; the Toolbox and SubToolbox specimens are registered under Modules. Specimen/composition contents follow the selected tier unless explicitly fixed.
 
 ## Verification requirements
 

@@ -31,7 +31,7 @@ test("StudioTextBox follows ViewTube's read-only multiline display contract", as
   assert.match(rule, /font-size:\s*var\(--sc-textbox-font-size\)/);
   assert.match(rule, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
   assert.match(rule, /box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/);
-  assert.match(css, /--sc-textbox-min-height:\s*92px/);
+  assert.match(css, /--sc-textbox-min-height:\s*calc\(var\(--sc-height\)\*2\.090909\)/);
 });
 
 test("StudioTextBox keeps its own black display glyphs and is not editable focus UI", async () => {
