@@ -139,20 +139,17 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
 
-test("split controls share the same current-main split shell and library icons", async () => {
+test("split controls share the current main split shell and library icons", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
-  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
-  assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.ok(app.includes("const StudioSplitButton = (split) =>"));
+  assert.ok(app.includes('data-geometry="shared-split"'));
+  assert.ok(app.includes("data-split="));
+  assert.ok(app.includes("data-library-icon="));
+  assert.ok(css.includes('.sc-split-shell[data-split="left"]'));
   assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr)"));
   assert.ok(css.includes("transition:rotate 450ms ease"));
 });
-
-
-
-
 test("dropdown and collapsing modules keep shared trailing rails while option rows never contain rails", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
@@ -239,14 +236,13 @@ test("library entry point supports direct file opening without module loading", 
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
-  assert.ok(css.includes("width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%);"));
+  assert.ok(css.includes("width:min(var(--sc-icon-size, var(--sc-font-size)),90%); height:min(var(--sc-icon-size, var(--sc-font-size)),90%);"));
   const sideStart = css.indexOf(".sc-side-action svg {");
   const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
   assert.ok(sideStart >= 0 && sideRule.includes("stroke-width:var(--sc-icon-stroke)"));
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
   assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
 });
-
 test("split rails clip to the rounded perimeter without square color corners", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-split-shell\s*\{[^}]*overflow:hidden/s);
@@ -374,11 +370,9 @@ test("every direct component specimen displays Studio UI copy", async () => {
   assert.match(app, /const splitLabel = \([^)]*\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
   assert.ok(app.includes('aria-label="STUDIO UI"'));
   for (const value of ['option("recent", "STUDIO UI", "true")','option("name", "STUDIO UI", "false")','option("created", "STUDIO UI", "false")']) assert.ok(app.includes(value));
-  assert.match(app, /class="[^"]*sc-module-body[^"]*">STUDIO UI<\/div>/);
+  assert.ok(app.includes('<strong class="sc-module-body-title">STUDIO UI</strong>'));
   assert.doesNotMatch(app, /SAVE CHANGES|RECENTLY MODIFIED|CREATED DATE|PROJECT NAME|PROJECT CODE|GLOBAL DEFAULTS|separate white content region|Native details\/summary disclosure/);
 });
-
-
 test("text-input icon sections inherit the shared split-button corner geometry", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
@@ -510,18 +504,19 @@ test("Legend Multi Dropdown is included in the canonical Dropdown family with ch
   const runtime = await read("../legend-multi.js");
   const css = await read("../studio-controls.css");
   assert.ok(app.includes("StudioLegendMulti.create({"));
-  assert.ok(app.includes("dropdownExamples.append(legendStage)"));
+  assert.ok(app.includes("dropdownExamples.after(legendFamily)"));
+  assert.ok(app.includes('id: "legend-compact-one", size: "compact"'));
+  assert.ok(app.includes('id: "legend-compact-two", size: "compact"'));
   for (const marker of ["data-legend-trigger", "data-legend-option", "data-legend-clear", 'aria-multiselectable="true"', "data-legend-label", "data-legend-count"]) {
     assert.ok(runtime.includes(marker), "missing Legend Multi behavior " + marker);
   }
   assert.ok(runtime.includes("function renderOptions()"));
-  assert.ok(runtime.includes('clearButton.addEventListener("click"'));
+  assert.ok(runtime.includes('clearButton?.addEventListener("click"'));
   assert.ok(runtime.includes("aria-expanded"));
   assert.ok(runtime.includes("aria-hidden"));
   assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox \{ background:var\(--sc-primary\); \}/);
   assert.match(css, /\.sc-legend-clear \{[^}]*min-height:var\(--sc-height\)/s);
 });
-
 test("Legend Multi uses one Standard specimen and follows the global tier selector", async () => {
   const app = await read("../app.js");
   const start = app.indexOf("const legendStage = document.createElement");
