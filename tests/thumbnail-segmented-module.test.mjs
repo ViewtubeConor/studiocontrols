@@ -184,7 +184,7 @@ test("thumbnail INFO metadata uses the Video Catalog split-left spectrum badge t
 test("thumbnail segmented separator is single and NOTES field keeps its right edge inside the panel", () => {
   assert.match(css, /\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{[^}]*border-bottom:0/s);
   assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:560px/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
 
