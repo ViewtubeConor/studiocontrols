@@ -2537,18 +2537,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   letter-spacing:.04em;
   text-transform:uppercase;
 }
-.sc-legend-multi[data-size="compact"] {
-  --sc-height:var(--sc-compact-height);
-  --sc-stroke:var(--sc-compact-stroke);
-  --sc-radius:var(--sc-compact-radius);
-  --sc-font-size:var(--sc-compact-font);
-  --sc-text-stroke:var(--sc-compact-text-stroke);
-  --sc-icon-stroke:var(--sc-compact-icon-stroke);
-  --sc-focus:var(--sc-compact-focus);
-  --sc-icon-size:var(--sc-compact-font);
-  --sc-chevron-size:var(--sc-chevron-compact);
-  --sc-scale-ratio:.636364;
-}
 @media (max-width:700px) {
   .sc-legend-examples { grid-template-columns:minmax(0,1fr); }
 }
