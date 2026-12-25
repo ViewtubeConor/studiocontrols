@@ -30,9 +30,9 @@ test("slider values snap to min-anchored steps and expose accessible range state
   assert.ok(app.includes("--sc-slider-pct"));
 });
 
-test("slider rails reuse the shared counter chevrons with the default black glyph color", () => {
+test("slider rails reuse the shared counter chevrons with the lighter secondary glyph color", () => {
   assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
-  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
+  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));\n  assert.ok(css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
   assert.ok(app.includes('button.className = "sc-side-action"'));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
@@ -65,7 +65,7 @@ test("slider center keeps the Library X2 track thickness and shortens only its l
 });
 
 test("slider progress uses secondary fill on the left and a 50-percent secondary mix on the right", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
