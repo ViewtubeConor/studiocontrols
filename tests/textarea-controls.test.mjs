@@ -58,14 +58,14 @@ test("text areas show no focus outline by default and receive it only in focus m
   assert.match(rule, /outline:\s*0/);
   assert.match(rule, /outline-offset:\s*0/);
   assert.match(rule, /border-radius:\s*var\(--sc-radius\)/);
-  const focusSelector = css.slice(css.indexOf(":root[data-focus-mode] :is("), css.indexOf("):not(.sc-module-head)", css.indexOf(":root[data-focus-mode] :is(")));
-  assert.match(focusSelector, /\.sc-textarea/);
-  assert.match(focusSelector, /outline:\s*var\(--sc-focus-outline\)/);
-  assert.match(focusSelector, /box-shadow:\s*var\(--sc-focus-halo\)/);
+  const focusStart = css.indexOf(":root[data-focus-mode] :is(");
+  const focusEnd = css.indexOf("}", focusStart);
+  const focusRule = css.slice(focusStart, focusEnd);
+  assert.match(focusRule, /\.sc-textarea/);
+  assert.match(focusRule, /outline:\s*var\(--sc-focus-outline\)/);
+  assert.match(focusRule, /box-shadow:\s*var\(--sc-focus-halo\)/);
   assert.match(css, /\.sc-textarea:focus,\.sc-textarea:focus-visible\s*\{\s*outline:0/);
 });
-
-
 test("top split textarea module uses its entire body interior as the editable textarea", async () => {
   const app = await read("../app.js");
   assert.match(app, /const StudioTopSplitTextAreaModule\s*=/);
