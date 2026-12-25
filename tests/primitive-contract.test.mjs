@@ -508,15 +508,14 @@ test("Legend Multi Dropdown is included in dropdown menus with checkbox selectio
 });
 test("Legend Multi Dropdown shows one Standard specimen and two fixed Compact specimens", async () => {
   const app = await read("../app.js");
-  const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
   assert.ok(app.includes('id: "legend-standard", size: "standard"'));
   assert.ok(app.includes('id: "legend-compact-one", size: "compact"'));
   assert.ok(app.includes('id: "legend-compact-two", size: "compact"'));
   assert.ok(app.includes('control.dataset.fixedSize = "compact"'));
   assert.ok(app.includes("sc-legend-examples"));
-  assert.ok(css.includes('.sc-legend-multi[data-size="compact"]'));
-  assert.ok(css.includes("--sc-height:var(--sc-compact-height)"));
-  assert.ok(css.includes("--sc-font-size:var(--sc-compact-font)"));
+  assert.ok(tokens.includes('[data-size="compact"] { --sc-height: var(--sc-compact-height)'));
+  assert.ok(tokens.includes("--sc-font-size: var(--sc-compact-font)"));
 });
 test("Legend Multi uses the source X-checkbox mark and exposes menu visibility to assistive technology", async () => {
   const runtime = await read("../legend-multi.js");
