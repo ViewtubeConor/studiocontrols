@@ -63,6 +63,7 @@
         '[data-primitive-family="word-toggle-controls"]',
         '[data-primitive-family="number-controls"]',
         '[data-primitive-family="sliders"]',
+        '[data-primitive-family="slider-input"]',
         '[data-primitive-family="rect-switch"]',
         '.sc-word-toggle-library'
       ]

@@ -32,6 +32,13 @@ A tier change must update the entire related geometry set, not just width:
 The page/module row remains full-width. Fixed ratios apply to the actual face, mark, rail, or segment—not to the surrounding row. Square controls and split rails remain 1:1; the remaining label/value region flexes. Textareas are a documented family exception outside the one-line height lattice: they keep a 92px minimum writing surface and line-height 0.85, while their type/text stroke follow the dedicated five-tier tokens (Supreme 25px/.68px, Standard 18px/.5px, Compact 14px/.35px, Mini 17.5px/.4px, Micro 10px/.4px). Their inner padding scales from the textarea type size; border, radius, and focus still follow the selected tier.
 
 
+
+### Slider and numeric readout composition
+
+- StudioSliderInput is registered in the Controls intermodule and inherits the active five-tier scope for its reset rail, divided chevrons, slider track, and editable numeric readout.
+- The reset glyph uses the global font-size and icon-stroke tokens. The unfilled slider range mixes 50% secondary into the primary track surface; right-side layouts retain a fully primary center track.
+- Focused numeric readouts inherit their existing weight and line-height so focus styling does not shift the value cell geometry.
+
 ### Additional family geometry
 
 - Word/number value arrows and side actions use the global font-size and icon-stroke tokens; their glyph color is the lighter secondary pair. Disclosure chevrons inherit the same icon stroke and the split-rail face size rather than declaring a separate local size.

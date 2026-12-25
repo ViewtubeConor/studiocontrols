@@ -75,7 +75,11 @@ test("left, right and arrow number values use the same absolute center alignment
 });
 
 
-test("all number-counter chevrons inherit black from the shared arrow-button source", async () => {
+test("number-counter chevrons inherit the lighter secondary color and global icon metrics", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:#000;/s);
+  const start = css.indexOf(".sc-value-arrow,.sc-side-action {");
+  const rule = css.slice(start, css.indexOf("}", start));
+  assert.ok(start >= 0 && rule.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
+  assert.ok(css.includes("width:min(var(--sc-font-size),90%)"));
+  assert.ok(css.includes("stroke-width:var(--sc-icon-stroke)"));
 });

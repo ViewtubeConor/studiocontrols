@@ -38,9 +38,9 @@ test("double-split reset reuses the exact Library X2 RefreshCw icon and spin tre
   assert.ok(app.includes('Math.acos(1 - 2 * progress)'));
   assert.ok(app.includes('setValue(resetValue, true, true)'));
   assert.ok(css.includes('.vt-studio-side-counter__reset-icon {'));
-  assert.ok(css.includes('width:var(--sc-split-icon-size,38px);'));
-  assert.ok(css.includes('height:var(--sc-split-icon-size,38px);'));
-  assert.ok(css.includes('stroke-width:var(--sc-split-icon-stroke,1.9);'));
+  assert.ok(css.includes('width:min(var(--sc-font-size),90%);'));
+  assert.ok(css.includes('height:min(var(--sc-font-size),90%);'));
+  assert.ok(css.includes('stroke-width:var(--sc-icon-stroke);'));
   assert.ok(css.includes('animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);'));
   assert.ok(css.includes('@keyframes sc-slider-reset-spin'));
   assert.ok(css.includes('from { transform:rotate(0deg); }'));

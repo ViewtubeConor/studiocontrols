@@ -8,15 +8,15 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("rect switch retains shared 2:1 rail geometry and defines reverse-right and center layouts", async () => {
   const css = await read("../rect-switch.css");
+  const baseRule = css.match(/\.sc-rect-switch\s*\{([^}]+)\}/)?.[1] ?? "";
   assert.match(css, /--sc-rect-switch-track:\s*calc\(var\(--sc-rail-size\) \* 2 \+ var\(--sc-stroke\)\)/);
   assert.match(css, /--sc-rect-switch-knob:\s*calc\(var\(--sc-rail-size\) - var\(--sc-stroke\) \* 2\)/);
   assert.match(css, /\.sc-split-shell\.sc-rect-switch\s*\{\s*grid-template-columns:\s*var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\)/);
   assert.match(css, /\[data-layout="split-right"\][\s\S]*?border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(css, /\[data-layout="center"\][\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\) var\(--sc-rect-switch-track\) minmax\(0, 1fr\)/);
-  assert.doesNotMatch(css, /var\(--sc-height\)/, "geometry comes from rail-size and stroke only");
+  assert.doesNotMatch(baseRule, /var\(--sc-height\)/, "track geometry comes from rail-size and stroke only");
 });
-
 test("rect switch exposes five requested specimen layouts and accessible switch behavior", async () => {
   const js = await read("../rect-switch.js");
   for (const hook of [
@@ -68,16 +68,14 @@ test("fixed and floating center specimens use canonical StudioFieldLabel tags ov
 });
 
 
-test("center switch aligns endpoint labels toward the rail with a 4px gap and preserves secondary track fill", async () => {
+test("center switch aligns endpoint labels toward the rail with tier-scaled gaps and preserves secondary track fill", async () => {
   const css = await read("../rect-switch.css");
-  assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*padding-right:\s*4px/s);
-  assert.match(css, /endpoint--end\s*\{[^}]*justify-content:\s*flex-start[^}]*padding-left:\s*4px/s);
+  assert.match(css, /endpoint--start\s*\{[^}]*justify-content:\s*flex-end[^}]*padding-right:\s*calc\(var\(--sc-height\)\*\.090909\)/s);
+  assert.match(css, /endpoint--end\s*\{[^}]*justify-content:\s*flex-start[^}]*padding-left:\s*calc\(var\(--sc-height\)\*\.090909\)/s);
   assert.match(css, /data-layout="center"\]\s*>\s*\.sc-rect-switch__track\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="true"\][^}]*endpoint--start[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="false"\][^}]*endpoint--end[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
 });
-
-
 test("rect switch labels and specimen spacing scale with the selected global tier", async () => {
   const css = await read("../rect-switch.css");
   assert.match(css, /padding-inline:\s*calc\(var\(--sc-height\)\*\.227273\)/);
