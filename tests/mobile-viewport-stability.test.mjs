@@ -40,7 +40,10 @@ test("every dropdown family uses the shared native top layer when supported", as
   const html = await read("../index.html");
   assert.match(layer, /showPopover/);
   assert.match(layer, /position-anchor/);
-  assert.doesNotMatch(layer, /getBoundingClientRect|scrollIntoView|scrollTo\s*\(/);
+  const anchorPath = layer.slice(layer.indexOf("if (supportsAnchors())"), layer.indexOf("// Do not remove the Popover attribute"));
+  assert.doesNotMatch(anchorPath, /getBoundingClientRect|requestAnimationFrame/);
+  assert.match(layer, /window\.addEventListener\("scroll", scheduleFallbackPosition, true\)/);
+  assert.doesNotMatch(layer, /scrollIntoView|scrollTo\s*\(/);
   assert.match(legend, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
   assert.match(video, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
   assert.match(spectrum, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
