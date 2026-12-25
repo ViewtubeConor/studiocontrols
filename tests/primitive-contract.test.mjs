@@ -517,19 +517,18 @@ test("Legend Multi Dropdown is included in the canonical Dropdown family with ch
   assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox \{ background:var\(--sc-primary\); \}/);
   assert.match(css, /\.sc-legend-clear \{[^}]*min-height:var\(--sc-height\)/s);
 });
-test("Legend Multi uses one Standard specimen and follows the global tier selector", async () => {
+test("Legend Multi uses one Standard specimen and two fixed Compact specimens", async () => {
   const app = await read("../app.js");
-  const start = app.indexOf("const legendStage = document.createElement");
-  const end = app.indexOf("dropdownExamples.append(legendStage)", start);
-  const stage = app.slice(start, end);
-  assert.ok(start >= 0 && end > start);
-  assert.ok(stage.includes('legendStage.className = "sc-stage"'));
-  assert.ok(stage.includes("StudioLegendMulti.create({"));
-  assert.doesNotMatch(stage, /data-fixed-size|data-size="compact"|legend-compact/);
+  const tokens = await read("../tokens.css");
+  assert.ok(app.includes('id: "legend-standard", size: "standard"'));
+  assert.ok(app.includes('id: "legend-compact-one", size: "compact"'));
+  assert.ok(app.includes('id: "legend-compact-two", size: "compact"'));
+  assert.ok(app.includes('control.dataset.fixedSize = "compact"'));
+  assert.ok(app.includes("dropdownExamples.after(legendFamily)"));
+  assert.ok(tokens.includes('[data-size="compact"] { --sc-height: var(--sc-compact-height)'));
+  assert.ok(tokens.includes("--sc-font-size: var(--sc-compact-font)"));
   assert.ok(app.includes('applyTier(document.querySelector("#size-tier").value)'));
 });
-
-
 test("Legend Multi uses the source X-checkbox mark and exposes menu visibility to assistive technology", async () => {
   const runtime = await read("../legend-multi.js");
   const css = await read("../studio-controls.css");
