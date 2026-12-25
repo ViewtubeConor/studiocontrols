@@ -15,7 +15,7 @@
 .sc-module-body-content > .sc-module-body-title,
 .sc-inner-section-content > .sc-module-body-title {
   display:block;
-  margin:0 0 5px;
+  margin:0 0 calc(var(--sc-height)*.113636);
   color:#000;
   font-family:var(--sc-font);
   font-size:max(9px,calc(var(--sc-font-size)*.342105));
