@@ -14,4 +14,6 @@ test("word and number arrow glyphs inherit the lighter secondary default", async
   const css = await readFile(new URL("../studio-controls.css", import.meta.url), "utf8");
   assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:color-mix\(in srgb,#fff 50%,var\(--sc-secondary\)\)/s);
   assert.doesNotMatch(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:#000/s);
+  assert.match(css, /\.sc-value-arrow svg\s*\{[^}]*width:min\(var\(--sc-font-size\),90%\)[^}]*height:min\(var\(--sc-font-size\),90%\)[^}]*stroke-width:var\(--sc-icon-stroke\)/s);
+  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:min\(var\(--sc-font-size\),90%\)[^}]*height:min\(var\(--sc-font-size\),90%\)[^}]*stroke-width:var\(--sc-icon-stroke\)/s);
 });
