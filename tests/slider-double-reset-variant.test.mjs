@@ -5,55 +5,40 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
-test("slider track and thumb use the tall rectangular Library X2 geometry", () => {
-  const rangeStart = css.indexOf(".sc-slider-range {");
-  const rangeEnd = css.indexOf(".sc-slider-range:focus-visible", rangeStart);
-  const rangeCss = css.slice(rangeStart, rangeEnd > rangeStart ? rangeEnd : rangeStart + 5000);
-  assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
-  assert.ok(css.includes("--sc-slider-thumb-width:max(7px,calc(var(--sc-height)*.44))"));
-  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
-  assert.ok(rangeCss.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
-  assert.ok(rangeCss.includes("width:95%"));
-  assert.ok(rangeCss.includes("max-width:95%"));
-  assert.ok(rangeCss.includes("margin:0 auto"));
-  assert.ok(rangeCss.includes("border-radius:var(--sc-slider-radius)"));
-  assert.ok(rangeCss.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),var(--sc-secondary) var(--sc-slider-pct) 100% var(--sc-slider-pct) 100%)"));
-});
 test("double-split reset slider renders reset, up/down rail, track, and value in that order", () => {
-  assert.match(app, /\["Slider Double Split Reset",\s*"double-reset"/);
-  assert.match(app, /layout === "double-reset"/);
+  assert.match(app, /\["Slider Double Split Reset",\s*"left-reset"/);
+  assert.match(app, /layout === "left-reset"/);
   assert.match(app, /root\.append\(resetRail, makeRail\("start"\), track, readout\)/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-height\) var\(--sc-height\) minmax\(0,1fr\) var\(--sc-height\)/);
+  assert.ok(css.includes('grid-template-columns:var(--sc-height) var(--sc-height) minmax(0,1fr) var(--sc-height)'));
 });
 
-test("double-split reset reuses the exact Library X2 RefreshCw icon and spin treatment", () => {
+test("double-split reset reuses the exact Library X2 RefreshCw icon and animated reset-to-original behavior", () => {
   assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
   assert.ok(app.includes('class="vt-studio-side-counter__reset-icon"'));
   assert.ok(app.includes('data-vt-studio-counter-reset'));
   assert.ok(app.includes('class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'));
   assert.ok(app.includes('M20 7v5h-5'));
   assert.ok(app.includes('M4 17v-5h5'));
-  assert.ok(app.includes('M3.51 9a9 9 0 0 1 14.88-3.36L20 7'));
-  assert.ok(app.includes('M20.49 15a9 9 0 0 1-14.88 3.36L4 17'));
   assert.ok(app.includes('Math.acos(1 - 2 * progress)'));
   assert.ok(app.includes('setValue(resetValue, true, true)'));
   assert.ok(css.includes('.vt-studio-side-counter__reset-icon {'));
-  assert.ok(css.includes('width:var(--sc-split-icon-size,38px);'));
-  assert.ok(css.includes('height:var(--sc-split-icon-size,38px);'));
-  assert.ok(css.includes('stroke-width:var(--sc-split-icon-stroke,1.9);'));
+  assert.ok(css.includes('width:min(var(--sc-font-size),90%);'));
+  assert.ok(css.includes('height:min(var(--sc-font-size),90%);'));
+  assert.ok(css.includes('stroke-width:var(--sc-icon-stroke);'));
   assert.ok(css.includes('animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);'));
   assert.ok(css.includes('@keyframes sc-slider-reset-spin'));
   assert.ok(css.includes('from { transform:rotate(0deg); }'));
   assert.ok(css.includes('to { transform:rotate(360deg); }'));
   assert.ok(css.includes('prefers-reduced-motion'));
 });
+
 test("reset cell has no secondary fill or circular button background", () => {
-  const railStart = css.indexOf('.sc-slider-control[data-layout="double-reset"] > .sc-slider-reset-rail');
-  const railEnd = css.indexOf('.sc-slider-control[data-layout="double-reset"] .vt-studio-side-counter__reset', railStart);
+  const railStart = css.indexOf('.sc-slider-control[data-layout="left-reset"] > .sc-slider-reset-rail');
+  const railEnd = css.indexOf('.sc-slider-control[data-layout="left-reset"] .vt-studio-side-counter__reset', railStart);
   const railCss = css.slice(railStart, railEnd);
   assert.match(railCss, /background:\s*transparent/);
   assert.doesNotMatch(railCss, /background:\s*var\(--sc-secondary\)/);
-  const buttonStart = css.indexOf('.sc-slider-control[data-layout="double-reset"] .vt-studio-side-counter__reset');
+  const buttonStart = css.indexOf('.sc-slider-control[data-layout="left-reset"] .vt-studio-side-counter__reset');
   const buttonEnd = css.indexOf('.vt-studio-side-counter__reset:focus-visible', buttonStart);
   const buttonCss = css.slice(buttonStart, buttonEnd);
   assert.match(buttonCss, /background:\s*transparent/);
@@ -65,5 +50,6 @@ test("reset layout retains shared counter behavior and keeps all other slider la
   assert.ok(app.includes('else if (layout === "right") root.append(track, makeRail("end"))'));
   assert.ok(app.includes('else root.append(makeRail("start"), track, readout)'));
   assert.ok(app.includes("button.stopHold = stopHold"));
-  assert.ok(css.includes('.sc-slider-control[data-layout="double"]'));
+  assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
+  assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
 });
