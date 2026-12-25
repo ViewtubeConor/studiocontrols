@@ -8,7 +8,8 @@ test("StudioSquareIconButton is registered as a standalone direct primitive", as
   const app = await read("../app.js");
   assert.match(app, /const StudioSquareIconButtons = \(\) =>/);
   assert.match(app, /\["StudioSquareIconButton", "Square icon buttons"/);
-  assert.match(app, /name === "StudioSquareIconButton"/);
+  assert.match(app, /compositionNames\.has\(name\)/);
+  assert.match(app, /"StudioSquareIconButton"/);
   assert.match(app, /data-vt-library-component="StudioSquareIconButton"/);
 });
 
