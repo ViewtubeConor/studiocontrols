@@ -264,7 +264,7 @@ test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and c
   const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detail);
   assert.match(detail[1], /box-sizing:border-box/);
-  assert.match(detail[1], /padding:8px/);
+  assert.match(detail[1], /padding:calc\\(var\\(--sc-height\\)\\*\\.181818\\)/);
   const detailRule = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   const panelRule = [...css.matchAll(/\.sc-thumbnail-module-panel\s*\{([^}]+)\}/g)].at(-1);
   const infoRule = [...css.matchAll(/\.sc-thumbnail-asset-info\s*\{([^}]+)\}/g)].at(-1);
