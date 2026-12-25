@@ -17,6 +17,12 @@ test("StudioSliderInput composes the canonical reset, divided-chevron slider and
   assert.ok(css.includes(".sc-slider-input__field"));
   assert.ok(html.includes('<link rel="stylesheet" href="./studio-slider-input.css">'));
   assert.ok(html.includes('<script defer src="./slider-input-controls.js"></script>'));
+  assert.ok(html.indexOf('<script defer src="./slider-controls.js"></script>') < html.indexOf('<script defer src="./slider-input-controls.js"></script>'));
+  assert.ok(html.indexOf('<script defer src="./slider-input-controls.js"></script>') < html.indexOf('<script defer src="./app.js"></script>'));
+  const app = await read("../app.js");
+  assert.ok(app.includes('["StudioSliderInput", "Slider input"'));
+  assert.ok(app.includes("globalThis.StudioSliderInput?.create"));
+  assert.ok(app.includes('sliderInput.dataset.primitiveFamily = "slider-input"'));
 });
 
 test("StudioSliderInput exposes bounded min-anchored numeric snapping and decimal input", async () => {
