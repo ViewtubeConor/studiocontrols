@@ -25,7 +25,7 @@ test("number controls own numeric counters, sliders, and the combined slider-num
 test("Publisher Bar is primarily a Dropdown specimen and is not mounted twice as a Composition", async () => {
   const groups = await read("../library-groups.js");
   const dropdowns = groups.match(/id: "dropdowns",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
-  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\]/)?.[1] || "";
+  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\n      \]/)?.[1] || "";
   assert.match(dropdowns, /publish-bar/);
   assert.doesNotMatch(compositions, /publish-bar/);
   assert.match(groups, /sc-specimen-publish-bar/);
