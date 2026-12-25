@@ -516,8 +516,8 @@ function render() {
     legendFamily.innerHTML = '<div class="sc-legend-examples"></div>';
     const examples = legendFamily.querySelector(".sc-legend-examples");
     const specs = [
-      { id: "legend-standard", size: "standard", selectedValues: ["planning"] },
-      { id: "legend-compact-one", size: "compact", selectedValues: ["planning", "research"] },
+      { id: "legend-standard", size: "standard", selectedValues: ["a"] },
+      { id: "legend-compact-one", size: "compact", selectedValues: ["a", "b"] },
       { id: "legend-compact-two", size: "compact", selectedValues: [] },
     ];
     specs.forEach((spec) => {
