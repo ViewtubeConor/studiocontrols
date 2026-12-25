@@ -17,7 +17,7 @@ test("global tier application updates every responsive size surface but preserve
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
   assert.match(app, /querySelectorAll\("\[data-size\], \[data-size-tier-scope\]"\)/);
   assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*selected/);
-  assert.match(app, /data-size-tier-scope/);
+  assert.match(app, /data-size-tier-scope/);\n  assert.match(app, /function responsiveCompositionBase\\(scope\\)/);\n  assert.match(app, /scope\\.dataset\\.sizeTierOffset/);\n  assert.match(app, /--sc-composition-scale/);\n  assert.match(app, /node\\.closest\\("\\[data-size-tier-scope\\]"\\)/);
 });
 
 test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
