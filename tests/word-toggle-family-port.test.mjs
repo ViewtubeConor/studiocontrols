@@ -59,7 +59,7 @@ test("vertical handle measures exact word blocks and preserves the source color-
 
 test("typography and color inherit shared tokens while source geometry remains explicit", async () => {
   const css = await read("../word-toggle-controls.css");
-  for (const token of ["--sc-font","--sc-weight","--sc-case","--sc-line","--sc-tracking","--sc-primary","--sc-secondary","--sc-focus"]) {
+  for (const token of ["--sc-font","--sc-weight","--sc-case","--sc-line","--sc-tracking","--sc-primary","--sc-secondary","--sc-focus-outline"]) {
     assert.ok(css.includes(token), "missing global token " + token);
   }
   assert.match(css, /-webkit-text-stroke/);
