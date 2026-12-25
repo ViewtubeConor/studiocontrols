@@ -9,7 +9,7 @@ test("module body typography scales from the global tier and is shared by non-pa
   const app = await read("../app.js");
   assert.ok(html.includes('href="./module-body-typography.css"'));
   assert.match(shared, /font-size:max\(9px,calc\(var\(--sc-font-size\)\*\.342105\)\)/);
-  assert.match(shared, /font-size:max\(10px,calc\(var\(--sc-font-size\)\*\.394737\)\)/);
+  assert.match(shared, /font-size:max\(10px,calc\(var\(--sc-font-size\)\*\.394737\)\)/);\n  assert.ok(shared.includes("margin:0 0 calc(var(--sc-height)*.113636)"));
   assert.match(shared, /--sc-icon-size/);
   assert.match(shared, /stroke-width:var\(--sc-icon-stroke\)/);
   assert.match(app, /class="sc-module-body-title"/);
