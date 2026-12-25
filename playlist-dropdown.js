@@ -150,10 +150,12 @@
       const title = normalise(nameInput.value);
       if (!title) {
         setStatus("ENTER A PLAYLIST NAME");
+        nameInput.focus({ preventScroll: true });
         return;
       }
       if (root.getItems().some((item) => item.label.toLocaleLowerCase() === title.toLocaleLowerCase())) {
         setStatus("A PLAYLIST WITH THAT NAME ALREADY EXISTS");
+        nameInput.focus({ preventScroll: true });
         return;
       }
       creating = true;
