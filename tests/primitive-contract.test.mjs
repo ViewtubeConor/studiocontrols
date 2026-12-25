@@ -597,3 +597,11 @@ test("Legend Multi count badge is square and scales to the global text height", 
   assert.match(badge, /aspect-ratio:1/);
   assert.match(badge, /font-size:calc\(var\(--sc-legend-count-box\)\*\.62\)/);
 });
+
+
+test("floating and fixed input labels paint above split rails without moving the rails", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-input-face\s*\{[^}]*z-index:\s*3/s);
+  assert.match(css, /\.sc-split-control\s*>\s*\.sc-rail\s*\{[^}]*z-index:\s*2/s);
+  assert.match(css, /\.sc-input-shell\.sc-split-control\s+\.vt-studio-floating-field-label\s*,\s*\.sc-input-shell\.sc-split-control\s+\.vt-studio-fixed-field-label\s*\{[^}]*z-index:\s*5/s);
+});
