@@ -49,6 +49,6 @@ test("arrow and up/down rail dividers retain the global tier stroke", () => {
 test("up/down action icons have one authoritative sizing rule with no later override", () => {
   assert.equal(css.split(".sc-side-action svg {").length - 1, 1, "side-action SVG sizing must have one owner");
   const iconRule = declaration(css, ".sc-side-action svg", "width");
-  assert.equal(iconRule, "calc(var(--sc-height)*.41)");
-  assert.equal(declaration(css, ".sc-side-action svg", "height"), "calc(var(--sc-height)*.41)");
+  assert.equal(iconRule, "min(var(--sc-font-size),90%)");
+  assert.equal(declaration(css, ".sc-side-action svg", "height"), "min(var(--sc-font-size),90%)");
 });
