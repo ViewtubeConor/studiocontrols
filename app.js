@@ -180,7 +180,7 @@ const StudioMultiSectionModule = (id) => {
 
 const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
   <button class="sc-control sc-button sc-square-icon-button" type="button"
-    data-vt-studio-control="true" data-vt-library-component="StudioSquareIconButton"
+    data-vt-studio-control="true" data-vt-studio-control-family="icon-button" data-vt-library-component="StudioSquareIconButton"
     data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
     data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
@@ -197,7 +197,7 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
   </button>`;
 const StudioSquareIconButtons = () => {
   const skins = [{variant:"v1",icon:"search"},{variant:"v2",icon:"list-filter"},{variant:"v3",icon:"layers"},{variant:"v4",icon:"settings"}];
-  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects">
+  return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects"><div class="sc-square-icon-family-title">STUDIO UI</div>
     <div class="sc-square-icon-row" aria-label="Visual variants">
       ${skins.map((skin)=>StudioSquareIconButton({icon:skin.icon,label:skin.icon.toUpperCase()+" "+skin.variant.toUpperCase(),variant:skin.variant,effect:skin.variant==="v3"?"toggle":"standard",preset:skin.icon})).join("")}
     </div>
@@ -377,7 +377,8 @@ const StudioVideoCatalogDropdown = (id) => [
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
-  ["StudioSquareIconButton", "Square icon buttons", () => StudioSquareIconButtons(), "SQUARE · ICON ONLY · COLOR-PAIR SELECT / UNSELECT"],
+  ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
+  ["StudioSquareIconButtonEffects", "Square Icon Button Effects", () => StudioSquareIconButtons(), "V1–V4 · HEART · BELL · REFRESH · LIKE · DOWNLOAD"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
   ["StudioTextBox", "Text box", () => StudioTextBox(), "READ-ONLY DISPLAY · MULTILINE CONTENT · NON-EDITABLE"],
@@ -507,7 +508,7 @@ function render() {
     const compositionNames = new Set([
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
-      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton",
+      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const splitCompositionNames = new Set([
