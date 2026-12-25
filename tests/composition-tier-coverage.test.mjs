@@ -26,13 +26,12 @@ test("Publisher remains tier-aware while retaining the three-day quick-date row"
 test("all five tier tokens are inherited by nested scopes and preserve split-rail geometry", async () => {
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    assert.match(tokens, new RegExp(':root\[data-size="' + tier + '"\]'));
-    assert.match(tokens, new RegExp(':is\(\.sc-tier-scope,\.sc-scope\)\[data-size="' + tier + '"\]'));
+    assert.ok(tokens.includes(':root[data-size="' + tier + '"]'));
+    assert.ok(tokens.includes(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
   }
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
   assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
 });
-
 test("the original intermodule shells remain fixed and outside the tier-scaling rewrite", async () => {
   const groups = await read("../library-groups.js");
   const css = await read("../library-groups.css");
