@@ -22,8 +22,8 @@
   root.dataset.vtStudioComposition = "true";
   root.dataset.size = document.querySelector("#size-tier")?.value || "standard";
   root.dataset.sizeTierScope = "composition";
-  root.dataset.sizeTierPolicy = "largest";
-  root.dataset.sizeTierBase = "supreme";
+  root.dataset.sizeTierPolicy = "dominant";
+  root.dataset.sizeTierBase = "standard";
   root.innerHTML = [
     '<div class="sc-section-head"><h2>VAULT ASSET LIST + FILMSTRIP</h2><p>SHARED SELECTION · EDITABLE TITLES · PINNED ASSETS · SPECTRUM TAGS</p></div>',
     '<div class="vault-assets__toolbar">',
