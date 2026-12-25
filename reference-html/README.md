@@ -8,7 +8,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 
 ## Folder map
 
-- `vault/` — Vault grid/list, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
+- `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -22,9 +22,31 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 
 ## Vault source inventory
 
-The following historical Vault HTML filenames were identified in the user's existing standalone-prototype inventory and Library. They are recorded here so agents can reconcile/import the original bytes rather than recreate them from memory. **An inventory entry is not evidence that the HTML source has already been committed to this repository.** The first import pass must preserve exact originals and verify each source before marking it present.
+### Imported original HTML files
 
-### Core asset-module/layout evolution (10)
+The following 13 original HTML files have been copied into `reference-html/vault/` and committed on the current PR branch:
+
+- `ViewTube_VaultAssetModule_Production_Parity_Standalone_2026-09-25.html`
+- `ViewTube_Vault_10_Compact_Grid_Asset_Module_Concepts_2026-09-25.html`
+- `ViewTube_Vault_10_New_Image_Video_Asset_Module_Concepts_2026-09-25.html`
+- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_MATCHED_HEADERS_2026-09-26.html`
+- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_2026-09-26.html`
+- `viewtube_vault_asset_module_10_design_study.html`
+- `viewtube_vault_10_new_asset_modules_main_audit.html`
+- `viewtube_vault_compact_modules_adjusted(1).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(1).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(2).html`
+- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(3).html`
+- `viewtube_vault_toolbox_functional(1).html`
+- `viewtube_vault_mega_dashboard 1 3.html`
+
+These are source-preserved historical prototypes. Their inclusion does not imply that every design is current or approved.
+
+### Additional historical filenames identified but not yet imported
+
+The following names came from the historical standalone-prototype inventory. Their original HTML bytes were not present in the retrieved source set during this pass; keep them as recovery targets and do not recreate them from filenames alone.
+
+**Core asset-module/layout evolution**
 - `viewtube-vault-modules.html`
 - `viewtube-vault-modules-updated.html`
 - `viewtube-vault-modules-mobile-fixed.html`
@@ -36,7 +58,7 @@ The following historical Vault HTML filenames were identified in the user's exis
 - `viewtube_exact_media_adaptive_portrait_header.html`
 - `viewtube_vault_30_color_module_variations.html`
 
-### Tags, notes, media rows and scrollbar iterations (10)
+**Tags, notes, media rows and scrollbar iterations**
 - `viewtube_vault_refined_tag_controls.html`
 - `viewtube_vault_shared_alphabetical_tags.html`
 - `viewtube_vault_tag_controls_corrected.html`
@@ -48,34 +70,13 @@ The following historical Vault HTML filenames were identified in the user's exis
 - `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus.html`
 - `viewtube_vault_with_audio_document_modules.html`
 
-### Vault toolboxes and dashboards (5)
+**Vault toolboxes and dashboards**
 - `viewtube_vault_toolbox.html`
 - `viewtube_vault_toolbox_functional.html`
 - `viewtube_vault_toolbox_WORKING.html`
 - `viewtube_vault_mega_dashboard (1).html`
 - `viewtube_studio_vault_FIXED_with_designs.html`
 
-### Additional known standalone Vault references
-- `ViewTube_VaultAssetModule_Production_Parity_Standalone_2026-09-25.html`
-- `ViewTube_Vault_10_Compact_Grid_Asset_Module_Concepts_2026-09-25.html`
-- `ViewTube_Vault_10_New_Image_Video_Asset_Module_Concepts_2026-09-25.html`
-- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_2026-09-26.html`
-- `ViewTube_Vault_Asset_Module_Size_System_S1_S2_S3_MATCHED_HEADERS_2026-09-26.html`
-- `viewtube_vault_asset_module_10_design_study.html`
-- `viewtube_vault_10_new_asset_modules_main_audit.html`
-- `viewtube_vault_compact_modules_adjusted(1).html`
-- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(1).html`
-- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(2).html`
-- `viewtube_vault_fixed_notes_scrollbars_inline_tag_plus(3).html`
-- `viewtube_vault_toolbox_functional(1).html`
-- `viewtube_vault_mega_dashboard 1 3.html`
+## Vault Grid / Vault List coverage
 
-### Vault Grid / Vault List coverage
-
-The existing inventory explicitly identifies compact grid asset-module concepts and numerous asset-module variants. A separately named Vault List HTML source was not identified in the retrieved inventory. Agents must search the available original project/library artifacts for the actual Vault Grid and Vault List prototypes, preserve their original filenames, and add them here; do not infer or invent filenames or create empty placeholder HTML files.
-
-## Import status
-
-- Historical filenames above: **identified; original-byte import into this repository remains to be verified**.
-- New agent-authored HTML: required to be committed here at the time it is created.
-- Domain-specific status and source links: maintain in `vault/README.md`.
+The compact-grid concept studies are now imported above. A separately named Vault List HTML source was not located in the retrieved Library files during this pass. Agents must search the original project/library artifacts for the actual Vault List prototype and any additional Vault Grid pages, preserve their original filenames, and add them here. Do not invent filenames or create empty placeholder HTML files.
