@@ -309,6 +309,7 @@
     root.close = closeMenu;
     root.destroy = () => {
       document.removeEventListener("pointerdown", onDocumentPointerDown);
+      globalThis.StudioDropdownLayer?.detach(menu);
       root.replaceChildren();
     };
 
