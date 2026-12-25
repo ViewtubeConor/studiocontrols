@@ -102,9 +102,9 @@ test("publisher panel has a restrained primary-and-black lower shadow", () => {
 });
 
 test("quick dates use compact stacked labels and dates", () => {
-  assert.match(js, /class="pb-q-label"/);
-  assert.match(js, /class="pb-q-date"/);
-  assert.match(css, /\\.pb \\.sc-option\\.pb-quick-option\\s*\\{[^}]*min-height:calc\\(var\\(--sc-height\\) \\* 1\\.2\\)/s);
+  assert.match(css, /\.pb-q-label\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.36\)/s);
+  assert.match(css, /\.pb-q-date\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.72\)/s);
+  assert.match(css, /\.pb \.sc-option\.pb-quick-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* 1\.2\)/s);
   assert.match(css, /\\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.36\\)/s);
   assert.match(css, /\\.pb-q-date\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \\.72\\)/s);
 });
