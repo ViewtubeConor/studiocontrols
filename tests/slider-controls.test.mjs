@@ -56,8 +56,9 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
 
 test("slider center keeps the Library X2 track thickness and shortens only its length", () => {
   assert.ok(css.includes("--sc-slider-track-height:max(6px,calc(var(--sc-height)*.428571))"));
-  assert.ok(css.includes("width:95%"));
-  assert.ok(css.includes("max-width:95%"));
+  assert.ok(css.includes("--sc-slider-track-width:70%"));
+  assert.ok(css.includes("width:var(--sc-slider-track-width)"));
+  assert.ok(css.includes("max-width:var(--sc-slider-track-width)"));
   assert.ok(css.includes("margin:0 auto"));
   assert.ok(css.includes("padding:0"));
   assert.ok(css.includes("height:var(--sc-slider-track-height)"));
@@ -65,7 +66,7 @@ test("slider center keeps the Library X2 track thickness and shortens only its l
 });
 
 test("slider progress uses secondary fill on the left and a 50-percent secondary mix on the right", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
@@ -76,7 +77,8 @@ test("slider thumb follows the tall rectangular Library X2 dimensions and white 
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("background:#fff"));
   assert.ok(css.includes("border-radius:calc(var(--sc-slider-radius)*.5)"));
-  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.78))"));
+  assert.ok(css.includes("--sc-slider-thumb-width:max(7px,calc(var(--sc-rail-size)*.333333 + 2px))"));
+  assert.ok(css.includes("--sc-slider-thumb-height:max(12px,calc(var(--sc-height)*.666667 + 4px))"));
   assert.ok(!css.includes("transform:translateY(calc(var(--sc-stroke)*-1))"));
   assert.ok(css.includes("margin-top:calc((var(--sc-slider-track-height) - var(--sc-slider-thumb-height))/2)"));
 });
@@ -85,13 +87,13 @@ test("slider center field stays fully primary while the unfilled range uses a 50
   const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
   assert.ok(trackRule.includes("background:var(--sc-primary)"));
   assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
-  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%"));
+  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%"));
 });
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:1000"));
-  assert.ok(css.includes("line-height:.8"));
+  assert.ok(css.includes("font-weight:var(--sc-font-weight)"));
+  assert.ok(css.includes("line-height:inherit"));
   assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
   assert.ok(css.includes("color:var(--sc-number-active-color)"));
@@ -121,6 +123,8 @@ test("slider remains keyboard-accessible, disabled-safe and reduced-motion aware
 test("slider script is loaded after the base application script", () => {
   assert.ok(html.indexOf("./app.js") < html.indexOf("./slider-controls.js"));
   assert.ok(html.includes('<script defer src="./slider-controls.js"></script>'));
+  assert.ok(html.indexOf("./slider-controls.js") < html.indexOf("./slider-input-controls.js"));
+  assert.ok(html.includes('<script defer src="./slider-input-controls.js"></script>'));
 });
 
 test("slider module parses as valid JavaScript", () => {
