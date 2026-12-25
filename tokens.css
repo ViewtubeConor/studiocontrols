@@ -69,8 +69,6 @@
 :is(.sc-tier-scope,.sc-scope)[data-size="micro"] { --sc-height: var(--sc-micro-height); --sc-stroke: var(--sc-micro-stroke); --sc-radius: var(--sc-micro-radius); --sc-font-size: var(--sc-micro-font); --sc-text-stroke: var(--sc-micro-text-stroke); --sc-icon-stroke: var(--sc-micro-icon-stroke); --sc-focus: var(--sc-micro-focus); --sc-chevron-size: var(--sc-chevron-micro); --sc-chevron-stroke:.714286px; --sc-icon-size: var(--sc-micro-font); --sc-scale-ratio: .272727; }
 
 :root, :is(.sc-tier-scope,.sc-scope) {
-  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
-  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
   --sc-composition-space: calc(4px * var(--sc-composition-scale, 1));
   --sc-gap: var(--sc-composition-space);
   --sc-dropdown-menu-gap: calc(var(--sc-height) * .181818 * var(--sc-composition-scale, 1));
