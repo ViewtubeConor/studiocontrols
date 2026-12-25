@@ -73,6 +73,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 .sc-collapsing[open] { grid-template-rows:var(--sc-rail-size) 1fr; }
 .sc-collapsing > .sc-module-body {
+  display:block;
   grid-row:2;
   min-height:0;
   overflow:hidden;
@@ -2527,5 +2528,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 
 /* Prevent iOS focus zoom while keeping desktop tier typography unchanged. */
 @media(max-width:700px) {
-  .sc-input,.sc-textarea { font-size:16px; }
+  .sc-input,.sc-textarea,.sc-tier select { font-size:16px; }
 }
+
+
+/* Inner sections use the full module tier height; collapsing outer modules use the rail face. */
+.sc-inner-section { grid-template-rows:var(--sc-height) 0fr; }
+.sc-inner-section[open] { grid-template-rows:var(--sc-height) 1fr; }
