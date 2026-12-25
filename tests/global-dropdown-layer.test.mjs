@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 const layer = readFileSync(new URL("../dropdown-layer.js", import.meta.url), "utf8");
+const legend = readFileSync(new URL("../legend-multi.js", import.meta.url), "utf8");
 
 test("direct StudioDropdown uses the shared native top-layer helper on open and close", () => {
   assert.match(app, /StudioDropdownLayer\?\.attach\(trigger, menu\)/);
@@ -50,4 +51,32 @@ test("native popovers are opened in interaction order so the newest menu occupie
   assert.match(layer, /menu\.showPopover\(\)/);
   assert.match(layer, /menu\.matches\(["']:popover-open["']\)/);
   assert.match(layer, /menu\.hidePopover\(\)/);
+});
+
+test("browsers without Popover support retain trigger-relative CSS positioning", () => {
+  const legacyBranch = layer.slice(layer.indexOf('if (typeof menu.showPopover !== "function")'), layer.indexOf('menu.setAttribute("popover"'));
+  assert.doesNotMatch(legacyBranch, /position\s*=\s*"fixed"/);
+  assert.match(legacyBranch, /scLayerLegacyFallback/);
+});
+
+test("fallback uses trigger width for width-100 menus and preserves explicit wide panels", () => {
+  assert.match(layer, /data-sc-layer-width=["']trigger["']/);
+  assert.match(layer, /data-sc-layer-width=["']content["']/);
+  assert.match(layer, /anchor\.width/);
+  assert.match(layer, /menuRect\.width/);
+});
+
+test("fallback registry contains only open menus and releases detached menu references", () => {
+  assert.match(layer, /const fallbackAnchors = new Set\(\)/);
+  assert.match(layer, /fallbackAnchors\.add\(menu\)/);
+  assert.match(layer, /fallbackAnchors\.delete\(menu\)/);
+  assert.match(layer, /function detach\(menu\)/);
+  assert.match(layer, /StudioDropdownLayer = Object\.freeze\(\{ attach, open, close, detach \}\)/);
+  assert.match(legend, /StudioDropdownLayer\?\.detach\(menu\)/);
+});
+
+test("short viewports constrain fallback menu height before placement", () => {
+  assert.match(layer, /maxHeight = Math\.max\(0, viewportHeight - 16\)/);
+  assert.match(layer, /menu\.style\.maxHeight = maxHeight \+ "px"/);
+  assert.match(layer, /overflowY = "auto"/);
 });
