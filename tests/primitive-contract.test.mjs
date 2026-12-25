@@ -364,7 +364,7 @@ test("every direct component specimen displays Studio UI copy", async () => {
   assert.ok(app.includes('option("recent", "STUDIO UI", "true")'));
   assert.ok(app.includes('option("name", "STUDIO UI", "false")'));
   assert.ok(app.includes('option("created", "STUDIO UI", "false")'));
-  assert.ok(app.includes('<div class="sc-module-body">STUDIO UI</div>'));
+  assert.ok(app.includes('<strong class="sc-module-body-title">STUDIO UI</strong>'));
   assert.doesNotMatch(app, /SAVE CHANGES|RECENTLY MODIFIED|CREATED DATE|PROJECT NAME|PROJECT CODE|GLOBAL DEFAULTS|separate white content region|Native details\/summary disclosure/);
 });
 
