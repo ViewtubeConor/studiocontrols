@@ -191,10 +191,6 @@
       }
     }
 
-    // Focus search only after the shared menu runtime has opened the dropdown.
-    trigger.addEventListener("click", () => {
-      if (root.dataset.open === "true") searchInput.focus();
-    });
     root.querySelector("[data-playlist-create-row]").addEventListener("submit", (event) => {
       event.preventDefault();
       void createPlaylist();
