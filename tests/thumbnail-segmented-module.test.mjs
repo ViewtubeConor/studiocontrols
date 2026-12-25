@@ -9,7 +9,8 @@ const coreCss = readFileSync(new URL("../studio-controls.css", import.meta.url),
 test("thumbnail segmented module is registered as a first-class Studio module", () => {
   assert.match(app, /const StudioThumbnailSegmentedModule\s*=\s*\(/);
   assert.match(app, /\["StudioThumbnailSegmentedModule",\s*"Thumbnail \/ segmented module"/);
-  assert.match(app, /data-vt-library-component="StudioThumbnailSegmentedModule"/);
+  assert.ok(app.includes('headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"'));
+  assert.match(app, /data-vt-library-component="\$\{headerVariant === "text-input" \? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"\}"/);
   assert.match(app, /data-vt-studio-thumbnail-segmented-module="true"/);
 });
 
