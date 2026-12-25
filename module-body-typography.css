@@ -55,8 +55,8 @@
 }
 .sc-panel-icon svg {
   display:block;
-  width:min(var(--sc-icon-size, var(--sc-font-size)),90%);
-  height:min(var(--sc-icon-size, var(--sc-font-size)),90%);
+  width:min(var(--sc-font-size),90%);
+  height:min(var(--sc-font-size),90%);
   max-width:100%;
   max-height:100%;
   overflow:visible;
