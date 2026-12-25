@@ -248,6 +248,40 @@
       reelBar.style.width = Math.min(100, (reel.clientWidth / total) * 100) + "%";
       reelBar.style.left = (reel.scrollLeft / total) * 100 + "%";
     }
+
+    // Touch and pen retain native horizontal scrolling + CSS scroll snap.
+    // Only a primary-button mouse pointer uses scripted drag behavior.
+    let dragPointerId = null;
+    let dragStartX = 0;
+    let dragStartScrollLeft = 0;
+    reel.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      dragPointerId = event.pointerId;
+      dragStartX = event.clientX;
+      dragStartScrollLeft = reel.scrollLeft;
+      reel.classList.add("is-dragging");
+      reel.setPointerCapture(event.pointerId);
+    });
+    reel.addEventListener("pointermove", (event) => {
+      if (dragPointerId !== event.pointerId || event.pointerType !== "mouse") return;
+      event.preventDefault();
+      reel.scrollLeft = dragStartScrollLeft - (event.clientX - dragStartX);
+    });
+    const finishReelDrag = (event) => {
+      if (dragPointerId !== event.pointerId) return;
+      dragPointerId = null;
+      reel.classList.remove("is-dragging");
+      if (reel.hasPointerCapture(event.pointerId)) reel.releasePointerCapture(event.pointerId);
+    };
+    reel.addEventListener("pointerup", finishReelDrag);
+    reel.addEventListener("pointercancel", finishReelDrag);
+    reel.addEventListener("lostpointercapture", finishReelDrag);
+    reel.addEventListener("scroll", updateBar, { passive: true });
+    reel.addEventListener("wheel", (event) => {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      reel.scrollLeft += event.deltaY;
+    }, { passive: false });
     function renderList() {
       const rows = visible();
       list.innerHTML = rows.length
