@@ -150,10 +150,12 @@
       const title = normalise(nameInput.value);
       if (!title) {
         setStatus("ENTER A PLAYLIST NAME");
+        nameInput.focus();
         return;
       }
       if (root.getItems().some((item) => item.label.toLocaleLowerCase() === title.toLocaleLowerCase())) {
         setStatus("A PLAYLIST WITH THAT NAME ALREADY EXISTS");
+        nameInput.focus();
         return;
       }
       creating = true;
@@ -179,6 +181,7 @@
         searchInput.value = "";
         root.setFilter(null);
         setStatus(`CREATED AND SELECTED: ${created.title.toLocaleUpperCase()}`);
+        nameInput.focus();
       } catch (error) {
         setStatus(error?.message ? String(error.message) : "COULD NOT CREATE PLAYLIST");
       } finally {
