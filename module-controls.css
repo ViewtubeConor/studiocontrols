@@ -526,7 +526,9 @@
 /* Thumbnail NOTES uses the same full-bleed writing surface as
    13 / Top split module · text area body design. */
 .sc-thumbnail-module-panel[data-thumbnail-panel="notes"] {
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   box-sizing:border-box;
   width:100%;
   min-width:0;
@@ -537,6 +539,7 @@
   display:block;
   box-sizing:border-box;
   width:100%;
+  max-width:560px;
   min-width:0;
   min-height:var(--sc-textarea-min-height);
   height:var(--sc-textarea-min-height);
@@ -838,3 +841,13 @@
 
 
 .sc-thumbnail-module-head .sc-binary-choice.is-color-swap:not(.is-on){ background:color-mix(in srgb,var(--sc-secondary) 50%,white); transition:background-color 300ms ease; }
+
+/* APPLY / REMOVE retains the shared global two-line Studio button face. */
+.sc-thumbnail-apply-tags .sc-split-label {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+}
