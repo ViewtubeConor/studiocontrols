@@ -388,6 +388,7 @@ const designs = [
   ["StudioVideoCatalogDropdown", "Video catalog dropdown", (_split,id) => StudioVideoCatalogDropdown(id), "SEARCH · FORMAT FILTER · SORT · THUMBNAIL ROWS"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
+  ["StudioSliderInput", "Slider input", () => "", "RESET · DIVIDED CHEVRONS · EDITABLE VALUE"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitTextAreaModule", "Top split module · text area body", (split, id) => StudioTopSplitTextAreaModule(split, id), "TEXT AREA BODY · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -503,11 +504,25 @@ function applyTone(tone) {
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
-    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton"
+    const variants = name === "StudioTextInput" || name === "StudioTextArea" || name === "StudioTextBox" || name === "StudioContainer" || name === "StudioMultiSectionModule" || name === "StudioThumbnailSegmentedModule" || name === "StudioThumbnailTextInputHeaderModule" || name === "StudioPanelModule" || name === "StudioUploadFrame" || name === "StudioVideoCatalogDropdown" || name === "StudioSquareIconButton" || name === "StudioSliderInput"
       ? `<div class="sc-stage">${make("none", `input-${index}`)}</div>`
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
+  const sliderInputStage = host.querySelector('[data-primitive="StudioSliderInput"] .sc-stage');
+  if (sliderInputStage && globalThis.StudioSliderInput?.create) {
+    const sliderInput = globalThis.StudioSliderInput.create({
+      id: "studio-slider-input-standard",
+      label: "Slider value",
+      value: 50,
+      min: 0,
+      max: 99,
+      step: 1,
+      resetValue: 50
+    });
+    sliderInput.dataset.primitiveFamily = "slider-input";
+    sliderInputStage.append(sliderInput);
+  }
   const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
   const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
   if (dropdownExamples && globalThis.StudioLegendMulti?.create) {
