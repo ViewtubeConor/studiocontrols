@@ -287,9 +287,10 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
     : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</summary>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
-      data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
+      data-vt-studio-control="true" data-vt-studio-control-kind="module" data-vt-studio-control-family="module" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
-      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
+      data-vt-library-component="StudioThumbnailSegmentedModule"
+      data-vt-library-component-variant="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
       ${header}
       <div class="sc-module-body">
