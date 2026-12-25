@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ViewTube Vault — 10 Asset Module Design Directions</title>
+<style>
+:root{
+ --ink:#000;--paper:#f5f5f2;--white:#fff;--stroke:2px;
+ --rose:#FA618A;--coral:#FF7F6B;--orange:#FFA85C;--yellow:#FFDA47;
+ --lime:#C0F240;--green:#3FEE56;--teal:#4EE4BE;--cyan:#36E0F6;
+ --royal:#528FFA;--purple:#A467F4;--magenta:#F55EFC;--pink:#FF7AC8;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);padding:16px}
+button,input,textarea{font:inherit;color:inherit}
+.page{max-width:1480px;margin:auto}
+.hero{border:3px solid #000;border-radius:12px;background:#fff;overflow:hidden;margin-bottom:20px;box-shadow:8px 8px 0 rgba(82,143,250,.35)}
+.hero-h{display:grid;grid-template-columns:52px 1fr;background:var(--royal);border-bottom:3px solid #000}
+.hero-i{display:grid;place-items:center;background:var(--yellow);border-right:3px solid #000;font-weight:1000}
+.hero-copy{padding:10px 13px}
+.hero h1{margin:0;font-size:clamp(20px,4vw,34px);line-height:.95;text-transform:uppercase;letter-spacing:-.035em}
+.hero p{margin:5px 0 0;font-size:9px;font-weight:900;text-transform:uppercase}
+.rules{padding:11px 13px;font-size:11px;font-weight:800;line-height:1.5}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{border:2px solid #000;border-radius:4px;padding:3px 6px;background:#fff;font-size:8px;font-weight:1000;text-transform:uppercase}
+.design{margin:0 0 26px}
+.design-title{display:flex;align-items:stretch;border:3px solid #000;border-radius:9px 9px 0 0;overflow:hidden;background:#fff}
+.num{width:42px;display:grid;place-items:center;background:var(--accent);border-right:3px solid #000;font-weight:1000}
+.dt{padding:7px 10px;flex:1}.dt b{display:block;font-size:13px;font-weight:1000;text-transform:uppercase}.dt small{font-size:8px;font-weight:900;text-transform:uppercase;opacity:.6}
+.stage{border:3px solid #000;border-top:0;border-radius:0 0 9px 9px;background:#e9e9e5;padding:14px;overflow:auto}
+.family{display:flex;gap:14px;align-items:flex-start;min-width:max-content}
+.mediums{display:flex;gap:12px;align-items:flex-start}
+.smalls{display:grid;gap:7px;width:255px}
+.small-label,.med-label{font-size:7px;font-weight:1000;text-transform:uppercase;margin:0 0 4px}
+
+/* shared medium anatomy */
+.asset{--head:var(--purple);--icon:var(--yellow);width:276px;height:189px;border:2px solid #000;border-radius:9px;overflow:hidden;background:#fff;display:grid}
+.head{height:30px;background:var(--head);border-bottom:2px solid #000;display:grid;grid-template-columns:30px minmax(0,1fr) 25px}
+.icon{display:grid;place-items:center;background:var(--icon);border-right:2px solid #000;font-size:14px;font-weight:1000}
+.title{display:flex;align-items:center;padding:0 7px;font-size:9px;font-weight:1000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check{appearance:none;width:13px;height:13px;border:2px solid #000;border-radius:3px;background:#fff;margin:auto;cursor:pointer}
+.check:checked{background:var(--head);box-shadow:inset 0 0 0 2px #fff}
+.media{position:relative;overflow:hidden;background:#222}
+.art{width:100%;height:100%;display:block;background:
+ radial-gradient(circle at 60% 40%,rgba(255,218,71,.9) 0 6%,transparent 7%),
+ linear-gradient(155deg,#9ab6ca 0 45%,#3d4a36 46% 60%,#191919 61%)}
+.art.portrait{background:linear-gradient(170deg,#ffc37a 0 30%,#546a93 31% 60%,#1b1b1b 61%)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25px;height:19px;border:2px solid #fff;border-radius:5px;background:#ff4d6f;color:#fff;font-size:9px;font-weight:1000;display:grid;place-items:center}
+.tags{padding:5px;display:flex;gap:3px;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;overflow:auto;background:#fff}
+.tag{border:1.5px solid currentColor;border-radius:4px;padding:2px 4px;background:color-mix(in srgb,currentColor 25%,#fff);font-size:7px;font-weight:1000;line-height:1;text-transform:uppercase}
+.plus{width:17px;height:17px;padding:0;border:1.5px solid #000;border-radius:4px;background:var(--green);font-size:10px;font-weight:1000}
+.notes{border:0;outline:0;resize:none;padding:5px 6px;font-size:8px;font-weight:800;line-height:1.15;background:#fff;color:#333}
+.notes::placeholder{color:#555;opacity:1}
+.docart,.wave{display:grid;place-items:center;font-weight:1000}
+.docart{background:linear-gradient(135deg,#fff 0 65%,#ddd 66%);font-size:30px}
+.wave{background:repeating-linear-gradient(90deg,#fff 0 5px,#36E0F6 6px 9px,#fff 10px 14px);font-size:9px}
+
+/* canonical */
+.canonical.land{grid-template-rows:30px 125px 34px}.canonical.land .body{display:grid;grid-template-columns:184px 1fr}.canonical.land .media{border-right:2px solid #000}.canonical.land .notes{border-top:2px solid #000}
+.canonical.port{grid-template-rows:30px 125px 34px}.canonical.port .body{display:grid;grid-template-columns:1fr 90px}.canonical.port .media{border-left:2px solid #000}.canonical.port .notes{border-top:2px solid #000}
+.canonical.audio,.canonical.doc{height:106px;grid-template-rows:30px 76px}.canonical.audio .body,.canonical.doc .body{display:grid;grid-template-columns:1fr 92px}.canonical.audio .left,.canonical.doc .left{display:grid;grid-template-rows:38px 38px}.canonical.audio .tags,.canonical.doc .tags{border-bottom:2px solid #000}.canonical.audio .media,.canonical.doc .media{border-left:2px solid #000}
+
+/* direction variants */
+.d2.land,.d2.port{grid-template-rows:30px 125px 34px}.d2 .body{display:grid;grid-template-columns:3fr 1fr}.d2.port .body{grid-template-columns:1fr 96px}.d2 .media{border-right:2px solid #000}.d2.port .media{order:2;border-right:0;border-left:2px solid #000}.d2 .notes{border-top:2px solid #000}.d2 .tags{padding:4px}
+.d3{grid-template-rows:38px 117px 34px}.d3 .head{height:38px;grid-template-columns:38px 1fr 28px}.d3 .body{display:grid;grid-template-columns:180px 1fr}.d3.port .body{grid-template-columns:1fr 90px}.d3 .media{border-right:2px solid #000}.d3.port .media{order:2;border:0;border-left:2px solid #000}.d3 .notes{border-top:2px solid #000}
+.d4{grid-template-columns:168px 1fr;grid-template-rows:1fr}.d4 .head{grid-column:2;height:42px;grid-template-columns:30px 1fr 25px}.d4 .media{grid-column:1;grid-row:1/4;border-right:2px solid #000}.d4 .info{grid-column:2;display:grid;grid-template-rows:1fr 56px}.d4 .tags{border-bottom:2px solid #000}.d4 .notes{height:56px}
+.d4.port{grid-template-columns:1fr 96px}.d4.port .media{grid-column:2;border:0;border-left:2px solid #000}.d4.port .head,.d4.port .info{grid-column:1}
+.d5{grid-template-rows:30px 94px 31px 34px}.d5 .media{border-bottom:2px solid #000}.d5 .tags{border-bottom:2px solid #000;padding:5px}.d5 .notes{padding:5px}
+.d6{position:relative;display:block}.d6 .media{height:124px;margin:30px 0 0}.d6 .head{position:absolute;left:0;top:0;width:100%;z-index:2}.d6 .lower{height:35px;display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #000}.d6 .tags{border-right:2px solid #000}.d6 .notes{height:33px}
+.d7{grid-template-rows:30px 1fr}.d7 .frame{margin:8px;border:2px solid #000;border-radius:6px;display:grid;grid-template-columns:1.45fr .75fr;overflow:hidden}.d7.port .frame{grid-template-columns:1fr 82px}.d7 .media{border-right:2px solid #000}.d7 .side{display:grid;grid-template-rows:1fr 54px}.d7 .tags{border-bottom:2px solid #000}.d7 .notes{height:54px}
+.d8{grid-template-rows:30px 1fr}.d8 .body{display:grid;grid-template-columns:60% 40%}.d8.port .body{grid-template-columns:60% 40%}.d8 .media{border-right:2px solid #000}.d8 .right{display:grid;grid-template-rows:44% 56%}.d8 .tags{border-bottom:2px solid #000}
+.d9{width:240px;height:164px;grid-template-rows:26px 110px 28px}.d9 .head{height:26px;grid-template-columns:25px 1fr 20px}.d9 .body{display:grid;grid-template-columns:2fr 1fr}.d9.port .body{grid-template-columns:1fr 90px}.d9 .media{border-right:2px solid #000}.d9.port .media{order:2;border:0;border-left:2px solid #000}.d9 .notes{border-top:2px solid #000}
+.d10{grid-template-rows:30px 1fr}.d10 .adaptive{display:grid;grid-template-areas:"media tags" "media notes";grid-template-columns:2fr 1fr;grid-template-rows:1fr 45px}.d10 .media{grid-area:media;border-right:2px solid #000}.d10 .tags{grid-area:tags;border-bottom:2px solid #000}.d10 .notes{grid-area:notes}.d10.port .adaptive{grid-template-areas:"tags media" "notes media";grid-template-columns:1fr 90px}.d10.port .media{border:0;border-left:2px solid #000}
+
+/* small collapsed */
+.small{height:34px;border:2px solid #000;border-radius:7px;background:#fff;display:grid;grid-template-columns:48px 1fr 27px;overflow:hidden}
+.small .mini{border-right:2px solid #000;background:linear-gradient(150deg,#9ab6ca,#222);position:relative}
+.small.p .mini{background:linear-gradient(90deg,#ffc37a,#526a92)}
+.small.a .mini{background:repeating-linear-gradient(90deg,#fff 0 4px,#36E0F6 5px 7px)}
+.small.d .mini{background:linear-gradient(135deg,#fff 70%,#bbb 71%)}
+.small .st{display:flex;align-items:center;padding:0 7px;font-size:8px;font-weight:1000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--shead)}
+.small .sc{display:grid;place-items:center;background:var(--shead)}
+.small .sc input{margin:0}
+.caption{font-size:8px;font-weight:800;line-height:1.35;margin-top:8px;max-width:276px}
+@media(max-width:700px){body{padding:9px}.stage{padding:10px}.hero{margin-bottom:14px}.family{gap:10px}.design{margin-bottom:18px}}
+</style>
+</head>
+<body><main class="page">
+<section class="hero">
+ <div class="hero-h"><div class="hero-i">VT</div><div class="hero-copy"><h1>Vault Asset Module Design Study</h1><p>10 layouts · identical asset content · medium + collapsed small representation</p></div></div>
+ <div class="rules">Every concept represents the same Vault assets and deliberately contains only <b>thumbnail / preview, title, checkbox, tags and notes</b>. No analytics, versions, provenance or extra metadata. Landscape and portrait media retain their visual orientation; audio and document previews use matching module language. Small modules collapse the same asset to <b>tiny preview + title + checkbox only</b>.
+ <div class="legend"><span class="pill">Video</span><span class="pill">Image</span><span class="pill">Audio</span><span class="pill">Document</span><span class="pill">Same sample content in every design</span></div></div>
+</section>
+<div id="designs"></div>
+</main>
+<script>
+const defs=[
+["Reference / Canonical","Control design based on the strongest existing medium module.","canonical","#A467F4","#FFDA47"],
+["Thumbnail-First","Maximize visual browsing area while compressing secondary information.","d2","#36E0F6","#C0F240"],
+["Header-First","Strengthen filename/title scanning with a taller identity band.","d3","#FA618A","#36E0F6"],
+["Sidecar","Media occupies one full side; information forms a structured sidecar.","d4","#FFDA47","#A467F4"],
+["Stacked Bands","A strict header → preview → tags → notes vertical rhythm.","d5","#3FEE56","#FF7AC8"],
+["Corner / Compact Header","Media-forward card with a compact top identity assembly.","d6","#FF7F6B","#36E0F6"],
+["Media Frame","Inset framed preview gives all four asset formats one family silhouette.","d7","#528FFA","#FFDA47"],
+["60 / 40 Split","A mathematical preview-to-information ratio for consistent density.","d8","#4EE4BE","#FFA85C"],
+["Compact Dense","Smallest practical medium card before collapsing into Small.","d9","#31D9EF","#C8FF2D"],
+["Unified Adaptive","One grid grammar rearranges itself for landscape and portrait media.","d10","#F55EFC","#3FEE56"]
+];
+const tags=`<div class="tags"><span class="tag" style="color:#FA618A">AUSTERLITZ</span><span class="tag" style="color:#528FFA">HISTORY</span><button class="plus">+</button></div>`;
+const notes=`<textarea class="notes" placeholder="NOTES: Opening sequence asset..."></textarea>`;
+const head=(color,icon,title,mark="▶")=>`<div class="head" style="--head:${color};--icon:${icon}"><div class="icon">${mark}</div><div class="title">${title}</div><input class="check" type="checkbox" style="--head:${color}"></div>`;
+function medium(cls,type,color,icon){
+ let portrait=type==="port", title=portrait?"NAPOLEON_PORTRAIT.MP4":"AUSTERLITZ_WIDE.MOV";
+ if(type==="audio") title="VOICEOVER_MASTER.WAV";
+ if(type==="doc") title="SCRIPT_SOURCES.PDF";
+ let media=`<div class="media ${type==="audio"?"wave":type==="doc"?"docart":""}">${type==="audio"?"AUDIO":type==="doc"?"PDF":`<div class="art ${portrait?"portrait":""}"></div><button class="play">▶</button>`}</div>`;
+ let mark=type==="audio"?"♫":type==="doc"?"▤":"▶";
+ if(cls==="canonical"){
+   if(type==="audio"||type==="doc") return `<div><div class="med-label">${type}</div><article class="asset canonical ${type}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="body"><div class="left">${tags}${notes}</div>${media}</div></article></div>`;
+   return `<div><div class="med-label">${portrait?"portrait media":"landscape media"}</div><article class="asset canonical ${portrait?"port":"land"}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="body">${portrait?tags+media:media+tags}</div>${notes}</article></div>`;
+ }
+ if(type==="audio"||type==="doc"){
+   return `<div><div class="med-label">${type}</div><article class="asset canonical ${type}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="body"><div class="left">${tags}${notes}</div>${media}</div></article></div>`;
+ }
+ let pc=portrait?"port":"land";
+ if(cls==="d4") return `<div><div class="med-label">${pc}</div><article class="asset d4 ${pc}" style="--head:${color};--icon:${icon}">${media}${head(color,icon,title,mark)}<div class="info">${tags}${notes}</div></article></div>`;
+ if(cls==="d5") return `<div><div class="med-label">${pc}</div><article class="asset d5 ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}${media}${tags}${notes}</article></div>`;
+ if(cls==="d6") return `<div><div class="med-label">${pc}</div><article class="asset d6 ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}${media}<div class="lower">${tags}${notes}</div></article></div>`;
+ if(cls==="d7") return `<div><div class="med-label">${pc}</div><article class="asset d7 ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="frame">${media}<div class="side">${tags}${notes}</div></div></article></div>`;
+ if(cls==="d8") return `<div><div class="med-label">${pc}</div><article class="asset d8 ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="body">${media}<div class="right">${tags}${notes}</div></div></article></div>`;
+ if(cls==="d10") return `<div><div class="med-label">${pc}</div><article class="asset d10 ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="adaptive">${media}${tags}${notes}</div></article></div>`;
+ return `<div><div class="med-label">${pc}</div><article class="asset ${cls} ${pc}" style="--head:${color};--icon:${icon}">${head(color,icon,title,mark)}<div class="body">${portrait?tags+media:media+tags}</div>${notes}</article></div>`;
+}
+function smalls(color){
+ return `<div><div class="small-label">Collapsed small family</div><div class="smalls">
+ <div class="small" style="--shead:${color}"><div class="mini"></div><div class="st">AUSTERLITZ_WIDE.MOV</div><div class="sc"><input class="check" type="checkbox"></div></div>
+ <div class="small p" style="--shead:${color}"><div class="mini"></div><div class="st">NAPOLEON_PORTRAIT.MP4</div><div class="sc"><input class="check" type="checkbox"></div></div>
+ <div class="small a" style="--shead:${color}"><div class="mini"></div><div class="st">VOICEOVER_MASTER.WAV</div><div class="sc"><input class="check" type="checkbox"></div></div>
+ <div class="small d" style="--shead:${color}"><div class="mini"></div><div class="st">SCRIPT_SOURCES.PDF</div><div class="sc"><input class="check" type="checkbox"></div></div>
+ </div><div class="caption">Small state intentionally contains only miniature preview, title and checkbox.</div></div>`;
+}
+document.getElementById("designs").innerHTML=defs.map((d,i)=>{
+ const [name,desc,cls,c,ic]=d;
+ return `<section class="design" style="--accent:${c}">
+ <div class="design-title"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="dt"><b>${name}</b><small>${desc}</small></div></div>
+ <div class="stage"><div class="family"><div><div class="small-label">Medium family</div><div class="mediums">${medium(cls,"land",c,ic)}${medium(cls,"port",c,ic)}${medium(cls,"audio",c,ic)}${medium(cls,"doc",c,ic)}</div></div>${smalls(c)}</div></div>
+ </section>`;
+}).join("");
+document.addEventListener("click",e=>{
+ if(e.target.classList.contains("plus")){
+  const t=document.createElement("span");t.className="tag";t.style.color="#A467F4";t.textContent="NEW TAG";e.target.before(t);
+ }
+});
+</script>
+</body></html>
