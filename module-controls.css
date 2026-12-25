@@ -458,7 +458,7 @@
   --vt-sl-tag-font:16px;
   --vt-sl-tag-icon:14px;
   --vt-sl-tag-pad:5px;
-  --vt-sl-tag-gap:calc(var(--sc-height)*.181818);
+  --vt-sl-tag-gap:calc(var(--sc-height)*.136364);
 }
 .vt-studio-split-left-spectrum-tag__icon {
   display:grid;
@@ -659,7 +659,7 @@
   --vt-sl-tag-font:14px;
   --vt-sl-tag-icon:16px;
   --vt-sl-tag-pad:8px;
-  --vt-sl-tag-gap:calc(var(--sc-height)*.181818);
+  --vt-sl-tag-gap:calc(var(--sc-height)*.136364);
 }
 .sc-thumbnail-asset-info > div {
   display:flex;
