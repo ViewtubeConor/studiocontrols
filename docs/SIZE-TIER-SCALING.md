@@ -65,3 +65,14 @@ The Supreme outer intermodules and Standard nested subgroup shells remain fixed-
 - Verify the Component Grid and Publish Bar after changing tiers, including their responsive/narrow layouts.
 - Verify text fields, textareas, word toggles, switches, radios, checkboxes, dropdowns, sliders, counters, tags, and module compositions.
 - Keep source/test verification distinct from browser/computed-style certification. Do not claim visual certification without inspecting rendered computed styles at all five tiers.
+
+
+## Composition-specific tier ownership
+
+- **Vault Asset List + Filmstrip** is a Standard-dominant composition. Its base tier is Standard; a Supreme-sized X checkbox or another isolated specimen must not promote the entire Vault composition. List/filmstrip spacing and minimum widths use the active composition scale.
+- **StudioSliderInput** is one composition made from the reset cell, divided chevron rail, slider track, and editable value cell. Every part inherits the active Studio tier; reset glyph size and stroke come from the global icon tokens. The unfilled slider range is a 50% secondary mix over the primary-backed track.
+- **Legend Multi Dropdown** lives inside the canonical Dropdown family. Its Standard specimen follows the global picker; its two compact reference specimens declare `data-fixed-size="compact"` and inherit the same Compact token map as every other control.
+- **Toolbox / SubToolbox** use Titanic and Macro only as structural composition baselines. They are not global picker choices. Their header and nested control geometry resolves through the active five-tier Studio token set and composition scale.
+- **Publisher date/time menus** retain the current mainline layout: Today / Tomorrow / Next Day on one compact row, and the hour/minute grids side by side. These are composition layout rules, not additional size tiers.
+
+A fixed-size specimen must use the shared tier tokens for its full geometry. Do not add a local partial override for only height or font size; use the complete token map owned by its `data-size` tier.
