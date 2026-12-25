@@ -4,35 +4,42 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Vault asset list and filmstrip are registered as a global tier composition", async () => {
+test("Vault asset list and filmstrip inherit the active global composition tier", async () => {
   const js = await read("../vault-asset-composition.js");
   const css = await read("../vault-asset-composition.css");
-  assert.match(js, /dataset\.sizeTierScope\s*=\s*"composition"/);
-  assert.match(js, /dataset\.sizeTierBase\s*=\s*"standard"/);\n  assert.match(js, /dataset\.sizeTierPolicy\s*=\s*"dominant"/);
-  assert.match(css, /var\(--sc-height\)/);
-  assert.match(css, /var\(--sc-stroke\)/);
-  assert.match(css, /var\(--sc-radius\)/);\n  assert.match(css, /var\(--sc-composition-space/);\n  assert.doesNotMatch(css, /min-width:760px/);
+  assert.match(js, /root\.dataset\.sizeTierScope\s*=\s*"composition"/);
+  assert.match(js, /root\.dataset\.sizeTierBase\s*=\s*"standard"/);
+  assert.match(js, /root\.dataset\.sizeTierPolicy\s*=\s*"dominant"/);
+  assert.match(css, /--vault-row-height:var\(--sc-height\)/);
+  assert.match(css, /--vault-preview-width:var\(--sc-height\)/);
+  assert.match(css, /var\(--sc-composition-space/);
+  assert.doesNotMatch(css, /min-width:\s*760px/);
+  assert.doesNotMatch(css, /--sc-height:var\(--sc-supreme-height\)/);
 });
 
-test("Publisher remains tier-aware while retaining the three-day quick-date row", async () => {
+test("Publisher preserves its compact three-day row and two-column time controls", async () => {
   const js = await read("../publish-bar.js");
   const css = await read("../publish-bar.css");
   assert.match(js, /dataset\.sizeTierScope\s*=\s*"composition"/);
   assert.match(js, /\[\["TODAY", today\], \["TOMORROW", addDays\(today, 1\)\], \["NEXT DAY", addDays\(today, 2\)\]\]/);
   assert.match(css, /grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(2,max-content\)/);
+  assert.match(js, /data-go>SCHEDULE NOW<\/button>/);
+  assert.doesNotMatch(js, /dateText\(s\.date\).*pb-foot/);
 });
 
-test("all five tier tokens are inherited by nested scopes and preserve split-rail geometry", async () => {
+test("all five canonical tier token sets reach nested composition scopes", async () => {
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
     assert.ok(tokens.includes(':root[data-size="' + tier + '"]'));
     assert.ok(tokens.includes(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
+    assert.ok(tokens.includes('[data-size="' + tier + '"] {'));
   }
   assert.match(tokens, /--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
   assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
 });
-test("the original intermodule shells remain fixed and outside the tier-scaling rewrite", async () => {
+
+test("the seven library intermodule shells retain their fixed tier contracts", async () => {
   const groups = await read("../library-groups.js");
   const css = await read("../library-groups.css");
   assert.match(groups, /section\.dataset\.fixedSize\s*=\s*"supreme"/);
