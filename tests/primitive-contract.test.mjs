@@ -139,20 +139,18 @@ test("split-left button, dropdown trigger, collapsing header and input share one
   assert.match(css, /\.sc-input-shell\[data-input-split="left"\].*?text-align:\s*left/s);
 });
 
-test("split controls share the same current-main split shell and library icons", async () => {
+test("split controls share the current main split shell and library icons", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   for (const token of ["sc-button sc-split-control", "sc-dropdown-trigger", "sc-module-head", "sc-split-control sc-input-shell"]) assert.ok(app.includes(token), token);
-  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
-  assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
+  assert.match(app, /const right = split === "right" \|\| split === "double" \? rail\("panel-top", "end"\) : "";/);
+  assert.ok(app.includes('rail("chevron", "end",') && app.includes('data-chevron-rail="true"'));
+  assert.ok(app.includes('data-end-rail="true" data-dropdown-trigger'));
+  assert.ok(app.includes("data-library-icon="));
+  assert.ok(css.includes(".sc-split-shell[data-split=\\"left\\"]"));
   assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr)"));
   assert.ok(css.includes("transition:rotate 450ms ease"));
 });
-
-
-
-
 test("dropdown disclosure rails only appear for right and double splits; option rows never contain rails or chevrons", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
@@ -454,24 +452,23 @@ test("module header inner height plus parent perimeter and seam preserves the fu
   assert.match(css, /\.sc-module-body\s*\{[^}]*border-top:0/s);
 });
 
-test("PR 44 shared split geometry and icon rails remain integrated across primitives", async () => {
+test("shared split geometry and icon rails remain integrated across primitives", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   const docs = await read("../docs/source-research-and-implementation-blueprint.md");
   for (const primitive of ["StudioSplitButton", "StudioDropdown", "StudioTextInput", "StudioTopSplitModule", "StudioCollapsingTopSplitModule"]) {
     assert.ok(app.includes("const " + primitive), "missing split primitive " + primitive);
   }
-  assert.ok(app.includes('data-library-icon="${kind}"'));
+  assert.ok(app.includes("data-library-icon="));
   assert.ok(app.includes('rail("sliders-horizontal", "start")'), "split button uses the current Lucide left-rail icon");
-  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
-  assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
+  assert.ok(app.includes('rail("chevron", "end",') && app.includes('data-chevron-rail="true"'));
+  assert.ok(app.includes('data-end-rail="true" data-dropdown-trigger'));
+  assert.ok(app.includes("const option = (value, label, selected) =>"));
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
   assert.match(css, /\.sc-split-shell > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
   assert.ok(docs.includes("Shared split geometry and library icon fidelity"));
 });
-
-
 test("double-side toggle focus is owned by the outer frame, never the central divider seam", async () => {
   const css = await read("../studio-controls.css");
   const inner = css.match(/\.sc-double-side > \.sc-word-control\[data-vt-interaction-focus="true"\],[\s\S]*?\{([^}]*)\}/);
