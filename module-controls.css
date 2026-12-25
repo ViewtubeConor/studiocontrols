@@ -541,7 +541,7 @@
   min-height:var(--sc-textarea-min-height);
   height:var(--sc-textarea-min-height);
   margin:0;
-  padding:calc(var(--sc-height)*.272727) calc(var(--sc-height)*.227273);
+  padding:calc(var(--sc-textarea-font-size)*.666667) calc(var(--sc-textarea-font-size)*.555556);
   border:0;
   border-radius:0;
   outline:0;
@@ -810,7 +810,7 @@
   min-height:var(--sc-textarea-min-height);
   height:var(--sc-textarea-min-height);
   margin:0;
-  padding:calc(var(--sc-height)*.272727) calc(var(--sc-height)*.227273);
+  padding:calc(var(--sc-textarea-font-size)*.666667) calc(var(--sc-textarea-font-size)*.555556);
   border:0;
   border-radius:0;
   outline:var(--sc-focus) solid var(--sc-secondary);
