@@ -1,0 +1,707 @@
+/* ViewTube Toolbox / SubToolbox reference recreations.
+   These shells preserve ViewTube's T0/T1 structural geometry and scale as
+   complete compositions from the Supreme reference baseline. */
+
+.sc-vt-reference-scope {
+  --vt-ref-toolbox-height:80px;
+  --vt-ref-toolbox-stroke:5px;
+  --vt-ref-toolbox-radius:16px;
+  --vt-ref-toolbox-shadow:10px;
+  --vt-ref-toolbox-title:26px;
+  --vt-ref-toolbox-icon:34px;
+  --vt-ref-toolbox-control:52px;
+  --vt-ref-subtoolbox-height:56px;
+  --vt-ref-subtoolbox-stroke:4px;
+  --vt-ref-subtoolbox-radius:12px;
+  --vt-ref-subtoolbox-shadow:6px;
+  --vt-ref-subtoolbox-title:20px;
+  --vt-ref-subtoolbox-icon:28px;
+  --vt-ref-subtoolbox-control:50px;
+  --vt-ref-scale:var(--sc-composition-scale,1);
+  padding-block:calc(12px * var(--vt-ref-scale));
+}
+.sc-vt-reference-scope .sc-stage {
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.sc-vt-toolbox,
+.sc-vt-subtoolbox {
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  color:#000;
+  background:#fff;
+  isolation:isolate;
+}
+.sc-vt-toolbox {
+  border:calc(var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:calc(var(--vt-ref-toolbox-radius) * var(--vt-ref-scale));
+  box-shadow:calc(var(--vt-ref-toolbox-shadow) * var(--vt-ref-scale)) calc(var(--vt-ref-toolbox-shadow) * var(--vt-ref-scale)) 0 color-mix(in srgb,var(--sc-primary) 45%,transparent);
+}
+.sc-vt-toolbox-header {
+  display:grid;
+  grid-template-columns:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale)) minmax(0,1fr) calc(var(--vt-ref-toolbox-control) * var(--vt-ref-scale));
+  align-items:stretch;
+  box-sizing:border-box;
+  width:100%;
+  height:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale));
+  min-height:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale));
+  max-height:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale));
+  overflow:hidden;
+  padding:0;
+  border:0;
+  border-bottom:calc(var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  background:var(--sc-primary);
+}
+.sc-vt-toolbox-rail {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale));
+  min-width:calc(var(--vt-ref-toolbox-height) * var(--vt-ref-scale));
+  height:100%;
+  border:0;
+  border-right:calc(var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  background:var(--sc-secondary);
+}
+.sc-vt-toolbox-rail svg {
+  display:block;
+  width:calc(var(--vt-ref-toolbox-icon) * var(--vt-ref-scale));
+  height:calc(var(--vt-ref-toolbox-icon) * var(--vt-ref-scale));
+  stroke-width:calc(3.1 * var(--vt-ref-scale));
+}
+.sc-vt-toolbox-title {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding-inline:calc(16px * var(--vt-ref-scale));
+  overflow:hidden;
+  color:#000;
+  font-size:calc(var(--vt-ref-toolbox-title) * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:.82;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  text-wrap:balance;
+  -webkit-text-stroke:calc(1px * var(--vt-ref-scale)) currentColor;
+}
+.sc-vt-module-toggle {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  border-left:calc(var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:#000;
+  cursor:pointer;
+}
+.sc-vt-module-toggle:focus-visible {
+  outline:calc(1.95px * var(--vt-ref-scale)) solid var(--sc-secondary);
+  outline-offset:calc(-1 * var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale));
+  z-index:2;
+}
+.sc-vt-disclosure-stack {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:calc(var(--vt-ref-toolbox-icon) * var(--vt-ref-scale));
+  height:calc(var(--vt-ref-toolbox-icon) * var(--vt-ref-scale));
+  transform:rotate(45deg);
+  transition:transform 600ms ease-out;
+}
+.sc-vt-disclosure-icon {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  transition:opacity 600ms ease-out,transform 600ms ease-out;
+}
+.sc-vt-disclosure-icon--expand { opacity:.8; transform:translate(-50%,-50%) rotate(0) scale(1); }
+.sc-vt-disclosure-icon--shrink { opacity:0; transform:translate(-50%,-50%) rotate(180deg) scale(.75); }
+[data-open="true"] > .sc-vt-toolbox-header .sc-vt-disclosure-icon--expand,
+[data-open="true"] > .sc-vt-subtoolbox-header .sc-vt-disclosure-icon--expand { opacity:0; transform:translate(-50%,-50%) rotate(180deg) scale(.75); }
+[data-open="true"] > .sc-vt-toolbox-header .sc-vt-disclosure-icon--shrink,
+[data-open="true"] > .sc-vt-subtoolbox-header .sc-vt-disclosure-icon--shrink { opacity:.8; transform:translate(-50%,-50%) rotate(180deg) scale(1); }
+.sc-vt-module-toggle:hover .sc-vt-disclosure-stack { transform:rotate(45deg) scale(1.08); }
+.sc-vt-module-toggle:active .sc-vt-disclosure-stack { transform:rotate(45deg) scale(.95); }
+
+.sc-vt-module-content {
+  display:grid;
+  grid-template-rows:1fr;
+  min-height:0;
+  overflow:hidden;
+  transition:grid-template-rows 600ms ease-out;
+}
+[data-vt-demo-shell][data-open="false"] > .sc-vt-module-content { grid-template-rows:0fr; }
+.sc-vt-module-content > * {
+  min-height:0;
+  overflow:hidden;
+}
+.sc-vt-toolbox-body {
+  display:flex;
+  flex-direction:column;
+  gap:calc(4px * var(--vt-ref-scale));
+  padding:calc(4px * var(--vt-ref-scale));
+  background:#fff;
+}
+.sc-vt-toolbox-intro {
+  display:flex;
+  flex-direction:column;
+  gap:calc(4px * var(--vt-ref-scale));
+  padding:calc(12px * var(--vt-ref-scale));
+  border:calc(3px * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:calc(8px * var(--vt-ref-scale));
+  background:color-mix(in srgb,var(--sc-primary) 14%,white);
+}
+.sc-vt-toolbox-intro strong {
+  font-size:calc(18px * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:.95;
+  -webkit-text-stroke:calc(.45px * var(--vt-ref-scale)) currentColor;
+}
+.sc-vt-toolbox-intro p {
+  margin:0;
+  font-size:calc(12px * var(--vt-ref-scale));
+  font-weight:650;
+  line-height:1.35;
+}
+.sc-vt-eyebrow {
+  font-size:calc(9px * var(--vt-ref-scale));
+  font-weight:1000;
+  letter-spacing:.08em;
+  line-height:1;
+}
+
+.sc-vt-subtoolbox {
+  border:calc(var(--vt-ref-subtoolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:calc(var(--vt-ref-subtoolbox-radius) * var(--vt-ref-scale));
+  box-shadow:calc(var(--vt-ref-subtoolbox-shadow) * var(--vt-ref-scale)) calc(var(--vt-ref-subtoolbox-shadow) * var(--vt-ref-scale)) 0 color-mix(in srgb,var(--sc-primary) 45%,transparent);
+}
+.sc-vt-subtoolbox-header {
+  display:grid;
+  grid-template-columns:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale)) minmax(0,1fr) calc(var(--vt-ref-subtoolbox-control) * var(--vt-ref-scale));
+  align-items:stretch;
+  box-sizing:border-box;
+  width:100%;
+  height:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale));
+  min-height:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale));
+  max-height:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale));
+  overflow:hidden;
+  border:0;
+  border-bottom:calc(var(--vt-ref-subtoolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  background:var(--sc-primary);
+}
+.sc-vt-subtoolbox-rail {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale));
+  min-width:calc(var(--vt-ref-subtoolbox-height) * var(--vt-ref-scale));
+  height:100%;
+  border:0;
+  border-right:calc(var(--vt-ref-subtoolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+  background:var(--sc-secondary);
+}
+.sc-vt-subtoolbox-rail svg {
+  display:block;
+  width:calc(var(--vt-ref-subtoolbox-icon) * var(--vt-ref-scale));
+  height:calc(var(--vt-ref-subtoolbox-icon) * var(--vt-ref-scale));
+  stroke-width:calc(3.1 * var(--vt-ref-scale));
+}
+.sc-vt-subtoolbox-title {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding-inline:calc(10px * var(--vt-ref-scale));
+  overflow:hidden;
+  color:#000;
+  font-size:calc(var(--vt-ref-subtoolbox-title) * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:.82;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  text-wrap:balance;
+  -webkit-text-stroke:calc(1px * var(--vt-ref-scale)) currentColor;
+}
+.sc-vt-subtoolbox .sc-vt-module-toggle {
+  border-left:calc(var(--vt-ref-subtoolbox-stroke) * var(--vt-ref-scale)) solid var(--sc-primary);
+}
+.sc-vt-subtoolbox .sc-vt-disclosure-stack {
+  width:calc(30px * var(--vt-ref-scale));
+  height:calc(30px * var(--vt-ref-scale));
+}
+.sc-vt-subtoolbox .sc-vt-disclosure-icon { stroke-width:calc(2.8 * var(--vt-ref-scale)); }
+.sc-vt-subtoolbox-body {
+  display:flex;
+  flex-direction:column;
+  gap:calc(8px * var(--vt-ref-scale));
+  padding:calc(12px * var(--vt-ref-scale));
+  background:#fff;
+}
+.sc-vt-toolbox-intro.is-subtoolbox {
+  border-width:calc(3px * var(--vt-ref-scale));
+  border-radius:calc(8px * var(--vt-ref-scale));
+  padding:calc(8px * var(--vt-ref-scale));
+}
+.sc-vt-control-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:calc(8px * var(--vt-ref-scale));
+  min-width:0;
+}
+.sc-vt-field {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:calc(4px * var(--vt-ref-scale));
+  min-width:0;
+  min-height:calc(48px * var(--vt-ref-scale));
+  padding:calc(6px * var(--vt-ref-scale)) calc(10px * var(--vt-ref-scale));
+  border:calc(3px * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:calc(8px * var(--vt-ref-scale));
+  background:color-mix(in srgb,var(--sc-secondary) 16%,white);
+}
+.sc-vt-field span {
+  font-size:calc(9px * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:1;
+}
+.sc-vt-field strong {
+  overflow:hidden;
+  font-size:calc(14px * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:.95;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sc-vt-action {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:calc(48px * var(--vt-ref-scale));
+  padding:0 calc(8px * var(--vt-ref-scale));
+  border:calc(3px * var(--vt-ref-scale)) solid var(--sc-primary);
+  border-radius:calc(8px * var(--vt-ref-scale));
+  background:var(--sc-primary);
+  color:#000;
+  font-size:calc(18px * var(--vt-ref-scale));
+  font-weight:1000;
+  line-height:.9;
+  text-align:center;
+  text-transform:uppercase;
+  -webkit-text-stroke:calc(.45px * var(--vt-ref-scale)) currentColor;
+}
+.sc-vt-action.is-secondary { background:var(--sc-secondary); }
+.sc-vt-action:focus-visible {
+  outline:calc(var(--sc-focus) * var(--vt-ref-scale)) solid var(--sc-secondary);
+  outline-offset:0;
+}
+.sc-vt-action:hover { filter:brightness(.97); }
+.sc-vt-action:active { filter:brightness(.92); }
+
+@media(max-width:767px) {
+  .sc-vt-reference-scope {
+    --vt-ref-toolbox-height:56px;
+    --vt-ref-toolbox-radius:14px;
+    --vt-ref-toolbox-shadow:6px;
+    --vt-ref-subtoolbox-height:44px;
+    --vt-ref-subtoolbox-radius:10px;
+    --vt-ref-subtoolbox-shadow:4px;
+  }
+  .sc-vt-toolbox-title { padding-inline:calc(8px * var(--vt-ref-scale)); }
+  .sc-vt-subtoolbox-title { padding-inline:calc(6px * var(--vt-ref-scale)); }
+  .sc-vt-control-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-vt-module-content,
+  .sc-vt-disclosure-stack,
+  .sc-vt-disclosure-icon { transition:none; }
+}
+
+
+/* Responsive structural baselines: the global picker remains five-tier.
+   The composition ratio is supplied by app.js from the active desktop/mobile base. */
+.sc-vt-reference-scope {
+  --vt-ref-level-2-scale:calc(var(--vt-ref-scale) * .72);
+  --vt-ref-level-3-scale:calc(var(--vt-ref-scale) * .58);
+  --vt-ref-ink:var(--sc-primary);
+  --vt-ref-stroke:var(--sc-primary);
+}
+.sc-vt-toolbox,
+.sc-vt-subtoolbox {
+  border-color:var(--vt-ref-stroke);
+}
+.sc-vt-toolbox-header,
+.sc-vt-subtoolbox-header {
+  border-bottom-color:var(--vt-ref-stroke);
+  flex:0 0 auto;
+  position:relative;
+  z-index:1;
+}
+.sc-vt-toolbox-rail,
+.sc-vt-subtoolbox-rail,
+.sc-vt-module-toggle {
+  border-color:var(--vt-ref-stroke);
+  background:var(--sc-secondary);
+}
+.sc-vt-toolbox-title,
+.sc-vt-subtoolbox-title {
+  color:#000;
+}
+.sc-vt-toolbox-body,
+.sc-vt-subtoolbox-body {
+  color:#000;
+}
+.sc-vt-toolbox-intro,
+.sc-vt-field,
+.sc-vt-level-2 {
+  border-color:var(--vt-ref-stroke);
+}
+.sc-vt-toolbox-intro {
+  background:color-mix(in srgb,var(--sc-primary) 16%,white);
+}
+.sc-vt-field {
+  background:color-mix(in srgb,var(--sc-secondary) 18%,white);
+}
+.sc-vt-action {
+  border-color:var(--vt-ref-stroke);
+  background:var(--sc-primary);
+}
+.sc-vt-action.is-secondary {
+  background:var(--sc-secondary);
+}
+
+/* Level 0 owns the main shell; Level 1 SubToolboxes form equal-height rows. */
+.sc-vt-toolbox-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  align-items:stretch;
+  gap:calc(8px * var(--vt-ref-scale));
+  min-width:0;
+}
+.sc-vt-toolbox-grid > .sc-vt-subtoolbox {
+  height:100%;
+  min-height:0;
+  padding-block:0;
+}
+.sc-vt-subtoolbox-body {
+  height:100%;
+  box-sizing:border-box;
+}
+.sc-vt-level-2-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  align-items:stretch;
+  gap:calc(8px * var(--vt-ref-level-2-scale));
+  min-width:0;
+}
+.sc-vt-level-2 {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  border:calc(3px * var(--vt-ref-level-2-scale)) solid var(--vt-ref-stroke);
+  border-radius:calc(8px * var(--vt-ref-level-2-scale));
+  background:#fff;
+}
+.sc-vt-level-2-head {
+  display:flex;
+  align-items:center;
+  gap:calc(6px * var(--vt-ref-level-2-scale));
+  min-height:calc(36px * var(--vt-ref-level-2-scale));
+  padding:0 calc(8px * var(--vt-ref-level-2-scale));
+  border-bottom:calc(2px * var(--vt-ref-level-2-scale)) solid var(--vt-ref-stroke);
+  background:var(--sc-secondary);
+  color:#000;
+  font-size:calc(13px * var(--vt-ref-level-2-scale));
+  font-weight:1000;
+  text-transform:uppercase;
+}
+.sc-vt-level-2-head svg {
+  width:calc(18px * var(--vt-ref-level-2-scale));
+  height:calc(18px * var(--vt-ref-level-2-scale));
+  flex:0 0 auto;
+  stroke-width:calc(2.4 * var(--vt-ref-level-2-scale));
+}
+.sc-vt-level-2-body {
+  display:grid;
+  grid-template-rows:1fr 1fr auto;
+  align-content:stretch;
+  gap:calc(6px * var(--vt-ref-level-2-scale));
+  height:100%;
+  padding:calc(8px * var(--vt-ref-level-2-scale));
+}
+.sc-vt-level-2 .sc-vt-field {
+  min-height:calc(40px * var(--vt-ref-level-2-scale));
+  padding:calc(5px * var(--vt-ref-level-2-scale));
+  border-width:calc(2px * var(--vt-ref-level-2-scale));
+  border-radius:calc(6px * var(--vt-ref-level-2-scale));
+}
+.sc-vt-level-2 .sc-vt-field span {
+  font-size:calc(8px * var(--vt-ref-level-2-scale));
+}
+.sc-vt-level-2 .sc-vt-field strong {
+  font-size:calc(12px * var(--vt-ref-level-2-scale));
+}
+.sc-vt-select-frame {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:calc(5px * var(--vt-ref-level-2-scale));
+  min-width:0;
+  min-height:calc(36px * var(--vt-ref-level-2-scale));
+  padding:0 calc(6px * var(--vt-ref-level-2-scale));
+  border:calc(2px * var(--vt-ref-level-2-scale)) solid var(--vt-ref-stroke);
+  border-radius:calc(6px * var(--vt-ref-level-2-scale));
+  background:color-mix(in srgb,var(--sc-primary) 12%,white);
+  color:var(--sc-primary);
+  font-size:calc(8px * var(--vt-ref-level-2-scale));
+  font-weight:1000;
+}
+.sc-vt-select-frame select {
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--sc-primary);
+  font:1000 calc(10px * var(--vt-ref-level-2-scale))/1 var(--sc-font);
+  text-transform:uppercase;
+}
+.sc-vt-level-2-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:calc(4px * var(--vt-ref-level-3-scale));
+}
+.sc-vt-level-2 .sc-vt-action {
+  min-height:calc(32px * var(--vt-ref-level-3-scale));
+  padding:0 calc(5px * var(--vt-ref-level-3-scale));
+  border-width:calc(2px * var(--vt-ref-level-3-scale));
+  border-radius:calc(5px * var(--vt-ref-level-3-scale));
+  font-size:calc(11px * var(--vt-ref-level-3-scale));
+  -webkit-text-stroke:calc(.3px * var(--vt-ref-level-3-scale)) currentColor;
+}
+.sc-vt-toolbox-grid > .sc-vt-subtoolbox:nth-child(4n+1) .sc-vt-subtoolbox-header,
+.sc-vt-toolbox-grid > .sc-vt-subtoolbox:nth-child(4n+3) .sc-vt-subtoolbox-header { background:var(--sc-primary); }
+.sc-vt-toolbox-grid > .sc-vt-subtoolbox:nth-child(4n+2) .sc-vt-subtoolbox-header,
+.sc-vt-toolbox-grid > .sc-vt-subtoolbox:nth-child(4n) .sc-vt-subtoolbox-header { background:var(--sc-secondary); }
+.sc-vt-level-2-grid > .sc-vt-level-2:nth-child(odd) .sc-vt-level-2-head { background:var(--sc-primary); }
+.sc-vt-level-2-grid > .sc-vt-level-2:nth-child(even) .sc-vt-level-2-head { background:var(--sc-secondary); }
+
+/* The header's bottom edge is the divider in both states. It remains in the
+   same box coordinate; collapse only animates the body row beneath it. */
+.sc-vt-module-content {
+  border-top:0;
+  margin-top:0;
+}
+.sc-vt-toolbox-header,
+.sc-vt-subtoolbox-header {
+  border-bottom-style:solid;
+}
+.sc-vt-toolbox[data-open="false"] > .sc-vt-toolbox-header,
+.sc-vt-subtoolbox[data-open="false"] > .sc-vt-subtoolbox-header,
+.sc-vt-toolbox[data-open="true"] > .sc-vt-toolbox-header,
+.sc-vt-subtoolbox[data-open="true"] > .sc-vt-subtoolbox-header {
+  border-bottom-width:calc(var(--vt-ref-toolbox-stroke) * var(--vt-ref-scale));
+}
+.sc-vt-subtoolbox[data-open="true"] > .sc-vt-subtoolbox-header,
+.sc-vt-subtoolbox[data-open="false"] > .sc-vt-subtoolbox-header {
+  border-bottom-width:calc(var(--vt-ref-subtoolbox-stroke) * var(--vt-ref-scale));
+}
+
+@media(max-width:767px) {
+  .sc-vt-toolbox-grid,
+  .sc-vt-level-2-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .sc-vt-toolbox-grid > .sc-vt-subtoolbox {
+    height:auto;
+  }
+}
+
+
+/* Canonical tier inheritance: each structural level receives a real Studio
+   tier from app.js. Header faces therefore match their assigned module tier
+   exactly; composition ratios remain for non-token spacing and shadow only. */
+.sc-vt-reference-scope {
+  --vt-ref-scale:var(--sc-composition-scale,1);
+  padding-block:calc(12px * var(--vt-ref-scale));
+}
+.sc-vt-toolbox-grid > .sc-vt-reference-scope,
+.sc-vt-level-2,
+.sc-vt-level-2-actions {
+  padding-block:0;
+}
+.sc-vt-toolbox,
+.sc-vt-subtoolbox {
+  border:var(--sc-stroke) solid var(--sc-primary);
+  border-radius:var(--sc-radius);
+}
+.sc-vt-toolbox {
+  box-shadow:calc(10px * var(--vt-ref-scale)) calc(10px * var(--vt-ref-scale)) 0 color-mix(in srgb,var(--sc-primary) 45%,transparent);
+}
+.sc-vt-subtoolbox {
+  box-shadow:calc(6px * var(--vt-ref-scale)) calc(6px * var(--vt-ref-scale)) 0 color-mix(in srgb,var(--sc-secondary) 45%,transparent);
+}
+.sc-vt-toolbox-header,
+.sc-vt-subtoolbox-header {
+  position:relative;
+  display:grid;
+  grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height);
+  width:100%;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  box-sizing:border-box;
+  overflow:hidden;
+  padding:0;
+  border:0;
+  background:var(--sc-primary);
+}
+.sc-vt-toolbox-header::after,
+.sc-vt-subtoolbox-header::after {
+  content:"";
+  position:absolute;
+  z-index:4;
+  right:0;
+  bottom:0;
+  left:0;
+  height:var(--sc-stroke);
+  background:var(--sc-primary);
+  pointer-events:none;
+}
+.sc-vt-toolbox-rail,
+.sc-vt-subtoolbox-rail {
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  height:100%;
+  border:0;
+  border-right:var(--sc-stroke) solid var(--sc-primary);
+  background:var(--sc-secondary);
+}
+.sc-vt-toolbox-rail svg,
+.sc-vt-subtoolbox-rail svg {
+  width:var(--sc-icon-size);
+  height:var(--sc-icon-size);
+  stroke-width:var(--sc-icon-stroke);
+}
+.sc-vt-toolbox-title,
+.sc-vt-subtoolbox-title {
+  padding-inline:calc(var(--sc-height) * .18);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  letter-spacing:var(--sc-tracking);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-vt-module-toggle {
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  border:0;
+  border-left:var(--sc-stroke) solid var(--sc-primary);
+  background:var(--sc-secondary);
+}
+.sc-vt-disclosure-stack,
+.sc-vt-subtoolbox .sc-vt-disclosure-stack {
+  width:var(--sc-icon-size);
+  height:var(--sc-icon-size);
+}
+.sc-vt-disclosure-icon,
+.sc-vt-subtoolbox .sc-vt-disclosure-icon {
+  stroke-width:var(--sc-icon-stroke);
+}
+.sc-vt-subtoolbox .sc-vt-module-toggle {
+  border-left:var(--sc-stroke) solid var(--sc-primary);
+}
+.sc-vt-module-toggle:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(-1 * var(--sc-stroke));
+}
+.sc-vt-toolbox-intro {
+  border-width:var(--sc-stroke);
+  border-radius:var(--sc-radius);
+}
+.sc-vt-level-2 {
+  border:var(--sc-stroke) solid var(--sc-primary);
+  border-radius:var(--sc-radius);
+  padding:0;
+}
+.sc-vt-level-2-head {
+  min-height:var(--sc-height);
+  padding-inline:calc(var(--sc-height) * .18);
+  border-bottom:var(--sc-stroke) solid var(--sc-primary);
+  font-size:var(--sc-font-size);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-vt-level-2-head svg {
+  width:var(--sc-icon-size);
+  height:var(--sc-icon-size);
+  stroke-width:var(--sc-icon-stroke);
+}
+.sc-vt-level-2-body {
+  gap:calc(var(--sc-height) * .12);
+  padding:calc(var(--sc-height) * .16);
+}
+.sc-vt-level-2 .sc-vt-field {
+  min-height:var(--sc-height);
+  padding:calc(var(--sc-height) * .10);
+  border-width:var(--sc-stroke);
+  border-radius:var(--sc-radius);
+}
+.sc-vt-level-2 .sc-vt-field span {
+  font-size:calc(var(--sc-font-size) * .42);
+}
+.sc-vt-level-2 .sc-vt-field strong {
+  font-size:calc(var(--sc-font-size) * .62);
+}
+.sc-vt-select-frame {
+  min-height:var(--sc-height);
+  padding-inline:calc(var(--sc-height) * .12);
+  border-width:var(--sc-stroke);
+  border-radius:var(--sc-radius);
+  font-size:calc(var(--sc-font-size) * .42);
+}
+.sc-vt-select-frame select {
+  font-size:calc(var(--sc-font-size) * .58);
+}
+.sc-vt-level-2-actions {
+  gap:var(--sc-space);
+  padding:0;
+}
+.sc-vt-level-2 .sc-vt-action {
+  min-height:var(--sc-height);
+  padding-inline:calc(var(--sc-height) * .12);
+  border-width:var(--sc-stroke);
+  border-radius:var(--sc-radius);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-vt-level-2-actions .sc-vt-action {
+  width:100%;
+  height:var(--sc-height);
+}
+@media(max-width:767px) {
+  .sc-vt-toolbox-grid,
+  .sc-vt-level-2-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .sc-vt-toolbox-grid > .sc-vt-subtoolbox {
+    height:auto;
+  }
+}
