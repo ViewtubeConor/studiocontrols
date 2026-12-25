@@ -760,7 +760,7 @@
 .sc-thumbnail-notes.sc-textarea {
   box-sizing:border-box;
   width:100%;
-  max-width:none;
+  max-width:560px;
   min-width:0;
   margin:0;
 }
