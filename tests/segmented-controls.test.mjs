@@ -156,11 +156,11 @@ test("split icon sections use the divider-inclusive global rail track and shared
 });
 
 test("obsolete fixed-column segmented layouts and duplicate component rules are removed", () => {
-  const layouts = [...css.matchAll(/\\.sc-segmented-examples\\s*\\{([^}]+)\\}/g)].map(match => match[1]);
+  const layouts = [...css.matchAll(/\.sc-segmented-examples\s*\{([^}]+)\}/g)].map(match => match[1]);
   assert.ok(layouts.length >= 1);
-  assert.ok(layouts.every(rule => /grid-template-columns:\\s*(?:1fr|minmax\\(0,1fr\\))/.test(rule)));
-  assert.ok(layouts.every(rule => !/grid-template-columns:\\s*repeat\\(/.test(rule)));
-  assert.equal((css.match(/\\.sc-segmented-group\\.sc-control\\s*\\{/g) || []).length, 1);
+  assert.ok(layouts.every(rule => /grid-template-columns:\s*(?:1fr|minmax\(0,1fr\))/.test(rule)));
+  assert.ok(layouts.every(rule => !/grid-template-columns:\s*repeat\(/.test(rule)));
+  assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
 
 test("shared row separators consume a real border edge, not an overlay", () => {
