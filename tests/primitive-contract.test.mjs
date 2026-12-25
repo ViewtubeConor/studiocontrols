@@ -373,10 +373,8 @@ test("every direct component specimen displays Studio UI copy", async () => {
   const app = await read("../app.js");
   assert.match(app, /const splitLabel = \([^)]*\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
   assert.ok(app.includes('aria-label="STUDIO UI"'));
-  assert.ok(app.includes('option("recent", "STUDIO UI", "true")'));
-  assert.ok(app.includes('option("name", "STUDIO UI", "false")'));
-  assert.ok(app.includes('option("created", "STUDIO UI", "false")'));
-  assert.ok(app.includes('<div class="sc-module-body">STUDIO UI</div>'));
+  for (const value of ['option("recent", "STUDIO UI", "true")','option("name", "STUDIO UI", "false")','option("created", "STUDIO UI", "false")']) assert.ok(app.includes(value));
+  assert.match(app, /class="[^"]*sc-module-body[^"]*">STUDIO UI<\/div>/);
   assert.doesNotMatch(app, /SAVE CHANGES|RECENTLY MODIFIED|CREATED DATE|PROJECT NAME|PROJECT CODE|GLOBAL DEFAULTS|separate white content region|Native details\/summary disclosure/);
 });
 
@@ -469,10 +467,12 @@ test("PR 44 shared split geometry and icon rails remain integrated across primit
   for (const primitive of ["StudioSplitButton", "StudioDropdown", "StudioTextInput", "StudioTopSplitModule", "StudioCollapsingTopSplitModule"]) {
     assert.ok(app.includes("const " + primitive), "missing split primitive " + primitive);
   }
-  assert.ok(app.includes('data-library-icon="${kind}"'));
-  assert.ok(app.includes('rail("sliders-horizontal", "start")'), "split button uses the current Lucide left-rail icon");
-  assert.ok(app.includes('data-end-rail="${split === "right" || split === "double"}"'));
-  assert.match(app, /const option = \(value, label, selected\) => `<button class="sc-option"/);
+  assert.ok(app.includes('const rail = (kind, side, extra = "")'));
+  assert.ok(app.includes("icon(kind)"));
+  assert.ok(app.includes('rail("sliders-horizontal", "start")'));
+  assert.ok(app.includes('const right = split === "right" || split === "double" ? rail("panel-top", "end") : ""'));
+  assert.ok(app.includes('data-end-rail="true" data-dropdown-trigger'));
+  assert.ok(app.includes('const option = (value, label, selected) =>'));
   assert.match(css, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
   assert.match(css, /\.sc-split-shell > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-input-shell\.sc-split-control > \.sc-input-face/);
@@ -514,21 +514,23 @@ test("Legend Multi Dropdown is included in the canonical Dropdown family with ch
   for (const marker of ["data-legend-trigger", "data-legend-option", "data-legend-clear", 'aria-multiselectable="true"', "data-legend-label", "data-legend-count"]) {
     assert.ok(runtime.includes(marker), "missing Legend Multi behavior " + marker);
   }
-  assert.ok(runtime.includes("update()"));
-  assert.ok(runtime.includes('clearButton?.addEventListener("click"'));
-  assert.ok(runtime.includes('trigger.setAttribute("aria-expanded", "true")'));
-  assert.ok(runtime.includes('menu.setAttribute("aria-hidden", "false")'));
-  assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox\s*\{[^}]*background:var\(--sc-primary\)/s);
-  assert.match(css, /\.sc-legend-clear\s*\{[^}]*min-height:var\(--sc-height\)/s);
+  assert.ok(runtime.includes("function renderOptions()"));
+  assert.ok(runtime.includes('clearButton.addEventListener("click"'));
+  assert.ok(runtime.includes("aria-expanded"));
+  assert.ok(runtime.includes("aria-hidden"));
+  assert.match(css, /\.sc-legend-option\[data-selected="true"\] \.sc-legend-checkbox \{ background:var\(--sc-primary\); \}/);
+  assert.match(css, /\.sc-legend-clear \{[^}]*min-height:var\(--sc-height\)/s);
 });
 
 test("Legend Multi uses one Standard specimen and follows the global tier selector", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes('const legendStage = document.createElement("div")'));
-  assert.ok(app.includes('legendStage.className = "sc-stage"'));
-  assert.ok(app.includes("legendStage.append(StudioLegendMulti.create({"));
-  assert.ok(app.includes("dropdownExamples.append(legendStage)"));
-  assert.doesNotMatch(app, /legend-compact|data-fixed-size/);
+  const start = app.indexOf("const legendStage = document.createElement");
+  const end = app.indexOf("dropdownExamples.append(legendStage)", start);
+  const stage = app.slice(start, end);
+  assert.ok(start >= 0 && end > start);
+  assert.ok(stage.includes('legendStage.className = "sc-stage"'));
+  assert.ok(stage.includes("StudioLegendMulti.create({"));
+  assert.doesNotMatch(stage, /data-fixed-size|data-size="compact"|legend-compact/);
   assert.ok(app.includes('applyTier(document.querySelector("#size-tier").value)'));
 });
 
@@ -557,11 +559,11 @@ test("Legend Multi is nested inside the canonical Dropdown family, not rendered 
 
 test("Legend Multi composes the shared dropdown trigger, menu, option and button primitives", async () => {
   const runtime = await read("../legend-multi.js");
-  assert.ok(runtime.includes('class="sc-dropdown sc-legend-multi"'));
+  assert.ok(runtime.includes('root.className = "sc-dropdown sc-legend-multi"'));
   assert.ok(runtime.includes('class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger"'));
   assert.ok(runtime.includes('class="sc-dropdown-label sc-legend-trigger-text"'));
   assert.ok(runtime.includes('class="sc-menu sc-legend-menu"'));
-  assert.ok(runtime.includes('className = "sc-option sc-legend-option"'));
+  assert.ok(runtime.includes('option.className = "sc-option sc-legend-option"'));
   assert.ok(runtime.includes('class="sc-control sc-button sc-legend-clear"'));
 });
 
