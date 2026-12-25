@@ -2512,5 +2512,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 
-/* Prevent iOS focus auto-zoom while retaining tier sizing on larger screens. */
-@media(max-width:700px) { .sc-input { font-size:16px; } }
+/* Prevent iOS focus auto-zoom on text controls and the global tier selector. */
+@media (max-width:700px) {
+  .sc-input { font-size:16px; }
+  .sc-tier select { font-size:16px; }
+}
