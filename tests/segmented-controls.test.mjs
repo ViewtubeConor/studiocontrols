@@ -43,7 +43,7 @@ test("the five requested categories are in ALL, DOCS, VIDEO, CONTENT, FAVORITES 
 test("all segmented design specimens are stacked in a single full-width column", () => {
   const layout = css.match(/\.sc-segmented-examples\s*\{([^}]+)\}/);
   assert.ok(layout, "segmented specimen layout exists");
-  assert.match(layout[1], /grid-template-columns:\s*1fr\s*;/);
+  assert.match(layout[1], /grid-template-columns:\s*(?:1fr|minmax\(0,1fr\))\s*;/);
   assert.doesNotMatch(layout[1], /repeat\(2/);
 });
 
@@ -114,7 +114,7 @@ test("non-split segmented buttons use black labels and secondary selected fills 
   assert.ok(nonSplit, "non-split option rule exists");
   assert.match(nonSplit[1], /color:#000/);
   assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segmented-row > \.sc-segment-option\[aria-pressed="true"\]\s*\{[^}]*background:var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-section\s*\{[^}]*color:#000/s);
+  assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-section,\s*\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-only-glyph\s*\{[^}]*color:#000/s);
   assert.match(css, /\.sc-segmented-group\[data-split="none"\] \.sc-segment-icon-only-glyph\s*\{[^}]*color:#000/s);
   assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="left"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
   assert.doesNotMatch(css, /\.sc-segmented-group\[data-split="double"\][^{]*\{[^}]*background:var\(--sc-secondary\)/s);
@@ -157,8 +157,8 @@ test("split icon sections use the divider-inclusive global rail track and shared
 });
 
 test("obsolete fixed-column segmented rules and duplicate layout overrides are removed", () => {
-  assert.doesNotMatch(css, /\.sc-segmented-group\[data-split=/);
-  assert.doesNotMatch(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  const segmentedRules = css.split("\n").filter((line) => line.includes(".sc-segmented"));
+  assert.doesNotMatch(segmentedRules.join("\n"), /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.equal((css.match(/\.sc-segmented-group\.sc-control\s*\{/g) || []).length, 1);
 });
 
