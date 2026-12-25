@@ -557,7 +557,7 @@ test("Legend Multi composes the shared dropdown trigger, menu, option and button
   assert.ok(runtime.includes('class="sc-dropdown-label sc-legend-trigger-text"'));
   assert.ok(runtime.includes('class="sc-menu sc-legend-menu"'));
   assert.ok(runtime.includes('option.className = "sc-option sc-legend-option"'));
-  assert.ok(runtime.includes('clearButton.className = "sc-control sc-button sc-legend-clear"'));
+  assert.ok(runtime.includes('class="sc-control sc-button sc-legend-clear"'));
 });
 test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion contract", async () => {
   const runtime = await read("../legend-multi.js");
