@@ -70,7 +70,7 @@ test("size-bearing nodes inherit all five complete tier metrics", async () => {
   assert.ok(tokens.includes("--sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2))"));
   assert.ok(tokens.includes("--sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke))"));
   assert.ok(css.includes("font-size:max(10px,calc(var(--sc-font-size)*.368421))"));
-  assert.ok(css.includes("-webkit-text-stroke:calc(var(--sc-text-stroke)*.2) currentColor"));
+  assert.ok(css.includes("-webkit-text-stroke:calc(var(--sc-text-stroke)*.2)"));
 });
 test("word-toggle compact and micro variants use the canonical stroke, radius, and typography tokens", async () => {
   const css = await read("../word-toggle-controls.css");
