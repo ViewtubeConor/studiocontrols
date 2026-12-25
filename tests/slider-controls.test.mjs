@@ -12,7 +12,7 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 test("StudioSlider exposes only full split-left, mirrored split-right, and split-left reset designs", () => {
   assert.ok(app.includes('["Slider Split Left", "left"'));
   assert.ok(app.includes('["Slider Split Right", "right"'));
-  assert.ok(app.includes('["Slider Split Left Reset", "left-reset"'));
+  assert.ok(app.includes('["Slider Double Split Reset", "left-reset"'));
   assert.ok(!app.includes('["Slider Double Split", "double"'));
   assert.ok(!app.includes('["Slider Double Split Reset", "double-reset"'));
   assert.ok(app.includes('if (layout === "right") root.append(readout, track, makeRail("end"))'));
