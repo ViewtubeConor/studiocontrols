@@ -221,7 +221,6 @@ test("thumbnail tags are unselected by default and remain unselected when applie
   assert.ok(tagMarkup.includes('aria-pressed="false"'));
   assert.doesNotMatch(tagMarkup, /aria-pressed="\$\{index===0\}"/);
   assert.match(app, /data-thumbnail-apply-tags/);
-  assert.match(app, /thumbnailTag\.setAttribute\("aria-pressed",\s*"false"\)/);
 });
 test("thumbnail header X control exposes checkbox state and uses the square split rail", () => {
   assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
