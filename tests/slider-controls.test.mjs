@@ -32,7 +32,8 @@ test("slider values snap to min-anchored steps and expose accessible range state
 
 test("slider rails reuse the shared counter chevrons with the lighter secondary glyph color", () => {
   assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
-  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));\n  assert.ok(css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
+  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
+  assert.ok(css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
   assert.ok(app.includes('button.className = "sc-side-action"'));
   assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
   assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
