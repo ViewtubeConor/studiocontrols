@@ -1,12 +1,13 @@
 /* Shared native top-layer behavior for every Studio Controls menu.
    CSS anchor positioning is the primary path: the browser keeps each menu fixed to its
-   trigger without JS viewport measurements or scroll polling. Older browsers that support
-   Popover but not CSS anchors use a frame-coalesced fixed-position fallback. */
+   trigger without JS viewport measurements or scroll polling. Popover-capable browsers
+   without CSS anchors use a frame-coalesced fixed-position fallback. */
 (() => {
   "use strict";
   let sequence = 0;
   let fallbackFrame = 0;
-  const fallbackAnchors = new Map();
+  const fallbackMenus = new Set();
+  const fallbackTriggers = new WeakMap();
 
   const supportsAnchors = () => Boolean(
     globalThis.CSS?.supports?.("position-anchor", "--sc-dropdown-anchor-test")
@@ -15,27 +16,45 @@
   );
 
   function positionFallback(menu, trigger) {
-    if (!menu.matches(":popover-open")) return;
+    if (!menu.matches(":popover-open") || !trigger.isConnected) return;
     const anchor = trigger.getBoundingClientRect();
     const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const maxHeight = Math.max(0, viewportHeight - 16);
+    menu.style.maxHeight = maxHeight + "px";
+    menu.style.overflowY = "auto";
+
     const menuRect = menu.getBoundingClientRect();
-    const width = Math.min(Math.max(anchor.width, menuRect.width), viewportWidth - 16);
+    const widthMode = menu.dataset.scLayerWidth || "trigger";
+    const desiredWidth = widthMode === "content"
+      ? Math.max(anchor.width, menu.scrollWidth, menuRect.width)
+      : anchor.width;
+    const width = Math.min(desiredWidth, Math.max(0, viewportWidth - 16));
     const left = Math.max(8, Math.min(anchor.left, viewportWidth - width - 8));
-    const below = anchor.bottom + 4;
-    const top = below + menuRect.height <= viewportHeight - 8
-      ? below
-      : Math.max(8, anchor.top - menuRect.height - 4);
     menu.style.left = left + "px";
-    menu.style.top = top + "px";
     menu.style.width = width + "px";
+
+    const measuredHeight = menu.getBoundingClientRect().height;
+    const below = anchor.bottom + 4;
+    const above = anchor.top - measuredHeight - 4;
+    const top = below + measuredHeight <= viewportHeight - 8
+      ? below
+      : Math.max(8, above);
+    menu.style.top = top + "px";
   }
 
   function scheduleFallbackPosition() {
     if (fallbackFrame) return;
     fallbackFrame = requestAnimationFrame(() => {
       fallbackFrame = 0;
-      fallbackAnchors.forEach((trigger, menu) => positionFallback(menu, trigger));
+      fallbackMenus.forEach((menu) => {
+        const trigger = fallbackTriggers.get(menu);
+        if (!menu.isConnected || !trigger?.isConnected || !menu.matches(":popover-open")) {
+          fallbackMenus.delete(menu);
+          return;
+        }
+        positionFallback(menu, trigger);
+      });
     });
   }
 
@@ -46,6 +65,14 @@
     window.addEventListener("resize", scheduleFallbackPosition);
     window.visualViewport?.addEventListener("scroll", scheduleFallbackPosition);
     window.visualViewport?.addEventListener("resize", scheduleFallbackPosition);
+    if (typeof MutationObserver === "function" && document.documentElement) {
+      const observer = new MutationObserver(() => {
+        fallbackMenus.forEach((menu) => {
+          if (!menu.isConnected) fallbackMenus.delete(menu);
+        });
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
   }
 
   function attach(trigger, menu) {
@@ -53,15 +80,16 @@
     menu.dataset.scLayerAttached = "true";
 
     if (typeof menu.showPopover !== "function") {
-      // Keep the best available fixed-position behavior; modern supported clients use Popover.
+      // Without Popover, retain each menu family's existing ancestor-relative CSS
+      // positioning. Fixed positioning here would interpret top:100% against the viewport.
       menu.dataset.scLayerLegacyFallback = "true";
-      menu.style.position = "fixed";
       menu.style.zIndex = "2147483000";
       return;
     }
 
     menu.setAttribute("popover", "manual");
     menu.dataset.scNativeTopLayer = "true";
+    menu.dataset.scLayerWidth = menu.classList.contains("pb-panel") ? "content" : "trigger";
     menu.style.position = "fixed";
     menu.style.inset = "auto";
     menu.style.margin = "4px 0 0";
@@ -78,9 +106,8 @@
       return;
     }
 
-    // Do not remove the Popover attribute when anchor positioning is unavailable:
-    // that was the path that left Legend and playlist menus clipped by their modules.
-    fallbackAnchors.set(menu, trigger);
+    // Keep Popover even without CSS anchors so menus still escape clipping ancestors.
+    fallbackTriggers.set(menu, trigger);
     installFallbackListeners();
   }
 
@@ -89,16 +116,27 @@
     menu.hidden = false;
     if (menu.dataset.scNativeTopLayer === "true" && !menu.matches(":popover-open")) {
       menu.showPopover();
-      const trigger = fallbackAnchors.get(menu);
-      if (trigger) positionFallback(menu, trigger);
+      const trigger = fallbackTriggers.get(menu);
+      if (trigger) {
+        fallbackMenus.add(menu);
+        positionFallback(menu, trigger);
+      }
     }
   }
 
   function close(menu) {
     if (!menu) return;
+    fallbackMenus.delete(menu);
     if (menu.dataset.scNativeTopLayer === "true" && menu.matches(":popover-open")) menu.hidePopover();
     menu.hidden = true;
   }
 
-  globalThis.StudioDropdownLayer = Object.freeze({ attach, open, close });
+  function detach(menu) {
+    if (!menu) return;
+    close(menu);
+    fallbackTriggers.delete(menu);
+    menu.removeAttribute("data-sc-layer-attached");
+  }
+
+  globalThis.StudioDropdownLayer = Object.freeze({ attach, open, close, detach });
 })();
