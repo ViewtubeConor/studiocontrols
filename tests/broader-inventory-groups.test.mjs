@@ -29,7 +29,7 @@ test("Publisher Bar is primarily a Dropdown specimen and is not mounted twice as
   assert.match(dropdowns, /publish-bar/);
   assert.doesNotMatch(compositions, /publish-bar/);
   assert.match(groups, /sc-specimen-publish-bar/);
-  assert.match(groups, /data-library-secondary-groups/);
+  assert.match(groups, /librarySecondaryGroups/);
 });
 
 test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
