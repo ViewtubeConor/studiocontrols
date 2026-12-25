@@ -20,8 +20,8 @@ test("word and number arrow glyphs inherit the lighter secondary default and glo
   const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
   assert.ok(buttonStart >= 0 && buttonRule.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
   for (const rule of [valueRule, sideRule]) {
-    assert.ok(rule.includes("width:min(var(--sc-font-size),90%)"));
-    assert.ok(rule.includes("height:min(var(--sc-font-size),90%)"));
+    assert.ok(rule.includes("width:min(var(--sc-icon-size, var(--sc-font-size)),90%)"));
+    assert.ok(rule.includes("height:min(var(--sc-icon-size, var(--sc-font-size)),90%)"));
     assert.ok(rule.includes("stroke-width:var(--sc-icon-stroke)"));
   }
 });
