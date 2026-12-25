@@ -17,6 +17,8 @@
   --sc-scale-ratio: 1;
   --sc-composition-scale: 1;
   --sc-focus-ratio: .65;
+  --sc-focus: var(--sc-stroke);
+  --sc-focus-outline: var(--sc-focus);
   --sc-focus-offset: 0px;
   --sc-focus-fade: 500ms;
   --sc-focus-text-color: #000;
