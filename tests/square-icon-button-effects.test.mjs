@@ -63,6 +63,6 @@ test("square icon like feedback animates badge contents without moving the ancho
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   assert.ok(app.includes('class="sc-square-badge" data-vt-square-badge'));
-  assert.ok(css.includes('.sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-badge] .sc-square-badge-content { animation:sc-square-like-pop'));
+  assert.ok(css.includes('.sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-badge] .sc-square-badge-content { display:inline-block; animation:sc-square-like-pop'));
   assert.doesNotMatch(css, /\[data-vt-square-badge\]\s*\{[^}]*animation:sc-square-like-pop/);
 });
