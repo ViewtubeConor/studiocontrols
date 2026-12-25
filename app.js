@@ -345,7 +345,6 @@ const StudioContainer = () => `
     data-vt-studio-control-family="module"
     data-vt-library-component="StudioContainer"
     data-family="module"
-    data-vt-library-component="StudioContainer"
     data-size="standard"
     role="region"
     aria-label="Container"
