@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIEWTUBE Vault — Mega Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+
+:root {
+  --stroke: 2px;
+  --ink: #000;
+  --paper: #f5f5f2;
+  --panel-bg: #f9f9f9;
+  --tag-bg: #e5e5e5;
+  --header-h: 32px;
+  
+  /* Spectrum Palette */
+  --c-rose: #FA618A; --c-coral: #FF7F6B; --c-orange: #FFA85C;
+  --c-yellow: #FFDA47; --c-lime: #C0F240; --c-green: #3FEE56;
+  --c-teal: #4EE4BE; --c-cyan: #36E0F6; --c-royal: #528FFA;
+  --c-purple: #A467F4; --c-magenta: #F55EFC; --c-pink: #FF7AC8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; padding: 24px; background: var(--paper); color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom Scrollbars */
+* { scrollbar-width: auto; scrollbar-color: #000 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #000; border: 0; }
+
+/* ---------------------------------------------------
+   GLOBAL MODULE SYSTEM
+--------------------------------------------------- */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  grid-auto-flow: dense;
+}
+@media (min-width: 768px) { .module-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .module-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1440px) { .module-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.vt-mod {
+  border: var(--stroke) solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 0 0 #000;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.vt-mod:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 #000; }
+
+.vt-header {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) auto;
+  height: var(--header-h);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+.vt-icon-sq {
+  width: 32px; height: 100%; display: grid; place-items: center;
+  border-right: var(--stroke) solid var(--ink);
+}
+.vt-icon-sq svg { width: 16px; height: 16px; stroke-width: 2.5; }
+.vt-title {
+  display: flex; align-items: center; padding: 0 10px;
+  font-size: 11px; font-weight: 900; text-transform: uppercase;
+  letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.vt-header-action {
+  display: flex; align-items: center; padding: 0 8px;
+  border-left: var(--stroke) solid var(--ink); font-size: 10px; font-weight: 900; cursor: pointer;
+}
+.vt-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+/* ---------------------------------------------------
+   ATOMIC COMPONENTS
+--------------------------------------------------- */
+.vt-btn {
+  height: 24px; padding: 0 8px; border: var(--stroke) solid var(--ink);
+  border-radius: 4px; background: #fff; color: #000; font-size: 9px; font-weight: 900;
+  text-transform: uppercase; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+}
+.vt-btn:active, .vt-btn.active { background: #000; color: #fff; }
+
+.vt-input, .vt-select {
+  height: 24px; padding: 0 8px; border: var(--stroke) solid var(--ink);
+  border-radius: 4px; background: #fff; font-family: "Inter", sans-serif;
+  font-weight: 800; font-size: 9px; text-transform: uppercase; outline: none;
+}
+.vt-input:focus, .vt-select:focus { border-color: var(--c-cyan); }
+
+/* Range Sliders */
+input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; height: 14px; width: 14px; border-radius: 3px;
+  background: var(--c-lime); border: 2px solid #000; cursor: pointer; margin-top: -5px;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%; height: 4px; cursor: pointer; background: #ddd; border: 2px solid #000; border-radius: 2px;
+}
+
+/* ---------------------------------------------------
+   TAG SYSTEM INLINE UI
+--------------------------------------------------- */
+.tb {
+  display: inline-flex; align-items: center; gap: 2px; height: 18px; padding: 1px 5px;
+  border: 1.5px solid var(--tag-stroke); border-radius: 4px;
+  background: linear-gradient(var(--tag-fill), var(--tag-fill)), #fff;
+  color: var(--tag-stroke); font-size: 9px; line-height: 1.3; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .3px; cursor: pointer; user-select: none;
+}
+.tag-panel { position: relative; padding: 6px; background: var(--tag-bg); display: flex; flex-direction: column; gap: 6px; border-bottom: var(--stroke) solid var(--ink);}
+.tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.add-tag-btn {
+  width: 18px; height: 18px; border: var(--stroke) solid var(--ink); border-radius: 4px;
+  background: var(--c-green); display: grid; place-items: center; font-weight: 900; cursor: pointer;
+}
+.tag-editor-ui {
+  display: none; position: absolute; z-index: 10; top: 6px; right: 6px;
+  padding: 4px; background: var(--tag-bg); border: var(--stroke) solid var(--ink);
+  border-radius: 6px; gap: 4px; align-items: center;
+}
+.tag-panel.editing .tag-editor-ui { display: flex; }
+.tag-panel.editing .add-tag-btn { opacity: 0; pointer-events: none; }
+
+/* ---------------------------------------------------
+   TOOL-SPECIFIC CLASSES
+--------------------------------------------------- */
+/* Search & Uploader */
+.search-bar-row { padding: 8px; background: var(--panel-bg); border-bottom: var(--stroke) solid var(--ink); display: flex; gap: 8px; }
+.filter-row { padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; background: #fff; }
+.dropzone {
+  flex: 1; margin: 8px; border: 2px dashed #999; border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #fafafa; cursor: pointer; min-height: 120px; transition: 0.2s;
+}
+.dropzone:hover { background: var(--c-lime); border: 2px solid var(--ink); }
+
+/* Text & Image Editors */
+.toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #eaeaea; border-bottom: var(--stroke) solid var(--ink); }
+.toolbar-btn { width: 24px; height: 24px; display: grid; place-items: center; border: var(--stroke) solid var(--ink); background: #fff; border-radius: 4px; cursor: pointer; }
+.toolbar-btn:hover { background: var(--c-cyan); }
+.color-picker { width: 24px; height: 24px; padding: 0; border: var(--stroke) solid var(--ink); border-radius: 4px; cursor: pointer; }
+.editor-canvas { flex: 1; padding: 12px; font-family: sans-serif; font-size: 14px; outline: none; background: #fff; min-height: 150px; overflow-y: auto;}
+.slider-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.slider-label { width: 70px; font-size: 9px; font-weight: 900; text-transform: uppercase; }
+
+/* Media Player & Transcript */
+.player-frame { width: 100%; aspect-ratio: 16/9; background: #111; position: relative; border-bottom: var(--stroke) solid var(--ink); }
+.player-controls { display: flex; align-items: center; gap: 8px; padding: 8px; background: #fff; }
+.timeline { flex: 1; height: 8px; background: #ddd; border: 2px solid #000; border-radius: 4px; position: relative; }
+.timeline-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 45%; background: var(--c-rose); border-right: 2px solid #000; }
+.transcript-box { padding: 8px; font-size: 10px; font-weight: 800; line-height: 1.6; overflow-y: auto; min-height: 160px; }
+.ts-stamp { background: #000; color: var(--c-cyan); padding: 1px 4px; border-radius: 4px; margin-right: 4px; }
+.meta-row { display: flex; justify-content: space-between; border-bottom: 2px dotted #ccc; padding: 4px 0; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.meta-row:last-child { border-bottom: none; }
+
+/* Lists & Assets */
+.mini-list { display: flex; flex-direction: column; gap: 6px; padding: 8px; overflow-y: auto; max-height: 200px; flex: 1;}
+.mini-item {
+  border: var(--stroke) solid var(--ink); border-radius: 6px; padding: 6px 8px;
+  background: var(--panel-bg); display: flex; justify-content: space-between; align-items: center;
+  font-size: 9px; font-weight: 800; cursor: pointer; text-transform: uppercase;
+}
+.mini-item:hover { background: var(--c-cyan); }
+.list-item { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 2px dotted #ccc; background: #fff; cursor: pointer; }
+.list-item:hover { background: var(--panel-bg); }
+.list-item:last-child { border-bottom: none; }
+.list-thumb { width: 48px; height: 27px; background: #111; border: var(--stroke) solid var(--ink); border-radius: 4px; object-fit: cover; }
+.list-icon { width: 28px; height: 28px; display: grid; place-items: center; background: var(--tag-bg); border: var(--stroke) solid var(--ink); border-radius: 4px; }
+.list-info { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.list-title { font-size: 10px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Notes Area */
+.vt-notes {
+  width: 100%; flex: 1; border: none; outline: none; padding: 8px;
+  font-size: 9px; font-weight: 800; text-transform: uppercase; resize: none; min-height: 48px;
+}
+.vt-notes:focus { background: #f0f8ff; }
+</style>
+</head>
+<body>
+
+<header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-black uppercase tracking-tighter leading-none">Vault <span style="color: var(--c-cyan);">Mega Dashboard</span></h1>
+    <p class="text-xs font-bold uppercase tracking-widest text-gray-500 mt-1">Unified Toolboxes & Mixed Asset Modules</p>
+  </div>
+  <button class="vt-btn !h-8 !px-4 !bg-black !text-white !font-black !text-xs shadow-[2px_2px_0_0_#ccc]">EXPORT MANIFEST</button>
+</header>
+
+<main class="module-grid">
+
+  <!-- ==========================================
+       FUNCTIONAL TOOLS (Col Span 2)
+       ========================================== -->
+
+  <!-- 1. Search & Filter Tool -->
+  <article class="vt-mod md:col-span-2" style="background: var(--c-yellow);">
+    <div class="vt-header bg-black text-var(--c-yellow)" style="color: var(--c-yellow); border-color: #000;">
+      <div class="vt-icon-sq bg-var(--c-yellow)" style="background: var(--c-yellow); color: #000; border-color: #000;"><i data-lucide="search"></i></div>
+      <div class="vt-title">VAULT SEARCH & FILTER</div>
+      <div class="vt-header-action bg-white text-black" style="border-color: #000;">124 ASSETS</div>
+    </div>
+    <div class="vt-body bg-white">
+      <div class="search-bar-row">
+        <input type="text" class="vt-input flex-1" placeholder="Search filenames, tags, or extensions...">
+        <select class="vt-input w-32">
+          <option>SORT: NEWEST</option>
+          <option>SORT: A-Z</option>
+          <option>SORT: SIZE</option>
+        </select>
+      </div>
+      <div class="filter-row bg-yellow-50">
+        <button class="vt-btn active">ALL MEDIA</button>
+        <button class="vt-btn">VIDEOS</button>
+        <button class="vt-btn">IMAGES</button>
+        <button class="vt-btn">AUDIO</button>
+        <button class="vt-btn">DOCS & SCRIPTS</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. Dragon Drop Uploader -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-lime)" style="background: var(--c-lime);">
+      <div class="vt-icon-sq bg-var(--c-purple)" style="background: var(--c-purple); color: #fff;"><i data-lucide="upload-cloud"></i></div>
+      <div class="vt-title">DRAGON DROP UPLOADER</div>
+    </div>
+    <div class="vt-body bg-white flex flex-row">
+      <div class="dropzone">
+        <i data-lucide="plus-circle" class="w-8 h-8 mb-2"></i>
+        <div class="font-black text-[10px] uppercase tracking-widest text-gray-500">DROP FILES HERE</div>
+      </div>
+      <div class="w-1/3 p-2 flex flex-col gap-2 border-l-2 border-black bg-lime-50">
+        <label class="font-black text-[9px] uppercase">Default Upload Tag</label>
+        <input type="text" class="vt-input" value="RAW_FOOTAGE">
+        <label class="font-black text-[9px] uppercase mt-2">Auto-Actions</label>
+        <label class="text-[9px] font-bold uppercase flex items-center gap-1"><input type="checkbox" checked> Generate Proxies</label>
+        <label class="text-[9px] font-bold uppercase flex items-center gap-1"><input type="checkbox" checked> Run AI Vision</label>
+        <button class="vt-btn mt-auto !bg-black !text-var(--c-lime)" style="color: var(--c-lime);">BROWSE</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. Global Tag Cloud -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-rose)" style="background: var(--c-rose); color: #fff;">
+      <div class="vt-icon-sq bg-var(--c-teal)" style="background: var(--c-teal); color: #000;"><i data-lucide="tags"></i></div>
+      <div class="vt-title">GLOBAL TAG SYSTEM</div>
+      <div class="vt-header-action bg-white text-black">BUILDER</div>
+    </div>
+    <div class="vt-body bg-white flex flex-col">
+      <div class="tag-cloud p-3 flex-1" id="globalTagCloud">
+        <!-- Rendered via JS -->
+      </div>
+      <div class="p-2 border-t-2 border-black bg-rose-50 display flex gap-2">
+        <input type="text" class="vt-input flex-1" placeholder="CREATE NEW TAG...">
+        <button class="vt-btn !bg-var(--c-rose) !text-white" style="background: var(--c-rose);">ADD TAG</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. Media Player & Inspector -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-cyan)" style="background: var(--c-cyan);">
+      <div class="vt-icon-sq bg-var(--c-orange)" style="background: var(--c-orange);"><i data-lucide="play-circle"></i></div>
+      <div class="vt-title">MEDIA PLAYER & INSPECTOR</div>
+    </div>
+    <div class="vt-body bg-white flex flex-col sm:flex-row">
+      <div class="w-full sm:w-3/5 border-b-2 sm:border-b-0 sm:border-r-2 border-black flex flex-col">
+        <div class="player-frame bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600')] bg-cover bg-center">
+          <div class="absolute inset-0 flex items-center justify-center"><div class="w-10 h-10 bg-white border-2 border-black rounded flex items-center justify-center shadow-[2px_2px_0_0_#000] cursor-pointer"><i data-lucide="play" class="ml-1"></i></div></div>
+        </div>
+        <div class="player-controls">
+          <i data-lucide="pause" class="w-3 h-3"></i>
+          <div class="timeline"><div class="timeline-fill"></div></div>
+          <span class="font-black text-[9px]">0:45 / 1:20</span>
+        </div>
+      </div>
+      <div class="w-full sm:w-2/5 p-2 bg-cyan-50 flex flex-col gap-1 overflow-y-auto">
+        <h4 class="font-black text-[10px] uppercase border-b-2 border-black mb-1 pb-1">VLOG_DAY1.MP4</h4>
+        <div class="meta-row"><span>RES</span><span>4K (3840x2160)</span></div>
+        <div class="meta-row"><span>FPS</span><span>59.94</span></div>
+        <div class="meta-row"><span>CODEC</span><span>H.265 / HEVC</span></div>
+        <div class="meta-row"><span>SIZE</span><span>1.2 GB</span></div>
+        <button class="vt-btn mt-auto !w-full justify-center">SEND TO EDITOR</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. AI Transcript Editor -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-black text-var(--c-green)" style="color: var(--c-green);">
+      <div class="vt-icon-sq bg-var(--c-green)" style="background: var(--c-green); color: #000;"><i data-lucide="mic"></i></div>
+      <div class="vt-title">AI TRANSCRIPT EDITOR</div>
+      <div class="vt-header-action bg-white text-black">COPY TXT</div>
+    </div>
+    <div class="vt-body bg-white flex flex-col">
+      <div class="transcript-box flex-1">
+        <p class="mb-2"><span class="ts-stamp">00:00</span> Alright guys, welcome back to the channel.</p>
+        <p class="mb-2 bg-green-100 border-l-2 border-green-500 pl-1"><span class="ts-stamp">00:05</span> Today we are building the ultimate digital asset management tool.</p>
+        <p class="mb-2"><span class="ts-stamp">00:12</span> It has a built in AI transcript editor so you can easily pull quotes for shorts.</p>
+      </div>
+      <div class="p-2 border-t-2 border-black bg-gray-100 flex gap-2">
+        <button class="vt-btn">EXTRACT QUOTES</button>
+        <button class="vt-btn">GENERATE SRT</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==========================================
+       ADVANCED EDITORS (Col Span 2, Row Span 2)
+       ========================================== -->
+
+  <!-- 6. Text Document Editor -->
+  <article class="vt-mod md:col-span-2 row-span-2">
+    <div class="vt-header bg-var(--c-yellow)" style="background: var(--c-yellow);">
+      <div class="vt-icon-sq" style="background: #fff;"><i data-lucide="file-edit"></i></div>
+      <div class="vt-title flex-1">RICH TEXT EDITOR</div>
+      <div class="flex items-center gap-2 pr-2">
+        <button class="vt-btn !bg-white">UPLOAD TXT</button>
+        <button class="vt-btn !bg-black !text-[var(--c-yellow)]" style="color: var(--c-yellow);">SAVE DOC</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select class="vt-select w-24"><option>Inter</option><option>Arial</option><option>Courier</option></select>
+      <select class="vt-select w-16"><option>14px</option><option>16px</option><option>24px</option></select>
+      <div class="w-[2px] h-6 bg-black mx-1"></div>
+      <button class="toolbar-btn"><i data-lucide="bold" class="w-4 h-4"></i></button>
+      <button class="toolbar-btn"><i data-lucide="italic" class="w-4 h-4"></i></button>
+      <button class="toolbar-btn"><i data-lucide="underline" class="w-4 h-4"></i></button>
+      <div class="w-[2px] h-6 bg-black mx-1"></div>
+      <button class="toolbar-btn"><i data-lucide="list" class="w-4 h-4"></i></button>
+      <button class="toolbar-btn"><i data-lucide="list-ordered" class="w-4 h-4"></i></button>
+      <div class="w-[2px] h-6 bg-black mx-1"></div>
+      <input type="color" class="color-picker" value="#000000" title="Text Color">
+      <input type="color" class="color-picker" value="#ffff00" title="Highlight Color">
+    </div>
+    <div class="editor-canvas" contenteditable="true">
+      <h1 style="font-size: 24px; font-weight: 900; text-transform: uppercase;">Video Script Outline</h1>
+      <br>
+      <p><b>[00:00] Intro:</b> Welcome back to the channel. Today we are looking at the new Vault system.</p>
+      <ul style="margin-left: 20px; list-style-type: disc;">
+        <li>Show B-Roll of the dashboard.</li>
+        <li>Highlight the <span style="background-color: #ffff00;">Neo-Brutalist UI</span>.</li>
+      </ul>
+      <p><br><b>[01:15] Main Content:</b> The editors are fully featured...</p>
+    </div>
+  </article>
+
+  <!-- 7. Image Studio Editor -->
+  <article class="vt-mod md:col-span-2 row-span-2">
+    <div class="vt-header bg-var(--c-pink)" style="background: var(--c-pink); color: #fff;">
+      <div class="vt-icon-sq" style="background: #fff; color: #000;"><i data-lucide="image"></i></div>
+      <div class="vt-title flex-1">IMAGE STUDIO</div>
+      <div class="flex items-center gap-2 pr-2">
+        <button class="vt-btn !bg-black !text-[var(--c-pink)]" style="color: var(--c-pink);">EXPORT</button>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row flex-1">
+      <div class="w-full sm:w-1/2 border-b-2 sm:border-b-0 sm:border-r-2 border-black bg-[#111] p-4 flex flex-col items-center justify-center relative min-h-[200px]">
+        <div class="w-full aspect-video bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600')] bg-cover bg-center border-2 border-white relative">
+          <div class="absolute inset-4 border-2 border-dashed border-white shadow-[0_0_0_999px_rgba(0,0,0,0.5)]">
+            <div class="absolute -top-1 -left-1 w-2 h-2 bg-white border border-black"></div>
+            <div class="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-black"></div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-4 absolute bottom-4">
+          <button class="vt-btn"><i data-lucide="crop"></i> CROP</button>
+          <button class="vt-btn"><i data-lucide="rotate-cw"></i></button>
+          <button class="vt-btn"><i data-lucide="flip-horizontal"></i></button>
+        </div>
+      </div>
+      <div class="w-full sm:w-1/2 p-4 bg-pink-50 overflow-y-auto">
+        <div class="slider-row"><span class="slider-label">Saturation</span><input type="range" value="65"></div>
+        <div class="slider-row"><span class="slider-label">Hue</span><input type="range" value="50"></div>
+        <div class="slider-row"><span class="slider-label">Highlight</span><input type="range" value="80"></div>
+        <div class="slider-row"><span class="slider-label">Shadow</span><input type="range" value="30"></div>
+        <div class="w-full h-[2px] bg-black my-4 border-b-2 border-dotted border-gray-400"></div>
+        <div class="slider-row"><span class="slider-label">Vignette</span><input type="range" value="20"></div>
+        <div class="slider-row"><span class="slider-label">Sepia</span><input type="range" value="0"></div>
+        <div class="slider-row"><span class="slider-label">Tint</span><input type="range" value="50"></div>
+        <div class="slider-row"><span class="slider-label">Warmth</span><input type="range" value="60"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 8. FFmpeg Process Engine -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-black text-var(--c-green)" style="color: var(--c-green);">
+      <div class="vt-icon-sq bg-var(--c-green)" style="background: var(--c-green); color: #000;"><i data-lucide="terminal"></i></div>
+      <div class="vt-title flex-1">FFMPEG ENGINE</div>
+      <div class="flex items-center gap-2 pr-2">
+        <button class="vt-btn !bg-var(--c-green) !text-black" style="background: var(--c-green);">RUN PROCESS</button>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row h-full">
+      <div class="w-full md:w-2/5 p-4 border-b-2 md:border-b-0 md:border-r-2 border-black bg-gray-100 flex flex-col gap-3">
+        <div>
+          <label class="block text-[9px] font-black uppercase mb-1">Target Asset</label>
+          <select class="vt-select w-full"><option>RAW_VLOG_04.MOV</option><option>AUDIO_TRACK.WAV</option></select>
+        </div>
+        <div>
+          <label class="block text-[9px] font-black uppercase mb-1">Action</label>
+          <select class="vt-select w-full">
+            <option>Compress & Convert (MP4)</option>
+            <option>Extract Audio (WAV)</option>
+            <option>Resize (720p Proxy)</option>
+            <option>Create GIF</option>
+            <option>Apply Watermark</option>
+          </select>
+        </div>
+        <div class="mt-auto flex flex-col gap-1">
+          <label class="flex items-center gap-2 text-[9px] font-bold uppercase"><input type="checkbox" checked class="border-2 border-black"> Use libx264</label>
+          <label class="flex items-center gap-2 text-[9px] font-bold uppercase"><input type="checkbox" checked class="border-2 border-black"> Hardware Accel</label>
+        </div>
+      </div>
+      <div class="w-full md:w-3/5 p-4 bg-[#0a0a0a] text-[#4ade80] font-mono text-[10px] overflow-y-auto max-h-[160px] leading-relaxed">
+        > ffmpeg -i RAW_VLOG_04.MOV -vcodec libx264 -crf 23 output.mp4<br>
+        > Input #0, mov,mp4,m4a,3gp, from 'RAW_VLOG_04.MOV':<br>
+        > Metadata:<br>
+        >   major_brand     : qt  <br>
+        >   minor_version   : 512<br>
+        > Stream #0:0: Video: h264, yuv420p, 3840x2160, 59.94 fps<br>
+        > Stream #0:1: Audio: aac, 48000 Hz, stereo, fltp<br>
+        > [libx264 @ 0x7f8] using cpu capabilities: MMX2 SSE2Fast SSSE3<br>
+        > frame= 1240 fps= 42 q=28.0 size= 14080kB time=00:00:20.69...
+      </div>
+    </div>
+  </article>
+
+  <!-- ==========================================
+       MINI VAULT LISTS (1 Column Each)
+       ========================================== -->
+
+  <!-- 9. Video Vault -->
+  <article class="vt-mod">
+    <div class="vt-header bg-var(--c-coral)" style="background: var(--c-coral);">
+      <div class="vt-icon-sq bg-black text-white"><i data-lucide="video"></i></div>
+      <div class="vt-title">VIDEO VAULT</div>
+      <div class="vt-header-action bg-white">42</div>
+    </div>
+    <div class="vt-body bg-coral-50">
+      <div class="mini-list">
+        <div class="mini-item"><span>INTRO_V4.MP4</span><span class="bg-white px-1 border border-black rounded">156 MB</span></div>
+        <div class="mini-item"><span>A_ROLL_CAM1.MOV</span><span class="bg-white px-1 border border-black rounded">4.2 GB</span></div>
+        <div class="mini-item"><span>B_ROLL_DRONE.MP4</span><span class="bg-white px-1 border border-black rounded">800 MB</span></div>
+        <div class="mini-item"><span>OUTRO_CARD.MP4</span><span class="bg-white px-1 border border-black rounded">45 MB</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 10. Image Vault -->
+  <article class="vt-mod">
+    <div class="vt-header bg-var(--c-purple)" style="background: var(--c-purple); color: #fff;">
+      <div class="vt-icon-sq bg-var(--c-yellow)" style="background: var(--c-yellow); color: #000;"><i data-lucide="image"></i></div>
+      <div class="vt-title">IMAGE VAULT</div>
+      <div class="vt-header-action bg-white text-black">18</div>
+    </div>
+    <div class="vt-body bg-purple-50">
+      <div class="mini-list">
+        <div class="mini-item"><span>THUMBNAIL_A.PNG</span><span class="bg-white px-1 border border-black rounded">2.4 MB</span></div>
+        <div class="mini-item"><span>THUMBNAIL_B.PNG</span><span class="bg-white px-1 border border-black rounded">2.1 MB</span></div>
+        <div class="mini-item"><span>CHANNEL_ART.JPG</span><span class="bg-white px-1 border border-black rounded">5.5 MB</span></div>
+        <div class="mini-item"><span>SPONSOR_LOGO.SVG</span><span class="bg-white px-1 border border-black rounded">12 KB</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 11. Scripts & Docs -->
+  <article class="vt-mod">
+    <div class="vt-header bg-var(--c-teal)" style="background: var(--c-teal);">
+      <div class="vt-icon-sq bg-var(--c-rose)" style="background: var(--c-rose); color: #fff;"><i data-lucide="file-text"></i></div>
+      <div class="vt-title">SCRIPTS & DOCS</div>
+      <div class="vt-header-action bg-white text-black">7</div>
+    </div>
+    <div class="vt-body bg-teal-50">
+      <div class="mini-list">
+        <div class="mini-item"><span>VLOG_OUTLINE.TXT</span><span class="bg-white px-1 border border-black rounded">4 KB</span></div>
+        <div class="mini-item"><span>SPONSOR_READ.DOCX</span><span class="bg-white px-1 border border-black rounded">12 KB</span></div>
+        <div class="mini-item"><span>RESEARCH.PDF</span><span class="bg-white px-1 border border-black rounded">1.2 MB</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 12. Free Library -->
+  <article class="vt-mod">
+    <div class="vt-header bg-white" style="border-bottom-width: 4px;">
+      <div class="vt-icon-sq bg-black text-var(--c-lime)" style="color: var(--c-lime);"><i data-lucide="library"></i></div>
+      <div class="vt-title">FREE LIBRARY</div>
+    </div>
+    <div class="vt-body bg-gray-100">
+      <div class="mini-list">
+        <div class="mini-item !bg-var(--c-lime)"><span>WHOOSH_PACK.ZIP</span><span class="bg-white px-1 border border-black rounded">SFX</span></div>
+        <div class="mini-item !bg-var(--c-cyan)"><span>LUT_BUNDLE.ZIP</span><span class="bg-white px-1 border border-black rounded">COLOR</span></div>
+        <div class="mini-item !bg-var(--c-pink)"><span>MOTION_GFX.ZIP</span><span class="bg-white px-1 border border-black rounded">VIDEO</span></div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- ==========================================
+       DYNAMIC ASSET MODULES & LISTS
+       ========================================== -->
+
+  <!-- 13. Standard Asset (1x1) -->
+  <article class="vt-mod">
+    <div class="vt-header bg-var(--c-cyan)" style="background: var(--c-cyan);">
+      <div class="vt-icon-sq bg-white"><i data-lucide="video"></i></div>
+      <div class="vt-title flex-1">STANDARD_1X1.MP4</div>
+      <input type="checkbox" class="w-4 h-4 mr-2 border-2 border-black rounded-sm appearance-none bg-white checked:bg-black self-center cursor-pointer">
+    </div>
+    <div class="w-full aspect-video bg-[url('https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=400')] bg-cover bg-center border-b-2 border-black relative">
+       <div class="absolute inset-0 flex items-center justify-center"><button class="w-8 h-6 bg-var(--c-yellow) border-2 border-black rounded shadow-[2px_2px_0_0_#000] flex items-center justify-center"><i data-lucide="play" class="w-3 h-3 ml-0.5"></i></button></div>
+       <span class="absolute bottom-1 right-1 bg-black text-white text-[8px] font-black px-1 rounded">156 MB</span>
+    </div>
+    <div class="tag-panel" id="tp_1">
+      <div class="flex gap-2">
+        <div class="tag-list">
+          <span class="tb" style="--tag-stroke:#FF7F6B; --tag-fill:rgba(255,127,107,0.35);">CINEMATIC<span class="x" onclick="this.parentElement.remove()">×</span></span>
+          <span class="tb" style="--tag-stroke:#FFDA47; --tag-fill:rgba(255,218,71,0.35);">GAMING<span class="x" onclick="this.parentElement.remove()">×</span></span>
+        </div>
+        <button class="add-tag-btn" onclick="document.getElementById('tp_1').classList.add('editing')">+</button>
+      </div>
+      <div class="tag-editor-ui">
+        <select class="vt-select w-20" onchange="document.getElementById('ti_1').value=this.value"><option value="">TAGS</option><option value="VLOG">VLOG</option></select>
+        <input type="text" id="ti_1" class="vt-input w-20" placeholder="NEW TAG">
+        <button class="vt-btn !h-6 !px-2 !bg-var(--c-green)" onclick="document.getElementById('tp_1').classList.remove('editing')">✓</button>
+      </div>
+    </div>
+    <textarea class="vt-notes bg-white" placeholder="Add notes..."></textarea>
+  </article>
+
+  <!-- 14. Wide Asset (2x1) -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-royal) text-white" style="background: var(--c-royal);">
+      <div class="vt-icon-sq bg-white text-black"><i data-lucide="image"></i></div>
+      <div class="vt-title flex-1">WIDE_LAYOUT_ASSET.PNG</div>
+      <input type="checkbox" class="w-4 h-4 mr-2 border-2 border-black rounded-sm appearance-none bg-white checked:bg-black self-center cursor-pointer">
+    </div>
+    <div class="flex flex-row flex-1">
+      <div class="w-1/3 bg-[url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=400')] bg-cover bg-center border-r-2 border-black relative">
+        <span class="absolute bottom-1 right-1 bg-white text-black text-[8px] font-black px-1 border border-black rounded">IMAGE</span>
+      </div>
+      <div class="w-2/3 flex flex-col bg-white">
+        <div class="tag-panel" id="tp_2">
+          <div class="flex gap-2">
+            <div class="tag-list">
+              <span class="tb" style="--tag-stroke:#4EE4BE; --tag-fill:rgba(78,228,190,0.35);">WIDE<span class="x" onclick="this.parentElement.remove()">×</span></span>
+              <span class="tb" style="--tag-stroke:#A467F4; --tag-fill:rgba(164,103,244,0.35);">THUMBNAIL<span class="x" onclick="this.parentElement.remove()">×</span></span>
+            </div>
+            <button class="add-tag-btn" onclick="document.getElementById('tp_2').classList.add('editing')">+</button>
+          </div>
+          <div class="tag-editor-ui">
+            <input type="text" id="ti_2" class="vt-input w-24" placeholder="NEW TAG">
+            <button class="vt-btn !h-6 !px-2 !bg-var(--c-green)" onclick="document.getElementById('tp_2').classList.remove('editing')">✓</button>
+          </div>
+        </div>
+        <textarea class="vt-notes flex-1 border-t-0" placeholder="Wide modules are great for dense lists where notes need to stretch horizontally..."></textarea>
+      </div>
+    </div>
+  </article>
+
+  <!-- 15. Tall Portrait Asset (1x2) -->
+  <article class="vt-mod row-span-2">
+    <div class="vt-header bg-var(--c-orange)" style="background: var(--c-orange);">
+      <div class="vt-icon-sq bg-white"><i data-lucide="smartphone"></i></div>
+      <div class="vt-title flex-1">TALL_PORTRAIT.MP4</div>
+      <input type="checkbox" class="w-4 h-4 mr-2 border-2 border-black rounded-sm appearance-none bg-white checked:bg-black self-center cursor-pointer">
+    </div>
+    <div class="w-full aspect-[9/16] bg-[url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=400')] bg-cover bg-center border-b-2 border-black relative">
+       <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-var(--c-yellow) border-2 border-black rounded-xl flex items-center justify-center shadow-[2px_2px_0_0_#000]"><i data-lucide="play" class="ml-1"></i></button>
+       <span class="absolute bottom-2 right-2 bg-black text-white text-[10px] font-black px-2 py-1 rounded">210 MB</span>
+    </div>
+    <div class="tag-panel" id="tp_3">
+      <div class="flex gap-2">
+        <div class="tag-list">
+          <span class="tb" style="--tag-stroke:#36E0F6; --tag-fill:rgba(54,224,246,0.35);">SHORT<span class="x" onclick="this.parentElement.remove()">×</span></span>
+        </div>
+        <button class="add-tag-btn" onclick="document.getElementById('tp_3').classList.add('editing')">+</button>
+      </div>
+      <div class="tag-editor-ui !right-auto !left-6">
+        <input type="text" id="ti_3" class="vt-input w-24" placeholder="NEW TAG">
+        <button class="vt-btn !h-6 !px-2 !bg-var(--c-green)" onclick="document.getElementById('tp_3').classList.remove('editing')">✓</button>
+      </div>
+    </div>
+    <textarea class="vt-notes flex-1 bg-orange-50" placeholder="Tall modules fit perfectly into dense masonry layouts."></textarea>
+  </article>
+
+  <!-- 16. List Module (With Thumbnails) -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-purple) text-white" style="background: var(--c-purple);">
+      <div class="vt-icon-sq bg-var(--c-lime) text-black" style="background: var(--c-lime);"><i data-lucide="list"></i></div>
+      <div class="vt-title flex-1">RECENT B-ROLL (THUMBNAIL LIST)</div>
+    </div>
+    <div class="vt-body bg-purple-50 p-2 flex flex-col gap-2">
+      <div class="list-item">
+        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=100" class="list-thumb">
+        <div class="list-info">
+          <span class="list-title">DRONE_CITY.MP4</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#4EE4BE; --tag-fill:rgba(78,228,190,0.35);">CITY</span></div>
+        </div>
+        <span class="font-black text-[9px]">1.2 GB</span>
+      </div>
+      <div class="list-item">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100" class="list-thumb">
+        <div class="list-info">
+          <span class="list-title">ABSTRACT_BG.MP4</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#FF7AC8; --tag-fill:rgba(255,122,200,0.35);">BG</span></div>
+        </div>
+        <span class="font-black text-[9px]">45 MB</span>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb bg-gray-800 flex items-center justify-center text-white"><i data-lucide="video" class="w-4 h-4"></i></div>
+        <div class="list-info">
+          <span class="list-title">RENDER_01.MP4</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#FFDA47; --tag-fill:rgba(255,218,71,0.35);">DRAFT</span></div>
+        </div>
+        <span class="font-black text-[9px]">800 MB</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 17. List Module (Without Thumbnails) -->
+  <article class="vt-mod md:col-span-2">
+    <div class="vt-header bg-var(--c-teal)" style="background: var(--c-teal);">
+      <div class="vt-icon-sq bg-white"><i data-lucide="file-text"></i></div>
+      <div class="vt-title flex-1">DOCUMENTS & SCRIPTS (NO THUMBNAILS)</div>
+    </div>
+    <div class="vt-body bg-teal-50 p-2 flex flex-col gap-2">
+      <div class="list-item !p-2">
+        <div class="list-icon"><i data-lucide="file-text" class="w-4 h-4"></i></div>
+        <div class="list-info">
+          <span class="list-title">VLOG_OUTLINE.TXT</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#A467F4; --tag-fill:rgba(164,103,244,0.35);">SCRIPT</span></div>
+        </div>
+        <span class="font-black text-[8px] bg-white border border-black px-1 rounded">12 KB</span>
+      </div>
+      <div class="list-item !p-2">
+        <div class="list-icon bg-red-100"><i data-lucide="file-pdf" class="w-4 h-4 text-red-600"></i></div>
+        <div class="list-info">
+          <span class="list-title">RESEARCH_REPORT.PDF</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#FF7F6B; --tag-fill:rgba(255,127,107,0.35);">DATA</span></div>
+        </div>
+        <span class="font-black text-[8px] bg-white border border-black px-1 rounded">2.4 MB</span>
+      </div>
+      <div class="list-item !p-2">
+        <div class="list-icon bg-blue-100"><i data-lucide="file-json" class="w-4 h-4 text-blue-600"></i></div>
+        <div class="list-info">
+          <span class="list-title">EXPORT_MANIFEST.JSON</span>
+          <div class="flex gap-1 mt-1"><span class="tb" style="--tag-stroke:#528FFA; --tag-fill:rgba(82,143,250,0.35);">SYSTEM</span></div>
+        </div>
+        <span class="font-black text-[8px] bg-white border border-black px-1 rounded">1 KB</span>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<script>
+  // Initialize Icons
+  lucide.createIcons();
+
+  // Unified Alphabetical Spectrum Logic for Tags (Static Demo purposes)
+  const exactTagPalette=[
+    {name:'ROSE', hex:'#FA618A'}, {name:'CORAL', hex:'#FF7F6B'}, {name:'ORANGE', hex:'#FFA85C'},
+    {name:'YELLOW', hex:'#FFDA47'}, {name:'LIME', hex:'#C0F240'}, {name:'GREEN', hex:'#3FEE56'},
+    {name:'TEAL', hex:'#4EE4BE'}, {name:'CYAN', hex:'#36E0F6'}, {name:'ROYAL', hex:'#528FFA'},
+    {name:'PURPLE', hex:'#A467F4'}, {name:'MAGENTA', hex:'#F55EFC'}, {name:'PINK', hex:'#FF7AC8'}
+  ];
+  
+  function hexToRgb(hex){
+    const v=hex.replace('#',''); return { r:parseInt(v.slice(0,2),16), g:parseInt(v.slice(2,4),16), b:parseInt(v.slice(4,6),16) };
+  }
+  function mixHex(a,b,t){
+    const A=hexToRgb(a), B=hexToRgb(b);
+    const r=Math.round(A.r+(B.r-A.r)*t), g=Math.round(A.g+(B.g-A.g)*t), bl=Math.round(A.b+(B.b-A.b)*t);
+    return `#${[r,g,bl].map(v=>v.toString(16).padStart(2,'0')).join('')}`;
+  }
+  function rgbaFromHex(hex,alpha){
+    const {r,g,b}=hexToRgb(hex); return `rgba(${r},${g},${b},${alpha})`;
+  }
+
+  const globalTags = ['AUDIO', 'B-ROLL', 'CINEMATIC', 'CITY', 'COLOR', 'DRAFT', 'DRONE', 'EDIT', 'FINAL', 'GAMING', 'HOOK', 'IMAGE', 'INTRO', 'LOGO', 'MUSIC', 'NEW_YORK', 'OUTRO', 'PDF', 'PROMO', 'RAW', 'REACT', 'REEL', 'RESEARCH', 'SCRIPT', 'SEO', 'SFX', 'SHORT', 'TECH', 'THUMBNAIL', 'TUTORIAL', 'VIDEO', 'VLOG'];
+
+  function tagColors(word){
+    const library = [...globalTags].sort();
+    const key = word.toUpperCase();
+    const index = Math.max(0, library.indexOf(key));
+    const position = library.length <= 1 ? 0 : index / (library.length - 1);
+    const scaled = position * (exactTagPalette.length - 1);
+    const lower = Math.floor(scaled), upper = Math.min(exactTagPalette.length - 1, Math.ceil(scaled));
+    const t = scaled - lower;
+    const stroke = mixHex(exactTagPalette[lower].hex, exactTagPalette[upper].hex, t);
+    return { stroke, fill: rgbaFromHex(stroke, 0.35) };
+  }
+
+  // Render Global Tag Cloud
+  function renderGlobalTags() {
+    const container = document.getElementById('globalTagCloud');
+    if (!container) return;
+    let html = '';
+    globalTags.sort().forEach(t => {
+      const c = tagColors(t);
+      html += `<span class="tb" style="--tag-stroke:${c.stroke}; --tag-fill:${c.fill};">${t}</span>`;
+    });
+    container.innerHTML = html;
+  }
+  renderGlobalTags();
+</script>
+</body>
+</html>

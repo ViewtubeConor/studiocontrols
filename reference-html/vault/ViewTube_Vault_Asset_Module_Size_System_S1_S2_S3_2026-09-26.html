@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>ViewTube Vault Asset Module Size System — S1 S2 S3</title>
+<style>
+:root{
+  --font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ink:#000;--page:#f3f5f6;
+  --s2-gap:8px;
+  --s2-land-w:252px;
+  --s2-land-media-h:141.75px;
+  --s2-head-h:28px;
+  --s2-land-h:169.75px;
+  --s2-port-h:347.5px;
+  --s2-port-media-h:291.5px;
+  --s2-port-w:163.97px;
+  --s2-foot-h:28px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--page)}
+body{margin:0;background:var(--page);font-family:var(--font);color:#000;font-weight:900}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.page{width:min(1200px,100%);margin:auto;padding:16px 16px 72px}
+h1{margin:0;font-size:clamp(34px,7vw,72px);line-height:.82;letter-spacing:-.065em;font-weight:1000;text-transform:uppercase}
+.intro{max-width:940px;margin:10px 0 14px;font-size:10px;line-height:1.4;text-transform:uppercase}
+.palette{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:0 0 20px}.palette i{height:22px}
+.section{margin:0 0 26px}
+.section>header{display:flex;justify-content:space-between;gap:10px;align-items:end;margin-bottom:8px}
+.section h2{margin:0;font-size:18px;line-height:.9;letter-spacing:-.04em;text-transform:uppercase}
+.section p{margin:0;max-width:620px;font-size:8px;line-height:1.35;text-transform:uppercase;opacity:.55;text-align:right}
+
+/* Common asset controls */
+.asset-check{
+  appearance:none;width:20px;height:20px;margin:0;
+  border:2px solid #000;border-radius:4px;background:#fff;cursor:pointer;
+}
+.asset-check:checked{background:var(--b)}
+.asset-check:checked::after{content:"×";display:grid;place-items:center;width:100%;height:100%;font-size:13px;font-weight:1000}
+.size-control{
+  width:25px;height:25px;padding:0;border:2px solid #000;border-radius:5px;background:#fff;
+  display:grid;grid-template-columns:1fr;place-items:center;position:relative;box-shadow:2px 2px 0 rgb(0 0 0/.12)
+}
+.size-control b{position:absolute;right:1px;bottom:-1px;font-size:6px;line-height:1;background:var(--a);border-radius:2px;padding:1px 2px}
+.size-glyph{width:14px;height:14px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:1px}
+.size-glyph i{display:block;background:#000}.size-glyph i:nth-child(1){grid-row:1/3}.size-glyph i:nth-child(2){grid-row:1}.size-glyph i:nth-child(3){grid-row:2}
+
+/* S1: micro row */
+.asset-s1{
+  --h:36px;width:252px;height:var(--h);display:grid;
+  grid-template-columns:var(--h) minmax(0,1fr) 32px 30px;
+  align-items:stretch;border:2px solid #000;border-radius:7px;overflow:hidden;background:var(--a);
+}
+.s1-thumb{width:var(--h);height:var(--h);display:grid;place-items:center;background:#fff;border-right:2px solid #000;overflow:hidden}
+.s1-thumb img{width:100%;height:100%;object-fit:cover}
+.s1-title{min-width:0;display:flex;align-items:center;gap:6px;padding:0 7px;overflow:hidden}
+.s1-title b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1;text-transform:uppercase}
+.s1-title small{flex:0 0 auto;font-size:7px;opacity:.5}
+.asset-s1>.size-control{align-self:center;justify-self:center}
+.asset-s1>.asset-check{align-self:center;justify-self:center;width:19px;height:19px}
+
+/* S2: compact visual tile from sketch */
+.asset-s2{
+  border:2px solid #000;border-radius:8px;overflow:hidden;background:#fff;position:relative;
+}
+.asset-s2.is-landscape{width:var(--s2-land-w);height:var(--s2-land-h)}
+.asset-s2.is-portrait{width:var(--s2-port-w);height:var(--s2-port-h)}
+.s2-header{
+  height:var(--s2-head-h);display:grid;grid-template-columns:28px minmax(0,1fr) 25px;
+  align-items:stretch;background:var(--a);border-bottom:2px solid #000;
+}
+.s2-icon{width:28px;display:grid;place-items:center;background:var(--b);border-right:2px solid #000}
+.s2-icon svg{width:19px;height:19px;stroke-width:2.4}
+.s2-copy{min-width:0;display:flex;align-items:center;gap:5px;padding:0 6px}
+.s2-copy b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:1;text-transform:uppercase}
+.s2-copy small{flex:0 0 auto;font-size:6px;opacity:.55}
+.s2-header>.asset-check{align-self:center;justify-self:center;width:18px;height:18px}
+.s2-media{position:relative;display:grid;place-items:center;background:#111;overflow:hidden}
+.asset-s2.is-landscape .s2-media{width:100%;height:var(--s2-land-media-h)}
+.asset-s2.is-portrait .s2-media{width:100%;height:var(--s2-port-media-h)}
+.s2-media img{width:100%;height:100%;object-fit:cover}
+.s2-media>.size-control{position:absolute;right:5px;bottom:5px}
+.file-pill{position:absolute;left:5px;bottom:5px;padding:2px 4px;border:1.5px solid #000;border-radius:4px;background:#fff;font-size:6px;font-weight:1000}
+.s2-footer{
+  height:var(--s2-foot-h);display:flex;align-items:center;min-width:0;padding:0 7px;
+  border-top:2px solid #000;background:var(--a);font-size:10px;line-height:1;font-weight:1000;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;
+}
+
+/* Exact tessellation relationship */
+.tessellation{
+  display:grid;
+  grid-template-columns:var(--s2-port-w) var(--s2-land-w);
+  grid-template-rows:var(--s2-land-h) var(--s2-land-h);
+  gap:var(--s2-gap);
+  width:calc(var(--s2-port-w) + var(--s2-land-w) + var(--s2-gap));
+}
+.tessellation>.asset-s2.is-portrait{grid-column:1;grid-row:1/3}
+.tessellation>.asset-s2.is-landscape:nth-of-type(2){grid-column:2;grid-row:1}
+.tessellation>.asset-s2.is-landscape:nth-of-type(3){grid-column:2;grid-row:2}
+
+/* S3: current compact/medium family, same 276 × 189 visual authority */
+.asset-s3{
+  width:276px;height:189px;border:2px solid #000;border-radius:10px;overflow:hidden;background:#fff;
+}
+.s3-head{height:30px;display:grid;grid-template-columns:30px minmax(0,1fr) 26px;background:var(--a);border-bottom:2px solid #000}
+.s3-head>span{display:grid;place-items:center;background:var(--b);border-right:2px solid #000}.s3-head svg{width:22px;height:22px;stroke-width:2}
+.s3-head textarea{width:100%;height:100%;resize:none;border:0;outline:0;background:transparent;padding:7px 9px 4px;font-size:12px;font-weight:900;line-height:1;text-transform:uppercase}
+.s3-head>.asset-check{align-self:center;justify-self:center}
+.s3-mid{display:grid;grid-template-columns:184px 88px;height:103.5px}
+.s3-media{position:relative;overflow:hidden;background:#111}.s3-media img{width:100%;height:100%;object-fit:cover}.s3-media>.size-control{position:absolute;right:5px;bottom:5px}.s3-media>.asset-check{position:absolute;right:5px;top:5px}
+.s3-tags{background:#c1c1c1;padding:5px;border-left:2px solid #000}.tags{display:flex;gap:3px;flex-wrap:wrap}.tags span,.tags button{min-height:15px;border:1.5px solid var(--a);border-radius:4px;background:color-mix(in srgb,var(--a) 30%,#fff);font-size:7px;font-weight:1000;padding:1px 3px}
+.s3-notes{height:51.5px;border-top:2px solid #000}.s3-notes textarea{width:100%;height:100%;resize:none;border:0;outline:0;padding:7px;font-size:9px;font-weight:800;text-transform:uppercase}
+.asset-s3.is-portrait{display:grid;grid-template-columns:168px 104px}.asset-s3.is-portrait .s3-left{display:grid;grid-template-rows:30px 77.5px 77.5px;border-right:2px solid #000}.asset-s3.is-portrait .s3-head{grid-template-columns:30px minmax(0,1fr)}.asset-s3.is-portrait .s3-tags{border-left:0}.asset-s3.is-portrait .s3-notes{height:auto}.asset-s3.is-portrait>.s3-media{height:185px;width:104px}
+
+/* Ladder and live demo */
+.ladder{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}.ladder-col{display:grid;gap:5px}.ladder-col h3{margin:0;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.5}
+.live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.live-card{min-height:220px;padding:8px;border-radius:10px;background:#fff;box-shadow:4px 4px 0 rgb(0 0 0/.08)}.live-card::before{content:"CLICK THE SIZE CONTROL TO CYCLE 1 → 2 → 3";display:block;margin-bottom:7px;font-size:7px;opacity:.45}.live-slot{min-height:190px;display:grid;align-content:start;justify-content:start}
+
+.math{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px;max-width:760px
+}
+.math>div{background:#fff;border-radius:7px;padding:7px;box-shadow:2px 2px 0 rgb(0 0 0/.08)}
+.math small{display:block;font-size:6px;opacity:.5;text-transform:uppercase}.math b{font-size:11px}
+@media(max-width:620px){
+  :root{
+    --s2-land-w:214px;--s2-land-media-h:120.375px;--s2-land-h:148.375px;
+    --s2-port-h:304.75px;--s2-port-media-h:248.75px;--s2-port-w:139.92px;
+  }
+  .page{padding:8px 8px 56px}h1{font-size:32px}.intro{font-size:9px}
+  .section>header{display:block}.section p{text-align:left;margin-top:4px}
+  .tessellation{max-width:100%}
+  .s2-copy b{font-size:8px}.s2-copy small{display:none}
+  .s2-footer{font-size:8px}
+  .math{grid-template-columns:repeat(2,1fr)}
+  .live-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Vault Asset Module<br>Size System</h1>
+  <p class="intro">Production study for the three smallest single-asset representations. Size 1 is the micro row. Size 2 is the compact visual tile from the sketch. Size 3 is the current compact/medium 276 × 189 module. The same Vault asset moves between sizes; no project/package/engine information is introduced.</p>
+  <div class="palette"><i style="background:#FA618A"></i><i style="background:#FF7F6B"></i><i style="background:#FFA85C"></i><i style="background:#FFDA47"></i><i style="background:#C0F240"></i><i style="background:#3FEE56"></i><i style="background:#4EE4BE"></i><i style="background:#36E0F6"></i><i style="background:#528FFA"></i><i style="background:#A467F4"></i><i style="background:#F55EFC"></i><i style="background:#FF7AC8"></i></div>
+
+  <section class="section">
+    <header>
+      <h2>Size ladder</h2>
+      <p>The information density increases while asset identity, color pairing, thumbnail, title and selection state remain consistent.</p>
+    </header>
+    <div class="ladder"><div class="ladder-col"><h3>SIZE 1</h3><article class="asset-s1" style="--a:#36E0F6;--b:#FF7F6B" data-size="1">
+<span class="s1-thumb"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2336E0F6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF7F6B%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20BATTLE%20CLIP%3C/text%3E%0A%3C/svg%3E" alt=""></span>
+<span class="s1-title"><b>AUSTERLITZ BATTLE CLIP</b><small>MP4</small></span>
+<button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>1</b></button>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</article></div><div class="ladder-col"><h3>SIZE 2</h3><article class="asset-s2 is-landscape" style="--a:#36E0F6;--b:#FF7F6B" data-size="2" data-orientation="landscape">
+<header class="s2-header" style="--a:#36E0F6;--b:#FF7F6B">
+<span class="s2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
+<span class="s2-copy">
+  <b class="s2-title">AUSTERLITZ BATTLE CLIP</b>
+  <small>MP4</small>
+</span>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</header>
+<div class="s2-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2336E0F6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF7F6B%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20BATTLE%20CLIP%3C/text%3E%0A%3C/svg%3E" alt=""><span class="file-pill">MP4</span><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>2</b></button></div>
+</article></div><div class="ladder-col"><h3>SIZE 3</h3><article class="asset-s3 is-landscape" style="--a:#FF7F6B;--b:#36E0F6" data-size="3">
+<header class="s3-head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg></span><textarea>AUSTERLITZ THUMBNAIL</textarea><input class="asset-check" type="checkbox" aria-label="Select asset"></header>
+<div class="s3-mid"><div class="s3-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FF7F6B%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2336E0F6%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20THUMBNAIL%3C/text%3E%0A%3C/svg%3E" alt=""><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>3</b></button></div><div class="s3-tags"><div class="tags"><span>NAPOLEON</span><span>HISTORY</span><button>+</button></div></div></div>
+<div class="s3-notes"><textarea>NOTES: COMPACT MEDIUM ASSET MODULE.</textarea></div>
+</article></div></div>
+  </section>
+
+  <section class="section">
+    <header>
+      <h2>Size 2 · exact tessellation rule</h2>
+      <p>One portrait module has the exact height of two landscape modules plus the vertical grid gap.</p>
+    </header>
+    <div class="tessellation"><article class="asset-s2 is-portrait" style="--a:#528FFA;--b:#FFA85C" data-size="2" data-orientation="portrait">
+<header class="s2-header" style="--a:#528FFA;--b:#FFA85C">
+<span class="s2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
+<span class="s2-copy">
+  <b class="s2-title">MP4</b>
+  <small>VIDEO</small>
+</span>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</header>
+<div class="s2-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%221600%22%20viewBox%3D%220%200%20900%201600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23528FFA%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFA85C%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%221600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2254.0%22%20y%3D%22120.0%22%20width%3D%22792.0%22%20height%3D%221360.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22225.0%22%20cy%3D%22512.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M81.0%201248.0%20L306.0%20752.0%20L459.0%20992.0%20L612.0%20640.0%20L819.0%201248.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%221408.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EIMPERIAL%20GUARD%20SHORT%3C/text%3E%0A%3C/svg%3E" alt=""><span class="file-pill">MP4</span><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>2</b></button></div>
+<footer class="s2-footer">IMPERIAL GUARD SHORT</footer>
+</article><article class="asset-s2 is-landscape" style="--a:#36E0F6;--b:#FF7F6B" data-size="2" data-orientation="landscape">
+<header class="s2-header" style="--a:#36E0F6;--b:#FF7F6B">
+<span class="s2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
+<span class="s2-copy">
+  <b class="s2-title">AUSTERLITZ BATTLE CLIP</b>
+  <small>MP4</small>
+</span>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</header>
+<div class="s2-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2336E0F6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF7F6B%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20BATTLE%20CLIP%3C/text%3E%0A%3C/svg%3E" alt=""><span class="file-pill">MP4</span><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>2</b></button></div>
+</article><article class="asset-s2 is-landscape" style="--a:#FF7F6B;--b:#36E0F6" data-size="2" data-orientation="landscape">
+<header class="s2-header" style="--a:#FF7F6B;--b:#36E0F6">
+<span class="s2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg></span>
+<span class="s2-copy">
+  <b class="s2-title">AUSTERLITZ THUMBNAIL</b>
+  <small>JPG</small>
+</span>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</header>
+<div class="s2-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FF7F6B%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2336E0F6%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20THUMBNAIL%3C/text%3E%0A%3C/svg%3E" alt=""><span class="file-pill">JPG</span><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>2</b></button></div>
+</article></div>
+    <div class="math">
+      <div><small>Landscape</small><b>252 × 169.75</b></div>
+      <div><small>Vertical gap</small><b>8 px</b></div>
+      <div><small>Portrait height</small><b>347.5 px</b></div>
+      <div><small>Equation</small><b>169.75 × 2 + 8</b></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <header>
+      <h2>Live size switching</h2>
+      <p>The bottom-right size control cycles the exact same asset through Size 1 → Size 2 → Size 3.</p>
+    </header>
+    <div class="live-grid"><div class="live-card" data-asset-index="0" data-live-size="1"><div class="live-slot"><article class="asset-s1" style="--a:#528FFA;--b:#FFA85C" data-size="1">
+<span class="s1-thumb"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%221600%22%20viewBox%3D%220%200%20900%201600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23528FFA%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFA85C%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%221600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2254.0%22%20y%3D%22120.0%22%20width%3D%22792.0%22%20height%3D%221360.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22225.0%22%20cy%3D%22512.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M81.0%201248.0%20L306.0%20752.0%20L459.0%20992.0%20L612.0%20640.0%20L819.0%201248.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%221408.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EIMPERIAL%20GUARD%20SHORT%3C/text%3E%0A%3C/svg%3E" alt=""></span>
+<span class="s1-title"><b>IMPERIAL GUARD SHORT</b><small>MP4</small></span>
+<button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>1</b></button>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</article></div></div><div class="live-card" data-asset-index="1" data-live-size="2"><div class="live-slot"><article class="asset-s2 is-landscape" style="--a:#36E0F6;--b:#FF7F6B" data-size="2" data-orientation="landscape">
+<header class="s2-header" style="--a:#36E0F6;--b:#FF7F6B">
+<span class="s2-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg></span>
+<span class="s2-copy">
+  <b class="s2-title">AUSTERLITZ BATTLE CLIP</b>
+  <small>MP4</small>
+</span>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</header>
+<div class="s2-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2336E0F6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FF7F6B%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20BATTLE%20CLIP%3C/text%3E%0A%3C/svg%3E" alt=""><span class="file-pill">MP4</span><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>2</b></button></div>
+</article></div></div><div class="live-card" data-asset-index="2" data-live-size="3"><div class="live-slot"><article class="asset-s3 is-landscape" style="--a:#FF7F6B;--b:#36E0F6" data-size="3">
+<header class="s3-head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg></span><textarea>AUSTERLITZ THUMBNAIL</textarea><input class="asset-check" type="checkbox" aria-label="Select asset"></header>
+<div class="s3-mid"><div class="s3-media"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FF7F6B%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2336E0F6%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2296.0%22%20y%3D%2267.5%22%20width%3D%221408.0%22%20height%3D%22765.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22400.0%22%20cy%3D%22288.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M144.0%20702.0%20L544.0%20423.0%20L816.0%20558.0%20L1088.0%20360.0%20L1456.0%20702.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%22792.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3EAUSTERLITZ%20THUMBNAIL%3C/text%3E%0A%3C/svg%3E" alt=""><button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>3</b></button></div><div class="s3-tags"><div class="tags"><span>NAPOLEON</span><span>HISTORY</span><button>+</button></div></div></div>
+<div class="s3-notes"><textarea>NOTES: COMPACT MEDIUM ASSET MODULE.</textarea></div>
+</article></div></div><div class="live-card" data-asset-index="3" data-live-size="1"><div class="live-slot"><article class="asset-s1" style="--a:#F55EFC;--b:#C0F240" data-size="1">
+<span class="s1-thumb"><img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%221600%22%20viewBox%3D%220%200%20900%201600%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F55EFC%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C0F240%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22900%22%20height%3D%221600%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Crect%20x%3D%2254.0%22%20y%3D%22120.0%22%20width%3D%22792.0%22%20height%3D%221360.0%22%20rx%3D%2227.0%22%20fill%3D%22rgba%28255%2C255%2C255%2C.14%29%22/%3E%0A%3Ccircle%20cx%3D%22225.0%22%20cy%3D%22512.0%22%20r%3D%2276.5%22%20fill%3D%22rgba%28255%2C255%2C255%2C.72%29%22/%3E%0A%3Cpath%20d%3D%22M81.0%201248.0%20L306.0%20752.0%20L459.0%20992.0%20L612.0%20640.0%20L819.0%201248.0Z%22%20fill%3D%22rgba%280%2C0%2C0%2C.23%29%22/%3E%0A%3Ctext%20x%3D%2250%25%22%20y%3D%221408.0%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2254.0%22%20font-weight%3D%22900%22%20fill%3D%22%23000%22%3ENAPOLEON%20EMPEROR%20PORTRAIT%3C/text%3E%0A%3C/svg%3E" alt=""></span>
+<span class="s1-title"><b>NAPOLEON EMPEROR PORTRAIT</b><small>PNG</small></span>
+<button type="button" class="size-control" aria-label="Change asset module size" title="Change asset module size">
+<span class="size-glyph"><i></i><i></i><i></i></span><b>1</b></button>
+<input class="asset-check" type="checkbox" aria-label="Select asset">
+</article></div></div></div>
+  </section>
+</main>
+<script>
+const ASSETS=[{"id": "portrait-video", "title": "IMPERIAL GUARD SHORT", "file": "MP4", "kind": "video", "orientation": "portrait", "idx": 8}, {"id": "landscape-video-a", "title": "AUSTERLITZ BATTLE CLIP", "file": "MP4", "kind": "video", "orientation": "landscape", "idx": 7}, {"id": "landscape-image", "title": "AUSTERLITZ THUMBNAIL", "file": "JPG", "kind": "image", "orientation": "landscape", "idx": 1}, {"id": "portrait-image", "title": "NAPOLEON EMPEROR PORTRAIT", "file": "PNG", "kind": "image", "orientation": "portrait", "idx": 10}];
+const PALETTE=["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
+const PAIRS=[6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5];
+
+function art(label,a,b,portrait){
+  const w=portrait?900:1600,h=portrait?1600:900;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w*.25}" cy="${h*.32}" r="${Math.min(w,h)*.085}" fill="rgba(255,255,255,.72)"/><path d="M${w*.09} ${h*.78} L${w*.34} ${h*.47} L${w*.51} ${h*.62} L${w*.68} ${h*.40} L${w*.91} ${h*.78}Z" fill="rgba(0,0,0,.23)"/><text x="50%" y="${h*.88}" text-anchor="middle" font-family="Arial" font-size="${Math.min(w,h)*.06}" font-weight="900">${label}</text></svg>`;
+  return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function icon(kind){
+ return kind==="video"
+ ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/></svg>'
+ : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 15-5-5L5 19"/></svg>';
+}
+function sizeButton(n){return `<button type="button" class="size-control"><span class="size-glyph"><i></i><i></i><i></i></span><b>${n}</b></button>`}
+function check(){return '<input class="asset-check" type="checkbox" aria-label="Select asset">'}
+function render(asset,size){
+ const a=PALETTE[asset.idx%12],b=PALETTE[PAIRS[asset.idx%12]],portrait=asset.orientation==="portrait",src=art(asset.title,a,b,portrait);
+ if(size===1)return `<article class="asset-s1" style="--a:${a};--b:${b}"><span class="s1-thumb"><img src="${src}" alt=""></span><span class="s1-title"><b>${asset.title}</b><small>${asset.file}</small></span>${sizeButton(1)}${check()}</article>`;
+ if(size===2){
+   const head=`<header class="s2-header" style="--a:${a};--b:${b}"><span class="s2-icon">${icon(asset.kind)}</span><span class="s2-copy"><b class="s2-title">${portrait?asset.file:asset.title}</b><small>${portrait?asset.kind.toUpperCase():asset.file}</small></span>${check()}</header>`;
+   return portrait
+   ? `<article class="asset-s2 is-portrait" style="--a:${a};--b:${b}">${head}<div class="s2-media"><img src="${src}" alt=""><span class="file-pill">${asset.file}</span>${sizeButton(2)}</div><footer class="s2-footer">${asset.title}</footer></article>`
+   : `<article class="asset-s2 is-landscape" style="--a:${a};--b:${b}">${head}<div class="s2-media"><img src="${src}" alt=""><span class="file-pill">${asset.file}</span>${sizeButton(2)}</div></article>`;
+ }
+ const head=`<header class="s3-head"><span>${icon(asset.kind)}</span><textarea>${asset.title}</textarea>${portrait?"":check()}</header>`;
+ if(portrait)return `<article class="asset-s3 is-portrait" style="--a:${a};--b:${b}"><div class="s3-left">${head}<div class="s3-tags"><div class="tags"><span>NAPOLEON</span><span>HISTORY</span><button>+</button></div></div><div class="s3-notes"><textarea>NOTES: COMPACT MEDIUM ASSET MODULE.</textarea></div></div><div class="s3-media"><img src="${src}" alt="">${check()}${sizeButton(3)}</div></article>`;
+ return `<article class="asset-s3 is-landscape" style="--a:${a};--b:${b}">${head}<div class="s3-mid"><div class="s3-media"><img src="${src}" alt="">${sizeButton(3)}</div><div class="s3-tags"><div class="tags"><span>NAPOLEON</span><span>HISTORY</span><button>+</button></div></div></div><div class="s3-notes"><textarea>NOTES: COMPACT MEDIUM ASSET MODULE.</textarea></div></article>`;
+}
+function wireLive(){
+ document.querySelectorAll(".live-card").forEach(card=>{
+   const slot=card.querySelector(".live-slot"),asset=ASSETS[Number(card.dataset.assetIndex)];
+   slot.addEventListener("click",e=>{
+     const btn=e.target.closest(".size-control");if(!btn)return;
+     let size=Number(card.dataset.liveSize||1);size=size>=3?1:size+1;card.dataset.liveSize=String(size);slot.innerHTML=render(asset,size);
+   });
+ });
+}
+wireLive();
+</script>
+</body>
+</html>
