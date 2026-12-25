@@ -181,7 +181,6 @@
         searchInput.value = "";
         root.setFilter(null);
         setStatus(`CREATED AND SELECTED: ${created.title.toLocaleUpperCase()}`);
-        nameInput.focus();
       } catch (error) {
         setStatus(error?.message ? String(error.message) : "COULD NOT CREATE PLAYLIST");
       } finally {
