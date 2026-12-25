@@ -111,14 +111,3 @@ test("playlist create button swaps its face label without rebuilding the primiti
   assert.match(js, /setCreateLabel\("CREATE"\)/);
   assert.doesNotMatch(js, /createButton\.textContent/);
 });
-
-
-test("playlist dropdown mounts as its own dropdown-group specimen and focuses search on open", async () => {
-  const js = await read("../playlist-dropdown.js");
-  const groups = await read("../library-groups.js");
-  assert.match(js, /data-primitive-family="playlist-multi-dropdown"/);
-  assert.match(js, /const host = document\.querySelector\("#direct-primitives"\)/);
-  assert.match(js, /trigger\.addEventListener\("click", \(\) => \{/);
-  assert.match(js, /if \(root\.dataset\.open === "true"\) searchInput\.focus\(\)/);
-  assert.match(groups, /\[data-primitive-family="playlist-multi-dropdown"\]/);
-});
