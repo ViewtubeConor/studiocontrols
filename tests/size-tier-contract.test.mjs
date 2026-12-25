@@ -21,6 +21,8 @@ test("global tier application propagates responsive nested scopes and preserves 
   assert.match(app, /scope\.dataset\.sizeTierOffset/);
   assert.match(app, /--sc-composition-scale/);
   assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\)/);
+  assert.match(app, /window\.addEventListener\("resize"/);
+  assert.match(app, /responsiveTierIsMobile/);
 });
 test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
   const tokens = await read("../tokens.css");
