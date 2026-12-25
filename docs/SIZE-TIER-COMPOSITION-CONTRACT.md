@@ -45,5 +45,5 @@ The seven existing outer intermodules remain Supreme and their nested component 
 - Verify all five picker values and every canonical geometry token.
 - Verify nested scopes, fixed overrides, responsive Toolbox offsets and viewport-breakpoint recalculation.
 - Verify Vault list/filmstrip and Publisher geometry at every tier.
-- Verify dropdown top-layer behavior and playlist search focus on open.
+- Verify dropdown top-layer behavior and menu anchoring at every tier.
 - Run the complete Node test suite and inspect the rendered desktop and mobile library before merging.
