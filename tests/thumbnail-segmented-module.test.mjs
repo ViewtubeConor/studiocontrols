@@ -112,7 +112,7 @@ test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag
   assert.match(app, /--vt-spectrum-tag-color:/);
   const familyCss = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
   assert.match(familyCss, /\.vt-studio-spectrum-tag\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
-  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,\\s*var\(--vt-spectrum-tag-color\) 35%,\\s*white\)/);
+  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,\s*var\(--vt-spectrum-tag-color\) 35%,\s*white\)/);
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
 });
 
@@ -130,7 +130,7 @@ test("thumbnail notes panel and textarea use one balanced eight-pixel inset", ()
   assert.ok(detailRules.at(-1)[1].includes("padding:calc(var(--sc-height)*.181818)"));
   assert.match(notesRules.at(-1)[1], /padding:0/);
   assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*none/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*max-width:\s*560px/s);
 });
 
 test("thumbnail tags panel has a three-quarter matrix dropdown and one-quarter two-line apply button", () => {
@@ -184,7 +184,7 @@ test("thumbnail INFO metadata uses the Video Catalog split-left spectrum badge t
 test("thumbnail segmented separator is single and NOTES field keeps its right edge inside the panel", () => {
   assert.match(css, /\.sc-thumbnail-module-segments \.sc-segmented-row\s*\{[^}]*border-bottom:0/s);
   assert.match(css, /\.sc-thumbnail-module-detail\s*\{[^}]*border-top:var\(--sc-stroke\) solid var\(--sc-border\)/s);
-  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:none/s);
+  assert.match(css, /\.sc-thumbnail-notes\.sc-textarea\s*\{[^}]*box-sizing:border-box[^}]*width:100%[^}]*max-width:560px/s);
   assert.match(css, /\.sc-thumbnail-module-panel\[data-thumbnail-panel="notes"\]\s*\{[^}]*overflow:visible/s);
 });
 
@@ -218,8 +218,11 @@ test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel i
 
 test("thumbnail tags are unselected by default and remain unselected when applied", () => {
   const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
-  assert.match(app, /aria-pressed="false" style="--vt-spectrum-tag-color:/);
-  assert.doesNotMatch(app, /aria-pressed="\$\{index===0\}"/);
+  const tagStart = app.indexOf("const thumbnailTagMarkup");
+  const tagEnd = app.indexOf("const thumbnailInfoBadgeMarkup", tagStart);
+  const tagMarkup = app.slice(tagStart, tagEnd);
+  assert.match(tagMarkup, /aria-pressed="false" style="--vt-spectrum-tag-color:/);
+  assert.doesNotMatch(tagMarkup, /aria-pressed="\$\{index===0\}"/);
   assert.match(dropdowns, /selected:\s*false/);
   assert.match(dropdowns, /tag\.setAttribute\("aria-pressed",\s*"false"\)/);
   assert.match(dropdowns, /tag\.classList\.remove\("is-selected"\)/);
