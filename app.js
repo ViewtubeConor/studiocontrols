@@ -48,7 +48,7 @@ const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt
 const StudioSplitButton = (split) => {
   const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI" aria-pressed="false" data-selected="false">${left}${splitLabel()}${right}</button>`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard" aria-label="STUDIO UI" aria-pressed="false" data-selected="false">${left}${splitLabel()}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
@@ -56,7 +56,7 @@ const inputField = (id, variant, split) => {
   const right = split === "right" || split === "double" ? rail("scan-search", "end") : "";
   const input = `<input id="${id}" class="sc-input" data-variant="${variant}" data-vt-studio-control="true" data-size="standard" aria-label="STUDIO UI" placeholder=" " value="${variant === "simple" ? "STUDIO UI" : ""}">`;
   const content = `<span class="sc-split-field sc-input-face">${input}</span>`;
-  return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" data-input-split="${split}">${left}${content}${right}</label>`;
+  return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard" data-input-split="${split}">${left}${content}${right}</label>`;
 };
 
 const StudioTextInput = (id) => `
@@ -100,7 +100,7 @@ const StudioTopSplitModule = (split) => {
   const right = split === "right" || split === "double" ? rail("layout-dashboard", "end") : "";
   return `
     <section class="sc-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-tone="default">
-      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard">${left}${splitLabel()}${right}</div>
+      <div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="${split === "right" || split === "double"}" data-size="standard">${left}${splitLabel()}${right}</div>
       <div class="sc-module-body"><div class="sc-module-body-content"><strong class="sc-module-body-title">STUDIO UI</strong><p class="sc-module-body-subtitle">Studio control text and supporting detail.</p></div></div>
     </section>`;
 };
@@ -287,9 +287,10 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
     : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</summary>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
-      data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
+      data-vt-studio-control="true" data-vt-studio-control-kind="module" data-vt-studio-control-family="module" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
-      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
+      data-vt-library-component="StudioThumbnailSegmentedModule"
+      data-vt-library-component-variant="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
       ${header}
       <div class="sc-module-body">
@@ -344,7 +345,6 @@ const StudioContainer = () => `
     data-vt-studio-control-family="module"
     data-vt-library-component="StudioContainer"
     data-family="module"
-    data-vt-library-component="StudioContainer"
     data-size="standard"
     role="region"
     aria-label="Container"
@@ -378,7 +378,7 @@ const StudioVideoCatalogDropdown = (id) => [
 
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
-  ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
+  ["StudioSquareIconButton", "Square icon buttons", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
   ["StudioSquareIconButtonEffects", "Square Icon Button Effects", () => StudioSquareIconButtons(), "V1–V4 · HEART · BELL · REFRESH · LIKE · DOWNLOAD"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
