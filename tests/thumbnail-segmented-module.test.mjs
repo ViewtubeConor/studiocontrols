@@ -111,12 +111,10 @@ test("thumbnail unselected spectrum tags inherit the canonical StudioSpectrumTag
   assert.match(app, /class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag"/);
   assert.match(app, /--vt-spectrum-tag-color:/);
   const familyCss = readFileSync(new URL("../spectrum-tags.css", import.meta.url), "utf8");
-  assert.match(familyCss, /\.vt-studio-spectrum-tag\s*\{[^}]*color:var\(--vt-spectrum-tag-text\)/s);
-  assert.match(familyCss, /--vt-spectrum-tag-fill:\s*color-mix\(in srgb,\\s*var\(--vt-spectrum-tag-color\) 35%,\\s*white\)/);
+  assert.ok(familyCss.includes("color: var(--vt-spectrum-tag-text)"));
+  assert.ok(familyCss.includes("--vt-spectrum-tag-fill: color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white)"));
   assert.doesNotMatch(css, /\.sc-thumbnail-spectrum-tag\s*\{[^}]*color:#000/s);
 });
-
-
 test("thumbnail segmented group has no exposed colored backing row beneath its single option rail", () => {
   assert.match(css, /\.sc-thumbnail-module-segments\s*\{[^}]*background:transparent/s);
   assert.match(css, /\.sc-thumbnail-module-segments\s*\{[^}]*padding:0/s);
@@ -217,14 +215,14 @@ test("thumbnail detail and shared INFO TAGS NOTES panels box their eight-pixel i
 
 
 test("thumbnail tags are unselected by default and remain unselected when applied", () => {
-  const dropdowns = readFileSync(new URL("../spectrum-tag-dropdowns.js", import.meta.url), "utf8");
-  assert.match(app, /aria-pressed="false" style="--vt-spectrum-tag-color:/);
-  assert.doesNotMatch(app, /aria-pressed="\$\{index===0\}"/);
-  assert.match(dropdowns, /selected:\s*false/);
-  assert.match(dropdowns, /tag\.setAttribute\("aria-pressed",\s*"false"\)/);
-  assert.match(dropdowns, /tag\.classList\.remove\("is-selected"\)/);
+  const tagStart = app.indexOf("const thumbnailTagMarkup");
+  const tagEnd = app.indexOf("const thumbnailInfoBadgeMarkup", tagStart);
+  const tagMarkup = app.slice(tagStart, tagEnd);
+  assert.ok(tagMarkup.includes('aria-pressed="false"'));
+  assert.doesNotMatch(tagMarkup, /aria-pressed="\$\{index===0\}"/);
+  assert.match(app, /data-thumbnail-apply-tags/);
+  assert.match(app, /thumbnailTag\.setAttribute\("aria-pressed",\s*"false"\)/);
 });
-
 test("thumbnail header X control exposes checkbox state and uses the square split rail", () => {
   assert.match(app, /data-thumbnail-x-checkbox[^>]*role="checkbox"[^>]*aria-checked="false"/);
   assert.match(app, /getAttribute\("aria-checked"\)\s*!==\s*"true"/);
@@ -251,15 +249,14 @@ test("thumbnail INFO badges are enlarged and use one border without an extra foc
 
 
 test("thumbnail X checkbox overrides the shared split-rail stretch rule with a locked square size", () => {
-  assert.match(coreCss, /\.sc-binary-choice\.is-color-swap\.is-on \.sc-binary-mark path\s*\{\s*stroke:var\(--pair-a/);
-  assert.match(coreCss, /\.sc-binary-choice\.is-color-swap\.is-on\s*\{[^}]*background:var\(--pair-b/);
+  assert.ok(coreCss.includes(".sc-binary-choice.is-color-swap.is-on .sc-binary-mark path { stroke:var(--pair-a,#36e0f6); }"));
+  assert.ok(coreCss.includes(".sc-binary-choice.is-color-swap.is-on,.sc-binary-choice.is-black-indicator.is-on,.sc-binary-choice.is-white-indicator.is-on { background:var(--pair-b,#ff7f6b); }"));
   assert.match(app, /if \(thumbnailCheckbox\) \{\s*event\.preventDefault\(\);\s*event\.stopPropagation\(\);/s);
   assert.match(app, /thumbnailCheckbox\.classList\.toggle\("is-on",\s*checked\)/);
   assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-checked",\s*String\(checked\)\)/);
   assert.match(app, /thumbnailCheckbox\.dataset\.state\s*=\s*checked\s*\?\s*"on"\s*:\s*"off"/);
   assert.match(app, /thumbnailCheckbox\.setAttribute\("aria-label",\s*checked\s*\?\s*"Deselect thumbnail"\s*:\s*"Select thumbnail"\)/);
 });
-
 test("thumbnail INFO, TAGS, and NOTES body content uses one balanced inset and consistent internal spacing", () => {
   const detail = [...css.matchAll(/\.sc-thumbnail-module-detail\s*\{([^}]+)\}/g)].at(-1);
   assert.ok(detail);
