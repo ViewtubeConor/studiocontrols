@@ -370,7 +370,7 @@ test("every direct component specimen displays Studio UI copy", async () => {
   assert.match(app, /const splitLabel = \([^)]*\) =>[\s\S]*?data-text-base="STUDIO UI"[\s\S]*?>STUDIO UI<\/span>/);
   assert.ok(app.includes('aria-label="STUDIO UI"'));
   for (const value of ['option("recent", "STUDIO UI", "true")','option("name", "STUDIO UI", "false")','option("created", "STUDIO UI", "false")']) assert.ok(app.includes(value));
-  assert.ok(app.includes('<strong class="sc-module-body-title">STUDIO UI</strong>'));
+  assert.match(app, /class="sc-module-body-content"><strong class="sc-module-body-title">\$\{section\.label\} CONTENT<\/strong>/);
   assert.doesNotMatch(app, /SAVE CHANGES|RECENTLY MODIFIED|CREATED DATE|PROJECT NAME|PROJECT CODE|GLOBAL DEFAULTS|separate white content region|Native details\/summary disclosure/);
 });
 test("text-input icon sections inherit the shared split-button corner geometry", async () => {
