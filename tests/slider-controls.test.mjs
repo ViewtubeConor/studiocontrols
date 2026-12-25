@@ -65,7 +65,7 @@ test("slider center keeps the Library X2 track thickness and shortens only its l
 });
 
 test("slider progress uses secondary fill on the left and a 50-percent secondary mix on the right", () => {
-  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%)"));
+  assert.ok(css.includes("linear-gradient(to right,var(--sc-secondary) 0 var(--sc-slider-pct),color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%)"));
   assert.ok(css.includes("box-shadow:inset 0 0 0 var(--sc-slider-track-stroke) var(--sc-border)"));
   assert.ok(css.includes("--sc-slider-track-stroke:var(--sc-stroke)"));
 });
@@ -85,12 +85,14 @@ test("slider center field stays fully primary while the unfilled range uses a 50
   const trackRule = css.match(/\.sc-slider-track \{[\s\S]*?\n\}/)?.[0] ?? "";
   assert.ok(trackRule.includes("background:var(--sc-primary)"));
   assert.ok(!css.includes(".sc-slider-control:focus-within .sc-slider-track"));
-  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%"));
+  assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,white) var(--sc-slider-pct) 100%"));
 });
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:var(--sc-font-weight)"));
+  assert.ok(css.includes("font-weight:var(--sc-weight)"));
+  assert.ok(!css.includes("var(--sc-font-weight)"));
+  assert.ok(/--sc-weight:\s*1000/.test(tokens));
   assert.ok(css.includes("line-height:inherit"));
   assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
