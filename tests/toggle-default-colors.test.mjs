@@ -10,9 +10,18 @@ test("word and number toggle faces inherit the lighter primary default", async (
   assert.doesNotMatch(css, /\.sc-number-control\s*\{[^}]*--sc-toggle-text:#000/s);
 });
 
-test("word and number arrow glyphs inherit the shared black arrow-button default", async () => {
+test("word and number arrow glyphs inherit the lighter secondary default and global icon metrics", async () => {
   const css = await readFile(new URL("../studio-controls.css", import.meta.url), "utf8");
-  const rule = css.split("\n").find((line) => line.startsWith(".sc-value-arrow,.sc-side-action {"));
-  assert.ok(rule && rule.includes("color:#000"));
-  assert.ok(!rule.includes("color:var(--sc-secondary)"));
+  const buttonStart = css.indexOf(".sc-value-arrow,.sc-side-action {");
+  const buttonRule = css.slice(buttonStart, css.indexOf("}", buttonStart));
+  const valueStart = css.indexOf(".sc-value-arrow svg {");
+  const valueRule = css.slice(valueStart, css.indexOf("}", valueStart));
+  const sideStart = css.indexOf(".sc-side-action svg {");
+  const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
+  assert.ok(buttonStart >= 0 && buttonRule.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
+  for (const rule of [valueRule, sideRule]) {
+    assert.ok(rule.includes("width:min(var(--sc-font-size),90%)"));
+    assert.ok(rule.includes("height:min(var(--sc-font-size),90%)"));
+    assert.ok(rule.includes("stroke-width:var(--sc-icon-stroke)"));
+  }
 });

@@ -44,7 +44,7 @@
 :root .sc-split-shell.sc-rect-switch > .sc-split-label {
   grid-column: 2;
   justify-content: flex-start;
-  padding-inline: 10px;
+  padding-inline: calc(var(--sc-height)*.227273);
   text-align: left;
 }
 .sc-rect-switch:focus-visible {
@@ -59,7 +59,7 @@
 .sc-rect-switch-examples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
-  gap: 8px;
+  gap: calc(var(--sc-height)*.181818);
 }
 
 /* Reverse split-right: label first, switch rail on the right with its divider facing inward. */
@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding-inline: 8px;
+  padding-inline: calc(var(--sc-height)*.181818);
   overflow: hidden;
   color: #000;
   font: var(--sc-weight) var(--sc-font-size)/var(--sc-line) var(--sc-font);
@@ -111,12 +111,12 @@
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--start {
   grid-column: 1;
   justify-content: flex-end;
-  padding-right: 4px;
+  padding-right: calc(var(--sc-height)*.090909);
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"] > .sc-rect-switch__endpoint--end {
   grid-column: 3;
   justify-content: flex-start;
-  padding-left: 4px;
+  padding-left: calc(var(--sc-height)*.090909);
 }
 :root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="true"] > .sc-rect-switch__endpoint--start,
 :root .sc-split-shell.sc-rect-switch[data-layout="center"][aria-checked="false"] > .sc-rect-switch__endpoint--end {

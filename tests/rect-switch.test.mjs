@@ -76,3 +76,14 @@ test("center switch aligns endpoint labels toward the rail with a 4px gap and pr
   assert.match(css, /data-layout="center"\]\[aria-checked="true"\][^}]*endpoint--start[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
   assert.match(css, /data-layout="center"\]\[aria-checked="false"\][^}]*endpoint--end[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s*50%,\s*white\)/s);
 });
+
+
+test("rect switch labels and specimen spacing scale with the selected global tier", async () => {
+  const css = await read("../rect-switch.css");
+  assert.match(css, /padding-inline:\s*calc\(var\(--sc-height\)\*\.227273\)/);
+  assert.match(css, /gap:\s*calc\(var\(--sc-height\)\*\.181818\)/);
+  assert.match(css, /padding-inline:\s*calc\(var\(--sc-height\)\*\.181818\)/);
+  assert.match(css, /padding-right:\s*calc\(var\(--sc-height\)\*\.090909\)/);
+  assert.match(css, /padding-left:\s*calc\(var\(--sc-height\)\*\.090909\)/);
+  assert.doesNotMatch(css, /padding-inline:\s*10px|padding-inline:\s*8px|padding-right:\s*4px|padding-left:\s*4px|gap:\s*8px/);
+});
