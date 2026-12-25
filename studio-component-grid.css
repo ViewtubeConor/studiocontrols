@@ -1,3 +1,6 @@
+/* Legacy wrapper hook: nested grid pickers inherit the active parent tier scope. */
+.sc-scope { min-width:0; }
+
 /* Studio Component Grid - composition only.
    Ported from ViewTube src/styles/studio-component-grid.css and
    studio-component-grid-final-contract.css.
