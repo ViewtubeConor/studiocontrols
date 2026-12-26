@@ -166,3 +166,24 @@ Disposition: no wholesale merge. It overlaps the preceding composition/global-co
 - Publish Bar and word toggles: composition branch has candidate deltas, but no code port approved yet.
 - Vault standalone HTML preservation: candidate documentation/reference assets identified; import only after inventory and root instruction checks.
 - No source implementation has been merged into `main`; all work remains isolated on the reconciliation branch.
+
+
+### Corrected Vault reference inventory result
+
+The five Vault HTML artifacts, root `AGENTS.md`, `reference-html/README.md`, and `reference-html/vault/README.md` from the composition/global-controls branch were checked by blob SHA against both current `main` and the candidate branch. All eight files are byte-identical on both branches. They are already present on main and require no port. The candidate branch's diff reports them as additions only because its merge base predates their arrival on main. The README's count of 13 imported originals should not be treated as evidence that this branch newly contributes 13 files.
+
+### Publish Bar / word-toggle deltas — composition-tier branch
+
+A file-level SHA comparison confirms that `publish-bar.css`, `publish-bar.js`, `word-toggle-controls.css`, `tokens.css`, and `studio-controls.css` differ between main and the composition-tier branch; `word-toggle-controls.js` is identical.
+
+The Publish Bar candidate changes the visible composition: it adds Saturday and +1 Week quick dates, changes the quick-date layout, uses three-column hour/minute grids, restores a date/time status line and a Schedule action label, and changes the panel to an in-flow layout. However, it removes the shared `StudioDropdownLayer` attach/open/close integration, along with the mainline anchored top-layer panel behavior and related visual treatment. This is a behavioral and placement tradeoff, not a safe stylesheet-only improvement. Preserve the current mainline top-layer integration; evaluate the candidate date shortcuts, time-grid and footer treatment as a separate composition experiment with browser checks before adopting any part.
+
+The word-toggle CSS candidate removes explicit per-tier height/font/stroke assignments from its local rules and changes inset and text padding values. Its JS is byte-identical to main. Because this touches the token ownership and per-tier geometry contract, it is not imported without rendered comparison at all five tiers.
+
+### No-port decisions from this pass
+
+- The root agent instructions and Vault HTML reference policy are already present on main with identical blob SHAs.
+- The five Vault HTML reference artifacts named in the candidate branch are already present on main with identical blob SHAs.
+- The candidate composition branch's shared dropdown-layer implementation is older and less complete than main.
+- The candidate RectSwitch geometry is less responsive than main and is rejected.
+- The Publish Bar and word-toggle deltas remain candidates for isolated design review; no production code was copied.
