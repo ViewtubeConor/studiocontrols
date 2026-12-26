@@ -84,3 +84,29 @@ Before importing the Toolbox files:
 - No blind replacement of `tokens.css`, `app.js`, or the tier contract.
 - No claim of visual certification without rendered browser inspection at every selectable tier.
 - Do not update `main` directly; changes land through a reviewed pull request from this reconciliation branch.
+
+
+## Verified result — tier leader versus current main
+
+**Disposition: do not merge or cherry-pick the leader branch as a unit.** Its intended core feature is already represented on main, and the mainline versions of the relevant files are newer or more complete.
+
+Verified at file level:
+
+| File | Current main | Leader branch | Result |
+|---|---|---|---|
+| `toolbox-modules.css` | SHA `f5ade11c9831ff260e92eacbacb1de5f77c6066b`, 708 lines | Same SHA, 708 lines | Exact match |
+| `docs/VIEWTUBE-TOOLBOX-MODULE-REFERENCE.md` | SHA `07757501dc4add0d1499e70fb355341fae306fa2`, 86 lines | Same SHA, 86 lines | Exact match |
+| `toolbox-modules.js` | 176 lines, SHA `910f69d186be400fb89cc0a877c78556a985bad2` | 170 lines, SHA `14e4b3de0fefcf65f5b5e3813e6f81aa083d0788` | Main has the expanded icon map and is newer |
+| `tests/toolbox-modules.test.mjs` | 116 lines, SHA `3993135b9434abf5f99338adb3855bc3661fca65` | 113 lines, SHA `cca2c81a6f611c5acd20a51301cdf7eab30a46c1` | Main has additional assertions |
+| `tokens.css` | 82 lines, SHA `94ebc4723afd230dd0e6801c7a30bc14ea893885` | 68 lines, SHA `0561993f02b0f953fd0c205c7f62f68e865ba194` | Main has the fuller token set and current Micro icon stroke (1.5, not leader's 1.6) |
+| `docs/SIZE-TIER-SCALING.md` | 68 lines | 57 lines | Main has the fuller current contract |
+| `app.js` | 904 lines | 845 lines | Main has the later implementation; do not replace it |
+| `tests/size-tier-contract.test.mjs` | 119 lines | 129 lines | Different assertions; reconcile only if a unique invariant is absent |
+
+Current main's `index.html` already loads both Toolbox assets; its Toolbox test verifies mount order, responsive structural baselines and five-tier picker behavior. The nine-family library registration already includes both Toolbox and SubToolbox. The CSS, reference documentation and specimens therefore are not missing from main.
+
+The leader's own tier contract also uses a five-tier picker and Macro/Titanic structural baselines. Its Macro/Titanic names in `app.js` and the Toolbox specimens are composition baselines, not extra selectable picker tiers. The older sibling `fix/global-size-tier-scaling-current-main-2026-12-24` remains excluded from wholesale import because it represents the experimental eight-tier policy.
+
+**Tier-first gate status:** source-level implementation is already present on main: five canonical picker options, complete tier token families, nested responsive composition scopes, tier offsets, fixed-size preservation, dynamic composition initialization, and a contract test. This is a source audit result only; browser/computed-style verification at all five tiers and mobile widths is still required before visual certification.
+
+**Next tier work:** inspect the focused composition-scaling and post-merge geometry-polish branches for unique deltas against current main. Port only missing tests or corrections; do not re-import the leader's Toolbox implementation.
