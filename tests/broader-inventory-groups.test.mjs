@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("segmented controls are inventoried with Buttons, not the general Controls family", async () => {
+  const groups = await read("../library-groups.js");
+  const buttons = groups.match(/id: "buttons",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  const controls = groups.match(/id: "controls",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  assert.match(buttons, /StudioSegmentedControls/);
+  assert.doesNotMatch(controls, /StudioSegmentedControls|segmented-controls/);
+});
+
+test("number controls own numeric counters, sliders, and the combined slider-number input", async () => {
+  const groups = await read("../library-groups.js");
+  const numberControls = groups.match(/id: "number-controls",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  const controls = groups.match(/id: "controls",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  assert.match(numberControls, /number-controls/);
+  assert.match(numberControls, /sliders/);
+  assert.match(numberControls, /slider-input/);
+  assert.doesNotMatch(controls, /number-controls|sliders|slider-input/);
+});
+
+test("Publisher Bar is primarily a Dropdown specimen and is not mounted twice as a Composition", async () => {
+  const groups = await read("../library-groups.js");
+  const dropdowns = groups.match(/id: "dropdowns",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\n      \]/)?.[1] || "";
+  assert.match(dropdowns, /publish-bar/);
+  assert.doesNotMatch(compositions, /publish-bar/);
+  assert.match(groups, /sc-specimen-publish-bar/);
+  assert.match(groups, /librarySecondaryGroups/);
+});
+
+test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /if \(\/segmented\/\.test\(identity\)\) return 0/);
+  assert.match(groups, /if \(\/number|slider\/\.test\(identity\)\) return 4/);
+  assert.match(groups, /if \(\/dropdown|catalog|publish\/\.test\(identity\)\) return 6/);
+});
+
+test("composition cross-references link to the primary specimen instead of duplicating its DOM", async () => {
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /secondaryReferences/);
+  assert.match(groups, /href = reference\.href/);
+  assert.match(groups, /subgroup\.id = specimenId/);
+  assert.match(groups, /primaryGroup\.open = true/);
+  assert.match(groups, /target\.open = true/);
+});

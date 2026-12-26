@@ -10,6 +10,7 @@
         '[data-primitive="StudioSplitButton"]',
         '[data-primitive="StudioSquareIconButton"]',
         '[data-primitive="StudioButton"]',
+        '[data-primitive="StudioSegmentedControls"]'
       ]
     },
     {
@@ -53,16 +54,23 @@
       ]
     },
     {
+      id: "number-controls",
+      title: "Number controls",
+      icon: "hash",
+      specimens: [
+        '[data-primitive-family="number-controls"]',
+        '[data-primitive-family="sliders"]',
+        '[data-primitive-family="slider-input"]'
+      ]
+    },
+    {
       id: "controls",
-      title: "Controls",
+      title: "Switches and toggles",
       icon: "sliders-horizontal",
       specimens: [
-        '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive-family="binary-controls"]',
         '[data-primitive-family="word-toggles"]',
         '[data-primitive-family="word-toggle-controls"]',
-        '[data-primitive-family="number-controls"]',
-        '[data-primitive-family="sliders"]',
         '[data-primitive-family="rect-switch"]',
         '.sc-word-toggle-library'
       ]
@@ -75,6 +83,7 @@
         '[data-primitive="StudioDropdown"]',
         '[data-primitive-family="legend-multi-dropdown"]',
         '[data-primitive-family="playlist-multi-dropdown"]',
+        '[data-primitive-family="publish-bar"]',
         '.sc-section:has(.sc-video-catalog)'
       ]
     },
@@ -94,12 +103,19 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
-        '[data-primitive-family="publish-bar"]',
         '[data-primitive-family="vault-asset-list-filmstrip"]',
         "#component-grid"
+      ],
+      // A cross-reference is a link to the one primary specimen, never a second mounted copy.
+      secondaryReferences: [
+        { label: "Publisher Bar", href: "#sc-specimen-publish-bar", note: "Primary family: Dropdowns · composition exception" }
       ]
     }
   ];
+
+  const SECONDARY_GROUPS = Object.freeze({
+    "publish-bar": ["compositions"]
+  });
 
   const host = document.querySelector("#direct-primitives");
   if (!host || host.dataset.groupsMounted === "true") return;
@@ -126,7 +142,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the existing eight groups. A
+  // Classify newly added direct sections into the nine primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
@@ -134,13 +150,14 @@
       section.dataset.primitiveFamily,
       section.className
     ].filter(Boolean).join(" ").toLowerCase();
-    if (/button/.test(identity)) return 0;
+    if (/button|segmented/.test(identity)) return 0;
     if (/text-input|textarea|text-area|text-box/.test(identity)) return 1;
     if (/field-label|helper-text|tooltip|indicator|element/.test(identity)) return 2;
-    if (/dropdown|catalog/.test(identity)) return 5;
-    if (/tag|badge/.test(identity)) return 6;
-    if (/upload|publish|composition|vault/.test(identity)) return 7;
-    if (/binary|word|toggle|number|slider|rect-switch|segmented|control/.test(identity)) return 4;
+    if (/number|slider/.test(identity)) return 4;
+    if (/dropdown|catalog|publish/.test(identity)) return 6;
+    if (/tag|badge/.test(identity)) return 7;
+    if (/upload|composition|vault/.test(identity)) return 8;
+    if (/binary|word|toggle|rect-switch|control/.test(identity)) return 5;
     return 3;
   }
 
@@ -217,6 +234,12 @@
 
       const subgroup = document.createElement("details");
       subgroup.className = "sc-library-subgroup sc-inner-section";
+      const specimenKey = (node.dataset.primitiveFamily || node.dataset.primitive || ("specimen-" + specimenIndex))
+        .toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+      const specimenId = "sc-specimen-" + specimenKey;
+      subgroup.id = specimenId;
+      const secondaryGroups = SECONDARY_GROUPS[node.dataset.primitiveFamily] || [];
+      if (secondaryGroups.length) node.dataset.librarySecondaryGroups = secondaryGroups.join(",");
       subgroup.dataset.vtStudioInnerSection = "true";
       subgroup.dataset.fixedSize = "standard";
       subgroup.setAttribute("data-size", "standard");
@@ -250,6 +273,33 @@
       subgroup.append(subgroupSummary, subgroupBody);
       body.append(subgroup);
     });
+
+    if (group.secondaryReferences?.length) {
+      const references = document.createElement("div");
+      references.className = "sc-library-secondary-references";
+      references.setAttribute("aria-label", "Cross-listed composition references");
+      const heading = document.createElement("p");
+      heading.className = "sc-library-secondary-references__heading";
+      heading.textContent = "CROSS-LISTED COMPOSITIONS";
+      references.append(heading);
+      group.secondaryReferences.forEach((reference) => {
+        const link = document.createElement("a");
+        link.className = "sc-library-secondary-reference";
+        link.href = reference.href;
+        link.textContent = reference.label + " · " + reference.note;
+        link.addEventListener("click", (event) => {
+          const target = document.getElementById(reference.href.slice(1));
+          if (!target) return;
+          event.preventDefault();
+          const primaryGroup = target.closest(".sc-library-group");
+          if (primaryGroup) primaryGroup.open = true;
+          target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        references.append(link);
+      });
+      body.append(references);
+    }
 
     section.append(summary, body);
     if (group.id === "compositions") compositionGroup = section;

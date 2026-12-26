@@ -48,4 +48,20 @@ npm test
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
-The library keeps direct primitives and their related control families in one catalog. Binary Controls and Segmented Controls are separate families alongside the direct primitive specimens; both consume the same five global size tiers and shared geometry tokens.
+The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same five global size tiers and shared geometry tokens.
+
+## Inventory groups and cross-classification
+
+The library inventory is organized by primary interaction family rather than by implementation file:
+
+1. **Buttons** — standard/split/icon buttons and segmented button groups.
+2. **Text fields** — text inputs, text areas and text boxes.
+3. **Elements** — reusable field labels, helper text, tooltips and status indicators.
+4. **Modules** — panels, toolbox/sub-toolbox modules, split modules and AI modules.
+5. **Number controls** — numeric counters, sliders, and the combined Slider + Number Input.
+6. **Switches and toggles** — binary controls, word toggles and RectSwitch.
+7. **Dropdowns** — dropdowns, selectors, multi-dropdowns and Publisher Bar.
+8. **Tags and badges** — spectrum tags, editable tags and closeable badges.
+9. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
+
+A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
