@@ -110,3 +110,59 @@ The leader's own tier contract also uses a five-tier picker and Macro/Titanic st
 **Tier-first gate status:** source-level implementation is already present on main: five canonical picker options, complete tier token families, nested responsive composition scopes, tier offsets, fixed-size preservation, dynamic composition initialization, and a contract test. This is a source audit result only; browser/computed-style verification at all five tiers and mobile widths is still required before visual certification.
 
 **Next tier work:** inspect the focused composition-scaling and post-merge geometry-polish branches for unique deltas against current main. Port only missing tests or corrections; do not re-import the leader's Toolbox implementation.
+
+
+## Verified follow-on comparisons — 2026-12-26
+
+### Composition-tier branch
+
+Source: `fix/global-size-tier-composition-scaling-2026-12-24`  
+Comparison against current `main`: 41 commits ahead / 354 behind; 13 changed paths.
+
+Changed paths include `app.js`, `tokens.css`, `studio-controls.css`, `publish-bar.css`, `publish-bar.js`, `word-toggle-controls.css/js`, `index.html`, and tier-contract documentation/tests.
+
+Disposition: no wholesale merge. Mainline already contains a newer five-tier foundation and newer shared split-shell contracts. The branch's Publish Bar implementation is present on both lines in the inspected source, but its CSS/token and composition deltas still require focused review against the current Publish Bar tests before any port. The branch's word-toggle and tier CSS changes are not yet approved for import.
+
+### Post-merge geometry branch
+
+Source: `fix/post-merge-tier-geometry-regressions-2026-12-24`  
+Comparison against current `main`: 22 ahead / 148 behind; 10 changed paths.
+
+Changed paths: `module-body-typography.css`, `module-controls.css`, `rect-switch.css`, `studio-controls.css`, and six related tests.
+
+Disposition: defer CSS port. This branch is a stale snapshot and changes shared global CSS. Its specific typography, inner-section and RectSwitch claims need to be evaluated against current main's computed layout, not applied as a patch stack.
+
+### Global icon/arrow/RectSwitch branch
+
+Source: `fix/mainline-global-icon-arrow-inner-spacing-rect-tier-2026-12-25`  
+Comparison against current `main`: 16 ahead / 125 behind; 8 changed paths.
+
+Verified RectSwitch result: current main is more complete than this branch. Main's centered endpoint labels use tier-relative spacing (`gap:4px` was replaced by a proportional spacing rule and matching tier-relative padding), while the branch reverts to fixed 4px gaps/padding. The branch's RectSwitch CSS and tests must not be ported over main.
+
+Disposition: reject the RectSwitch hunk as a regression. The remaining icon/arrow typography hunks require separate source-led review; no global CSS replacement.
+
+### Composition/global-controls branch
+
+Source: `fix/mainline-component-compositions-and-global-controls-2026-12-25`  
+Comparison against current `main`: 55 ahead / 40 behind; 38 changed paths.
+
+Verified shared dropdown layer: current main is more complete. It tracks only open fallback menus, releases detached menu references, exposes `detach`, constrains fallback height on short viewports, and distinguishes trigger-width menus from content-width Publish Bar panels. The branch version has a simpler Map-based fallback registry, lacks detach/cleanup and short-viewport height handling, and does not include the width-mode distinction. Do not replace main's `dropdown-layer.js` or its stronger tests with the branch version.
+
+The branch adds `AGENTS.md` and a `reference-html/` preservation policy, plus five standalone Vault HTML artifacts and reference indexes. This is a useful documentation/reference family, but its Vault index claims 13 imported originals while the branch's three-dot diff lists only five newly added HTML files. Reconcile the inventory against actual main/branch file presence before claiming all 13 were imported. The branch's policy itself is a candidate for selective adoption after checking for an existing root-level `AGENTS.md`.
+
+### Final dropdown/tier regression branch
+
+Source: `fix/final-mainline-controls-dropdown-tier-regressions-2026-12-25`  
+Comparison against current `main`: 45 ahead / 80 behind; 26 changed paths.
+
+Disposition: no wholesale merge. It overlaps the preceding composition/global-controls branch and shares its older dropdown-layer ancestry. Audit individual app mounting, keyboard and validation changes against main before any port; do not assume a later branch name means its implementation is newer or more correct.
+
+### Current gate status
+
+- Five-tier global system: present on main at source level; visual/browser certification remains outstanding.
+- Toolbox/SubToolbox: present on main; leader branch is not a missing implementation.
+- Shared dropdown layer: main is ahead of the candidate composition branch in cleanup, fallback sizing and menu width handling.
+- RectSwitch centered-label spacing: main is ahead of the icon/arrow branch; do not regress to fixed spacing.
+- Publish Bar and word toggles: composition branch has candidate deltas, but no code port approved yet.
+- Vault standalone HTML preservation: candidate documentation/reference assets identified; import only after inventory and root instruction checks.
+- No source implementation has been merged into `main`; all work remains isolated on the reconciliation branch.
