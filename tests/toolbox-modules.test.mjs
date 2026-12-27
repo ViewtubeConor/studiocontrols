@@ -29,7 +29,7 @@ test("the global picker exposes all eight tiers and every tier is a composition 
   const app = await read("../app.js");
   const html = await read("../index.html");
   assert.match(app, /SIZE_TIERS\s*=\s*Object\.freeze\(\["titanic",\s*"macro",\s*"supreme",\s*"standard",\s*"medium",\s*"compact",\s*"mini",\s*"micro"\]\)/);
-  assert.match(app, /const COMPOSITION_BASE_METRICS = SIZE_METRICS/);
+  assert.match(app, /const SIZE_METRICS = Object\\.freeze/);\n  assert.match(app, /SIZE_METRICS\\[scopedTier\\]\\.height \\/ SIZE_METRICS\\[base\\]\\.height/);
   for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
     assert.ok(html.includes('<option value="' + tier + '"'), "missing global picker tier " + tier);
   }
