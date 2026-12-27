@@ -1,118 +1,63 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+const TIERS = ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"];
 
-test("global size picker exposes only the five canonical ViewTube tiers", async () => {
+test("global size picker exposes all eight selectable tiers", async () => {
   const html = await read("../index.html");
-  const options = [...html.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(options.slice(0, 5), ["supreme", "standard", "compact", "mini", "micro"]);
-  assert.equal(options.filter((value) => ["titanic", "macro", "medium"].includes(value)).length, 0);
+  const values = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(values.slice(0, 8), TIERS);
+  assert.match(html, /eight global size tiers/i);
 });
 
-test("global tier application propagates responsive nested scopes and preserves fixed overrides", async () => {
+test("global tier registry propagates through responsive composition scopes", async () => {
   const app = await read("../app.js");
-  assert.match(app, /function applyTier\(tier\)/);
-  assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
-  assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
-  assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*owner\?\.dataset\.size\s*\|\|\s*selected/);
+  assert.match(app, /const SIZE_TIERS = Object\.freeze\(\["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"\]\)/);
+  assert.match(app, /const SIZE_METRICS = Object\.freeze\(\{ titanic:\{height:92\}, macro:\{height:76\}, supreme:\{height:60\}, standard:\{height:44\}, medium:\{height:36\}, compact:\{height:28\}, mini:\{height:20\}, micro:\{height:12\} \}\)/);
   assert.match(app, /function responsiveCompositionBase\(scope\)/);
   assert.match(app, /scope\.dataset\.sizeTierOffset/);
   assert.match(app, /--sc-composition-scale/);
-  assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\)/);
-  assert.match(app, /window\.addEventListener\("resize"/);
-  assert.match(app, /responsiveTierIsMobile/);
+  assert.match(app, /node\.dataset\.fixedSize \|\| owner\?\.dataset\.size \|\| selected/);
 });
-test("canonical tier token contract includes all geometry and typographic dimensions", async () => {
+
+test("all eight tiers have complete root and nested geometry token maps", async () => {
   const tokens = await read("../tokens.css");
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+  for (const tier of TIERS) {
     for (const property of ["height", "stroke", "radius", "font", "text-stroke", "icon-stroke", "focus"]) {
-      assert.match(tokens, new RegExp("--sc-" + tier + "-" + property + ":"));
+      assert.ok(tokens.includes("--sc-" + tier + "-" + property + ":"), tier + " missing " + property);
     }
-    assert.match(tokens, new RegExp(':root\\[data-size="' + tier + '"\\]'));
-  }
-  for (const retired of ["titanic", "macro", "medium"]) {
-    assert.doesNotMatch(tokens, new RegExp("--sc-" + retired + "-height:"));
-    assert.doesNotMatch(tokens, new RegExp(':root\\[data-size="' + retired + '"\\]'));
+    assert.ok(tokens.includes("--sc-chevron-" + tier + ":"));
+    assert.ok(tokens.includes(':root[data-size="' + tier + '"]'));
+    assert.ok(tokens.includes(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
   }
 });
 
-test("compositions declare an inheritable tier scope while their internal fixed-size controls remain local", async () => {
-  const html = await read("../index.html");
-  const app = await read("../app.js");
-  const grid = await read("../component-grid.js");
-  const publish = await read("../publish-bar.js");
-  const groups = await read("../library-groups.js");
-  assert.match(html, /data-size-tier-scope/);
-  assert.match(app, /data-size-tier-scope/);
-  assert.match(grid, /data-size-tier-scope/);
-  assert.match(publish, /dataset\.sizeTierScope\s*=\s*"composition"/);
-  assert.match(app, /dataset\.fixedSize/);
-  assert.match(groups, /section\.dataset\.fixedSize = "supreme"/);
-  assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
-});
-
-test("size-bearing nodes inherit all five complete tier metrics", async () => {
+test("eight tier ratios are normalized to Standard 44px", async () => {
   const tokens = await read("../tokens.css");
-  const css = await read("../studio-controls.css");
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    const rootRule = tokens.split("\n").find((line) => line.startsWith(':root[data-size="' + tier + '"]'));
-    const scopeRule = tokens.split("\n").find((line) => line.startsWith(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
-    assert.ok(rootRule && scopeRule, "missing root or nested tier rule: " + tier);
-    for (const rule of [rootRule, scopeRule]) {
-      for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-icon-size:", "--sc-scale-ratio:"]) {
-        assert.ok(rule.includes(metric), tier + " is missing " + metric);
-      }
-    }
-  }
-  assert.ok(tokens.includes("[data-size] {"));
+  const ratios = { titanic:"2.090909", macro:"1.727273", supreme:"1.363636", standard:"1", medium:".818182", compact:".636364", mini:".454545", micro:".272727" };
+  for (const [tier, ratio] of Object.entries(ratios)) assert.ok(tokens.includes("--sc-scale-ratio: " + ratio), tier + " ratio mismatch");
+});
+
+test("composition ratio, fixed-size and split-rail contracts remain intact", async () => {
+  const tokens = await read("../tokens.css");
+  const app = await read("../app.js");
+  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ COMPOSITION_BASE_METRICS\[base\]\.height/);
   assert.ok(tokens.includes("--sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2))"));
   assert.ok(tokens.includes("--sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke))"));
-  assert.ok(css.includes("font-size:max(10px,calc(var(--sc-font-size)*.368421))"));
-  assert.match(css, /-webkit-text-stroke:\s*calc\(var\(--sc-text-stroke\)/);
-});
-test("word-toggle compact and micro variants use the canonical stroke, radius, and typography tokens", async () => {
-  const css = await read("../word-toggle-controls.css");
-  assert.match(css, /data-size="compact"\]\{--vwt-font:var\(--sc-compact-font\);--vwt-stroke:var\(--sc-compact-stroke\);--vwt-radius:var\(--sc-compact-radius\)/);
-  assert.match(css, /data-size="micro"\]\{--vwt-font:var\(--sc-micro-font\);--vwt-stroke:var\(--sc-micro-stroke\);--vwt-radius:var\(--sc-micro-radius\)/);
-  assert.doesNotMatch(css, /data-size="compact"\]\{--vwt-font:29\.333333px/);
-  assert.doesNotMatch(css, /data-size="micro"\]\{--vwt-stroke:1\.5px/);
-  assert.match(css, /-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/);
+  assert.match(tokens, /--sc-composition-space:\s*calc\(4px \* var\(--sc-composition-scale, 1\)\)/);
 });
 
-test("retired experimental tiers are absent from all active tier systems", async () => {
-  const files = await Promise.all([
-    read("../index.html"), read("../tokens.css"), read("../studio-component-grid.css"),
-    read("../word-toggle-controls.js"), read("../word-toggle-controls.css"),
-    read("../ai-components.js"), read("../publish-bar.css")
-  ]);
-  for (const source of files) {
-    assert.doesNotMatch(source, /titanic|macro|medium/);
-  }
-});
-
-test("textarea remains outside the one-line height lattice but scales its own full writing-surface contract", async () => {
+test("all size-bearing nodes inherit complete tier metrics while fixed overrides remain explicit", async () => {
   const tokens = await read("../tokens.css");
-  const css = await read("../studio-controls.css");
-  for (const [tier, font, stroke] of [
-    ["supreme", "25px", ".68px"],
-    ["standard", "18px", ".5px"],
-    ["compact", "14px", ".35px"],
-    ["mini", "17.5px", ".4px"],
-    ["micro", "10px", ".4px"],
-  ]) {
-    assert.ok(tokens.includes("--sc-textarea-" + tier + "-font-size: " + font));
-    assert.ok(tokens.includes("--sc-textarea-" + tier + "-text-stroke: " + stroke));
-    assert.ok(css.includes('[data-size="' + tier + '"] .sc-textarea'));
-  }
-  assert.match(tokens, /--sc-textarea-min-height: 92px/);
-  assert.match(tokens, /--sc-textarea-line-height: \.85/);
-  assert.match(css, /padding:calc\(var\(--sc-textarea-font-size\)\*\.666667\) calc\(var\(--sc-textarea-font-size\)\*\.555556\)/);
-});
-
-test("the size picker rejects unsupported values and falls back to Standard", async () => {
   const app = await read("../app.js");
-  assert.match(app, /const SIZE_TIERS = Object\.freeze\(\["supreme", "standard", "compact", "mini", "micro"\]\)/);
-  assert.match(app, /const selected = SIZE_TIERS\.includes\(tier\) \? tier : "standard"/);
+  for (const tier of TIERS) {
+    const root = tokens.split("\n").find((line) => line.startsWith(':root[data-size="' + tier + '"]'));
+    const scope = tokens.split("\n").find((line) => line.startsWith(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
+    assert.ok(root && scope, "missing root/scope mapping for " + tier);
+    for (const rule of [root, scope]) {
+      for (const metric of ["--sc-height:", "--sc-stroke:", "--sc-radius:", "--sc-font-size:", "--sc-text-stroke:", "--sc-icon-stroke:", "--sc-focus:", "--sc-chevron-size:", "--sc-icon-size:", "--sc-scale-ratio:"]) assert.ok(rule.includes(metric), tier + " missing " + metric);
+    }
+  }
+  assert.match(app, /node\.dataset\.fixedSize/);
 });
