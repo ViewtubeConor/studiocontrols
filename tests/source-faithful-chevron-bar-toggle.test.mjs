@@ -55,3 +55,11 @@ test("slider reset glyph and specimen label match the linked source branch", asy
   assert.match(js, /Slider Split Left Reset/);
   assert.doesNotMatch(js, /Slider Double Split Reset/);
 });
+
+test("number controls inherit the canonical global heavy text-weight token", async () => {
+  const css = await read("studio-controls.css");
+  const tokens = await read("tokens.css");
+  assert.match(css, /\.sc-number-control\s*\{[^}]*font-weight:var\(--sc-weight\)/s);
+  assert.match(tokens, /--sc-weight:\s*1000/);
+  assert.match(css, /\.sc-number-control\s*\{[^}]*-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/s);
+});
