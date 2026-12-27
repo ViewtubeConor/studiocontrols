@@ -379,7 +379,8 @@ const StudioVideoCatalogDropdown = (id) => [
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
-  ["StudioChevronButtons", "Chevron buttons", () => '<div class="sc-chevron-buttons-specimen"><div class="sc-chevron-button-demo" data-chevron-demo="vertical"><span class="sc-chevron-button-demo-label">UP / DOWN</span><span class="sc-chevron-button-square" data-chevron-square="vertical"></span><output data-chevron-demo-value>50</output></div><div class="sc-chevron-button-demo" data-chevron-demo="horizontal"><span class="sc-chevron-button-demo-label">LEFT / RIGHT</span><span class="sc-chevron-button-square" data-chevron-square="horizontal"></span><output data-chevron-demo-value>50</output></div></div>', "UP / DOWN · LEFT / RIGHT · SHARED SQUARE RAIL SOURCE"],
+  ["StudioChevronButtons", "Chevron buttons", () => '<div class="sc-chevron-buttons-specimen"><div class="sc-chevron-button-demo" data-chevron-demo="vertical"><span class="sc-chevron-button-demo-label">UP / DOWN</span><span class="sc-chevron-button-square" data-chevron-square="vertical"></span><output data-chevron-demo-value>50</output></div><div class="sc-chevron-button-demo" data-chevron-demo="left"><span class="sc-chevron-button-demo-label">LEFT</span><span class="sc-chevron-button-square" data-chevron-square="left"></span><output data-chevron-demo-value>50</output></div><div class="sc-chevron-button-demo" data-chevron-demo="right"><span class="sc-chevron-button-demo-label">RIGHT</span><span class="sc-chevron-button-square" data-chevron-square="right"></span><output data-chevron-demo-value>50</output></div></div>', "UP / DOWN · LEFT ONLY · RIGHT ONLY · SHARED SQUARE SOURCE"],
+  ["StudioTooltips", "Tooltip designs", () => '<div class="sc-tooltip-specimens"><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">BAR TOGGLE TOOLTIP</span><div class="sc-tooltip-demo-bar sc-bar-track" data-adjusting="true"><span class="sc-bar-cell" data-active="true"><span class="sc-bar-tooltip">62%</span></span><span class="sc-bar-cell"></span><span class="sc-bar-cell"></span><span class="sc-bar-cell"></span></div><p>VALUE CALLOUT WITH POINTER</p></div><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">PANEL MODULE TOOLTIP</span><div class="sc-panel-tooltip-demo"><button class="sc-panel-rail" type="button" aria-label="Info"><span class="sc-panel-icon" aria-hidden="true">' + icon("info") + '</span><span class="sc-panel-tooltip" role="tooltip">INFO</span></button></div><p>ICON RAIL LABEL ON HOVER OR FOCUS</p></div></div>', "BAR VALUE CALLOUT · PANEL ICON LABEL · SHARED TOOLTIP TREATMENT"],
   ["StudioSquareIconButtonEffects", "Square Icon Button Effects", () => StudioSquareIconButtons(), "V1–V4 · HEART · BELL · REFRESH · LIKE · DOWNLOAD"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTextArea", "Text area", (_split, id) => StudioTextArea(id), "SIMPLE"],
@@ -639,7 +640,7 @@ function render() {
     const compositionNames = new Set([
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
-      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioChevronButtons",
+      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioChevronButtons", "StudioTooltips",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const splitCompositionNames = new Set([
@@ -655,12 +656,12 @@ function render() {
     chevronFamily.querySelectorAll("[data-chevron-demo]").forEach((demo) => {
       let value = 50;
       const orientation = demo.dataset.chevronDemo;
-      const directions = orientation === "vertical" ? ["up","down"] : ["left","right"];
+      const directions = orientation === "vertical" ? ["up","down"] : [orientation];
       const square = demo.querySelector("[data-chevron-square]");
       const output = demo.querySelector("[data-chevron-demo-value]");
       square.append(window.StudioChevronButtons.createRail({
         side:"start", directions,
-        railLabel:orientation === "vertical" ? "Up and down chevron buttons" : "Left and right chevron buttons",
+        railLabel:orientation === "vertical" ? "Up and down chevron buttons" : (orientation.toUpperCase()+" chevron button"),
         onStep:(delta)=>{ value=Math.max(0,Math.min(99,value+delta)); output.value=String(value); output.textContent=String(value); }
       }));
     });
