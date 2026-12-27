@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("component grid inherits canonical tier rail geometry instead of redefining it", async () => {
   const grid = await read("studio-component-grid.css");
   assert.match(grid, /--sc-rail-size:\s*var\(--sc-height\)/, "borderless grid cells use the full cell height as the square face");
-  assert.match(grid, /--sc-split-rail-track:\s*calc\(var\(--sc-height\) \+ var\(--sc-stroke\)\)/, "grid track adds one divider stroke to the square face");
+  assert.match(grid, /--sc-split-rail-track:\s*calc\(var\(--sc-height\) \+ var\(--sc-stroke\)\)/, "grid track adds one divider stroke to the full cell height");
 });
 
 test("all square rail element factories have one canonical source loaded before consumers", async () => {
