@@ -49,7 +49,7 @@ test("compositions declare an inheritable tier scope while their internal fixed-
   assert.match(groups, /subgroup\.dataset\.fixedSize = "standard"/);
 });
 
-test("size-bearing nodes inherit all five complete tier metrics", async () => {
+test("size-bearing nodes inherit all eight complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
@@ -77,23 +77,15 @@ test("word-toggle compact and micro variants use the canonical stroke, radius, a
   assert.match(css, /-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/);
 });
 
-test("retired experimental tiers are absent from all active tier systems", async () => {
-  const files = await Promise.all([
-    read("../index.html"), read("../tokens.css"), read("../studio-component-grid.css"),
-    read("../word-toggle-controls.js"), read("../word-toggle-controls.css"),
-    read("../ai-components.js"), read("../publish-bar.css")
-  ]);
-  for (const source of files) {
-    assert.doesNotMatch(source, /titanic|macro|medium/);
-  }
-});
-
 test("textarea remains outside the one-line height lattice but scales its own full writing-surface contract", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
   for (const [tier, font, stroke] of [
+    ["titanic", "38px", "1.4px"],
+    ["macro", "32px", "1.2px"],
     ["supreme", "25px", ".68px"],
     ["standard", "18px", ".5px"],
+    ["medium", "15px", ".4px"],
     ["compact", "14px", ".35px"],
     ["mini", "17.5px", ".4px"],
     ["micro", "10px", ".4px"],
