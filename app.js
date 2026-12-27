@@ -502,7 +502,8 @@ function applyPalette() {
 function applyFocusMode(mode) {
   document.documentElement.dataset.focusMode = mode;
   const labels = { stroke: "STROKE", glow: "OUTER GLOW", both: "STROKE + GLOW" };
-  document.querySelector("[data-focus-state]").textContent = labels[mode] || labels.stroke;
+  const focusState = document.querySelector('[data-setting="focus-mode"] .sc-setting-current') || document.querySelector("[data-focus-state]");
+  if (focusState) focusState.textContent = labels[mode] || labels.stroke;
 }
 function applyTone(tone) {
   document.querySelectorAll(".sc-module").forEach((node) => { node.dataset.tone = tone; });
