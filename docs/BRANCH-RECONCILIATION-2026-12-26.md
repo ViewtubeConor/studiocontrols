@@ -257,3 +257,42 @@ The word-toggle CSS candidate removes explicit per-tier height/font/stroke assig
 ### Current source-level conclusions
 
 The tier leader, Toolbox family, binary controls, square icon buttons, nine-group taxonomy, field labels, focus modes, palette randomization, collapsing modules, slider reset, RectSwitch, Publish Bar, spectrum tags, and Vault HTML reference policy are represented on current main in newer or more complete form. The active reconciliation work is therefore not a mass feature import. It is a verified inventory of stale branch deltas and a shortlist of specific current-main gaps that need reproduction tests or browser evidence before implementation.
+
+
+## Scope correction — eight-tier and mixed-tier composition requirements
+
+The earlier disposition treating the five-tier picker on `main` as the desired final contract was incorrect. It described the current mainline state, not the intended target. The reconciliation target is the eight-tier selectable ladder from `fix/global-size-tier-scaling-current-main-2026-12-24`:
+
+1. Titanic — 92px
+2. Macro — 76px
+3. Supreme — 60px
+4. Standard — 44px
+5. Medium — 36px
+6. Compact — 28px
+7. Mini — 20px
+8. Micro — 12px
+
+The branch's eight-tier contract tests and token declarations establish these values and complete per-tier geometry maps. Its source is substantially behind current main (59 commits ahead / 332 behind), so it is a specification/source donor, not a merge candidate. In particular, its older `applyTier` implementation lacks the newer mainline responsive nested-scope and tier-offset handling. The correct integration is to restore all eight selectable tiers while retaining main's more advanced scope lifecycle, responsive composition baselines, fixed-size exceptions and current shared controls.
+
+### Composition semantics — do not flatten mixed-tier compositions
+
+A composition's own classification/base tier is distinct from the tiers of its constituent elements. The intended model must support:
+- A composition base chosen by declared policy (dominant or largest) or explicit baseline.
+- Individually assigned child tiers that remain distinct when the global setting changes.
+- Explicit fixed-size exceptions, e.g. a Supreme X checkbox inside a Standard-dominant Vault grid.
+- Nested composition scopes with their own tier offsets/baselines and predictable inheritance.
+- Global tier changes that scale the composition frame/spacing while preserving child tier relationships, rather than replacing every descendant's `data-size` with one identical value.
+
+Current main already has newer foundations for mixed scopes: `data-size-tier-scope`, dominant/largest base inference, `data-size-tier-offset`, responsive desktop/mobile composition bases, `data-fixed-size`, and `--sc-composition-scale`. However, its picker/token ladder currently exposes only five selectable tiers. The eight-tier donor's simpler global rewrite must not replace this newer machinery. Reconcile these models explicitly and add regression tests for mixed child tiers, fixed-size controls, nested scopes, responsive baselines and all eight global selections.
+
+### Taxonomy correction
+
+The current main taxonomy is not limited to seven groups. Its `library-groups.js` already registers nine groups, including a distinct Elements group and additional production specimen families. Older seven-group branches are stale donors and must not overwrite the newer taxonomy. Future inventory must enumerate the actual current group IDs and cross-references, not infer completeness from branch names or older README counts.
+
+### Corrected implementation gate
+
+- Eight selectable tiers are the intended target; the five-tier mainline contract is a regression relative to that target.
+- The 8-tier donor is not safe to merge wholesale because it is stale and its `applyTier` path is less capable than current main.
+- Preserve main's current responsive and nested composition infrastructure while extending it to eight tiers.
+- Preserve mixed child tiers and explicit local exceptions; composition size is not synonymous with uniform descendant size.
+- Audit every tier-dependent CSS family, test, selector, picker, composition and responsive breakpoint before declaring the eight-tier work complete.
