@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("component grid inherits canonical tier rail geometry instead of redefining it", async () => {
+  const grid = await read("studio-component-grid.css");
+  assert.doesNotMatch(grid, /--sc-rail-size\s*:/, "grid must not replace the square face token");
+  assert.doesNotMatch(grid, /--sc-split-rail-track\s*:/, "grid must not replace the divider-inclusive track token");
+});
+
+test("all square rail element factories have one canonical source loaded before consumers", async () => {
+  const html = await read("index.html");
+  const source = await read("studio-rail-elements.js");
+  const chevrons = await read("chevron-buttons.js");
+  assert.match(source, /createChevronRail/);
+  assert.match(source, /createDisclosureButton/);
+  assert.match(source, /createResetButton/);
+  assert.match(source, /createIconButton/);
+  assert.match(html, /studio-rail-elements\.js/);
+  assert.ok(html.indexOf("studio-rail-elements.js") < html.indexOf("chevron-buttons.js"));
+  assert.match(chevrons, /StudioRailElements\.createChevronRail/);
+});
+
+test("word controls and counters delegate directional rail creation to the canonical element source", async () => {
+  const words = await read("word-toggles.js");
+  const numbers = await read("number-controls.js");
+  assert.match(words, /StudioChevronButtons\.createRail/);
+  assert.match(numbers, /StudioChevronButtons\.createRail/);
+  const chevrons = await read("chevron-buttons.js");
+  assert.match(chevrons, /StudioRailElements\.createChevronRail/);
+});
+
+test("slider reset, adjustment and numeric sections use the same square track token", async () => {
+  const css = await read("slider-geometry.css");
+  const base = await read("studio-controls.css");
+  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\) var\(--sc-split-rail-track\) minmax\(0,\s*1fr\) var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-slider-control\s*>\s*:is\([^)]*sc-slider-reset-rail[^)]*\)[\s\S]*?width:\s*var\(--sc-split-rail-track\)/);
+  assert.doesNotMatch(base, /\.sc-slider-control\[data-layout="left-reset"\]\s*\{\s*grid-template-columns:\s*var\(--sc-height\)/);
+  assert.doesNotMatch(base, /\.sc-slider-control\s*>\s*\.sc-word-rail\s*\{[^}]*width:\s*var\(--sc-height\)/s);
+});
+
+test("disclosure and reset elements inherit global icon color and disabled-state contract", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /\.sc-rail-element\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
+  assert.match(css, /\.sc-rail-element:disabled[^}]*color:\s*var\(--sc-rail-disabled-foreground\)/s);
+  assert.match(css, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb,\s*#fff 50%,\s*var\(--sc-secondary\) 50%\)/);
+});
