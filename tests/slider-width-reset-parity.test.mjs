@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const railElements = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 
 test("slider track fills seventy percent of the center width without reducing its thickness", () => {
   assert.ok(css.includes(".sc-slider-track {\n  position:relative;"));
@@ -15,12 +16,12 @@ test("slider track fills seventy percent of the center width without reducing it
   assert.ok(css.includes("height:var(--sc-slider-track-height);"));
 });
 test("reset control reuses ViewTube's exact reset classes and Lucide RefreshCw glyph", () => {
-  assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
-  assert.ok(app.includes('class="vt-studio-side-counter__reset-icon"'));
-  assert.ok(app.includes('d="M21 3v5h-5"'));
-  assert.ok(app.includes('d="M8 16H3v5"'));
-  assert.ok(app.includes('d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"'));
-  assert.ok(app.includes('d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
+  assert.ok(railElements.includes('className="vt-studio-side-counter__reset sc-rail-element sc-rail-element--reset"'));
+  assert.ok(railElements.includes('class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon"'));
+  assert.ok(railElements.includes('"M21 3v5h-5"'));
+  assert.ok(railElements.includes('"M8 16H3v5"'));
+  assert.ok(railElements.includes('"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"'));
+  assert.ok(railElements.includes('"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
   assert.ok(app.includes('resetButton.dataset.spin = "true"'));
 });
 test("reset rail and button remain transparent without a circular fill", () => {

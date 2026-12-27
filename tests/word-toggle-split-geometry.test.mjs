@@ -43,7 +43,9 @@ test("word-toggle rails share the canonical border-aware split track token", () 
 test("arrow and up/down rail dividers retain the global tier stroke", () => {
   assert.equal(declaration(css, '.sc-word-rail[data-rail="start"]', "border-right"), "var(--sc-stroke) solid #000");
   assert.equal(declaration(css, '.sc-word-rail[data-rail="end"]', "border-left"), "var(--sc-stroke) solid #000");
-  assert.ok(css.includes(".sc-word-rail > .sc-side-action:first-child {\n  border-bottom:var(--sc-stroke) solid #000;"));
+  assert.match(css, /\.sc-chevron-button-rail\[data-orientation="vertical"\]::after/);
+  assert.doesNotMatch(css, /\.sc-word-rail\s*>\s*\.sc-side-action:first-child\s*\{[^}]*border-bottom/);
+  assert.match(css, /\.sc-chevron-button-rail\[data-orientation="single"\]::after\s*\{\s*display:none;/);
 });
 
 test("up/down action icons have one authoritative sizing rule with no later override", () => {
