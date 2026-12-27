@@ -38,6 +38,6 @@
 
 ## Verification
 
-The previous CI attempt showed the Publisher-specific registration, responsive eight-tier coverage, three-day shortcut, two-column time layout, Schedule Now, and native top-layer tests passing after the changes. The remaining Publisher-specific fallback-width test was updated to match the new default and explicit override contract; rerun CI on this exact branch before merge.
+Latest CI on this branch confirms the Publisher-specific registration, responsive eight-tier coverage, three-day shortcut, two-column time layout, trigger-width panel, fallback-width override, Schedule Now, and native top-layer tests all pass. Both workflow suites still fail on unrelated repository tests; the primitive suite reports 34 failures, including pre-existing family, split-rail, text-box, segmented-control, and global sizing contracts.
 
-Do not merge while the full repository checks remain red. The current mainline also has unrelated primitive, segmented-control, ratio, and visual regression failures that must be triaged separately rather than masked by weakening tests.
+Do not merge while the full repository checks remain red. Triage the remaining failures against the current-main baseline separately rather than masking them by weakening tests. The Publisher-specific contracts are passing on this branch.
