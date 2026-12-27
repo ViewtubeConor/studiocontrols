@@ -8,8 +8,8 @@ test("Publisher Bar is mounted exactly once in the Compositions library group", 
   const groups = await read("../library-groups.js");
   const publisher = await read("../publish-bar.js");
 
-  const dropdowns = groups.match(/id: "dropdowns",[\s\S]*?specimens: \[([\s\S]*?)\]/);
-  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\]/);
+  const dropdowns = groups.match(/id: "dropdowns",[\s\S]*?specimens: \[([\s\S]*?)\n      \]/);
+  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\n      \]/);
 
   assert.ok(dropdowns, "Dropdowns library group is defined");
   assert.ok(compositions, "Compositions library group is defined");
