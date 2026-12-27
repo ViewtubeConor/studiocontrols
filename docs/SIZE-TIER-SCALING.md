@@ -50,8 +50,8 @@ Split rails derive from the active tier: `--sc-rail-size = height - 2 × stroke`
 ## Composition behavior
 
 - **Uniform:** eligible descendants follow the composition's selected tier.
-- **Relative:** assigned child tiers retain their relative positions as the parent tier changes.
-- **Independent:** explicit child tier overrides remain independent.
+- **Relative:** elements can declare `data-size-tier-offset` to remain a fixed number of ladder steps above or below their owning composition tier; offsets clamp at Titanic and Micro.
+- **Independent:** explicit `data-fixed-size` child overrides remain independent; explicit element offsets remain relative to the owning composition.
 - **Constrained:** child scaling is clamped to its declared tier range.
 - **Fixed:** explicitly fixed controls and structural shells retain their specified size.
 
