@@ -72,3 +72,12 @@ test("all eight tier tokens retain derived split-rail geometry and complete typo
     }
   }
 });
+
+test("the upload-frame badge is an explicit Compact exception using the shared local tier geometry", async () => {
+  const app = await read("../app.js");
+  const css = await read("../upload-frame.css");
+  assert.match(app, /sc-upload-badge" data-size="compact" data-fixed-size="compact"/);
+  assert.match(css, /grid-template-columns:var\(--sc-rail-size\) minmax\(0,1fr\) var\(--sc-rail-size\)/);
+  assert.match(css, /border:var\(--sc-stroke\) solid/);
+  assert.doesNotMatch(css, /--sc-compact-(height|stroke|radius|font)/);
+});
