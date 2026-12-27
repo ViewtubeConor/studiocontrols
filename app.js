@@ -511,7 +511,7 @@ function applyTone(tone) {
 const GLOBAL_SETTING_GROUPS = Object.freeze([
   ["buttons", "BUTTONS"], ["text-fields", "TEXT FIELDS"], ["elements", "ELEMENTS"],
   ["modules", "MODULES"], ["number-controls", "NUMBER CONTROLS"], ["controls", "SWITCHES AND TOGGLES"],
-  ["dropdowns", "DROPDOWNS"], ["tags-badges", "TAGS AND BADGES"], ["compositions", "COMPOSITIONS"]
+  ["word-controls-toggles", "WORD CONTROLS & TOGGLES"], ["dropdowns", "DROPDOWNS"], ["tags-badges", "TAGS AND BADGES"], ["compositions", "COMPOSITIONS"]
 ]);
 const GLOBAL_SETTING_SIZES = Object.freeze([
   ["titanic","TITANIC · 92"],["macro","MACRO · 76"],["supreme","SUPREME · 60"],
