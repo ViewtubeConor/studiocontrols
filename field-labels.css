@@ -74,10 +74,9 @@
 /* Floating: the same tag rests inside the field as plain text and rises into the top-start fixed placement. */
 .sc-fl[data-label-kind="floating"] { --sc-fl-rest-font: var(--sc-font-size); --sc-fl-rest-top: 50%; }
 .sc-fl[data-label-control="textarea"] {
-  --sc-fl-rest-font: var(--sc-textarea-standard-font-size, 18px);
+  --sc-fl-rest-font: var(--sc-textarea-font-size);
   --sc-fl-rest-top: calc(var(--sc-fl-height) / 2 + var(--sc-stroke) * 2);
 }
-:root[data-size="compact"] .sc-fl[data-label-control="textarea"] { --sc-fl-rest-font: var(--sc-textarea-compact-font-size, 14px); }
 .sc-fl[data-label-kind="floating"] > .sc-fl-tag {
   top: var(--sc-fl-rest-top);
   left: calc(var(--sc-fl-rail-start) + var(--sc-stroke) + var(--sc-fl-pad));
