@@ -19,10 +19,10 @@
 .sc-rail-element--reset {
   display:grid;
   place-items:center;
-  flex:0 0 var(--sc-split-rail-track);
-  width:var(--sc-split-rail-track);
-  min-width:var(--sc-split-rail-track);
-  max-width:var(--sc-split-rail-track);
+  flex:0 0 var(--sc-height);
+  width:var(--sc-height);
+  min-width:var(--sc-height);
+  max-width:var(--sc-height);
   height:var(--sc-height);
   min-height:var(--sc-height);
   margin:0;
@@ -88,7 +88,7 @@
 .sc-rail-element-demo > .sc-rail-element--icon-button,
 .sc-rail-element-demo > .sc-rail-element--disclosure-button,
 .sc-rail-element-demo > .sc-rail-element--reset {
-  flex:0 0 var(--sc-split-rail-track);
+  flex:0 0 var(--sc-height);
 }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 
