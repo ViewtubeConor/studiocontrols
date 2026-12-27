@@ -420,9 +420,8 @@ function applyTextFormat(format) {
 }
 const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
 const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
-// Every selectable global tier is also a valid composition sizing baseline.
-const COMPOSITION_BASE_METRICS = SIZE_METRICS;
-const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(COMPOSITION_BASE_METRICS, tier);
+// One canonical eight-tier metric map drives both selectable tiers and composition bases.
+const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(SIZE_METRICS, tier);
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
   if (SIZE_TIERS.includes(existing)) return existing;
