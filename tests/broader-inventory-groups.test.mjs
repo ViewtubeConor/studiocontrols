@@ -22,16 +22,15 @@ test("number controls own numeric counters, sliders, and the combined slider-num
   assert.doesNotMatch(controls, /number-controls|sliders|slider-input/);
 });
 
-test("Publisher Bar is primarily a Dropdown specimen and is not mounted twice as a Composition", async () => {
+test("Publisher Bar is primarily a Composition specimen and is not duplicated in Dropdowns", async () => {
   const groups = await read("../library-groups.js");
-  const dropdowns = groups.match(/id: "dropdowns",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
-  const compositions = groups.match(/id: "compositions",[\s\S]*?specimens: \[([\s\S]*?)\n      \]/)?.[1] || "";
-  assert.match(dropdowns, /publish-bar/);
-  assert.doesNotMatch(compositions, /publish-bar/);
-  assert.match(groups, /sc-specimen-publish-bar/);
-  assert.match(groups, /librarySecondaryGroups/);
+  const dropdowns = groups.match(/id: "dropdowns",[\\s\\S]*?specimens: \\[([\\s\\S]*?)\\n      \\]/)?.[1] || "";
+  const compositions = groups.match(/id: "compositions",[\\s\\S]*?specimens: \\[([\\s\\S]*?)\\n      \\]/)?.[1] || "";
+  assert.doesNotMatch(dropdowns, /publish-bar/);
+  assert.match(compositions, /publish-bar/);
+  assert.match(groups, /const specimenId = "sc-specimen-" \\+ specimenKey/);
+  assert.doesNotMatch(groups, /librarySecondaryGroups/);
 });
-
 test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
   const groups = await read("../library-groups.js");
   assert.match(groups, /if \(\/segmented\/\.test\(identity\)\) return 0/);

@@ -83,7 +83,6 @@
         '[data-primitive="StudioDropdown"]',
         '[data-primitive-family="legend-multi-dropdown"]',
         '[data-primitive-family="playlist-multi-dropdown"]',
-        '[data-primitive-family="publish-bar"]',
         '.sc-section:has(.sc-video-catalog)'
       ]
     },
@@ -104,18 +103,11 @@
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive-family="vault-asset-list-filmstrip"]',
+        '[data-primitive-family="publish-bar"]',
         "#component-grid"
-      ],
-      // A cross-reference is a link to the one primary specimen, never a second mounted copy.
-      secondaryReferences: [
-        { label: "Publisher Bar", href: "#sc-specimen-publish-bar", note: "Primary family: Dropdowns · composition exception" }
       ]
     }
   ];
-
-  const SECONDARY_GROUPS = Object.freeze({
-    "publish-bar": ["compositions"]
-  });
 
   const host = document.querySelector("#direct-primitives");
   if (!host || host.dataset.groupsMounted === "true") return;
@@ -238,8 +230,6 @@
         .toLowerCase().replace(/[^a-z0-9-]+/g, "-");
       const specimenId = "sc-specimen-" + specimenKey;
       subgroup.id = specimenId;
-      const secondaryGroups = SECONDARY_GROUPS[node.dataset.primitiveFamily] || [];
-      if (secondaryGroups.length) node.dataset.librarySecondaryGroups = secondaryGroups.join(",");
       subgroup.dataset.vtStudioInnerSection = "true";
       subgroup.dataset.fixedSize = "standard";
       subgroup.setAttribute("data-size", "standard");
