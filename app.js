@@ -451,6 +451,14 @@ function responsiveCompositionBase(scope) {
   scope.dataset.sizeTierBase = resolveCompositionBase(scope);
   return scope.dataset.sizeTierBase;
 }
+function resolveElementTier(ownerTier, offsetValue = 0) {
+  const ownerIndex = SIZE_TIERS.indexOf(ownerTier);
+  const baseIndex = ownerIndex >= 0 ? ownerIndex : SIZE_TIERS.indexOf("standard");
+  const parsedOffset = Number.parseInt(String(offsetValue || "0"), 10);
+  const offset = Number.isFinite(parsedOffset) ? parsedOffset : 0;
+  const resolvedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, baseIndex + offset));
+  return SIZE_TIERS[resolvedIndex];
+}
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
   const selectedIndex = SIZE_TIERS.indexOf(selected);
@@ -474,7 +482,8 @@ function applyTier(tier) {
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
     const owner = node.closest("[data-size-tier-scope]");
-    node.dataset.size = node.dataset.fixedSize || owner?.dataset.size || selected;
+    const inheritedTier = owner?.dataset.size || selected;
+    node.dataset.size = node.dataset.fixedSize || (node.dataset.sizeTierOffset !== undefined ? resolveElementTier(inheritedTier, node.dataset.sizeTierOffset) : inheritedTier);
   });
 }
 function randomizePalette() {
