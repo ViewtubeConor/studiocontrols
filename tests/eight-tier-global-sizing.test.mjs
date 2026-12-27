@@ -94,3 +94,11 @@ test("AI state chips retain their intended Compact size as explicit fixed subcon
   assert.match(css, /height:var\(--sc-height\).*border:var\(--sc-stroke\).*border-radius:var\(--sc-radius\)/);
   assert.doesNotMatch(css, /--sc-compact-(height|stroke|radius)/);
 });
+
+test("mixed-tier composition elements support explicit relative offsets and clamp to the eight-tier endpoints", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /function resolveElementTier\(ownerTier, offsetValue = 0\)/);
+  assert.match(app, /node\.dataset\.sizeTierOffset !== undefined \? resolveElementTier\(inheritedTier, node\.dataset\.sizeTierOffset\)/);
+  assert.match(app, /Math\.max\(0, Math\.min\(SIZE_TIERS\.length - 1, baseIndex \+ offset\)\)/);
+  assert.match(app, /node\.dataset\.fixedSize \|\|/);
+});
