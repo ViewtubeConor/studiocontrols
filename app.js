@@ -356,7 +356,7 @@ const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
   '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video muted loop playsinline preload="metadata"></video></div>',
-  '<div class="sc-upload-badge" data-size="compact" data-fixed-size="compact"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
+  '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
 const VIDEO_CATALOG_SAMPLE = [
@@ -420,8 +420,11 @@ function applyTextFormat(format) {
 }
 const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
 const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
-// All eight selectable tiers are valid composition sizing baselines.
-const COMPOSITION_BASE_METRICS = SIZE_METRICS;
+const COMPOSITION_BASE_METRICS = Object.freeze({
+  ...SIZE_METRICS,
+  macro:{height:76},
+  titanic:{height:92}
+});
 const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(COMPOSITION_BASE_METRICS, tier);
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
