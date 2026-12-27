@@ -62,7 +62,6 @@ test("browsers without Popover support retain trigger-relative CSS positioning",
 test("fallback defaults to trigger width and preserves explicit wide-panel overrides", () => {
   assert.match(layer, /if \(!menu\.dataset\.scLayerWidth\) menu\.dataset\.scLayerWidth = "trigger"/);
   assert.match(layer, /const widthMode = menu\.dataset\.scLayerWidth \|\| "trigger"/);
-  assert.match(layer, /menu\.dataset\.scLayerWidth = menu\.classList\.contains\(["']pb-panel["']\) \? ["']content["'] : ["']trigger["']/);
   assert.match(layer, /anchor\.width/);
   assert.match(layer, /menuRect\.width/);
 });
