@@ -15,3 +15,12 @@
   height:100%;
   min-height:0;
 }
+
+/* The reset action occupies the square face inside its divider-inclusive track. */
+:root .sc-slider-control[data-layout="left-reset"] > .sc-slider-reset-rail > .sc-rail-element--reset {
+  box-sizing:border-box;
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:100%;
+}
