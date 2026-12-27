@@ -160,6 +160,7 @@
       side,
       directions:["up","down"],
       railLabel:"Slider value adjustment",
+      sliderRail:true,size:"standard",
       disabled:direction => disabled || (direction === "up" ? current >= max : current <= min),
       onStep:(delta,_event,button)=> {
         if (button._didRepeat) { button._didRepeat=false; return; }
