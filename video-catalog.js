@@ -17,6 +17,7 @@
     { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
   const MAX_PINS = 5;
+  const VISIBLE_PIN_SLOTS = 3;
   const PINS_KEY = "sc-video-catalog-pins";
   const FALLBACK_PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
   const palette = typeof PALETTE !== "undefined" ? PALETTE : FALLBACK_PALETTE;
@@ -209,6 +210,7 @@
     const list = $("[data-vc-list]");
     const reel = $("[data-vc-reel]");
     const reelBar = $("[data-vc-bar]");
+    reel.addEventListener("scroll", updateBar, { passive: true });
     let dragPointer = null;
     let dragStartX = 0;
     let dragStartScroll = 0;
@@ -274,18 +276,23 @@
 
     // Film strip: flush 16:9 thumbnails, only the selected one carries the primary border.
     function renderReel() {
-      const rows = visible();
-      const stop = rows.some((video) => video.id === state.selected) ? state.selected : rows[0]?.id;
-      reel.innerHTML = rows.length
-        ? rows.map((video) =>
-            '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === stop ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>').join("")
-        : '<div class="sc-video-catalog-reel__empty">NO VIDEOS FOUND</div>';
+      const pinned = state.pins.map((id) => VIDEOS.find((video) => video.id === id)).filter(Boolean);
+      const selected = pinned.some((video) => video.id === state.selected) ? state.selected : pinned[0]?.id;
+      const frames = pinned.map((video) =>
+        '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === selected ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>');
+      const emptySlots = Array.from({ length: Math.max(0, VISIBLE_PIN_SLOTS - pinned.length) }, () =>
+        '<div class="sc-video-catalog-reel__frame sc-video-catalog-reel__placeholder" aria-hidden="true">' + icon("pin") + '</div>');
+      reel.innerHTML = frames.concat(emptySlots).join("");
       updateBar();
     }
     function updateBar() {
-      const total = reel.scrollWidth || 1;
-      reelBar.style.width = Math.min(100, (reel.clientWidth / total) * 100) + "%";
-      reelBar.style.left = (reel.scrollLeft / total) * 100 + "%";
+      const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
+      const hasOverflow = maxScroll > 1;
+      const thumbWidth = hasOverflow ? (reel.clientWidth / reel.scrollWidth) * 100 : 100;
+      const travel = Math.max(0, 100 - thumbWidth);
+      reelBar.dataset.overflow = String(hasOverflow);
+      reelBar.style.width = thumbWidth + "%";
+      reelBar.style.left = (hasOverflow ? (reel.scrollLeft / maxScroll) * travel : 0) + "%";
     }
     function renderList() {
       const rows = visible();
@@ -344,6 +351,7 @@
       else if (state.pins.length < MAX_PINS) { state.pins.push(id); state.message = ""; }
       else state.message = MAX_PINS + " OF " + MAX_PINS + " PINNED. UNPIN ONE FIRST.";
       savePins(state.pins);
+      renderReel();
       renderList();
       renderFooter();
     };

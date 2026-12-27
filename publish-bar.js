@@ -121,7 +121,7 @@
       const panel = q(".pb-panel");
       const anchor = q(".pb-bar");
       globalThis.StudioDropdownLayer?.attach(anchor, panel);
-      panel.style.width = "max-content";
+      panel.dataset.scLayerWidth = "trigger";
       if (next) globalThis.StudioDropdownLayer?.open(panel);
       else globalThis.StudioDropdownLayer?.close(panel);
       root.querySelectorAll("[data-toggle]").forEach((b) => b.setAttribute("aria-expanded", String(next)));
