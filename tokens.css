@@ -34,9 +34,6 @@
   --sc-textarea-standard-font-size: 18px; --sc-textarea-standard-text-stroke: .5px;
   --sc-textarea-compact-font-size: 14px; --sc-textarea-compact-text-stroke: .35px;
   --sc-textarea-mini-font-size: 17.5px; --sc-textarea-mini-text-stroke: .4px;
-  --sc-textarea-titanic-font-size: 38px; --sc-textarea-titanic-text-stroke: 1.4px;
-  --sc-textarea-macro-font-size: 32px; --sc-textarea-macro-text-stroke: 1.2px;
-  --sc-textarea-medium-font-size: 15px; --sc-textarea-medium-text-stroke: .4px;
   --sc-textarea-micro-font-size: 10px; --sc-textarea-micro-text-stroke: .4px;
   --sc-dropdown-menu-gap: 8px; --sc-dropdown-menu-padding: 4px; --sc-dropdown-row-gap: 3px;
   --sc-micro-height: 12px; --sc-micro-stroke: 1px; --sc-micro-radius: 2px; --sc-micro-font: 10px; --sc-micro-text-stroke: .4px; --sc-micro-icon-stroke: 1.6; --sc-micro-focus: .65px;
