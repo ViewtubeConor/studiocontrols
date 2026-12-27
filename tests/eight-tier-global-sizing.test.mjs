@@ -102,3 +102,10 @@ test("mixed-tier composition elements support explicit relative offsets and clam
   assert.match(app, /Math\.max\(0, Math\.min\(SIZE_TIERS\.length - 1, baseIndex \+ offset\)\)/);
   assert.match(app, /node\.dataset\.fixedSize \|\|/);
 });
+
+test("the global tier observer applies the top-level setting to dynamically mounted specimens", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /const globalSizeTierObserver = new MutationObserver/);
+  assert.match(app, /globalSizeTierObserver\.observe\(document\.body, \{ childList:true, subtree:true \}\)/);
+  assert.match(app, /if \(addedTierContent\) applyTier\(document\.querySelector\("#size-tier"\)\.value\)/);
+});
