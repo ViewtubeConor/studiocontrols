@@ -32,3 +32,27 @@ test("bar toggle continues to render both active and inactive cells from its sha
   assert.match(js, /cell\.dataset\.active\s*=\s*String\(index\s*<\s*filled\)/);
   assert.match(js, /bars\.append\(cell\)/);
 });
+
+test("all eight size tiers apply bar geometry to the bar-toggle root and library scopes", async () => {
+  const css = await read("studio-controls.css");
+  const js = await read("word-toggles.js");
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(css.includes(`.sc-bar-toggle[data-size="${tier}"] .sc-bar-track`));
+    assert.ok(js.includes(`${tier}:{bar:`));
+  }
+});
+
+test("number controls inherit the canonical global heavy text-weight token", async () => {
+  const css = await read("studio-controls.css");
+  const tokens = await read("tokens.css");
+  assert.match(css, /\.sc-number-control\s*\{[^}]*font-weight:var\(--sc-weight\)/s);
+  assert.match(tokens, /--sc-weight:\s*1000/);
+  assert.match(css, /\.sc-number-control\s*\{[^}]*-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/s);
+});
+
+test("slider reset glyph and specimen label match the linked source branch", async () => {
+  const js = await read("slider-controls.js");
+  assert.match(js, /stroke-width="1\.9"/);
+  assert.match(js, /Slider Split Left Reset/);
+  assert.doesNotMatch(js, /Slider Double Split Reset/);
+});
