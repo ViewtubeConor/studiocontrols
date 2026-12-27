@@ -22,5 +22,8 @@
   width:var(--sc-rail-size);
   min-width:var(--sc-rail-size);
   max-width:var(--sc-rail-size);
-  height:100%;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
+  align-self:center;
 }
