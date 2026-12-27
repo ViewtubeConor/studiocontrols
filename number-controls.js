@@ -25,33 +25,19 @@
     return { pulse, clear };
   }
 
-  const glyph = (direction) => {
-    const paths = {left:"m15 18-6-6 6-6",right:"m9 18 6-6-6-6",up:"m18 15-6-6-6 6",down:"m6 9 6 6 6-6"};
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[direction]+'"/></svg>';
-  };
-
   function createNumberRail(side, directions, onStep, disabled, hold, shouldIgnoreClick, onClickConsumed) {
-    const rail = document.createElement("span");
-    rail.className = "sc-number-rail sc-word-rail sc-split-rail";
-    rail.dataset.rail = side;
-    directions.forEach((direction) => {
-      const previous = direction === "left" || direction === "down";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = direction === "up" || direction === "down" ? "sc-side-action" : "sc-value-arrow";
-      button.setAttribute("aria-label", previous ? "Previous value" : "Next value");
-      button.disabled = Boolean(disabled);
-      button.innerHTML = glyph(direction);
-      button.addEventListener("click", (event) => {
+    return window.StudioChevronButtons.createRail({
+      side, directions, disabled, railLabel:"Number adjustment controls",
+      onStep:(delta,event)=> {
         if (shouldIgnoreClick() && event.detail > 0) { onClickConsumed(); return; }
         onClickConsumed();
-        onStep(previous ? -1 : 1);
-      });
-      button.addEventListener("pointerdown", () => hold(previous ? -1 : 1, button));
-      ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach((type) => button.addEventListener(type, hold.stop));
-      rail.append(button);
+        onStep(delta);
+      },
+      onButton:(button,_direction,delta)=> {
+        button.addEventListener("pointerdown",()=>hold(delta,button));
+        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
+      }
     });
-    return rail;
   }
 
   function createNumberControl({
