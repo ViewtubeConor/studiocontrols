@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Chevron Buttons is an Elements subgroup specimen with vertical and horizontal square rails", async () => {
+test("Chevron Buttons is an Elements subgroup specimen with vertical and standalone directional square rails", async () => {
   const app = await read("../app.js");
   const groups = await read("../library-groups.js");
   const js = await read("../studio-rail-elements.js");
@@ -34,7 +34,7 @@ test("canonical chevron rails provide shared click-pop animation and reduced-mot
   const source = await read("../studio-rail-elements.js");
   const css = await read("../studio-controls.css");
   assert.ok(source.includes("chevronPop"));
-  assert.ok(source.includes("createRail"));
+  assert.ok(source.includes("createChevronRail"));
   assert.ok(css.includes("@keyframes sc-chevron-button-pop"));
   assert.ok(css.includes("prefers-reduced-motion"));
   assert.ok(css.includes(".sc-chevron-button-square > .sc-chevron-button-rail"));
