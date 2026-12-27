@@ -30,13 +30,13 @@ test("slider values snap to min-anchored steps and expose accessible range state
   assert.ok(app.includes("--sc-slider-pct"));
 });
 
-test("slider rails reuse the shared counter chevrons with the default black glyph color", () => {
-  assert.ok(app.includes('rail.className = "sc-word-rail sc-split-rail"'));
+test("slider rails import the canonical chevrons and retain their hold-repeat behavior", () => {
+  const canonical = readFileSync(new URL("../chevron-buttons.js", import.meta.url), "utf8");
+  assert.ok(app.includes("window.StudioChevronButtons.createRail"));
+  assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
+  assert.ok(canonical.includes('buttonClass || (orientation==="vertical"?"sc-side-action":"sc-value-arrow")'));
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
-  assert.ok(app.includes('button.className = "sc-side-action"'));
-  assert.ok(app.includes('makeButton("increment", "up", "Increase value")'));
-  assert.ok(app.includes('makeButton("decrement", "down", "Decrease value")'));
-  assert.ok(app.includes("button.stopHold = stopHold"));
+  assert.ok(app.includes("button.stopHold=stopHold"));
   assert.ok(app.includes("window.setInterval"));
 });
 
