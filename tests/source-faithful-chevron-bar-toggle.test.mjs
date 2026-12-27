@@ -52,7 +52,8 @@ test("number controls inherit the canonical global heavy text-weight token", asy
 
 test("slider reset glyph and specimen label match the linked source branch", async () => {
   const js = await read("studio-rail-elements.js");
-  assert.match(js, /stroke-width="1\.9"/);
-  assert.match(js, /Slider Split Left Reset/);
-  assert.doesNotMatch(js, /Slider Double Split Reset/);
+  const slider = await read("slider-controls.js");
+  assert.match(js, /stroke-width="var\(--sc-icon-stroke\)"/);
+  assert.match(slider, /Slider Split Left Reset/);
+  assert.doesNotMatch(slider, /Slider Double Split Reset/);
 });
