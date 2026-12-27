@@ -37,42 +37,18 @@
         <h1 class="sc-title">Confirmed Primitive Library</h1>
         <p class="sc-subtitle">Source-led Studio Controls designs reconstructed from ViewTube's token, primitive and stylesheet contracts. Direct primitives and segmented control families share eight global size tiers and source-supported geometry.</p>
       </div>
-      <div class="sc-controls">
-        <label class="sc-tier" for="size-tier">GLOBAL SIZE
-          <select id="size-tier">
-            <option value="titanic">TITANIC · 92</option>
-            <option value="macro">MACRO · 76</option>
-            <option value="supreme">SUPREME · 60</option>
-            <option value="standard" selected>STANDARD · 44</option>
-            <option value="medium">MEDIUM · 36</option>
-            <option value="compact">COMPACT · 28</option>
-            <option value="mini">MINI · 20</option>
-            <option value="micro">MICRO · 12</option>
-          </select>
-        </label>
-        <label class="sc-tier" for="text-format">TEXT FORMAT
-          <select id="text-format">
-            <option value="one-line" selected>ONE LINE</option>
-            <option value="two-line">TWO-LINE BUTTON</option>
-            <option value="title-subtitle">TITLE / SUBTITLE</option>
-          </select>
-        </label>
-        <label class="sc-tier" data-role="primary" for="pair-a">PAIR A / PRIMARY
-          <select id="pair-a">
-            <option value="#36E0F6" selected>CYAN</option><option value="#FA618A">ROSE</option><option value="#FF7F6B">CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option>
-          </select>
-        </label>
-        <label class="sc-tier" data-role="secondary" for="pair-b">PAIR B / SECONDARY
-          <select id="pair-b">
-            <option value="#FF7F6B" selected>CORAL</option><option value="#FA618A">ROSE</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6">CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option>
-          </select>
-        </label>
-        <label class="sc-focus-setting" for="focus-mode"><span class="sc-focus-setting-label">FOCUS MODE</span><select id="focus-mode"><option value="stroke" selected>SOLID STROKE</option><option value="glow">OUTER GLOW</option><option value="both">STROKE + GLOW</option></select><span class="sc-focus-state" data-focus-state>STROKE</span></label>
-        <label class="sc-tier" for="header-tone">MODULE HEADER TONE
-          <select id="header-tone"><option value="default" selected>DEFAULT</option><option value="accent">ACCENT</option></select>
-        </label>
-      </div>
     </header>
+    <nav class="sc-controls sc-settings-bar" id="global-settings-bar" aria-label="Global design settings"></nav>
+    <div id="global-settings-compat" hidden aria-hidden="true">
+      <select id="size-tier">
+        <option value="titanic">TITANIC · 92</option><option value="macro">MACRO · 76</option><option value="supreme">SUPREME · 60</option><option value="standard" selected>STANDARD · 44</option><option value="medium">MEDIUM · 36</option><option value="compact">COMPACT · 28</option><option value="mini">MINI · 20</option><option value="micro">MICRO · 12</option>
+      </select>
+      <select id="text-format"><option value="one-line" selected>ONE LINE</option><option value="two-line">TWO-LINE BUTTON</option><option value="title-subtitle">TITLE / SUBTITLE</option></select>
+      <select id="pair-a"><option value="#36E0F6" selected>CYAN</option><option value="#FA618A">ROSE</option><option value="#FF7F6B">CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select>
+      <select id="pair-b"><option value="#FF7F6B" selected>CORAL</option><option value="#FA618A">ROSE</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6">CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select>
+      <select id="focus-mode"><option value="stroke" selected>SOLID STROKE</option><option value="glow">OUTER GLOW</option><option value="both">STROKE + GLOW</option></select>
+      <select id="header-tone"><option value="default" selected>DEFAULT</option><option value="accent">ACCENT</option></select>
+    </div>
     <div id="direct-primitives" aria-label="Direct primitive specimens"></div>
     <section id="component-grid" class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="composition" data-size-tier-policy="dominant" aria-label="Studio component grid"></section>
     <footer class="sc-foot">INDEPENDENT IMPLEMENTATION · VIEWTUBE SOURCE CONTRACT · DIRECT PRIMITIVES + CONTROL FAMILIES</footer>
