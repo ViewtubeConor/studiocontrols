@@ -114,8 +114,8 @@
     const makeChevronRail = (position,directions) => window.StudioChevronButtons.createRail({
       side:position,directions,disabled,railLabel:"Number adjustment controls",
       onStep:(delta,event)=>{
-        if(shouldIgnoreClick() && event.detail>0){onClickConsumed();return;}
-        onClickConsumed();stepValue(delta);
+        if(didRepeat && event.detail>0){didRepeat=false;return;}
+        didRepeat=false;stepValue(delta);
       },
       onButton:(button,_direction,delta)=>{
         button.addEventListener("pointerdown",()=>hold(delta,button));
