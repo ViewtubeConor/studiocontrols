@@ -32,6 +32,7 @@
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioChevronButtons"]',
+        '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]'
       ]
     },
