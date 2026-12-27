@@ -2633,7 +2633,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   max-height:36px;
   --sc-height:36px;
   --sc-rail-size:30px;
-  --sc-split-rail-track:33px;
   --sc-font-size:13px;
   --sc-text-stroke:.35px;
   --sc-chevron-size:17px;
