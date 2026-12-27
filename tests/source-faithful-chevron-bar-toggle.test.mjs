@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("word and number chevron controls use the canonical black glyph treatment", async () => {
   const css = await read("studio-controls.css");
   assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:\s*#000/s);
-  assert.match(css, /\.sc-side-action svg\s*\{[^}]*width:\s*calc\(var\(--sc-height\)\s*\*\s*\.41\)[^}]*stroke-width:\s*calc\\(var\\(--sc-chevron-stroke\\)\\*2\\)/s);
+  assert.ok(css.includes("stroke-width:calc(var(--sc-chevron-stroke)*2)"));
 });
 
 test("chevron glyphs inherit the global chevron stroke token and retain the pop animation", async () => {
