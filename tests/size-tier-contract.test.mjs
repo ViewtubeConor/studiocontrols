@@ -68,13 +68,12 @@ test("size-bearing nodes inherit all eight complete tier metrics", async () => {
   assert.ok(css.includes("font-size:max(10px,calc(var(--sc-font-size)*.368421))"));
   assert.match(css, /-webkit-text-stroke:\s*calc\(var\(--sc-text-stroke\)/);
 });
-test("word-toggle compact and micro variants use the canonical stroke, radius, and typography tokens", async () => {
+test("horizontal and vertical word toggles inherit the complete global tier geometry without a five-tier override table", async () => {
   const css = await read("../word-toggle-controls.css");
-  assert.match(css, /data-size="compact"\]\{--vwt-font:var\(--sc-compact-font\);--vwt-stroke:var\(--sc-compact-stroke\);--vwt-radius:var\(--sc-compact-radius\)/);
-  assert.match(css, /data-size="micro"\]\{--vwt-font:var\(--sc-micro-font\);--vwt-stroke:var\(--sc-micro-stroke\);--vwt-radius:var\(--sc-micro-radius\)/);
-  assert.doesNotMatch(css, /data-size="compact"\]\{--vwt-font:29\.333333px/);
-  assert.doesNotMatch(css, /data-size="micro"\]\{--vwt-stroke:1\.5px/);
-  assert.match(css, /-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/);
+  assert.match(css, /\.sc-word-toggle,\.vt-word-toggle\{--wt-height:var\(--sc-height\);--wt-font-size:var\(--sc-font-size\);--wt-stroke:var\(--sc-stroke\);--wt-radius:var\(--sc-radius\)/);
+  assert.match(css, /\.sc-vertical-word-toggle\{--vwt-font:var\(--sc-font-size\);--vwt-stroke:var\(--sc-stroke\);--vwt-radius:var\(--sc-radius\)/);
+  assert.doesNotMatch(css, /\.sc-word-toggle\[data-size=/);
+  assert.doesNotMatch(css, /\.sc-vertical-word-toggle\[data-size=/);
 });
 
 test("textarea typography and stroke scale from the active composition tier ratio", async () => {
