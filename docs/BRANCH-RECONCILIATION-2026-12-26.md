@@ -351,3 +351,73 @@ The following compared branches have zero commits ahead of main and contribute n
 3. Compare the four divergent thumbnail/tag branches against main at the individual hunk level.
 4. Continue remaining focused slider/text-input/word-toggle branches only where the current-main source contract has a reproducible gap.
 5. For any visual-only claim, require browser screenshots/computed styles; source-level tests alone do not certify visual parity.
+
+
+## Publisher and full-library branch set — verified 2026-12-26
+
+This section records the focused audit of the five Publisher/full-library branches requested for reconciliation.
+
+### Branch ancestry
+
+Baseline: `main` at `9ea5bfe4f93f46d40a941c2cc2823908e1898ce0`.
+
+| Branch | Ahead of main | Behind main | Result |
+|---|---:|---:|---|
+| `feat/publish-bar-time-grid-and-top-layer-2026-12-24` | 0 | 333 | Fully behind; no branch-only commits |
+| `feature/studio-publish-bar` | 0 | 477 | Fully behind; no branch-only commits |
+| `fix/global-dropdown-layer-fallback-and-publisher-regressions-2026-12-24` | 0 | 33 | Fully behind; no branch-only commits |
+| `fix/publish-bar-three-day-shortcuts-2026-12-24` | 0 | 235 | Fully behind; no branch-only commits |
+| `integrate/full-library-tier-toolbox-publisher-vault-main-2026-12-24` | 14 | 149 | Diverged; 14 unique commits but only four net-different files |
+
+For the first four branches, comparing each branch tip to its reported merge base returned `identical`. Their branch tips are already reachable from main. They must not be merged or replayed as new work.
+
+### Historical PRs that already reconciled the requested features
+
+| PR | Integrated work | Status |
+|---|---|---|
+| [#250](https://github.com/ViewtubeConor/studiocontrols/pull/250) | Publisher time layout, calendar grid sizing, anchored Publisher menu, shared dropdown layering | Merged |
+| [#256](https://github.com/ViewtubeConor/studiocontrols/pull/256) | Three-day reconciliation, Vault asset list/filmstrip and related recovery work | Merged |
+| [#262](https://github.com/ViewtubeConor/studiocontrols/pull/262) | Five-tier library, Toolbox/SubToolbox, Vault tier geometry; explicitly preserved Publisher and dropdown work | Merged |
+| [#273](https://github.com/ViewtubeConor/studiocontrols/pull/273) | Native dropdown top-layer behavior and fixed-position fallback when CSS anchors are unavailable | Merged |
+| [#274](https://github.com/ViewtubeConor/studiocontrols/pull/274) | Remaining dropdown fallback review fixes | Merged |
+
+This is the documented reason not to replay the source branches. The intended changes have already been selectively reconciled through current-main-based PRs.
+
+### Current-main source verification
+
+Verified current-main files and contracts:
+
+- `index.html` loads `publish-bar.css`, `dropdown-layer.js`, `publish-bar.js`, `toolbox-modules.js`, and Vault composition assets.
+- `publish-bar.js` registers `StudioPublishBar`, uses UTC date arithmetic, renders the date/time selector, and calls `StudioDropdownLayer.attach/open/close`.
+- `publish-bar.css` contains the adjacent hour/minute layout, compact three-column quick-date row, and Publisher panel layout.
+- `dropdown-layer.js` keeps Popover-capable menus in the native top layer; CSS anchors are primary and a frame-coalesced fixed-position fallback handles browsers without anchor positioning.
+- `tests/publish-bar.test.mjs` contains 21 Publisher-specific contract tests, including the Today/Tomorrow/Next Day row, hour/minute grids, top-layer attachment, anchor fallback, calendar cell sizing and rail geometry.
+- `tests/publish-bar.test.mjs` confirms the three-day shortcut values are Today, Tomorrow and Next Day.
+
+### Full-library integration branch disposition
+
+The 14-commit branch differs from main in only:
+- `module-controls.css`
+- `studio-controls.css`
+- `tests/size-tier-contract.test.mjs`
+- `tests/thumbnail-segmented-module.test.mjs`
+
+The old snapshot changes broad shared CSS including module body/disclosure rules, icon sizing, slider geometry and responsive behavior. Its slider track/handle proportions and several global icon rules are older than current main's implementation. The two test changes also encode older text-stroke and thumbnail dropdown-position expectations.
+
+**Disposition: do not merge the branch wholesale and do not copy its global CSS snapshots.** Keep main's current shared rules. Reopen a specific hunk only if a demonstrated missing behavior is found and a focused regression test proves the correction.
+
+### Current main CI baseline
+
+The latest push workflow run inspected for baseline commit `9ea5bfe4f93f46d40a941c2cc2823908e1898ce0` is run [52023083003](https://github.com/ViewtubeConor/studiocontrols/actions/runs/52023083003).
+
+- 478 tests executed.
+- 446 passed.
+- 32 failed.
+- Publisher-specific three-day/time-grid test passed.
+- The failing tests are spread across library classification, mobile layout, module rendering, primitive/segmented geometry, RectSwitch, sliders, square icon buttons, thumbnail contracts, video-catalog reel behavior, and word-toggle geometry.
+
+This is an existing mainline baseline failure, not evidence that the five requested source branches should be merged. The full suite must be brought green or the failures explicitly triaged before a new integration PR can be approved. No tests were run locally in this audit; the result above is from the recorded GitHub Actions run.
+
+### Result
+
+No Publisher/full-library production code needs to be replayed from these five branch refs based on the current evidence. The branch work is already represented by merged PRs #250, #256, #262, #273 and #274, while the remaining 14-commit snapshot is stale and conflicts with newer global CSS contracts. The next safe work is to triage the 32 failing mainline tests and perform browser-level verification; do not create a second Publisher implementation or merge a stale snapshot.
