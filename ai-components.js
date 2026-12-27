@@ -88,7 +88,7 @@ function section(key,title,sub,pre){return'<section class="sc-section ac-family"
 function mount(){
  var host=document.querySelector("#direct-primitives");
  if(!host||host.querySelector("[data-primitive-family^='ai-']"))return;
- var states='<div class="ac-states" role="radiogroup" aria-label="Credit tank data state">'+STATE_KEYS.map(function(k){return'<button type="button" class="ac-state" role="radio" aria-checked="'+(k===st.state)+'" data-ac-state="'+k+'">'+STATES[k]+'</button>'}).join("")+'</div>';
+ var states='<div class="ac-states" role="radiogroup" aria-label="Credit tank data state">'+STATE_KEYS.map(function(k){return'<button type="button" class="ac-state" role="radio" aria-checked="'+(k===st.state)+'" data-size="compact" data-fixed-size="compact" data-ac-state="'+k+'">'+STATES[k]+'</button>'}).join("")+'</div>';
  host.insertAdjacentHTML("beforeend",
   section("tanks","AI credit tanks","T02 \u00b7 T04 \u00b7 T05 \u00b7 T07 \u00b7 T19",states)+
   section("settings","AI settings and scheduling","32.1 \u00b7 31.2 \u00b7 27.3 \u00b7 32.3 \u00b7 26.3 \u00b7 65.2 \u00b7 71.1 \u00b7 73.2")+
