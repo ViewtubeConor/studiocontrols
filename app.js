@@ -40,7 +40,7 @@ const icon = (kind) => {
   return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" data-icon-source="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 };
 const rail = (kind, side, extra = "") => window.StudioRailElements.iconRailMarkup({kind:kind === "chevron" ? "disclosure" : "icon",iconMarkup:icon(kind),side,extra});
-const innerRail = (kind, side) => rail(kind, side).replace('class="sc-rail sc-split-rail"', 'class="sc-inner-section-rail sc-rail sc-split-rail"');
+const innerRail = (kind, side) => rail(kind, side).replace('sc-rail-element--icon', 'sc-inner-section-rail sc-rail-element--icon');
 
 globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
