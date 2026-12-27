@@ -24,7 +24,7 @@ test("numeric counter values clamp to bounds and honor step, precision and disab
   const canonical = await read("../chevron-buttons.js");
   assert.ok(canonical.includes('left:"Previous"') && canonical.includes('right:"Next"'));
   assert.ok(js.includes("HOLD_DELAY_MS = 350") && js.includes("REPEAT_INTERVAL_MS = 100"));
-  assert.ok(js.includes("didRepeat") && js.includes("event.detail > 0"));
+  assert.ok(js.includes("didRepeat") && js.includes("event.detail>0"));
   for (const event of ["pointerup","pointerleave","pointercancel","lostpointercapture"]) assert.ok(js.includes('"'+event+'"'));
 });
 
