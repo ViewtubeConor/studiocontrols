@@ -26,14 +26,14 @@ test("Publisher Bar is primarily a Composition specimen and is not duplicated in
   const groups = await read("../library-groups.js");
   const groupBlock = (id) => {
     const start = groups.indexOf(`id: "${id}"`);
-    const end = groups.indexOf("\\n    },", start);
+    const end = groups.indexOf("\n    },", start);
     return start < 0 || end < 0 ? "" : groups.slice(start, end);
   };
   const dropdowns = groupBlock("dropdowns");
   const compositions = groupBlock("compositions");
   assert.doesNotMatch(dropdowns, /publish-bar/);
   assert.match(compositions, /publish-bar/);
-  assert.match(groups, /const specimenId = "sc-specimen-" \\+ specimenKey/);
+  assert.ok(groups.includes('const specimenId = "sc-specimen-" + specimenKey'));
   assert.doesNotMatch(groups, /librarySecondaryGroups/);
 });
 test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
