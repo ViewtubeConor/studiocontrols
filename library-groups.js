@@ -9,6 +9,7 @@
       specimens: [
         '[data-primitive="StudioSplitButton"]',
         '[data-primitive="StudioSquareIconButton"]',
+        '[data-primitive="StudioSquareIconButtonEffects"]',
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioSegmentedControls"]'
       ]

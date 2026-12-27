@@ -181,7 +181,7 @@ const StudioMultiSectionModule = (id) => {
 const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
   <button class="sc-control sc-button sc-square-icon-button" type="button"
     data-vt-studio-control="true" data-vt-studio-control-family="icon-button" data-vt-library-component="StudioSquareIconButton"
-    data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
+    data-vt-studio-square-icon-button="true" data-size="standard" data-icon-variant="${variant}" data-icon-effect="${effect}"
     data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
     aria-label="${label}" aria-pressed="false">

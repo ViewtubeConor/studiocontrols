@@ -66,3 +66,22 @@ test("square icon like feedback animates badge contents without moving the ancho
   assert.ok(css.includes('.sc-square-icon-button[data-icon-effect="like"][data-pop="true"] [data-vt-square-badge] .sc-square-badge-content { animation:sc-square-like-pop'));
   assert.doesNotMatch(css, /\[data-vt-square-badge\]\s*\{[^}]*animation:sc-square-like-pop/);
 });
+
+
+test("square icon effects specimen is explicitly registered in the Buttons library group", async () => {
+  const registry = await read("../library-groups.js");
+  const buttons = registry.slice(registry.indexOf('id: "buttons"'), registry.indexOf('id: "text-fields"'));
+  assert.ok(buttons.includes('[data-primitive="StudioSquareIconButton"]'));
+  assert.ok(buttons.includes('[data-primitive="StudioSquareIconButtonEffects"]'));
+});
+
+test("every square icon button opts into the active composition size tier", async () => {
+  const app = await read("../app.js");
+  const start = app.indexOf("const StudioSquareIconButton =");
+  const end = app.indexOf("const StudioSquareIconButtons =", start);
+  const component = app.slice(start, end);
+  assert.match(component, /data-size="standard"/);
+  assert.match(component, /data-vt-studio-square-icon-button="true"/);
+  assert.match(app, /document\.querySelectorAll\("\[data-size\]"\)/);
+  assert.match(app, /node\.dataset\.size = node\.dataset\.fixedSize \|\| \(node\.dataset\.sizeTierOffset !== undefined \? resolveElementTier\(inheritedTier, node\.dataset\.sizeTierOffset\) : inheritedTier\)/);
+});
