@@ -77,26 +77,15 @@ test("word-toggle compact and micro variants use the canonical stroke, radius, a
   assert.match(css, /-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/);
 });
 
-test("textarea remains outside the one-line height lattice but scales its own full writing-surface contract", async () => {
+test("textarea typography and stroke scale from the active composition tier ratio", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
-  for (const [tier, font, stroke] of [
-    ["titanic", "38px", "1.4px"],
-    ["macro", "32px", "1.2px"],
-    ["supreme", "25px", ".68px"],
-    ["standard", "18px", ".5px"],
-    ["medium", "15px", ".4px"],
-    ["compact", "14px", ".35px"],
-    ["mini", "17.5px", ".4px"],
-    ["micro", "10px", ".4px"],
-  ]) {
-    assert.ok(tokens.includes("--sc-textarea-" + tier + "-font-size: " + font));
-    assert.ok(tokens.includes("--sc-textarea-" + tier + "-text-stroke: " + stroke));
-    assert.ok(css.includes('[data-size="' + tier + '"] .sc-textarea'));
-  }
-  assert.match(tokens, /--sc-textarea-min-height: 92px/);
+  assert.match(tokens, /--sc-textarea-font-size: clamp\(7px,calc\(var\(--sc-font-size\)\*\.473684\),24\.6px\)/);
+  assert.match(tokens, /--sc-textarea-text-stroke: calc\(var\(--sc-text-stroke\)\*\.5\)/);
+  assert.match(css, /font-size:var\(--sc-textarea-font-size\)/);
+  assert.match(css, /-webkit-text-stroke:var\(--sc-textarea-text-stroke\)/);
   assert.match(tokens, /--sc-textarea-line-height: \.85/);
-  assert.match(css, /padding:calc\(var\(--sc-textarea-font-size\)\*\.666667\) calc\(var\(--sc-textarea-font-size\)\*\.555556\)/);
+  assert.match(tokens, /--sc-textarea-min-height: calc\(var\(--sc-height\)\*2\.090909\)/);
 });
 
 test("the size picker rejects unsupported values and falls back to Standard", async () => {
