@@ -251,25 +251,44 @@
 
     // Touch and pen retain native horizontal scrolling + CSS scroll snap.
     // Only a primary-button mouse pointer uses scripted drag behavior.
+    // Capture is deferred until the pointer moves past a threshold so plain clicks still reach frame buttons.
+    const DRAG_THRESHOLD = 4;
     let dragPointerId = null;
     let dragStartX = 0;
     let dragStartScrollLeft = 0;
+    let dragging = false;
+    let suppressClick = false;
     reel.addEventListener("pointerdown", (event) => {
       if (event.pointerType !== "mouse" || event.button !== 0) return;
       dragPointerId = event.pointerId;
       dragStartX = event.clientX;
       dragStartScrollLeft = reel.scrollLeft;
-      reel.classList.add("is-dragging");
-      reel.setPointerCapture(event.pointerId);
+      dragging = false;
+      suppressClick = false;
     });
     reel.addEventListener("pointermove", (event) => {
       if (dragPointerId !== event.pointerId || event.pointerType !== "mouse") return;
+      if (!dragging) {
+        if (Math.abs(event.clientX - dragStartX) < DRAG_THRESHOLD) return;
+        dragging = true;
+        suppressClick = true;
+        reel.classList.add("is-dragging");
+        reel.setPointerCapture(event.pointerId);
+      }
       event.preventDefault();
       reel.scrollLeft = dragStartScrollLeft - (event.clientX - dragStartX);
     });
+    // A completed drag must not also select the frame under the pointer.
+    reel.addEventListener("click", (event) => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
     const finishReelDrag = (event) => {
       if (dragPointerId !== event.pointerId) return;
       dragPointerId = null;
+      dragging = false;
       reel.classList.remove("is-dragging");
       if (reel.hasPointerCapture(event.pointerId)) reel.releasePointerCapture(event.pointerId);
     };
