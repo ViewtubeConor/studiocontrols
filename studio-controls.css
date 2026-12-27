@@ -2562,6 +2562,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   height:var(--sc-stroke); background:#000; transform:translateY(-50%);
   pointer-events:none;
 }
+.sc-chevron-button-rail[data-orientation="single"] { display:grid; place-items:center; flex-direction:row; }
+.sc-chevron-button-rail[data-orientation="single"] > button { flex:0 0 100%; width:100%; height:100%; }
+.sc-chevron-button-rail[data-orientation="single"]::after { display:none; }
 .sc-chevron-button-rail[data-orientation="horizontal"] > button + button { border-left:var(--sc-stroke) solid #000; }
 .sc-chevron-button-rail > button[data-chevron-pop="true"] svg { animation:sc-chevron-button-pop 220ms cubic-bezier(.2,.8,.2,1); }
 @keyframes sc-chevron-button-pop { 0%,100%{transform:scale(1)} 45%{transform:scale(1.24)} 75%{transform:scale(.96)} }
