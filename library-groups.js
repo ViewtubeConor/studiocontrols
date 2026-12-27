@@ -80,6 +80,7 @@
       icon: "sliders-horizontal",
       specimens: [
         '[data-primitive-family="word-toggles"]',
+        '[data-primitive-family="word-toggle-controls"]',
         '.sc-word-toggle-library'
       ]
     },
