@@ -17,6 +17,7 @@
     { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
   const MAX_PINS = 5;
+  const VISIBLE_PIN_SLOTS = 3;
   const PINS_KEY = "sc-video-catalog-pins";
   const FALLBACK_PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
   const palette = typeof PALETTE !== "undefined" ? PALETTE : FALLBACK_PALETTE;
@@ -279,7 +280,7 @@
       const selected = pinned.some((video) => video.id === state.selected) ? state.selected : pinned[0]?.id;
       const frames = pinned.map((video) =>
         '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === selected ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>');
-      const emptySlots = Array.from({ length: Math.max(0, MAX_PINS - pinned.length) }, () =>
+      const emptySlots = Array.from({ length: Math.max(0, VISIBLE_PIN_SLOTS - pinned.length) }, () =>
         '<div class="sc-video-catalog-reel__frame sc-video-catalog-reel__placeholder" aria-hidden="true">' + icon("pin") + '</div>');
       reel.innerHTML = frames.concat(emptySlots).join("");
       updateBar();
