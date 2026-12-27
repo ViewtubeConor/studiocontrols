@@ -37,3 +37,6 @@
 .sc-vertical-word-toggle.is-white-fill .sc-vertical-word-toggle__handle{background:#000}
 .sc-vertical-word-toggle.is-white-fill[data-value="false"] .sc-vertical-word-toggle__word[data-word-index="0"],.sc-vertical-word-toggle.is-white-fill[data-value="true"] .sc-vertical-word-toggle__word[data-word-index="1"]{color:#fff}
 @media(prefers-reduced-motion:reduce){.sc-word-toggle__handle,.sc-word-toggle__overlay,.sc-vertical-word-toggle__word{animation:none!important;transition:none!important}}
+
+/* Keyboard focus uses the same tier-scaled focus token as the rest of Studio Controls. */
+.sc-word-toggle:focus-visible,.vt-word-toggle:focus-visible,.sc-vertical-word-toggle:focus-visible{outline:var(--sc-focus) solid var(--sc-primary);outline-offset:var(--sc-stroke)}
