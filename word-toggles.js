@@ -73,13 +73,13 @@
     };
     render(0);
     if (layout === "side") {
-      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,buttonClass:"sc-side-action",railLabel:label+" controls"});
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,buttonClass:"sc-side-action",labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
-      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
       root.append(face);
-      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,labels:{right:"Next option"},railLabel:label+" controls"}));
     }
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
