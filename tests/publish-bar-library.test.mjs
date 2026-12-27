@@ -16,5 +16,5 @@ test("Publisher Bar is a primary Compositions library specimen", async () => {
   assert.doesNotMatch(dropdowns[1], /publish-bar/, "Publisher Bar must not be filed as a dropdown-only specimen");
   assert.match(compositions[1], /\[data-primitive-family="publish-bar"\]/, "Publisher Bar must be mounted in the Compositions group");
   assert.match(publisher, /data-primitive-family = "publish-bar"|dataset\.primitiveFamily = "publish-bar"/, "Publisher Bar must expose the family key consumed by library groups");
-  assert.match(publisher, /sc-specimen-publish-bar/, "Publisher Bar must have a stable library specimen anchor");
+  assert.match(groups, /const specimenId = "sc-specimen-" \+ specimenKey/, "Library creates stable specimen anchors from family keys");
 });
