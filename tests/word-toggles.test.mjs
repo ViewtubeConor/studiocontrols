@@ -61,13 +61,14 @@ test("toggle library script parses as browser JavaScript and is loaded after the
 
 
 
-test("Arrow and Bar Toggle share one canonical left/right rail builder", async () => {
+test("Arrow and Bar Toggle import the canonical shared chevron rail factory", async () => {
   const js = await read("../word-toggles.js");
+  const canonical = await read("../chevron-buttons.js");
   const css = await read("../studio-controls.css");
-  assert.equal(js.split("function createControlRail(").length - 1, 1);
-  assert.ok(js.includes('createControlRail("start",["left"],step,disabled)'));
-  assert.ok(js.includes('createControlRail("end",["right"],step,disabled)'));
-  assert.ok(js.includes('rail.className = "sc-word-rail sc-split-rail"'));
+  assert.ok(js.includes("window.StudioChevronButtons.createRail"));
+  assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
+  assert.ok(canonical.includes("rail.dataset.orientation=orientation"));
+  assert.ok(canonical.includes("directions.forEach(direction=>"));
   assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:first-child"));
   assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:last-child"));
   assert.ok(css.includes('.sc-split-rail[data-rail="start"]'));
