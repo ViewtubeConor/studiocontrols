@@ -32,8 +32,8 @@ test("Publisher Bar is primarily a Dropdowns specimen and is not duplicated in C
   };
   const dropdowns = groupBlock("dropdowns");
   const compositions = groupBlock("compositions");
-  assert.doesNotMatch(dropdowns, /publish-bar/);
-  assert.match(compositions, /publish-bar/);
+  assert.match(dropdowns, /publish-bar/);
+  assert.doesNotMatch(compositions, /publish-bar/);
   assert.ok(groups.includes('const specimenId = "sc-specimen-" + specimenKey'));
   assert.doesNotMatch(groups, /librarySecondaryGroups/);
 });
