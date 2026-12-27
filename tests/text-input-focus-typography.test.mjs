@@ -27,5 +27,6 @@ test("textarea typography remains independently owned and is not reused by focus
   const inputFocus = css.slice(focusStart, focusEnd);
 
   assert.doesNotMatch(inputFocus, /sc-textarea|textarea/);
-  assert.match(css, /\.sc-textarea\s*\{[^}]*--sc-textarea-font-size:\s*var\(--sc-textarea-standard-font-size,18px\)/s);
+  assert.match(css, /\.sc-textarea[^}]*font-size:\s*var\(--sc-textarea-font-size\)/s);
+  assert.match(css, /--sc-textarea-font-size:\s*clamp\(7px,calc\(var\(--sc-font-size\)\*\.473684\),24\.6px\)/);
 });
