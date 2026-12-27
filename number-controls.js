@@ -25,20 +25,7 @@
     return { pulse, clear };
   }
 
-  function createNumberRail(side, directions, onStep, disabled, hold, shouldIgnoreClick, onClickConsumed) {
-    return window.StudioChevronButtons.createRail({
-      side, directions, disabled, railLabel:"Number adjustment controls",
-      onStep:(delta,event)=> {
-        if (shouldIgnoreClick() && event.detail > 0) { onClickConsumed(); return; }
-        onClickConsumed();
-        onStep(delta);
-      },
-      onButton:(button,_direction,delta)=> {
-        button.addEventListener("pointerdown",()=>hold(delta,button));
-        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
-      }
-    });
-  }
+
 
   function createNumberControl({
     id, label = "Number value", value = 0, min = DEFAULT_MIN, max = DEFAULT_MAX,
@@ -124,8 +111,19 @@
     let lowerButton;
     let upperButton;
     const focus = focusContract(root);
-    const side = (position) => createNumberRail(position, ["up","down"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
-    const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
+    const makeChevronRail = (position,directions) => window.StudioChevronButtons.createRail({
+      side:position,directions,disabled,railLabel:"Number adjustment controls",
+      onStep:(delta,event)=>{
+        if(shouldIgnoreClick() && event.detail>0){onClickConsumed();return;}
+        onClickConsumed();stepValue(delta);
+      },
+      onButton:(button,_direction,delta)=>{
+        button.addEventListener("pointerdown",()=>hold(delta,button));
+        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
+      }
+    });
+    const side = (position) => makeChevronRail(position,["up","down"]);
+    const arrow = (position) => makeChevronRail(position,[position === "start" ? "left" : "right"]);
     if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
       upperButton = rail.querySelectorAll("button")[0];
