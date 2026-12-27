@@ -13,8 +13,10 @@
     buttonClass, labels={}, onButton, railClass="sc-word-rail sc-split-rail",
     railLabel="Chevron controls", size, sliderRail=false
   }={}) {
-    const orientation = directions.length > 1 && directions.every(direction => direction==="left" || direction==="right")
-      ? "horizontal" : "vertical";
+    const orientation = directions.length === 1
+      ? "single"
+      : directions.length > 1 && directions.every(direction => direction==="left" || direction==="right")
+        ? "horizontal" : "vertical";
     const rail=document.createElement("span");
     rail.className="sc-chevron-button-rail "+railClass;
     rail.dataset.rail=side;
@@ -28,7 +30,7 @@
       const delta=DELTAS[direction];
       const button=document.createElement("button");
       button.type="button";
-      button.className=buttonClass || (orientation==="vertical"?"sc-side-action":"sc-value-arrow");
+      button.className=buttonClass || (orientation==="vertical" || orientation==="single" ? "sc-side-action" : "sc-value-arrow");
       button.dataset.direction=direction;
       button.dataset.chevronButton="true";
       button.setAttribute("aria-label",labels[direction] || (DEFAULT_LABELS[direction]+" value"));
