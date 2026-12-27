@@ -22,7 +22,7 @@ test("number controls own numeric counters, sliders, and the combined slider-num
   assert.doesNotMatch(controls, /number-controls|sliders|slider-input/);
 });
 
-test("Publisher Bar is primarily a Composition specimen and is not duplicated in Dropdowns", async () => {
+test("Publisher Bar is primarily a Dropdowns specimen and is not duplicated in Compositions", async () => {
   const groups = await read("../library-groups.js");
   const groupBlock = (id) => {
     const start = groups.indexOf(`id: "${id}"`);
