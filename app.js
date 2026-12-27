@@ -456,7 +456,8 @@ function applyTier(tier) {
     const base = responsiveCompositionBase(scope);
     const offsetValue = Number.parseInt(scope.dataset.sizeTierOffset || "0", 10);
     const offset = Number.isFinite(offsetValue) ? offsetValue : 0;
-    const scopedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, selectedIndex + offset));
+    // SIZE_TIERS is ordered largest-first, so a negative offset must move toward a smaller tier (higher index).
+    const scopedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, selectedIndex - offset));
     const scopedTier = SIZE_TIERS[scopedIndex];
     scope.dataset.activeSizeTierBase = base;
     scope.dataset.size = scopedTier;

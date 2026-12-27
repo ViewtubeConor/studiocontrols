@@ -34,10 +34,10 @@ test("the global picker remains five-tier while Macro and Titanic are compositio
 test("global tier offsets cascade down through level one, two and three", async () => {
   const app = await read("../app.js");
   const script = await read("../toolbox-modules.js");
-  assert.match(app, /selectedIndex \+ offset/);
+  assert.match(app, /selectedIndex - offset/);
   assert.match(app, /Math\.max\(0, Math\.min\(SIZE_TIERS\.length - 1/);
   assert.match(script, /data-size-tier-offset="-1"/);
-  assert.match(script, /tierOffset\\s*=\\s*-2/);
+  assert.match(script, /tierOffset\s*=\s*-2/);
   assert.match(script, /data-size-tier-offset="\$\{tierOffset - 1\}"/);
   assert.match(script, /tierOffset:-1/);
 });

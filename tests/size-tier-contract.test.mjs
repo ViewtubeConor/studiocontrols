@@ -16,8 +16,8 @@ test("global tier application preserves fixed controls and resolves composition 
   assert.match(app, /const SIZE_TIERS = Object\.freeze\(\["supreme", "standard", "compact", "mini", "micro"\]\)/);
   assert.match(app, /function resolveCompositionBase\(scope\)/);
   assert.match(app, /scope\.dataset\.sizeTierPolicy === "dominant"/);
-  assert.match(app, /scope\.dataset\.sizeTierBase = base/);
-  assert.match(app, /SIZE_METRICS\[selected\]\.height \/ SIZE_METRICS\[base\]\.height/);
+  assert.match(app, /scope\.dataset\.sizeTierBase = resolveCompositionBase\(scope\)/);
+  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ COMPOSITION_BASE_METRICS\[base\]\.height/);
   assert.match(app, /node\.dataset\.fixedSize \|\| selected/);
   assert.match(app, /--sc-composition-scale/);
   assert.match(app, /DOMContentLoaded/);
@@ -121,7 +121,7 @@ test("all composition base tiers are captured before global tier mutation", asyn
   const app = await read("../app.js");
   const capture = app.indexOf("const scopes = [...document.querySelectorAll");
   const rootMutation = app.indexOf('document.documentElement.dataset.size = selected');
-  const scopeMutation = app.indexOf("scope.dataset.size = selected");
+  const scopeMutation = app.indexOf("scope.dataset.size = scopedTier");
   assert.ok(capture >= 0 && capture < rootMutation && rootMutation < scopeMutation);
   assert.match(app, /node\.closest\("\[data-size-tier-scope\]"\) !== scope/);
   assert.match(app, /if \(scope\.dataset\.fixedSize\)/);
