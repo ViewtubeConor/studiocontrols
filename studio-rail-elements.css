@@ -19,12 +19,13 @@
 .sc-rail-element--reset {
   display:grid;
   place-items:center;
-  flex:0 0 var(--sc-height);
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
+  flex:0 0 var(--sc-rail-size);
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
   margin:0;
   padding:0;
   border:0;
@@ -88,7 +89,7 @@
 .sc-rail-element-demo > .sc-rail-element--icon-button,
 .sc-rail-element-demo > .sc-rail-element--disclosure-button,
 .sc-rail-element-demo > .sc-rail-element--reset {
-  flex:0 0 var(--sc-height);
+  flex:0 0 var(--sc-rail-size);
 }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 
