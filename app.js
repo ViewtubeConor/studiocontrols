@@ -904,3 +904,12 @@ document.addEventListener("pointerdown", (event) => {
 
 randomizePalette();
 render();
+
+// Keep the global tier authoritative for designs mounted after the initial render.
+const globalSizeTierObserver = new MutationObserver((records) => {
+  const addedTierContent = records.some((record) => [...record.addedNodes].some((node) =>
+    node.nodeType === 1 && (node.matches("[data-size]") || node.querySelector("[data-size]"))
+  ));
+  if (addedTierContent) applyTier(document.querySelector("#size-tier").value);
+});
+globalSizeTierObserver.observe(document.body, { childList:true, subtree:true });

@@ -41,9 +41,11 @@ test("eight-tier ratios are normalized to Standard 44px and composition scaling 
   const tokens = await read("../tokens.css");
   const app = await read("../app.js");
   for (const [tier, ratio] of Object.entries(RATIOS)) {
-    assert.ok(tokens.includes("--sc-scale-ratio: " + ratio), tier + " has incorrect standard-relative ratio");
+    const match = tokens.match(new RegExp(':root\\[data-size="' + tier + '"\\] \\{[^}]*--sc-scale-ratio:\\s*([0-9.]+)'));
+    assert.ok(match, tier + " is missing its root scale ratio");
+    assert.ok(Math.abs(Number(match[1]) - ratio) < 0.000001, tier + " has incorrect standard-relative ratio");
   }
-  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ COMPOSITION_BASE_METRICS\[base\]\.height/);
+  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ SIZE_METRICS\[base\]\.height/);
   assert.match(tokens, /--sc-composition-space:\s*calc\(4px \* var\(--sc-composition-scale, 1\)\)/);
 });
 
@@ -101,4 +103,11 @@ test("mixed-tier composition elements support explicit relative offsets and clam
   assert.match(app, /node\.dataset\.sizeTierOffset !== undefined \? resolveElementTier\(inheritedTier, node\.dataset\.sizeTierOffset\)/);
   assert.match(app, /Math\.max\(0, Math\.min\(SIZE_TIERS\.length - 1, baseIndex \+ offset\)\)/);
   assert.match(app, /node\.dataset\.fixedSize \|\|/);
+});
+
+test("newly mounted tier-bearing designs inherit the current top-level global selection", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /const globalSizeTierObserver = new MutationObserver/);
+  assert.match(app, /globalSizeTierObserver\.observe\(document\.body, \{ childList:true, subtree:true \}\)/);
+  assert.match(app, /if \(addedTierContent\) applyTier\(document\.querySelector\("#size-tier"\)\.value\)/);
 });
