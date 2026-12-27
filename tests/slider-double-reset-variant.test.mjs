@@ -20,7 +20,7 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
 test("double-split reset reuses the exact Library X2 RefreshCw icon and animated reset-to-original behavior", () => {
   assert.ok(railElements.includes('className="vt-studio-side-counter__reset sc-rail-element sc-rail-element--reset"'));
   assert.ok(railElements.includes('class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon"'));
-  assert.ok(app.includes('data-vt-studio-counter-reset'));
+  assert.ok(railElements.includes('setAttribute("data-vt-studio-counter-reset", "true")'));
   assert.ok(railElements.includes('class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)"'));
   assert.ok(railElements.includes('"M21 3v5h-5"'));
   assert.ok(railElements.includes('"M8 16H3v5"'));
