@@ -24,8 +24,13 @@ test("number controls own numeric counters, sliders, and the combined slider-num
 
 test("Publisher Bar is primarily a Composition specimen and is not duplicated in Dropdowns", async () => {
   const groups = await read("../library-groups.js");
-  const dropdowns = groups.match(/id: "dropdowns",[\\s\\S]*?specimens: \\[([\\s\\S]*?)\\n      \\]/)?.[1] || "";
-  const compositions = groups.match(/id: "compositions",[\\s\\S]*?specimens: \\[([\\s\\S]*?)\\n      \\]/)?.[1] || "";
+  const groupBlock = (id) => {
+    const start = groups.indexOf(`id: "${id}"`);
+    const end = groups.indexOf("\\n    },", start);
+    return start < 0 || end < 0 ? "" : groups.slice(start, end);
+  };
+  const dropdowns = groupBlock("dropdowns");
+  const compositions = groupBlock("compositions");
   assert.doesNotMatch(dropdowns, /publish-bar/);
   assert.match(compositions, /publish-bar/);
   assert.match(groups, /const specimenId = "sc-specimen-" \\+ specimenKey/);
