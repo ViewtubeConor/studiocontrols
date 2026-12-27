@@ -14,7 +14,7 @@ test("chevron glyphs inherit the global chevron stroke token and retain the pop 
   const css = await read("studio-controls.css");
   assert.match(css, /\.sc-chevron\s*\{[^}]*stroke-width:\s*var\(--sc-chevron-stroke\)/s);
   assert.match(css, /\.sc-value-arrow:active:not\(:disabled\) svg,\.sc-side-action:active:not\(:disabled\) svg\s*\{[^}]*animation:\s*sc-counter-pop/s);
-  assert.match(css, /@keyframes sc-counter-pop\s*\{[^}]*scale:1\.24/s);
+  assert.ok(css.includes("@keyframes sc-counter-pop") && css.includes("45%{scale:1.24}"));
 });
 
 test("bar-toggle cells receive tier dimensions inside the organized library subgroup", async () => {
