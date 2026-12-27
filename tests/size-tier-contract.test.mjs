@@ -6,7 +6,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("global size picker exposes all eight canonical size tiers", async () => {
   const html = await read("../index.html");
-  const options = [...html.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]);
+  const picker = html.match(/<select id="size-tier">([\s\S]*?)<\/select>/)?.[1] ?? "";
+  const options = [...picker.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(options.slice(0, 8), ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
   assert.equal(options.length, 8);
 });
@@ -52,7 +53,7 @@ test("compositions declare an inheritable tier scope while their internal fixed-
 test("size-bearing nodes inherit all eight complete tier metrics", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-controls.css");
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
     const rootRule = tokens.split("\n").find((line) => line.startsWith(':root[data-size="' + tier + '"]'));
     const scopeRule = tokens.split("\n").find((line) => line.startsWith(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
     assert.ok(rootRule && scopeRule, "missing root or nested tier rule: " + tier);
