@@ -61,6 +61,7 @@
       icon: "hash",
       specimens: [
         '[data-primitive-family="number-controls"]',
+        '[data-primitive-family="bar-toggle"]',
         '[data-primitive-family="sliders"]',
         '[data-primitive-family="slider-input"]'
       ]

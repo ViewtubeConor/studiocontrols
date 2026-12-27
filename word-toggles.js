@@ -167,7 +167,7 @@
     return root;
   }
 
-  function barToggle({ id, value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
+  function barToggle({ id, label = "Bar Toggle", value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
     let percent = Math.max(0,Math.min(100,Number(value)||0));
     let count = barCount || 10;
     let activeSize = size;
@@ -286,8 +286,22 @@
     left:{label:"Video format",options:["ALL VIDEOS","SHORTS ONLY","LONG FORM ONLY"],value:"ALL VIDEOS"},
     right:{label:"Sort videos",options:["DATE","VIEWS","LENGTH","TITLE"],value:"DATE"}
   }),true);
-  add("Bar Toggle",barToggle({id:"bar-toggle",value:62}),true);
   const note=document.createElement("p");note.className="sc-toggle-footnote";
   note.textContent="Each control inherits the global five-tier sizing and active palette pair. Double Side Toggle and Labeled Double Side Toggle expose independent left and right values.";
   section.append(note);host.append(section);
+
+  // Bar Toggle is a numeric level control, so keep it in its own specimen
+  // section for the Numbers group rather than nesting it with word controls.
+  const barSection=document.createElement("section");
+  barSection.className="sc-section sc-toggle-family sc-bar-toggle-family";
+  barSection.dataset.primitiveFamily="bar-toggle";
+  barSection.innerHTML='<div class="sc-section-head"><h2>08 / Bar Toggle</h2><p>NUMERIC BAR-LEVEL CONTROL</p></div><p class="sc-toggle-intro">A bounded 0–100 bar value control with shared Studio rails, global sizing, paired colors and press-and-hold adjustment.</p><div class="sc-toggle-grid" data-bar-toggle-grid></div>';
+  const barGrid=barSection.querySelector("[data-bar-toggle-grid]");
+  const barHeading=document.createElement("h3");
+  barHeading.className="sc-toggle-label";
+  barHeading.textContent="Bar Toggle";
+  const barControl=barToggle({id:"bar-toggle",value:62});
+  barControl.dataset.toggleWide="true";
+  barGrid.append(barHeading,barControl);
+  host.append(barSection);
 })();
