@@ -477,7 +477,7 @@ function applyTier(tier) {
     const scopedTier = SIZE_TIERS[scopedIndex];
     scope.dataset.activeSizeTierBase = base;
     scope.dataset.size = scopedTier;
-    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / COMPOSITION_BASE_METRICS[base].height).toFixed(6));
+    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / SIZE_METRICS[base].height).toFixed(6));
   });
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
