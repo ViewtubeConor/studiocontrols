@@ -43,7 +43,7 @@ test("eight-tier ratios are normalized to Standard 44px and composition scaling 
   for (const [tier, ratio] of Object.entries(RATIOS)) {
     assert.ok(tokens.includes("--sc-scale-ratio: " + ratio), tier + " has incorrect standard-relative ratio");
   }
-  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ COMPOSITION_BASE_METRICS\[base\]\.height/);
+  assert.match(app, /SIZE_METRICS\[scopedTier\]\.height \/ SIZE_METRICS\[base\]\.height/);
   assert.match(tokens, /--sc-composition-space:\s*calc\(4px \* var\(--sc-composition-scale, 1\)\)/);
 });
 
