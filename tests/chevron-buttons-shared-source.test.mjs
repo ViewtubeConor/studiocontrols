@@ -10,10 +10,12 @@ test("Chevron Buttons is an Elements subgroup specimen with vertical and horizon
   const css = await read("../studio-controls.css");
   assert.ok(app.includes('["StudioChevronButtons", "Chevron buttons"'));
   assert.ok(groups.includes('[data-primitive="StudioChevronButtons"]'));
-  assert.ok(js.includes('createRail({ side:"start", directions:["up","down"]'));
-  assert.ok(js.includes('createRail({ side:"start", directions:["left","right"]'));
-  assert.ok(css.includes(".sc-chevron-button-element"));
+  assert.ok(app.includes('directions = orientation === "vertical" ? ["up","down"] : ["left","right"]'));
+  assert.ok(app.includes("window.StudioChevronButtons.createRail"));
+  assert.ok(js.includes("function createRail("));
+  assert.ok(css.includes(".sc-chevron-button-square"));
   assert.ok(css.includes("aspect-ratio:1 / 1"));
+  assert.ok(css.includes('.sc-chevron-button-rail[data-orientation="horizontal"]'));
 });
 
 test("word toggles, counters and sliders all import the same canonical chevron rail source", async () => {
@@ -35,7 +37,7 @@ test("canonical chevron rails provide shared click-pop animation and reduced-mot
   assert.ok(source.includes("createRail"));
   assert.ok(css.includes("@keyframes sc-chevron-button-pop"));
   assert.ok(css.includes("prefers-reduced-motion"));
-  assert.ok(css.includes(".sc-chevron-button-element .sc-split-rail"));
+  assert.ok(css.includes(".sc-chevron-button-square > .sc-chevron-button-rail"));
 });
 
 test("canonical chevron source loads before every control family that imports it", async () => {
