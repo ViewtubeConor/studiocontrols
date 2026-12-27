@@ -507,6 +507,138 @@ function applyFocusMode(mode) {
 function applyTone(tone) {
   document.querySelectorAll(".sc-module").forEach((node) => { node.dataset.tone = tone; });
 }
+
+const GLOBAL_SETTING_GROUPS = Object.freeze([
+  ["buttons", "BUTTONS"],
+  ["text-fields", "TEXT FIELDS"],
+  ["elements", "ELEMENTS"],
+  ["modules", "MODULES"],
+  ["number-controls", "NUMBER CONTROLS"],
+  ["controls", "SWITCHES AND TOGGLES"],
+  ["dropdowns", "DROPDOWNS"],
+  ["tags-badges", "TAGS AND BADGES"],
+  ["compositions", "COMPOSITIONS"]
+]);
+const GLOBAL_SETTING_SIZES = Object.freeze([
+  ["titanic","TITANIC · 92"],["macro","MACRO · 76"],["supreme","SUPREME · 60"],
+  ["standard","STANDARD · 44"],["medium","MEDIUM · 36"],["compact","COMPACT · 28"],
+  ["mini","MINI · 20"],["micro","MICRO · 12"]
+]);
+const GLOBAL_SETTING_COLORS = Object.freeze([
+  ["#36E0F6","CYAN"],["#FA618A","ROSE"],["#FF7F6B","CORAL"],["#FFA85C","ORANGE"],
+  ["#FFDA47","YELLOW"],["#C0F240","LIME"],["#3FEE56","GREEN"],["#4EE4BE","TEAL"],
+  ["#528FFA","ROYAL"],["#A467F4","PURPLE"],["#F55EFC","MAGENTA"],["#FF7AC8","PINK"]
+]);
+const settingOptionMarkup = (value, label, selected = false, color = "") =>
+  `<button class="sc-option sc-setting-option" type="button" role="option" aria-selected="${selected}" data-setting-value="${value}" ${color ? `data-setting-color style="--setting-swatch:${color}"` : ""}><span class="sc-option-label">${label}</span></button>`;
+const settingDropdownMarkup = ({id,label,setting,split="right",options=[],selected="",group=false}) => {
+  const start = split === "left" ? rail("sliders-horizontal","start") : "";
+  const end = rail("chevron","end",'data-chevron-rail="true"');
+  const current = options.find((option) => option[0] === selected)?.[1] || selected || "SELECT";
+  const optionMarkup = group ? "" : options.map(([value,text,color]) => settingOptionMarkup(value,text,value === selected,color)).join("");
+  return `
+    <div class="sc-setting" data-setting-slot="${setting}">
+      <span class="sc-setting-label">${label}</span>
+      <div class="sc-dropdown sc-setting-dropdown" id="${id}" data-setting="${setting}" data-setting-options="${setting}" data-group-picker="${group ? "true" : "false"}" data-open="false" data-split="${split}">
+        <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-dropdown-trigger data-setting-trigger="${setting}" aria-label="${label}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-menu">
+          ${start}<span class="sc-dropdown-label sc-setting-current">${current}</span>${end}
+        </button>
+        <div class="sc-menu sc-setting-menu" id="${id}-menu" role="listbox" aria-label="${label} options">${optionMarkup}</div>
+      </div>
+    </div>`;
+};
+function buildGlobalSettingsBar() {
+  const bar = document.querySelector("#global-settings-bar");
+  const size = document.querySelector("#size-tier").value;
+  const textFormat = document.querySelector("#text-format").value;
+  const pairA = document.querySelector("#pair-a").value;
+  const pairB = document.querySelector("#pair-b").value;
+  const focus = document.querySelector("#focus-mode").value;
+  const tone = document.querySelector("#header-tone").value;
+  const colorName = (value) => GLOBAL_SETTING_COLORS.find(([hex]) => hex.toLowerCase() === value.toLowerCase())?.[1] || "CUSTOM";
+  const strokeOptions = [["1","TIER DEFAULT"],["0.75","LIGHT · 75%"],["1.15","MEDIUM · 115%"],["1.3","HEAVY · 130%"],["1.5","EXTRA · 150%"]];
+  const textIndex = ["one-line","two-line","title-subtitle"].indexOf(textFormat);
+  const textLabel = ["ONE LINE","TWO-LINE BUTTON","TITLE / SUBTITLE"][Math.max(0,textIndex)];
+  bar.innerHTML = [
+    settingDropdownMarkup({id:"global-size-setting",label:"GLOBAL SIZE",setting:"size",split:"left",options:GLOBAL_SETTING_SIZES,selected:size}),
+    `<div class="sc-setting" data-setting-slot="text-format"><span class="sc-setting-label">TEXT FORMAT</span><button id="text-format-toggle" class="sc-control sc-split-shell sc-button sc-split-control sc-settings-text-toggle" type="button" data-vt-studio-control="true" data-vt-studio-button="true" data-setting-toggle="text-format" data-split="right" data-format-index="${Math.max(0,textIndex)}" aria-label="Text format: ${textLabel}. Activate to cycle." aria-pressed="false"><span class="sc-button-face sc-setting-current" data-text-format-value>${textLabel}</span><span class="sc-rail sc-split-rail sc-settings-toggle-rail" data-rail="end" aria-hidden="true"><span class="sc-settings-toggle-track"><span class="sc-settings-toggle-thumb"></span></span></span></button></div>`,
+    settingDropdownMarkup({id:"pair-a-setting",label:"PAIR A / PRIMARY",setting:"pair-a",options:GLOBAL_SETTING_COLORS.map(([hex,name])=>[hex,name,hex]),selected:pairA}),
+    settingDropdownMarkup({id:"pair-b-setting",label:"PAIR B / SECONDARY",setting:"pair-b",options:GLOBAL_SETTING_COLORS.map(([hex,name])=>[hex,name,hex]),selected:pairB}),
+    settingDropdownMarkup({id:"focus-mode-setting",label:"FOCUS MODE",setting:"focus-mode",options:[["stroke","SOLID STROKE"],["glow","OUTER GLOW"],["both","STROKE + GLOW"]],selected:focus}),
+    settingDropdownMarkup({id:"stroke-setting",label:"STROKE",setting:"stroke",options:strokeOptions,selected:"1"}),
+    settingDropdownMarkup({id:"module-header-tone-setting",label:"MODULE HEADER TONE",setting:"header-tone",options:[["default","DEFAULT"],["accent","ACCENT"]],selected:tone}),
+    ...GLOBAL_SETTING_GROUPS.map(([id,label])=>settingDropdownMarkup({id:"group-setting-"+id,label,setting:id,group:true,selected:""}))
+  ].join("");
+  applyStroke(document.documentElement.style.getPropertyValue("--sc-stroke-scale") || "1");
+}
+function applyStroke(scale) {
+  const allowed = new Set(["0.75","1","1.15","1.3","1.5"]);
+  const selected = allowed.has(String(scale)) ? String(scale) : "1";
+  document.documentElement.style.setProperty("--sc-stroke-scale",selected);
+  const dropdown = document.querySelector('[data-setting="stroke"]');
+  if (dropdown) {
+    const option = dropdown.querySelector('[data-setting-value="${selected}"]');
+    const label = option?.querySelector(".sc-option-label")?.textContent || "TIER DEFAULT";
+    dropdown.querySelector(".sc-setting-current").textContent = label;
+    dropdown.querySelectorAll('[role="option"]').forEach((node)=>node.setAttribute("aria-selected",String(node.dataset.settingValue===selected)));
+  }
+}
+function populateGroupSettingOptions(dropdown) {
+  if (dropdown.dataset.groupOptionsBuilt === "true") return;
+  const group = document.getElementById(dropdown.dataset.setting);
+  const menu = dropdown.querySelector(".sc-menu");
+  const specimens = [...(group?.querySelectorAll(".sc-library-subgroup") || [])];
+  menu.innerHTML = specimens.map((specimen) => {
+    const title = specimen.querySelector(".sc-library-subgroup-title")?.textContent?.trim() || specimen.getAttribute("aria-label") || "SPECIMEN";
+    return `<button class="sc-option sc-setting-option" type="button" role="option" aria-selected="false" data-setting-value="${specimen.id}" data-group-target="${specimen.id}"><span class="sc-option-label">${title}</span></button>`;
+  }).join("") || settingOptionMarkup("", "NO DESIGNS AVAILABLE");
+  dropdown.dataset.groupOptionsBuilt = "true";
+}
+function selectGlobalSetting(dropdown, option) {
+  const setting = dropdown.dataset.setting;
+  const value = option.dataset.settingValue;
+  if (dropdown.dataset.groupPicker === "true") {
+    const target = document.getElementById(value);
+    if (target) {
+      const group = target.closest(".sc-library-group");
+      if (group) group.open = true;
+      target.open = true;
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    closeDropdown(dropdown,true);
+    return;
+  }
+  if (setting === "size") {
+    document.querySelector("#size-tier").value = value;
+    applyTier(value);
+  } else if (setting === "pair-a" || setting === "pair-b") {
+    document.querySelector("#"+setting).value = value;
+    applyPalette();
+  } else if (setting === "focus-mode") {
+    document.querySelector("#focus-mode").value = value;
+    applyFocusMode(value);
+  } else if (setting === "stroke") {
+    applyStroke(value);
+  } else if (setting === "header-tone") {
+    document.querySelector("#header-tone").value = value;
+    applyTone(value);
+  }
+  const label = option.querySelector(".sc-option-label")?.textContent || value;
+  dropdown.querySelector(".sc-setting-current").textContent = label;
+  dropdown.querySelectorAll('[role="option"]').forEach((node)=>node.setAttribute("aria-selected",String(node===option)));
+  closeDropdown(dropdown,true);
+}
+function cycleTextFormat(toggle) {
+  const formats = ["one-line","two-line","title-subtitle"];
+  const labels = ["ONE LINE","TWO-LINE BUTTON","TITLE / SUBTITLE"];
+  const index = (Number(toggle.dataset.formatIndex || 0) + 1) % formats.length;
+  const format = formats[index];
+  toggle.dataset.formatIndex = String(index);
+  toggle.querySelector("[data-text-format-value]").textContent = labels[index];
+  toggle.setAttribute("aria-label","Text format: "+labels[index]+". Activate to cycle.");
+  document.querySelector("#text-format").value = format;
+  applyTextFormat(format);
+}
 function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
@@ -572,6 +704,24 @@ document.querySelector("#header-tone").addEventListener("change", (event) => app
 document.querySelector("#focus-mode").addEventListener("change", (event) => applyFocusMode(event.target.value));
 document.querySelector("#pair-a").addEventListener("change", applyPalette);
 document.querySelector("#pair-b").addEventListener("change", applyPalette);
+
+const globalSettingsBar = document.querySelector("#global-settings-bar");
+globalSettingsBar.addEventListener("click", (event) => {
+  const toggle = event.target.closest("[data-setting-toggle='text-format']");
+  if (toggle) { cycleTextFormat(toggle); return; }
+  const trigger = event.target.closest("[data-setting-trigger]");
+  if (trigger) {
+    const dropdown = trigger.closest(".sc-dropdown");
+    if (dropdown.dataset.groupPicker === "true") populateGroupSettingOptions(dropdown);
+    dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
+    return;
+  }
+  const option = event.target.closest('[role="option"][data-setting-value]');
+  if (option) {
+    const dropdown = option.closest(".sc-setting-dropdown");
+    if (dropdown) selectGlobalSetting(dropdown,option);
+  }
+});
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const studioButton = event.target.closest("[data-vt-studio-button]");
@@ -919,4 +1069,5 @@ document.addEventListener("pointerdown", (event) => {
 });
 
 randomizePalette();
+buildGlobalSettingsBar();
 render();
