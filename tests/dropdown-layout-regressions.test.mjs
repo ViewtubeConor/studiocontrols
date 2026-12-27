@@ -16,7 +16,7 @@ test("publisher panel is trigger-width and stacks calendar above the two time co
   assert.match(sides, /grid-template-columns:minmax\(0,1fr\)/);
   assert.match(time, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(time, /border-top:var\(--sc-stroke\)/);
-  assert.doesNotMatch(time, /border-left:/);
+  assert.match(time, /border-left:0/);
 });
 
 test("publisher time option columns remain constrained to the trigger-width panel", async () => {
