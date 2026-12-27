@@ -92,3 +92,8 @@ test("double-side word and number compositions use one shared child sizing contr
   assert.doesNotMatch(css, /\.sc-double-side > \.sc-word-control\s*\{[^}]*flex:\s*1 1 auto/s);
   assert.doesNotMatch(css, /\.sc-double-number-counter \.sc-number-control\s*\{[^}]*flex:\s*1 1 auto/s);
 });
+
+test("component grid reapplies its borderless square geometry to each tier-scoped specimen", async () => {
+  const grid = await read("studio-component-grid.css");
+  assert.match(grid, /\.sc-component-grid \.sc-component-grid__cell,\s*\.sc-component-grid \.sc-component-grid__cell \[data-size\]\s*\{[\s\S]*?--sc-rail-size:\s*var\(--sc-height\);[\s\S]*?--sc-split-rail-track:\s*calc\(var\(--sc-height\) \+ var\(--sc-stroke\)\)/);
+});
