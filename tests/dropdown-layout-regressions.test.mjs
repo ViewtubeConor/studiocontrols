@@ -39,7 +39,7 @@ test("video catalog reel contains pinned videos only and fills unused slots with
   const end = js.indexOf("function updateBar()", start);
   const render = js.slice(start, end);
   assert.match(render, /state\.pins\.map\(\(id\) => VIDEOS\.find/);
-  assert.match(render, /MAX_PINS - pinned\.length/);
+  assert.match(render, /VISIBLE_PIN_SLOTS - pinned\.length/);
   assert.match(render, /sc-video-catalog-reel__placeholder/);
   assert.match(render, /icon\("pin"\)/);
   assert.match(js, /const VISIBLE_PIN_SLOTS = 3/);
