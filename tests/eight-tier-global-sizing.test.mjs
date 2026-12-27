@@ -51,7 +51,7 @@ test("global changes propagate to every eligible design while preserving fixed a
   const app = await read("../app.js");
   assert.match(app, /document\.documentElement\.dataset\.size\s*=\s*selected/);
   assert.match(app, /querySelectorAll\("\[data-size-tier-scope\]"\)/);
-  assert.match(app, /node\.dataset\.fixedSize\s*\|\|\s*owner\?\.dataset\.size\s*\|\|\s*selected/);
+  assert.match(app, /node\.dataset\.fixedSize \|\| \(node\.dataset\.sizeTierOffset !== undefined \? resolveElementTier\(inheritedTier, node\.dataset\.sizeTierOffset\) : inheritedTier\)/);
   assert.match(app, /responsiveCompositionBase\(scope\)/);
   assert.match(app, /scope\.dataset\.sizeTierOffset/);
   assert.match(app, /window\.addEventListener\("resize"/);
