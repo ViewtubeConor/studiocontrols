@@ -73,7 +73,7 @@
     };
     render(0);
     if (layout === "side") {
-      const sideRail = createControlRail(arrowSide === "left" ? "start" : "end", ["up","down"], step, disabled, "sc-side-action");
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,buttonClass:"sc-side-action",railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
