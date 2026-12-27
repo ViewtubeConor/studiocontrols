@@ -187,3 +187,73 @@ The word-toggle CSS candidate removes explicit per-tier height/font/stroke assig
 - The candidate composition branch's shared dropdown-layer implementation is older and less complete than main.
 - The candidate RectSwitch geometry is less responsive than main and is rejected.
 - The Publish Bar and word-toggle deltas remain candidates for isolated design review; no production code was copied.
+
+
+## Primitive-family branch sweep — 2026-12-26
+
+### Square icon buttons
+
+- `feat/square-icon-button-effects` and `feat/square-icon-buttons-main` are fully behind main (zero ahead).
+- `feat/square-icon-buttons` is only 4 commits ahead but 610 behind and changes `app.js`, `studio-controls.css`, and its test.
+- Current main already registers `StudioSquareIconButton`, includes selected-state behavior and Lucide icon variants, and has a more complete test contract. The candidate branch is an older app/CSS snapshot and is not a safe source to copy.
+- Disposition: no port; current main is authoritative.
+
+### Binary controls
+
+- `feat/binary-controls-current-main`: 8 ahead / 1,337 behind.
+- `feat/binary-controls-library-variants`: 23 ahead / 1,339 behind.
+- Both branches contain older 20-specimen layouts and an earlier `binary-controls.js`/global CSS snapshot.
+- Current main already has `binary-controls.js`, its test, four skins (solid, color-swap, black-indicator, white-indicator), five component families in a matrix, and three radio-motion variants. Its file is substantially more complete than the candidate.
+- Disposition: do not import either branch or its CSS; retain current main.
+
+### Library grouping and Elements taxonomy
+
+- `feat/seven-group-library-display-organization`: 29 ahead / 590 behind.
+- `feat/seven-group-library-display-with-preview`: 31 ahead / 590 behind.
+- These older branches define seven groups and place FieldLabel inside Text Fields. Current main has the newer nine-group taxonomy, including a separate Elements family and current direct primitive/module registrations. The preview prototype belongs to the older seven-group model.
+- `feat/library-elements-family-2026-12-23`: 13 ahead / 392 behind; its changed paths include an older `dropdown-top-layer.js` and earlier grouping CSS/JS. Current main already has the Elements group and a more complete `dropdown-layer.js`.
+- `feat/broader-inventory-group-taxonomy-2026-12-25` is one commit behind main.
+- Disposition: preserve the current mainline taxonomy and shared dropdown layer; no port.
+
+### Field labels and top-split module
+
+- `fix/field-labels-restore-pr186` and `field-label-style-toggle` are fully behind main.
+- `fix/input-labels-above-split-rails` is 3 ahead / 1,422 behind and changes one global CSS line plus an old primitive-contract test. Its CSS is an obsolete snapshot, not a suitable patch source.
+- `feat/top-split-module-text-input-header` is 7 ahead / 919 behind; its only changed paths are `studio-controls.css` and `tests/inner-section-module.test.mjs`. Main already has the inner-section behavior and a current test.
+- `feat/top-split-module-textarea-body-2026-12-22` is fully behind main.
+- Disposition: no port identified in this pass.
+
+### Focus modes, palette randomization and disclosure motion
+
+- `feat/focus-modes-interaction-polish`: 5 ahead / 1,363 behind.
+- `feat/randomize-library-color-pair-on-load-2026-12-21`: 11 ahead / 1,230 behind.
+- `feat/collapsing-module-open-close-animation-2026-12-21`: 3 ahead / 1,143 behind.
+- Current main already contains focus-mode selection/styling, random palette pair initialization, and the current collapsing-module animation/test family. The candidate branches are older snapshots of `app.js` and/or global CSS; no safe wholesale import.
+- Disposition: current main is authoritative unless a specific failing current-main behavior is later demonstrated.
+
+### Slider reset variant
+
+- `feat/slider-track-geometry-double-reset-variant-2026-12-21`: 3 ahead / 972 behind; its unique JS/test delta adds a `double-reset` layout.
+- Current main has a more current `left-reset` implementation with the same four-column structural composition (reset action, chevron/stepper rail, track, numeric readout), but uses the mainline reset icon/button treatment with no filled circular reset button. The candidate's CSS introduces a filled circular primary-background reset button, which conflicts with the no-extra-circle-fill requirement.
+- Current main also uses the current slider input/counter contracts. Do not copy the candidate JS/CSS wholesale. The `left-reset` naming may be normalized to the desired double-left-rail terminology only if that change is justified by the current public API and covered by tests.
+- `feat/studio-slider-family-2026-12-21` is 28 ahead / 1,062 behind and changes older slider JS/CSS/tokens/tests; `feat/studio-slider-input` and `fix/libraryx2-slider-geometry-2026-12-22` are fully behind main.
+- Disposition: retain main's current reset implementation; no port from the stale double-reset branch.
+
+### RectSwitch
+
+- `feat/rect-switch-five-layouts-reverse-notes`: 3 ahead / 413 behind.
+- It contains left, reverse-right, centered, fixed-center and floating-center variants, but its CSS uses fixed label/specimen spacing and its JS creates its own center-label implementation.
+- Current main has the five layouts and routes fixed/floating labels through canonical `StudioFieldLabel` tags, with tier-relative spacing. Current main's `rect-switch.css/js` and tests are more current.
+- Disposition: no port.
+
+### Publish Bar, tags and upload-frame families
+
+- `feat/publish-bar-time-grid-and-top-layer-2026-12-24`, `fix/publish-bar-three-day-shortcuts-2026-12-24`, and `feature/studio-publish-bar` are fully behind main.
+- `feat/studio-spectrum-tags-50-selectable`, `feat/spectrum-tag-dropdowns-1-3-4`, and `feat/tag-editor` are fully behind main.
+- `feat/studio-spectrum-tags-alphabetical-color` is 1 ahead / 834 behind and changes only old global CSS and two tests; no safe port identified.
+- `feat/upload-frame-video-catalog-library-2026-12-22` is 8 ahead / 616 behind and changes old `app.js` plus its test; `feat/video-upload-frame-catalog-full-weight-dividers-2026-12-24` is fully behind main.
+- Disposition: the fully-behind branches add no missing commits; the few divergent deltas require a current-main-specific proof before import.
+
+### Current source-level conclusions
+
+The tier leader, Toolbox family, binary controls, square icon buttons, nine-group taxonomy, field labels, focus modes, palette randomization, collapsing modules, slider reset, RectSwitch, Publish Bar, spectrum tags, and Vault HTML reference policy are represented on current main in newer or more complete form. The active reconciliation work is therefore not a mass feature import. It is a verified inventory of stale branch deltas and a shortlist of specific current-main gaps that need reproduction tests or browser evidence before implementation.
