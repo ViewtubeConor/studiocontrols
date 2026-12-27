@@ -1,0 +1,74 @@
+/* Canonical Studio rail-element contract.
+   tokens.css owns the square face and divider-inclusive track dimensions.
+   This file owns shared button states and icon treatment only. */
+:root {
+  --sc-rail-disabled-foreground: color-mix(in srgb,#fff 50%,var(--sc-secondary) 50%);
+}
+.sc-rail-element {
+  box-sizing:border-box;
+  aspect-ratio:1 / 1;
+  color:#000;
+}
+.sc-rail-element--icon,
+.sc-rail-element--disclosure {
+  display:grid;
+  place-items:center;
+}
+.sc-rail-element--icon-button,
+.sc-rail-element--disclosure-button,
+.sc-rail-element--reset {
+  display:grid;
+  place-items:center;
+  flex:0 0 var(--sc-split-rail-track);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:#000;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sc-rail-element__glyph,
+.sc-rail-element__reset-icon,
+.sc-rail-element--icon-button > svg {
+  display:block;
+  width:min(var(--sc-icon-size,var(--sc-font-size)),90%);
+  height:min(var(--sc-icon-size,var(--sc-font-size)),90%);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sc-rail-element:disabled,
+.sc-chevron-button-rail button:disabled {
+  opacity:1;
+  color:var(--sc-rail-disabled-foreground);
+  cursor:not-allowed;
+}
+.sc-rail-element:focus-visible {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:calc(var(--sc-stroke) * -1);
+  z-index:2;
+}
+.sc-rail-element--disclosure .sc-chevron {
+  rotate:0deg;
+  transition:rotate 450ms ease;
+}
+.sc-rail-element--disclosure[data-expanded="true"] .sc-chevron,
+.sc-rail-element--disclosure-button[aria-expanded="true"] .sc-chevron {
+  rotate:180deg;
+}
+.sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon {
+  animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-rail-element--disclosure .sc-chevron,
+  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon { animation:none; transition:none; }
+}
