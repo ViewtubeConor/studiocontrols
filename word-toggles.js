@@ -167,7 +167,7 @@
     return root;
   }
 
-  function barToggle({ id, value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
+  function barToggle({ id, label = "Bar Toggle", value = 50, disabled = false, size = "standard", holdDelayMs = 350, repeatIntervalMs = 100, barCount }) {
     let percent = Math.max(0,Math.min(100,Number(value)||0));
     let count = barCount || 10;
     let activeSize = size;
