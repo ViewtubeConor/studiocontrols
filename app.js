@@ -418,15 +418,10 @@ function applyTextFormat(format) {
     node.replaceChildren(title, detail);
   });
 }
-const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
-const SIZE_METRICS = Object.freeze({ supreme:{height:60}, standard:{height:44}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
-// Macro and Titanic are structural composition baselines only. They are not
-// selectable global tiers and therefore do not appear in SIZE_TIERS or the picker.
-const COMPOSITION_BASE_METRICS = Object.freeze({
-  ...SIZE_METRICS,
-  macro:{height:76},
-  titanic:{height:92}
-});
+const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
+const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+// All eight selectable tiers are valid composition sizing baselines.
+const COMPOSITION_BASE_METRICS = SIZE_METRICS;
 const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(COMPOSITION_BASE_METRICS, tier);
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
