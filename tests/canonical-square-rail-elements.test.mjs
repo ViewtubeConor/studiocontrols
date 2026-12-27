@@ -29,7 +29,13 @@ test("word controls and counters delegate directional rail creation to the canon
   assert.match(words, /StudioChevronButtons\.createRail/);
   assert.match(numbers, /StudioChevronButtons\.createRail/);
   const chevrons = await read("chevron-buttons.js");
+  const app = await read("app.js");
+  const slider = await read("slider-controls.js");
   assert.match(chevrons, /StudioRailElements\.createChevronRail/);
+  assert.match(app, /StudioRailElements\.iconRailMarkup/);
+  assert.match(app, /createDisclosureButton/);
+  assert.match(app, /createIconButton/);
+  assert.match(slider, /StudioRailElements\.createResetButton/);
 });
 
 test("slider reset, adjustment and numeric sections use the same square track token", async () => {
@@ -42,7 +48,7 @@ test("slider reset, adjustment and numeric sections use the same square track to
 });
 
 test("disclosure and reset elements inherit global icon color and disabled-state contract", async () => {
-  const css = await read("studio-controls.css");
+  const css = await read("studio-rail-elements.css");
   assert.match(css, /\.sc-rail-element\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
   assert.match(css, /\.sc-rail-element:disabled[^}]*color:\s*var\(--sc-rail-disabled-foreground\)/s);
   assert.match(css, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb,\s*#fff 50%,\s*var\(--sc-secondary\) 50%\)/);
