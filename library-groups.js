@@ -71,9 +71,15 @@
       icon: "sliders-horizontal",
       specimens: [
         '[data-primitive-family="binary-controls"]',
+        '[data-primitive-family="rect-switch"]'
+      ]
+    },
+    {
+      id: "word-controls-toggles",
+      title: "Word controls and toggles",
+      icon: "sliders-horizontal",
+      specimens: [
         '[data-primitive-family="word-toggles"]',
-        '[data-primitive-family="word-toggle-controls"]',
-        '[data-primitive-family="rect-switch"]',
         '.sc-word-toggle-library'
       ]
     },
