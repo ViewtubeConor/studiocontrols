@@ -1487,7 +1487,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   color:color-mix(in srgb,#fff 50%,var(--sc-primary));
   font-family:var(--sc-font);
   font-size:var(--sc-font-size);
-  font-weight:var(--sc-font-weight);
+  font-weight:var(--sc-weight);
   line-height:1;
   text-transform:uppercase;
   letter-spacing:0;
