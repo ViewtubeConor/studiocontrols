@@ -21,11 +21,11 @@ test("both specimens inherit all eight tiers through shared global tokens", asyn
   const css = await read("../word-toggle-controls.css");
   const app = await read("../app.js");
   assert.match(app, /SIZE_TIERS.*titanic.*macro.*supreme.*standard.*medium.*compact.*mini.*micro/);
-  assert.match(css, /--wt-height:var\\(--sc-height\\)/);
-  assert.match(css, /--vwt-font:var\\(--sc-font-size\\)/);
+  assert.match(css, /--wt-height:var\(--sc-height\)/);
+  assert.match(css, /--vwt-font:var\(--sc-font-size\)/);
   assert.match(script, /#size-tier/);
   assert.match(script, /syncWordToggleTier/);
-  assert.match(script, /currentSize=el\\.dataset\\.size\\|\\|size/);
+  assert.match(script, /currentSize=el\.dataset\.size\|\|size/);
 });
 test("horizontal handle uses measured word geometry and the original alternating timing", async () => {
   const script = await read("../word-toggle-controls.js");
