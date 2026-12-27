@@ -7,7 +7,7 @@ const input = readFileSync(new URL("../slider-input-controls.js", import.meta.ur
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("double-split reset slider renders reset, up/down rail, track, and value in that order", () => {
-  assert.match(app, /\["Slider Double Split Reset",\s*"left-reset"/);
+  assert.match(app, /\["Slider Split Left Reset",\s*"left-reset"/);
   assert.ok(input.includes('layout: "left-reset"'));
   assert.match(app, /layout === "left-reset"/);
   assert.match(app, /root\.append\(resetRail, makeRail\("start"\), track, readout\)/);
