@@ -21,9 +21,10 @@ test("numeric counter values clamp to bounds and honor step, precision and disab
   for (const contract of ["DEFAULT_MIN = 0", "DEFAULT_MAX = 99", "DEFAULT_STEP = 1", "precision", "Math.max(min, Math.min(max", "aria-valuemin", "aria-valuemax", "aria-valuenow", "setValue", "disabled"]) {
     assert.ok(js.includes(contract), "missing numeric contract: " + contract);
   }
-  assert.ok(js.includes("Previous value") && js.includes("Next value"));
+  const canonical = await read("../chevron-buttons.js");
+  assert.ok(canonical.includes('left:"Previous"') && canonical.includes('right:"Next"'));
   assert.ok(js.includes("HOLD_DELAY_MS = 350") && js.includes("REPEAT_INTERVAL_MS = 100"));
-  assert.ok(js.includes("didRepeat") && js.includes("event.detail > 0"));
+  assert.ok(js.includes("didRepeat") && js.includes("event.detail>0"));
   for (const event of ["pointerup","pointerleave","pointercancel","lostpointercapture"]) assert.ok(js.includes('"'+event+'"'));
 });
 
@@ -60,9 +61,10 @@ test("number controls script is loaded after the shared word-toggle implementati
 
 test("counter click handlers share repeat state safely and side arrows follow numeric direction", async () => {
   const js = await read("../number-controls.js");
-  assert.ok(js.includes("shouldIgnoreClick"), "rail click handler must receive repeat state from its owning counter");
-  assert.ok(js.includes("onClickConsumed"), "rail click handler must reset the owning counter repeat state");
-  assert.ok(js.includes('direction === "left" || direction === "down"'), "left/down must decrement; right/up must increment");
+  const canonical = await read("../chevron-buttons.js");
+  assert.ok(js.includes("window.StudioChevronButtons.createRail"), "counters must use the canonical rail factory");
+  assert.ok(js.includes("didRepeat"), "counter hold-repeat must suppress the synthetic click");
+  assert.ok(canonical.includes("const DELTAS = Object.freeze({ left:-1, down:-1, right:1, up:1 });"), "horizontal and vertical chevrons must preserve direction semantics");
   assert.ok(!js.includes("if (didRepeat && event.detail > 0)"), "rail must not read an out-of-scope repeat variable");
 });
 

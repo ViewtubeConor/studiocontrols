@@ -29,30 +29,7 @@
     });
     return { pulse, clear };
   }
-  function makeArrowButton(direction, label, onStep, disabled, className) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = className || "sc-value-arrow";
-    button.setAttribute("aria-label", label);
-    button.disabled = Boolean(disabled);
-    button.innerHTML = glyph(direction);
-    button.addEventListener("click", onStep);
-    return button;
-  }
 
-  // One rail builder supplies the exact same left/right button geometry to
-  // Arrow Toggle and Bar Toggle; Side Toggle only changes the stacked action.
-  function createControlRail(side, directions, onStep, disabled, actionClass = "sc-value-arrow") {
-    const rail = document.createElement("span");
-    rail.className = "sc-word-rail sc-split-rail";
-    rail.dataset.rail = side;
-    directions.forEach((direction) => {
-      const previous = direction === "left" || direction === "up";
-      rail.append(makeArrowButton(direction, previous ? "Previous option" : "Next option",
-        () => onStep(previous ? -1 : 1), disabled, actionClass));
-    });
-    return rail;
-  }
 
   // The single word-control source used by Arrow, Side and both halves of Double Side.
   function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel }) {
@@ -96,13 +73,13 @@
     };
     render(0);
     if (layout === "side") {
-      const sideRail = createControlRail(arrowSide === "left" ? "start" : "end", ["up","down"], step, disabled, "sc-side-action");
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,buttonClass:"sc-side-action",labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
-      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(createControlRail("start",["left"],step,disabled));
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
       root.append(face);
-      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(createControlRail("end",["right"],step,disabled));
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,labels:{right:"Next option"},railLabel:label+" controls"}));
     }
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
@@ -246,8 +223,8 @@
       paint(); flashTooltip();
       root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
     };
-    const leftRail=createControlRail("start",["left"],step,disabled);
-    const rightRail=createControlRail("end",["right"],step,disabled);
+    const leftRail=window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,railLabel:label+" controls"});
+    const rightRail=window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,railLabel:label+" controls"});
     left=leftRail.querySelector("button");
     right=rightRail.querySelector("button");
     const stopRepeat=()=>{repeatActive=false;delete left.dataset.pressHolding;delete right.dataset.pressHolding;if(repeatTimer!==null)window.clearTimeout(repeatTimer);repeatTimer=null;};

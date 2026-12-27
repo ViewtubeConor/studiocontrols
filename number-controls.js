@@ -25,34 +25,7 @@
     return { pulse, clear };
   }
 
-  const glyph = (direction) => {
-    const paths = {left:"m15 18-6-6 6-6",right:"m9 18 6-6-6-6",up:"m18 15-6-6-6 6",down:"m6 9 6 6 6-6"};
-    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+paths[direction]+'"/></svg>';
-  };
 
-  function createNumberRail(side, directions, onStep, disabled, hold, shouldIgnoreClick, onClickConsumed) {
-    const rail = document.createElement("span");
-    rail.className = "sc-number-rail sc-word-rail sc-split-rail";
-    rail.dataset.rail = side;
-    directions.forEach((direction) => {
-      const previous = direction === "left" || direction === "down";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = direction === "up" || direction === "down" ? "sc-side-action" : "sc-value-arrow";
-      button.setAttribute("aria-label", previous ? "Previous value" : "Next value");
-      button.disabled = Boolean(disabled);
-      button.innerHTML = glyph(direction);
-      button.addEventListener("click", (event) => {
-        if (shouldIgnoreClick() && event.detail > 0) { onClickConsumed(); return; }
-        onClickConsumed();
-        onStep(previous ? -1 : 1);
-      });
-      button.addEventListener("pointerdown", () => hold(previous ? -1 : 1, button));
-      ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach((type) => button.addEventListener(type, hold.stop));
-      rail.append(button);
-    });
-    return rail;
-  }
 
   function createNumberControl({
     id, label = "Number value", value = 0, min = DEFAULT_MIN, max = DEFAULT_MAX,
@@ -138,8 +111,19 @@
     let lowerButton;
     let upperButton;
     const focus = focusContract(root);
-    const side = (position) => createNumberRail(position, ["up","down"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
-    const arrow = (position) => createNumberRail(position, [position === "start" ? "left" : "right"], stepValue, disabled, hold, () => didRepeat, () => { didRepeat = false; });
+    const makeChevronRail = (position,directions) => window.StudioChevronButtons.createRail({
+      side:position,directions,disabled,railClass:"sc-number-rail sc-word-rail sc-split-rail",railLabel:"Number adjustment controls",
+      onStep:(delta,event)=>{
+        if(didRepeat && event.detail>0){didRepeat=false;return;}
+        didRepeat=false;stepValue(delta);
+      },
+      onButton:(button,_direction,delta)=>{
+        button.addEventListener("pointerdown",()=>hold(delta,button));
+        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
+      }
+    });
+    const side = (position) => makeChevronRail(position,["up","down"]);
+    const arrow = (position) => makeChevronRail(position,[position === "start" ? "left" : "right"]);
     if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
       upperButton = rail.querySelectorAll("button")[0];

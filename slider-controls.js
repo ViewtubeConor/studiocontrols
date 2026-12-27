@@ -156,65 +156,45 @@
       return true;
     }
 
-    const makeRail = side => {
-      const rail = document.createElement("span");
-      rail.className = "sc-word-rail sc-split-rail";
-      rail.dataset.sliderRail = side;
-      rail.dataset.rail = side;
-      rail.dataset.size = "standard";
-      rail.setAttribute("aria-label", side === "start" ? "Adjust value" : "Adjust value");
-
-      const makeButton = (action, direction, labelText) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "sc-side-action";
-        button.dataset.action = action;
-        button.dataset.direction = direction;
-        button.setAttribute("aria-label", labelText);
-        button.title = labelText;
-        button.disabled = Boolean(disabled) || (action === "increment" ? current >= max : current <= min);
-        const path = direction === "up" ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6";
-        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
-
-        let holdDelay = null;
-        let repeatTimer = null;
-        let didRepeat = false;
-        const stopHold = () => {
-          if (holdDelay !== null) window.clearTimeout(holdDelay);
-          if (repeatTimer !== null) window.clearInterval(repeatTimer);
-          holdDelay = null;
-          repeatTimer = null;
-          button.dataset.pressHolding = "false";
+    const makeRail = side => window.StudioChevronButtons.createRail({
+      side,
+      directions:["up","down"],
+      railLabel:"Slider value adjustment",
+      sliderRail:true,size:"standard",
+      disabled:direction => disabled || (direction === "up" ? current >= max : current <= min),
+      onStep:(delta,_event,button)=> {
+        if (button._didRepeat) { button._didRepeat=false; return; }
+        setValue(current + delta * step,true);
+      },
+      onButton:(button,direction,delta)=> {
+        const action=delta>0?"increment":"decrement";
+        button.dataset.action=action;
+        button.title=action==="increment"?"Increase value":"Decrease value";
+        let holdDelay=null,repeatTimer=null;
+        const stopHold=()=>{
+          if(holdDelay!==null)window.clearTimeout(holdDelay);
+          if(repeatTimer!==null)window.clearInterval(repeatTimer);
+          holdDelay=null;repeatTimer=null;
+          button.dataset.pressHolding="false";
         };
-        button.stopHold = stopHold;
-        button.addEventListener("pointerdown", () => {
-          if (button.disabled) return;
-          didRepeat = false;
-          button.dataset.pressHolding = "true";
-          holdDelay = window.setTimeout(() => {
-            didRepeat = true;
-            setValue(current + (action === "increment" ? step : -step), true);
-            repeatTimer = window.setInterval(() => {
-              const atLimit = action === "increment" ? current >= max : current <= min;
-              if (atLimit) { stopHold(); return; }
-              setValue(current + (action === "increment" ? step : -step), true);
-            }, 100);
-          }, 350);
+        button.stopHold=stopHold;
+        button.addEventListener("pointerdown",()=>{
+          if(button.disabled)return;
+          button._didRepeat=false;
+          button.dataset.pressHolding="true";
+          holdDelay=window.setTimeout(()=>{
+            button._didRepeat=true;
+            setValue(current+delta*step,true);
+            repeatTimer=window.setInterval(()=>{
+              const atLimit=delta>0?current>=max:current<=min;
+              if(atLimit){stopHold();return;}
+              setValue(current+delta*step,true);
+            },100);
+          },350);
         });
-        ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(type => button.addEventListener(type, stopHold));
-        button.addEventListener("click", () => {
-          if (didRepeat) { didRepeat = false; return; }
-          setValue(current + (action === "increment" ? step : -step), true);
-        });
-        return button;
-      };
-
-      rail.append(
-        makeButton("increment", "up", "Increase value"),
-        makeButton("decrement", "down", "Decrease value")
-      );
-      return rail;
-    };
+        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,stopHold));
+      }
+    });
 
     if (layout === "right") root.append(readout, track, makeRail("end"));
     else if (layout === "left-reset") root.append(resetRail, makeRail("start"), track, readout);
