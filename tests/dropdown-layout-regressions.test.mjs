@@ -11,7 +11,7 @@ test("publisher panel is trigger-width and stacks calendar above the two time co
   const sides = css.match(/\.pb-sides\s*\{([^}]*)\}/s)?.[1] ?? "";
   const time = css.match(/\.pb-time\s*\{([^}]*)\}/s)?.[1] ?? "";
   assert.match(css, /\.pb \.sc-menu\.pb-panel\s*\{[^}]*width:100%/s);
-  assert.match(dropdownLayer, /menu\.dataset\.scLayerWidth = "trigger"/);
+  assert.match(dropdownLayer, /if \(!menu\.dataset\.scLayerWidth\) menu\.dataset\.scLayerWidth = "trigger"/);
   assert.doesNotMatch(js, /panel\.style\.width = "max-content"/);
   assert.match(sides, /grid-template-columns:minmax\(0,1fr\)/);
   assert.match(time, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
