@@ -2066,16 +2066,16 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-slider-control[data-layout="right"] > .sc-word-rail[data-rail="end"] { grid-column:3; }
 
 .sc-slider-control[data-layout="left-reset"] {
-  grid-template-columns:var(--sc-height) var(--sc-height) minmax(0,1fr) var(--sc-height);
+  grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
 }
 .sc-slider-control[data-layout="left-reset"] > .sc-slider-reset-rail {
   display:grid;
   grid-column:1;
   place-items:center;
   box-sizing:border-box;
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
   height:100%;
   min-height:0;
   border:0;
