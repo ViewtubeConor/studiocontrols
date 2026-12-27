@@ -20,7 +20,7 @@ test("chevron glyphs inherit the global chevron stroke token and retain the pop 
 test("bar-toggle cells receive tier dimensions inside the organized library subgroup", async () => {
   const css = await read("studio-controls.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
-    assert.match(css, new RegExp(`\\.sc-library-subgroup\\[data-size=["']${tier}["']\\]\\s+\\.sc-bar-track`));
+    assert.ok(css.includes(`:is(.sc-tier-scope,.sc-scope,.sc-library-subgroup)[data-size="${tier}"] .sc-bar-track`));
   }
   assert.match(css, /\.sc-bar-cell\s*\{[^}]*width:\s*var\(--sc-bar-width\)/s);
   assert.match(css, /\.sc-bar-cell\[data-active=["']true["']\]\s*\{[^}]*background:\s*#000/s);
