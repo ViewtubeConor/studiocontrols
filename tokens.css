@@ -30,8 +30,6 @@
   --sc-split-input-clearance: 4px;
   --sc-textarea-min-height: 92px;
   --sc-textarea-line-height: .85;
-  --sc-textarea-font-size: clamp(7px,calc(var(--sc-font-size)*.473684),24.6px);
-  --sc-textarea-text-stroke: calc(var(--sc-text-stroke)*.5);
   --sc-textarea-supreme-font-size: 25px; --sc-textarea-supreme-text-stroke: .68px;
   --sc-textarea-standard-font-size: 18px; --sc-textarea-standard-text-stroke: .5px;
   --sc-textarea-compact-font-size: 14px; --sc-textarea-compact-text-stroke: .35px;
@@ -87,6 +85,8 @@
   --sc-dropdown-row-gap: calc(var(--sc-height) * .068182 * var(--sc-composition-scale, 1));
   --sc-split-input-clearance: calc(var(--sc-height) * .090909 * var(--sc-composition-scale, 1));
   --sc-textarea-line-height: .85;
+  --sc-textarea-font-size: clamp(7px,calc(var(--sc-font-size)*.473684),24.6px);
+  --sc-textarea-text-stroke: calc(var(--sc-text-stroke)*.5);
   --sc-textarea-min-height: calc(var(--sc-height)*2.090909);
 }
 :is(.sc-tier-scope,.sc-scope)[data-fixed-size] { --sc-composition-scale: 1; }
