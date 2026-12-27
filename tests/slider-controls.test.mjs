@@ -92,7 +92,7 @@ test("slider center field stays fully primary while the unfilled range uses a 50
 
 test("slider readout retains the Library X2 value cell typography and focus state", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:var(--sc-font-weight)"));
+  assert.ok(css.includes("font-weight:var(--sc-weight)"));
   assert.ok(css.includes("line-height:inherit"));
   assert.ok(css.includes("letter-spacing:-.055em"));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
