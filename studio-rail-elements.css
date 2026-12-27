@@ -96,3 +96,7 @@
 .sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron {
   rotate:180deg;
 }
+
+.sc-rail-element--icon-button:active:not(:disabled) > svg {
+  animation:sc-counter-pop 180ms cubic-bezier(.2,.8,.2,1);
+}
