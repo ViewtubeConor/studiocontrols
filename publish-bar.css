@@ -30,13 +30,13 @@
 .pb button:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus) * -1); }
 
 /* Panel: content-sized, anchored to the complete trigger and promoted to the shared native top layer. */
-.pb .sc-menu.pb-panel { box-sizing:border-box; display:block; position:static; width:max-content; max-width:calc(100vw - 16px); max-height:calc(100dvh - 24px); overflow:auto; padding:0; box-shadow:0 8px 18px color-mix(in srgb,var(--sc-primary) 12%,transparent),0 3px 8px color-mix(in srgb,#000 10%,transparent); }
+.pb .sc-menu.pb-panel { box-sizing:border-box; display:block; position:static; width:100%; max-width:100%; max-height:calc(100dvh - 24px); overflow:auto; padding:0; box-shadow:0 8px 18px color-mix(in srgb,var(--sc-primary) 12%,transparent),0 3px 8px color-mix(in srgb,#000 10%,transparent); }
 .pb .sc-menu.pb-panel[hidden] { display:none; }
 .pb .sc-menu.pb-panel:popover-open { animation:pb-panel-enter 160ms cubic-bezier(.2,.75,.2,1) both; }
 @keyframes pb-panel-enter { from { opacity:0; transform:translateY(-3px); } to { opacity:1; transform:none; } }
-.pb-sides { display:grid; grid-template-columns:max-content max-content; align-items:start; }
-.pb-cal,.pb-time { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); min-width:0; padding:var(--sc-dropdown-menu-padding); }
-.pb-time { display:grid; grid-template-columns:repeat(2,max-content); align-items:start; border-left:var(--sc-stroke) solid var(--sc-border); }
+.pb-sides { display:grid; grid-template-columns:minmax(0,1fr); width:100%; min-width:0; }
+.pb-cal,.pb-time { box-sizing:border-box; display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); width:100%; min-width:0; padding:var(--sc-dropdown-menu-padding); }
+.pb-time { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); }
 .pb .sc-option { padding:0; flex-shrink:0; white-space:nowrap; overflow:hidden; }
 .pb .sc-option:disabled { opacity:.45; }
 .pb .sc-option[aria-selected="true"] { background:var(--sc-secondary); }
@@ -60,8 +60,8 @@
 
 /* Time lists: the hour and minute groups sit side by side; each group has two compact columns. */
 .pb-time-group { display:flex; flex-direction:column; gap:var(--sc-dropdown-row-gap); min-width:0; }
-.pb-time-options { display:grid; grid-template-columns:repeat(2,max-content); gap:var(--sc-dropdown-row-gap); }
-.pb-time-options .sc-option { min-width:calc(var(--sc-height) * .9); }
+.pb-time-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); min-width:0; }
+.pb-time-options .sc-option { box-sizing:border-box; width:100%; min-width:0; justify-content:center; }
 .pb-heads { text-align:center; }
 
 /* Footer: no repeated date row; only show an expiry warning when needed. */
