@@ -4,53 +4,58 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("all global and library-group settings live in one horizontally scrollable settings bar", async () => {
+test("all global and library-group settings mount into one horizontal settings bar", async () => {
   const html = await read("../index.html");
-  const bar = html.match(/<nav class="sc-controls[^"]*"[^>]*>([\s\S]*?)<\/nav>/);
-  assert.ok(bar, "global settings bar should be a single navigation container");
-  for (const label of ["GLOBAL SIZE","TEXT FORMAT","PAIR A / PRIMARY","PAIR B / SECONDARY","FOCUS MODE","STROKE","MODULE HEADER TONE","BUTTONS","TEXT FIELDS","ELEMENTS","MODULES","NUMBER CONTROLS","SWITCHES AND TOGGLES","DROPDOWNS","TAGS AND BADGES","COMPOSITIONS"]) {
-    assert.ok(bar[1].includes(label), "missing setting control: " + label);
-  }
-  assert.equal((html.match(/class="sc-controls/g) || []).length, 1);
-});
-
-test("global size is a Studio split-left dropdown and text format is a right-rail cycling toggle", async () => {
-  const html = await read("../index.html");
-  assert.match(html, /id="global-size-setting"[^>]*data-setting="size"[^>]*data-split="left"/);
-  assert.match(html, /data-setting-trigger="size"/);
-  assert.match(html, /id="text-format-toggle"[^>]*data-setting-toggle="text-format"[^>]*data-split="right"/);
-  assert.match(html, /data-text-format-value/);
-  assert.match(html, /data-setting-options="size"/);
-});
-
-test("every remaining setting is rendered as a Studio dropdown with accessible listbox options", async () => {
-  const html = await read("../index.html");
-  const controls = ["pair-a","pair-b","focus-mode","stroke","header-tone","buttons","text-fields","elements","modules","number-controls","controls","dropdowns","tags-badges","compositions"];
-  for (const setting of controls) {
-    assert.match(html, new RegExp('data-setting="' + setting + '"'));
-    assert.match(html, new RegExp('data-setting-options="' + setting + '"'));
-  }
-  assert.match(html, /role="listbox"/);
-  assert.match(html, /role="option"/);
-});
-
-test("settings bar sticks after its natural position and scrolls horizontally without wrapping", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-controls\s*\{[^}]*position:\s*sticky/);
-  assert.match(css, /\.sc-controls\s*\{[^}]*top:\s*0/);
-  assert.match(css, /\.sc-controls\s*\{[^}]*overflow-x:\s*auto/);
-  assert.match(css, /\.sc-controls\s*\{[^}]*flex-wrap:\s*nowrap/);
-  assert.match(css, /\.sc-controls\s*\{[^}]*z-index:/);
-});
-
-test("global setting choices update the existing canonical tier, palette, focus, stroke, tone and group navigation contracts", async () => {
   const app = await read("../app.js");
-  assert.match(app, /data-setting-trigger/);
-  assert.match(app, /applyTier\(/);
-  assert.match(app, /applyPalette\(/);
-  assert.match(app, /applyFocusMode\(/);
-  assert.match(app, /applyTone\(/);
+  assert.match(html, /<nav class="sc-controls sc-settings-bar" id="global-settings-bar"/);
+  assert.equal((html.match(/id="global-settings-bar"/g) || []).length, 1);
+  for (const label of ["GLOBAL SIZE","TEXT FORMAT","PAIR A / PRIMARY","PAIR B / SECONDARY","FOCUS MODE","STROKE","MODULE HEADER TONE","BUTTONS","TEXT FIELDS","ELEMENTS","MODULES","NUMBER CONTROLS","SWITCHES AND TOGGLES","DROPDOWNS","TAGS AND BADGES","COMPOSITIONS"]) {
+    assert.ok(app.includes(label), "missing settings-bar control: " + label);
+  }
+  assert.match(app, /bar\.innerHTML\s*=\s*\[/);
+});
+
+test("global size is built as a Studio split-left dropdown and text format is a right-rail cycling toggle", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /setting:"size",split:"left"/);
+  assert.match(app, /data-setting-trigger="\$\{setting\}"/);
+  assert.match(app, /id:"global-size-setting"/);
+  assert.match(app, /id="text-format-toggle"/);
   assert.match(app, /data-setting-toggle="text-format"/);
-  assert.match(app, /scrollIntoView/);
-  assert.match(app, /--sc-stroke/);
+  assert.match(app, /data-split="right"/);
+  assert.match(app, /function cycleTextFormat\(toggle\)/);
+  assert.match(app, /applyTextFormat\(format\)/);
+});
+
+test("remaining settings are Studio dropdowns and library-group menus are populated from live specimens", async () => {
+  const app = await read("../app.js");
+  for (const setting of ["pair-a","pair-b","focus-mode","stroke","header-tone","buttons","text-fields","elements","modules","number-controls","controls","dropdowns","tags-badges","compositions"]) {
+    assert.ok(app.includes('setting:"' + setting + '"') || app.includes('["' + setting + '"'), "missing dropdown setting: " + setting);
+  }
+  assert.match(app, /role="listbox"/);
+  assert.match(app, /role="option"/);
+  assert.match(app, /function populateGroupSettingOptions\(dropdown\)/);
+  assert.match(app, /\.sc-library-subgroup/);
+});
+
+test("settings bar sticks at its natural scroll position and scrolls horizontally without wrapping", async () => {
+  const css = await read("../studio-controls.css");
+  const rule = css.match(/\.sc-controls\.sc-settings-bar\s*\{([^}]+)\}/);
+  assert.ok(rule, "settings bar needs a dedicated layout rule");
+  for (const declaration of ["position:sticky","top:0","overflow-x:auto","flex-wrap:nowrap","z-index:620"]) {
+    assert.ok(rule[1].includes(declaration), "missing sticky bar declaration: " + declaration);
+  }
+  assert.match(css, /scroll-margin-top:76px/);
+});
+
+test("global settings reuse the existing size, palette, focus and tone systems and scale stroke at every tier", async () => {
+  const app = await read("../app.js");
+  const tokens = await read("../tokens.css");
+  assert.match(app, /applyTier\(value\)/);
+  assert.match(app, /applyPalette\(\)/);
+  assert.match(app, /applyFocusMode\(value\)/);
+  assert.match(app, /applyTone\(value\)/);
+  assert.match(app, /function applyStroke\(scale\)/);
+  assert.match(app, /--sc-stroke-scale/);
+  assert.equal((tokens.match(/--sc-stroke: calc\(var\(--sc-[a-z]+-stroke\) \* var\(--sc-stroke-scale, 1\)\)/g) || []).length, 24);
 });
