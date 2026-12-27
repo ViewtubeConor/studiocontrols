@@ -20,6 +20,15 @@
   /* Intentional context exception: grid cells remove the control perimeter, so the full cell height is the square rail face; the track adds one divider stroke. */
   --sc-rail-size: var(--sc-height);
   --sc-split-rail-track: calc(var(--sc-height) + var(--sc-stroke));
+
+/* Reapply the borderless-grid exception after each specimen's own data-size
+   token rule. Specimen controls carry their own tier attribute, which would
+   otherwise reset the inherited square face back to the bordered-control size. */
+.sc-component-grid .sc-component-grid__cell,
+.sc-component-grid .sc-component-grid__cell [data-size] {
+  --sc-rail-size:var(--sc-height);
+  --sc-split-rail-track:calc(var(--sc-height) + var(--sc-stroke));
+}
   position: relative;
   box-sizing: border-box;
   display: grid;
