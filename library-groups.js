@@ -83,6 +83,7 @@
         '[data-primitive="StudioDropdown"]',
         '[data-primitive-family="legend-multi-dropdown"]',
         '[data-primitive-family="playlist-multi-dropdown"]',
+        '[data-primitive-family="publish-bar"]',
         '.sc-section:has(.sc-video-catalog)'
       ]
     },
@@ -103,7 +104,6 @@
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive-family="vault-asset-list-filmstrip"]',
-        '[data-primitive-family="publish-bar"]',
         "#component-grid"
       ]
     }
