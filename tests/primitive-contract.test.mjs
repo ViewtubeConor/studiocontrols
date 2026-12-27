@@ -244,7 +244,8 @@ test("side toggle text stays centered across the whole control and stacked chevr
   const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
   assert.ok(sideStart >= 0 && sideRule.includes("stroke-width:var(--sc-icon-stroke)"));
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
-  assert.match(css, /\.sc-word-rail > \.sc-side-action:first-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid #000/s);
+  assert.match(css, /\.sc-chevron-button-rail\[data-orientation="vertical"\]::after/);
+  assert.doesNotMatch(css, /\.sc-word-rail\s*>\s*\.sc-side-action:first-child\s*\{[^}]*border-bottom/);
 });
 
 test("split rails clip to the rounded perimeter without square color corners", async () => {

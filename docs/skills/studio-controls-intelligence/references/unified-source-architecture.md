@@ -38,7 +38,8 @@ Initial registry, to be verified on each task:
 | Concern | Candidate canonical source | Consumers |
 |---|---|---|
 | Global pair/tier tokens | tokens.css | All control families |
-| Shared shell and common geometry | studio-controls.css | Split buttons, fields, dropdowns, modules and related controls |
+| Shared shell and common geometry | studio-controls.css + tokens.css | Split buttons, fields, dropdowns, modules and related controls |
+| Square rail element construction and state | studio-rail-elements.js / studio-rail-elements.css | Icon rails, directional chevrons, disclosure rails, reset buttons and icon buttons |
 | Active page and load order | index.html | Browser entry |
 | Direct primitive markup/interactions | app.js | Direct primitive specimens |
 | Binary behavior | binary-controls.js | Binary family |

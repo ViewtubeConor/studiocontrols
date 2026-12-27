@@ -8,6 +8,7 @@ const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const railElements = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 
 test("StudioSlider exposes only full split-left, mirrored split-right, and split-left reset designs", () => {
   assert.ok(app.includes('["Slider Split Left", "left"'));
@@ -31,17 +32,17 @@ test("slider values snap to min-anchored steps and expose accessible range state
 });
 
 test("slider rails import the canonical chevrons and retain their hold-repeat behavior", () => {
-  const canonical = readFileSync(new URL("../chevron-buttons.js", import.meta.url), "utf8");
+  const canonical = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
   assert.ok(app.includes("window.StudioChevronButtons.createRail"));
   assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
-  assert.ok(canonical.includes('buttonClass || (orientation==="vertical"?"sc-side-action":"sc-value-arrow")'));
+  assert.ok(canonical.includes('buttonClass || (orientation === "vertical" || orientation === "single" ? "sc-side-action" : "sc-value-arrow")'));
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
   assert.ok(app.includes("button.stopHold=stopHold"));
   assert.ok(app.includes("window.setInterval"));
 });
 
 test("slider shell follows Library X2 full-height split-cell geometry", () => {
-  assert.ok(css.includes("grid-template-columns:var(--sc-height) minmax(0,1fr) var(--sc-height)"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track)"));
   assert.ok(css.includes("height:var(--sc-height)"));
   assert.ok(css.includes("border:var(--sc-stroke) solid var(--sc-border)"));
   assert.ok(css.includes("border-radius:var(--sc-radius)"));
@@ -101,12 +102,12 @@ test("slider readout retains the Library X2 value cell typography and focus stat
 });
 
 test("reset uses the ViewTube reset icon and remains visually transparent", () => {
-  assert.ok(app.includes('resetButton.className = "vt-studio-side-counter__reset"'));
-  assert.ok(app.includes('class="vt-studio-side-counter__reset-icon"'));
-  assert.ok(app.includes('d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"'));
-  assert.ok(app.includes('d="M21 3v5h-5"'));
-  assert.ok(app.includes('d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
-  assert.ok(app.includes('d="M8 16H3v5"'));
+  assert.ok(railElements.includes('className="vt-studio-side-counter__reset sc-rail-element sc-rail-element--reset"'));
+  assert.ok(railElements.includes('class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon"'));
+  assert.ok(railElements.includes('"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"'));
+  assert.ok(railElements.includes('"M21 3v5h-5"'));
+  assert.ok(railElements.includes('"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
+  assert.ok(railElements.includes('"M8 16H3v5"'));
   const railRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] > \.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
   const buttonRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] \.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(railRule, /background:transparent/);
