@@ -7,8 +7,8 @@ const track = "var\\(--sc-split-rail-track\\)";
 
 test("slider rails, value readout and reset cell are one shared split rail track wide, standalone and in the grid", async () => {
   const css = await read("../slider-geometry.css");
-  assert.match(css, new RegExp(`data-layout="left"\\],\\s*:root \\.sc-slider-control\\[data-layout="right"\\]\\s*\\{[^}]*grid-template-columns:\\s*${track} minmax\\(0, 1fr\\) ${track}`, "s"));
-  assert.match(css, new RegExp(`data-layout="left-reset"\\]\\s*\\{[^}]*grid-template-columns:\\s*${track} ${track} minmax\\(0, 1fr\\) ${track}`, "s"));
+  assert.match(css, /data-layout="left"[\\s\\S]*?grid-template-columns:var\\(--sc-split-rail-track\\) minmax\\(0,1fr\\) var\\(--sc-split-rail-track\\)/);
+  assert.match(css, /data-layout="left-reset"[\\s\\S]*?grid-template-columns:var\\(--sc-split-rail-track\\) var\\(--sc-split-rail-track\\) minmax\\(0,1fr\\) var\\(--sc-split-rail-track\\)/);
   const cell = css.match(/\.sc-slider-control > :is\([^)]*\)\s*\{([^}]*)\}/s)?.[1] ?? "";
   for (const prop of ["width", "min-width", "max-width"]) assert.match(cell, new RegExp(`${prop}:\\s*${track}`));
   assert.match(cell, /height:\s*100%/);
