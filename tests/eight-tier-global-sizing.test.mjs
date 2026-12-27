@@ -81,3 +81,16 @@ test("the upload-frame badge is an explicit Compact exception using the shared l
   assert.match(css, /border:var\(--sc-stroke\) solid/);
   assert.doesNotMatch(css, /--sc-compact-(height|stroke|radius|font)/);
 });
+
+test("Publisher Bar responsive stacking covers every one of the eight global tiers", async () => {
+  const css = await read("../publish-bar.css");
+  for (const tier of TIERS) assert.match(css, new RegExp('@container \\(max-width:[0-9]+px\\) \\{ :is\\(\\.sc-tier-scope,\\.sc-scope\\)\\[data-size="' + tier + '"\\] \\.pb \\.pb-bar'));
+});
+
+test("AI state chips retain their intended Compact size as explicit fixed subcontrols", async () => {
+  const js = await read("../ai-components.js");
+  const css = await read("../ai-components.css");
+  assert.match(js, /data-size="compact" data-fixed-size="compact" data-ac-state/);
+  assert.match(css, /height:var\(--sc-height\).*border:var\(--sc-stroke\).*border-radius:var\(--sc-radius\)/);
+  assert.doesNotMatch(css, /--sc-compact-(height|stroke|radius)/);
+});
