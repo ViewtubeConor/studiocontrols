@@ -75,7 +75,7 @@ test("left, right and arrow number values use the same absolute center alignment
 });
 
 
-test("all number-counter chevrons inherit the lighter secondary arrow-button color", async () => {
+test("all number-counter chevrons inherit the canonical black arrow-button color", async () => {
   const css = await read("../studio-controls.css");
-  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
+  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:#000"));
 });

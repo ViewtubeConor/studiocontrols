@@ -43,7 +43,7 @@ test("value toggle chevrons and shared focus mode use ViewTube sizing, stroke an
   const wordCss = await read("../word-toggle-controls.css");
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
-  for (const rule of ["width:min(var(--sc-font-size),90%)", "height:min(var(--sc-font-size),90%)", "stroke-width:var(--sc-icon-stroke)", "sc-counter-pop", "sc-counter-hold-pulse", "outline:var(--sc-focus-outline)", "box-shadow:var(--sc-focus-halo)", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule), "missing " + rule);
+  for (const rule of ["width:82%", "height:82%", "stroke-width:var(--sc-chevron-stroke)", "stroke-width:calc(var(--sc-chevron-stroke)*2)", "sc-counter-pop", "sc-counter-hold-pulse", "outline:var(--sc-focus-outline)", "box-shadow:var(--sc-focus-halo)", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule), "missing " + rule);
   assert.ok(css.includes(".sc-word-toggle,"));
   assert.ok(css.includes(".sc-vertical-word-toggle,"));
   assert.ok(css.includes(".sc-value-arrow,"));
@@ -76,7 +76,7 @@ test("Arrow and Bar Toggle share one canonical left/right rail builder", async (
 });
 
 
-test("all word-toggle and split-rail chevrons inherit the lighter secondary arrow-button color", async () => {
+test("all word-toggle and split-rail chevrons use the canonical black arrow-button color", async () => {
   const css = await read("../studio-controls.css");
-  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:color-mix(in srgb,#fff 50%,var(--sc-secondary))"));
+  assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:#000"));
 });
