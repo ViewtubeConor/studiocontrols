@@ -555,8 +555,7 @@ function buildGlobalSettingsBar() {
   const pairB = document.querySelector("#pair-b").value;
   const focus = document.querySelector("#focus-mode").value;
   const tone = document.querySelector("#header-tone").value;
-  const colorName = (value) => GLOBAL_SETTING_COLORS.find(([hex]) => hex.toLowerCase() === value.toLowerCase())?.[1] || "CUSTOM";
-  const strokeOptions = [["1","TIER DEFAULT"],["0.75","LIGHT · 75%"],["1.15","MEDIUM · 115%"],["1.3","HEAVY · 130%"],["1.5","EXTRA · 150%"]];
+    const strokeOptions = [["1","TIER DEFAULT"],["0.75","LIGHT · 75%"],["1.15","MEDIUM · 115%"],["1.3","HEAVY · 130%"],["1.5","EXTRA · 150%"]];
   const textIndex = ["one-line","two-line","title-subtitle"].indexOf(textFormat);
   const textLabel = ["ONE LINE","TWO-LINE BUTTON","TITLE / SUBTITLE"][Math.max(0,textIndex)];
   bar.innerHTML = [
@@ -577,7 +576,7 @@ function applyStroke(scale) {
   document.documentElement.style.setProperty("--sc-stroke-scale",selected);
   const dropdown = document.querySelector('[data-setting="stroke"]');
   if (dropdown) {
-    const option = dropdown.querySelector('[data-setting-value="${selected}"]');
+    const option = dropdown.querySelector('[data-setting-value="' + selected + '"]');
     const label = option?.querySelector(".sc-option-label")?.textContent || "TIER DEFAULT";
     dropdown.querySelector(".sc-setting-current").textContent = label;
     dropdown.querySelectorAll('[role="option"]').forEach((node)=>node.setAttribute("aria-selected",String(node.dataset.settingValue===selected)));
