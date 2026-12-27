@@ -61,7 +61,7 @@ test("number controls script is loaded after the shared word-toggle implementati
 
 test("counter click handlers share repeat state safely and side arrows follow numeric direction", async () => {
   const js = await read("../number-controls.js");
-  const canonical = await read("../chevron-buttons.js");
+  const canonical = await read("../studio-rail-elements.js");
   assert.ok(js.includes("window.StudioChevronButtons.createRail"), "counters must use the canonical rail factory");
   assert.ok(js.includes("didRepeat"), "counter hold-repeat must suppress the synthetic click");
   assert.ok(canonical.includes("const DELTAS = Object.freeze({ left:-1, down:-1, right:1, up:1 });"), "horizontal and vertical chevrons must preserve direction semantics");
