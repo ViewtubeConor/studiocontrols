@@ -72,3 +72,22 @@
   .sc-rail-element--disclosure .sc-chevron,
   .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon { animation:none; transition:none; }
 }
+.sc-rail-elements-specimen {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:calc(var(--sc-height)*.272727);
+}
+.sc-rail-element-demo {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:calc(var(--sc-height)*.136364);
+  min-width:var(--sc-split-rail-track);
+}
+.sc-rail-element-demo > .sc-rail-element--icon-button,
+.sc-rail-element-demo > .sc-rail-element--disclosure-button,
+.sc-rail-element-demo > .sc-rail-element--reset {
+  flex:0 0 var(--sc-split-rail-track);
+}
+.sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
