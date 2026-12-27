@@ -2,7 +2,7 @@
 
 **Target:** `main`  
 **Working branch:** `reconcile/eight-tier-global-sizing-mainline-2026-12-26`  
-**Status:** Audit started; implementation not yet promoted.
+**Status:** Eight-tier picker, runtime metrics, full root/element/nested token maps, composition ratios, and first-pass family consumers have been ported to the integration branch. Browser verification and full test certification remain outstanding; nothing has been merged to main.
 
 ## Decision
 
@@ -85,6 +85,12 @@ For composition scopes, preserve the selected/base height ratio for ratio-govern
 - Do not treat a green source-contract test as proof of browser visual correctness.
 - Do not claim the work is complete until all eight settings visibly affect all eligible library designs.
 
-## Current outcome
+## Current outcome — implementation branch
 
-This commit records the verified starting point and migration contract only. Production tier behavior has not yet been changed on this branch.
+The integration branch now restores the eight selectable options in the top control, the eight runtime metrics, and complete token maps for root controls, ordinary elements, and nested composition scopes. It retains current-main responsive composition base handling, offset tiers, fixed-size behavior, and selected/base ratio calculations.
+
+The Publisher Bar responsive stacking rules now include Titanic, Macro and Medium as well as the five existing tiers. The textarea uses the current-main ratio-derived typography contract rather than a separate hard-coded per-tier typography table.
+
+The regression suite now asserts all eight picker options, all tier token maps, Standard-relative ratios, selected/base composition scaling, split-rail geometry, Publisher Bar responsive selectors, and explicit fixed-size exceptions.
+
+**Not yet certified:** the full repository test command and browser/computed-style checks at all eight tiers have not been run. The remaining family-consumer audit must confirm that every registered design and dynamically mounted specimen responds to the top-level selector. This branch is not merged to `main`.
