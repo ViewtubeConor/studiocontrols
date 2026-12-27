@@ -169,7 +169,7 @@
   section.dataset.sizeTierPolicy = "largest";
   section.dataset.primitiveFamily = "publish-bar";
   section.innerHTML = '<div class="sc-section-head"><h2>PUBLISH BAR</h2><p>StudioPublishBar</p></div><div class="sc-family-versions">DATE · TIME · MINUTE STEPPER · AM/PM</div><div data-publish-bar></div>';
-  const bar = create({ open: true });
+  const bar = create({ open: false });
   section.querySelector("[data-publish-bar]").append(bar);
   host.append(section);
 })();
