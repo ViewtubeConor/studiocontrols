@@ -1,3 +1,5 @@
+> **Branch disposition (2026-12-27):** This branch is an audit scratchpad created before discovering the already-open comprehensive reconciliation PR [#276](https://github.com/ViewtubeConor/studiocontrols/pull/276). The Publisher-specific findings have been added to that existing PR's canonical `docs/BRANCH-RECONCILIATION-2026-12-26.md`. Do not open a second PR from this scratch branch or merge it into main. Keep it only as an audit artifact unless the owner explicitly asks to consolidate these draft files.
+
 # Publisher and Full-Library Reconciliation Plan
 
 Date: 2026-12-26  
