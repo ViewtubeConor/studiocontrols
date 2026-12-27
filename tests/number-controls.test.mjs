@@ -21,7 +21,8 @@ test("numeric counter values clamp to bounds and honor step, precision and disab
   for (const contract of ["DEFAULT_MIN = 0", "DEFAULT_MAX = 99", "DEFAULT_STEP = 1", "precision", "Math.max(min, Math.min(max", "aria-valuemin", "aria-valuemax", "aria-valuenow", "setValue", "disabled"]) {
     assert.ok(js.includes(contract), "missing numeric contract: " + contract);
   }
-  assert.ok(js.includes("Previous value") && js.includes("Next value"));
+  const canonical = await read("../chevron-buttons.js");
+  assert.ok(canonical.includes('left:"Previous"') && canonical.includes('right:"Next"'));
   assert.ok(js.includes("HOLD_DELAY_MS = 350") && js.includes("REPEAT_INTERVAL_MS = 100"));
   assert.ok(js.includes("didRepeat") && js.includes("event.detail > 0"));
   for (const event of ["pointerup","pointerleave","pointercancel","lostpointercapture"]) assert.ok(js.includes('"'+event+'"'));
