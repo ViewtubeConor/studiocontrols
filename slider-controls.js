@@ -258,6 +258,9 @@
     return root;
   }
 
+  window.StudioSlider = Object.freeze({ create: createStudioSlider });
+  // Mount after app.js has rendered #direct-primitives, since render() replaces its contents.
+  document.addEventListener("DOMContentLoaded", () => {
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='sliders']")) return;
   const section = document.createElement("section");
@@ -280,5 +283,5 @@
     examples.append(specimen);
   });
   host.append(section);
-  window.StudioSlider = Object.freeze({ create: createStudioSlider });
+  });
 })();
