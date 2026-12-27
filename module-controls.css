@@ -203,6 +203,7 @@
 }
 .sc-panel-rail:hover .sc-panel-tooltip,
 .sc-panel-rail:focus-visible .sc-panel-tooltip { visibility:visible; opacity:1; }
+.sc-panel-rail[data-tooltip-demo="visible"] .sc-panel-tooltip { visibility:visible; opacity:1; }
 .sc-panel-content {
   display:flex;
   min-width:0;
