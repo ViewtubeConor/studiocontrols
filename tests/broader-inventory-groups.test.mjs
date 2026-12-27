@@ -26,7 +26,8 @@ test("Publisher Bar is primarily a Composition specimen and is not duplicated in
   const groups = await read("../library-groups.js");
   const groupBlock = (id) => {
     const start = groups.indexOf(`id: "${id}"`);
-    const end = groups.indexOf("\n    },", start);
+    const nextGroup = groups.indexOf("\n    },", start);
+    const end = nextGroup >= 0 ? nextGroup : groups.indexOf("\n  ];", start);
     return start < 0 || end < 0 ? "" : groups.slice(start, end);
   };
   const dropdowns = groupBlock("dropdowns");
