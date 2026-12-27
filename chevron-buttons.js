@@ -30,7 +30,7 @@
       button.className=buttonClass || (orientation==="vertical"?"sc-side-action":"sc-value-arrow");
       button.dataset.direction=direction;
       button.dataset.chevronButton="true";
-      button.setAttribute("aria-label",(labels[direction]||DEFAULT_LABELS[direction])+" value");
+      button.setAttribute("aria-label",labels[direction] || (DEFAULT_LABELS[direction]+" value"));
       button.disabled=typeof disabled==="function"?Boolean(disabled(direction,delta)):Boolean(disabled);
       button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="'+PATHS[direction]+'"/></svg>';
       button.addEventListener("click",event=>{
