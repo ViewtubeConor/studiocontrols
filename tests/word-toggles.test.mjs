@@ -68,7 +68,7 @@ test("Arrow and Bar Toggle import the canonical shared chevron rail factory", as
   assert.ok(js.includes("window.StudioChevronButtons.createRail"));
   assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
   assert.ok(canonical.includes("rail.dataset.orientation = orientation"));
-  assert.ok(canonical.includes("directions.forEach(direction=>"));
+  assert.ok(canonical.includes("directions.forEach(direction =>"));
   assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:first-child"));
   assert.ok(!css.includes(".sc-bar-toggle > .sc-value-arrow:last-child"));
   assert.ok(css.includes('.sc-split-rail[data-rail="start"]'));
