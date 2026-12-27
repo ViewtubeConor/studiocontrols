@@ -16,8 +16,8 @@ test("segmented split icon rail uses the divider-inclusive global square rail tr
 test("segmented split icons follow the shared split-rail icon scale", () => {
   const icon = css.match(/\.sc-segment-icon\s*\{([^}]+)\}/);
   assert.ok(icon, "segmented icon rule exists");
-  assert.match(icon[1], /width:\s*min\(var\(--sc-font-size\),90%\)/);
-  assert.match(icon[1], /height:\s*min\(var\(--sc-font-size\),90%\)/);
+  assert.match(icon[1], /width:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
+  assert.match(icon[1], /height:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
   assert.doesNotMatch(icon[1], /width:\s*100%/);
   assert.doesNotMatch(icon[1], /height:\s*100%/);
 });
