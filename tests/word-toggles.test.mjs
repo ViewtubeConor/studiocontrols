@@ -63,7 +63,7 @@ test("toggle library script parses as browser JavaScript and is loaded after the
 
 test("Arrow and Bar Toggle import the canonical shared chevron rail factory", async () => {
   const js = await read("../word-toggles.js");
-  const canonical = await read("../chevron-buttons.js");
+  const canonical = await read("../studio-rail-elements.js");
   const css = await read("../studio-controls.css");
   assert.ok(js.includes("window.StudioChevronButtons.createRail"));
   assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
