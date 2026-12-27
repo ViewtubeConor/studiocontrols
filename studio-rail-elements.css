@@ -91,3 +91,8 @@
   flex:0 0 var(--sc-split-rail-track);
 }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
+
+.sc-dropdown[data-open="true"] .sc-rail-element--disclosure .sc-chevron,
+.sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron {
+  rotate:180deg;
+}
