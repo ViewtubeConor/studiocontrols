@@ -112,7 +112,7 @@
     let upperButton;
     const focus = focusContract(root);
     const makeChevronRail = (position,directions) => window.StudioChevronButtons.createRail({
-      side:position,directions,disabled,railLabel:"Number adjustment controls",
+      side:position,directions,disabled,railClass:"sc-number-rail sc-word-rail sc-split-rail",railLabel:"Number adjustment controls",
       onStep:(delta,event)=>{
         if(didRepeat && event.detail>0){didRepeat=false;return;}
         didRepeat=false;stepValue(delta);
