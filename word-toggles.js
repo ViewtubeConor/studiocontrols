@@ -3,8 +3,10 @@
   const DEFAULT_OPTIONS = ["WORDS", "CHARACTERS", "SENTENCES", "PARAGRAPHS"];
   const focusHoldMs = 1500;
   const metrics = {
+    titanic:{bar:32,gap:6,pad:24}, macro:{bar:26.4,gap:5,pad:20},
     supreme:{bar:20.73,gap:4,pad:16}, standard:{bar:15.2,gap:3,pad:12},
-    compact:{bar:9.6,gap:2,pad:8}, mini:{bar:7,gap:1.5,pad:6}, micro:{bar:4,gap:1,pad:4}
+    medium:{bar:12,gap:2.5,pad:10}, compact:{bar:9.6,gap:2,pad:8},
+    mini:{bar:7,gap:1.5,pad:6}, micro:{bar:4,gap:1,pad:4}
   };
   const glyph = (direction) => {
     const paths = {left:"m15 18-6-6 6-6",right:"m9 18 6-6-6-6",up:"m18 15-6-6-6 6",down:"m6 9 6 6 6-6"};
