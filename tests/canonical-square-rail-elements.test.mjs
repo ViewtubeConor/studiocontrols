@@ -73,8 +73,22 @@ test("slider rail sizing has one canonical geometry rule without stale height-ba
 
 test("word double-side controls and numeric double-side counters share the same side-rail geometry", async () => {
   const css = await read("studio-controls.css");
-  assert.match(css, /\.sc-word-control\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
-  assert.match(css, /\.sc-number-control\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
+  assert.match(css, /:is\(\.sc-word-control,\.sc-number-control\)\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
   assert.match(css, /\.sc-labeled-double-side-toggle\s*>\s*\.sc-double-side/);
   assert.match(css, /\.sc-double-number-counter\s*>\s*\.sc-double-side/);
+});
+
+test("disabled directional rails use the shared 50/50 foreground without opacity dimming", async () => {
+  const css = await read("studio-controls.css");
+  const elements = await read("studio-rail-elements.css");
+  assert.match(elements, /\.sc-chevron-button-rail button:disabled\s*\{\s*opacity:1;\s*color:var\(--sc-rail-disabled-foreground\)/);
+  assert.doesNotMatch(css, /\.sc-number-control \.sc-(?:value-arrow|side-action):disabled\s*\{[^}]*opacity:\.35/s);
+  assert.doesNotMatch(css, /\.sc-(?:value-arrow|side-action):disabled\s*\{\s*opacity:\.35/);
+});
+
+test("double-side word and number compositions use one shared child sizing contract", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /\.sc-double-side-toggle\s*>\s*\.sc-double-side\s*>\s*:is\(\.sc-word-control,\.sc-number-control\)/);
+  assert.doesNotMatch(css, /\.sc-double-side > \.sc-word-control\s*\{[^}]*flex:\s*1 1 auto/s);
+  assert.doesNotMatch(css, /\.sc-double-number-counter \.sc-number-control\s*\{[^}]*flex:\s*1 1 auto/s);
 });
