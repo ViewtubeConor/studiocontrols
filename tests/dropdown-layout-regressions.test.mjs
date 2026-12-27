@@ -7,15 +7,16 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("publisher panel is trigger-width and stacks calendar above the two time columns", async () => {
   const css = await read("../publish-bar.css");
   const js = await read("../publish-bar.js");
+  const dropdownLayer = await read("../dropdown-layer.js");
   const sides = css.match(/\.pb-sides\s*\{([^}]*)\}/s)?.[1] ?? "";
   const time = css.match(/\.pb-time\s*\{([^}]*)\}/s)?.[1] ?? "";
   assert.match(css, /\.pb \.sc-menu\.pb-panel\s*\{[^}]*width:100%/s);
-  assert.match(js, /panel\.dataset\.scLayerWidth = "trigger"/);
+  assert.match(dropdownLayer, /if \(!menu\.dataset\.scLayerWidth\) menu\.dataset\.scLayerWidth = "trigger"/);
   assert.doesNotMatch(js, /panel\.style\.width = "max-content"/);
   assert.match(sides, /grid-template-columns:minmax\(0,1fr\)/);
   assert.match(time, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(time, /border-top:var\(--sc-stroke\)/);
-  assert.doesNotMatch(time, /border-left:/);
+  assert.match(time, /border-left:0/);
 });
 
 test("publisher time option columns remain constrained to the trigger-width panel", async () => {

@@ -9,7 +9,7 @@ test("Publisher Bar is mounted exactly once in Dropdowns and does not open its p
   const publisher = await read("../publish-bar.js");
 
   const groupBlock = (id) => {
-    const start = groups.indexOf(\`id: "\${id}"\`);
+    const start = groups.indexOf('id: "' + id + '"');
     const nextGroup = groups.indexOf("\n    },", start);
     const end = nextGroup >= 0 ? nextGroup : groups.indexOf("\n  ];", start);
     return start < 0 || end < 0 ? "" : groups.slice(start, end);

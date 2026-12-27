@@ -89,7 +89,7 @@
 
     menu.setAttribute("popover", "manual");
     menu.dataset.scNativeTopLayer = "true";
-    menu.dataset.scLayerWidth = menu.classList.contains("pb-panel") ? "content" : "trigger";
+    if (!menu.dataset.scLayerWidth) menu.dataset.scLayerWidth = "trigger";
     menu.style.position = "fixed";
     menu.style.inset = "auto";
     menu.style.margin = "4px 0 0";

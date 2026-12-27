@@ -23,7 +23,7 @@ test("Publisher preserves its compact three-day row and two-column time controls
   assert.match(js, /dataset\.sizeTierScope\s*=\s*"composition"/);
   assert.match(js, /\[\["TODAY", today\], \["TOMORROW", addDays\(today, 1\)\], \["NEXT DAY", addDays\(today, 2\)\]\]/);
   assert.match(css, /grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(css, /grid-template-columns:\s*repeat\(2,max-content\)/);
+  assert.match(css, /grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(js, /data-go>SCHEDULE NOW<\/button>/);
   assert.doesNotMatch(js, /dateText\(s\.date\).*pb-foot/);
 });
