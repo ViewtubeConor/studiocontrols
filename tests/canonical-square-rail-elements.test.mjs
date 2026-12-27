@@ -53,3 +53,28 @@ test("disclosure and reset elements inherit global icon color and disabled-state
   assert.match(css, /\.sc-rail-element:disabled[^}]*color:\s*var\(--sc-rail-disabled-foreground\)/s);
   assert.match(css, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb,\s*#fff 50%,\s*var\(--sc-secondary\) 50%\)/);
 });
+
+test("standalone canonical rail buttons use the square face token, never the full control height", async () => {
+  const css = await read("studio-rail-elements.css");
+  const buttonRule = css.match(/\.sc-rail-element--icon-button,[\s\S]*?\n\}/)?.[0] || "";
+  assert.match(buttonRule, /flex:\s*0 0 var\(--sc-rail-size\)/);
+  assert.match(buttonRule, /width:\s*var\(--sc-rail-size\)/);
+  assert.match(buttonRule, /height:\s*var\(--sc-rail-size\)/);
+  assert.doesNotMatch(buttonRule, /var\(--sc-height\)/);
+});
+
+test("slider rail sizing has one canonical geometry rule without stale height-based columns", async () => {
+  const base = await read("studio-controls.css");
+  const slider = await read("slider-geometry.css");
+  assert.doesNotMatch(base, /\.sc-slider-control\[data-layout="(?:left|right)"\]\s*\{\s*grid-template-columns:\s*var\(--sc-height\)/);
+  assert.match(slider, /\.sc-slider-control\[data-layout="left"\][\s\S]*?grid-template-columns:\s*var\(--sc-split-rail-track\)/);
+  assert.match(slider, /\.sc-slider-control\[data-layout="right"\][\s\S]*?grid-template-columns:\s*var\(--sc-split-rail-track\)/);
+});
+
+test("word double-side controls and numeric double-side counters share the same side-rail geometry", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /\.sc-word-control\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-number-control\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-labeled-double-side-toggle\s*>\s*\.sc-double-side/);
+  assert.match(css, /\.sc-double-number-counter\s*>\s*\.sc-double-side/);
+});
