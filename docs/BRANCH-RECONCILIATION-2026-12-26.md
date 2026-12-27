@@ -296,3 +296,58 @@ The current main taxonomy is not limited to seven groups. Its `library-groups.js
 - Preserve main's current responsive and nested composition infrastructure while extending it to eight tiers.
 - Preserve mixed child tiers and explicit local exceptions; composition size is not synonymous with uniform descendant size.
 - Audit every tier-dependent CSS family, test, selector, picker, composition and responsive breakpoint before declaring the eight-tier work complete.
+
+
+## Remaining branch inventory sweep — 2026-12-26
+
+The second branch-list page was also compared against current `main`. It contains numerous older focused fixes and several integration/recovery snapshots. The important dispositions are:
+
+### Slider and text-field historical branches
+
+The following slider branches are fully behind main or have only a few commits ahead on histories hundreds to more than a thousand commits behind: `fix/slider-family-split-layout-color-reset-2026-12-22`, `fix/slider-global-handle-value-styling-2026-12-21`, `fix/slider-handle-fill-values-and-legend-badge-2026-12-21`, `fix/slider-rebuild-libraryx2-2026-12-21`, both `fix/slider-rectangle-global-number-states*` branches, `fix/slider-regression-test-followup-2026-12-21`, `fix/slider-source-fidelity-chevron-rails-2026-12-21`, and `fix/slider-track-95-percent-width`. Their isolated deltas are not safe to apply over the current slider implementation.
+
+The current mainline slider contract uses `left-reset` for the four-column composition: reset action, up/down rail, track and numeric readout. Its current reset action is unfilled, uses the canonical refresh icon and has the current animated reset-to-original behavior. Older candidate branches use different `double-reset` naming and in one branch introduce a filled circular reset button; do not import that treatment. A stale integration branch also has a `double-reset` test that does not match its own current CSS/source, while main's current test explicitly validates the `left-reset` implementation.
+
+Text-input and textarea focus/geometry branches were also compared. The ones fully behind main are already superseded. The remaining tiny deltas (`fix/text-input-focus-outer-perimeter`, `fix/text-input-focus-ring-outside-border`, `fix/text-input-split-rails-visible`, `fix/square-inner-split-rails-geometry`) modify old global CSS snapshots and their tests; no hunk is approved without a reproduction against current main.
+
+### Thumbnail / notes / tags branches
+
+Most thumbnail layout branches are fully behind main, including natural info badges, full-width notes, notes-row X-check follow-up, current notes/tag state, segment divider alignment, spectrum-tag grid parity, and action-row spacing. A few branches remain divergent with limited changes to `app.js`, `module-controls.css`, `spectrum-tag-dropdowns.js`, or thumbnail tests:
+- `fix/thumbnail-module-notes-row-xcheck`
+- `fix/thumbnail-notes-and-spectrum-tag-states`
+- `fix/thumbnail-tags-menu-info-notes-2026-12-22`
+- `fix/thumbnail-two-line-actions-right-inset-2026-12-22`
+
+These need targeted hunk-by-hunk review against the current `StudioThumbnailSegmentedModule` and current tag/dropdown contracts; no bulk port.
+
+### Word-toggle branches
+
+The source-faithful word-toggle branches (`fix/word-toggle-source-faithful-layout`, `fix/word-toggle-source-fidelity`) are 13–15 commits ahead but roughly 466 behind main. The other shared-rail/reverse-geometry branches are far more divergent. Current main's word-toggle JS and CSS have newer global token and tier ownership. Treat the old branches as historical design evidence only; no direct replacement.
+
+### Integration and recovery snapshots
+
+- `integrate/dropdown-legend-composition-mainline-2026-12-25`: 29 ahead / 46 behind; broad overlap across app, tokens, RectSwitch, dropdown/legend, thumbnail and square-icon tests. This is a candidate source for targeted review, not a merge candidate.
+- `integrate/full-library-tier-toolbox-publisher-vault-main-2026-12-24`: 14 ahead / 149 behind; only four changed paths, all CSS/tests. Do not replace main's current tier or thumbnail implementation.
+- `integrate/mainline-complete-tier-toolbox-2026-12-24`: 27 ahead / 234 behind; broad older snapshot including Toolbox/Vault, docs, tokens and controls. Main already contains newer Toolbox and reference assets; no wholesale import.
+- `integrate/post-pr270-component-corrections-mainline-2026-12-25`: 18 ahead / 40 behind; candidate for targeted review of app, module, RectSwitch, video catalog and component tests.
+- `integrate/pr199-seven-group-design-into-organized-mainline`: 16 ahead / 392 behind; older seven-group/dropdown-top-layer snapshot, superseded by main's nine-group taxonomy and shared dropdown helper.
+- `integrate/slider-input-reset-mainline-2026-12-25`: 28 ahead / 124 behind; includes a stale slider-reset test variant and broad older CSS/tests. Main's current `left-reset` source/test contract is more internally consistent.
+- `integration/studio-controls-complete-consolidation-2026-12-24`: 19 ahead / 391 behind; older seven-group consolidation and upload-frame prototype. Do not merge wholesale.
+- `recovery/full-library-reconciliation-2026-12-24`: 6 ahead / 242 behind; older library-group and square-icon tests, no demonstrated missing production implementation.
+- `reconcile/seven-group-library-mainline-2026-12-23`: 40 ahead / 392 behind; older seven-group composition snapshot, superseded by main.
+- `reconcile/studio-text-area-current-main`: 2 ahead / 913 behind; old textarea CSS/test snapshot, no direct port.
+- `refactor/studio-controls-stability-phase-1-2026-12-21`: 2 ahead / 1,217 behind; test-only cleanup claims require current-main review.
+- `reconcile/pr-3-palette-controls-on-current-main`: 7 ahead / 1,528 behind; old palette/app/CSS snapshot, superseded by current main's randomization/focus controls.
+- `reconcile/pr-263-tier-geometry-mainline-2026-12-24`, `integrate/slider-input-reset-typography-mainline-2026-12-25`, `remove-retired-closable-badges-family`, and the three named revert branches are fully behind main.
+
+### Branches fully behind main
+
+The following compared branches have zero commits ahead of main and contribute no unique commits to port: the square-icon effects/main branch, field-label restoration/style-toggle branches, older Publish Bar branches, seven-group broader taxonomy branch, older slider input/geometry branches, older tag dropdown/tag editor branches, textarea focus fixes, multiple thumbnail refinements, the word-toggle mainline source-fidelity branch, retired badge removal, and the named PR revert branches. Their designs or code may already be represented in main, but the branch refs themselves do not contain commits missing from main.
+
+### Remaining targeted review queue
+
+1. Inspect `integrate/post-pr270-component-corrections-mainline-2026-12-25` for any genuinely unique production corrections not already superseded.
+2. Inspect `integrate/dropdown-legend-composition-mainline-2026-12-25` for specific current-main gaps, especially keyboard/focus/legend dropdown integration.
+3. Compare the four divergent thumbnail/tag branches against main at the individual hunk level.
+4. Continue remaining focused slider/text-input/word-toggle branches only where the current-main source contract has a reproducible gap.
+5. For any visual-only claim, require browser screenshots/computed styles; source-level tests alone do not certify visual parity.
