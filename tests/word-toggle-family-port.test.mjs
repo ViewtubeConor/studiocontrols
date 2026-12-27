@@ -16,18 +16,17 @@ test("library renders one horizontal and one vertical word-toggle specimen only"
   assert.doesNotMatch(script, /skins\.forEach/);
 });
 
-test("both specimens follow the five-tier global size selector", async () => {
+test("both specimens inherit all eight tiers through shared global tokens", async () => {
   const script = await read("../word-toggle-controls.js");
   const css = await read("../word-toggle-controls.css");
-  for (const tier of ["supreme","standard","compact","mini","micro"]) {
-    assert.ok(script.includes(tier), "missing size tier " + tier);
-    assert.ok(css.includes('data-size="'+tier+'"'), "missing CSS tier " + tier);
-  }
+  const app = await read("../app.js");
+  assert.match(app, /SIZE_TIERS.*titanic.*macro.*supreme.*standard.*medium.*compact.*mini.*micro/);
+  assert.match(css, /--wt-height:var\(--sc-height\)/);
+  assert.match(css, /--vwt-font:var\(--sc-font-size\)/);
   assert.match(script, /#size-tier/);
   assert.match(script, /syncWordToggleTier/);
   assert.match(script, /currentSize=el\.dataset\.size\|\|size/);
 });
-
 test("horizontal handle uses measured word geometry and the original alternating timing", async () => {
   const script = await read("../word-toggle-controls.js");
   const css = await read("../word-toggle-controls.css");

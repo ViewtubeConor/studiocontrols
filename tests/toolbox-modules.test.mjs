@@ -25,15 +25,15 @@ test("the main Toolbox and nested SubToolboxes declare responsive structural bas
   assert.doesNotMatch(script, /data-fixed-size/);
 });
 
-test("the global picker remains five-tier while Macro and Titanic are composition baselines", async () => {
+test("the global picker exposes all eight tiers and every tier is a composition baseline", async () => {
   const app = await read("../app.js");
   const html = await read("../index.html");
-  assert.match(app, /SIZE_TIERS\s*=\s*Object\.freeze\(\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]\)/);
-  assert.match(app, /macro:\s*\{\s*height:\s*76\s*\}/);
-  assert.match(app, /titanic:\s*\{\s*height:\s*92\s*\}/);
-  assert.doesNotMatch(html, /<option value="(?:macro|titanic)">/);
+  assert.match(app, /SIZE_TIERS\s*=\s*Object\.freeze\(\["titanic",\s*"macro",\s*"supreme",\s*"standard",\s*"medium",\s*"compact",\s*"mini",\s*"micro"\]\)/);
+  assert.match(app, /const COMPOSITION_BASE_METRICS = SIZE_METRICS/);
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(html.includes('<option value="' + tier + '"'), "missing global picker tier " + tier);
+  }
 });
-
 test("global tier offsets cascade down through level one, two and three", async () => {
   const app = await read("../app.js");
   const script = await read("../toolbox-modules.js");

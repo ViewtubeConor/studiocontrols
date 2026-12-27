@@ -28,8 +28,8 @@
 .ac-family .ac-cap{margin-top:calc(var(--ac-space)*1.5);font-size:11px}
 .ac-family .ac-note{margin-top:calc(var(--ac-space)*1.25);font-size:11px;color:var(--ac-soft)}
 .ac-family .ac-states{display:flex;flex-wrap:wrap;gap:var(--ac-space);margin-bottom:calc(var(--ac-space)*2.5)}
-.ac-family .ac-state{height:var(--sc-compact-height,28px);padding:0 10px;border:var(--sc-compact-stroke,2px) solid var(--ac-border);border-radius:var(--sc-compact-radius,4px);background:var(--sc-primary);font-size:12px;cursor:pointer;-webkit-text-stroke:.3px currentColor}
+.ac-family .ac-state{height:var(--sc-height);padding:0 10px;border:var(--sc-stroke) solid var(--ac-border);border-radius:var(--sc-radius);background:var(--sc-primary);font-size:max(8px,calc(var(--sc-font-size)*.5));cursor:pointer;-webkit-text-stroke:calc(var(--sc-text-stroke)*.5) currentColor}
 .ac-family .ac-state[aria-checked="true"]{background:var(--sc-secondary)}
-.ac-family .ac-state:focus-visible{outline:calc(var(--sc-compact-stroke,2px)*var(--sc-focus-ratio,.65)) solid var(--ac-border);outline-offset:2px}
+.ac-family .ac-state:focus-visible{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--ac-border);outline-offset:2px}
 
 @media (prefers-reduced-motion: reduce){.ac-family *{transition:none!important}}

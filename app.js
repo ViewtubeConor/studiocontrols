@@ -356,7 +356,7 @@ const StudioUploadFrame = (id) => [
   '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
   '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video muted loop playsinline preload="metadata"></video></div>',
-  '<div class="sc-upload-badge"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
+  '<div class="sc-upload-badge" data-size="compact" data-fixed-size="compact"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
 ].join("");
 
 const VIDEO_CATALOG_SAMPLE = [
@@ -418,16 +418,10 @@ function applyTextFormat(format) {
     node.replaceChildren(title, detail);
   });
 }
-const SIZE_TIERS = Object.freeze(["supreme", "standard", "compact", "mini", "micro"]);
-const SIZE_METRICS = Object.freeze({ supreme:{height:60}, standard:{height:44}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
-// Macro and Titanic are structural composition baselines only. They are not
-// selectable global tiers and therefore do not appear in SIZE_TIERS or the picker.
-const COMPOSITION_BASE_METRICS = Object.freeze({
-  ...SIZE_METRICS,
-  macro:{height:76},
-  titanic:{height:92}
-});
-const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(COMPOSITION_BASE_METRICS, tier);
+const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
+const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+// One canonical eight-tier metric map drives both selectable tiers and composition bases.
+const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(SIZE_METRICS, tier);
 function resolveCompositionBase(scope) {
   const existing = scope.dataset.sizeTierBase;
   if (SIZE_TIERS.includes(existing)) return existing;
@@ -456,6 +450,14 @@ function responsiveCompositionBase(scope) {
   scope.dataset.sizeTierBase = resolveCompositionBase(scope);
   return scope.dataset.sizeTierBase;
 }
+function resolveElementTier(ownerTier, offsetValue = 0) {
+  const ownerIndex = SIZE_TIERS.indexOf(ownerTier);
+  const baseIndex = ownerIndex >= 0 ? ownerIndex : SIZE_TIERS.indexOf("standard");
+  const parsedOffset = Number.parseInt(String(offsetValue || "0"), 10);
+  const offset = Number.isFinite(parsedOffset) ? parsedOffset : 0;
+  const resolvedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, baseIndex + offset));
+  return SIZE_TIERS[resolvedIndex];
+}
 function applyTier(tier) {
   const selected = SIZE_TIERS.includes(tier) ? tier : "standard";
   const selectedIndex = SIZE_TIERS.indexOf(selected);
@@ -474,12 +476,13 @@ function applyTier(tier) {
     const scopedTier = SIZE_TIERS[scopedIndex];
     scope.dataset.activeSizeTierBase = base;
     scope.dataset.size = scopedTier;
-    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / COMPOSITION_BASE_METRICS[base].height).toFixed(6));
+    scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / SIZE_METRICS[base].height).toFixed(6));
   });
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
     const owner = node.closest("[data-size-tier-scope]");
-    node.dataset.size = node.dataset.fixedSize || owner?.dataset.size || selected;
+    const inheritedTier = owner?.dataset.size || selected;
+    node.dataset.size = node.dataset.fixedSize || (node.dataset.sizeTierOffset !== undefined ? resolveElementTier(inheritedTier, node.dataset.sizeTierOffset) : inheritedTier);
   });
 }
 function randomizePalette() {
