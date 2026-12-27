@@ -29,7 +29,8 @@
       icon: "shapes",
       // Reusable labels, helper text, tooltips and indicators belong here.
       specimens: [
-        '[data-primitive="StudioFieldLabel"]'
+        '[data-primitive="StudioFieldLabel"]',
+        '[data-primitive="StudioChevronButtons"]'
       ]
     },
     {
