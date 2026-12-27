@@ -11,7 +11,7 @@
   function createRail({
     side="start", directions=["up","down"], onStep=()=>{}, disabled=false,
     buttonClass, labels={}, onButton, railClass="sc-word-rail sc-split-rail",
-    railLabel="Chevron controls", size
+    railLabel="Chevron controls", size, sliderRail=false
   }={}) {
     const orientation = directions.length > 1 && directions.every(direction => direction==="left" || direction==="right")
       ? "horizontal" : "vertical";
@@ -20,6 +20,7 @@
     rail.dataset.rail=side;
     rail.dataset.orientation=orientation;
     if(size) rail.dataset.size=size;
+    if(sliderRail) rail.dataset.sliderRail=side;
     rail.setAttribute("role","group");
     rail.setAttribute("aria-label",railLabel);
     directions.forEach(direction=>{
