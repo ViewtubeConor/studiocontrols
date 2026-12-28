@@ -15,9 +15,9 @@ test("square icon button exposes four independent visual skins", async () => {
 test("square icon button glyphs inherit global ninety-percent tier sizing and stroke", async () => {
   const css = await read("../studio-controls.css");
   assert.ok(css.includes(".sc-square-icon-button .sc-icon {"));
-  assert.ok(css.includes("width:min(var(--sc-font-size),90%);"));
-  assert.ok(css.includes("height:min(var(--sc-font-size),90%);"));
-  assert.ok(css.includes(".sc-square-icon-stage .sc-icon { width:min(var(--sc-font-size),90%); height:min(var(--sc-font-size),90%); }"));
+  assert.ok(css.includes("width:min(var(--sc-icon-size, var(--sc-font-size)),90%);"));
+  assert.ok(css.includes("height:min(var(--sc-icon-size, var(--sc-font-size)),90%);"));
+  assert.ok(css.includes(".sc-square-icon-stage .sc-icon { width:min(var(--sc-icon-size, var(--sc-font-size)),90%); height:min(var(--sc-icon-size, var(--sc-font-size)),90%); }"));
   assert.ok(css.includes("stroke-width:var(--sc-icon-stroke);"));
 });
 
