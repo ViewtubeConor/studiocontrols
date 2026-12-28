@@ -75,3 +75,17 @@ test("new toast alerts inherit the live five-tier host size", () => {
   assert.match(runtime, /sizeVariant: tierOf\(host\.dataset\.size \|\| size\)/);
   assert.match(runtime, /durationMs = 5000/);
 });
+
+test("overlay runtime retains dismissal, focus, tone and toast lifecycle contracts", () => {
+  const runtime = read("overlays-feedback.js");
+  for (const behavior of [
+    'event.key === "Escape"',
+    'event.key !== "Tab"',
+    'aria-modal',
+    'document.addEventListener("pointerdown"',
+    'const TONES = ["info", "success", "warning", "danger"]',
+    'durationMs = 5000',
+    'slice(-Math.max(1, max))',
+    'timers.forEach(clearTimeout)'
+  ]) assert.ok(runtime.includes(behavior), `missing behavior contract: ${behavior}`);
+});
