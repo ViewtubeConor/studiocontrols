@@ -2,7 +2,7 @@
    L24 EDGE TAPE is black. The shared wrapper owns the perimeter; child fields retain
    their source typography and multiline behavior while surrendering duplicate borders. */
 .sc-side-label-stage { display:flex; flex-direction:column; gap:8px; width:100%; min-width:0; }
-.sc-side-label-caption { color:var(--sc-text); font:var(--sc-weight) 11px/1 var(--sc-font); letter-spacing:var(--sc-tracking); text-transform:uppercase; }
+.sc-side-label-caption { color:#000; font:var(--sc-weight) 11px/1 var(--sc-font); letter-spacing:var(--sc-tracking); text-transform:uppercase; }
 .sc-side-label-surface {
   display:flex;
   align-items:stretch;
