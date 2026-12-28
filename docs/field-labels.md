@@ -9,7 +9,7 @@ The Field Label subgroup follows the Component Grid's settings-picker pattern:
 - **Component:** Text Input, Button, Text Area, or Text Box.
 - **Label placement:** Fixed, Floating, or Side, constrained to the placements supported by the selected component.
 - **Position / configuration:** Fixed labels expose the six top/bottom and start/center/end positions. Floating input labels expose no split, split left, split right, and double split. Text areas retain their no-split fixed/floating variants. Side labels expose the colored L7 SPINE and black L24 EDGE TAPE treatments.
-- **Control split:** Fixed text inputs and buttons retain the existing no-split and double-split specimens.
+- **Control split:** Fixed text inputs and buttons expose no split, split left, split right, and double split configurations.
 - **Label treatment:** Fixed labels retain both the standard chip and inset-stroke chip treatments.
 - **Live preview:** Exactly one specimen is rendered from the selected settings using the existing library factories.
 
