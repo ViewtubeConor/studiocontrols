@@ -210,27 +210,38 @@ If a focus-mode selector offers outline-only, glow-only or combined treatments, 
 
 ## 9. Source map
 
-| Concern | Source |
+The active `index.html` is the source of truth for loaded assets. This is a practical navigation map, not an exhaustive dependency graph.
+
+| Concern | Verified active source |
 |---|---|
-| Global tokens and eight tiers | tokens.css |
-| Shared controls and shell | studio-controls.css |
-| Global library structure and stylesheet/script order | index.html |
-| Shared rails, chevrons and reset elements | studio-rail-elements.js / studio-rail-elements.css |
-| Text box/container fields | text-box-controls.js / text-box-controls.css |
-| Field labels | field-labels.js / field-labels.css |
-| Side labels | side-labels.js / side-labels.css |
-| Modules | module-controls.js / module-controls.css |
-| Module body typography | module-body-typography.css |
-| Sliders | slider-geometry.js / slider-geometry.css / studio-slider-input.js / studio-slider-input.css |
-| Binary controls | binary-controls.js and its owning styles |
-| Word/bar toggles | word-toggle-controls.js / word-toggle-controls.css |
-| Dropdowns | family-specific dropdown JS/CSS files and shared rail elements |
-| Publisher Bar | publish-bar.js / publish-bar.css |
-| Badges and closeable badges | badges.js / badges.css / closeable-badges.js / closeable-badges.css |
-| Overlays and feedback | overlays-feedback.js / overlays-feedback.css |
-| Interactive Checklist | interactive-checklist.js / interactive-checklist.css |
-| Reusable Elements | studio-reusable-elements.js / studio-reusable-elements.css |
-| Regression tests | tests/*.test.mjs |
+| Global tokens and eight tiers | `tokens.css` |
+| Shared controls and base geometry | `studio-controls.css` |
+| Library entry and load order | `index.html` |
+| Shared rails and chevrons | `studio-rail-elements.js` / `studio-rail-elements.css`; `chevron-buttons.js` |
+| Direct primitive rendering | `app.js`, `studio-button.js`, `studio-button-specimen.js` |
+| Text-box field styling | `text-box-controls.css`; trace the actual markup owner |
+| Modules and body typography | `module-controls.css`, `module-body-typography.css`, `toolbox-modules.js` / `toolbox-modules.css` |
+| Spectrum tags | `spectrum-tags.js` / `spectrum-tags.css` |
+| Dropdown families | `spectrum-tag-dropdowns.js` / `spectrum-tag-dropdowns.css`, `playlist-dropdown.js` / `playlist-dropdown.css` |
+| Dropdown top layer | `dropdown-layer.js` |
+| Badges | `badges.js` / `badges.css`, `closeable-badges.js` / `closeable-badges.css` |
+| Field labels | `field-labels.js` / `field-labels.css`; side-label treatment in `side-labels.css` |
+| Upload frame | `upload-frame.css`; trace the actual markup/interaction owner |
+| Video catalog | `video-catalog.js` / `video-catalog-dropdown.css` |
+| Sliders and slider-input | `slider-controls.js`, `slider-input-controls.js`, `slider-geometry.css`, `studio-slider-input.css` |
+| Binary controls | `binary-controls.js` |
+| RectSwitch | `rect-switch.js` / `rect-switch.css` |
+| AI components | `ai-components.js` / `ai-components.css` |
+| Component grid and library groups | `component-grid.js` / `studio-component-grid.css`, `library-groups.js` / `library-groups.css` |
+| Publisher Bar | `publish-bar.js` / `publish-bar.css` |
+| Word/bar toggles | `word-toggles.js`, `word-toggle-controls.js` / `word-toggle-controls.css` |
+| Interactive Checklist | `interactive-checklist.js` / `interactive-checklist.css`; sizing in `interactive-checklist-sizing.js` |
+| Vault asset composition | `vault-asset-composition.js` / `vault-asset-composition.css` |
+| Overlays and feedback | `overlays-feedback.js` / `overlays-feedback.css` |
+| Reusable Elements gallery | `studio-reusable-elements.js` / `studio-reusable-elements.css` |
+| Regression tests | `tests/*.test.mjs` |
+
+A CSS file is not necessarily the markup or interaction owner. Follow actual imports, script loading and consumers before editing.
 
 ## 10. Drift and review rules
 
