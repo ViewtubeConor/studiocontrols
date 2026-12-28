@@ -141,7 +141,7 @@ The target is then resolved to the nearest existing canonical tier for the relev
 
 Example: Standard (44px) to Supreme (60px) gives a scale factor of approximately 1.364.
 
-- A Compact-origin 28px child targets about 38.18px and resolves to Medium (36px).
+- The checklist's Medium-origin 36px subtitle targets about 49.09px and resolves to Standard (44px).
 - A Supreme-origin 60px child targets about 81.82px and resolves to Macro (76px).
 
 This is intentional: children do not all become the active composition tier.
@@ -257,7 +257,7 @@ Every composition opted into this system needs machine-readable metadata. The fo
       policy: "follow-base"
     },
     subtitle: {
-      originalTier: "Compact",
+      originalTier: "Medium",
       policy: "preserve-ratio"
     },
     checkbox: {
@@ -350,7 +350,7 @@ The Interactive Checklist is the first full case study. Its reference tier is St
 | Add-task input | Standard | Follow-base | Input component |
 | Add-task button | Standard | Follow-base | Button component |
 | Task title input | Standard | Follow-base | Input component |
-| Subtitle input | Compact | Preserve-ratio | Input component |
+| Subtitle input | Medium | Preserve-ratio | Input component |
 | X checkbox | Supreme | Preserve-ratio | Checkbox component |
 | Spectrum tag | Mini / 20px | Fixed exception | Tag component |
 | Row gaps and padding | Standard reference | Composition scaling | Composition |
@@ -367,7 +367,7 @@ Scale factor: 60 / 44 ≈ 1.364.
 | Main module | Standard | Follow-base | Supreme |
 | Add-task input/button | Standard | Follow-base | Supreme |
 | Task title input | Standard | Follow-base | Supreme |
-| Subtitle input | Compact | 38.18px | Medium |
+| Subtitle input | Medium | 49.09px | Standard |
 | X checkbox | Supreme | 81.82px | Macro |
 | Spectrum tag | Mini | Fixed | Mini |
 
@@ -380,11 +380,28 @@ Scale factor: 28 / 44 ≈ 0.636.
 | Main module | Standard | Follow-base | Compact |
 | Add-task input/button | Standard | Follow-base | Compact |
 | Task title input | Standard | Follow-base | Compact |
-| Subtitle input | Compact | 17.82px | Mini |
+| Subtitle input | Medium | 22.91px | Mini |
 | X checkbox | Supreme | 38.18px | Medium |
 | Spectrum tag | Mini | Fixed | Mini |
 
-### 13.3 Layout and behavior
+### 13.3 Complete eight-tier child resolution
+
+The reference blueprint remains Standard. The subtitle starts at Medium (36px), and the checkbox starts at Supreme (60px). The following mappings are the expected canonical assignments across the full global ladder:
+
+| Active composition tier | Subtitle (Medium origin) | Checkbox (Supreme origin) |
+|---|---|---|
+| Titanic | Macro | Titanic (upper clamp) |
+| Macro | Supreme | Titanic (upper clamp) |
+| Supreme | Standard | Macro |
+| Standard | Medium | Supreme |
+| Medium | Compact | Standard |
+| Compact | Mini | Medium |
+| Mini | Mini | Compact |
+| Micro | Micro (lower clamp) | Mini |
+
+All values resolve to canonical tiers. The resolver uses the immutable original child tiers on every transition; it never chains from the previous resolved result.
+
+### 13.4 Layout and behavior
 
 The row is composition-owned; the checkbox is child-owned. The checkbox column must accommodate the resolved checkbox, while row padding and gaps follow composition metrics. Do not compress canonical checkbox geometry to compensate for incorrectly scaled row layout.
 
