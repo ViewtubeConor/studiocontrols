@@ -19,9 +19,12 @@
     }
     return field;
   };
-  const specimen = (kind, fieldKind, content) => {
+  const specimen = (kind, fieldKind, content, caption) => {
     const stage = document.createElement("div");
     stage.className = "sc-stage sc-side-label-stage";
+    const heading = document.createElement("div");
+    heading.className = "sc-side-label-caption";
+    heading.textContent = caption;
     const wrapper = document.createElement("div");
     wrapper.className = "sc-side-label-surface";
     wrapper.dataset.sideLabel = kind;
@@ -34,7 +37,7 @@
     word.textContent = content;
     tag.append(word);
     wrapper.append(tag, field);
-    stage.append(wrapper);
+    stage.append(heading, wrapper);
     return stage;
   };
   const mountElement = ({ primitive, title, subtitle, kind, content }) => {
@@ -49,9 +52,9 @@
     const specimens = document.createElement("div");
     specimens.className = "sc-family-container";
     specimens.append(
-      specimen(kind, "container", content),
-      specimen(kind, "text-box", content),
-      specimen(kind, "text-area", content)
+      specimen(kind, "container", content, "CONTAINER"),
+      specimen(kind, "text-box", content, "TEXT BOX · READ ONLY"),
+      specimen(kind, "text-area", content, "TEXT AREA · EDITABLE")
     );
     section.append(specimens);
     root.append(section);
