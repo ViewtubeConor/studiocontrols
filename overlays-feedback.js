@@ -3,7 +3,15 @@
 
   const OVERLAY_TIERS = ["supreme", "standard", "compact", "mini", "micro"];
   const TONES = ["info", "success", "warning", "danger"];
-  const toneGlyph = { info: "i", success: "✓", warning: "!", danger: "×" };
+  const toneIcon = (tone) => {
+    const paths = {
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+      success: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+      warning: '<path d="M10.3 3.9 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/>',
+      danger: '<path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86Z"/><path d="m9 9 6 6m0-6-6 6"/>',
+    };
+    return '<svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[tone] + '</svg>';
+  };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
   const tierOf = (value) => OVERLAY_TIERS.includes(value) ? value : "standard";
   const attr = (name, value) => value == null ? "" : ` ${name}="${esc(value)}"`;
@@ -72,7 +80,7 @@
     root.dataset.scOverlaySize = tierOf(size);
     root.dataset.size = tierOf(size);
     root.setAttribute("role", role || (safeTone === "warning" || safeTone === "danger" ? "alert" : "status"));
-    const rail = make("span", "sc-overlay-alert__rail", esc(toneGlyph[safeTone]));
+    const rail = make("span", "sc-overlay-alert__rail", toneIcon(safeTone));
     rail.setAttribute("aria-hidden", "true");
     const copy = make("span", "sc-overlay-alert__copy");
     copy.append(make("span", "sc-overlay-alert__title", esc(title)));
@@ -190,7 +198,7 @@
 
   function mountToastStack(host, manager, { inline = false, size = "standard" } = {}) {
     host.classList.add("sc-overlay-toasts");
-    host.dataset.inline = String(Boolean(inline));
+    host.dataset.inline = String(Boolean(inline));\n    host.setAttribute("aria-live", "polite");
     host.dataset.scOverlaySize = tierOf(size);
     host.dataset.size = tierOf(size);
     return manager.subscribe((items) => {
