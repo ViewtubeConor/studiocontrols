@@ -89,3 +89,34 @@ test("overlay runtime retains dismissal, focus, tone and toast lifecycle contrac
     'timers.forEach(clearTimeout)'
   ]) assert.ok(runtime.includes(behavior), `missing behavior contract: ${behavior}`);
 });
+
+
+test("alerts and toast cards inherit canonical split-rail geometry and icon sizing", () => {
+  const css = read("overlays-feedback.css");
+  const runtime = read("overlays-feedback.js");
+  assert.match(css, /\.sc-overlay-alert[^{]*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-overlay-alert__rail[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-overlay-alert__rail[^}]*width:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-overlay-alert__rail[^}]*font-size:\s*var\(--sc-icon-size\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*var\(--sc-field-rest\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
+  assert.doesNotMatch(css, /color-mix\(in srgb, white 80%, var\(--sco-tone\)/);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-size:/s);
+  assert.match(css, /\.sc-overlay-alert__copy\.sc-face\[data-text-format="two-line"\]/);
+  assert.match(css, /\.sc-overlay-alert__copy\.sc-face\[data-text-format="title-subtitle"\]/);
+  assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
+  assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
+  assert.match(runtime, /data-text-format/);
+  assert.match(runtime, /sc-text-title/);
+  assert.match(runtime, /sc-text-subtitle/);
+  assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
+});
+
+test("alert and toast text uses shared one-line, two-line and title-subtitle formats", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
+  assert.match(runtime, /textFormat\s*=\s*"title-subtitle"/);
+  assert.match(runtime, /textFormat:\s*item\.textFormat/);
+  assert.match(runtime, /data-text-format/);
+  assert.doesNotMatch(runtime, /sc-overlay-alert__title["'][^,]*font|sc-overlay-alert__message["'][^,]*font/);
+});
