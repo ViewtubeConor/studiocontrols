@@ -21,8 +21,7 @@
       specimens: [
         '[data-primitive="StudioTextInput"]',
         '[data-primitive="StudioTextArea"]',
-        '[data-primitive="StudioTextBox"]',
-        '[data-primitive="StudioSideLabelFields"]'
+        '[data-primitive="StudioTextBox"]'
       ]
     },
     {
