@@ -1,4 +1,4 @@
-/* StudioRectSwitch — shared split-shell geometry with left, reverse-right and centered variants. */
+/* StudioRectSwitch — shared split-shell geometry with left, reverse-right, centered and pill-side variants. */
 .sc-rect-switch {
   --sc-rect-switch-track: calc(var(--sc-rail-size) * 2 + var(--sc-stroke));
   --sc-rect-switch-inset: var(--sc-stroke);
@@ -25,6 +25,7 @@
   background: #fff;
   transition: background-color 180ms ease;
 }
+/* Perfect circle handle */
 .sc-rect-switch__knob {
   position: absolute;
   top: 50%;
@@ -32,7 +33,7 @@
   display: block;
   width: var(--sc-rect-switch-knob);
   height: var(--sc-rect-switch-knob);
-  border-radius: calc(var(--sc-radius) * .34);
+  border-radius: 50%;
   background: #000;
   transform: translateY(-50%);
   transition: left 180ms ease;
@@ -63,16 +64,19 @@
 }
 
 /* Reverse split-right: label first, switch rail on the right with its divider facing inward. */
-:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] {
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"],
+:root .sc-split-shell.sc-rect-switch[data-layout="pill-side-right"] {
   grid-template-columns: minmax(0, 1fr) var(--sc-rect-switch-track);
 }
-:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-rect-switch__track {
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-rect-switch__track,
+:root .sc-split-shell.sc-rect-switch[data-layout="pill-side-right"] > .sc-rect-switch__track {
   grid-column: 2;
   grid-row: 1;
   border-right: 0;
   border-left: var(--sc-stroke) solid var(--sc-border);
 }
-:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-split-label {
+:root .sc-split-shell.sc-rect-switch[data-layout="split-right"] > .sc-split-label,
+:root .sc-split-shell.sc-rect-switch[data-layout="pill-side-right"] > .sc-split-label {
   grid-column: 1;
   justify-content: flex-end;
   padding-inline: 10px;
@@ -146,6 +150,31 @@
 .sc-fl--rect-switch-center[data-label-kind="floating"]:focus-within > .sc-fl-tag {
   left: 50%;
   translate: -50% -50%;
+}
+
+/* ------------------------------------------------------------------
+   PILL-SIDE VARIANT
+   One connected component. Single vertical divider.
+   Full corner radius / pill shape only on the outer side of the switch.
+   Handle is a perfect circle (already set above).
+   ------------------------------------------------------------------ */
+
+/* Pill-side left (switch on left, rounded left end) */
+:root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side {
+  border-radius: calc(var(--sc-height) / 2) var(--sc-radius) var(--sc-radius) calc(var(--sc-height) / 2);
+  overflow: hidden;
+}
+:root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side > .sc-rect-switch__track {
+  border-radius: calc(var(--sc-height) / 2) 0 0 calc(var(--sc-height) / 2);
+}
+
+/* Pill-side right (switch on right, rounded right end) */
+:root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side-right {
+  border-radius: var(--sc-radius) calc(var(--sc-height) / 2) calc(var(--sc-height) / 2) var(--sc-radius);
+  overflow: hidden;
+}
+:root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side-right > .sc-rect-switch__track {
+  border-radius: 0 calc(var(--sc-height) / 2) calc(var(--sc-height) / 2) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
