@@ -42,7 +42,7 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+See the three repository design-system documents above before material design-system or authoring work. For implementation workflow, follow docs/studio-controls-authoring-guide.md. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
 
 ## Composition engineering
 
@@ -73,9 +73,17 @@ Use judgment about which steps are relevant. Repair and audit tasks may skip cre
 
 For behavior changes, use test-driven development: demonstrate the failing behavior, make the minimum correction, then refactor. Documentation-only changes do not need behavior tests unless repository conventions require them.
 
-## Design DNA and creative exploration
+## Design-system foundation and creative intelligence
 
-Use current repository tokens and confirmed implementations as the local design substrate. The README names five global tiers: Supreme, Standard, Compact, Mini, and Micro. However, current tokens.css also contains Medium, Macro, and Titanic declarations, and index.html exposes them. Treat that mismatch as unresolved evidence—not permission to silently redefine the global tier contract. See references/global-defaults.md.
+The repository's three design-system documents are the shared normative reference layer:
+
+- `docs/studio-controls-design-system-foundation.md` — system identity, taxonomy, architecture, source ownership and high-level contracts.
+- `docs/studio-controls-global-defaults-and-exception-index.md` — operational register of global defaults, eight tier dimensions, geometry, field behavior and named family exceptions.
+- `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
+
+Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
+
+The foundation establishes the taxonomy: Elements are reusable design/interaction features; primitives are complete semantic controls; components implement stable contracts; families group related components; modules and Compositions coordinate children. The inventory has one primary placement per specimen, with secondary cross-classification pointing to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
 
 Migrate, do not discard, the earlier creative system:
 - DNA card and building-block reuse scan.
@@ -87,9 +95,9 @@ Migrate, do not discard, the earlier creative system:
 - Standalone HTML specimen development and evaluation.
 - Explicit handoff from exploration to implementation.
 
-The move library is a vocabulary of transformations, not mandatory recipes. Use a move only when it helps the brief. Current canonical tokens and system locks outrank legacy move descriptions.
+The move library is a vocabulary of transformations, not mandatory recipes. Use a move only when it helps the brief. Current canonical tokens, component contracts, and system locks outrank legacy move descriptions.
 
-See references/system-dna-and-creative-moves.md, references/creative-moves-catalog.md, and references/variance-protocol.md.
+See references/global-defaults.md, references/building-blocks.md, references/system-dna-and-creative-moves.md, references/creative-moves-catalog.md, and references/variance-protocol.md.
 
 ## Standalone HTML laboratory
 
@@ -119,7 +127,7 @@ Inspect the actual default branch and current tip for each task. Follow the user
 
 ## Reference selection
 
-Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents; references/task-routing-and-playbooks.md provides end-to-end task routes; references/pr-reconciliation.md governs stale/overlapping PR preservation. Use templates/pr-reconciliation-record.md to record decisions. Validate the skill against references/skill-validation-benchmarks.md when improving the system. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. If canonical sources conflict, stop and report the conflict.
+Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents; references/task-routing-and-playbooks.md provides end-to-end task routes; references/pr-reconciliation.md governs stale/overlapping PR preservation. Use templates/pr-reconciliation-record.md to record decisions. Validate the skill against references/skill-validation-benchmarks.md when improving the system. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. The foundation, authoring guide and defaults index are the system-level design references; specialist references own focused methods and evidence. If canonical sources conflict, stop and report the conflict.
 
 ## Completion standard
 
