@@ -55,7 +55,7 @@
         '<ul class="sc-checklist-list" role="list"></ul>',
         '<div class="sc-checklist-add">',
           '<div class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-input-split="right" data-size="standard" data-fixed-size="standard">',
-            '<span class="sc-split-field sc-input-face"><input class="sc-input" data-size="standard" data-fixed-size="standard" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task"></span>',
+            '<input class="sc-input" data-size="standard" data-fixed-size="standard" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task">',
           '</div>',
           '<input class="sc-input sc-checklist-subtitle-input" data-size="compact" data-fixed-size="compact" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
         '</div>',
