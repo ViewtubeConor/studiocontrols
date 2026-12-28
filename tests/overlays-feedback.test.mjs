@@ -104,8 +104,9 @@ test("alerts and toast cards inherit canonical split-shell geometry, rails and f
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*var\(--sc-field-rest\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*transparent/s);
+  assert.match(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
+  assert.match(css, /\.sc-overlay-alert__text[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert\s*\{[^}]*grid-template-columns/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
@@ -125,7 +126,7 @@ test("alert and toast text uses shared one-line, two-line and title-subtitle for
   assert.match(runtime, /dataset\.textFormat/);
   assert.match(runtime, /sc-text-title/);
   assert.match(runtime, /sc-text-subtitle/);
-  assert.match(css, /\.sc-overlay-alert__text\s*\{[^}]*background:\s*transparent/s);
+  assert.match(css, /\.sc-overlay-alert__text\s*\{[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
 });
