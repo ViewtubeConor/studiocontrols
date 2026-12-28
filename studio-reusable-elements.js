@@ -154,6 +154,7 @@
     const label = toggle.querySelector(".sc-labeled-double-side-toggle__label");
     hideSiblings(toggle, label);
     toggle.style.gridTemplateColumns = "minmax(0,1fr)";
+    label.style.gridColumn = "1";
     elementRow(
       "word-toggle-label-cell",
       "Word Toggle Label Cell",
@@ -170,6 +171,7 @@
     const face = counter.querySelector(".sc-number-face");
     hideSiblings(counter, face);
     counter.style.gridTemplateColumns = "minmax(0,1fr)";
+    face.style.gridColumn = "1";
     elementRow(
       "counter-value-cell",
       "Counter Value Cell",
