@@ -128,7 +128,7 @@
       const node = parse(StudioTextArea("sc-fl-textarea-" + (++serial))).querySelector(".sc-textarea");
       stage = fieldHost({ kind: state.placement, placement: state.variant, split: "none", control: "textarea", node, text: "LABEL" });
     } else {
-      const split = splitFor();
+      const split = state.placement === "fixed" ? state.split : splitFor();
       stage = fieldHost({ kind: state.placement, placement: state.variant, split, control: "input", node: parse(inputField("sc-fl-input-" + (++serial), "simple", split)), text: "LABEL" });
     }
     preview.replaceChildren(stage);
@@ -143,10 +143,13 @@
     const component = pickerMarkup("component", "COMPONENT", COMPONENT_OPTIONS, state.component);
     const placement = pickerMarkup("placement", "LABEL PLACEMENT", placementOptions, state.placement);
     const variant = pickerMarkup("variant", state.placement === "fixed" ? "POSITION" : state.placement === "floating" ? "SPLIT CONFIGURATION" : "SIDE LABEL STYLE", variants, state.variant);
+    const split = state.placement === "fixed" && ["input", "button"].includes(state.component)
+      ? pickerMarkup("split", "CONTROL SPLIT", FIXED_SPLITS, state.split)
+      : "";
     const style = state.placement === "fixed"
       ? pickerMarkup("style", "LABEL TREATMENT", [{ value: "current", label: "STANDARD CHIP" }, { value: "floating", label: "INSET-STROKE CHIP" }], state.style)
       : "";
-    section.querySelector("[data-fl-settings]").innerHTML = component + placement + variant + style;
+    section.querySelector("[data-fl-settings]").innerHTML = component + placement + variant + split + style;
     section.dataset.flStyle = state.style;
     section.querySelectorAll("[data-fl-picker='variant'], [data-fl-picker='style']").forEach((picker) => {
       picker.hidden = picker.dataset.flPicker === "variant" && variants.length < 2;
@@ -175,6 +178,8 @@
       state.variant = optionsForVariant()[0].value;
     } else if (key === "variant") {
       state.variant = value;
+    } else if (key === "split") {
+      state.split = value;
     } else if (key === "style") {
       state.style = value;
     }
