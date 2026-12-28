@@ -40,6 +40,7 @@
     const root = make("span", "sc-overlay-popover");
     root.dataset.align = align === "end" ? "end" : "start";
     root.dataset.scOverlaySize = tierOf(size);
+    root.dataset.size = tierOf(size);
     const triggerNode = trigger instanceof Element ? trigger : button("OPEN POPOVER", "sc-overlay-trigger");
     const panel = make("div", "sc-overlay-popover__panel");
     panel.hidden = !defaultOpen;
@@ -68,6 +69,7 @@
     const root = make("div", "sc-overlay-alert");
     root.dataset.tone = safeTone;
     root.dataset.scOverlaySize = tierOf(size);
+    root.dataset.size = tierOf(size);
     root.setAttribute("role", role || (safeTone === "warning" || safeTone === "danger" ? "alert" : "status"));
     const rail = make("span", "sc-overlay-alert__rail", esc(toneGlyph[safeTone]));
     rail.setAttribute("aria-hidden", "true");
