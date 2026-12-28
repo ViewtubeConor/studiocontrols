@@ -61,3 +61,17 @@ test("global settings bar exposes the Overlays & Feedback inventory group", () =
   const app = read("app.js");
   assert.match(app, /\["overlays-feedback", "OVERLAYS & FEEDBACK"\]/);
 });
+
+test("modal and drawer share pointer scrim dismissal and focus containment", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /portal\.addEventListener\("pointerdown"/);
+  assert.match(runtime, /event\.key !== "Tab"/);
+  assert.match(runtime, /aria-modal/);
+  assert.match(runtime, /tone === "danger" \? "alertdialog"/);
+});
+
+test("new toast alerts inherit the live five-tier host size", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /sizeVariant: tierOf\(host\.dataset\.size \|\| size\)/);
+  assert.match(runtime, /durationMs = 5000/);
+});
