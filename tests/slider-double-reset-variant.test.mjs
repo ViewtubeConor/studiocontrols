@@ -14,7 +14,7 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
   assert.ok(input.includes('layout: "left-reset"'));
   assert.match(app, /layout === "left-reset"/);
   assert.match(app, /root\.append\(resetRail, makeRail\("start"\), track, readout\)/);
-  assert.ok(css.includes('grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track)'));
+  assert.ok(sliderGeometry.includes('grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track)'));
 });
 
 test("double-split reset reuses the exact Library X2 RefreshCw icon and animated reset-to-original behavior", () => {
@@ -28,28 +28,24 @@ test("double-split reset reuses the exact Library X2 RefreshCw icon and animated
   assert.ok(railElements.includes('"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
   assert.ok(app.includes('Math.acos(1 - 2 * progress)'));
   assert.ok(app.includes('setValue(resetValue, true, true)'));
-  assert.ok(css.includes('.vt-studio-side-counter__reset-icon {'));
   assert.ok(railCss.includes('width:min(var(--sc-icon-size,var(--sc-font-size)),90%);'));
   assert.ok(railCss.includes('height:min(var(--sc-icon-size,var(--sc-font-size)),90%);'));
   assert.ok(railCss.includes('stroke-width:var(--sc-icon-stroke);'));
-  assert.ok(css.includes('animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);'));
-  assert.ok(css.includes('@keyframes sc-slider-reset-spin'));
-  assert.ok(css.includes('from { transform:rotate(0deg); }'));
-  assert.ok(css.includes('to { transform:rotate(360deg); }'));
+  assert.ok(railCss.includes('animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);'));
+  assert.ok(railCss.includes('@keyframes sc-slider-reset-spin'));
+  assert.ok(railCss.includes('from { transform:rotate(0deg); }'));
+  assert.ok(railCss.includes('to { transform:rotate(360deg); }'));
   assert.ok(css.includes('prefers-reduced-motion'));
 });
 
 test("reset cell has no secondary fill or circular button background", () => {
   const railStart = css.indexOf('.sc-slider-control[data-layout="left-reset"] > .sc-slider-reset-rail');
-  const railEnd = css.indexOf('.sc-slider-control[data-layout="left-reset"] .vt-studio-side-counter__reset', railStart);
-  const railCss = css.slice(railStart, railEnd);
-  assert.match(railCss, /background:\s*transparent/);
-  assert.doesNotMatch(railCss, /background:\s*var\(--sc-secondary\)/);
-  const buttonStart = css.indexOf('.sc-slider-control[data-layout="left-reset"] .vt-studio-side-counter__reset');
-  const buttonEnd = css.indexOf('.vt-studio-side-counter__reset:focus-visible', buttonStart);
-  const buttonCss = css.slice(buttonStart, buttonEnd);
-  assert.match(buttonCss, /background:\s*transparent/);
-  assert.doesNotMatch(buttonCss, /border-radius:\s*50%/);
+  const railEnd = css.indexOf('.sc-slider-control[data-layout="left-reset"] > .sc-word-rail', railStart);
+  const sliderRailCss = css.slice(railStart, railEnd);
+  assert.match(sliderRailCss, /background:\s*transparent/);
+  assert.doesNotMatch(sliderRailCss, /background:\s*var\(--sc-secondary\)/);
+  assert.match(railCss, /\.sc-rail-element--reset\s*\{\s*background:transparent;\s*\}/);
+  assert.doesNotMatch(railCss.match(/\.sc-rail-element--reset\s*\{[^}]*\}/)?.[0] || "", /border-radius:\s*50%/);
 });
 
 test("reset layout retains shared counter behavior and keeps all other slider layouts intact", () => {
@@ -59,6 +55,6 @@ test("reset layout retains shared counter behavior and keeps all other slider la
   assert.ok(app.includes('resetButton.disabled = disabled || current === resetValue'));
   assert.ok(app.includes('resetButton.addEventListener("click"'));
   assert.ok(app.includes('setValue(resetValue, true, true)'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
+  assert.ok(sliderGeometry.includes('.sc-slider-control[data-layout="left"]'));
+  assert.ok(sliderGeometry.includes('.sc-slider-control[data-layout="right"]'));
 });
