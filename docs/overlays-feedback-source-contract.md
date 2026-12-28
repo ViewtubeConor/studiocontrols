@@ -29,7 +29,7 @@ Public browser API: `window.StudioOverlays`.
 
 All overlay geometry and typography consume the target's existing `--sc-*` variables. Active primary/secondary colors flow through `--sc-primary` and `--sc-secondary`; no `--vt-studio-control-*` variables or duplicate tier values are introduced by the production overlay stylesheet.
 
-The overlay allowlist is exactly:
+Every public component accepts `sizeVariant` (default `standard`); the standalone compatibility alias `size` is also accepted. Unsupported values normalize to Standard. The overlay allowlist is exactly:
 
 | Tier | Canonical height |
 |---|---:|
@@ -39,7 +39,7 @@ The overlay allowlist is exactly:
 | Mini | 20px |
 | Micro | 12px |
 
-The host library retains its existing eight global selector options for unrelated families. An overlay instance carries its own supported `data-size` and falls back to Standard for unsupported values. This keeps the source's five-size component contract without globally removing Titanic, Macro or Medium from other controls.
+The host library retains its existing eight global selector options for unrelated families. An overlay instance carries its own supported `data-size` and falls back to Standard for unsupported values. Its scoped tier follows the global tier when mounted in the library; toast items read the current host tier when pushed so later notifications do not retain a stale size. This keeps the source's five-size component contract without globally removing Titanic, Macro or Medium from other controls.
 
 ## Behavior and accessibility
 
