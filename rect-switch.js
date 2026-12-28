@@ -16,8 +16,18 @@
     root.className = "sc-control sc-split-shell sc-split-control sc-rect-switch";
     root.dataset.geometry = "shared-split";
     root.dataset.vtStudioControl = "true";
-    root.dataset.vtStudioSplit = layout === "center" ? "none" : layout === "split-right" ? "right" : "left";
-    root.dataset.split = layout === "center" ? "none" : layout === "split-right" ? "right" : "left";
+    root.dataset.vtStudioSplit =
+      layout === "center" || layout === "fixed-center" || layout === "floating-center"
+        ? "none"
+        : layout === "split-right" || layout === "pill-side-right"
+          ? "right"
+          : "left";
+    root.dataset.split =
+      layout === "center" || layout === "fixed-center" || layout === "floating-center"
+        ? "none"
+        : layout === "split-right" || layout === "pill-side-right"
+          ? "right"
+          : "left";
     root.dataset.layout = layout;
     root.dataset.vtLibraryComponent = "StudioRectSwitch";
     if (id) root.dataset.controlId = id;
@@ -25,9 +35,20 @@
     root.setAttribute("aria-label", label);
     root.disabled = Boolean(disabled);
 
+    // Pill-side variants get an extra class for outer radius treatment
+    if (layout === "pill-side" || layout === "pill-side-right") {
+      root.classList.add("sc-rect-switch--pill-side");
+      if (layout === "pill-side-right") root.classList.add("sc-rect-switch--pill-side-right");
+    }
+
     const track = document.createElement("span");
     track.className = "sc-rail sc-split-rail sc-rect-switch__track";
-    track.dataset.rail = layout === "center" ? "center" : layout === "split-right" ? "end" : "start";
+    track.dataset.rail =
+      layout === "center" || layout === "fixed-center" || layout === "floating-center"
+        ? "center"
+        : layout === "split-right" || layout === "pill-side-right"
+          ? "end"
+          : "start";
     track.setAttribute("aria-hidden", "true");
     const knob = document.createElement("i");
     knob.className = "sc-rect-switch__knob";
@@ -48,9 +69,10 @@
       end.textContent = endText;
       end.setAttribute("aria-hidden", "true");
       root.append(start, track, end);
-    } else if (layout === "split-right") {
+    } else if (layout === "split-right" || layout === "pill-side-right") {
       root.append(face, track);
     } else {
+      // split-left and pill-side (default switch on left)
       root.append(track, face);
     }
 
@@ -85,14 +107,17 @@
     { label: "CENTER SWITCH", checked: true, layout: "center", startText: "AUTOMATIC", endText: "MANUAL" },
     { label: "FIXED CENTER", checked: false, layout: "center", labelKind: "fixed", placement: "top-center" },
     { label: "FLOATING CENTER", checked: true, layout: "center", labelKind: "floating" },
+    // New pill-side variants — connected shell, single divider, pill radius only on switch side, circular knob
+    { label: "TAGS", checked: true, layout: "pill-side" },
+    { label: "NOTES", checked: false, layout: "pill-side-right" },
   ];
 
   const section = document.createElement("section");
   section.className = "sc-section sc-rect-switch-family";
   section.dataset.primitiveFamily = "rect-switch";
   section.innerHTML =
-    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>STUDIORECTSWITCH · FIVE LAYOUTS</p></div>' +
-    '<div class="sc-family-versions">TAGS · NOTES (REVERSE SPLIT RIGHT) · CENTER SWITCH · FIXED CENTER · FLOATING CENTER</div>' +
+    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>STUDIORECTSWITCH · FIVE LAYOUTS + PILL-SIDE</p></div>' +
+    '<div class="sc-family-versions">TAGS · NOTES (REVERSE SPLIT RIGHT) · CENTER SWITCH · FIXED CENTER · FLOATING CENTER · PILL-SIDE · PILL-SIDE RIGHT</div>' +
     '<div class="sc-rect-switch-examples" data-rect-switch-examples></div>';
 
   const examples = section.querySelector("[data-rect-switch-examples]");
