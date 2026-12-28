@@ -3,7 +3,8 @@
 **Repository:** `ViewtubeConor/studiocontrols`  
 **Document role:** Single normative authority for global defaults, size tiers, geometry, appearance, interaction states, family defaults and scoped exceptions.  
 **Status:** Normative design-system contract; implementation claims must be verified against the target branch.  
-**Last reviewed:** 2026-12-28
+**Last reviewed:** 2026-12-28  
+**Evidence baseline:** current `main` source inspected for this revision; implementation details are labeled as verified, policy, or drift.
 
 ## Purpose and scope
 
@@ -34,9 +35,9 @@ Resolve every design decision in this order, from broadest to narrowest:
 5. **Global interaction and state defaults** — behavior and visual treatment for interaction states.
 6. **Component-family defaults** — shared behavior for a meaningful family of related components.
 7. **Component-family exceptions** — explicit deviations applying to a named family or supported variant.
-8. **Individual component exceptions** — the narrowest property-scoped deviation for one named component or specimen.
+8. **Individual and composition-scoped exceptions** — the narrowest property-scoped deviation for one named component, child or composition.
 
-Composition-owned rules are applied at the level of the composition's own properties. They do not silently supersede child-owned component rules. A composition can own arrangement, spacing, grid, responsive layout and an explicitly opted-in sizing policy; a child continues to own its internal control geometry, typography, semantics and interaction unless a documented interface explicitly delegates a property.
+Composition-owned rules are applied at the level of the composition's own properties. They do not silently supersede child-owned component rules. Composition exceptions are not a parallel authority tier: they are scoped exceptions governed by the same property-level record contract as family and individual exceptions. A composition can own arrangement, spacing, grid, responsive layout and an explicitly opted-in sizing policy; a child continues to own its internal control geometry, typography, semantics and interaction unless a documented interface explicitly delegates a property.
 
 ### 1.2 Inheritance rule
 
@@ -175,6 +176,36 @@ The global size setting selects one of the eight named tiers. The selected tier 
 
 A local component setting may use a different tier only when its contract explicitly permits it. Composition scaling is not an implicit side effect of changing global size; it must follow the composition's declared sizing policy in Section 7 and its specialist reference.
 
+
+### 2.6 Derived tier dimensions and shared spacing
+
+The following relationships are defined by the current token source. They are included to explain the system, not to authorize component-local recalculation.
+
+| Property | Canonical rule |
+|---|---|
+| Control height | `--sc-height`, selected tier height |
+| Applied stroke | `--sc-stroke` = tier stroke × `--sc-stroke-scale` |
+| Square rail face | `--sc-rail-size` = height − 2 × applied stroke |
+| Split rail track | `--sc-split-rail-track` = rail face + one divider stroke |
+| Rail glyph | Height × 0.82; stacked glyph height × 0.41 |
+| Icon size | `--sc-icon-size` = tier text/icon size |
+| Composition spacing | `--sc-composition-space` = 4px × `--sc-composition-scale` |
+| Dropdown menu gap | Height × 0.181818 × composition scale |
+| Dropdown menu padding | Height × 0.090909 × composition scale |
+| Dropdown row gap | Height × 0.068182 × composition scale |
+| Split-input clearance | Height × 0.090909 × composition scale |
+| Textarea/text-box minimum height | Height × 2.090909 |
+| Textarea/text-box font size | clamp(7px, tier text size × 0.473684, 24.6px) |
+| Textarea text stroke | Tier text stroke × 0.5 |
+| Text-box block padding | Height × 0.227273 |
+| Text-box inline padding | Height × 0.272727 |
+
+The token source also defines a separate icon-stroke value and chevron-stroke value for each tier. Those values are shown in the table above where applicable; do not derive them from the border stroke. The global Stroke setting scales the border token through `--sc-stroke-scale`; it does not authorize rewriting the other tier metrics unless the canonical source explicitly connects them.
+
+**Fixed tier-independent properties:** font family, global weight 1000, uppercase control-label treatment, tracking 0, single-line line-height 1, multiline line-height 0.85, semantic color roles, interaction meaning and focus timing. Family-owned typography roles may explicitly differ.
+
+**Nested scopes:** `.sc-tier-scope` and `.sc-scope` receive the full tier token set. `[data-fixed-size]` resets composition scaling to 1 for the explicitly scoped subtree; it does not freeze unrelated parent layout.
+
 ---
 
 ## 3. Global geometry defaults
@@ -255,6 +286,29 @@ The square rail contract does not convert every control into a square. Checkboxe
 - Responsive layout must preserve control semantics, focus visibility, rail geometry and usable target sizes.
 - Avoid scroll-position twitch or layout jumps when menus open, close or change tier.
 
+
+### 3.8 Square faces, special shapes and nested tier scopes
+
+- A square icon-button face uses a 1:1 footprint. Its surrounding row/shell may still fill the available width.
+- Circle icon buttons and radios retain circular footprints.
+- Checkbox faces retain their own documented aspect ratio; square appearance alone does not make them icon rails.
+- Switch track/handle and slider track/thumb dimensions are family-owned, not inferred from rail dimensions.
+- Nested tier scopes inherit the complete tier token set. Do not copy individual token values into nested components.
+
+### 3.9 Family-owned field and module geometry
+
+- Textarea and read-only text-box minimum height, padding, font size and line-height follow the dedicated token relationships in Section 2.6.
+- Text boxes are read-only multiline display surfaces, not text inputs or textareas; their semantic and focus behavior must follow the actual renderer.
+- Module body copy, title and subtitle are distinct typography roles owned by the module-body typography source. Do not apply the heavy uppercase control-label treatment indiscriminately to body copy.
+- Slider readout/reset/chevron sections use the shared divider-inclusive rail track. The reset action itself occupies the square rail face inside that track.
+
+### 3.10 Viewport bounds and responsive fallback constraints
+
+- Menus must remain within the viewport; the fallback layer constrains width to viewport width minus 16px and height to viewport height minus 16px, with vertical scrolling when required.
+- Flexible center regions may shrink, but fixed square rails must retain their aspect ratio.
+- Text wrapping and truncation are family-owned; multiline surfaces use the source-defined overflow-wrap behavior.
+- Parts stack only when the component's minimum viable width at the selected tier cannot fit its container. Do not introduce arbitrary breakpoints without verifying the component's minimum geometry.
+
 ---
 
 ## 4. Global appearance defaults
@@ -310,6 +364,23 @@ The system supports a 12-color pair selection model. The exact palette values an
 - Text alignment is a family-level property; do not use global alignment to erase a field-family exception.
 - Wrapping, truncation, line count and title/subtitle arrangement are explicit formatter/family behaviors.
 - Text must not be clipped by tier changes or split-rail width changes without a documented overflow policy.
+
+
+### 4.6 Verified token relationships and family typography
+
+- Primary token: `--sc-primary: var(--pair-a, #36e0f6)`.
+- Secondary token: `--sc-secondary: var(--pair-b, #ff7f6b)`.
+- Structural border: `--sc-border: #000`.
+- Control face: primary by default; rail face: secondary by default.
+- Field rest fill: 50% white mixed with 50% primary.
+- Field focus fill: 70% white mixed with 30% primary.
+- Focus text and focus text-stroke color: black.
+- Focus outline offset: 0; focus fade: 500ms; focus hold: 1500ms.
+- Accent module header tone: named yellow `#ffda47`; it is a dedicated accent option, not a third pair role.
+- Shared title/subtitle formatting uses the canonical formatter hooks (including `data-text-base` and `data-text-subtitle`) where the consuming family supports it. The documented two-line subtitle scale/weight must be treated as formatter-specific, not as a new global font size.
+- Module body copy is a separate role: source-defined body copy uses normal sentence case and its own weight/line-height; module title and subtitle have separate rules in `module-body-typography.css`.
+
+These values are source-derived defaults. Palette fallbacks are fallback values only; active Pair A/Pair B settings always take precedence.
 
 ---
 
@@ -374,9 +445,39 @@ A family does not need to implement meaningless states. It must document which s
 - Avoid animation that delays essential interaction or causes repeated layout movement.
 - Family-specific animation may exist only where its owner defines it.
 
-### 5.7 Native semantics and keyboard behavior
+### 5.7 Native semantics and keyboard baseline
 
 Use native HTML semantics where possible. Every interactive component must have an accessible name, correct role/state, keyboard operation and visible focus. Do not use a visual-only state as a substitute for the semantic state.
+
+
+### 5.8 Number-control keyboard and value behavior
+
+Use native semantics and native keyboard behavior first. Where a family adds custom keyboard controls, its contract must define them explicitly.
+
+The current Number Controls contract includes:
+- Arrow keys adjust the value by one configured step.
+- Home/End move to the configured minimum/maximum.
+- Press-and-hold begins repeating after 350ms, then repeats at 100ms intervals.
+- Publisher Bar steppers use their own accelerated repeat interval (25ms) where that implementation is active.
+- Releasing, cancelling, leaving the active pointer target or losing pointer capture stops repetition.
+- Values clamp to configured bounds; step and precision are explicit control properties (precision range 0–8 in the current family contract).
+
+Do not apply these repeat timings to unrelated buttons or controls. Family-level keyboard contracts must include cancellation and lost-focus/pointer-capture cases.
+
+### 5.9 Shared dropdown layer behavior
+
+The canonical menu-layer owner is `StudioDropdownLayer` in `dropdown-layer.js`.
+
+Verified source behavior:
+- Popover-capable browsers use native `popover="manual"` so menus enter the browser top layer and escape ordinary ancestor clipping.
+- CSS anchor positioning is the preferred positioning path when supported.
+- Where Popover exists but CSS anchor positioning does not, a frame-coalesced fixed-position fallback measures the trigger and menu and updates on scroll/resize.
+- The fallback positions below the trigger with a 4px offset when space permits; otherwise it positions above. It maintains an 8px viewport margin, constrains menu width to viewport width minus 16px and applies a maximum height with vertical scrolling.
+- Trigger width is the default menu width. `data-sc-layer-width="content"` opts into content width, still constrained to the viewport.
+- Without Popover support, the layer preserves the menu family's ancestor-relative positioning and applies the legacy high z-index rather than incorrectly switching to viewport-fixed positioning.
+- The most recently opened native popover is above earlier popovers in the browser top layer.
+
+The menu layer owns attachment, positioning and open/close mechanics. Menu content, selection semantics, keyboard navigation and trigger behavior remain owned by the dropdown family.
 
 ---
 
@@ -418,6 +519,13 @@ Text Fields include single-line text inputs, multiline text areas, text boxes an
 - Side labels do not apply to single-row input or button components.
 - A text input must not inherit textarea sizing or multiline line-height simply because both are fields.
 - Persistent container boundary and focus-only outline are separate behaviors.
+
+
+**Additional source-grounded family contracts:**
+- Field rest and focus fills use the shared field tokens in Section 4.6.
+- Textarea/text-box typography and minimum dimensions use the dedicated tier relationships in Section 2.6.
+- A read-only text box is a multiline display surface (`div`), not an editable input. Its focusability is determined by its actual markup/renderer.
+- The current `.sc-text-box` CSS source declares a secondary outline on the base selector as well as its focus selectors. This is recorded as a source fact and drift item in Section 8; do not describe the existing implementation as focus-only until corrected and verified.
 
 ### 6.3 Elements
 
@@ -478,6 +586,9 @@ Number Controls include numeric counters, sliders and combined slider-plus-numbe
 - Numeric range, step, precision, reset and keyboard behavior are explicit control properties.
 - Family-specific numeric widths must come from the slider/number-control contract, not be inferred from global tier height.
 
+
+**Additional family contract:** Numeric values clamp to their declared minimum/maximum; step and precision are explicit properties. The current precision contract allows 0–8 decimal places. Combined slider/number-input controls coordinate a single value and must not fork their state. Slider rail sections use `--sc-split-rail-track`; the reset action uses the square face inside that track.
+
 ### 6.6 Switches & Toggles
 
 This family includes binary switches, checkboxes, radios and word/bar toggles where their interaction semantics are related.
@@ -529,6 +640,9 @@ Tags and Badges are separate related families with their own shapes and semantic
 - Split badges match the shared button split geometry; do not create a separate rail measurement system.
 - A fixed-size tag inside a composition must be registered as a property-scoped composition exception.
 
+
+**Additional family contract:** Square icon badges reuse the canonical square icon-button shell; split badges reuse the shared split shell/rails. Badge Switch keeps the label/face separate from the binary switch hit target: only the switch is interactive unless the owning variant explicitly declares otherwise. Closeable tags/badges use a distinct circular 1:1 close control.
+
 ### 6.9 Compositions
 
 A Composition coordinates multiple elements, primitives, components or modules into a complete layout or workflow.
@@ -551,6 +665,11 @@ A Composition coordinates multiple elements, primitives, components or modules i
 - Child-specific focus, disabled or selected behavior.
 
 A composition's reference tier is not inferred from its largest or most common child. Proportional scaling is opt-in and follows Section 7 plus the specialist composition references.
+
+**Supported policy vocabulary:** Follow base, Preserve ratios, Fixed source exception and Hybrid. These are named policy choices, not implied behaviors; a composition must declare which it uses and the properties it owns.
+
+When composition-owned dimensions scale, use the canonical composition-scale mechanism (currently `--sc-composition-scale` and its derived tokens). A `[data-fixed-size]` subtree resets that scale to 1. This does not override child geometry/typography ownership and does not replace the child's immutable original tier.
+
 
 ---
 
@@ -653,6 +772,29 @@ The following are global contract exceptions or constraints that must be preserv
 | Tags & Badges | Spectrum tag | Color identity and geometry | Pair-based ordinary control styling | Deterministic alphabetical spectrum palette and tag-specific geometry | Spectrum tag family only |
 | Compositions | Scaled composition | Child sizing | Child retains its own original tier | Explicit opt-in policy may resolve child tier from immutable origin | Only compositions with declared metadata |
 
+
+### 8.1.1 Detailed family exception register (F1–F15)
+
+The following IDs preserve the more specific exception taxonomy from the alternate PR version. They are subordinate to the inheritance rules above. **Verified** means the cited source was inspected; **drift** means source and intended behavior disagree; **policy** means the rule needs implementation/verification before being treated as an existing behavior.
+
+| ID | Family / variant | Property | Inherited default | Exception or constraint | Scope / evidence |
+|---|---|---|---|---|---|
+| F1 | Text Fields / editable content | Text alignment | General action content is centered | Editable values and multiline content are left-aligned | Text-field family contract |
+| F2 | Text Fields / textarea | Typography and dimensions | General tier text and control height | Tier-derived textarea font, half text-stroke, line-height 0.85 and tier-derived minimum height | Verified in `tokens.css` |
+| F3 | Text Fields / text box | Rest boundary | Shared shell boundary | Black perimeter plus primary inset boundary remain visible at rest | Verified in `text-box-controls.css` |
+| F4 | Text Fields / textarea | Focus outline | Shared focus outline | Focus-only treatment applies only to variants whose renderer/source explicitly implements it | Variant-level verification required |
+| F5 | Text Fields / `.sc-text-box` | Outline at rest | Focus-only outline expectation | **Drift:** `text-box-controls.css` sets `outline: var(--sc-focus) solid var(--sc-secondary)` on the base `.sc-text-box` selector and repeats it in focus selectors. The current text box therefore has a resting outline; do not claim focus-only behavior until implementation is reconciled. | Verified source drift; not changed by this document |
+| F6 | Field Labels / side label | Placement | Floating/fixed label choices | Side labels only on compatible multiline/text-box/container anatomies; excluded from single-row inputs and buttons | Family compatibility rule |
+| F7 | Side Labels / named treatments | Color treatment | Pair-based label styling | L7 SPINE uses secondary; L24 EDGE TAPE uses black with white text | Variant-level exception; verify against active label source before editing |
+| F8 | Tags & Badges / split badge | Geometry | Badge-specific shape | Reuse the shared split-button shell and rails | Shared geometry contract |
+| F9 | Tags / spectrum tag | Color and geometry | Pair colors and global tier | Deterministic alphabetical color identity and tag-specific geometry | Specialist spectrum-tag source owns exact palette/geometry |
+| F10 | Dropdowns / Publisher Bar | Catalog placement | One primary specimen placement | Primary under Dropdowns; secondary reference under Compositions; both point to the same source/specimen | Inventory exception |
+| F11 | Number Controls / sliders | Track and thumb | Shared shell geometry | Track/thumb are slider-family owned; slider rail sections use shared divider-inclusive rail track | Verified in `slider-geometry.css` |
+| F12 | Feedback / alerts and toasts | Color semantics | Pair fills | Named red/green/yellow two-tone status treatments remain semantic exceptions | Family/variant source verification required |
+| F13 | Switches & Toggles / RectSwitch and word toggles | Layout variants | No universal split enum | Their own named layout variants; do not expose unsupported split arrangements | Family-owned anatomy |
+| F14 | Closeable Tags & Badges | Close control | Square rail | Circular 1:1 close action | Variant-level exception |
+| F15 | Upload frame / video catalog | Inner layout | Shared outer perimeter and tier | Drop-target and catalog internals remain family/composition-owned | Family-specific layout; do not clone global shell |
+
 ### 8.2 Individual component exception records
 
 Individual exceptions must be recorded at the narrowest level. Examples of valid records include:
@@ -666,6 +808,20 @@ Individual exceptions must be recorded at the narrowest level. Examples of valid
 | Named field-label variant | Placement | Field-label family supported placements | Fixed floating or side placement | Field anatomy compatibility and placement property |
 
 These are examples of record shapes, not permission to add an exception without checking the actual component and source.
+
+
+### 8.2.1 Detailed individual exception register (I1–I8)
+
+| ID | Component | Property | Inherited rule | Individual exception | Evidence / scope |
+|---|---|---|---|---|---|
+| I1 | Interactive Checklist | Composition reference tier | Global selected tier | Standard (44px) reference tier | Checklist case study; verify against its canonical blueprint |
+| I2 | Interactive Checklist spectrum tag | Child tier | Child may follow composition scaling | Fixed Mini (20px) | Property-scoped fixed-size child |
+| I3 | Interactive Checklist X-checkbox | Original tier | Child follows composition tier | Immutable Supreme origin; preserve ratio and resolve independently (Macro at Supreme composition tier) | Composition sizing case study |
+| I4 | Interactive Checklist subtitle | Original tier | Child follows composition tier | Immutable Compact origin; preserve ratio and resolve independently (Medium at Supreme composition tier); Standard restores Compact exactly | Composition sizing case study |
+| I5 | Interactive Checklist completion bar and row layout | Layout dimensions | Child-owned layout | Composition owns bar/row arrangement metrics; child controls retain internal geometry | Composition-owned layout only |
+| I6 | Publisher Bar | Time/date allocation | Flexible equal distribution | Time area reserves the width of `12:58`; date uses remaining width and displays month/day | Publisher Bar-specific layout; verify current renderer |
+| I7 | Publisher Bar | Rail corner rounding | Shared shell radius | Only the outer calendar and AM/PM rails receive the named radius-minus-stroke treatment | Publisher Bar-specific geometry; verify current renderer |
+| I8 | Named icon buttons/badges | Footprint or label placement | Tier sizing and family alignment | Fixed square size or fixed label placement only for the named component and named property | Must be individually registered; never generalized |
 
 ### 8.3 Global settings and their ownership
 
@@ -704,9 +860,29 @@ Before adding or changing an exception, verify:
 
 ---
 
+
+## Evidence, policy and known drift ledger
+
+This document intentionally distinguishes what the source currently does from what the design system intends.
+
+| Topic | Evidence status | Current understanding | Required handling |
+|---|---|---|---|
+| Eight tier metrics, icon stroke, chevrons and scale ratios | **Verified** | Read from `tokens.css` on the reviewed branch | Keep this table synchronized with token changes |
+| Rail face and split track formulas | **Verified** | `--sc-rail-size` and `--sc-split-rail-track` derive from selected height/stroke | Consumers use the tokens, not local arithmetic |
+| Field rest/focus mixes | **Verified** | Shared tokens define 50/50 rest and 70/30 focus mixes | Family CSS consumes tokens |
+| Text-box resting outline | **Drift** | Base `.sc-text-box` currently declares a secondary outline at rest | Decide intended behavior, change canonical source and add regression coverage before documenting focus-only behavior |
+| Five-tier historical documentation | **Drift** | Some older Number Controls/readme history references five tiers while tokens define eight | Mark historical or update the specialist guide; do not change runtime tier ladder |
+| Menu top-layer fallback | **Verified** | Popover + CSS anchors preferred; fixed fallback when anchors unavailable; ancestor-relative fallback without Popover | Keep dropdown-layer.js canonical; do not duplicate positioning logic |
+| Focus Mode variants | **Policy / verify** | Shared focus tokens exist; every named user-facing mode must be traced to actual setting state and CSS behavior | Do not claim every mode is implemented from token presence alone |
+| Error/warning/success treatments | **Policy / family-specific** | Named treatments may use semantic two-tone palettes | Verify each owning feedback family |
+| Loading state | **Policy** | No single global loading appearance is established by the inspected sources | Family must declare it before use |
+| Reduced motion | **Accessibility requirement** | Nonessential motion must respect user preference | Verify in each animated family and regression suite |
+
+The evidence baseline for this revision is the repository's current `main` sources inspected on 2026-12-28, including `tokens.css`, `text-box-controls.css`, `slider-geometry.css`, `dropdown-layer.js` and `module-body-typography.css`. This is a source review, not a browser, visual, keyboard or accessibility audit. No claim of visual verification is made.
+
 ## Implementation and documentation rules
 
-- `tokens.css` is the executable authority for global token values and tier metrics.
+- `tokens.css` is the executable authority for global token values and tier metrics. The tables here are a readable contract snapshot, not a second token registry.
 - This document is the single normative written authority for global defaults and their inheritance.
 - Family guides define only family-owned behavior and link here for inherited rules.
 - Element guides define reusable element anatomy and link here for inherited rules.
@@ -720,6 +896,10 @@ Before adding or changing an exception, verify:
 
 - `tokens.css` — executable global token and tier source.
 - `studio-controls.css` — shared control geometry and base styling.
+- `text-box-controls.css` — read-only text-box geometry and current outline behavior (see drift F5).
+- `slider-geometry.css` — slider rail-track and reset-face relationship.
+- `dropdown-layer.js` — canonical menu attachment, top-layer and fallback positioning behavior.
+- `module-body-typography.css` — module body copy/title/subtitle typography roles.
 - `docs/skills/studio-controls-intelligence/references/composition-architecture.md` — composition reference router.
 - `docs/skills/studio-controls-intelligence/references/composition-design-and-scaling-system.md` — composition blueprint and scaling policies.
 - `docs/skills/studio-controls-intelligence/references/composition-ownership-and-layout.md` — composition/child ownership and layout.
