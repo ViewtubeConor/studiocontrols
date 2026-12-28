@@ -207,7 +207,7 @@
       items.forEach((item) => {
         const alert = createAlert({
           tone: item.tone || "info", title: item.title, message: item.message,
-          size, role: "status", onDismiss: () => manager.dismiss(item.id),
+          sizeVariant: tierOf(host.dataset.size || size), role: "status", onDismiss: () => manager.dismiss(item.id),
           action: item.actionLabel ? { label: item.actionLabel, onClick: () => { item.onAction?.(); manager.dismiss(item.id); } } : undefined,
         });
         host.append(alert);
