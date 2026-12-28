@@ -235,3 +235,21 @@
 .sc-rail-element--icon-button:active:not(:disabled) > svg {
   animation:sc-rail-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
 }
+
+/* Vault filmstrip star: same square-button shell and selected-state contract. */
+.sc-square-icon-button[data-icon-preset="vault-star"] [data-vt-square-icon-current] svg {
+  width:var(--sc-font-size);
+  height:var(--sc-font-size);
+  max-width:90%;
+  max-height:90%;
+  fill:none;
+  stroke:#000;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:fill 180ms ease,transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.sc-square-icon-button[data-icon-preset="vault-star"][data-selected="true"] [data-vt-square-icon-current] svg {
+  fill:#000;
+  transform:scale(1.06);
+}
