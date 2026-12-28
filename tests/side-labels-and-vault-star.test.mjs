@@ -50,7 +50,7 @@ test("Vault filmstrip star is available as a selected square icon button variant
   const app = await read("app.js");
   const css = await read("studio-rail-elements.css");
   assert.match(app, /icon:"star",label:"VAULT FILMSTRIP STAR"/);
-  assert.match(app, /m12 2\\.8 2\\.85 5\\.78 6\\.38\\.93/);
+  assert.ok(app.includes("m12 2.8 2.85 5.78 6.38.93"));
   assert.match(app, /effect:"toggle",preset:"vault-star"/);
   assert.match(css, /data-icon-preset="vault-star"/);
   assert.match(css, /fill:#000/);
