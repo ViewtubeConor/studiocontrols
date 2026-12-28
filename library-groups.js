@@ -111,13 +111,23 @@
       ]
     },
     {
-      id: "tags-badges",
-      title: "Tags and badges",
+      id: "tags",
+      title: "Tags",
       icon: "info",
       specimens: [
         '[data-primitive="StudioSpectrumTag"]',
         '[data-primitive="StudioCloseableBadge"]',
         '[data-primitive="StudioTagEditor"]'
+      ]
+    },
+    {
+      id: "badges",
+      title: "Badges",
+      icon: "badge-check",
+      specimens: [
+        '[data-primitive-family="square-icon-badges"]',
+        '[data-primitive-family="studio-split-badges"]',
+        '[data-primitive-family="badge-switch-composition"]'
       ]
     },
     {
