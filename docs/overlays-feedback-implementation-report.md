@@ -55,3 +55,15 @@ Browser visual review at desktop and mobile widths remains required, especially 
 3. Verify primary/secondary palette switching, field-rest/inset-stroke treatment, and one-line/two-line/title-subtitle typography.
 4. Check toast stacking, dismiss/action behavior and mobile overflow.
 5. Keep the follow-up PR draft until visual verification is complete.
+
+## Alerts & Toasts follow-up — 2026-12-28
+
+The follow-up in PR #331 restores the source tone palette while preserving canonical geometry:
+- Info cyan `#36e0f6`, success green `#3fee56`, warning yellow `#ffda47`, danger red `#fa618a`.
+- Full tone on the left icon rail; centre copy uses the source's lighter 80% white / 20% tone blend.
+- Right dismiss rail inherits the global secondary pair fill and canonical end-rail track.
+- Split shell remains the sole owner of control height, rail width, icon size/centering, border and radius. No overlay-specific rail or SVG geometry.
+- Alerts expose `data-text-base` and `data-text-subtitle` to the existing global text-format updater. One-line contains title only; two-line and title-subtitle contain both title and message. Newly pushed toasts read the current global format selector.
+- Alert centre face is transparent over the lighter tone copy; it no longer uses the editable field fill/inset treatment.
+
+The regression tests assert all four source tone colors, lighter copy blend, shared split-shell geometry, global icon sizing, end-rail inheritance, and global text-format propagation. Fresh CI and browser review are tracked in PR #331.
