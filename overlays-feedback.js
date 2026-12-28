@@ -5,6 +5,7 @@
   const TONES = ["info", "success", "warning", "danger"];
   const TEXT_FORMATS = ["one-line", "two-line", "title-subtitle"];
   const textFormatOf = (value) => TEXT_FORMATS.includes(value) ? value : "title-subtitle";
+  const globalTextFormat = () => document.querySelector("#text-format")?.value || document.documentElement.dataset.textFormat || "one-line";
   const toneIcon = (tone) => {
     const paths = {
       info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
@@ -77,7 +78,7 @@
 
   function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat }) {
     const safeTone = TONES.includes(tone) ? tone : "info";
-    const format = textFormatOf(textFormat || document.documentElement.dataset.textFormat || "title-subtitle");
+    const format = textFormatOf(textFormat || globalTextFormat());
     const root = make("div", "sc-split-shell sc-split-control sc-overlay-alert");
     root.dataset.split = "left";
     root.dataset.tone = safeTone;
@@ -226,7 +227,7 @@
       host.replaceChildren();
       items.forEach((item) => {
         const alert = createAlert({
-          tone: item.tone || "info", title: item.title, message: item.message, textFormat: document.documentElement.dataset.textFormat || item.textFormat || "title-subtitle",
+          tone: item.tone || "info", title: item.title, message: item.message, textFormat: globalTextFormat() || item.textFormat || "title-subtitle",
           sizeVariant: tierOf(host.dataset.size || size), role: "status", onDismiss: () => manager.dismiss(item.id),
           action: item.actionLabel ? { label: item.actionLabel, onClick: () => { item.onAction?.(); manager.dismiss(item.id); } } : undefined,
         });
