@@ -42,6 +42,7 @@ npm test
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
+- `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge and overlay sources
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
@@ -61,7 +62,7 @@ The library inventory is organized by primary interaction family rather than by 
 
 1. **Buttons** — standard/split/icon buttons and segmented button groups.
 2. **Text fields** — text inputs, text areas and text boxes.
-3. **Elements** — reusable field labels, helper text, tooltips and status indicators.
+3. **Elements** — reusable split-rail cells, slider value/input rails and complete track, bar-toggle and word-toggle cells, counter value, button/module text bodies, badge and overlay surfaces, plus field labels, tooltips and status indicators.
 4. **Overlays & Feedback** — tooltips, popovers, modals, drawers, alerts and toast stacks.
 5. **Modules** — panels, toolbox/sub-toolbox modules, split modules and AI modules.
 6. **Number controls** — numeric counters, sliders, and the combined Slider + Number Input.

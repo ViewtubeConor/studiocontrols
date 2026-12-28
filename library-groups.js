@@ -31,6 +31,7 @@
       // Reusable labels, helper text, tooltips and indicators belong here.
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
+        '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioChevronButtons"]',
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
