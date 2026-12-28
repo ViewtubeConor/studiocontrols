@@ -432,6 +432,8 @@ function applyTextFormat(format) {
 }
 const SIZE_TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
 const SIZE_METRICS = Object.freeze({ titanic:{height:92}, macro:{height:76}, supreme:{height:60}, standard:{height:44}, medium:{height:36}, compact:{height:28}, mini:{height:20}, micro:{height:12} });
+// Shared canonical metric source consumed by opt-in composition sizing policies.
+window.StudioSizeMetrics = SIZE_METRICS;
 // One canonical eight-tier metric map drives both selectable tiers and composition bases.
 const hasCompositionBase = (tier) => Object.prototype.hasOwnProperty.call(SIZE_METRICS, tier);
 function resolveCompositionBase(scope) {
