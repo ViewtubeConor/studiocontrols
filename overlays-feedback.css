@@ -81,7 +81,7 @@
 .sc-overlay-alert[data-tone="success"] { --sco-tone:#3fee56; }
 .sc-overlay-alert[data-tone="warning"] { --sco-tone:#ffda47; }
 .sc-overlay-alert[data-tone="danger"] { --sco-tone:#fa618a; }
-.sc-overlay-alert__rail { background:var(--sco-tone); }
+.sc-overlay-alert > .sc-overlay-alert__rail { background:var(--sco-tone); }
 .sc-overlay-alert__copy {
   display:flex;
   align-items:stretch;
@@ -89,7 +89,7 @@
   height:100%;
   background:color-mix(in srgb, white 80%, var(--sco-tone) 20%);
 }
-.sc-overlay-alert__text {
+.sc-overlay-alert__copy > .sc-overlay-alert__text {
   flex:1 1 auto;
   min-width:0;
   min-height:0;
@@ -97,7 +97,7 @@
   background:transparent;
   color:#000;
 }
-.sc-overlay-alert__action {
+.sc-overlay-alert__copy > .sc-overlay-alert__action {
   display:flex;
   flex:0 0 auto;
   align-items:center;
@@ -111,7 +111,7 @@
   color:#000;
   text-decoration:underline;
 }
-.sc-overlay-alert__dismiss {
+.sc-overlay-alert > .sc-overlay-alert__dismiss {
   grid-column:-2 / -1;
   background:var(--sc-secondary);
   border-left:var(--sc-stroke) solid var(--sc-border);
