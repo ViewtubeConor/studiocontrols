@@ -4,6 +4,9 @@ Master entry: SKILL.md
 
 This is a modular, adaptive skill. Start with the master file, classify the assignment, and load only the specialist references needed for the task.
 
+## Documentation planning
+- DOCUMENTATION-BACKLOG.md — prioritized, repository-aware backlog for rules, guides, references, HTML systems, composition coverage, QA, and agent workflows. Audit existing sources before creating duplicates.
+
 ## System foundation and authoring
 - ../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction states, family defaults and scoped exceptions.
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
