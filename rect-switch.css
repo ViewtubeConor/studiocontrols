@@ -25,7 +25,7 @@
   background: #fff;
   transition: background-color 180ms ease;
 }
-/* Perfect circle handle */
+/* Default rectangular / slightly-rounded square handle (standard layouts) */
 .sc-rect-switch__knob {
   position: absolute;
   top: 50%;
@@ -33,7 +33,7 @@
   display: block;
   width: var(--sc-rect-switch-knob);
   height: var(--sc-rect-switch-knob);
-  border-radius: 50%;
+  border-radius: calc(var(--sc-radius) * .34);
   background: #000;
   transform: translateY(-50%);
   transition: left 180ms ease;
@@ -156,8 +156,14 @@
    PILL-SIDE VARIANT
    One connected component. Single vertical divider.
    Full corner radius / pill shape only on the outer side of the switch.
-   Handle is a perfect circle (already set above).
+   Handle is a perfect circle (only for these layouts).
    ------------------------------------------------------------------ */
+
+/* Perfect circle handle — only on pill-side variants */
+.sc-rect-switch--pill-side .sc-rect-switch__knob,
+.sc-rect-switch--pill-side-right .sc-rect-switch__knob {
+  border-radius: 50%;
+}
 
 /* Pill-side left (switch on left, rounded left end) */
 :root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side {
