@@ -87,6 +87,10 @@
 
   function updateProgress() {
     const boxes = [...list.querySelectorAll("[data-checklist-checkbox]")];
+    boxes.forEach((box) => {
+      const row = box.closest(".sc-checklist-row");
+      if (row) row.dataset.checked = String(box.getAttribute("aria-checked") === "true");
+    });
     const completed = boxes.filter((box) => box.getAttribute("aria-checked") === "true").length;
     const percent = boxes.length ? Math.round(completed / boxes.length * 100) : 0;
     const progress = composition.querySelector(".sc-checklist-live-progress");
