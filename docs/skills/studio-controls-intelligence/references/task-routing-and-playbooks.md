@@ -3,7 +3,7 @@
 This file routes task classes to concise playbooks. It does not require every task to use every reference.
 
 ## Create a primitive
-Read: primitive-engineering.md, building-blocks.md, global-defaults.md, unified-source-architecture.md.
+Read: docs/studio-controls-design-system-foundation.md, docs/studio-controls-authoring-guide.md, docs/studio-controls-global-defaults-and-exception-index.md, primitive-engineering.md, building-blocks.md, global-defaults.md, unified-source-architecture.md.
 1. Define task, purpose, contract and states.
 2. Search for existing primitive/variant/composition.
 3. Identify canonical shared sources and family owner.
@@ -23,7 +23,7 @@ Read: primitive-engineering.md, component-family-engineering.md, variance-protoc
 6. Document the public variant contract.
 
 ## Create a module or nested composition
-Read: composition-architecture.md, building-blocks.md, css-ownership-map.md.
+Read: docs/studio-controls-design-system-foundation.md, docs/studio-controls-authoring-guide.md, composition-architecture.md, composition-design-and-scaling-system.md, composition-ownership-and-layout.md, building-blocks.md, css-ownership-map.md.
 1. Identify child primitives and composition responsibility.
 2. Assign perimeter, divider and interaction ownership.
 3. Define header/body/footer and open/closed states.
@@ -100,4 +100,4 @@ Read: pr-reconciliation.md and templates/pr-reconciliation-record.md.
 9. Verify final PR status and report unresolved work.
 
 ## Documentation-only work
-Read only the references that own the facts being documented. Inspect current source for factual claims, update related navigation and registry entries, check links and avoid presenting historical notes as current authority.
+Read the Foundation for architecture/taxonomy, the Global Defaults & Exception Index for values/exceptions, and the Authoring Guide for process. Load specialist references only for the concern they own. Inspect current source for factual claims, update related navigation and registries, reconcile duplicate or stale guidance, check links, and avoid presenting historical notes as current authority.
