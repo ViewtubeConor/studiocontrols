@@ -62,7 +62,7 @@ The library inventory is organized by primary interaction family rather than by 
 
 1. **Buttons** — standard/split/icon buttons and segmented button groups.
 2. **Text fields** — text inputs, text areas and text boxes.
-3. **Elements** — reusable field labels, helper text, tooltips and status indicators.
+3. **Elements** — reusable split-rail cells, slider value/input rails and complete track, bar-toggle and word-toggle cells, counter value, button/module text bodies, badge and overlay surfaces, plus field labels, tooltips and status indicators.
 4. **Overlays & Feedback** — tooltips, popovers, modals, drawers, alerts and toast stacks.
 5. **Modules** — panels, toolbox/sub-toolbox modules, split modules and AI modules.
 6. **Number controls** — numeric counters, sliders, and the combined Slider + Number Input.
