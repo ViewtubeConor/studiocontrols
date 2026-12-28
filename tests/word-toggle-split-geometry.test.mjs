@@ -48,10 +48,11 @@ test("arrow and up/down rail dividers retain the global tier stroke", () => {
   assert.match(css, /\.sc-chevron-button-rail\[data-orientation="single"\]::after\s*\{\s*display:none;/);
 });
 
-test("up/down action icons have one authoritative sizing rule with no later override", () => {
-  assert.equal(css.split(".sc-side-action svg {").length - 1, 1, "side-action SVG sizing must have one owner");
-  const iconRule = declaration(css, ".sc-side-action svg", "width");
-  assert.equal(iconRule, "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
-  assert.equal(declaration(css, ".sc-side-action svg", "height"), "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
-  assert.equal(declaration(css, ".sc-side-action svg", "stroke-width"), "calc(var(--sc-chevron-stroke)*2)");
+test("up/down action icons have one authoritative sizing rule with no later override", async () => {
+  const { readFileSync } = await import("node:fs");
+  const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
+  assert.equal(css.split(".sc-side-action svg {").length - 1, 0, "side-action SVG sizing must not live on the stacked action class");
+  assert.match(railCss, /\.sc-rail-chevron--stacked > svg/);
+  assert.match(railCss, /width:var\(--sc-rail-glyph-size-stacked\)/);
+  assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stacked-stroke\)/);
 });

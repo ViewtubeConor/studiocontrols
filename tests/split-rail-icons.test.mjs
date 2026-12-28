@@ -29,6 +29,7 @@ test("each split primitive has distinct left and right icon assignments", () => 
 
 test("chevron remains a Lucide icon with its existing dropdown rail behavior", () => {
   assert.match(app, /chevron:.*<path/s);
-  assert.match(app, /kind === "chevron" \? "sc-chevron"/);
+  assert.match(app, /kind === "chevron"/);
+  assert.match(app, /disclosureRailMarkup/);
   assert.match(app, /data-chevron-rail="true"/);
 });

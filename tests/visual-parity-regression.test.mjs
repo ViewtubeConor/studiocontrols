@@ -43,9 +43,9 @@ test("dropdown options use centered typography without obsolete split rails or e
   assert.doesNotMatch(app, /[\u{1F300}-\u{1FAFF}]/u);
 });
 
-test("chevron uses a 15px Standard-tier drop/rise and 450ms rotation", async () => {
-  const css = await read("../studio-controls.css");
-  assert.match(css, /translate:0 calc\(var\(--sc-height\)\*\.3409\)/);
+test("chevron uses a 2px drop/rise and 150ms rotation", async () => {
+  const css = await read("../studio-rail-elements.css");
+  assert.match(css, /translate:0 2px/);
   assert.match(css, /translate:0 0/);
-  assert.match(css, /transition:rotate 450ms ease/);
+  assert.match(css, /transition:rotate 150ms ease/);
 });

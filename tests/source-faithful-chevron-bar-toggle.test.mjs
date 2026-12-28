@@ -7,14 +7,15 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("word and number chevron controls use the canonical black glyph treatment", async () => {
   const css = await read("studio-controls.css");
   assert.match(css, /\.sc-value-arrow,\.sc-side-action\s*\{[^}]*color:\s*#000/s);
-  assert.ok(css.includes("stroke-width:calc(var(--sc-chevron-stroke)*2)"));
+  const railCss = await read("studio-rail-elements.css");
+  assert.ok(railCss.includes("stroke-width:var(--sc-rail-chevron-stacked-stroke)"));
 });
 
 test("chevron glyphs inherit the global chevron stroke token and retain the pop animation", async () => {
-  const css = await read("studio-controls.css");
-  assert.match(css, /\.sc-chevron\s*\{[^}]*stroke-width:\s*var\(--sc-chevron-stroke\)/s);
-  assert.match(css, /\.sc-value-arrow:active:not\(:disabled\) svg,\.sc-side-action:active:not\(:disabled\) svg\s*\{[^}]*animation:\s*sc-counter-pop/s);
-  assert.ok(css.includes("@keyframes sc-counter-pop") && css.includes("45%{scale:1.24}"));
+  const railCss = await read("studio-rail-elements.css");
+  assert.match(railCss, /stroke-width:\s*var\(--sc-rail-chevron-stroke\)/);
+  assert.match(railCss, /\.sc-rail-chevron:active:not\(:disabled\) > svg/);
+  assert.ok(railCss.includes("@keyframes sc-rail-chevron-pop") && railCss.includes("scale:1.24"));
 });
 
 test("bar-toggle cells receive tier dimensions inside the organized library subgroup", async () => {

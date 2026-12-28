@@ -8,7 +8,8 @@ test("single-direction chevron rails have no divider and use the standalone squa
   const chevrons = await read("studio-rail-elements.js");
   const css = await read("studio-controls.css");
   assert.match(chevrons, /directions\.length\s*===\s*1[\s\S]*?["']single["']/);
-  assert.match(chevrons, /orientation\s*===\s*["']vertical["']\s*\|\|\s*orientation\s*===\s*["']single["']/);
+  assert.match(chevrons, /sc-rail-chevron--stacked/);
+  assert.match(chevrons, /sc-rail-chevron--full/);
   assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']vertical["']\]::after/);
   assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']single["']\][^{]*\{[^}]*display:\s*grid/s);
   assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']single["']\]::after\s*\{[^}]*display:\s*none/s);

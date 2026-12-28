@@ -33,10 +33,12 @@ test("word toggles, counters and sliders all import the same canonical chevron r
 test("canonical chevron rails provide shared click-pop animation and reduced-motion support", async () => {
   const source = await read("../studio-rail-elements.js");
   const css = await read("../studio-controls.css");
+  const railCss = await read("../studio-rail-elements.css");
   assert.ok(source.includes("chevronPop"));
+  assert.ok(source.includes("pointerdown"));
   assert.ok(source.includes("createChevronRail"));
-  assert.ok(css.includes("@keyframes sc-chevron-button-pop"));
-  assert.ok(css.includes("prefers-reduced-motion"));
+  assert.ok(railCss.includes("@keyframes sc-rail-chevron-pop"));
+  assert.ok(css.includes("prefers-reduced-motion") || railCss.includes("prefers-reduced-motion"));
   assert.ok(css.includes(".sc-chevron-button-square > .sc-chevron-button-rail"));
 });
 

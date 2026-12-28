@@ -47,6 +47,16 @@
   --sc-titanic-height: 92px; --sc-titanic-stroke: 6px; --sc-titanic-radius: 12px; --sc-titanic-font: 80px; --sc-titanic-text-stroke: 1.4px; --sc-titanic-icon-stroke: 2.1; --sc-titanic-focus: 3.9px;
   --sc-chevron-ratio: .82; --sc-chevron-stroke: calc(var(--sc-chevron-size) * .089286); --sc-disclosure-chevron-ratio: .58;
   --sc-chevron-titanic:58px; --sc-chevron-macro:48px; --sc-chevron-supreme:38px; --sc-chevron-standard:28px; --sc-chevron-medium:22px; --sc-chevron-compact:18px; --sc-chevron-mini:14px; --sc-chevron-micro:8px;
+  --sc-rail-chevron-ratio: 0.82;
+  --sc-rail-chevron-stacked-ratio: 0.41;
+  --sc-rail-chevron-stroke: 2.5;
+  --sc-rail-chevron-stacked-stroke: calc(var(--sc-rail-chevron-stroke) * var(--sc-rail-chevron-ratio) / var(--sc-rail-chevron-stacked-ratio));
+  --sc-rail-glyph-size: calc(var(--sc-height) * var(--sc-rail-chevron-ratio));
+  --sc-rail-glyph-size-stacked: calc(var(--sc-height) * var(--sc-rail-chevron-stacked-ratio));
+  --sc-rail-icon-color: #000;
+  --sc-rail-bg: var(--sc-secondary);
+  --sc-rail-disabled-foreground: color-mix(in srgb, #fff 50%, var(--sc-secondary) 50%);
+  --sc-square-icon-size: var(--sc-height);
 }
 
 
@@ -77,6 +87,9 @@
 [data-size] {
   --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
   --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
+  --sc-rail-glyph-size: calc(var(--sc-height) * var(--sc-rail-chevron-ratio));
+  --sc-rail-glyph-size-stacked: calc(var(--sc-height) * var(--sc-rail-chevron-stacked-ratio));
+  --sc-square-icon-size: var(--sc-height);
 }
 
 /* Nested composition scopes receive the same complete tier token set as root controls. */

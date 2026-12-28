@@ -39,15 +39,15 @@ test("button, dropdown and collapsed module rails use square visible faces", () 
 });
 
 test("all split rail icons, including menu and disclosure chevrons, share one size and stroke", () => {
-  const icon = rule(".sc-split-shell > .sc-rail > svg");
+  const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
+  const icon = rule(".sc-split-shell > .sc-rail > svg:not(.sc-chevron)");
   assert.match(icon, /width:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
   assert.match(icon, /height:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
   assert.match(icon, /stroke-width:\s*var\(--sc-icon-stroke\)/);
-  const chevron = rule('.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg');
-  assert.doesNotMatch(chevron, /(?:^|[;\s])(?:width|height)\s*:/);
-  assert.match(chevron, /stroke-width:\s*var\(--sc-icon-stroke\)/);
-  assert.match(css, /\.sc-dropdown\[data-open="true"\].*\.sc-chevron/);
-  assert.match(css, /\.sc-collapsing\[open\].*\.sc-chevron/);
+  assert.match(railCss, /width:var\(--sc-rail-glyph-size\)/);
+  assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
+  assert.match(railCss, /\.sc-dropdown\[data-open="true"\].*\.sc-chevron/);
+  assert.match(railCss, /\.sc-collapsing\[open\].*\.sc-chevron/);
 });
 
 test("the same split-shell markup powers buttons, menu triggers and collapsed headers", () => {

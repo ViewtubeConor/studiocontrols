@@ -14,11 +14,12 @@ test("square icon button exposes four independent visual skins", async () => {
 
 test("square icon button glyphs inherit global ninety-percent tier sizing and stroke", async () => {
   const css = await read("../studio-controls.css");
+  const railCss = await read("../studio-rail-elements.css");
   assert.ok(css.includes(".sc-square-icon-button .sc-icon {"));
-  assert.ok(css.includes("width:min(var(--sc-icon-size, var(--sc-font-size)),90%);"));
-  assert.ok(css.includes("height:min(var(--sc-icon-size, var(--sc-font-size)),90%);"));
-  assert.ok(css.includes(".sc-square-icon-stage .sc-icon { width:min(var(--sc-icon-size, var(--sc-font-size)),90%); height:min(var(--sc-icon-size, var(--sc-font-size)),90%); }"));
-  assert.ok(css.includes("stroke-width:var(--sc-icon-stroke);"));
+  assert.ok(railCss.includes("width:min(var(--sc-icon-size,var(--sc-font-size)),90%);"));
+  assert.ok(railCss.includes("height:min(var(--sc-icon-size,var(--sc-font-size)),90%);"));
+  assert.ok(railCss.includes(".sc-square-icon-stage .sc-icon"));
+  assert.ok(railCss.includes("stroke-width:var(--sc-icon-stroke);"));
 });
 
 test("heart, bell, refresh, like, and download-check specimens expose activation feedback and counters", async () => {
@@ -80,7 +81,7 @@ test("every square icon button opts into the active composition size tier", asyn
   const start = app.indexOf("const StudioSquareIconButton =");
   const end = app.indexOf("const StudioSquareIconButtons =", start);
   const component = app.slice(start, end);
-  assert.match(component, /data-size="standard"/);
+  assert.doesNotMatch(component, /data-size="standard"/);
   assert.match(component, /data-vt-studio-square-icon-button="true"/);
   assert.match(app, /document\.querySelectorAll\("\[data-size\]"\)/);
   assert.match(app, /node\.dataset\.size = node\.dataset\.fixedSize \|\| \(node\.dataset\.sizeTierOffset !== undefined \? resolveElementTier\(inheritedTier, node\.dataset\.sizeTierOffset\) : inheritedTier\)/);

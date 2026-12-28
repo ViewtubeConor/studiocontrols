@@ -54,7 +54,7 @@
       <div class="sc-control sc-split-shell sc-split-control pb-bar" data-geometry="shared-split">
         <div class="pb-part">${rail(CAL)}${face()}</div>
         <div class="pb-part">${rail(CLK, "inner")}${face()}
-          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="inner"><button type="button" class="sc-side-action" data-step="1" aria-label="One minute later">${svg(UP, "")}</button><button type="button" class="sc-side-action" data-step="-1" aria-label="One minute earlier">${svg(DOWN, "")}</button></span>
+          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="inner"><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="up" data-step="1" aria-label="One minute later">${globalThis.StudioRailElements.chevronSvg("up", "sc-rail-chevron__glyph", { stacked:true })}</button><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="down" data-step="-1" aria-label="One minute earlier">${globalThis.StudioRailElements.chevronSvg("down", "sc-rail-chevron__glyph", { stacked:true })}</button></span>
           <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-half="AM">AM</button><button type="button" class="sc-side-action" data-half="PM">PM</button></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">

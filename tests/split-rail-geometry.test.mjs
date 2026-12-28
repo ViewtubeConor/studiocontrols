@@ -24,6 +24,9 @@ test("split rail box sizing keeps the visible face square and places one divider
 });
 
 test("split rail icons use the shared tier typography size and stroke tokens", () => {
-  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg\s*\{[^}]*width:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\);[^}]*height:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/s);
-  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg\s*\{[^}]*stroke-width:\s*var\(--sc-icon-stroke\)/s);
+  const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\);[^}]*height:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/s);
+  assert.match(css, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*stroke-width:\s*var\(--sc-icon-stroke\)/s);
+  assert.match(railCss, /width:var\(--sc-rail-glyph-size\)/);
+  assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
 });

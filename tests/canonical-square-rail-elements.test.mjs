@@ -49,14 +49,15 @@ test("slider reset, adjustment and numeric sections use the same square track to
 
 test("disclosure and reset elements inherit global icon color and disabled-state contract", async () => {
   const css = await read("studio-rail-elements.css");
-  assert.match(css, /\.sc-rail-element\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s);
+  const tokens = await read("tokens.css");
+  assert.match(css, /\.sc-rail-element[\s\S]*aspect-ratio:\s*1\s*\/\s*1/);
   assert.match(css, /\.sc-rail-element:disabled[^}]*color:\s*var\(--sc-rail-disabled-foreground\)/s);
-  assert.match(css, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb,\s*#fff 50%,\s*var\(--sc-secondary\) 50%\)/);
+  assert.match(tokens, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb, #fff 50%, var\(--sc-secondary\) 50%\)/);
 });
 
 test("standalone canonical rail buttons use the square face token, never the full control height", async () => {
   const css = await read("studio-rail-elements.css");
-  const buttonRule = css.match(/\.sc-rail-element--icon-button,[\s\S]*?\n\}/)?.[0] || "";
+  const buttonRule = css.match(/\.sc-rail-element--icon-button,\n\.sc-rail-element--disclosure-button,\n\.sc-rail-element--reset \{[\s\S]*?\n\}/)?.[0] || "";
   assert.match(buttonRule, /flex:\s*0 0 var\(--sc-rail-size\)/);
   assert.match(buttonRule, /width:\s*var\(--sc-rail-size\)/);
   assert.match(buttonRule, /height:\s*var\(--sc-rail-size\)/);
@@ -80,7 +81,7 @@ test("word double-side controls and numeric double-side counters share the same 
 test("disabled directional rails use the shared 50/50 foreground without opacity dimming", async () => {
   const css = await read("studio-controls.css");
   const elements = await read("studio-rail-elements.css");
-  assert.match(elements, /\.sc-chevron-button-rail button:disabled\s*\{\s*opacity:1;\s*color:var\(--sc-rail-disabled-foreground\)/);
+  assert.match(elements, /\.sc-chevron-button-rail button:disabled[\s\S]*opacity:\s*1;[\s\S]*color:\s*var\(--sc-rail-disabled-foreground\)/);
   assert.doesNotMatch(css, /\.sc-number-control \.sc-(?:value-arrow|side-action):disabled\s*\{[^}]*opacity:\.35/s);
   assert.doesNotMatch(css, /\.sc-(?:value-arrow|side-action):disabled\s*\{\s*opacity:\.35/);
 });

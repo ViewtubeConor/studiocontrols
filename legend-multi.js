@@ -9,7 +9,10 @@
 (() => {
   "use strict";
 
-  const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" aria-hidden="true" data-chevron-rail="true"><svg class="sc-icon sc-chevron" data-library-icon="chevron" data-icon-source="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>';
+  const CHEVRON_RAIL = () => globalThis.StudioRailElements.disclosureRailMarkup({
+    side: "end",
+    extra: 'data-chevron-rail="true"'
+  });
   // The Legend specimen keeps the source X mark; data consumers may opt into a check mark.
   const MARKS = {
     cross: '<path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/>',
@@ -81,7 +84,7 @@
         <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger" type="button" data-split="none" data-end-rail="true" data-legend-trigger aria-label="${escapeHTML(typeof triggerAriaLabel === "string" ? triggerAriaLabel : `${label} filters`)}" aria-haspopup="listbox" aria-expanded="false" aria-controls="${escapeHTML(menuId)}">
           <span class="sc-dropdown-label sc-legend-trigger-text"><span data-legend-label></span></span>
           <span class="sc-legend-count-badge" data-legend-count hidden></span>
-          ${CHEVRON_RAIL}
+          ${CHEVRON_RAIL()}
         </button>
       </div>
       <div class="sc-menu sc-legend-menu" popover="manual" id="${escapeHTML(menuId)}" role="listbox" aria-label="${escapeHTML(menuAriaLabel ?? `${label} filters`)}" aria-multiselectable="true" aria-hidden="true">

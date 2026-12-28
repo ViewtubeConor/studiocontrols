@@ -17,7 +17,7 @@ test("dropdown split variants retain the shared trailing chevron rail across all
 test("Legend Multi uses the shared dropdown trigger and trailing rail", async () => {
   const runtime = await read("../legend-multi.js");
   assert.match(runtime, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
-  assert.match(runtime, /const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail"/);
+  assert.match(runtime, /disclosureRailMarkup/);
   assert.match(runtime, /data-end-rail="true"/);
   assert.doesNotMatch(runtime, /sc-dropdown-chevron-inline/);
 });

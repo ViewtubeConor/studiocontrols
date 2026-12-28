@@ -27,10 +27,8 @@ test("dropdown triggers do not hide their right chevron in none or split-left la
 });
 
 test("Legend Multi dropdown keeps its right chevron visible in its none layout", () => {
-  const start = legendRuntime.indexOf("const CHEVRON_RAIL =");
-  const end = legendRuntime.indexOf("\n", start);
-  const chevronRail = legendRuntime.slice(start, end);
-  assert.match(chevronRail, /data-rail="end"[^>]*data-chevron-rail="true"/);
-  assert.match(legendRuntime, /\$\{CHEVRON_RAIL\}/);
+  assert.match(legendRuntime, /disclosureRailMarkup/);
+  assert.match(legendRuntime, /data-chevron-rail="true"/);
+  assert.match(legendRuntime, /\$\{CHEVRON_RAIL\(\)\}/);
   assert.doesNotMatch(css, /\.sc-dropdown-trigger\[data-split="none"\][^}]*display:\s*none/);
 });

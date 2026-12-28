@@ -25,9 +25,10 @@ test("square icon buttons use available Lucide icons and the existing accessible
 
 test("square icon button geometry follows the global tier and selected colors use the shared palette pair", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-square-icon-button\s*\{[^}]*aspect-ratio:1 \/ 1/s);
-  assert.match(css, /width:var\(--sc-height\)/);
-  assert.match(css, /height:var\(--sc-height\)/);
+  const railCss = await read("../studio-rail-elements.css");
+  assert.match(railCss, /\.sc-square-icon-button\s*\{[^}]*aspect-ratio:1 \/ 1/s);
+  assert.match(railCss, /width:var\(--sc-square-icon-size\)/);
+  assert.match(railCss, /height:var\(--sc-square-icon-size\)/);
   assert.match(css, /background:var\(--pair-a\)/);
   assert.match(css, /\.sc-square-icon-button\[data-selected="true"\]\s*\{[^}]*background:var\(--pair-b\)/s);
 });
