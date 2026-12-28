@@ -52,7 +52,8 @@ test("fixed labels are static", () => {
 
 test("controls are reused from the library factories, not re-implemented", () => {
   for (const factory of ["inputField(", "StudioSplitButton(", "StudioTextArea("]) assert.ok(js.includes(factory), factory);
-  assert.doesNotMatch(js, /sc-rail/);\n  assert.doesNotMatch(js, /sc-input-shell|class="[^"]*sc-button/);
+  assert.doesNotMatch(js, /sc-rail/);
+  assert.doesNotMatch(js, /sc-input-shell|class="[^"]*sc-button/);
 });
 
 test("accessible names: editable fields get a real label, buttons keep their own name", () => {
