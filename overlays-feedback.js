@@ -28,7 +28,7 @@
     return node;
   };
 
-  function createTooltip({ label, side = "top", size = "standard", trigger }) {
+  function createTooltip({ label, side = "top", sizeVariant = "standard", size = sizeVariant, trigger }) {
     const root = make("span", "sc-overlay-tooltip");
     root.dataset.side = side === "bottom" ? "bottom" : "top";
     root.dataset.scOverlaySize = tierOf(size);
@@ -45,7 +45,7 @@
     return root;
   }
 
-  function createPopover({ trigger, content, label = "Popover", align = "start", size = "standard", defaultOpen = false, onOpenChange }) {
+  function createPopover({ trigger, content, label = "Popover", align = "start", sizeVariant = "standard", size = sizeVariant, defaultOpen = false, onOpenChange }) {
     const root = make("span", "sc-overlay-popover");
     root.dataset.align = align === "end" ? "end" : "start";
     root.dataset.scOverlaySize = tierOf(size);
@@ -73,7 +73,7 @@
     return root;
   }
 
-  function createAlert({ tone = "info", title, message = "", action, onDismiss, size = "standard", role }) {
+  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role }) {
     const safeTone = TONES.includes(tone) ? tone : "info";
     const root = make("div", "sc-overlay-alert");
     root.dataset.tone = safeTone;
@@ -99,7 +99,7 @@
     return root;
   }
 
-  function createDialog({ kind = "modal", open = false, title, content = "", actions = [], tone, size = "standard", side = "right", closeLabel = "Close", onClose }) {
+  function createDialog({ kind = "modal", open = false, title, content = "", actions = [], tone, sizeVariant = "standard", size = sizeVariant, side = "right", closeLabel = "Close", onClose }) {
     const safeKind = kind === "drawer" ? "drawer" : "modal";
     const tier = tierOf(size);
     let opener = null;
@@ -196,7 +196,7 @@
     return { push, dismiss, subscribe, destroy, get toasts() { return items.slice(); } };
   }
 
-  function mountToastStack(host, manager, { inline = false, size = "standard" } = {}) {
+  function mountToastStack(host, manager, { inline = false, sizeVariant = "standard", size = sizeVariant } = {}) {
     host.classList.add("sc-overlay-toasts");
     host.dataset.inline = String(Boolean(inline));
     host.setAttribute("aria-live", "polite");
