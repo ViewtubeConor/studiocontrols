@@ -26,16 +26,40 @@ test("Standard-origin children follow the selected composition tier", () => {
   }
 });
 
-test("Compact subtitle preserves its original ratio when the composition is Supreme", () => {
-  assert.equal(resolveChecklistChildTier("compact", "supreme"), "medium");
+test("Medium subtitle preserves its original ratio across all eight composition tiers", () => {
+  const expected = {
+    titanic: "macro",
+    macro: "supreme",
+    supreme: "standard",
+    standard: "medium",
+    medium: "compact",
+    compact: "mini",
+    mini: "mini",
+    micro: "micro"
+  };
+  for (const [compositionTier, childTier] of Object.entries(expected)) {
+    assert.equal(resolveChecklistChildTier("medium", compositionTier), childTier);
+  }
 });
 
-test("Supreme checkbox preserves its original ratio when the composition is Supreme", () => {
-  assert.equal(resolveChecklistChildTier("supreme", "supreme"), "macro");
+test("Supreme checkbox preserves its original ratio across all eight composition tiers", () => {
+  const expected = {
+    titanic: "titanic",
+    macro: "titanic",
+    supreme: "macro",
+    standard: "supreme",
+    medium: "standard",
+    compact: "medium",
+    mini: "compact",
+    micro: "mini"
+  };
+  for (const [compositionTier, childTier] of Object.entries(expected)) {
+    assert.equal(resolveChecklistChildTier("supreme", compositionTier), childTier);
+  }
 });
 
-test("returning to Standard restores the original Compact and Supreme child tiers", () => {
-  assert.equal(resolveChecklistChildTier("compact", "standard"), "compact");
+test("returning to Standard restores the original Medium subtitle and Supreme checkbox tiers", () => {
+  assert.equal(resolveChecklistChildTier("medium", "standard"), "medium");
   assert.equal(resolveChecklistChildTier("supreme", "standard"), "supreme");
 });
 
@@ -49,17 +73,16 @@ test("every resolved child tier is one of the eight canonical tiers", () => {
 });
 
 test("tier resolution is deterministic and independent of previous selections", () => {
-  const direct = resolveChecklistChildTier("compact", "titanic");
-  resolveChecklistChildTier("compact", "micro");
-  resolveChecklistChildTier("compact", "standard");
-  assert.equal(resolveChecklistChildTier("compact", "titanic"), direct);
+  const direct = resolveChecklistChildTier("medium", "titanic");
+  resolveChecklistChildTier("medium", "micro");
+  resolveChecklistChildTier("medium", "standard");
+  assert.equal(resolveChecklistChildTier("medium", "titanic"), direct);
 });
 
 test("invalid tiers safely fall back to Standard", () => {
   assert.equal(resolveChecklistChildTier("not-a-tier", "supreme"), "supreme");
-  assert.equal(resolveChecklistChildTier("compact", "not-a-tier"), "compact");
+  assert.equal(resolveChecklistChildTier("medium", "not-a-tier"), "medium");
 });
-
 
 test("the global tier engine opts into ratio resolution only for explicitly configured scopes", () => {
   assert.ok(appSource.includes('scope.dataset.sizeTierPolicy === "preserve-ratios"'));
@@ -80,9 +103,10 @@ test("the checkbox starts at Supreme and newly created rows retain their origin 
   assert.ok(checklistSource.includes('checkbox.dataset.sizeTierScaling = "preserve-ratio"'));
 });
 
-test("the subtitle starts Compact and is resolved proportionally instead of being fixed", () => {
-  assert.ok(checklistSource.includes('data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio"'));
-  assert.ok(!checklistSource.includes('data-fixed-size="compact"'));
+test("the subtitle starts Medium and is resolved proportionally instead of being fixed", () => {
+  assert.ok(checklistSource.includes('data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"'));
+  assert.ok(!checklistSource.includes('data-fixed-size="medium"'));
+  assert.ok(!checklistSource.includes('data-size="compact" data-size-tier-origin="compact"'));
 });
 
 test("composition-owned row geometry and typography scale from the Standard composition ratio", () => {
