@@ -39,8 +39,15 @@ const icon = (kind) => {
   const paths = ICONS[kind] || ICONS["panel-top"];
   return `<svg class="sc-icon ${kind === "chevron" ? "sc-chevron" : ""}" data-library-icon="${kind}" data-icon-source="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 };
-const rail = (kind, side, extra = "") => window.StudioRailElements.iconRailMarkup({kind:kind === "chevron" ? "disclosure" : "icon",iconMarkup:icon(kind),side,extra});
-const innerRail = (kind, side) => rail(kind, side).replace('sc-rail-element--icon', 'sc-inner-section-rail sc-rail-element--icon');
+const rail = (kind, side, extra = "") => kind === "chevron"
+  ? window.StudioRailElements.disclosureRailMarkup({side, extra: extra || 'data-chevron-rail="true"'})
+  : window.StudioRailElements.iconRailMarkup({kind:"icon",iconMarkup:icon(kind),side,extra});
+const innerRail = (kind, side) => {
+  const markup = rail(kind, side);
+  return kind === "chevron"
+    ? markup.replace("sc-rail-element--disclosure", "sc-inner-section-rail sc-rail-element--disclosure")
+    : markup.replace("sc-rail-element--icon", "sc-inner-section-rail sc-rail-element--icon");
+};
 
 globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
@@ -181,7 +188,7 @@ const StudioMultiSectionModule = (id) => {
 const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
   <button class="sc-control sc-button sc-square-icon-button" type="button"
     data-vt-studio-control="true" data-vt-studio-control-family="icon-button" data-vt-library-component="StudioSquareIconButton"
-    data-vt-studio-square-icon-button="true" data-size="standard" data-icon-variant="${variant}" data-icon-effect="${effect}"
+    data-vt-studio-square-icon-button="true" data-icon-variant="${variant}" data-icon-effect="${effect}"
     data-icon-preset="${preset}" data-base-label="${label}" data-vt-studio-button="true" data-selected="false"
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
     aria-label="${label}" aria-pressed="false">

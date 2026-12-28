@@ -77,8 +77,9 @@ test("dropdown exposes the production menu spacing, selection and keyboard contr
   assert.ok(tokens.includes("--sc-dropdown-menu-gap: 8px"));
   assert.ok(tokens.includes("--sc-dropdown-menu-padding: 4px"));
   assert.ok(tokens.includes("--sc-dropdown-row-gap: 3px"));
-  assert.ok(css.includes("sc-chevron-drop-rise"));
-  assert.ok(css.includes("sc-chevron-pop"));
+  const railCss = await read("../studio-rail-elements.css");
+  assert.ok(railCss.includes("sc-chevron-drop-rise"));
+  assert.ok(css.includes("sc-chevron-pop") || railCss.includes("sc-rail-chevron-pop"));
 });
 
 test("top split modules use a separate white body and default/accent header tones", async () => {
@@ -147,7 +148,8 @@ test("split controls share the same current-main split shell and library icons",
   assert.ok(app.includes('data-library-icon="${kind}"'));
   assert.ok(css.includes(".sc-split-control[data-split=\"left\"]"));
   assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr)"));
-  assert.ok(css.includes("transition:rotate 450ms ease"));
+  const railCss = await read("../studio-rail-elements.css");
+  assert.ok(railCss.includes("transition:rotate 150ms ease"));
 });
 
 
@@ -239,10 +241,10 @@ test("library entry point supports direct file opening without module loading", 
 test("side toggle text stays centered across the whole control and stacked chevrons are legible", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-word-control\[data-layout="side"\] \.sc-word-face\s*\{[^}]*position:absolute;[^}]*inset:0/s);
-  assert.ok(css.includes("width:min(var(--sc-icon-size,var(--sc-font-size)),90%); height:min(var(--sc-icon-size,var(--sc-font-size)),90%);"));
-  const sideStart = css.indexOf(".sc-side-action svg {");
-  const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
-  assert.ok(sideStart >= 0 && sideRule.includes("stroke-width:var(--sc-icon-stroke)"));
+  const railCss = await read("../studio-rail-elements.css");
+  assert.ok(railCss.includes("var(--sc-rail-glyph-size-stacked)"));
+  assert.ok(railCss.includes("stroke-width:var(--sc-rail-chevron-stacked-stroke)"));
+  assert.doesNotMatch(css, /\.sc-side-action svg \{/);
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
   assert.match(css, /\.sc-chevron-button-rail\[data-orientation="vertical"\]::after/);
   assert.doesNotMatch(css, /\.sc-word-rail\s*>\s*\.sc-side-action:first-child\s*\{[^}]*border-bottom/);
@@ -349,11 +351,11 @@ test("selected dropdown option uses the secondary color", async () => {
 });
 
 test("module and dropdown chevron drop is shallower and eases more slowly at its start", async () => {
-  const css = await read("../studio-controls.css");
+  const css = await read("../studio-rail-elements.css");
   const effectiveKeyframes = css.slice(css.lastIndexOf("@keyframes sc-chevron-drop-rise"));
-  assert.match(effectiveKeyframes, /35%\s*\{\s*translate:0 calc\(var\(--sc-height\)\*\.3409\)/);
+  assert.match(effectiveKeyframes, /35%\s*\{\s*translate:0 2px/);
   assert.ok(css.includes("animation:sc-chevron-drop-rise 180ms ease"));
-  assert.ok(css.includes("transition:rotate 450ms ease"));
+  assert.ok(css.includes("transition:rotate 150ms ease"));
 });
 
 
@@ -571,10 +573,11 @@ test("Legend Multi composes the shared dropdown trigger, menu, option and button
 test("Legend Multi chevron inherits the dropdown chevron rail sizing and motion contract", async () => {
   const runtime = await read("../legend-multi.js");
   const css = await read("../studio-controls.css");
-  assert.match(runtime, /const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail"[^']*data-rail="end"[^']*data-chevron-rail="true"/);
-  assert.match(runtime, /class="sc-icon sc-chevron"/);
+  const railCss = await read("../studio-rail-elements.css");
+  assert.match(runtime, /disclosureRailMarkup/);
+  assert.match(runtime, /data-chevron-rail="true"/);
   assert.ok(runtime.includes('data-end-rail="true"'));
-  assert.ok(css.includes('.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg'));
+  assert.ok(railCss.includes('.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg'));
   assert.doesNotMatch(css, /\.sc-legend-chevron\s*\{/);
 });
 

@@ -73,7 +73,7 @@
     };
     render(0);
     if (layout === "side") {
-      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,buttonClass:"sc-side-action",labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {

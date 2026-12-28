@@ -37,7 +37,8 @@ test("slider rails import the canonical chevrons and retain their hold-repeat be
   const canonical = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
   assert.ok(app.includes("window.StudioChevronButtons.createRail"));
   assert.ok(canonical.includes('railClass="sc-word-rail sc-split-rail"'));
-  assert.ok(canonical.includes('buttonClass || (orientation === "vertical" || orientation === "single" ? "sc-side-action" : "sc-value-arrow")'));
+  assert.ok(canonical.includes('sc-rail-chevron--stacked sc-side-action'));
+  assert.ok(canonical.includes('sc-rail-chevron--full sc-value-arrow'));
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {"));
   assert.ok(app.includes("button.stopHold=stopHold"));
   assert.ok(app.includes("window.setInterval"));

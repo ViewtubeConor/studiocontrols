@@ -13,7 +13,7 @@ test("every collapsing split-module specimen contains the ViewTube-style inner s
   assert.match(renderer, /class="sc-inner-section"/);
   assert.match(renderer, /data-vt-studio-inner-section="true"/);
   assert.match(renderer, /sc-inner-section-head/);
-  assert.match(app, /const innerRail = \(kind, side\) => rail\(kind, side\)\.replace/);
+  assert.match(app, /const innerRail = \(kind, side\) =>/);
   assert.match(renderer, /innerRail\("layers", "start"\)/);
   assert.match(renderer, /innerRail\("layout-dashboard", "end"\)/);
   assert.match(renderer, /sc-inner-section-title/);

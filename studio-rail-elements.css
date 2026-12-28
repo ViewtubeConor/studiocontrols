@@ -1,24 +1,45 @@
 /* Canonical Studio rail-element contract.
-   tokens.css owns the square face and divider-inclusive track dimensions.
-   This file owns shared button states and icon treatment only. */
-:root {
-  --sc-rail-disabled-foreground: color-mix(in srgb,#fff 50%,var(--sc-secondary) 50%);
-}
-.sc-rail-element {
+   tokens.css owns the square face, chevron ratios, and disabled foreground.
+   This file owns shared button states, chevron geometry, and icon treatment. */
+
+.sc-rail-element,
+.sc-rail-chevron,
+.sc-square-icon-button {
   box-sizing:border-box;
   aspect-ratio:1 / 1;
-  color:#000;
+  display:grid;
+  place-items:center;
+  color:var(--sc-rail-icon-color);
 }
+
 .sc-rail-element--icon,
 .sc-rail-element--disclosure {
   display:grid;
   place-items:center;
+  background:var(--sc-rail-bg);
+  color:var(--sc-rail-icon-color);
 }
+
+.sc-rail-element--icon-button,
+.sc-rail-element--disclosure-button,
+.sc-rail-element--reset,
+.sc-rail-chevron {
+  display:grid;
+  place-items:center;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--sc-rail-bg);
+  color:var(--sc-rail-icon-color);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  overflow:visible;
+}
+
 .sc-rail-element--icon-button,
 .sc-rail-element--disclosure-button,
 .sc-rail-element--reset {
-  display:grid;
-  place-items:center;
   flex:0 0 var(--sc-rail-size);
   width:var(--sc-rail-size);
   min-width:var(--sc-rail-size);
@@ -26,18 +47,72 @@
   height:var(--sc-rail-size);
   min-height:var(--sc-rail-size);
   max-height:var(--sc-rail-size);
-  margin:0;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:var(--sc-secondary);
-  color:#000;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
 }
-.sc-rail-element__glyph,
+
+.sc-rail-chevron--full,
+.sc-rail-chevron--stacked {
+  flex:1 1 0;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  background:transparent;
+}
+
+.sc-square-icon-button {
+  flex:0 0 var(--sc-square-icon-size);
+  width:var(--sc-square-icon-size);
+  min-width:var(--sc-square-icon-size);
+  max-width:var(--sc-square-icon-size);
+  height:var(--sc-square-icon-size);
+  min-height:var(--sc-square-icon-size);
+  max-height:var(--sc-square-icon-size);
+  padding:0;
+  background:var(--sc-rail-bg);
+  color:var(--sc-rail-icon-color);
+}
+
+.sc-rail-chevron__glyph,
+.sc-rail-chevron--full > svg,
+.sc-rail-element--disclosure .sc-chevron,
+.sc-rail-element--disclosure-button .sc-chevron,
+.sc-rail[data-chevron-rail="true"] > svg,
+.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg,
+.sc-inner-section-rail .sc-chevron,
+.sc-tagdd-chevron svg,
+.ac-family .ac-rail.chev svg {
+  display:block;
+  width:var(--sc-rail-glyph-size);
+  height:var(--sc-rail-glyph-size);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-rail-chevron-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform:none;
+  transform-origin:center;
+}
+
+.sc-rail-chevron--stacked > svg,
+.sc-rail-chevron--stacked .sc-rail-chevron__glyph {
+  display:block;
+  width:var(--sc-rail-glyph-size-stacked);
+  height:var(--sc-rail-glyph-size-stacked);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-rail-chevron-stacked-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform:none;
+  transform-origin:center;
+}
+
+.sc-rail-element__glyph:not(.sc-chevron),
 .sc-rail-element__reset-icon,
-.sc-rail-element--icon-button > svg {
+.sc-rail-element--icon-button > svg,
+.sc-rail-element--icon > svg,
+.sc-square-icon-button .sc-icon,
+.sc-square-icon-stage .sc-icon,
+.sc-square-icon-alternate .sc-icon {
   display:block;
   width:min(var(--sc-icon-size,var(--sc-font-size)),90%);
   height:min(var(--sc-icon-size,var(--sc-font-size)),90%);
@@ -46,37 +121,96 @@
   stroke-width:var(--sc-icon-stroke);
   stroke-linecap:round;
   stroke-linejoin:round;
+  transform:none;
 }
+
 .sc-rail-element:disabled,
-.sc-chevron-button-rail button:disabled {
+.sc-rail-chevron:disabled,
+.sc-chevron-button-rail button:disabled,
+.sc-square-icon-button:disabled {
   opacity:1;
   color:var(--sc-rail-disabled-foreground);
   cursor:not-allowed;
 }
-.sc-rail-element:focus-visible {
+
+.sc-rail-element:focus-visible,
+.sc-rail-chevron:focus-visible,
+.sc-square-icon-button:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:calc(var(--sc-stroke) * -1);
   z-index:2;
 }
-.sc-rail-element--disclosure .sc-chevron {
+
+.sc-rail-element--disclosure .sc-chevron,
+.sc-rail-element--disclosure-button .sc-chevron,
+.sc-rail[data-chevron-rail="true"] > svg,
+.sc-inner-section-rail .sc-chevron {
   rotate:0deg;
-  transition:rotate 450ms ease;
+  transition:rotate 150ms ease;
+  transform-origin:50% 50%;
 }
+
 .sc-rail-element--disclosure[data-expanded="true"] .sc-chevron,
-.sc-rail-element--disclosure-button[aria-expanded="true"] .sc-chevron {
+.sc-rail-element--disclosure-button[aria-expanded="true"] .sc-chevron,
+.sc-dropdown[data-open="true"] .sc-rail-element--disclosure .sc-chevron,
+.sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron,
+.sc-dropdown[data-open="true"] .sc-dropdown-trigger [data-chevron-rail="true"] > svg,
+.sc-collapsing[open] > .sc-module-head [data-chevron-rail="true"] > svg,
+.sc-library-subgroup[open] > .sc-inner-section-head .sc-chevron,
+.sc-inner-section[open] > .sc-inner-section-head .sc-chevron {
   rotate:180deg;
+  transition-delay:30ms;
+  animation:sc-chevron-drop-rise 180ms ease;
 }
+
+.sc-dropdown-trigger:active .sc-chevron,
+.sc-collapsing > summary:active .sc-chevron,
+.sc-rail-chevron:active:not(:disabled) > svg,
+.sc-rail-chevron[data-chevron-pop="true"] > svg {
+  animation:sc-rail-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
+}
+
+.sc-rail-chevron[data-press-holding="true"] > svg {
+  animation:sc-rail-chevron-hold 1.15s ease-in-out infinite;
+}
+
 .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon {
   animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes sc-rail-chevron-pop {
+  0% { scale:1; }
+  45% { scale:1.24; }
+  100% { scale:1; }
+}
+@keyframes sc-rail-chevron-hold {
+  0%,100% { scale:1; }
+  50% { scale:1.1; }
+}
+@keyframes sc-chevron-drop-rise {
+  0% { translate:0 0; }
+  35% { translate:0 2px; }
+  100% { translate:0 0; }
 }
 @keyframes sc-slider-reset-spin {
   from { transform:rotate(0deg); }
   to { transform:rotate(360deg); }
 }
+
 @media(prefers-reduced-motion:reduce) {
   .sc-rail-element--disclosure .sc-chevron,
-  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon { animation:none; transition:none; }
+  .sc-rail-element--disclosure-button .sc-chevron,
+  .sc-rail[data-chevron-rail="true"] > svg,
+  .sc-inner-section-rail .sc-chevron,
+  .sc-rail-chevron > svg,
+  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon,
+  .sc-square-icon-button,
+  .sc-square-icon-button * {
+    animation:none;
+    transition:none;
+  }
 }
+
 .sc-rail-elements-specimen {
   display:flex;
   flex-wrap:wrap;
@@ -98,11 +232,6 @@
 .sc-rail-element--reset { background:transparent; }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 
-.sc-dropdown[data-open="true"] .sc-rail-element--disclosure .sc-chevron,
-.sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron {
-  rotate:180deg;
-}
-
 .sc-rail-element--icon-button:active:not(:disabled) > svg {
-  animation:sc-counter-pop 180ms cubic-bezier(.2,.8,.2,1);
+  animation:sc-rail-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
 }

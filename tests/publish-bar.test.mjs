@@ -26,10 +26,10 @@ test("trigger text inherits the library face and weight", () => {
 });
 
 test("chevron steppers are library side-actions with up and down paths", () => {
-  assert.match(js, /class="sc-side-action" data-step="1"/);
-  assert.match(js, /class="sc-side-action" data-step="-1"/);
-  assert.match(js, /m18 15-6-6-6 6/);
-  assert.match(js, /m6 9 6 6 6-6/);
+  assert.match(js, /sc-rail-chevron--stacked sc-side-action" data-direction="up" data-step="1"/);
+  assert.match(js, /sc-rail-chevron--stacked sc-side-action" data-direction="down" data-step="-1"/);
+  assert.match(js, /StudioRailElements\.chevronSvg\("up"/);
+  assert.match(js, /StudioRailElements\.chevronSvg\("down"/);
 });
 
 test("press and hold matches the number-controls delay and repeat", () => {

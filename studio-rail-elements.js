@@ -13,19 +13,35 @@
     "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
     "M8 16H3v5"
   ];
+  const POP_MS = 220;
 
-  const svg = (path, className = "") =>
-    '<svg class="' + className + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+  function chevronSvg(direction, className = "sc-rail-chevron__glyph", { stacked = false } = {}) {
+    if (!PATHS[direction]) throw new TypeError("Unsupported chevron direction: " + direction);
+    const stroke = stacked
+      ? "var(--sc-rail-chevron-stacked-stroke)"
+      : "var(--sc-rail-chevron-stroke)";
+    return '<svg class="' + className + '" data-chevron-direction="' + direction + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + stroke + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + PATHS[direction] + '"/></svg>';
+  }
+
+  function popChevron(button) {
+    button.dataset.chevronPop = "true";
+    if (button._chevronPopTimer !== undefined) window.clearTimeout(button._chevronPopTimer);
+    button._chevronPopTimer = window.setTimeout(() => {
+      delete button.dataset.chevronPop;
+      button._chevronPopTimer = undefined;
+    }, POP_MS);
+  }
 
   function createChevronRail({
     side="start", directions=["up","down"], onStep=()=>{}, disabled=false,
-    buttonClass, labels={}, onButton, railClass="sc-word-rail sc-split-rail",
+    labels={}, onButton, railClass="sc-word-rail sc-split-rail",
     railLabel="Chevron controls", size, sliderRail=false
   }={}) {
     const orientation = directions.length === 1
       ? "single"
       : directions.length > 1 && directions.every(direction => direction === "left" || direction === "right")
         ? "horizontal" : "vertical";
+    const stacked = orientation === "vertical";
     const rail = document.createElement("span");
     rail.className = "sc-chevron-button-rail " + railClass;
     rail.dataset.rail = side;
@@ -41,20 +57,18 @@
       const delta = DELTAS[direction];
       const button = document.createElement("button");
       button.type = "button";
-      button.className = buttonClass || (orientation === "vertical" || orientation === "single" ? "sc-side-action" : "sc-value-arrow");
+      button.className = "sc-rail-chevron " + (stacked ? "sc-rail-chevron--stacked sc-side-action" : "sc-rail-chevron--full sc-value-arrow");
       button.dataset.direction = direction;
       button.dataset.chevronButton = "true";
+      button.dataset.chevronStack = stacked ? "stacked" : "full";
       button.dataset.railElement = "chevron-action";
       button.setAttribute("aria-label", labels[direction] || (LABELS[direction] + " value"));
       button.disabled = typeof disabled === "function" ? Boolean(disabled(direction, delta)) : Boolean(disabled);
-      button.innerHTML = svg(PATHS[direction]);
+      button.innerHTML = chevronSvg(direction, "sc-rail-chevron__glyph", { stacked });
+      button.addEventListener("pointerdown", () => {
+        if (!button.disabled) popChevron(button);
+      });
       button.addEventListener("click", event => {
-        button.dataset.chevronPop = "true";
-        if (button._chevronPopTimer !== undefined) window.clearTimeout(button._chevronPopTimer);
-        button._chevronPopTimer = window.setTimeout(() => {
-          delete button.dataset.chevronPop;
-          button._chevronPopTimer = undefined;
-        }, 260);
         onStep(delta, event, button, direction);
       });
       onButton?.(button, direction, delta);
@@ -69,6 +83,15 @@
     return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--' + elementKind + '" data-vt-studio-split-rail data-vt-split-icon-section data-rail="' + side + '" data-rail-element="' + elementKind + '" aria-hidden="true" ' + extra + '>' + iconMarkup + '</span>';
   }
 
+  function disclosureRailMarkup({ side="end", extra='data-chevron-rail="true"' }={}) {
+    return iconRailMarkup({
+      kind: "disclosure",
+      iconMarkup: chevronSvg("down", "sc-rail-element__glyph sc-chevron sc-rail-chevron__glyph"),
+      side,
+      extra
+    });
+  }
+
   function createDisclosureButton({ label="Expand", expanded=false, disabled=false, className="sc-rail-element sc-rail-element--disclosure-button", onActivate }={}) {
     const button = document.createElement("button");
     button.type = "button";
@@ -77,7 +100,7 @@
     button.setAttribute("aria-label", label);
     button.setAttribute("aria-expanded", String(Boolean(expanded)));
     button.disabled = Boolean(disabled);
-    button.innerHTML = svg(PATHS.down, "sc-rail-element__glyph sc-chevron");
+    button.innerHTML = chevronSvg("down", "sc-rail-element__glyph sc-chevron sc-rail-chevron__glyph");
     if (onActivate) button.addEventListener("click", event => onActivate(event, button));
     return button;
   }
@@ -111,6 +134,7 @@
   }
 
   globalThis.StudioRailElements = Object.freeze({
-    createChevronRail, iconRailMarkup, createDisclosureButton, createResetButton, createIconButton
+    chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
+    createDisclosureButton, createResetButton, createIconButton
   });
 })();

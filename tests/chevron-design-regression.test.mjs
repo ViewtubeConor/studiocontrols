@@ -23,7 +23,8 @@ test("all dropdown split variants use the shared trailing chevron rail", async (
 test("Legend Multi-Select uses the shared chevron rail without losing its label or count badge", async () => {
   const app = await read("../app.js");
   const runtime = await read("../legend-multi.js");
-  assert.match(runtime, /const CHEVRON_RAIL = '<span class="sc-rail sc-split-rail"[^']*data-rail="end"[^']*data-chevron-rail="true"/);
+  assert.match(runtime, /disclosureRailMarkup/);
+  assert.match(runtime, /data-chevron-rail="true"/);
   assert.match(runtime, /sc-split-shell sc-split-control sc-dropdown-trigger sc-legend-trigger/);
   assert.match(runtime, /data-end-rail="true"/);
   assert.match(runtime, /class="sc-legend-label"/);

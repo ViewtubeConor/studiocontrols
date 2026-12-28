@@ -12,16 +12,12 @@ test("word and number toggle faces inherit the lighter primary default", async (
 
 test("word and number arrow glyphs inherit the canonical black color and source geometry", async () => {
   const css = await readFile(new URL("../studio-controls.css", import.meta.url), "utf8");
+  const railCss = await readFile(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
   const buttonStart = css.indexOf(".sc-value-arrow,.sc-side-action {");
   const buttonRule = css.slice(buttonStart, css.indexOf("}", buttonStart));
-  const valueStart = css.indexOf(".sc-value-arrow svg {");
-  const valueRule = css.slice(valueStart, css.indexOf("}", valueStart));
-  const sideStart = css.indexOf(".sc-side-action svg {");
-  const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
   assert.ok(buttonStart >= 0 && buttonRule.includes("color:#000"));
-  for (const rule of [valueRule, sideRule]) {
-    assert.ok(rule.includes("width:82%") || rule.includes("width:calc(var(--sc-height)*.41)"));
-    assert.ok(rule.includes("height:82%") || rule.includes("height:calc(var(--sc-height)*.41)"));
-    assert.ok(rule.includes("stroke-width:var(--sc-chevron-stroke)") || rule.includes("stroke-width:calc(var(--sc-chevron-stroke)*2)"));
-  }
+  assert.match(railCss, /width:var\(--sc-rail-glyph-size\)/);
+  assert.match(railCss, /width:var\(--sc-rail-glyph-size-stacked\)/);
+  assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
+  assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stacked-stroke\)/);
 });

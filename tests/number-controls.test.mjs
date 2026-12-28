@@ -46,7 +46,9 @@ test("number controls inherit all five global tiers, shared focus, rail geometry
   const css = await read("../studio-controls.css");
   const tokens = await read("../tokens.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
-  for (const rule of ["--sc-split-rail-track", "sc-counter-pop", "sc-counter-hold-pulse", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule));
+  const railCss = await read("../studio-rail-elements.css");
+  for (const rule of ["--sc-split-rail-track", "500ms ease-out", "prefers-reduced-motion"]) assert.ok(css.includes(rule));
+  for (const rule of ["sc-rail-chevron-pop", "sc-rail-chevron-hold"]) assert.ok(railCss.includes(rule));
   assert.ok(js.includes("focusHoldMs") && js.includes("vtInteractionFocus"));
 });
 

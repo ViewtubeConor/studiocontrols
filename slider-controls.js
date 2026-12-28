@@ -35,7 +35,6 @@
     root.dataset.vtStudioSlider = layout === "left-reset" ? "split-left-reset" : "split-" + layout;
     root.dataset.vtStudioControl = "true";
     root.dataset.controlId = id;
-    root.dataset.size = "standard";
     root.setAttribute("role", "group");
     root.setAttribute("aria-label", label);
     if (disabled) root.setAttribute("aria-disabled", "true");
@@ -62,12 +61,10 @@
 
     const resetRail = document.createElement("span");
     resetRail.className = "sc-slider-reset-rail";
-    resetRail.dataset.size = "standard";
     const resetButton = window.StudioRailElements.createResetButton({
       label:"Reset " + label + " to its original setting",
       disabled:Boolean(disabled) || current === resetValue
     });
-    resetButton.dataset.size = "standard";
     const cancelResetAnimation = () => {
       if (resetTimer !== null) window.clearTimeout(resetTimer);
       resetTimer = null;
@@ -156,7 +153,7 @@
       side,
       directions:["up","down"],
       railLabel:"Slider value adjustment",
-      sliderRail:true,size:"standard",
+      sliderRail:true,
       disabled:direction => disabled || (direction === "up" ? current >= max : current <= min),
       onStep:(delta,_event,button)=> {
         if (button._didRepeat) { button._didRepeat=false; return; }
