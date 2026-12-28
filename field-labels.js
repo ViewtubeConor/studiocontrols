@@ -1,18 +1,49 @@
 /**
- * Field labels section. Builds labelled specimens from the library's own factories
- * (inputField, StudioSplitButton, StudioTextArea in app.js) so no control markup is duplicated here.
- * Every label is one .sc-fl-tag inside one .sc-fl host; see field-labels.css.
+ * Field Label settings composition.
+ * One live preview is built from the library factories; configuration choices replace
+ * stacked specimens while keeping every supported label treatment selectable.
  */
 (() => {
+  "use strict";
   if (typeof document === "undefined" || typeof inputField !== "function") return;
-  const PLACEMENTS = [
+
+  const FIXED_PLACEMENTS = [
     ["top-start", "TOP · START"], ["top-center", "TOP · CENTER"], ["top-end", "TOP · END"],
     ["bottom-start", "BOTTOM · START"], ["bottom-center", "BOTTOM · CENTER"], ["bottom-end", "BOTTOM · END"],
   ];
+  const COMPONENT_OPTIONS = [
+    { value: "input", label: "TEXT INPUT" },
+    { value: "button", label: "BUTTON" },
+    { value: "textarea", label: "TEXT AREA" },
+    { value: "text-box", label: "TEXT BOX" },
+  ];
+  const PLACEMENT_OPTIONS = {
+    input: [{ value: "fixed", label: "FIXED" }, { value: "floating", label: "FLOATING" }],
+    button: [{ value: "fixed", label: "FIXED" }],
+    textarea: [{ value: "fixed", label: "FIXED" }, { value: "floating", label: "FLOATING" }],
+    "text-box": [{ value: "side", label: "SIDE LABEL" }],
+  };
+  const VARIANT_OPTIONS = {
+    fixed: FIXED_PLACEMENTS.map(([value, label]) => ({ value, label })),
+    floating: [
+      { value: "none", label: "NO SPLIT" }, { value: "left", label: "SPLIT LEFT" },
+      { value: "right", label: "SPLIT RIGHT" }, { value: "double", label: "DOUBLE SPLIT" },
+    ],
+    side: [{ value: "colored", label: "COLORED · L7 SPINE" }, { value: "black", label: "BLACK · L24 EDGE TAPE" }],
+  };
+  const FIXED_SPLITS = [
+    { value: "none", label: "NO SPLIT" },
+    { value: "double", label: "DOUBLE SPLIT" },
+  ];
   let serial = 0;
-  const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
 
-  const host = ({ kind, placement, split, control, node, text }) => {
+  const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
+  const state = { component: "input", placement: "fixed", variant: "top-start", style: "current" };
+  const selected = (options, value) => options.find((option) => option.value === value) || options[0];
+  const splitFor = () => state.placement === "floating" ? state.variant : "none";
+  const labelText = () => state.placement === "side" ? (state.variant === "black" ? "SCRIPT" : "NOTES") : "LABEL";
+
+  const fieldHost = ({ kind, placement, split, control, node, text }) => {
     const wrapper = document.createElement("div");
     wrapper.className = "sc-fl";
     wrapper.dataset.labelKind = kind;
@@ -24,7 +55,7 @@
     tag.textContent = text;
     if (kind === "fixed") tag.dataset.placement = placement;
     if (editable) {
-      editable.id = `sc-fl-${serial += 1}`;
+      editable.id = `sc-fl-${++serial}`;
       editable.removeAttribute("aria-label");
       tag.htmlFor = editable.id;
       if (kind === "floating") { editable.value = ""; editable.placeholder = " "; }
@@ -33,47 +64,122 @@
     }
     wrapper.append(tag, node);
     const stage = document.createElement("div");
-    stage.className = "sc-stage";
+    stage.className = "sc-stage sc-fl-preview-stage";
     stage.append(wrapper);
     return stage;
   };
 
-  const input = (split) => parse(inputField(`sc-fl-src-${serial += 1}`, "simple", split));
-  const button = (split) => parse(StudioSplitButton(split));
-  const textarea = () => parse(StudioTextArea(`sc-fl-src-${serial += 1}`)).querySelector(".sc-textarea");
-
-  const group = (title, stages) => {
-    const wrap = document.createElement("div");
-    const heading = document.createElement("div");
-    heading.className = "sc-family-versions";
-    heading.textContent = title;
-    const grid = document.createElement("div");
-    grid.className = "sc-family-container";
-    grid.append(...stages);
-    wrap.append(heading, grid);
-    return wrap;
+  const sideLabelHost = () => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "sc-side-label-surface";
+    wrapper.dataset.sideLabel = state.variant;
+    const field = parse(StudioTextBox());
+    field.classList.add("sc-side-label-field");
+    const tag = document.createElement("span");
+    tag.className = "sc-side-label-tag";
+    tag.setAttribute("aria-hidden", "true");
+    const word = document.createElement("span");
+    word.textContent = labelText();
+    tag.append(word);
+    wrapper.append(tag, field);
+    const stage = document.createElement("div");
+    stage.className = "sc-stage sc-side-label-stage";
+    stage.append(wrapper);
+    return stage;
   };
 
-  const STYLES = [["current", "CURRENT"], ["floating", "FLOATING-BASED"]];
-  const styleToggle = (section) => {
-    const bar = document.createElement("div");
-    bar.className = "sc-fl-switch";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Fixed label style");
-    const buttons = STYLES.map(([value, text]) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.dataset.flStyle = value;
-      b.textContent = text;
-      b.setAttribute("aria-pressed", String(value === section.dataset.flStyle));
-      b.addEventListener("click", () => {
-        section.dataset.flStyle = value;
-        buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === b)));
-      });
-      return b;
+  const optionsForVariant = () => {
+    if (state.placement === "fixed") {
+      return state.component === "textarea" ? VARIANT_OPTIONS.fixed : FIXED_PLACEMENTS.map(([value, label]) => ({ value, label }));
+    }
+    if (state.placement === "floating") {
+      return state.component === "textarea"
+        ? [{ value: "none", label: "NO SPLIT" }]
+        : state.component === "button" ? [] : VARIANT_OPTIONS.floating;
+    }
+    return VARIANT_OPTIONS.side;
+  };
+
+  const pickerMarkup = (key, label, options, value) => {
+    const current = selected(options, value);
+    const id = "sc-fl-" + key + "-menu";
+    const items = options.map((option) =>
+      `<button class="sc-option" type="button" role="option" aria-selected="${option.value === current.value}" data-value="${option.value}"><span class="sc-option-label">${option.label}</span></button>`
+    ).join("");
+    return `
+      <div class="sc-grid-picker sc-fl-picker" data-fl-picker="${key}">
+        <div class="sc-control-label">${label}</div>
+        <div class="sc-dropdown sc-scope" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="compact" data-fixed-size="compact" data-split="right">
+          <button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-end-rail="true" data-fl-trigger aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" aria-label="${label}">
+            <span class="sc-split-label sc-face" data-fl-value>${current.label}</span>${rail("chevron", "end", 'data-chevron-rail="true"')}
+          </button>
+          <div class="sc-menu" id="${id}" role="listbox" aria-label="${label}" data-menu-split="right">${items}</div>
+        </div>
+      </div>`;
+  };
+
+  const renderPreview = (preview) => {
+    let stage;
+    if (state.placement === "side") {
+      stage = sideLabelHost();
+    } else if (state.component === "button") {
+      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.variant === "top-start" ? "none" : "none", control: "button", node: parse(StudioSplitButton("none")), text: "LABEL" });
+    } else if (state.component === "textarea") {
+      const node = parse(StudioTextArea("sc-fl-textarea-" + (++serial))).querySelector(".sc-textarea");
+      stage = fieldHost({ kind: state.placement, placement: state.variant, split: "none", control: "textarea", node, text: "LABEL" });
+    } else {
+      const split = splitFor();
+      stage = fieldHost({ kind: state.placement, placement: state.variant, split, control: "input", node: parse(inputField("sc-fl-input-" + (++serial), "simple", split)), text: "LABEL" });
+    }
+    preview.replaceChildren(stage);
+  };
+
+  const renderSettings = (section) => {
+    const placementOptions = PLACEMENT_OPTIONS[state.component];
+    if (!placementOptions.some((option) => option.value === state.placement)) state.placement = placementOptions[0].value;
+    const variants = optionsForVariant();
+    if (!variants.some((option) => option.value === state.variant)) state.variant = variants[0].value;
+
+    const component = pickerMarkup("component", "COMPONENT", COMPONENT_OPTIONS, state.component);
+    const placement = pickerMarkup("placement", "LABEL PLACEMENT", placementOptions, state.placement);
+    const variant = pickerMarkup("variant", state.placement === "fixed" ? "POSITION" : state.placement === "floating" ? "SPLIT CONFIGURATION" : "SIDE LABEL STYLE", variants, state.variant);
+    const style = state.placement === "fixed"
+      ? pickerMarkup("style", "LABEL TREATMENT", [{ value: "current", label: "STANDARD CHIP" }, { value: "floating", label: "INSET-STROKE CHIP" }], state.style)
+      : "";
+    section.querySelector("[data-fl-settings]").innerHTML = component + placement + variant + style;
+    section.dataset.flStyle = state.style;
+    section.querySelectorAll("[data-fl-picker='variant'], [data-fl-picker='style']").forEach((picker) => {
+      picker.hidden = picker.dataset.flPicker === "variant" && variants.length < 2;
     });
-    bar.append(...buttons);
-    return bar;
+    renderPreview(section.querySelector("[data-fl-preview]"));
+  };
+
+  const closeDropdown = (dropdown, restoreFocus = false) => {
+    dropdown.dataset.open = "false";
+    dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "false");
+    if (restoreFocus) dropdown.querySelector("[data-fl-trigger]")?.focus();
+  };
+  const openDropdown = (dropdown) => {
+    dropdown.dataset.open = "true";
+    dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "true");
+  };
+  const applyChoice = (picker, option) => {
+    const key = picker.dataset.flPicker;
+    const value = option.dataset.value;
+    if (key === "component") {
+      state.component = value;
+      state.placement = PLACEMENT_OPTIONS[value][0].value;
+      state.variant = optionsForVariant()[0].value;
+    } else if (key === "placement") {
+      state.placement = value;
+      state.variant = optionsForVariant()[0].value;
+    } else if (key === "variant") {
+      state.variant = value;
+    } else if (key === "style") {
+      state.style = value;
+    }
+    closeDropdown(picker.querySelector(".sc-dropdown"), true);
+    renderSettings(picker.closest('[data-primitive="StudioFieldLabel"]'));
   };
 
   const mount = () => {
@@ -82,26 +188,55 @@
     const section = document.createElement("section");
     section.className = "sc-section";
     section.dataset.primitive = "StudioFieldLabel";
-    section.dataset.flStyle = "current";
-    section.innerHTML = `<div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel</p></div>
-      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · COLORED SIDE LABEL · BLACK SIDE LABEL</div>`;
-    section.querySelector(".sc-section-head").after(styleToggle(section));
-    PLACEMENTS.forEach(([placement, title]) => {
-      const fixed = (split, make, control) => host({ kind: "fixed", placement, split, control, node: make(split), text: "LABEL" });
-      section.append(group(`FIXED · ${title}`, [
-        fixed("none", input, "input"), fixed("double", input, "input"),
-        fixed("none", button, "button"), fixed("double", button, "button"),
-      ]));
-    });
-    const floating = (split) => host({ kind: "floating", split, control: "input", node: input(split), text: "LABEL" });
-    section.append(group("FLOATING · TEXT INPUT · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT", ["none", "left", "right", "double"].map(floating)));
-    section.append(group("TEXT AREA · FIXED · FLOATING", [
-      host({ kind: "fixed", placement: "top-start", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
-      host({ kind: "floating", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
-    ]));
+    section.dataset.flStyle = state.style;
+    section.innerHTML = `
+      <div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel · CONFIGURABLE SPECIMEN</p></div>
+      <div class="sc-fl-settings" data-fl-settings></div>
+      <div class="sc-fl-preview-wrap">
+        <div class="sc-family-versions">LIVE PREVIEW · ACTIVE CONFIGURATION</div>
+        <div class="sc-fl-preview" data-fl-preview></div>
+      </div>`;
     root.append(section);
-    if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier").value);
-    if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format").value);
+    renderSettings(section);
+
+    section.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-fl-trigger]");
+      if (trigger) {
+        const dropdown = trigger.closest(".sc-dropdown");
+        dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
+        return;
+      }
+      const option = event.target.closest('[role="option"][data-value]');
+      if (!option) return;
+      const picker = option.closest("[data-fl-picker]");
+      if (picker) applyChoice(picker, option);
+    });
+    section.addEventListener("keydown", (event) => {
+      const dropdown = event.target.closest(".sc-dropdown");
+      if (!dropdown) return;
+      const options = [...dropdown.querySelectorAll('[role="option"]')];
+      if (event.key === "Escape") { event.preventDefault(); closeDropdown(dropdown, true); }
+      else if ((event.key === "Enter" || event.key === " ") && event.target.closest("[data-fl-trigger]")) {
+        event.preventDefault();
+        dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (dropdown.dataset.open !== "true") openDropdown(dropdown);
+        else {
+          const active = options.findIndex((option) => option.dataset.active === "true");
+          const next = Math.max(0, Math.min(options.length - 1, active + (event.key === "ArrowDown" ? 1 : -1)));
+          options.forEach((option, index) => { option.dataset.active = String(index === next); });
+          options[next]?.focus();
+        }
+      }
+    });
+    document.addEventListener("pointerdown", (event) => {
+      section.querySelectorAll('.sc-dropdown[data-open="true"]').forEach((dropdown) => {
+        if (!dropdown.contains(event.target)) closeDropdown(dropdown);
+      });
+    });
+    if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
+    if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format")?.value || "one-line");
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
