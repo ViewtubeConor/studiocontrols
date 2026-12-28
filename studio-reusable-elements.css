@@ -22,6 +22,9 @@
   border-bottom:var(--sc-stroke) solid var(--sc-border);
 }
 .sc-reusable-element:last-child { border-bottom:0; }
+/* hideSiblings() marks excluded specimen children with [hidden]; canonical
+   component CSS sets display:flex/grid on those children, so force it off here. */
+.sc-reusable-element [hidden] { display:none !important; }
 .sc-reusable-element__copy {
   display:grid;
   grid-template-columns:minmax(0,1fr);
