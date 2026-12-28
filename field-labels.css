@@ -143,7 +143,7 @@
 .sc-fl-picker .sc-dropdown { position: relative; width: 100%; min-width: 0; }
 .sc-fl-picker .sc-dropdown[data-open="true"] { z-index: 40; }
 .sc-fl-picker .sc-dropdown-trigger { width: 100%; min-width: 0; }
-.sc-fl-picker .sc-menu { top: auto; bottom: calc(100% + var(--sc-dropdown-menu-gap)); max-height: calc(var(--sc-height) * 10); overflow-y: auto; }
+.sc-fl-picker .sc-menu { top: auto; bottom: auto; top: calc(100% + var(--sc-dropdown-menu-gap)); max-height: calc(var(--sc-height) * 10); overflow-y: auto; }
 .sc-fl-preview-wrap { display: grid; gap: 8px; min-width: 0; padding-top: 12px; border-top: var(--sc-stroke) solid #000; }
 .sc-fl-preview { display: flex; align-items: center; width: 100%; min-width: 0; min-height: calc(var(--sc-height) + var(--sc-fl-height) + 12px); padding: 8px 0; }
 .sc-fl-preview-stage { width: 100%; }
