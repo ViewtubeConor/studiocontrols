@@ -416,7 +416,7 @@ function applyTextFormat(format) {
   document.querySelectorAll("[data-text-base]").forEach((node) => {
     if (node.closest(".sc-input-shell")) return;
     const base = node.dataset.textBase;
-    const subtitle = textSubtitles[base] || "Studio control text and supporting detail";
+    const subtitle = node.hasAttribute("data-text-subtitle") ? node.dataset.textSubtitle : (textSubtitles[base] || "Studio control text and supporting detail");
     node.dataset.textFormat = format;
     if (format === "one-line") {
       node.textContent = base;
