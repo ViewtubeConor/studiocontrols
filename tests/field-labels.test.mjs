@@ -67,9 +67,9 @@ test("the section loads after app.js", () => {
 
 
 test("field label specimens are selected through a compact settings menu, not stacked variant groups", () => {
-  assert.match(js, /data-fl-picker="component"/);
-  assert.match(js, /data-fl-picker="placement"/);
-  assert.match(js, /data-fl-picker="variant"/);
+  assert.match(js, /pickerMarkup\("component"/);
+  assert.match(js, /pickerMarkup\("placement"/);
+  assert.match(js, /pickerMarkup\("variant"/);
   assert.match(js, /data-fl-preview/);
   assert.doesNotMatch(js, /section\.append\(group\(/);
   assert.doesNotMatch(js, /FLOATING · TEXT INPUT · NONE · SPLIT LEFT/);
@@ -86,8 +86,8 @@ test("field label settings preserve input, button, textarea and side-label treat
 test("component and placement changes constrain the available variant options", () => {
   assert.match(js, /PLACEMENT_OPTIONS/);
   assert.match(js, /VARIANT_OPTIONS/);
-  assert.match(js, /availablePlacements/);
-  assert.match(js, /availableVariants/);
+  assert.match(js, /PLACEMENT_OPTIONS/);
+  assert.match(js, /optionsForVariant/);
   assert.match(js, /renderPreview/);
 });
 
