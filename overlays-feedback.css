@@ -75,46 +75,26 @@
 .sc-overlay-popover[data-align="end"] .sc-overlay-popover__panel { left:auto; right:0; }
 .sc-overlay-popover__panel[hidden] { display:none; }
 .sc-overlay-family .sc-overlay-panel-copy { font-size:var(--sco-body); font-weight:800; text-transform:none; }
-/* Alerts and toast cards use the same split shell, rails, and editable-field face as the
-   canonical button/dropdown/input primitives. Tone changes semantics and glyph only. */
+/* Alerts and toast cards compose the canonical split shell. The split shell owns
+   height, border, rail track, icon size, and secondary rail fill; only the
+   editable centre face applies the shared field-rest treatment. */
 .sc-overlay-alert {
-  display:grid;
-  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
-  align-items:stretch;
   width:100%;
   min-width:0;
-  min-height:var(--sc-height);
-  height:auto;
-}
-.sc-overlay-alert[data-end-rail="true"] {
-  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
-}
-.sc-overlay-alert > .sc-overlay-alert__rail,
-.sc-overlay-alert > .sc-overlay-alert__dismiss {
-  align-self:stretch;
-  min-height:var(--sc-height);
-}
-.sc-overlay-alert > .sc-overlay-alert__rail svg,
-.sc-overlay-alert > .sc-overlay-alert__dismiss svg {
-  display:block;
-  width:min(var(--sc-icon-size),90%);
-  height:min(var(--sc-icon-size),90%);
-  min-width:0;
-  min-height:0;
-  stroke-width:var(--sc-icon-stroke);
+  height:var(--sc-height);
 }
 .sc-overlay-alert__copy {
   display:flex;
-  align-items:center;
+  align-items:stretch;
   justify-content:space-between;
-  gap:var(--sc-space);
+  gap:0;
   grid-column:2;
   min-width:0;
-  min-height:var(--sc-height);
-  padding:calc(var(--sc-height)*.181818);
-  background:var(--sc-field-rest);
+  height:100%;
+  min-height:0;
+  padding:0;
+  background:transparent;
   color:#000;
-  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
 }
 .sc-overlay-alert__text {
   position:relative;
@@ -123,10 +103,12 @@
   align-items:center;
   justify-content:center;
   min-width:0;
-  min-height:var(--sc-height);
+  min-height:0;
+  height:100%;
   overflow:hidden;
-  background:transparent;
+  background:var(--sc-field-rest);
   color:#000;
+  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
   text-align:center;
   pointer-events:none;
 }
@@ -136,7 +118,8 @@
   align-items:center;
   justify-content:center;
   min-width:0;
-  min-height:var(--sc-height);
+  min-height:0;
+  height:100%;
   padding:0 calc(var(--sc-height)*.181818);
   border:0;
   border-left:var(--sc-stroke) solid var(--sc-border);
@@ -145,10 +128,8 @@
   color:#000;
   text-decoration:underline;
 }
-.sc-overlay-alert__dismiss {
-  grid-column:3;
-}
-.sc-overlay-alert__dismiss svg { fill:none; }
+.sc-overlay-alert__dismiss { grid-column:3; }
+
 .sc-overlay-portal { position:fixed; inset:0; z-index:800; display:grid; background:rgb(0 0 0 / 45%); }
 .sc-overlay-portal[data-kind="modal"] { place-items:center; padding:16px; }
 .sc-overlay-portal[data-kind="drawer"][data-side="right"] { justify-items:end; }
