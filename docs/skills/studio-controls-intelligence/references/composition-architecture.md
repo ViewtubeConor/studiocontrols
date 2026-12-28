@@ -1,55 +1,45 @@
-# Composition architecture
+# Composition Architecture — Intelligence Reference Index
 
-## Composition principle
-Compose stable primitives to create larger controls and modules. The composition owns arrangement and orchestration; its child primitives retain their own semantic and behavioral contracts.
+This document is the entry point for composition-related work in the Studio Controls Intelligence System. The former short architecture note has been expanded into a set of focused, authoritative references. Load the specialist document relevant to the task rather than duplicating its rules here.
 
-## Composition layers
-1. Primitive: smallest reusable interaction/control.
-2. Family composition: coordinated set of related primitives with a shared task.
-3. Module: bounded header/body/footer or disclosure unit.
-4. Page/specimen composition: organizes examples and settings for inspection.
+## Core principle
 
-Do not create a new primitive for a layout-only grouping. Do not turn a meaningful reusable interaction into anonymous markup solely to avoid naming it.
+Compose stable primitives, elements, and components into modules and larger compositions. A composition owns arrangement and orchestration; child building blocks retain their own semantic, behavioral, accessibility, and internal geometry contracts.
 
-## Ownership boundaries
-A composition must define:
-- Which element owns the outer perimeter.
-- Which element owns each divider.
-- Which child owns each interaction and focus stop.
-- How width, height, tier and overflow are constrained.
-- How open/closed or selected states propagate.
-- Which source controls shared geometry.
-- Which parts are optional or configurable.
+A composition is not a uniformly resized collection of controls. When proportional sizing is enabled, it has an explicit reference blueprint, immutable original child tiers, property ownership, and declared scaling policies.
 
-Every border and divider should have one clear owner. Avoid doubled strokes and accidental gaps. A module header may own the divider to its body while the module frame owns the outer perimeter; document and test the arrangement.
+## Reference map
 
-## Split and module architecture
-Split rails are structural regions, not automatically separate buttons. A rail is independently interactive only when the contract requires an independent action and its semantics/focus order are correct.
+- [Composition Design & Scaling System](./composition-design-and-scaling-system.md) — foundational contract: hierarchy, eight canonical tiers, reference blueprint, scaling policies, metadata, opt-in migration, create/adjust/redesign workflows, and governance.
+- [Composition Ownership, Structure & Layout](./composition-ownership-and-layout.md) — perimeter/divider ownership, child-vs-composition properties, split rails, modules, responsive layout, and interaction semantics.
+- [Composition Sizing Resolver](./composition-sizing-resolver.md) — pure resolver inputs/outputs, follow-base and preserve-ratio calculations, canonical candidate selection, tie-breaking, and reversibility.
+- [Composition Testing & Visual QA](./composition-testing-and-visual-qa.md) — automated, integration, isolation, eight-tier browser, responsive, accessibility, and evidence requirements.
+- [Interactive Checklist Case Study](./interactive-checklist-case-study.md) — worked example with Standard reference, Standard module/input, Compact subtitle, Supreme X-checkbox, and fixed Mini spectrum tag.
 
-For collapsing modules:
-- Preserve native disclosure semantics where the existing contract uses details/summary.
-- Keep disclosure affordance and accessible state synchronized.
-- Ensure the body remains in layout until the intended closing transition completes, when that is the established contract.
-- Respect reduced motion.
-- Prevent content width from expanding the shell or creating horizontal overflow.
-- Preserve stable header geometry when open and closed unless explicitly changed.
+## Which reference to load
 
-For top split modules:
-- Separate header anatomy from body content.
-- Reuse text-field behavior only when the body is genuinely an editable text surface.
-- Avoid a decorative wrapper around a control if the entire body is intended to be the input surface.
+| Assignment | Read |
+|---|---|
+| Create or redesign a composition | Design & Scaling System + Ownership & Layout |
+| Change composition sizing or tier behavior | Design & Scaling System + Sizing Resolver |
+| Change module, split, divider, or responsive structure | Ownership & Layout |
+| Add or modify proportional resolver logic | Sizing Resolver + Testing & Visual QA |
+| Migrate a composition to proportional scaling | Design & Scaling System + Resolver + Testing & Visual QA |
+| Work on Interactive Checklist | Checklist Case Study + Design & Scaling System |
+| Review or certify a composition | Testing & Visual QA + relevant case study |
 
-## Grid and responsive composition
-Prefer one-column full-width specimen layouts on narrow viewports unless the brief calls for a dense matrix. Do not let desktop grid columns force mobile controls into a narrow left rail with unused whitespace. Use minmax(0,1fr), min-width:0 and overflow rules deliberately; verify actual rendered layout.
+## Protected architecture rules
 
-## Composition acceptance
-Check:
-- Perimeter and divider ownership.
-- No nested interactive controls.
-- Correct tab order and keyboard behavior.
-- Stable open/closed geometry.
-- No accidental width growth.
-- Content wrapping and long labels.
-- Mobile full-width behavior.
-- Shared geometry inheritance.
-- All child controls retain their own semantics.
+- Every scalable composition explicitly declares its reference tier; never infer it from the largest child or current rendered state.
+- Original child tiers are immutable during normal scaling.
+- Child sizing resolves from original metrics and selected composition tier, never from a previously resolved tier.
+- Only canonical Studio tiers are emitted; no intermediate/custom primitive tiers.
+- Property ownership is explicit: composition layout does not override child component geometry.
+- Fixed exceptions are intentional, documented, and property-scoped.
+- Proportional scaling is opt-in; legacy offsets and existing compositions are not silently migrated.
+- Shared canonical metrics and component sources remain authoritative.
+- Resolver math is pure; rendering and CSS are separate.
+- Returning to the reference tier restores original assignments exactly.
+- Validate both calculations and actual rendered output at all eight tiers.
+
+For the detailed normative rules, the Design & Scaling System is authoritative. For existing implementation facts, inspect the current target branch and canonical source files; these documents do not imply that every proposed runtime feature is already implemented.
