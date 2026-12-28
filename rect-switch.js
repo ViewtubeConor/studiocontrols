@@ -35,7 +35,6 @@
     root.setAttribute("aria-label", label);
     root.disabled = Boolean(disabled);
 
-    // Pill-side variants get an extra class for outer radius treatment
     if (layout === "pill-side" || layout === "pill-side-right") {
       root.classList.add("sc-rect-switch--pill-side");
       if (layout === "pill-side-right") root.classList.add("sc-rect-switch--pill-side-right");
@@ -72,7 +71,6 @@
     } else if (layout === "split-right" || layout === "pill-side-right") {
       root.append(face, track);
     } else {
-      // split-left and pill-side (default switch on left)
       root.append(track, face);
     }
 
@@ -101,52 +99,137 @@
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='rect-switch']")) return;
 
-  const FIELDS = [
-    { label: "TAGS", checked: true, layout: "split-left" },
-    { label: "NOTES", checked: true, layout: "split-right" },
-    { label: "CENTER SWITCH", checked: true, layout: "center", startText: "AUTOMATIC", endText: "MANUAL" },
-    { label: "FIXED CENTER", checked: false, layout: "center", labelKind: "fixed", placement: "top-center" },
-    { label: "FLOATING CENTER", checked: true, layout: "center", labelKind: "floating" },
-    // New pill-side variants — connected shell, single divider, pill radius only on switch side, circular knob
-    { label: "TAGS", checked: true, layout: "pill-side" },
-    { label: "NOTES", checked: false, layout: "pill-side-right" },
-  ];
-
-  const section = document.createElement("section");
-  section.className = "sc-section sc-rect-switch-family";
-  section.dataset.primitiveFamily = "rect-switch";
-  section.innerHTML =
-    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>STUDIORECTSWITCH · FIVE LAYOUTS + PILL-SIDE</p></div>' +
-    '<div class="sc-family-versions">TAGS · NOTES (REVERSE SPLIT RIGHT) · CENTER SWITCH · FIXED CENTER · FLOATING CENTER · PILL-SIDE · PILL-SIDE RIGHT</div>' +
-    '<div class="sc-rect-switch-examples" data-rect-switch-examples></div>';
-
-  const examples = section.querySelector("[data-rect-switch-examples]");
-  FIELDS.forEach((field, index) => {
-    const control = createStudioRectSwitch({
-      id: "studio-rect-switch-" + index,
-      label: field.label,
-      checked: field.checked,
-      layout: field.layout,
-      startText: field.startText,
-      endText: field.endText,
+  // Shared specimen plan used by both geometry sections:
+  // 1. Pair (left + right)
+  // 2. Row both-left
+  // 3. Row both-right
+  // 4. Row crossed (left component right-switch, right component left-switch)
+  function mountSpecimenSet(container, {
+    pairLeft,
+    pairRight,
+    bothLeft,
+    bothRight,
+    crossedLeft,
+    crossedRight,
+    idPrefix,
+  }) {
+    const pair = document.createElement("div");
+    pair.className = "sc-rect-switch-examples sc-rect-switch-examples--pair";
+    pair.innerHTML = '<div class="sc-rect-switch-subhead">PAIR · LEFT + RIGHT</div>';
+    const pairRow = document.createElement("div");
+    pairRow.className = "sc-rect-switch-examples sc-rect-switch-examples--row";
+    [
+      { label: "TAGS", checked: true, layout: pairLeft },
+      { label: "NOTES", checked: true, layout: pairRight },
+    ].forEach((field, i) => {
+      pairRow.append(createStudioRectSwitch({
+        id: idPrefix + "-pair-" + i,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      }));
     });
-    if (field.labelKind) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "sc-fl sc-fl--rect-switch-center";
-      wrapper.dataset.labelKind = field.labelKind;
-      wrapper.setAttribute("data-label-kind", field.labelKind);
-      wrapper.dataset.labelControl = "switch";
-      wrapper.dataset.split = "none";
-      const tag = document.createElement("span");
-      tag.className = "sc-fl-tag";
-      tag.textContent = field.label;
-      tag.setAttribute("aria-hidden", "true");
-      if (field.placement) tag.dataset.placement = field.placement;
-      wrapper.append(tag, control);
-      examples.append(wrapper);
-    } else {
-      examples.append(control);
-    }
+    pair.append(pairRow);
+
+    const blockA = document.createElement("div");
+    blockA.className = "sc-rect-switch-pill-block";
+    blockA.innerHTML = '<div class="sc-rect-switch-subhead">ROW · BOTH SWITCHES LEFT</div>';
+    const rowA = document.createElement("div");
+    rowA.className = "sc-rect-switch-examples sc-rect-switch-examples--row";
+    [
+      { label: "TAGS", checked: true, layout: bothLeft },
+      { label: "NOTES", checked: true, layout: bothLeft },
+    ].forEach((field, i) => {
+      rowA.append(createStudioRectSwitch({
+        id: idPrefix + "-both-left-" + i,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      }));
+    });
+    blockA.append(rowA);
+
+    const blockB = document.createElement("div");
+    blockB.className = "sc-rect-switch-pill-block";
+    blockB.innerHTML = '<div class="sc-rect-switch-subhead">ROW · BOTH SWITCHES RIGHT</div>';
+    const rowB = document.createElement("div");
+    rowB.className = "sc-rect-switch-examples sc-rect-switch-examples--row";
+    [
+      { label: "TAGS", checked: false, layout: bothRight },
+      { label: "NOTES", checked: true, layout: bothRight },
+    ].forEach((field, i) => {
+      rowB.append(createStudioRectSwitch({
+        id: idPrefix + "-both-right-" + i,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      }));
+    });
+    blockB.append(rowB);
+
+    const blockC = document.createElement("div");
+    blockC.className = "sc-rect-switch-pill-block";
+    blockC.innerHTML = '<div class="sc-rect-switch-subhead">ROW · CROSSED</div>';
+    const rowC = document.createElement("div");
+    rowC.className = "sc-rect-switch-examples sc-rect-switch-examples--row";
+    [
+      { label: "TAGS", checked: true, layout: crossedLeft },
+      { label: "NOTES", checked: false, layout: crossedRight },
+    ].forEach((field, i) => {
+      rowC.append(createStudioRectSwitch({
+        id: idPrefix + "-crossed-" + i,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      }));
+    });
+    blockC.append(rowC);
+
+    container.append(pair, blockA, blockB, blockC);
+  }
+
+  // ------------------------------------------------------------------
+  // RECTANGULAR SWITCH section — square handles, rectangular shell
+  // ------------------------------------------------------------------
+  const rectSection = document.createElement("section");
+  rectSection.className = "sc-section sc-rect-switch-family";
+  rectSection.dataset.primitiveFamily = "rect-switch";
+  rectSection.innerHTML =
+    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>STUDIORECTSWITCH · RECTANGULAR GEOMETRY</p></div>' +
+    '<div class="sc-family-versions">PAIR · BOTH LEFT · BOTH RIGHT · CROSSED</div>' +
+    '<div data-rect-switch-rectangular></div>';
+
+  mountSpecimenSet(rectSection.querySelector("[data-rect-switch-rectangular]"), {
+    pairLeft: "split-left",
+    pairRight: "split-right",
+    bothLeft: "split-left",
+    bothRight: "split-right",
+    crossedLeft: "split-right",
+    crossedRight: "split-left",
+    idPrefix: "studio-rect-switch-rect",
   });
-  host.append(section);
+
+  // ------------------------------------------------------------------
+  // PILL-SIDE SWITCH section — circular handles, pill outer radius
+  // Same designs as rectangular section
+  // ------------------------------------------------------------------
+  const pillSection = document.createElement("section");
+  pillSection.className = "sc-section sc-rect-switch-family sc-rect-switch-family--pill";
+  pillSection.dataset.primitiveFamily = "rect-switch-pill";
+  pillSection.innerHTML =
+    '<div class="sc-section-head"><h2>PILL-SIDE SWITCH</h2><p>STUDIORECTSWITCH · PILL GEOMETRY</p></div>' +
+    '<div class="sc-family-versions">PAIR · BOTH LEFT · BOTH RIGHT · CROSSED</div>' +
+    '<div data-rect-switch-pill></div>';
+
+  mountSpecimenSet(pillSection.querySelector("[data-rect-switch-pill]"), {
+    pairLeft: "pill-side",
+    pairRight: "pill-side-right",
+    bothLeft: "pill-side",
+    bothRight: "pill-side-right",
+    crossedLeft: "pill-side-right",
+    crossedRight: "pill-side",
+    idPrefix: "studio-rect-switch-pill",
+  });
+
+  host.append(rectSection, pillSection);
 })();
