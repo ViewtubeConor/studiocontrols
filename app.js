@@ -193,7 +193,7 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
     data-pop="false" data-counter-enabled="${counter}" data-success="false"
     aria-label="${label}" aria-pressed="false">
     <span class="sc-square-icon-stage" data-vt-square-icon-stage>
-      <span data-vt-square-icon-current>${icon(kind)}</span>
+      <span data-vt-square-icon-current>${preset==="vault-star" ? '<svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.36L12 17.37l-5.7 3 1.09-6.36-4.62-4.5 6.38-.93z"/></svg>' : icon(kind)}</span>
       ${effect==="download-success" ? `<span class="sc-square-icon-alternate">${icon("check")}</span>` : ""}
     </span>
     ${effect==="bell-ring" ? `<span class="sc-square-alert-dot" data-vt-square-alert-dot aria-hidden="true"></span>` : ""}
@@ -216,7 +216,7 @@ const StudioSquareIconButtons = () => {
       ${StudioSquareIconButton({icon:"download",label:"DOWNLOAD TO CHECK SUCCESS DEMO",preset:"download-check",effect:"download-success",tooltip:"DOWNLOAD"})}
     </div>
     <div class="sc-square-icon-row" aria-label="Vault filmstrip star variant">
-      ${StudioSquareIconButton({icon:"star",label:"VAULT FILMSTRIP STAR · PIN / UNPIN",variant:"v3",effect:"toggle",preset:"vault-star",tooltip:"PIN ASSET"})}
+      ${StudioSquareIconButton({icon:"star",label:"VAULT FILMSTRIP STAR",variant:"v3",effect:"toggle",preset:"vault-star",tooltip:"PIN ASSET"})}
     </div>
     <div class="sc-square-icon-row" aria-label="Tooltip and badge variants">
       ${StudioSquareIconButton({icon:"info",label:"TOOLTIP ON HOVER OR FOCUS",preset:"info",effect:"tooltip",tooltip:"EDIT ITEM"})}
