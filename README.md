@@ -15,7 +15,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
 - `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.\n- `StudioOverlays` — standalone tooltip, popover, modal, drawer, alert and toast-stack APIs with a five-tier overlay contract.
 
-The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum. StudioSpectrumTag is a documented Vault-specific geometry exception, not a sixth global size tier.
+The overlay family uses the five source-supported tiers: Supreme, Standard, Compact, Mini and Micro. The global settings UI also retains the existing Titanic, Macro and Medium options for legacy families; each family exposes only its supported variants. StudioSpectrumTag is a documented Vault-specific geometry exception, not a global size tier.
 
 ## Run
 
