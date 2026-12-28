@@ -1,7 +1,7 @@
 name: Primitive contract tests
 on:
   push:
-    branches: [main, build/standalone-studio-controls-library]
+    branches: [main, build/standalone-studio-controls-library, feat/studio-overlays-feedback-2026-12-27]
   pull_request:
 jobs:
   test:
