@@ -13,7 +13,8 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
 - `StudioSegmentedButton` — exclusive ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
 - `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
-- `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.\n- `StudioOverlays` — standalone tooltip, popover, modal, drawer, alert and toast-stack APIs with a five-tier overlay contract.
+- `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.
+- `StudioOverlays` — standalone tooltip, popover, modal, drawer, alert and toast-stack APIs with a five-tier overlay contract.
 
 The overlay family uses the five source-supported tiers: Supreme, Standard, Compact, Mini and Micro. The global settings UI also retains the existing Titanic, Macro and Medium options for legacy families; each family exposes only its supported variants. StudioSpectrumTag is a documented Vault-specific geometry exception, not a global size tier.
 
@@ -31,7 +32,8 @@ npm test
 
 ## Architecture
 
-- `tokens.css` — one local global token authority, pair variables, five source-supported overlay tiers and three legacy/extended tiers\n- `overlays-feedback.css` / `overlays-feedback.js` — token-driven overlay presentation, accessible interaction helpers and toast manager
+- `tokens.css` — one local global token authority, pair variables, five source-supported overlay tiers and three legacy/extended tiers
+- `overlays-feedback.css` / `overlays-feedback.js` — token-driven overlay presentation, accessible interaction helpers and toast manager
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
@@ -39,7 +41,8 @@ npm test
 - `app.js` — six direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
-- `index.html` — Direct Primitives library, including the Overlays & Feedback family\n- `reference-html/overlays-feedback/studio-overlays-feedback.html` — self-contained overlay reference specimen
+- `index.html` — Direct Primitives library, including the Overlays & Feedback family
+- `reference-html/overlays-feedback/studio-overlays-feedback.html` — self-contained overlay reference specimen
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
