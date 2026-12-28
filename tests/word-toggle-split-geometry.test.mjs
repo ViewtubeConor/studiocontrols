@@ -53,5 +53,5 @@ test("up/down action icons have one authoritative sizing rule with no later over
   const iconRule = declaration(css, ".sc-side-action svg", "width");
   assert.equal(iconRule, "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
   assert.equal(declaration(css, ".sc-side-action svg", "height"), "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
-  assert.equal(declaration(css, ".sc-side-action svg", "stroke-width"), "calc(var(--sc-chevron-stroke)*2)");
+  assert.equal(declaration(css, ".sc-side-action svg", "stroke-width"), "var(--sc-icon-stroke)");
 });
