@@ -75,9 +75,9 @@
     return root;
   }
 
-  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat = "title-subtitle" }) {
+  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat }) {
     const safeTone = TONES.includes(tone) ? tone : "info";
-    const format = textFormatOf(textFormat);
+    const format = textFormatOf(textFormat || document.documentElement.dataset.textFormat || "title-subtitle");
     const root = make("div", "sc-split-shell sc-split-control sc-overlay-alert");
     root.dataset.split = "left";
     root.dataset.tone = safeTone;
@@ -93,6 +93,8 @@
     const copy = make("div", "sc-overlay-alert__copy");
     const text = make("div", "sc-face sc-overlay-alert__text");
     text.dataset.textFormat = format;
+    text.dataset.textBase = title || "";
+    text.dataset.textSubtitle = message || "";
     const primaryText = title || "";
     text.append(make("span", "sc-text-title", esc(primaryText)));
     if (message && format !== "one-line") text.append(make("span", "sc-text-subtitle", esc(message)));
@@ -266,9 +268,9 @@
     alertHost.style.display = "grid";
     alertHost.style.gap = "8px";
     alertHost.append(
-      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", textFormat:"two-line", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
-      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", textFormat:"title-subtitle", size:size() }),
-      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", textFormat:"one-line", size:size() })
+      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
+      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", onDismiss:()=>{}, size:size() }),
+      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", size:size() })
     );
     const modalTrigger = button("OPEN MODAL", "sc-overlay-trigger");
     modalTrigger.addEventListener("click", () => createDialog({
