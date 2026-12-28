@@ -29,6 +29,10 @@
   --sco-focus: var(--sc-focus);
   --sco-body: max(10px, calc(var(--sco-font) * .42));
   --sco-small: max(9px, calc(var(--sco-font) * .3));
+  color: #000;
+  font-family: var(--sc-font, Inter, sans-serif);
+  font-weight: 1000;
+  line-height: 1.15;
 }
 .sc-overlay-family button, .sc-overlay-portal button { font: inherit; color: inherit; cursor: pointer; }
 .sc-overlay-family button:focus-visible, .sc-overlay-trigger:focus-visible, .sc-overlay-portal button:focus-visible,
