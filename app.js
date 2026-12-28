@@ -215,6 +215,9 @@ const StudioSquareIconButtons = () => {
       ${StudioSquareIconButton({icon:"thumbs-up",label:"LIKE WITH LIVE COUNTER",preset:"like",effect:"like",counter:true,tooltip:"LIKE"})}
       ${StudioSquareIconButton({icon:"download",label:"DOWNLOAD TO CHECK SUCCESS DEMO",preset:"download-check",effect:"download-success",tooltip:"DOWNLOAD"})}
     </div>
+    <div class="sc-square-icon-row" aria-label="Vault filmstrip star variant">
+      ${StudioSquareIconButton({icon:"star",label:"VAULT FILMSTRIP STAR · PIN / UNPIN",variant:"v3",effect:"toggle",preset:"vault-star",tooltip:"PIN ASSET"})}
+    </div>
     <div class="sc-square-icon-row" aria-label="Tooltip and badge variants">
       ${StudioSquareIconButton({icon:"info",label:"TOOLTIP ON HOVER OR FOCUS",preset:"info",effect:"tooltip",tooltip:"EDIT ITEM"})}
       ${StudioSquareIconButton({icon:"bell",label:"NOTIFICATION BADGE",preset:"bell",effect:"notification",badge:"3",tooltip:"3 NEW"})}
