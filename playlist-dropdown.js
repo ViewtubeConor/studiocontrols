@@ -47,8 +47,8 @@
       .replace('placeholder=" "', `placeholder="${escapeHTML(createPlaceholder)}" autocomplete="off" maxlength="150" data-playlist-name`)
       .replace('aria-label="STUDIO UI"', 'aria-label="New playlist name"');
     const searchField = inputField(`playlist-search-${nextFieldId++}`, "simple", "double")
-      .replace(rail("search", "start"), `<button class="sc-rail sc-split-rail" type="button" data-rail="start" data-playlist-search-clear aria-label="Clear search">${icon("x")}</button>`)
-      .replace(rail("scan-search", "end"), `<button class="sc-rail sc-split-rail" type="button" data-rail="end" data-playlist-search-go aria-label="Search playlists">${icon("search")}</button>`)
+      .replace(rail("search", "start"), StudioRailElements.iconButtonRailMarkup({ iconMarkup: icon("x"), side: "start", label: "Clear search", extra: "data-playlist-search-clear" }))
+      .replace(rail("scan-search", "end"), StudioRailElements.iconButtonRailMarkup({ iconMarkup: icon("search"), side: "end", label: "Search playlists", extra: "data-playlist-search-go" }))
       .replace('value="STUDIO UI"', 'value=""')
       .replace('placeholder=" "', `placeholder="${escapeHTML(searchPlaceholder)}" autocomplete="off" data-playlist-search`)
       .replace('aria-label="STUDIO UI"', 'aria-label="Search playlists"');

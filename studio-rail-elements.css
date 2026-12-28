@@ -1,16 +1,25 @@
 /* Canonical Studio rail-element contract.
    tokens.css owns the square face and divider-inclusive track dimensions.
-   This file owns shared button states and icon treatment only. */
+   This file owns shared button states, 1:1 geometry and icon treatment. */
 :root {
   --sc-rail-disabled-foreground: color-mix(in srgb,#fff 50%,var(--sc-secondary) 50%);
+  --sc-rail-icon-color: #000;
+}
+.sc-rail-element,
+.sc-rail,
+.sc-split-rail,
+.sc-word-rail,
+.sc-chevron-button-rail {
+  box-sizing:border-box;
+  color:var(--sc-rail-icon-color);
 }
 .sc-rail-element {
-  box-sizing:border-box;
   aspect-ratio:1 / 1;
-  color:#000;
 }
 .sc-rail-element--icon,
-.sc-rail-element--disclosure {
+.sc-rail-element--disclosure,
+.sc-split-rail[data-rail-element="disclosure"],
+.sc-split-rail[data-rail-element="icon"] {
   display:grid;
   place-items:center;
 }
@@ -31,13 +40,26 @@
   border:0;
   border-radius:0;
   background:var(--sc-secondary);
-  color:#000;
+  color:var(--sc-rail-icon-color);
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
+.sc-rail.sc-rail-element--icon-button,
+.sc-split-shell > .sc-rail-element--icon-button {
+  flex:0 0 auto;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  min-height:0;
+  max-height:none;
+  background:var(--sc-secondary);
+}
 .sc-rail-element__glyph,
 .sc-rail-element__reset-icon,
-.sc-rail-element--icon-button > svg {
+.sc-rail-element--icon-button > svg,
+.sc-rail-element--disclosure > svg,
+.sc-split-shell > .sc-rail > svg {
   display:block;
   width:min(var(--sc-icon-size,var(--sc-font-size)),90%);
   height:min(var(--sc-icon-size,var(--sc-font-size)),90%);
@@ -47,24 +69,40 @@
   stroke-linecap:round;
   stroke-linejoin:round;
 }
+.sc-rail-element--disclosure > svg,
+.sc-rail-element--disclosure-button > svg,
+.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg,
+.sc-chevron-button-square .sc-side-action svg,
+.sc-chevron-button-square .sc-value-arrow svg {
+  width:var(--sc-chevron-size);
+  height:var(--sc-chevron-size);
+  stroke-width:var(--sc-chevron-stroke);
+}
 .sc-rail-element:disabled,
-.sc-chevron-button-rail button:disabled {
+.sc-rail:disabled,
+.sc-value-arrow:disabled,
+.sc-side-action:disabled {
   opacity:1;
   color:var(--sc-rail-disabled-foreground);
   cursor:not-allowed;
 }
+.sc-chevron-button-rail button:disabled { opacity:1; color:var(--sc-rail-disabled-foreground); }
 .sc-rail-element:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:calc(var(--sc-stroke) * -1);
   z-index:2;
 }
-.sc-rail-element--disclosure .sc-chevron {
+.sc-rail-element--disclosure .sc-chevron,
+.sc-rail-element--disclosure-button .sc-chevron {
   rotate:0deg;
   transition:rotate 450ms ease;
 }
 .sc-rail-element--disclosure[data-expanded="true"] .sc-chevron,
 .sc-rail-element--disclosure-button[aria-expanded="true"] .sc-chevron {
   rotate:180deg;
+}
+.sc-rail-element--reset {
+  background:transparent;
 }
 .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon {
   animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
@@ -75,6 +113,7 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .sc-rail-element--disclosure .sc-chevron,
+  .sc-rail-element--disclosure-button .sc-chevron,
   .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon { animation:none; transition:none; }
 }
 .sc-rail-elements-specimen {
@@ -92,14 +131,17 @@
 }
 .sc-rail-element-demo > .sc-rail-element--icon-button,
 .sc-rail-element-demo > .sc-rail-element--disclosure-button,
-.sc-rail-element-demo > .sc-rail-element--reset {
+.sc-rail-element-demo > .sc-rail-element--reset,
+.sc-rail-element-demo > .sc-chevron-button-square {
   flex:0 0 var(--sc-rail-size);
 }
 .sc-rail-element--reset { background:transparent; }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 
 .sc-dropdown[data-open="true"] .sc-rail-element--disclosure .sc-chevron,
-.sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron {
+.sc-collapsing[open] .sc-rail-element--disclosure .sc-chevron,
+.sc-dropdown[data-open="true"] [data-rail-element="disclosure"] .sc-chevron,
+.sc-collapsing[open] [data-rail-element="disclosure"] .sc-chevron {
   rotate:180deg;
 }
 

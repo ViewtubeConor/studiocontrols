@@ -26,4 +26,5 @@
   min-height:var(--sc-rail-size);
   max-height:var(--sc-rail-size);
   align-self:center;
+  background:transparent;
 }

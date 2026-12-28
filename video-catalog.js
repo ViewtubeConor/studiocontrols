@@ -92,53 +92,12 @@
     node.addEventListener("focusin", pulse);
   };
 
-  // Side toggle with the same DOM contract as createWordControl({ layout: "side" }) in word-toggles.js.
-  const glyph = (direction) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + (direction === "up" ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6") + '"/></svg>';
+  // Side toggle imports the canonical word-control source so catalog filters share the same square rails.
   const sideToggle = ({ id, label, options, value, arrowSide, onChange }) => {
-    let current = Math.max(0, options.indexOf(value));
-    const root = document.createElement("div");
-    root.className = "sc-word-control";
-    root.dataset.layout = "side";
-    root.dataset.arrowSide = arrowSide;
-    root.dataset.controlId = id;
-    root.setAttribute("role", "group");
-    root.setAttribute("aria-label", label);
-    const face = document.createElement("span");
-    face.className = "sc-word-face";
-    face.setAttribute("aria-live", "polite");
-    face.setAttribute("aria-atomic", "true");
-    const paint = (direction) => {
-      const text = document.createElement("span");
-      text.textContent = options[current];
-      face.replaceChildren(text);
-      face.title = options[current];
-      root.dataset.value = options[current];
-      face.dataset.motion = direction > 0 ? "next" : direction < 0 ? "previous" : "rest";
-    };
-    const step = (direction) => {
-      current = (current + direction + options.length) % options.length;
-      paint(direction);
-      onChange(options[current]);
-    };
-    const rail = document.createElement("span");
-    rail.className = "sc-word-rail sc-split-rail";
-    rail.dataset.rail = arrowSide === "left" ? "start" : "end";
-    ["up", "down"].forEach((direction) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "sc-side-action";
-      button.setAttribute("aria-label", direction === "up" ? "Previous option" : "Next option");
-      button.innerHTML = glyph(direction);
-      button.addEventListener("click", () => step(direction === "up" ? -1 : 1));
-      rail.append(button);
+    const root = window.StudioWordToggles.createWordControl({
+      id, label, options, value, layout: "side", arrowSide
     });
-    paint(0);
-    if (arrowSide === "left") root.append(rail, face); else root.append(face, rail);
-    root.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1); }
-    });
-    holdFocus(root);
+    root.addEventListener("wordchange", (event) => onChange(event.detail.value));
     return root;
   };
 
@@ -172,8 +131,8 @@
 
   // Fixed double-split search input: X (clear) on the left rail, magnifier on the right rail.
   const searchField = (id) => inputField(id, "simple", "double")
-    .replace(rail("search", "start"), '<button class="sc-rail sc-split-rail" type="button" data-rail="start" data-vc-clear aria-label="Clear search">' + icon("x") + '</button>')
-    .replace(rail("scan-search", "end"), '<button class="sc-rail sc-split-rail" type="button" data-rail="end" data-vc-search aria-label="Search">' + icon("search") + '</button>')
+    .replace(rail("search", "start"), window.StudioRailElements.iconButtonRailMarkup({ iconMarkup: icon("x"), side: "start", label: "Clear search", extra: "data-vc-clear" }))
+    .replace(rail("scan-search", "end"), window.StudioRailElements.iconButtonRailMarkup({ iconMarkup: icon("search"), side: "end", label: "Search", extra: "data-vc-search" }))
     .replace('value="STUDIO UI"', 'value=""')
     .replace('placeholder=" "', 'placeholder="SEARCH BY TITLE" autocomplete="off"')
     .replace('aria-label="STUDIO UI"', 'aria-label="Search videos"');

@@ -17,7 +17,7 @@
   --scg-cols: 2;
   --scg-rows: 2;
   --scg-gap: var(--sc-stroke);
-  /* Intentional context exception: grid cells remove the control perimeter, so the full cell height is the square rail face; the track adds one divider stroke. */
+  /* Intentional context exception: grid cells remove the control perimeter, so the full cell height is the square rail face; the track adds one divider stroke. Specimens inherit these tokens because rail geometry is no longer reset by each [data-size] rule. */
   --sc-rail-size: var(--sc-height);
   --sc-split-rail-track: calc(var(--sc-height) + var(--sc-stroke));
 

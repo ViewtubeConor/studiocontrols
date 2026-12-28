@@ -20,9 +20,9 @@ test("closed trigger is a double split: 16:9 thumbnail rail, title, chevron rail
 test("menu opens with a double-split search input (X left, magnifier right) above the compact labeled toggle", async () => {
   const js = await read("../video-catalog.js");
   assert.ok(js.includes('inputField(id, "simple", "double")'));
-  assert.ok(js.includes('data-rail="start" data-vc-clear'));
+  assert.ok(js.includes('side: "start"') && js.includes("data-vc-clear"));
   assert.ok(js.includes('icon("x")'));
-  assert.ok(js.includes('data-rail="end" data-vc-search'));
+  assert.ok(js.includes('side: "end"') && js.includes("data-vc-search"));
   assert.ok(js.includes('icon("search")'));
   assert.ok(js.includes("SEARCH BY TITLE"));
   const search = js.indexOf("sc-video-catalog-menu__search");
@@ -40,7 +40,8 @@ test("filter toggle keeps ViewTube's two-line SORT BY: / :VIDEOS label and optio
   assert.ok(js.includes('["ALL VIDEOS", "SHORTS ONLY", "LONG FORM ONLY"]'));
   assert.ok(js.includes('["DATE", "VIEWS", "LENGTH", "TITLE"]'));
   assert.doesNotMatch(js, /<select/);
-  for (const hook of ["sc-word-control", "sc-word-face", "sc-word-rail", "sc-side-action"]) assert.ok(js.includes(hook), "missing word-toggle hook " + hook);
+  assert.ok(js.includes("StudioWordToggles.createWordControl"), "catalog filters must import the canonical word-control source");
+  assert.ok(js.includes('layout: "side"'));
 });
 
 test("search area is primary filled, rows are divider-only with a thumbnail, index badge, title and three icon tags", async () => {

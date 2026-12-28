@@ -17,6 +17,19 @@
   const svg = (path, className = "") =>
     '<svg class="' + className + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
 
+  const chevronSvg = (direction, className = "sc-rail-element__glyph sc-chevron") =>
+    svg(PATHS[direction], className);
+
+  function activatePop(button, key, duration) {
+    button.dataset[key] = "true";
+    const timerKey = "_" + key + "Timer";
+    if (button[timerKey] !== undefined) window.clearTimeout(button[timerKey]);
+    button[timerKey] = window.setTimeout(() => {
+      delete button.dataset[key];
+      button[timerKey] = undefined;
+    }, duration);
+  }
+
   function createChevronRail({
     side="start", directions=["up","down"], onStep=()=>{}, disabled=false,
     buttonClass, labels={}, onButton, railClass="sc-word-rail sc-split-rail",
@@ -49,12 +62,7 @@
       button.disabled = typeof disabled === "function" ? Boolean(disabled(direction, delta)) : Boolean(disabled);
       button.innerHTML = svg(PATHS[direction]);
       button.addEventListener("click", event => {
-        button.dataset.chevronPop = "true";
-        if (button._chevronPopTimer !== undefined) window.clearTimeout(button._chevronPopTimer);
-        button._chevronPopTimer = window.setTimeout(() => {
-          delete button.dataset.chevronPop;
-          button._chevronPopTimer = undefined;
-        }, 260);
+        activatePop(button, "chevronPop", 260);
         onStep(delta, event, button, direction);
       });
       onButton?.(button, direction, delta);
@@ -63,10 +71,41 @@
     return rail;
   }
 
+  function createDirectionalButton({
+    direction="right", label, disabled=false, onStep=()=>{}, className
+  }={}) {
+    if (direction !== "left" && direction !== "right") throw new TypeError("Directional buttons support left or right");
+    const rail = createChevronRail({
+      side: direction === "left" ? "start" : "end",
+      directions: [direction],
+      disabled,
+      labels: label ? { [direction]: label } : {},
+      railLabel: label || ((direction === "left" ? "Previous" : "Next") + " value"),
+      onStep
+    });
+    if (className) rail.classList.add(className);
+    rail.dataset.railElement = direction === "left" ? "left-button" : "right-button";
+    return rail;
+  }
+
   function iconRailMarkup({ iconMarkup, side="end", extra="", kind="icon" }={}) {
     if (typeof iconMarkup !== "string" || !iconMarkup) throw new TypeError("iconMarkup is required");
     const elementKind = kind === "disclosure" ? "disclosure" : "icon";
     return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--' + elementKind + '" data-vt-studio-split-rail data-vt-split-icon-section data-rail="' + side + '" data-rail-element="' + elementKind + '" aria-hidden="true" ' + extra + '>' + iconMarkup + '</span>';
+  }
+
+  function disclosureRailMarkup({ side="end", extra='data-chevron-rail="true"' }={}) {
+    return iconRailMarkup({
+      kind: "disclosure",
+      side,
+      extra,
+      iconMarkup: chevronSvg("down", "sc-icon sc-chevron sc-rail-element__glyph")
+    });
+  }
+
+  function iconButtonRailMarkup({ iconMarkup, side="end", label="Icon action", extra="", disabled=false }={}) {
+    if (typeof iconMarkup !== "string" || !iconMarkup) throw new TypeError("iconMarkup is required");
+    return '<button class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon-button" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="' + side + '"' + (extra ? " " + extra : "") + ' data-rail-element="icon-button" aria-label="' + label + '"' + (disabled ? " disabled" : "") + ">" + iconMarkup + "</button>";
   }
 
   function createDisclosureButton({ label="Expand", expanded=false, disabled=false, className="sc-rail-element sc-rail-element--disclosure-button", onActivate }={}) {
@@ -77,7 +116,7 @@
     button.setAttribute("aria-label", label);
     button.setAttribute("aria-expanded", String(Boolean(expanded)));
     button.disabled = Boolean(disabled);
-    button.innerHTML = svg(PATHS.down, "sc-rail-element__glyph sc-chevron");
+    button.innerHTML = chevronSvg("down");
     if (onActivate) button.addEventListener("click", event => onActivate(event, button));
     return button;
   }
@@ -111,6 +150,7 @@
   }
 
   globalThis.StudioRailElements = Object.freeze({
-    createChevronRail, iconRailMarkup, createDisclosureButton, createResetButton, createIconButton
+    createChevronRail, createDirectionalButton, iconRailMarkup, disclosureRailMarkup,
+    iconButtonRailMarkup, createDisclosureButton, createResetButton, createIconButton
   });
 })();

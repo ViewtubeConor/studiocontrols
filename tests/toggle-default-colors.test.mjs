@@ -20,8 +20,8 @@ test("word and number arrow glyphs inherit the canonical black color and source 
   const sideRule = css.slice(sideStart, css.indexOf("}", sideStart));
   assert.ok(buttonStart >= 0 && buttonRule.includes("color:#000"));
   for (const rule of [valueRule, sideRule]) {
-    assert.ok(rule.includes("width:82%") || rule.includes("width:calc(var(--sc-height)*.41)"));
-    assert.ok(rule.includes("height:82%") || rule.includes("height:calc(var(--sc-height)*.41)"));
+    assert.ok(rule.includes("width:82%") || rule.includes("width:min(var(--sc-icon-size,var(--sc-font-size)),90%)"));
+    assert.ok(rule.includes("height:82%") || rule.includes("height:min(var(--sc-icon-size,var(--sc-font-size)),90%)"));
     assert.ok(rule.includes("stroke-width:var(--sc-chevron-stroke)") || rule.includes("stroke-width:calc(var(--sc-chevron-stroke)*2)"));
   }
 });

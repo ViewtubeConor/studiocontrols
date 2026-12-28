@@ -96,3 +96,45 @@ test("component grid reapplies its borderless square geometry to each tier-scope
   const grid = await read("studio-component-grid.css");
   assert.match(grid, /\.sc-component-grid \.sc-component-grid__cell,\s*\.sc-component-grid \.sc-component-grid__cell \[data-size\]\s*\{[\s\S]*?--sc-rail-size:\s*var\(--sc-height\);[\s\S]*?--sc-split-rail-track:\s*calc\(var\(--sc-height\) \+ var\(--sc-stroke\)\)/);
 });
+
+test("rail tokens live on :root so data-size specimens inherit grid square geometry", async () => {
+  const tokens = await read("tokens.css");
+  assert.match(tokens, /:root\s*\{[\s\S]*--sc-rail-size:\s*calc\(var\(--sc-height\)\s*-\s*\(var\(--sc-stroke\)\s*\*\s*2\)\)/);
+  assert.match(tokens, /:root\s*\{[\s\S]*--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.doesNotMatch(tokens, /\[data-size\]\s*\{[^}]*--sc-rail-size/s);
+});
+
+test("left, right, disclosure, icon and reset elements share the canonical factory", async () => {
+  const source = await read("studio-rail-elements.js");
+  const app = await read("app.js");
+  const catalog = await read("video-catalog.js");
+  const groups = await read("library-groups.js");
+  assert.match(source, /createDirectionalButton/);
+  assert.match(source, /disclosureRailMarkup/);
+  assert.match(source, /iconButtonRailMarkup/);
+  assert.match(app, /createDirectionalButton/);
+  assert.match(app, /disclosureRailMarkup/);
+  assert.match(app, /data-rail-demo="left"/);
+  assert.match(app, /data-rail-demo="right"/);
+  assert.match(app, /data-rail-demo="icon"/);
+  assert.match(catalog, /StudioRailElements\.iconButtonRailMarkup/);
+  assert.match(catalog, /StudioWordToggles\.createWordControl/);
+  assert.ok(groups.includes('[data-primitive="StudioRailElements"]'));
+});
+
+test("standalone left and right chevron squares drop the leftover horizontal divider", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /\.sc-chevron-button-square > \.sc-chevron-button-rail\[data-rail="start"\],\s*\.sc-chevron-button-square > \.sc-chevron-button-rail\[data-rail="end"\]\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.sc-chevron-button-rail\[data-orientation="single"\]::after\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(css, /\.sc-word-rail\s*>\s*\.sc-side-action:first-child\s*\{[^}]*border-bottom/);
+});
+
+test("disabled directional and reset rails keep full opacity with 50/50 foreground", async () => {
+  const css = await read("studio-controls.css");
+  const elements = await read("studio-rail-elements.css");
+  assert.match(elements, /color:\s*var\(--sc-rail-disabled-foreground\)/);
+  assert.doesNotMatch(css, /\.sc-(?:value-arrow|side-action):disabled\s*\{[^}]*opacity:\s*\.35/s);
+  assert.doesNotMatch(css, /\.sc-number-control \.sc-(?:value-arrow|side-action):disabled\s*\{[^}]*opacity:\s*\.35/s);
+  const slider = await read("slider-geometry.css");
+  assert.match(slider, /\.sc-slider-control\[data-layout="left"\][\s\S]*?grid-template-columns:\s*var\(--sc-split-rail-track\)/);
+});
