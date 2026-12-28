@@ -1,32 +1,32 @@
 /* Studio Overlays & Feedback — scoped standalone port of ViewTube .vt-x-*.
    All geometry, type, focus and pair colors resolve from canonical tokens.css. */
 .sc-overlay-family {
-  --sco-h: var(--sc-height, 44px);
-  --sco-stroke: var(--sc-stroke, 3px);
-  --sco-radius: var(--sc-radius, 6px);
-  --sco-font: var(--sc-font-size, 38px);
-  --sco-a: var(--sc-primary, var(--pair-a, #36e0f6));
-  --sco-b: var(--sc-secondary, var(--pair-b, #ff7f6b));
-  --sco-focus: var(--sc-focus, 1.95px);
+  --sco-h: var(--sc-height);
+  --sco-stroke: var(--sc-stroke);
+  --sco-radius: var(--sc-radius);
+  --sco-font: var(--sc-font-size);
+  --sco-a: var(--sc-primary);
+  --sco-b: var(--sc-secondary);
+  --sco-focus: var(--sc-focus);
   --sco-body: max(10px, calc(var(--sco-font) * .42));
   --sco-small: max(9px, calc(var(--sco-font) * .3));
   width: 100%;
   min-width: 0;
   color: #000;
   font-family: var(--sc-font);
-  font-weight: 1000;
+  font-weight: var(--sc-weight);
   line-height: 1.15;
 }
 .sc-overlay-family *, .sc-overlay-family *::before, .sc-overlay-family *::after,
 .sc-overlay-portal *, .sc-overlay-portal *::before, .sc-overlay-portal *::after { box-sizing: border-box; }
 .sc-overlay-family [data-sc-overlay-size], .sc-overlay-portal[data-sc-overlay-size] {
-  --sco-h: var(--sc-height, 44px);
-  --sco-stroke: var(--sc-stroke, 3px);
-  --sco-radius: var(--sc-radius, 6px);
-  --sco-font: var(--sc-font-size, 38px);
-  --sco-a: var(--sc-primary, var(--pair-a, #36e0f6));
-  --sco-b: var(--sc-secondary, var(--pair-b, #ff7f6b));
-  --sco-focus: var(--sc-focus, 1.95px);
+  --sco-h: var(--sc-height);
+  --sco-stroke: var(--sc-stroke);
+  --sco-radius: var(--sc-radius);
+  --sco-font: var(--sc-font-size);
+  --sco-a: var(--sc-primary);
+  --sco-b: var(--sc-secondary);
+  --sco-focus: var(--sc-focus);
   --sco-body: max(10px, calc(var(--sco-font) * .42));
   --sco-small: max(9px, calc(var(--sco-font) * .3));
 }
@@ -47,7 +47,7 @@
   padding:0 calc(var(--sco-h)*.2); border:var(--sco-stroke) solid #000;
   border-radius:var(--sco-radius); background:var(--sco-a); color:#000;
   font-size:var(--sco-small); font-weight:1000; line-height:1; text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke,1px) currentColor;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
 }
 .sc-overlay-family .sc-overlay-trigger--secondary { background:var(--sco-b); }
 .sc-overlay-family .sc-overlay-tooltip { position:relative; display:inline-flex; }
@@ -112,7 +112,7 @@
   height:var(--sco-h); min-height:var(--sco-h); max-height:var(--sco-h);
   border-bottom:var(--sco-stroke) solid #000; background:var(--sco-a);
   font-size:var(--sco-font); font-weight:1000; line-height:1; text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke,1px) currentColor;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
 }
 .sc-overlay-dialog[data-tone] .sc-overlay-dialog__head { background:var(--sco-tone); }
 .sc-overlay-dialog__title { display:flex; align-items:center; min-width:0; overflow:hidden; padding:0 6px; white-space:nowrap; }
