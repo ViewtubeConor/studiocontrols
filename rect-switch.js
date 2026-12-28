@@ -35,7 +35,6 @@
     root.setAttribute("aria-label", label);
     root.disabled = Boolean(disabled);
 
-    // Pill-side variants get an extra class for outer radius treatment
     if (layout === "pill-side" || layout === "pill-side-right") {
       root.classList.add("sc-rect-switch--pill-side");
       if (layout === "pill-side-right") root.classList.add("sc-rect-switch--pill-side-right");
@@ -72,7 +71,6 @@
     } else if (layout === "split-right" || layout === "pill-side-right") {
       root.append(face, track);
     } else {
-      // split-left and pill-side (default switch on left)
       root.append(track, face);
     }
 
@@ -101,52 +99,119 @@
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='rect-switch']")) return;
 
-  const FIELDS = [
-    { label: "TAGS", checked: true, layout: "split-left" },
-    { label: "NOTES", checked: true, layout: "split-right" },
-    { label: "CENTER SWITCH", checked: true, layout: "center", startText: "AUTOMATIC", endText: "MANUAL" },
-    { label: "FIXED CENTER", checked: false, layout: "center", labelKind: "fixed", placement: "top-center" },
-    { label: "FLOATING CENTER", checked: true, layout: "center", labelKind: "floating" },
-    // New pill-side variants — connected shell, single divider, pill radius only on switch side, circular knob
-    { label: "TAGS", checked: true, layout: "pill-side" },
-    { label: "NOTES", checked: false, layout: "pill-side-right" },
-  ];
-
+  // ------------------------------------------------------------------
+  // 85c.1 — Rectangular versions only (two components)
+  // One as-is (switch left), one flipped (switch right)
+  // ------------------------------------------------------------------
   const section = document.createElement("section");
   section.className = "sc-section sc-rect-switch-family";
   section.dataset.primitiveFamily = "rect-switch";
   section.innerHTML =
-    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>STUDIORECTSWITCH · FIVE LAYOUTS + PILL-SIDE</p></div>' +
-    '<div class="sc-family-versions">TAGS · NOTES (REVERSE SPLIT RIGHT) · CENTER SWITCH · FIXED CENTER · FLOATING CENTER · PILL-SIDE · PILL-SIDE RIGHT</div>' +
-    '<div class="sc-rect-switch-examples" data-rect-switch-examples></div>';
+    '<div class="sc-section-head"><h2>RECTANGULAR SWITCH</h2><p>85c.1 · TWO VERSIONS</p></div>' +
+    '<div class="sc-family-versions">SWITCH LEFT · SWITCH RIGHT (FLIPPED)</div>' +
+    '<div class="sc-rect-switch-examples sc-rect-switch-examples--pair" data-rect-switch-rectangular></div>';
 
-  const examples = section.querySelector("[data-rect-switch-examples]");
-  FIELDS.forEach((field, index) => {
-    const control = createStudioRectSwitch({
-      id: "studio-rect-switch-" + index,
-      label: field.label,
-      checked: field.checked,
-      layout: field.layout,
-      startText: field.startText,
-      endText: field.endText,
-    });
-    if (field.labelKind) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "sc-fl sc-fl--rect-switch-center";
-      wrapper.dataset.labelKind = field.labelKind;
-      wrapper.setAttribute("data-label-kind", field.labelKind);
-      wrapper.dataset.labelControl = "switch";
-      wrapper.dataset.split = "none";
-      const tag = document.createElement("span");
-      tag.className = "sc-fl-tag";
-      tag.textContent = field.label;
-      tag.setAttribute("aria-hidden", "true");
-      if (field.placement) tag.dataset.placement = field.placement;
-      wrapper.append(tag, control);
-      examples.append(wrapper);
-    } else {
-      examples.append(control);
-    }
+  const rectangularHost = section.querySelector("[data-rect-switch-rectangular]");
+  [
+    { label: "TAGS", checked: true, layout: "split-left" },
+    { label: "NOTES", checked: true, layout: "split-right" },
+  ].forEach((field, index) => {
+    rectangularHost.append(
+      createStudioRectSwitch({
+        id: "studio-rect-switch-rect-" + index,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      })
+    );
   });
-  host.append(section);
+
+  // ------------------------------------------------------------------
+  // Pill-shaped variants section
+  // 32.1 — just two versions (left + right)
+  // 32.3 — three rows: both-left, both-right, crossed
+  // ------------------------------------------------------------------
+  const pillSection = document.createElement("section");
+  pillSection.className = "sc-section sc-rect-switch-family sc-rect-switch-family--pill";
+  pillSection.dataset.primitiveFamily = "rect-switch-pill";
+  pillSection.innerHTML =
+    '<div class="sc-section-head"><h2>PILL-SIDE SWITCH</h2><p>03 · PILL-SHAPED VARIANTS</p></div>' +
+    '<div class="sc-family-versions">32.1 · TWO VERSIONS · 32.3 · THREE ROWS</div>' +
+    '<div class="sc-rect-switch-pill-block" data-pill-32-1>' +
+    '  <div class="sc-rect-switch-subhead">32.1 · TWO VERSIONS</div>' +
+    '  <div class="sc-rect-switch-examples sc-rect-switch-examples--pair" data-pill-32-1-row></div>' +
+    '</div>' +
+    '<div class="sc-rect-switch-pill-block" data-pill-32-3>' +
+    '  <div class="sc-rect-switch-subhead">32.3 · THREE ROWS</div>' +
+    '  <div class="sc-rect-switch-examples sc-rect-switch-examples--row" data-pill-32-3-row-a></div>' +
+    '  <div class="sc-rect-switch-examples sc-rect-switch-examples--row" data-pill-32-3-row-b></div>' +
+    '  <div class="sc-rect-switch-examples sc-rect-switch-examples--row" data-pill-32-3-row-c></div>' +
+    '</div>';
+
+  // 32.1 — two versions only: switch left + switch right
+  const row321 = pillSection.querySelector("[data-pill-32-1-row]");
+  [
+    { label: "TAGS", checked: true, layout: "pill-side" },
+    { label: "NOTES", checked: false, layout: "pill-side-right" },
+  ].forEach((field, index) => {
+    row321.append(
+      createStudioRectSwitch({
+        id: "studio-rect-switch-pill-321-" + index,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      })
+    );
+  });
+
+  // 32.3 — three rows
+  // Row A: two components, switches on the left
+  const rowA = pillSection.querySelector("[data-pill-32-3-row-a]");
+  [
+    { label: "TAGS", checked: true, layout: "pill-side" },
+    { label: "NOTES", checked: true, layout: "pill-side" },
+  ].forEach((field, index) => {
+    rowA.append(
+      createStudioRectSwitch({
+        id: "studio-rect-switch-pill-323a-" + index,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      })
+    );
+  });
+
+  // Row B: two components, switches on the right
+  const rowB = pillSection.querySelector("[data-pill-32-3-row-b]");
+  [
+    { label: "TAGS", checked: false, layout: "pill-side-right" },
+    { label: "NOTES", checked: true, layout: "pill-side-right" },
+  ].forEach((field, index) => {
+    rowB.append(
+      createStudioRectSwitch({
+        id: "studio-rect-switch-pill-323b-" + index,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      })
+    );
+  });
+
+  // Row C: crossed — left component switch on right, right component switch on left
+  const rowC = pillSection.querySelector("[data-pill-32-3-row-c]");
+  [
+    { label: "TAGS", checked: true, layout: "pill-side-right" },
+    { label: "NOTES", checked: false, layout: "pill-side" },
+  ].forEach((field, index) => {
+    rowC.append(
+      createStudioRectSwitch({
+        id: "studio-rect-switch-pill-323c-" + index,
+        label: field.label,
+        checked: field.checked,
+        layout: field.layout,
+      })
+    );
+  });
+
+  host.append(section, pillSection);
 })();
