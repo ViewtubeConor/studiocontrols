@@ -1,8 +1,6 @@
 :root {
   --sc-stroke-scale: 1;
-  /* Square rail face and divider-inclusive track derive from the active tier.
-     Declared once here so nested [data-size] specimens inherit context overrides
-     such as the borderless component-grid exception. */
+  /* Root defaults; every [data-size] element recomputes these from its own tier. */
   --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
   --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
   color-scheme: light;
@@ -80,7 +78,8 @@
 :is(.sc-tier-scope,.sc-scope)[data-size="mini"] { --sc-height: var(--sc-mini-height); --sc-stroke: calc(var(--sc-mini-stroke) * var(--sc-stroke-scale, 1)); --sc-radius: var(--sc-mini-radius); --sc-font-size: var(--sc-mini-font); --sc-text-stroke: var(--sc-mini-text-stroke); --sc-icon-stroke: var(--sc-mini-icon-stroke); --sc-focus: var(--sc-mini-focus); --sc-chevron-size: var(--sc-chevron-mini); --sc-chevron-stroke:1.25px; --sc-icon-size: var(--sc-mini-font); --sc-scale-ratio: .454545; }
 :is(.sc-tier-scope,.sc-scope)[data-size="micro"] { --sc-height: var(--sc-micro-height); --sc-stroke: calc(var(--sc-micro-stroke) * var(--sc-stroke-scale, 1)); --sc-radius: var(--sc-micro-radius); --sc-font-size: var(--sc-micro-font); --sc-text-stroke: var(--sc-micro-text-stroke); --sc-icon-stroke: var(--sc-micro-icon-stroke); --sc-focus: var(--sc-micro-focus); --sc-chevron-size: var(--sc-chevron-micro); --sc-chevron-stroke:.714286px; --sc-icon-size: var(--sc-micro-font); --sc-scale-ratio: .272727; }
 [data-size] {
-  /* Rail tokens inherit from :root and recompute from this element's --sc-height/--sc-stroke. */
+  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
+  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
 }
 
 /* Nested composition scopes receive the same complete tier token set as root controls. */
