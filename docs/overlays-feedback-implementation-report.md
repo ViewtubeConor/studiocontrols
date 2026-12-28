@@ -2,13 +2,14 @@
 
 **Branch:** `feat/studio-overlays-feedback-2026-12-27`  
 **Pull request:** [#320](https://github.com/ViewtubeConor/studiocontrols/pull/320) — draft, not merged  
+**Current head:** `db8c7c157ef45c3772aafb2d733c7393fd4a1bc1`  
 **Status:** Initial implementation committed; full verification pending.
 
 ## Implemented
 
-- `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus and active pair colors consume the existing `--sc-*` token authority.
+- `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus mode (`stroke` / `glow` / `both`) and active pair colors consume the existing `--sc-*` token authority.
 - `overlays-feedback.js`: framework-neutral DOM API for tooltip, popover, modal, drawer, alert and toast stack, plus a toast manager exposed as `useStudioToasts()`.
-- `library-groups.js`: dedicated Overlays & Feedback primary family. The inventory now contains eleven primary groups; fallback classification indexes were updated to preserve the other groups.
+- `library-groups.js`: dedicated Overlays & Feedback primary family. The inventory now contains eleven primary groups; fallback classification indexes were updated to preserve the other groups.\n- `app.js`: the global library navigation dropdown includes Overlays & Feedback.
 - `index.html`: overlay CSS/runtime loaded, with the overlay specimen mounted before library-group inventory initialization.
 - `tests/overlays-feedback.test.mjs`: five-tier, token, public API, runtime syntax, reference, entry-point and inventory contract assertions.
 - `tests/broader-inventory-groups.test.mjs`: updated fallback-index assertions and new overlay-group assertion.
@@ -32,7 +33,7 @@ The standalone host retains all eight existing global selector choices for legac
 
 - The repository's full `npm test` suite ran on the earlier implementation commit `8934730cbb3a684f2253435c0076b2f741fa945c`: 512 passed, 28 failed.
 - Comparison against the contemporaneous base PR #319 run shows 27 of those failures already existed on the base (including the malformed regex in `tests/segmented-controls.test.mjs` and the missing `--sc-focus` token assertion). The remaining failure was the new overlay test's `dataset.size` assertion pattern; that assertion was corrected in a subsequent commit.
-- The later runtime, inventory and test corrections have not yet received a fresh Actions run. Do not treat the latest tree as fully green until the current PR head is re-tested.
+- The later runtime, inventory, global navigation and test corrections have not yet received a fresh Actions run. The current PR head has no check runs recorded yet. Do not treat the latest tree as fully green until the current PR head is re-tested.
 - Browser visual and keyboard verification at desktop and mobile widths remains open.
 
 ## Next verification gate
