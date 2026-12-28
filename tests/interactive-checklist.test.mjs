@@ -16,14 +16,14 @@ test("interactive checklist composition and standalone progress bar are register
   assert.match(compositions, /StudioInteractiveChecklist/);
 });
 
-test("checklist preserves source size tiers, 20px spectrum badges and 32px completion bar", async () => {
+test("checklist preserves its Medium subtitle and Supreme checkbox origins, 20px spectrum badges and scalable 32px progress bar", async () => {
   const js = await read("../interactive-checklist.js");
   const css = await read("../interactive-checklist.css");
-  assert.match(js, /size: "standard"/);
-  assert.match(js, /data-size="compact"/);
+  assert.match(js, /size: "supreme"/);
+  assert.match(js, /data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"/);
   assert.match(js, /size: "20px"/);
-  assert.match(css, /height: 32px/);
-  assert.match(css, /font-size: 14\.8px/);
+  assert.match(css, /height: calc\(32px \* var\(--sc-checklist-scale, 1\)\)/);
+  assert.match(css, /font-size: calc\(14\.8px \* var\(--sc-checklist-scale, 1\)\)/);
   assert.match(css, /line-height: \.95/);
   assert.match(css, /transition: width 180ms ease-out/);
 });
