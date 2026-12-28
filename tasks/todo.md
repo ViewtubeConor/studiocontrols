@@ -2,7 +2,7 @@
 
 **Plan:** [tasks/plan.md](./plan.md)  
 **Target:** `ViewtubeConor/studiocontrols` `feat/studio-overlays-feedback-2026-12-27`  
-**Status:** In progress; foundation, initial runtime, family specimen and reference artifact committed. Verification remains open.
+**Status:** In progress; runtime, dedicated inventory group, source contract and reference artifact committed. Current-head verification remains open.
 
 ## Phase 1 — Source and host contract
 
@@ -58,7 +58,7 @@
   - [ ] Update `reference-html/README.md` and relevant domain index.
   - **Verify:** open directly from disk; no dev server or external runtime.
 
-- [ ] **Task 8 — Five-tier, accessibility, and regression verification**
+- [ ] **Task 8 — Five-tier, accessibility, and regression verification**\n  - [x] Add source-contract, runtime-syntax, reference-index, and inventory tests.\n  - [ ] Re-run Actions on the latest PR head and reconcile against the base branch's existing failures.\n  - [ ] Verify keyboard focus, dismissal, responsive layouts, five tiers and palette behavior in a browser.
   - [ ] Run `npm test` and browser checks at desktop and 390px.
   - [ ] Compare all six designs across five tiers and active A/B pairs.
   - [ ] Record source revision, screenshots, computed styles, and intentional behavior fixes.
