@@ -26,12 +26,11 @@ test("publisher time option columns remain constrained to the trigger-width pane
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*width:100%[^}]*min-width:0/s);
 });
 
-test("video catalog menu removes interior padding and reel bleed margins", async () => {
+test("video catalog menu keeps donor header spacing around the search input and filter toggle", async () => {
   const css = await read("../video-catalog-dropdown.css");
-  assert.match(css, /\.sc-video-catalog-menu\s*\{[^}]*padding:0/s);
-  assert.match(css, /\.sc-video-catalog-menu__search\s*\{[^}]*padding:0/s);
-  assert.match(css, /\.sc-video-catalog-menu__filters\s*\{[^}]*padding:0/s);
-  assert.match(css, /\.sc-video-catalog-reel\s*\{[^}]*margin:0/s);
+  assert.match(css, /\.sc-video-catalog-menu__search\s*\{[^}]*padding:\s*var\(--sc-dropdown-menu-padding\)/s);
+  assert.match(css, /\.sc-video-catalog-menu__filters\s*\{[^}]*padding:\s*var\(--sc-dropdown-menu-padding\)\s+0\s+0/s);
+  assert.match(css, /\.sc-video-catalog-reel\s*\{[^}]*margin:\s*var\(--sc-dropdown-menu-padding\)\s+calc\(-1 \* var\(--sc-dropdown-menu-padding\)\)\s+calc\(-1 \* var\(--sc-dropdown-menu-padding\)\)/s);
 });
 
 test("video catalog reel contains pinned videos only and fills unused slots with pin hints", async () => {
@@ -43,18 +42,31 @@ test("video catalog reel contains pinned videos only and fills unused slots with
   assert.match(render, /VISIBLE_PIN_SLOTS - pinned\.length/);
   assert.match(render, /sc-video-catalog-reel__placeholder/);
   assert.match(render, /icon\("pin"\)/);
-  assert.match(js, /const VISIBLE_PIN_SLOTS = 3/);
+  assert.match(js, /const VISIBLE_PIN_SLOTS = 5/);
+  assert.match(await read("../video-catalog-dropdown.css"), /--sc-vc-per:\s*5/);
   assert.doesNotMatch(render, /const rows = visible\(\)/);
 });
 
-test("reel scrollbar tracks scroll position and is hidden unless the reel overflows", async () => {
+test("reel scrollbar stays visible under the pinned thumbnail row and tracks scroll position", async () => {
   const css = await read("../video-catalog-dropdown.css");
   const js = await read("../video-catalog.js");
   assert.match(js, /reel\.addEventListener\("scroll", updateBar, \{ passive: true \}\)/);
   assert.match(js, /reel\.scrollLeft \/ maxScroll/);
-  assert.match(js, /dataset\.overflow = String\(hasOverflow\)/);
-  assert.match(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:none/s);
-  assert.match(css, /\.sc-video-catalog-reel__bar\[data-overflow="true"\]\s*\{[^}]*display:block/s);
+  assert.match(js, /reelBar\.parentElement/);
+  assert.match(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*block/s);
+  assert.doesNotMatch(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*none/s);
+});
+
+test("empty pinned thumbnail cells use a black field and a centered white pin at three times the previous size", async () => {
+  const css = await read("../video-catalog-dropdown.css");
+  const placeholder = css.match(/\.sc-video-catalog-reel__placeholder\s*\{([^}]*)\}/s)?.[1] ?? "";
+  const icon = css.match(/\.sc-video-catalog-reel__placeholder > svg\s*\{([^}]*)\}/s)?.[1] ?? "";
+  assert.match(placeholder, /background:\s*#000/);
+  assert.match(placeholder, /color:\s*#fff/);
+  assert.match(placeholder, /place-items:\s*center/);
+  assert.match(icon, /width:\s*72%/);
+  assert.match(icon, /height:\s*72%/);
+  assert.match(icon, /stroke:\s*currentColor/);
 });
 
 test("pinning or unpinning refreshes the pinned reel immediately", async () => {

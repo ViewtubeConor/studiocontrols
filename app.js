@@ -700,21 +700,19 @@ function render() {
       }));
     });
   }
-  const dropdownFamily = host.querySelector('[data-primitive="StudioDropdown"]');
-  const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container");
-  if (dropdownExamples) {
-    const legendStage = document.createElement("div");
-    legendStage.className = "sc-stage";
-    legendStage.append(StudioLegendMulti.create({
-      id: "legend-standard",
-      label: "LEGEND",
-      items: LEGEND_MULTI_OPTIONS,
-      selectedValues: ["a"],
-      triggerAriaLabel: "Legend filters",
-      menuAriaLabel: "Legend filters"
-    }));
-    dropdownExamples.append(legendStage);
-  }
+  const legendSection = document.createElement("section");
+  legendSection.className = "sc-section sc-legend-multi-specimen";
+  legendSection.dataset.primitiveFamily = "legend-multi-dropdown";
+  legendSection.innerHTML = '<div class="sc-section-head"><h2>Legend multi</h2><p>StudioLegendMulti</p></div><div class="sc-family-versions">STANDARD · MULTI-SELECT · CLEAR ALL</div><div class="sc-stage" data-legend-multi-stage></div>';
+  legendSection.querySelector("[data-legend-multi-stage]").append(StudioLegendMulti.create({
+    id: "legend-standard",
+    label: "LEGEND",
+    items: LEGEND_MULTI_OPTIONS,
+    selectedValues: ["a"],
+    triggerAriaLabel: "Legend filters",
+    menuAriaLabel: "Legend filters"
+  }));
+  host.append(legendSection);
   applyPalette();
   applyTier(document.querySelector("#size-tier").value);
   applyTone(document.querySelector("#header-tone").value);

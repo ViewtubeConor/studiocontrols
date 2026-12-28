@@ -8,7 +8,7 @@ Foundation: the shared `StudioLegendMulti` runtime (`legend-multi.js`). This dro
 
 A reusable multi-select dropdown for assigning one or more playlists. The open menu begins with a playlist-creation row: a Studio text input followed by a CREATE action, each full-row as the global Studio Controls width rule requires. Creating a playlist adds it to the available list and selects it immediately; the menu remains open so the user can continue selecting.
 
-The standalone library specimen is mounted in the existing StudioDropdown family. It uses local demonstration data only and is not connected to YouTube or any backend.
+The standalone library specimen is mounted as the Playlist menu subgroup in Dropdowns. It uses local demonstration data only and is not connected to YouTube or any backend.
 
 ## Shared foundation
 

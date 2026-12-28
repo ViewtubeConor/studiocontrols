@@ -14,7 +14,7 @@ test("film strip reel sits last in the primary search area, below the filters, a
   const reel = js.indexOf("data-vc-reelbox", filters);
   const list = js.indexOf("data-vc-list", reel);
   assert.ok(search >= 0 && filters > search && reel > filters && list > reel, "reel must follow the filters inside the search area");
-  assert.match(css, /\.sc-video-catalog-reel\s*\{[^}]*margin:\s*4px -4px -4px/s);
+  assert.match(css, /\.sc-video-catalog-reel\s*\{[^}]*margin:\s*var\(--sc-dropdown-menu-padding\)\s+calc\(-1 \* var\(--sc-dropdown-menu-padding\)\)\s+calc\(-1 \* var\(--sc-dropdown-menu-padding\)\)/s);
 });
 
 test("reel thumbnails are flush: no padding, no white frame, only the selected one has the primary border", async () => {

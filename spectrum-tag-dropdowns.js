@@ -135,8 +135,12 @@
     return root;
   }
 
-  const mountSpectrumTagDropdowns = (host = document.querySelector('[data-primitive="StudioDropdown"] .sc-family-container')) => {
-    if (!host || host.querySelector("[data-spectrum-tag-dropdown-column]")) return null;
+  const mountSpectrumTagDropdowns = (host = document.querySelector("#direct-primitives")) => {
+    if (!host || host.querySelector('[data-primitive-family="spectrum-tag-dropdowns"]')) return null;
+    const section = document.createElement("section");
+    section.className = "sc-section";
+    section.dataset.primitiveFamily = "spectrum-tag-dropdowns";
+    section.innerHTML = '<div class="sc-section-head"><h2>Spectrum tags</h2><p>StudioSpectrumTagDropdowns</p></div><div class="sc-family-versions">SPECTRUM RAIL · TAG SWATCH MATRIX · SPECTRUM CHECKLIST</div>';
     const column = document.createElement("div");
     column.className = "sc-stage sc-tagdd-stage";
     column.dataset.spectrumTagDropdownColumn = "";
@@ -145,7 +149,8 @@
     const dropdowns = DESIGNS.map((design) => createDropdown(design, { collapsed: true }));
     dropdowns.forEach((dropdown) => stack.append(dropdown));
     column.append(stack);
-    host.append(column);
+    section.append(column);
+    host.append(section);
     dropdowns.forEach((dropdown) => dropdown._refresh());
     return column;
   };

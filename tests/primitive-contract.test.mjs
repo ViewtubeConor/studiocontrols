@@ -538,7 +538,7 @@ test("Legend Multi Dropdown is included in the canonical Dropdown family with ch
   const runtime = await read("../legend-multi.js");
   const css = await read("../studio-controls.css");
   assert.ok(app.includes("StudioLegendMulti.create({"));
-  assert.ok(app.includes("dropdownExamples.append(legendStage)"));
+  assert.ok(app.includes('dataset.primitiveFamily = "legend-multi-dropdown"'));
   for (const marker of ["data-legend-trigger", "data-legend-option", "data-legend-clear", 'aria-multiselectable="true"', "data-legend-label", "data-legend-count"]) {
     assert.ok(runtime.includes(marker), "missing Legend Multi behavior " + marker);
   }
@@ -552,11 +552,10 @@ test("Legend Multi Dropdown is included in the canonical Dropdown family with ch
 
 test("Legend Multi uses one Standard specimen and follows the global tier selector", async () => {
   const app = await read("../app.js");
-  const start = app.indexOf("const legendStage = document.createElement");
-  const end = app.indexOf("dropdownExamples.append(legendStage)", start);
+  const start = app.indexOf('legendSection.dataset.primitiveFamily = "legend-multi-dropdown"');
+  const end = app.indexOf("host.append(legendSection)", start);
   const stage = app.slice(start, end);
   assert.ok(start >= 0 && end > start);
-  assert.ok(stage.includes('legendStage.className = "sc-stage"'));
   assert.ok(stage.includes("StudioLegendMulti.create({"));
   assert.doesNotMatch(stage, /data-fixed-size|data-size="compact"|legend-compact/);
   assert.ok(app.includes('applyTier(document.querySelector("#size-tier").value)'));
@@ -576,11 +575,13 @@ test("Legend Multi uses the source X-checkbox mark and exposes menu visibility t
 });
 
 
-test("Legend Multi is nested inside the canonical Dropdown family, not rendered as a separate primitive section", async () => {
+test("Legend Multi is rendered as its own Dropdowns library specimen", async () => {
   const app = await read("../app.js");
-  assert.ok(app.includes('const dropdownFamily = host.querySelector(\'[data-primitive="StudioDropdown"]\')'));
-  assert.ok(app.includes('const dropdownExamples = dropdownFamily?.querySelector(".sc-family-container")'));
-  assert.ok(app.includes("dropdownExamples.append(legendStage)"));
+  const groups = await read("../library-groups.js");
+  assert.ok(app.includes('legendSection.dataset.primitiveFamily = "legend-multi-dropdown"'));
+  assert.ok(app.includes("host.append(legendSection)"));
+  assert.ok(groups.includes('[data-primitive-family="legend-multi-dropdown"]'));
+  assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
   assert.doesNotMatch(app, /data-primitive="StudioLegendMultiDropdown"/);
 });
 
