@@ -234,7 +234,7 @@ If a focus-mode selector offers outline-only, glow-only or combined treatments, 
 
 ## 10. Drift and review rules
 
-- README.md currently describes the global tier set as five tiers in one section; tokens.css and the live index use eight. Keep the documentation synchronized to the token source.
+- README.md's former five-tier statement has been reconciled to the eight-tier token contract. Recheck it whenever the global ladder changes.
 - The older source-research blueprint describes upstream ViewTube TSX/CSS files. Those files establish provenance only; they are not the standalone repository's implementation owners.
 - A feature on an unmerged branch is not a main-branch capability. Label it branch-backed/planned until merged.
 - Some family stylesheets are loaded after studio-controls.css by index.html. Their order is part of the cascade and must be checked before consolidating selectors.
