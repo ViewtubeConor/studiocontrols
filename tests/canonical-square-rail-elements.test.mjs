@@ -53,3 +53,46 @@ test("disclosure and reset elements inherit global icon color and disabled-state
   assert.match(css, /\.sc-rail-element:disabled[^}]*color:\s*var\(--sc-rail-disabled-foreground\)/s);
   assert.match(css, /--sc-rail-disabled-foreground:\s*color-mix\(in srgb,\s*#fff 50%,\s*var\(--sc-secondary\) 50%\)/);
 });
+
+test("standalone canonical rail buttons use the square face token, never the full control height", async () => {
+  const css = await read("studio-rail-elements.css");
+  const buttonRule = css.match(/\.sc-rail-element--icon-button,[\s\S]*?\n\}/)?.[0] || "";
+  assert.match(buttonRule, /flex:\s*0 0 var\(--sc-rail-size\)/);
+  assert.match(buttonRule, /width:\s*var\(--sc-rail-size\)/);
+  assert.match(buttonRule, /height:\s*var\(--sc-rail-size\)/);
+  assert.doesNotMatch(buttonRule, /var\(--sc-height\)/);
+});
+
+test("slider rail sizing has one canonical geometry rule without stale height-based columns", async () => {
+  const base = await read("studio-controls.css");
+  const slider = await read("slider-geometry.css");
+  assert.doesNotMatch(base, /\.sc-slider-control\[data-layout="(?:left|right)"\]\s*\{\s*grid-template-columns:\s*var\(--sc-height\)/);
+  assert.match(slider, /\.sc-slider-control\[data-layout="left"\][\s\S]*?grid-template-columns:\s*var\(--sc-split-rail-track\)/);
+  assert.match(slider, /\.sc-slider-control\[data-layout="right"\][\s\S]*?grid-template-columns:\s*var\(--sc-split-rail-track\)/);
+});
+
+test("word double-side controls and numeric double-side counters share the same side-rail geometry", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /:is\(\.sc-word-control,\.sc-number-control\)\[data-layout="side"\]\s*\{\s*grid-template-columns:minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-double-side-toggle\s*>\s*\.sc-double-side/);
+});
+
+test("disabled directional rails use the shared 50/50 foreground without opacity dimming", async () => {
+  const css = await read("studio-controls.css");
+  const elements = await read("studio-rail-elements.css");
+  assert.match(elements, /\.sc-chevron-button-rail button:disabled\s*\{\s*opacity:1;\s*color:var\(--sc-rail-disabled-foreground\)/);
+  assert.doesNotMatch(css, /\.sc-number-control \.sc-(?:value-arrow|side-action):disabled\s*\{[^}]*opacity:\.35/s);
+  assert.doesNotMatch(css, /\.sc-(?:value-arrow|side-action):disabled\s*\{\s*opacity:\.35/);
+});
+
+test("double-side word and number compositions use one shared child sizing contract", async () => {
+  const css = await read("studio-controls.css");
+  assert.match(css, /\.sc-double-side-toggle\s*>\s*\.sc-double-side\s*>\s*:is\(\.sc-word-control,\.sc-number-control\)/);
+  assert.doesNotMatch(css, /\.sc-double-side > \.sc-word-control\s*\{[^}]*flex:\s*1 1 auto/s);
+  assert.doesNotMatch(css, /\.sc-double-number-counter \.sc-number-control\s*\{[^}]*flex:\s*1 1 auto/s);
+});
+
+test("component grid reapplies its borderless square geometry to each tier-scoped specimen", async () => {
+  const grid = await read("studio-component-grid.css");
+  assert.match(grid, /\.sc-component-grid \.sc-component-grid__cell,\s*\.sc-component-grid \.sc-component-grid__cell \[data-size\]\s*\{[\s\S]*?--sc-rail-size:\s*var\(--sc-height\);[\s\S]*?--sc-split-rail-track:\s*calc\(var\(--sc-height\) \+ var\(--sc-stroke\)\)/);
+});
