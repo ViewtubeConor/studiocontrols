@@ -76,3 +76,14 @@ For each benchmark, score:
 - 2 = correct and evidence-backed.
 
 A score of 2 requires actual source/test evidence, not a well-written plan. Record failures as skill improvements and update the smallest relevant reference. Do not expand the master SKILL.md for every edge case.
+
+
+## Benchmark 9 — Design-system and intelligence-document integration
+Expected:
+- Foundation, Global Defaults & Exception Index, and Authoring Guide are treated as complementary system-level documents, not duplicate token or workflow authorities.
+- Master skill and README route to all three documents.
+- The eight-tier token contract replaces stale five-tier claims in active skills and navigation.
+- Composition work routes through the composition index and focused specialist references.
+- Interactive Checklist is treated as a worked case study with its Standard reference tier, immutable child origins, follow-base/preserve-ratio assignments, fixed spectrum-tag exception, and reversible canonical resolution.
+- Historical notes and branch-only proposals remain labeled; no implementation support is inferred from documentation alone.
+- Stale/duplicate instructions are consolidated or explicitly retained as historical context; no parallel skill or source registry is created.
