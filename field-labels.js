@@ -43,7 +43,7 @@
   const FAMILY_COMPONENTS = { single: [{value:"input",label:"TEXT INPUT"},{value:"button",label:"BUTTON"}], multiline: [{value:"textarea",label:"TEXT AREA"},{value:"text-box",label:"TEXT BOX"},{value:"container",label:"CONTAINER"}] };
 
   const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
-  const createState = (component) => ({ component, placement: ["input","button"].includes(component) ? "fixed" : "side", variant: ["input","button"].includes(component) ? "top-start" : "colored", split: "none", style: "current" });
+  const createState = (component) => ({ component, placement: ["text-box","container"].includes(component) ? "side" : "fixed", variant: ["text-box","container"].includes(component) ? "colored" : "top-start", split: "none", style: "current" });
   const selected = (options, value) => options.find((option) => option.value === value) || options[0];
   const splitFor = () => state.placement === "floating" ? state.variant : "none";
   const labelText = () => state.placement === "side" ? (state.variant === "black" ? "SCRIPT" : "NOTES") : "LABEL";
