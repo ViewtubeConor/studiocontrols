@@ -5,9 +5,9 @@ Master entry: SKILL.md
 This is a modular, adaptive skill. Start with the master file, classify the assignment, and load only the specialist references needed for the task.
 
 ## System foundation and authoring
-- ../../studio-controls-design-system-foundation.md — design-system identity, taxonomy, global principles, source ownership and architecture.
-- ../../studio-controls-global-defaults-and-exception-index.md — eight-tier token dimensions, global defaults, geometry and registered family exceptions.
+- ../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction states, family defaults and scoped exceptions.
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
+- ../../studio-controls-design-system-foundation.md and ../../studio-controls-global-defaults-and-exception-index.md — compatibility pointers retained for existing links; not separate authorities.
 
 ## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
