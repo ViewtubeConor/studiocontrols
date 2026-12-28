@@ -42,6 +42,7 @@ npm test
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
+- `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge and overlay sources
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
