@@ -1,15 +1,10 @@
 /* StudioInteractiveChecklist: composition-only layout. Primitive geometry remains token-owned. */
+.sc-interactive-checklist-composition {
+  --sc-checklist-scale: var(--sc-composition-scale, 1);
+}
 .sc-checklist-module {
-  --sc-height: var(--sc-standard-height);
-  --sc-stroke: var(--sc-standard-stroke);
-  --sc-radius: var(--sc-standard-radius);
-  --sc-font-size: var(--sc-standard-font);
-  --sc-text-stroke: var(--sc-standard-text-stroke);
-  --sc-icon-stroke: var(--sc-standard-icon-stroke);
-  --sc-focus: var(--sc-standard-focus);
-  --sc-icon-size: var(--sc-standard-font);
-  --sc-rail-size: calc(var(--sc-standard-height) - 2 * var(--sc-standard-stroke));
-  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-standard-stroke));
+  --sc-rail-size: calc(var(--sc-height) - 2 * var(--sc-stroke));
+  --sc-split-rail-track: calc(var(--sc-height) - var(--sc-stroke));
 }
 .sc-checklist-module > .sc-module-body {
   padding: 0;
@@ -32,14 +27,14 @@
 }
 .sc-checklist-row {
   display: grid;
-  grid-template-columns: var(--sc-standard-height) minmax(0, 1fr) auto;
+  grid-template-columns: var(--sc-height) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--sc-checklist-scale, 1));
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 4px 8px;
-  border-bottom: 1px solid color-mix(in srgb, #000 12%, transparent);
+  padding: calc(4px * var(--sc-checklist-scale, 1)) calc(8px * var(--sc-checklist-scale, 1));
+  border-bottom: calc(1px * var(--sc-checklist-scale, 1)) solid color-mix(in srgb, #000 12%, transparent);
   background: transparent;
 }
 .sc-checklist-row[data-checked="true"] {
@@ -54,7 +49,7 @@
 .sc-checklist-label {
   color: #000;
   font-family: var(--sc-font);
-  font-size: 14.8px;
+  font-size: calc(14.8px * var(--sc-checklist-scale, 1));
   font-weight: 1000;
   line-height: .95;
   letter-spacing: 0;
@@ -63,7 +58,7 @@
 .sc-checklist-description {
   color: #333;
   font-family: var(--sc-font);
-  font-size: 12px;
+  font-size: calc(12px * var(--sc-checklist-scale, 1));
   font-weight: 500;
   line-height: 1.2;
   text-transform: none;
@@ -76,9 +71,9 @@
 .sc-checklist-add {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 6px 8px;
-  border-bottom: 1px solid color-mix(in srgb, #000 12%, transparent);
+  gap: calc(4px * var(--sc-checklist-scale, 1));
+  padding: calc(6px * var(--sc-checklist-scale, 1)) calc(8px * var(--sc-checklist-scale, 1));
+  border-bottom: calc(1px * var(--sc-checklist-scale, 1)) solid color-mix(in srgb, #000 12%, transparent);
 }
 .sc-checklist-add .sc-input-shell {
   grid-template-columns: minmax(0, 1fr) var(--sc-split-rail-track);
@@ -106,29 +101,21 @@
   height: min(var(--sc-icon-size), 90%);
 }
 .sc-checklist-subtitle-input {
-  --sc-height: var(--sc-compact-height);
-  --sc-stroke: var(--sc-compact-stroke);
-  --sc-radius: var(--sc-compact-radius);
-  --sc-font-size: var(--sc-compact-font);
-  --sc-text-stroke: var(--sc-compact-text-stroke);
-  --sc-icon-stroke: var(--sc-compact-icon-stroke);
-  --sc-focus: var(--sc-compact-focus);
-  --sc-icon-size: var(--sc-compact-font);
-  height: var(--sc-compact-height);
-  min-height: var(--sc-compact-height);
-  max-height: var(--sc-compact-height);
+  height: var(--sc-height);
+  min-height: var(--sc-height);
+  max-height: var(--sc-height);
 }
 .sc-checklist-progress {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  min-height: 32px;
-  margin: 6px 8px 8px;
+  height: calc(32px * var(--sc-checklist-scale, 1));
+  min-height: calc(32px * var(--sc-checklist-scale, 1));
+  margin: calc(6px * var(--sc-checklist-scale, 1)) calc(8px * var(--sc-checklist-scale, 1));
   overflow: hidden;
-  border: 2px solid #000;
-  border-radius: 6px;
+  border: calc(2px * var(--sc-checklist-scale, 1)) solid #000;
+  border-radius: calc(6px * var(--sc-checklist-scale, 1));
   background: color-mix(in srgb, var(--sc-secondary) 16%, #fff);
 }
 .sc-checklist-progress__fill {
@@ -142,7 +129,7 @@
   z-index: 1;
   color: #000;
   font-family: var(--sc-font);
-  font-size: 14px;
+  font-size: calc(14px * var(--sc-checklist-scale, 1));
   font-weight: 1000;
   line-height: 1;
   letter-spacing: 0;
@@ -159,9 +146,9 @@
 }
 @media (max-width: 560px) {
   .sc-checklist-row {
-    grid-template-columns: var(--sc-standard-height) minmax(0, 1fr) auto;
-    gap: 6px;
-    padding-inline: 6px;
+    grid-template-columns: var(--sc-height) minmax(0, 1fr) auto;
+    gap: calc(6px * var(--sc-checklist-scale, 1));
+    padding-inline: calc(6px * var(--sc-checklist-scale, 1));
   }
   .sc-checklist-badge .vt-studio-spectrum-tag {
     font-size: 12px;

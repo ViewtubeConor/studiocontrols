@@ -36,17 +36,19 @@
   element.querySelector(".sc-checklist-progress-stage").append(progressMarkup(62, "Checklist completion 62 percent"));
   host.append(element);
 
-  // Composition: a standard double-split module, standard X-checkbox rows,
+  // Composition: Standard reference module, Supreme X-checkbox rows,
   // Standard task input, Compact subtitle input, 20px spectrum tags and live progress.
   const composition = document.createElement("section");
-  composition.className = "sc-section sc-interactive-checklist-composition";
+  composition.className = "sc-section sc-tier-scope sc-interactive-checklist-composition";
   composition.dataset.primitive = "StudioInteractiveChecklist";
-  composition.dataset.fixedSize = "standard";
+  composition.dataset.sizeTierScope = "composition";
+  composition.dataset.sizeTierBase = "standard";
+  composition.dataset.sizeTierPolicy = "preserve-ratios";
   composition.dataset.size = "standard";
   composition.innerHTML = [
     '<div class="sc-section-head"><h2>STUDIO INTERACTIVE CHECKLIST</h2><p>COMPOSITION · LIVE COMPLETION · TASK AUTHORING</p></div>',
-    '<section class="sc-module sc-checklist-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-fixed-size="standard" data-tone="default">',
-      '<div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard" data-fixed-size="standard">',
+    '<section class="sc-module sc-checklist-module" data-vt-studio-control="true" data-vt-studio-top-split-module="true" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" data-tone="default">',
+      '<div class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">',
         window.StudioIcon.rail("layers", "start"),
         '<span class="sc-split-label sc-face" data-text-base="INTERACTIVE CHECKLIST">INTERACTIVE CHECKLIST</span>',
         window.StudioIcon.rail("layout-dashboard", "end"),
@@ -54,10 +56,10 @@
       '<div class="sc-module-body sc-checklist-body" data-size="standard">',
         '<ul class="sc-checklist-list" role="list"></ul>',
         '<div class="sc-checklist-add">',
-          '<div class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-input-split="right" data-size="standard" data-fixed-size="standard">',
-            '<input class="sc-input" data-size="standard" data-fixed-size="standard" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task">',
+          '<div class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-input-split="right" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">',
+            '<input class="sc-input" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task">',
           '</div>',
-          '<input class="sc-input sc-checklist-subtitle-input" data-size="compact" data-fixed-size="compact" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
+          '<input class="sc-input sc-checklist-subtitle-input" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
         '</div>',
         '<div class="sc-checklist-live-progress"></div>',
       '</div>',
@@ -76,7 +78,8 @@
   });
   addButton.dataset.rail = "end";
   addButton.dataset.size = "standard";
-  addButton.dataset.fixedSize = "standard";
+  addButton.dataset.sizeTierOrigin = "standard";
+  addButton.dataset.sizeTierScaling = "follow-base";
   shell.append(addButton);
 
   const starterItems = [
@@ -101,14 +104,18 @@
     const row = document.createElement("li");
     row.className = "sc-checklist-row";
     row.dataset.checked = String(Boolean(item.checked));
+    row.dataset.size = "supreme";
+    row.dataset.sizeTierOrigin = "supreme";
+    row.dataset.sizeTierScaling = "preserve-ratio";
     const checkbox = window.StudioXCheckbox.create({
       label: item.label,
       checked: Boolean(item.checked),
-      size: "standard"
+      size: "supreme"
     });
     checkbox.dataset.checklistCheckbox = "true";
-    checkbox.dataset.size = "standard";
-    checkbox.dataset.fixedSize = "standard";
+    checkbox.dataset.size = "supreme";
+    checkbox.dataset.sizeTierOrigin = "supreme";
+    checkbox.dataset.sizeTierScaling = "preserve-ratio";
     checkbox.addEventListener("click", updateProgress);
     const copy = document.createElement("span");
     copy.className = "sc-checklist-copy";
