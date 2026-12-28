@@ -94,16 +94,23 @@ test("overlay runtime retains dismissal, focus, tone and toast lifecycle contrac
 test("alerts and toast cards inherit canonical split-rail geometry and icon sizing", () => {
   const css = read("overlays-feedback.css");
   const runtime = read("overlays-feedback.js");
+  const controls = read("studio-controls.css");
   assert.match(css, /\.sc-overlay-alert[^{]*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)/s);
-  assert.match(css, /\.sc-overlay-alert__rail[^}]*background:\s*var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-overlay-alert__rail[^}]*width:\s*var\(--sc-split-rail-track\)/s);
-  assert.match(css, /\.sc-overlay-alert__rail[^}]*font-size:\s*var\(--sc-icon-size\)/s);
+  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-overlay-alert__rail svg[^}]*width:min\(var\(--sc-icon-size\),90%\)/s);
   assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
   assert.doesNotMatch(css, /color-mix\(in srgb, white 80%, var\(--sco-tone\)/);
   assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-size:/s);
-  assert.match(css, /\.sc-overlay-alert__copy\.sc-face\[data-text-format="two-line"\]/);
-  assert.match(css, /\.sc-overlay-alert__copy\.sc-face\[data-text-format="title-subtitle"\]/);
+  assert.match(css, /\.sc-overlay-alert__text\.sc-face/);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-size:/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-weight:/s);
+  const globalText = read("studio-controls.css");
+  assert.match(globalText, /\.sc-face\[data-text-format="two-line"\]/);
+  assert.match(globalText, /\.sc-face\[data-text-format="title-subtitle"\]/);
+  assert.match(globalText, /\.sc-text-title\s*\{/);
+  assert.match(globalText, /\.sc-text-subtitle\s*\{/);
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
   assert.match(runtime, /data-text-format/);
