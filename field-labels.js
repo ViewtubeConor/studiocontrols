@@ -99,7 +99,7 @@
         ? [{ value: "none", label: "NO SPLIT" }]
         : state.component === "button" ? [] : VARIANT_OPTIONS.floating;
     }
-    return VARIANT_OPTIONS.side;
+    return window.StudioSideLabels?.treatments || VARIANT_OPTIONS.side;
   };
 
   const pickerMarkup = (key, label, options, value) => {
