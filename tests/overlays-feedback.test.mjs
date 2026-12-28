@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const root = process.cwd();
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+test("overlay runtime exposes exactly the five supported Studio tiers", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]/);
+  assert.match(runtime, /dataset\.size/);
+  assert.match(runtime, /sizeVariant/);
+  assert.doesNotThrow(() => new vm.Script(runtime), "overlay runtime must parse as browser JavaScript");
+  for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "useStudioToasts"]) {
+    assert.match(runtime, new RegExp(component));
+  }
+});
+
+test("overlay styles resolve geometry and pair colors from canonical sc tokens", () => {
+  const css = read("overlays-feedback.css");
+  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-primary", "--sc-secondary", "--sc-focus", "--sc-focus-outline", "--sc-focus-halo"]) {
+    assert.ok(css.includes(token), `missing canonical token ${token}`);
+  }
+  assert.doesNotMatch(css, /--vt-studio-control-/);
+  assert.match(css, /\.sc-overlay/);
+});
+
+test("overlay specimen includes all six designs and the requested feedback examples", () => {
+  const html = read("reference-html/overlays-feedback/studio-overlays-feedback.html");
+  for (const phrase of ["STUDIO OVERLAYS &amp; FEEDBACK", "HOVER ME", "FILTERS", "API QUOTA 90% USED", "CHANNEL AUTH EXPIRED", "SCHEDULED", "OPEN MODAL", "OPEN DRAWER", "PUSH TOAST"]) {
+    assert.ok(html.includes(phrase), `missing specimen content: ${phrase}`);
+  }
+  for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack"]) {
+    assert.ok(html.includes(component), `missing component specimen: ${component}`);
+  }
+});
+
+test("overlay stylesheet and runtime are loaded by the library entry point", () => {
+  const html = read("index.html");
+  assert.match(html, /overlays-feedback\.css/);
+  assert.match(html, /overlays-feedback\.js/);
+});
+
+test("overlay family is indexed as a single primary feedback family", () => {
+  const index = read("reference-html/README.md");
+  assert.match(index, /overlays-feedback/);
+  const domain = read("reference-html/overlays-feedback/README.md");
+  assert.match(domain, /studio-overlays-feedback\.html/);
+});
+
+test("overlays are assigned once to the dedicated Overlays & Feedback library group", () => {
+  const groups = read("library-groups.js");
+  const family = groups.match(/id: "overlays-feedback",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  assert.match(family, /StudioOverlays/);
+  assert.match(read("index.html"), /overlays-feedback\.js[\s\S]*library-groups\.js/);
+});
+
+test("global settings bar exposes the Overlays & Feedback inventory group", () => {
+  const app = read("app.js");
+  assert.match(app, /\["overlays-feedback", "OVERLAYS & FEEDBACK"\]/);
+});
+
+test("modal and drawer share pointer scrim dismissal and focus containment", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /portal\.addEventListener\("pointerdown"/);
+  assert.match(runtime, /event\.key !== "Tab"/);
+  assert.match(runtime, /aria-modal/);
+  assert.match(runtime, /tone === "danger" \? "alertdialog"/);
+});
+
+test("new toast alerts inherit the live five-tier host size", () => {
+  const runtime = read("overlays-feedback.js");
+  assert.match(runtime, /sizeVariant: tierOf\(host\.dataset\.size \|\| size\)/);
+  assert.match(runtime, /durationMs = 5000/);
+});
+
+test("overlay runtime retains dismissal, focus, tone and toast lifecycle contracts", () => {
+  const runtime = read("overlays-feedback.js");
+  for (const behavior of [
+    'event.key === "Escape"',
+    'event.key !== "Tab"',
+    'aria-modal',
+    'document.addEventListener("pointerdown"',
+    'const TONES = ["info", "success", "warning", "danger"]',
+    'durationMs = 5000',
+    'slice(-Math.max(1, max))',
+    'timers.forEach(clearTimeout)'
+  ]) assert.ok(runtime.includes(behavior), `missing behavior contract: ${behavior}`);
+});
