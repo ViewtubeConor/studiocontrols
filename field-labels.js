@@ -179,7 +179,9 @@
       state.style = value;
     }
     closeDropdown(picker.querySelector(".sc-dropdown"), true);
-    renderSettings(picker.closest('[data-primitive="StudioFieldLabel"]'));
+    const section = picker.closest('[data-primitive="StudioFieldLabel"]');
+    renderSettings(section);
+    section.querySelector('[data-fl-picker="' + key + '"] [data-fl-trigger]')?.focus();
   };
 
   const mount = () => {
