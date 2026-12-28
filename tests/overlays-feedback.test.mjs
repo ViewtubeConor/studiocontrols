@@ -109,7 +109,8 @@ test("alerts and toasts preserve semantic two-tone fills while inheriting split-
   }
   assert.match(css, /\.sc-overlay-alert > \.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
   assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*color-mix\(in srgb, white 80%, var\(--sco-tone\) 20%\)/s);
-  assert.match(css, /\.sc-overlay-alert > \.sc-overlay-alert__dismiss[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\[data-rail="end"\]\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert[^}]*\.sc-overlay-alert__dismiss\s*\{/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
