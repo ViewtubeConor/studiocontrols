@@ -246,7 +246,7 @@ test("side toggle text stays centered across the whole control and stacked chevr
   assert.ok(railCss.includes("stroke-width:var(--sc-rail-chevron-stacked-stroke)"));
   assert.doesNotMatch(css, /\.sc-side-action svg \{/);
   assert.match(css, /\.sc-word-rail\s*\{[^}]*overflow:hidden/s);
-  assert.match(css, /\.sc-chevron-button-rail\[data-orientation="vertical"\]::after/);
+  assert.match(railCss, /\.sc-chevron-button-rail\[data-orientation="vertical"\]::after/);
   assert.doesNotMatch(css, /\.sc-word-rail\s*>\s*\.sc-side-action:first-child\s*\{[^}]*border-bottom/);
 });
 

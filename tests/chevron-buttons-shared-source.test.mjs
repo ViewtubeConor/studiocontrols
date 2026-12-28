@@ -3,19 +3,21 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Chevron Buttons is an Elements subgroup specimen with vertical and standalone directional square rails", async () => {
+test("Chevron rails remain part of the combined Rail element buttons subgroup", async () => {
   const app = await read("../app.js");
   const groups = await read("../library-groups.js");
   const js = await read("../studio-rail-elements.js");
   const css = await read("../studio-controls.css");
-  assert.ok(app.includes('["StudioChevronButtons", "Chevron buttons"'));
-  assert.ok(groups.includes('[data-primitive="StudioChevronButtons"]'));
+  const railCss = await read("../studio-rail-elements.css");
+  assert.ok(app.includes('["StudioRailElements", "Rail element buttons"'));
+  assert.ok(groups.includes('[data-primitive="StudioRailElements"]'));
+  assert.ok(!groups.includes('[data-primitive="StudioChevronButtons"]'));
   assert.ok(app.includes('directions = orientation === "vertical" ? ["up","down"] : [orientation]'));
-  assert.ok(app.includes("window.StudioChevronButtons.createRail"));
+  assert.ok(app.includes("window.StudioRailElements.createChevronRail"));
   assert.ok(js.includes("function createChevronRail("));
-  assert.ok(css.includes(".sc-chevron-button-square"));
-  assert.ok(css.includes("aspect-ratio:1 / 1"));
-  assert.ok(css.includes('.sc-chevron-button-rail[data-orientation="horizontal"]'));
+  assert.ok((css + railCss).includes(".sc-chevron-button-square") || (css + railCss).includes(".sc-rail-element-square"));
+  assert.ok((css + railCss).includes("aspect-ratio:1 / 1") || (css + railCss).includes("aspect-ratio: 1 / 1"));
+  assert.ok((css + railCss).includes('.sc-chevron-button-rail[data-orientation="horizontal"]'));
 });
 
 test("word toggles, counters and sliders all import the same canonical chevron rail source", async () => {
@@ -39,7 +41,7 @@ test("canonical chevron rails provide shared click-pop animation and reduced-mot
   assert.ok(source.includes("createChevronRail"));
   assert.ok(railCss.includes("@keyframes sc-rail-chevron-pop"));
   assert.ok(css.includes("prefers-reduced-motion") || railCss.includes("prefers-reduced-motion"));
-  assert.ok(css.includes(".sc-chevron-button-square > .sc-chevron-button-rail"));
+  assert.ok((css + railCss).includes(".sc-chevron-button-square > .sc-chevron-button-rail") || (css + railCss).includes(".sc-rail-element-square > .sc-chevron-button-rail"));
 });
 
 test("canonical chevron source loads before every control family that imports it", async () => {

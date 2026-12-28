@@ -84,7 +84,7 @@
     section.dataset.primitive = "StudioFieldLabel";
     section.dataset.flStyle = "current";
     section.innerHTML = `<div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel</p></div>
-      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · TEXT AREA SIDE LABELS</div>`;
+      <div class="sc-family-versions">FIXED · TOP / BOTTOM × START / CENTER / END · TEXT INPUT + SPLIT BUTTON · FLOATING · TEXT INPUT + TEXT AREA · COLORED SIDE LABEL · BLACK SIDE LABEL</div>`;
     section.querySelector(".sc-section-head").after(styleToggle(section));
     PLACEMENTS.forEach(([placement, title]) => {
       const fixed = (split, make, control) => host({ kind: "fixed", placement, split, control, node: make(split), text: "LABEL" });
