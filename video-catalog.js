@@ -17,7 +17,7 @@
     { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
   const MAX_PINS = 5;
-  const VISIBLE_PIN_SLOTS = 5;
+  const VISIBLE_PIN_SLOTS = 3;
   const PINS_KEY = "sc-video-catalog-pins";
   const FALLBACK_PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
   const palette = typeof PALETTE !== "undefined" ? PALETTE : FALLBACK_PALETTE;

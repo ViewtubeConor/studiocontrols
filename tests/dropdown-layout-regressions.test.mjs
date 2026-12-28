@@ -42,8 +42,9 @@ test("video catalog reel contains pinned videos only and fills unused slots with
   assert.match(render, /VISIBLE_PIN_SLOTS - pinned\.length/);
   assert.match(render, /sc-video-catalog-reel__placeholder/);
   assert.match(render, /icon\("pin"\)/);
-  assert.match(js, /const VISIBLE_PIN_SLOTS = 5/);
-  assert.match(await read("../video-catalog-dropdown.css"), /--sc-vc-per:\s*5/);
+  assert.match(js, /const VISIBLE_PIN_SLOTS = 3/);
+  assert.match(await read("../video-catalog-dropdown.css"), /--sc-vc-per:\s*3/);
+  assert.match(js, /const MAX_PINS = 5/);
   assert.doesNotMatch(render, /const rows = visible\(\)/);
 });
 

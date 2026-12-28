@@ -161,7 +161,7 @@
 /* Film strip reel: full-bleed, flush 16:9 thumbnails on black dividers with no frames. Only the selected
    thumbnail shows the primary border. Touch and pen scroll natively with CSS scroll snap; a mouse drags. */
 .sc-video-catalog-reel {
-  --sc-vc-per: 5;
+  --sc-vc-per: 3;
   --sc-vc-gap: var(--sc-stroke);
   margin: var(--sc-dropdown-menu-padding) calc(-1 * var(--sc-dropdown-menu-padding)) calc(-1 * var(--sc-dropdown-menu-padding));
   border-top: var(--sc-stroke) solid #000;
