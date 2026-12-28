@@ -95,25 +95,29 @@ test("overlay runtime retains dismissal, focus, tone and toast lifecycle contrac
 });
 
 
-test("alerts and toast cards inherit canonical split-shell geometry, rails and field-face colors", () => {
+test("alerts and toasts preserve semantic two-tone fills while inheriting split-shell geometry", () => {
   const css = read("overlays-feedback.css");
   const runtime = read("overlays-feedback.js");
   const controls = read("studio-controls.css");
   assert.match(controls, /\.sc-split-shell\s*\{[^}]*height:\s*var\(--sc-height\)/s);
   assert.match(controls, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
+  assert.match(controls, /\.sc-split-shell\[data-split="left"\]\[data-end-rail="true"\]\s*\{[^}]*var\(--sc-split-rail-track\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
-  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*transparent/s);
-  assert.match(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
-  assert.match(css, /\.sc-overlay-alert__text[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
-  assert.doesNotMatch(css, /\.sc-overlay-alert\s*\{[^}]*grid-template-columns/s);
+  for (const [tone,color] of [["info","#36e0f6"],["success","#3fee56"],["warning","#ffda47"],["danger","#fa618a"]]) {
+    assert.match(css, new RegExp(String.raw`\\.sc-overlay-alert\\[data-tone="${tone}"\\][^{]*\\{[^}]*--sco-tone:\\s*${color.replace("#","\\#")}`, "s"));
+  }
+  assert.match(css, /\.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*color-mix\(in srgb, white 80%, var\(--sco-tone\) 20%\)/s);
+  assert.match(css, /\.sc-overlay-alert__dismiss[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-(?:size|weight):/s);
+  assert.match(runtime, /root\.dataset\.endRail\s*=\s*"true"/);
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
+  assert.match(runtime, /primaryText\s*=\s*format === "one-line"\s*\?\s*\(title \|\| ""\)/);
   assert.match(runtime, /dataset\.textFormat/);
 });
 
