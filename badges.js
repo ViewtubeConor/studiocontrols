@@ -75,7 +75,7 @@
     const left = split === "left" ? rail("check", "left") : "";
     const right = split === "right" ? rail("check", "right") : "";
     const switchButton =
-      '<button class="sc-binary-control sc-binary-switch is-round is-color-swap sc-studio-badge-switch__toggle" ' +
+      '<button class="sc-binary-control sc-binary-switch is-round is-color-swap' + (checked ? " is-on" : "") + ' sc-studio-badge-switch__toggle" ' +
       'type="button" data-vt-studio-control="true" data-size="compact" data-control-kind="switch" ' +
       'data-skin="color-swap" data-shape="round" role="switch" aria-label="' + escapeHTML(switchLabel) +
       '" aria-checked="' + String(checked) + '" aria-pressed="' + String(checked) +
