@@ -20,7 +20,12 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 ## Engineering references
 - references/primitive-engineering.md — primitive admission, anatomy, variants and test contracts.
 - references/component-family-engineering.md — family inventory, inheritance and regression.
-- references/composition-architecture.md — modules, split structures and composition ownership.
+- references/composition-architecture.md — composition reference index and task router.
+- references/composition-design-and-scaling-system.md — authoritative composition blueprint, reference tiers, policies, metadata, and migration rules.
+- references/composition-ownership-and-layout.md — property ownership, module/split anatomy, borders/dividers, and responsive structure.
+- references/composition-sizing-resolver.md — pure proportional resolver, canonical tier selection, and reversibility.
+- references/composition-testing-and-visual-qa.md — automated coverage, isolation, eight-tier browser QA, and evidence standards.
+- references/interactive-checklist-case-study.md — worked checklist composition and tier assignments.
 - references/unified-source-architecture.md — shared sources, imports, dependencies and consolidation.
 - references/css-ownership-map.md — current CSS/JS ownership summary.
 - references/css-audit-and-change-control.md — cascade, duplication and minimal CSS edits.
