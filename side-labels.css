@@ -1,7 +1,8 @@
 /* Reusable vertical side-label elements. L7 SPINE uses the active secondary color;
    L24 EDGE TAPE is black. The shared wrapper owns the perimeter; child fields retain
    their source typography and multiline behavior while surrendering duplicate borders. */
-.sc-side-label-stage { width:100%; min-width:0; }
+.sc-side-label-stage { display:flex; flex-direction:column; gap:8px; width:100%; min-width:0; }
+.sc-side-label-caption { color:var(--sc-text); font:var(--sc-weight) 11px/1 var(--sc-font); letter-spacing:var(--sc-tracking); text-transform:uppercase; }
 .sc-side-label-surface {
   display:flex;
   align-items:stretch;
@@ -32,7 +33,7 @@
   border:0;
   border-radius:0;
   font-family:var(--sc-font);
-  font-size:var(--sc-fl-side-font);
+  font-size:calc(var(--sc-fl-height) * .95);
   font-weight:var(--sc-weight);
   line-height:var(--sc-line);
   letter-spacing:var(--sc-tracking);
