@@ -34,6 +34,7 @@ npm test
 - `tokens.css` — one local global token authority, pair variables and five tiers
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states
+- `studio-reusable-elements.js` / `studio-reusable-elements.css` — Elements intermodule gallery built from canonical split-rail, slider, toggle, counter, button, module, badge and overlay sources; includes the complete slider track composition
 - `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
 - `side-labels.js` / `side-labels.css` — independent colored L7 SPINE and black L24 EDGE TAPE side-label elements
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
