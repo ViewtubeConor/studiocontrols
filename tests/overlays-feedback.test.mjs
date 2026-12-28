@@ -27,14 +27,18 @@ test("overlay styles resolve geometry and pair colors from canonical sc tokens",
   assert.match(css, /\.sc-overlay/);
 });
 
-test("overlay specimen includes all six designs and the requested feedback examples", () => {
+test("overlay specimen includes all six designs and uses the canonical shared styles/runtime", () => {
   const html = read("reference-html/overlays-feedback/studio-overlays-feedback.html");
   for (const phrase of ["STUDIO OVERLAYS &amp; FEEDBACK", "HOVER ME", "FILTERS", "API QUOTA 90% USED", "CHANNEL AUTH EXPIRED", "SCHEDULED", "OPEN MODAL", "OPEN DRAWER", "PUSH TOAST"]) {
     assert.ok(html.includes(phrase), `missing specimen content: ${phrase}`);
   }
-  for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack"]) {
-    assert.ok(html.includes(component), `missing component specimen: ${component}`);
+  for (const asset of ["../../studio-controls.css", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
+    assert.ok(html.includes(asset), `specimen must load shared asset: ${asset}`);
   }
+  for (const api of ["createTooltip", "createPopover", "createAlert", "createModal", "createDrawer", "createToastManager", "mountToastStack"]) {
+    assert.ok(html.includes(api), `missing specimen API: ${api}`);
+  }
+  assert.doesNotMatch(html, /\.alert\s*\{|\.rail\s*\{|\.copy\s*\{|font-size:\s*var\(--small\)/);
 });
 
 test("overlay stylesheet and runtime are loaded by the library entry point", () => {
