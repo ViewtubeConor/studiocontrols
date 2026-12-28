@@ -8,8 +8,8 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("interactive checklist composition and standalone progress bar are registered in their primary groups", async () => {
   const groups = await read("../library-groups.js");
-  assert.match(groups, /data-primitive=\\"StudioChecklistProgressBar\\"/);
-  assert.match(groups, /data-primitive=\\"StudioInteractiveChecklist\\"/);
+  assert.ok(groups.includes('[data-primitive="StudioChecklistProgressBar"]'));
+  assert.ok(groups.includes('[data-primitive="StudioInteractiveChecklist"]'));
   const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "modules"'));
   const compositions = groups.slice(groups.indexOf('id: "compositions"'));
   assert.match(elements, /StudioChecklistProgressBar/);
@@ -28,7 +28,7 @@ test("checklist preserves source size tiers, 20px spectrum badges and 32px compl
   assert.match(css, /transition: width 180ms ease-out/);
 });
 
-test("checklist uses the canonical split shell, production X checkbox and live progress semantics", async () => {
+test("checklist uses the canonical double-split shell, production X checkbox and live progress semantics", async () => {
   const js = await read("../interactive-checklist.js");
   assert.match(js, /data-split="double"/);
   assert.match(js, /StudioXCheckbox\.create/);
