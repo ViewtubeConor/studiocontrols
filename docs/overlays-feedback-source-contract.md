@@ -21,9 +21,9 @@ Public browser API: `window.StudioOverlays`.
 - `createPopover({ trigger, content, label, align, sizeVariant, defaultOpen, onOpenChange })`
 - `createModal({ title, content, actions, tone, sizeVariant, onClose })`
 - `createDrawer({ title, content, actions, tone, sizeVariant, side, onClose })`
-- `createAlert({ tone, title, message, action, onDismiss, sizeVariant, role })`
+- `createAlert({ tone, title, message, action, onDismiss, sizeVariant, role, textFormat })`
 - `createToastManager({ max, durationMs })` / `useStudioToasts()`
-- `mountToastStack(host, manager, { inline, sizeVariant })`
+- `mountToastStack(host, manager, { inline, sizeVariant }) — toast items may set `textFormat``
 
 ## Token and tier mapping
 
@@ -40,6 +40,14 @@ Every public component accepts `sizeVariant` (default `standard`); the standalon
 | Micro | 12px |
 
 The host library retains its existing eight global selector options for unrelated families. An overlay instance carries its own supported `data-size` and falls back to Standard for unsupported values. Its scoped tier follows the global tier when mounted in the library; toast items read the current host tier when pushed so later notifications do not retain a stale size. This keeps the source's five-size component contract without globally removing Titanic, Macro or Medium from other controls.
+
+## Alert and toast global-default contract
+
+Alerts and toast cards are built on the same `.sc-split-shell` / `.sc-split-control` structure as split buttons and dropdown triggers. Their leading icon and optional dismiss rail use `.sc-rail.sc-split-rail`, the canonical `--sc-split-rail-track` width, secondary rail fill, shared rail borders/corners, and `--sc-icon-size` / `--sc-icon-stroke` for glyph sizing. No alert-specific rail dimensions or icon percentages are defined.
+
+The alert copy face uses the editable-field fill contract: `--sc-field-rest` with an inset `--sc-primary` stroke. Tone changes semantic role and glyph only; it does not replace the global rail or field backgrounds with tone-specific fills.
+
+Alert and toast text uses the shared `.sc-face` / `.sc-text-title` / `.sc-text-subtitle` contract and accepts `textFormat: one-line | two-line | title-subtitle` (default `title-subtitle`). The overlay stylesheet does not define per-alert font sizes, weights, line-height, or text casing.
 
 ## Behavior and accessibility
 
