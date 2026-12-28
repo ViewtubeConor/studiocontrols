@@ -4,8 +4,7 @@
 (() => {
   "use strict";
 
-  const TIERS = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
-  const METRICS = Object.freeze({
+  const METRICS = globalThis.StudioSizeMetrics || Object.freeze({
     titanic: Object.freeze({ height: 92 }),
     macro: Object.freeze({ height: 76 }),
     supreme: Object.freeze({ height: 60 }),
@@ -15,6 +14,7 @@
     mini: Object.freeze({ height: 20 }),
     micro: Object.freeze({ height: 12 })
   });
+  const TIERS = Object.freeze(Object.keys(METRICS));
   const REFERENCE_TIER = "standard";
 
   function normalizeTier(tier, fallback = REFERENCE_TIER) {
