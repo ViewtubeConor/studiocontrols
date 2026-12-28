@@ -45,6 +45,7 @@ test("the gallery exposes the requested new elements without recreating existing
   assert.doesNotMatch(source, /createChevronRail\s*\(/);
   assert.doesNotMatch(source, /function createStudioSlider/);
   assert.match(source, /StudioIcon\?\.markup\?\.\("chart"\)/);
+  assert.match(source, /mountCloseableBadges\?\.\(\) \|\| host\.querySelector/);
 });
 
 test("the complete slider track retains its outer border, primary background, progress fill and white handle", async () => {
