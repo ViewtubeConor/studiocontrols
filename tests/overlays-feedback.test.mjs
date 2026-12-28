@@ -105,7 +105,7 @@ test("alerts and toasts preserve semantic two-tone fills while inheriting split-
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/s);
   for (const [tone,color] of [["info","#36e0f6"],["success","#3fee56"],["warning","#ffda47"],["danger","#fa618a"]]) {
-    assert.match(css, new RegExp(String.raw`\\.sc-overlay-alert\\[data-tone="${tone}"\\][^{]*\\{[^}]*--sco-tone:\\s*${color.replace("#","\\#")}`, "s"));
+    assert.ok(css.includes(`.sc-overlay-alert[data-tone="${tone}"] { --sco-tone:${color}; }`));
   }
   assert.match(css, /\.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
   assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*color-mix\(in srgb, white 80%, var\(--sco-tone\) 20%\)/s);
@@ -130,6 +130,7 @@ test("alert and toast text uses shared one-line, two-line and title-subtitle for
   assert.match(runtime, /dataset\.textFormat/);
   assert.match(runtime, /sc-text-title/);
   assert.match(runtime, /sc-text-subtitle/);
+  assert.match(read("app.js"), /querySelectorAll\\("\\[data-text-base\\]"\\)/);
   assert.match(css, /\.sc-overlay-alert__text\s*\{[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
