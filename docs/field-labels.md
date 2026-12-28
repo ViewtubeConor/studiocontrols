@@ -25,3 +25,11 @@ Changing the component resets placement and variant to the first valid choice. C
 - **Accessibility.** Text inputs and text areas get a real `<label for>`. Buttons and side-label decoration keep their own accessible names; decorative tags are hidden from assistive technology.
 - **Markup.** The preview builds controls from `inputField`, `StudioSplitButton`, `StudioTextArea`, and `StudioTextBox`; it does not duplicate primitive control markup.
 - **Global defaults.** Settings pickers reuse Component Grid picker classes, compact global dropdown sizing, shared split geometry, and responsive full-width layout.
+
+
+## Field Label section structure
+The library presents two vertically stacked, independently configured Field Label sections:
+- **Single-row field labels:** Text Input and Button.
+- **Multi-line and container labels:** Text Area, Text Box, and Container.
+
+Each section owns its component, placement, variant, split, and treatment selections and its own live preview. Settings dropdowns open below their triggers. Text Areas retain fixed/floating label placement; Text Boxes and Containers use side-label treatments.

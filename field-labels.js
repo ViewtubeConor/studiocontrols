@@ -22,6 +22,7 @@
     button: [{ value: "fixed", label: "FIXED" }],
     textarea: [{ value: "fixed", label: "FIXED" }, { value: "floating", label: "FLOATING" }],
     "text-box": [{ value: "side", label: "SIDE LABEL" }],
+    container: [{ value: "side", label: "SIDE LABEL" }],
   };
   const VARIANT_OPTIONS = {
     fixed: FIXED_PLACEMENTS.map(([value, label]) => ({ value, label })),
@@ -38,9 +39,11 @@
     { value: "double", label: "DOUBLE SPLIT" },
   ];
   let serial = 0;
+  let state;
+  const FAMILY_COMPONENTS = { single: [{value:"input",label:"TEXT INPUT"},{value:"button",label:"BUTTON"}], multiline: [{value:"textarea",label:"TEXT AREA"},{value:"text-box",label:"TEXT BOX"},{value:"container",label:"CONTAINER"}] };
 
   const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
-  const state = { component: "input", placement: "fixed", variant: "top-start", split: "none", style: "current" };
+  const createState = (component) => ({ component, placement: ["text-box","container"].includes(component) ? "side" : "fixed", variant: ["text-box","container"].includes(component) ? "colored" : "top-start", split: "none", style: "current" });
   const selected = (options, value) => options.find((option) => option.value === value) || options[0];
   const splitFor = () => state.placement === "floating" ? state.variant : "none";
   const labelText = () => state.placement === "side" ? (state.variant === "black" ? "SCRIPT" : "NOTES") : "LABEL";
@@ -75,7 +78,8 @@
     const wrapper = document.createElement("div");
     wrapper.className = "sc-side-label-surface";
     wrapper.dataset.sideLabel = state.variant;
-    const field = parse(StudioTextBox());
+    const field = state.component === "container" ? document.createElement("div") : parse(StudioTextBox());
+    if (state.component === "container") { field.classList.add("sc-fl-container-preview"); field.textContent = "CONTENT CONTAINER"; }
     field.classList.add("sc-side-label-field");
     const tag = document.createElement("span");
     tag.className = "sc-side-label-tag";
@@ -137,12 +141,14 @@
   };
 
   const renderSettings = (section) => {
+    state = section._state;
+    const componentOptions = FAMILY_COMPONENTS[section.dataset.flFamily];
     const placementOptions = PLACEMENT_OPTIONS[state.component];
     if (!placementOptions.some((option) => option.value === state.placement)) state.placement = placementOptions[0].value;
     const variants = optionsForVariant();
     if (!variants.some((option) => option.value === state.variant)) state.variant = variants[0].value;
 
-    const component = pickerMarkup("component", "COMPONENT", COMPONENT_OPTIONS, state.component);
+    const component = pickerMarkup("component", "COMPONENT", componentOptions, state.component);
     const placement = pickerMarkup("placement", "LABEL PLACEMENT", placementOptions, state.placement);
     const variant = pickerMarkup("variant", state.placement === "fixed" ? "POSITION" : state.placement === "floating" ? "SPLIT CONFIGURATION" : "SIDE LABEL STYLE", variants, state.variant);
     const split = state.placement === "fixed" && ["input", "button"].includes(state.component)
@@ -169,6 +175,8 @@
     dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "true");
   };
   const applyChoice = (picker, option) => {
+    const section = picker.closest("[data-primitive=StudioFieldLabel]");
+    state = section._state;
     const key = picker.dataset.flPicker;
     const value = option.dataset.value;
     if (key === "component") {
@@ -186,63 +194,51 @@
       state.style = value;
     }
     closeDropdown(picker.querySelector(".sc-dropdown"), true);
-    const section = picker.closest('[data-primitive="StudioFieldLabel"]');
     renderSettings(section);
     section.querySelector('[data-fl-picker="' + key + '"] [data-fl-trigger]')?.focus();
   };
 
   const mount = () => {
     const root = document.querySelector("#direct-primitives");
-    if (!root || root.querySelector('[data-primitive="StudioFieldLabel"]')) return;
-    const section = document.createElement("section");
-    section.className = "sc-section";
-    section.dataset.primitive = "StudioFieldLabel";
-    section.dataset.flStyle = state.style;
-    section.innerHTML = `
-      <div class="sc-section-head"><h2>Field labels</h2><p>StudioFieldLabel · CONFIGURABLE SPECIMEN</p></div>
-      <div class="sc-fl-settings" data-fl-settings></div>
-      <div class="sc-fl-preview-wrap">
-        <div class="sc-family-versions">LIVE PREVIEW · ACTIVE CONFIGURATION</div>
-        <div class="sc-fl-preview" data-fl-preview></div>
-      </div>`;
-    root.append(section);
-    renderSettings(section);
-
-    section.addEventListener("click", (event) => {
-      const trigger = event.target.closest("[data-fl-trigger]");
-      if (trigger) {
-        const dropdown = trigger.closest(".sc-dropdown");
-        dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
-        return;
-      }
-      const option = event.target.closest('[role="option"][data-value]');
-      if (!option) return;
-      const picker = option.closest("[data-fl-picker]");
-      if (picker) applyChoice(picker, option);
-    });
-    section.addEventListener("keydown", (event) => {
-      const dropdown = event.target.closest(".sc-dropdown");
-      if (!dropdown) return;
-      const options = [...dropdown.querySelectorAll('[role="option"]')];
-      if (event.key === "Escape") { event.preventDefault(); closeDropdown(dropdown, true); }
-      else if ((event.key === "Enter" || event.key === " ") && event.target.closest("[data-fl-trigger]")) {
-        event.preventDefault();
-        dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown);
-      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        if (dropdown.dataset.open !== "true") openDropdown(dropdown);
-        else {
+    if (!root || root.querySelectorAll("[data-primitive=StudioFieldLabel]").length >= 2) return;
+    const definitions = [
+      { family: "single", component: "input", heading: "Single-row field labels", description: "TEXT INPUTS · BUTTONS" },
+      { family: "multiline", component: "textarea", heading: "Multi-line and container labels", description: "TEXT AREAS · TEXT BOXES · CONTAINERS" },
+    ];
+    definitions.forEach(({ family, component, heading, description }) => {
+      const section = document.createElement("section");
+      section.className = "sc-section sc-fl-section";
+      section.dataset.primitive = "StudioFieldLabel";
+      section.dataset.flFamily = family;
+      section.dataset.flStyle = "current";
+      section._state = createState(component);
+      section.innerHTML = "<div class='sc-section-head'><h2>" + heading + "</h2><p>STUDIO FIELD LABEL · " + description + "</p></div><div class='sc-fl-settings' data-fl-settings></div><div class='sc-fl-preview-wrap'><div class='sc-family-versions'>LIVE PREVIEW · ACTIVE CONFIGURATION</div><div class='sc-fl-preview' data-fl-preview></div></div>";
+      root.append(section);
+      renderSettings(section);
+      section.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-fl-trigger]");
+        if (trigger) { const dropdown = trigger.closest(".sc-dropdown"); dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown); return; }
+        const option = event.target.closest("[role=option][data-value]");
+        if (!option) return;
+        const picker = option.closest("[data-fl-picker]");
+        if (picker) applyChoice(picker, option);
+      });
+      section.addEventListener("keydown", (event) => {
+        const dropdown = event.target.closest(".sc-dropdown");
+        if (!dropdown) return;
+        if (event.key === "Escape") { event.preventDefault(); closeDropdown(dropdown, true); }
+        else if ((event.key === "Enter" || event.key === " ") && event.target.closest("[data-fl-trigger]")) { event.preventDefault(); dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown); }
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const options = [...dropdown.querySelectorAll('[role="option"]')];
+          if (dropdown.dataset.open !== "true") openDropdown(dropdown);
           const active = options.findIndex((option) => option.dataset.active === "true");
           const next = Math.max(0, Math.min(options.length - 1, active + (event.key === "ArrowDown" ? 1 : -1)));
           options.forEach((option, index) => { option.dataset.active = String(index === next); });
           options[next]?.focus();
         }
-      }
-    });
-    document.addEventListener("pointerdown", (event) => {
-      section.querySelectorAll('.sc-dropdown[data-open="true"]').forEach((dropdown) => {
-        if (!dropdown.contains(event.target)) closeDropdown(dropdown);
       });
+      document.addEventListener("pointerdown", (event) => { section.querySelectorAll(".sc-dropdown[data-open=true]").forEach((dropdown) => { if (!dropdown.contains(event.target)) closeDropdown(dropdown); }); });
     });
     if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
     if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format")?.value || "one-line");
