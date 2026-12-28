@@ -87,6 +87,20 @@
 .sc-reusable-element .sc-module-body {
   width:100%;
 }
+.sc-reusable-element .sc-module-body-title {
+  display:flex;
+  align-items:center;
+  gap:calc(var(--sc-space)*.5);
+}
+.sc-reusable-element__module-icon {
+  display:block;
+  flex:0 0 auto;
+  width:calc(var(--sc-font-size)*.5);
+  height:calc(var(--sc-font-size)*.5);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+}
 .sc-reusable-element .sc-overlay-popover {
   position:relative;
   display:inline-flex;
