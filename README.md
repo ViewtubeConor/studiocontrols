@@ -43,6 +43,7 @@ npm test
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
+- `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
@@ -69,6 +70,6 @@ The library inventory is organized by primary interaction family rather than by 
 9. **Dropdowns** — dropdowns, selectors, multi-dropdowns and Publisher Bar.
 10. **Tags** — spectrum tags, editable tags and closeable tags.
 11. **Badges** — square icon badges, split badges and the badge-switch composition.
-11. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
+12. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
 
 A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
