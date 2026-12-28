@@ -44,15 +44,19 @@
     { kind:"colored", content:"NOTES", caption:"COLORED SIDE LABEL · L7 SPINE" },
     { kind:"black", content:"SCRIPT", caption:"BLACK SIDE LABEL · L24 EDGE TAPE" }
   ];
+  // Shared treatment registry consumed by the Field Label settings menu.
+  window.StudioSideLabels = Object.freeze({
+    treatments: Object.freeze(TREATMENTS.map(({ kind, caption }) => Object.freeze({ value: kind, label: caption })))
+  });
   const registerFieldLabelTreatments = () => {
     // Field Labels owns the selectable side-label treatments; do not append a
     // second, stacked specimen grid beside the settings-menu live preview.
     const section = document.querySelector('[data-primitive="StudioFieldLabel"]');
     if (!section) return;
-    section.dataset.sideLabelTreatments = "colored black";
+    section.dataset.sideLabelTreatments = window.StudioSideLabels.treatments.map(({ value }) => value).join(" ");
     const picker = section.querySelector('[data-fl-picker="variant"]');
     if (picker && section.dataset.flStyle === "side") {
-      picker.dataset.sideLabelTreatments = "COLORED SIDE LABEL · L7 SPINE · BLACK SIDE LABEL · L24 EDGE TAPE";
+      picker.dataset.sideLabelTreatments = window.StudioSideLabels.treatments.map(({ label }) => label).join(" · ");
     }
   };
   const appendFamilyVariants = (primitive, fieldKind, hostSelector) => {
