@@ -33,7 +33,9 @@
 .sc-overlay-family button, .sc-overlay-portal button { font: inherit; color: inherit; cursor: pointer; }
 .sc-overlay-family button:focus-visible, .sc-overlay-portal button:focus-visible,
 .sc-overlay-family [tabindex]:focus-visible, .sc-overlay-portal [tabindex]:focus-visible {
-  outline: var(--sco-focus) solid var(--sco-b); outline-offset: 0;
+  outline: var(--sc-focus-outline, var(--sco-focus) solid var(--sco-b));
+  outline-offset: var(--sc-focus-offset, 0px);
+  box-shadow: var(--sc-focus-halo, none);
 }
 .sc-overlay-family .sc-overlay-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .sc-overlay-family .sc-overlay-card { min-width:0; padding:12px; border:1px solid #c7c7c2; background:#f8f8f5; }
