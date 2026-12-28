@@ -228,7 +228,15 @@
         if (!dropdown) return;
         if (event.key === "Escape") { event.preventDefault(); closeDropdown(dropdown, true); }
         else if ((event.key === "Enter" || event.key === " ") && event.target.closest("[data-fl-trigger]")) { event.preventDefault(); dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown); }
-        else if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); if (dropdown.dataset.open !== "true") openDropdown(dropdown); }
+        else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const options = [...dropdown.querySelectorAll('[role="option"]')];
+          if (dropdown.dataset.open !== "true") openDropdown(dropdown);
+          const active = options.findIndex((option) => option.dataset.active === "true");
+          const next = Math.max(0, Math.min(options.length - 1, active + (event.key === "ArrowDown" ? 1 : -1)));
+          options.forEach((option, index) => { option.dataset.active = String(index === next); });
+          options[next]?.focus();
+        }
       });
       document.addEventListener("pointerdown", (event) => { section.querySelectorAll(".sc-dropdown[data-open=true]").forEach((dropdown) => { if (!dropdown.contains(event.target)) closeDropdown(dropdown); }); });
     });
