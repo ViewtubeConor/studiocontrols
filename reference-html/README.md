@@ -9,6 +9,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 ## Folder map
 
 - `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
+- `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -80,3 +81,10 @@ The following names came from the historical standalone-prototype inventory. The
 ## Vault Grid / Vault List coverage
 
 The compact-grid concept studies are now imported above. A separately named Vault List HTML source was not located in the retrieved Library files during this pass. Agents must search the original project/library artifacts for the actual Vault List prototype and any additional Vault Grid pages, preserve their original filenames, and add them here. Do not invent filenames or create empty placeholder HTML files.
+
+
+## Studio Overlays & Feedback
+
+- `overlays-feedback/studio-overlays-feedback.html` — self-contained interactive reference specimen for tooltip, popover, warning/danger/info alerts, destructive modal, right-edge drawer, and toast stack.
+- Source: `ViewtubeConor/Viewtube/src/studio-ui/primitives/StudioOverlays.tsx` and `src/styles/studio-extended-primitives.css`.
+- Status: reference reconstruction; see `reference-html/overlays-feedback/README.md` and `tasks/plan.md`.
