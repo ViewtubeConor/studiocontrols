@@ -43,7 +43,7 @@ test("new Elements reuse the canonical production factories", async () => {
     "StudioOverlays.createPopover"
   ]) assert.ok(source.includes(api), "element must reuse canonical source: " + api);
   assert.ok(source.includes('StudioIcon?.markup?.("chart")'));
-  assert.ok(source.includes('mountCloseableBadges?.() || host.querySelector'));
+  assert.ok(source.includes("StudioBadges?.splitBadgeMarkup"));
   assert.ok(!source.includes("function createStudioSlider"));
   assert.ok(!source.includes("function createChevronRail"));
 });

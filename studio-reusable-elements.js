@@ -222,17 +222,17 @@
     moduleBody
   );
 
-  // The badge is cloned from the already-mounted canonical badge specimen;
-  // the source implementation remains owned by StudioCloseableBadges.
-  const badgeSource = window.StudioCloseableBadges?.mountCloseableBadges?.() || host.querySelector('[data-primitive="StudioCloseableBadge"]');
-  const badge = badgeSource?.querySelector(".sc-closeable-badge")?.cloneNode(true);
+  // The badge face is produced by the existing informational split-badge factory.
+  const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
+    label: "PINNED",
+    split: "left",
+    leftIcon: "info"
+  }));
   if (badge) {
-    const close = badge.querySelector("button");
-    if (close) close.disabled = true;
     elementRow(
       "badge-element",
       "Badge Element",
-      "A specimen copied from the existing StudioCloseableBadge source; its canonical close behavior remains in Tags and Badges.",
+      "An informational badge specimen rendered by StudioBadges.splitBadgeMarkup; badge geometry and rail markup remain source-owned.",
       badge
     );
   }
