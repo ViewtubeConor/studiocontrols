@@ -259,8 +259,10 @@ test("split rails clip to the rounded perimeter without square color corners", a
 
 test("two-line button text is constrained to the control height and cannot overlap", async () => {
   const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
   assert.match(css, /\.sc-face\[data-text-format="two-line"\],[\s\S]*?height:100%;[\s\S]*?overflow:hidden/s);
-  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?font-size:calc\(var\(--sc-font-size\)\*\.42\)/s);
+  assert.match(tokens, /--sc-two-line-font-scale:\s*\.46/);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\] \.sc-text-title,[\s\S]*?\.sc-face\[data-text-format="two-line"\] \.sc-text-subtitle,[\s\S]*?font-size:calc\(var\(--sc-font-size\)\*var\(--sc-two-line-font-scale\)\)/s);
 });
 
 test("regular and expanded module headers retain the full global tier height", async () => {
@@ -283,7 +285,7 @@ test("two-line button text uses matching typography and symmetric vertical spaci
   const titleRuleClose = css.indexOf("}", titleRuleOpen);
   const sharedTypography = css.slice(titleRuleStart, titleRuleClose);
   assert.ok(titleRuleStart >= 0, "shared title/subtitle typography rule must exist");
-  for (const property of ["font-size:calc(var(--sc-font-size)*.42)", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
+  for (const property of ["font-size:calc(var(--sc-font-size)*var(--sc-two-line-font-scale))", "font-weight:var(--sc-weight)", "line-height:1", "letter-spacing:var(--sc-tracking)", "text-transform:var(--sc-case)", "-webkit-text-stroke:var(--sc-text-stroke) currentColor"]) {
     assert.ok(sharedTypography.includes(property), "both lines missing shared typography: " + property);
   }
   assert.ok(sharedTypography.includes(".sc-text-subtitle"), "subtitle must use the same typography rule as the title");
@@ -291,9 +293,32 @@ test("two-line button text uses matching typography and symmetric vertical spaci
   const containerOpen = css.indexOf("{", containerStart);
   const containerClose = css.indexOf("}", containerOpen);
   const container = css.slice(containerOpen + 1, containerClose);
-  for (const property of ["flex-direction:column", "align-items:center", "justify-content:center", "gap:2px", "padding-top:2px", "padding-bottom:2px"]) {
+  for (const property of ["flex-direction:column", "align-items:center", "justify-content:space-evenly", "gap:0", "padding-top:0", "padding-bottom:0"]) {
     assert.ok(container.includes(property), "two-line container missing balanced layout: " + property);
   }
+});
+
+test("title/subtitle faces keep title placement while the subtitle is heavier, mixed case, and slightly raised", async () => {
+  const css = await read("../studio-controls.css");
+  const tokens = await read("../tokens.css");
+  const app = await read("../app.js");
+  assert.match(tokens, /--sc-title-subtitle-weight:\s*800/);
+  assert.match(tokens, /--sc-title-subtitle-shift:\s*-1px/);
+  const subtitleStart = css.lastIndexOf('.sc-face[data-text-format="title-subtitle"] .sc-text-subtitle,');
+  const subtitleOpen = css.indexOf("{", subtitleStart);
+  const subtitleClose = css.indexOf("}", subtitleOpen);
+  const subtitleRule = css.slice(subtitleStart, subtitleClose);
+  assert.ok(subtitleStart >= 0, "canonical title/subtitle subtitle rule must exist");
+  assert.ok(subtitleRule.includes("font-weight:var(--sc-title-subtitle-weight)"), "subtitle weight must come from the shared token");
+  assert.ok(subtitleRule.includes("text-transform:none"), "subtitle must not force uppercase");
+  assert.ok(subtitleRule.includes("transform:translateY(var(--sc-title-subtitle-shift))"), "subtitle must lift without moving the title");
+  const titleStart = css.lastIndexOf('.sc-face[data-text-format="title-subtitle"] .sc-text-title,');
+  const titleOpen = css.indexOf("{", titleStart);
+  const titleClose = css.indexOf("}", titleOpen);
+  const titleRule = css.slice(titleStart, titleClose);
+  assert.ok(titleRule.includes("transform:none"), "title placement must stay unshifted");
+  assert.match(app, /const textSubtitles = \{ "STUDIO UI": "Studio UI" \}/);
+  assert.doesNotMatch(css, /\.sc-face\[data-text-format="title-subtitle"\][^{]*\{[^}]*!important/);
 });
 
 test("one shared focus treatment covers buttons, dropdowns, text fields, word controls and toggles but excludes collapsing module headers", async () => {

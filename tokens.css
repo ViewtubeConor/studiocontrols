@@ -12,6 +12,9 @@
   --sc-case: uppercase;
   --sc-tracking: 0;
   --sc-line: 1;
+  --sc-two-line-font-scale: .46;
+  --sc-title-subtitle-weight: 800;
+  --sc-title-subtitle-shift: -1px;
   --sc-gap: 0px;
   --sc-space: 4px;
   --sc-icon-size: var(--sc-font-size);
