@@ -1,7 +1,7 @@
 name: Visual parity regression tests
 on:
   push:
-    branches: [fix/direct-primitive-visual-parity-2026-12-20]
+    branches: [fix/direct-primitive-visual-parity-2026-12-20, feat/studio-overlays-feedback-2026-12-27]
   pull_request:
 jobs:
   test:
