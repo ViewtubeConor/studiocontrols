@@ -91,39 +91,38 @@ test("overlay runtime retains dismissal, focus, tone and toast lifecycle contrac
 });
 
 
-test("alerts and toast cards inherit canonical split-rail geometry and icon sizing", () => {
+test("alerts and toast cards inherit canonical split-shell geometry, rails and field-face colors", () => {
   const css = read("overlays-feedback.css");
   const runtime = read("overlays-feedback.js");
   const controls = read("studio-controls.css");
-  assert.match(css, /\.sc-overlay-alert[^{]*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(controls, /\.sc-split-shell\s*\{[^}]*height:\s*var\(--sc-height\)/s);
+  assert.match(controls, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-overlay-alert__rail svg[^}]*width:min\(var\(--sc-icon-size\),90%\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*var\(--sc-field-rest\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
-  assert.doesNotMatch(css, /color-mix\(in srgb, white 80%, var\(--sco-tone\)/);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-size:/s);
-  assert.match(runtime, /sc-face sc-overlay-alert__text/);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-size:/s);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-weight:/s);
-  const globalText = read("studio-controls.css");
-  assert.match(globalText, /\.sc-face\[data-text-format="two-line"\]/);
-  assert.match(globalText, /\.sc-face\[data-text-format="title-subtitle"\]/);
-  assert.match(globalText, /\.sc-text-title\s*\{/);
-  assert.match(globalText, /\.sc-text-subtitle\s*\{/);
+  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*transparent/s);
+  assert.match(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
+  assert.match(css, /\.sc-overlay-alert__text[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert\s*\{[^}]*grid-template-columns/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-(?:size|weight):/s);
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
-  assert.match(runtime, /dataset\.textFormat/);
-  assert.match(runtime, /sc-text-title/);
-  assert.match(runtime, /sc-text-subtitle/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
+  assert.match(runtime, /dataset\.textFormat/);
 });
 
 test("alert and toast text uses shared one-line, two-line and title-subtitle formats", () => {
   const runtime = read("overlays-feedback.js");
+  const css = read("overlays-feedback.css");
   assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
   assert.match(runtime, /textFormat\s*=\s*"title-subtitle"/);
   assert.match(runtime, /textFormat:\s*item\.textFormat/);
   assert.match(runtime, /dataset\.textFormat/);
-  assert.doesNotMatch(runtime, /sc-overlay-alert__title["'][^,]*font|sc-overlay-alert__message["'][^,]*font/);
+  assert.match(runtime, /sc-text-title/);
+  assert.match(runtime, /sc-text-subtitle/);
+  assert.match(css, /\.sc-overlay-alert__text\s*\{[^}]*background:\s*var\(--sc-field-rest\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
+  assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
 });
