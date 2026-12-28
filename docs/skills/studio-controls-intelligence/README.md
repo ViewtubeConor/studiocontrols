@@ -4,6 +4,11 @@ Master entry: SKILL.md
 
 This is a modular, adaptive skill. Start with the master file, classify the assignment, and load only the specialist references needed for the task.
 
+## System foundation and authoring
+- ../../studio-controls-design-system-foundation.md — design-system identity, taxonomy, global principles, source ownership and architecture.
+- ../../studio-controls-global-defaults-and-exception-index.md — eight-tier token dimensions, global defaults, geometry and registered family exceptions.
+- ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
+
 ## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
 - references/capability-map.md — 80-capability reference router.
@@ -11,7 +16,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/source-registry-template.md — living canonical ownership register.
 
 ## Design and creative system
-- references/global-defaults.md — local design tokens and tier caveats.
+- references/global-defaults.md — concise navigation summary of the foundation and defaults index.
 - references/building-blocks.md — repository component/family reuse index.
 - references/system-dna-and-creative-moves.md — DNA card, creative dial, move process, distance ladder.
 - references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
