@@ -10,11 +10,11 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 5. Repository history intelligence — master skill Git workflow; inspect actual history for each task.
 
 ## 6–10 Design-system foundations
-6. Global design-default reference — global-defaults.md.
-7. Design-token intelligence — global-defaults.md and unified-source-architecture.md.
-8. Geometry and proportion system — global-defaults.md and building-blocks.md.
-9. Typography and text-format system — global-defaults.md; verify source.
-10. Color-pairing intelligence — global-defaults.md and creative-moves-catalog.md.
+6. Global design-default reference — docs/studio-controls-design-system-foundation.md + docs/studio-controls-global-defaults-and-exception-index.md; global-defaults.md routes here.
+7. Design-token intelligence — tokens.css, defaults index and unified-source-architecture.md.
+8. Geometry and proportion system — defaults index, building-blocks.md and composition specialist references.
+9. Typography and text-format system — foundation/defaults index; verify source.
+10. Color-pairing intelligence — foundation/defaults index and creative-moves-catalog.md.
 
 ## 11–15 Primitive engineering
 11. Primitive anatomy reference — primitive-engineering.md and building-blocks.md.
@@ -31,11 +31,11 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 20. Component duplication detector — unified-source-architecture.md and component-family-engineering.md.
 
 ## 21–25 Composition and module design
-21. Composition-first methodology — composition-architecture.md and system-dna-and-creative-moves.md.
-22. Split-module architecture — composition-architecture.md and css-ownership-map.md.
-23. Header/body composition — composition-architecture.md.
-24. Complex nested compositions — composition-architecture.md and creative-moves-catalog.md.
-25. Composition templates — composition-architecture.md and templates/.
+21. Composition-first methodology — composition-architecture.md plus composition-design-and-scaling-system.md.
+22. Split-module architecture — composition-ownership-and-layout.md and css-ownership-map.md.
+23. Header/body composition — composition-ownership-and-layout.md.
+24. Complex nested compositions — composition-design-and-scaling-system.md, composition-ownership-and-layout.md and creative-moves-catalog.md.
+25. Composition templates — composition references and templates/
 
 ## 26–30 CSS engineering and maintenance
 26. CSS change-impact protocol — css-audit-and-change-control.md and css-ownership-map.md.
