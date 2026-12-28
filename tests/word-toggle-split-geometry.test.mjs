@@ -23,11 +23,11 @@ test("word-toggle rails share the canonical border-aware split track token", () 
     "the shared track must not be redefined locally by a component");
 
   const variants = [
-    ['.sc-word-control[data-layout="arrow"][data-arrow-side="left"]', "left arrow"],
-    ['.sc-word-control[data-layout="arrow"][data-arrow-side="right"]', "right arrow"],
-    ['.sc-word-control[data-layout="arrow"][data-arrow-side="double"]', "double arrow"],
-    ['.sc-word-control[data-layout="side"]', "right side toggle"],
-    ['.sc-word-control[data-layout="side"][data-arrow-side="left"]', "left side toggle"]
+    [':is(.sc-word-control,.sc-number-control)[data-layout="arrow"][data-arrow-side="left"]', "left arrow"],
+    [':is(.sc-word-control,.sc-number-control)[data-layout="arrow"][data-arrow-side="right"]', "right arrow"],
+    [':is(.sc-word-control,.sc-number-control)[data-layout="arrow"][data-arrow-side="double"]', "double arrow"],
+    [':is(.sc-word-control,.sc-number-control)[data-layout="side"]', "right side toggle"],
+    [':is(.sc-word-control,.sc-number-control)[data-layout="side"][data-arrow-side="left"]', "left side toggle"]
   ];
   for (const [selector, label] of variants) {
     const columns = declaration(css, selector, "grid-template-columns");
@@ -51,7 +51,7 @@ test("arrow and up/down rail dividers retain the global tier stroke", () => {
 test("up/down action icons have one authoritative sizing rule with no later override", () => {
   assert.equal(css.split(".sc-side-action svg {").length - 1, 1, "side-action SVG sizing must have one owner");
   const iconRule = declaration(css, ".sc-side-action svg", "width");
-  assert.equal(iconRule, "calc(var(--sc-height)*.41)");
-  assert.equal(declaration(css, ".sc-side-action svg", "height"), "calc(var(--sc-height)*.41)");
+  assert.equal(iconRule, "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
+  assert.equal(declaration(css, ".sc-side-action svg", "height"), "min(var(--sc-icon-size,var(--sc-font-size)),90%)");
   assert.equal(declaration(css, ".sc-side-action svg", "stroke-width"), "calc(var(--sc-chevron-stroke)*2)");
 });
