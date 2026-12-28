@@ -113,7 +113,7 @@ test("alerts and toast cards inherit canonical split-rail geometry and icon sizi
   assert.match(globalText, /\.sc-text-subtitle\s*\{/);
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
-  assert.match(runtime, /data-text-format/);
+  assert.match(runtime, /dataset\.textFormat/);
   assert.match(runtime, /sc-text-title/);
   assert.match(runtime, /sc-text-subtitle/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
@@ -124,6 +124,6 @@ test("alert and toast text uses shared one-line, two-line and title-subtitle for
   assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
   assert.match(runtime, /textFormat\s*=\s*"title-subtitle"/);
   assert.match(runtime, /textFormat:\s*item\.textFormat/);
-  assert.match(runtime, /data-text-format/);
+  assert.match(runtime, /dataset\.textFormat/);
   assert.doesNotMatch(runtime, /sc-overlay-alert__title["'][^,]*font|sc-overlay-alert__message["'][^,]*font/);
 });
