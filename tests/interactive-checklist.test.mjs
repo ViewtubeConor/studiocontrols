@@ -20,7 +20,7 @@ test("checklist preserves source size tiers, 20px spectrum badges and 32px compl
   const js = await read("../interactive-checklist.js");
   const css = await read("../interactive-checklist.css");
   assert.match(js, /size: "standard"/);
-  assert.match(js, /size: "compact"/);
+  assert.match(js, /data-size="compact"/);
   assert.match(js, /size: "20px"/);
   assert.match(css, /height: 32px/);
   assert.match(css, /font-size: 14\.8px/);
@@ -32,7 +32,7 @@ test("checklist uses the canonical double-split shell, production X checkbox and
   const js = await read("../interactive-checklist.js");
   assert.match(js, /data-split="double"/);
   assert.match(js, /StudioXCheckbox\.create/);
-  assert.match(js, /role="progressbar"/);
+  assert.match(js, /setAttribute\("role", "progressbar"\)/);
   assert.match(js, /aria-valuenow/);
   assert.match(js, /StudioRailElements\.createIconButton/);
 });
