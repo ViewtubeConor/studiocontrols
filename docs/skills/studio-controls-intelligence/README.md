@@ -23,6 +23,13 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/variance-protocol.md — controlled variance, provisional status and system-lock rules.
 
 ## Engineering references
+- references/element-architecture.md — Elements system reference index and task router.
+- references/elements-design-and-authoring-system.md — element taxonomy, source ownership, inheritance, authoring and maintenance contract.
+- references/element-label-system.md — Field Labels settings, supported treatments, component compatibility and accessibility.
+- references/element-chevron-rail-system.md — canonical chevrons, square rails, split geometry and shared consumers.
+- references/element-icon-system.md — icon glyphs, icon containers, square icon-button boundary and accessibility.
+- references/element-tooltip-system.md — implemented tooltip treatments, ownership and unverified behavior boundaries.
+- references/element-testing-and-visual-qa.md — element source tests, consumer regression, tier coverage and visual/accessibility QA.
 - references/primitive-engineering.md — primitive admission, anatomy, variants and test contracts.
 - references/component-family-engineering.md — family inventory, inheritance and regression.
 - references/composition-architecture.md — composition reference index and task router.

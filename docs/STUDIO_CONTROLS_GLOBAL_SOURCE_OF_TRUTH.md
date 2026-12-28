@@ -900,6 +900,13 @@ The evidence baseline for this revision is the repository's current `main` sourc
 - `slider-geometry.css` — slider rail-track and reset-face relationship.
 - `dropdown-layer.js` — canonical menu attachment, top-layer and fallback positioning behavior.
 - `module-body-typography.css` — module body copy/title/subtitle typography roles.
+- `docs/skills/studio-controls-intelligence/references/element-architecture.md` — Elements reference router.
+- `docs/skills/studio-controls-intelligence/references/elements-design-and-authoring-system.md` — element taxonomy, ownership, inheritance and authoring contract.
+- `docs/skills/studio-controls-intelligence/references/element-label-system.md` — Field Labels variants and compatibility.
+- `docs/skills/studio-controls-intelligence/references/element-chevron-rail-system.md` — canonical chevron and rail contract.
+- `docs/skills/studio-controls-intelligence/references/element-icon-system.md` — icon glyph, rail and button boundaries.
+- `docs/skills/studio-controls-intelligence/references/element-tooltip-system.md` — tooltip treatments and behavior status.
+- `docs/skills/studio-controls-intelligence/references/element-testing-and-visual-qa.md` — element validation and regression.
 - `docs/skills/studio-controls-intelligence/references/composition-architecture.md` — composition reference router.
 - `docs/skills/studio-controls-intelligence/references/composition-design-and-scaling-system.md` — composition blueprint and scaling policies.
 - `docs/skills/studio-controls-intelligence/references/composition-ownership-and-layout.md` — composition/child ownership and layout.
