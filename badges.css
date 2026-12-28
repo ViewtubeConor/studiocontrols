@@ -16,7 +16,7 @@
 .sc-studio-badge-switch>.sc-rail{flex:0 0 var(--sc-rail-size);width:var(--sc-rail-size);height:var(--sc-rail-size);align-self:center;pointer-events:none}
 .sc-studio-badge-switch__copy{display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:4px calc(var(--sc-height)*.12);gap:2px;overflow:hidden;font-family:var(--sc-font);font-size:var(--sc-font-size);font-weight:var(--sc-weight);line-height:1;text-transform:var(--sc-case);letter-spacing:var(--sc-tracking);-webkit-text-stroke:var(--sc-text-stroke) currentColor}
 .sc-studio-badge-switch__secondary{font-size:.55em;-webkit-text-stroke:0}
-.sc-studio-badge-switch__toggle{align-self:center;flex:0 0 auto;margin:0 calc(var(--sc-height)*.12);width:var(--sc-compact-height);min-width:var(--sc-compact-height);height:var(--sc-compact-height);min-height:var(--sc-compact-height);max-height:var(--sc-compact-height);border-radius:50%;cursor:pointer}
+.sc-studio-badge-switch__toggle{align-self:center;flex:0 0 auto;margin:0 calc(var(--sc-height)*.12);width:var(--sc-binary-switch-width);min-width:var(--sc-binary-switch-width);height:var(--sc-compact-height);min-height:var(--sc-compact-height);max-height:var(--sc-compact-height);border-radius:50%;cursor:pointer}
 .sc-studio-badge-switch__toggle:focus-visible{outline:var(--sc-focus) solid var(--sc-secondary);outline-offset:2px}
 .sc-badge-intro{margin:0 0 10px;color:#555;font-size:11px}
 @media(max-width:520px){.sc-badge-variant{grid-template-columns:58px minmax(0,1fr)}}
