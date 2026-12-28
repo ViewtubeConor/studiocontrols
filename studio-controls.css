@@ -2266,6 +2266,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-square-icon-button .sc-icon {
   pointer-events:none;
 }
+
 .sc-square-icon-button[data-selected="true"] {
   background:var(--pair-b);
   color:#000;
@@ -2585,4 +2586,22 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   max-height:none;
   border:0;
   border-radius:0;
+}
+
+
+/* Vault filmstrip star: the shared square icon-button shell owns its outer geometry. */
+.sc-square-icon-button[data-icon-preset="vault-star"] .sc-square-icon-stage svg {
+  fill:none;
+  stroke:#000;
+  transition:fill 180ms ease,transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.sc-square-icon-button[data-icon-preset="vault-star"][data-selected="true"] {
+  background:var(--sc-secondary);
+}
+.sc-square-icon-button[data-icon-preset="vault-star"][data-selected="true"] .sc-square-icon-stage svg {
+  fill:#000;
+  transform:scale(1.06);
+}
+@media (prefers-reduced-motion:reduce) {
+  .sc-square-icon-button[data-icon-preset="vault-star"] .sc-square-icon-stage svg { transition:none; }
 }

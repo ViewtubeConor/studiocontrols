@@ -42,27 +42,6 @@
   const button = (split) => parse(StudioSplitButton(split));
   const textarea = () => parse(StudioTextArea(`sc-fl-src-${serial += 1}`)).querySelector(".sc-textarea");
 
-  /* Side labels for text areas: a vertical word beside the field, not on its edge. */
-  const side = (variant, text) => {
-    const area = textarea();
-    const wrapper = document.createElement("div");
-    wrapper.className = "sc-fl-side";
-    wrapper.dataset.side = variant;
-    const tag = document.createElement("label");
-    tag.className = "sc-fl-side-tag";
-    const word = document.createElement("span");
-    word.textContent = text;
-    tag.append(word);
-    area.id = `sc-fl-${serial += 1}`;
-    area.removeAttribute("aria-label");
-    tag.htmlFor = area.id;
-    wrapper.append(tag, area);
-    const stage = document.createElement("div");
-    stage.className = "sc-stage";
-    stage.append(wrapper);
-    return stage;
-  };
-
   const group = (title, stages) => {
     const wrap = document.createElement("div");
     const heading = document.createElement("div");
@@ -116,11 +95,9 @@
     });
     const floating = (split) => host({ kind: "floating", split, control: "input", node: input(split), text: "LABEL" });
     section.append(group("FLOATING · TEXT INPUT · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT", ["none", "left", "right", "double"].map(floating)));
-    section.append(group("TEXT AREA · FIXED · FLOATING · L7 SPINE · L24 EDGE TAPE", [
+    section.append(group("TEXT AREA · FIXED · FLOATING", [
       host({ kind: "fixed", placement: "top-start", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
       host({ kind: "floating", split: "none", control: "textarea", node: textarea(), text: "LABEL" }),
-      side("spine", "NOTES"),
-      side("tape", "SCRIPT"),
     ]));
     root.append(section);
     if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier").value);

@@ -1,0 +1,73 @@
+/* Reusable vertical side-label elements. L7 SPINE uses the active secondary color;
+   L24 EDGE TAPE is black. The shared wrapper owns the perimeter; child fields retain
+   their source typography and multiline behavior while surrendering duplicate borders. */
+.sc-side-label-stage { display:flex; flex-direction:column; gap:8px; width:100%; min-width:0; }
+.sc-side-label-caption { color:#000; font:var(--sc-weight) 11px/1 var(--sc-font); letter-spacing:var(--sc-tracking); text-transform:uppercase; }
+.sc-side-label-surface {
+  display:flex;
+  align-items:stretch;
+  align-self:stretch;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-field-rest);
+}
+.sc-side-label-surface:focus-within {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:0;
+}
+.sc-side-label-tag {
+  flex:0 0 auto;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:calc(var(--sc-fl-height) * 1.6);
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  font-family:var(--sc-font);
+  font-size:calc(var(--sc-fl-height) * .95);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  white-space:nowrap;
+}
+.sc-side-label-tag > span {
+  max-height:100%;
+  overflow:hidden;
+  writing-mode:vertical-rl;
+  rotate:180deg;
+}
+.sc-side-label-surface[data-side-label="colored"] > .sc-side-label-tag {
+  background:var(--sc-secondary);
+  color:#000;
+}
+.sc-side-label-surface[data-side-label="black"] > .sc-side-label-tag {
+  background:#000;
+  color:#fff;
+}
+.sc-side-label-field.sc-textarea,
+.sc-side-label-field.sc-text-box {
+  flex:1 1 0;
+  min-width:0;
+  height:auto;
+  margin:0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  box-shadow:
+    inset 0 var(--sc-stroke) 0 0 var(--sc-primary),
+    inset 0 calc(var(--sc-stroke) * -1) 0 0 var(--sc-primary),
+    inset calc(var(--sc-stroke) * -1) 0 0 0 var(--sc-primary);
+}
+.sc-side-label-field.sc-text-box { min-height:var(--sc-textbox-min-height); }
+.sc-side-label-field.sc-textarea { resize:vertical; }
