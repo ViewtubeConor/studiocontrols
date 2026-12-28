@@ -108,3 +108,17 @@ test("fixed input and button label specimens retain none and double-split contro
 test("fixed input and button labels expose every supported split configuration", () => {
   for (const split of ["none", "left", "right", "double"]) assert.ok(js.includes(`value: "${split}"`), split);
 });
+
+
+test("Field Label settings reuse Component Grid dropdown structure and responsive full-width layout", () => {
+  assert.match(js, /class="sc-grid-picker sc-fl-picker"/);
+  assert.match(js, /class="sc-dropdown sc-scope"/);
+  assert.match(js, /class="sc-menu"/);
+  assert.match(css, /\.sc-fl-settings\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /@media\s*\(max-width:\s*700px\)\s*\{\s*\.sc-fl-settings\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+});
+
+test("side label options retain their full treatment names in the settings menu", () => {
+  assert.match(js, /COLORED SIDE LABEL · L7 SPINE/);
+  assert.match(js, /BLACK SIDE LABEL · L24 EDGE TAPE/);
+});
