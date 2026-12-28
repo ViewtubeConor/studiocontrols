@@ -2,7 +2,7 @@
 
 **Branch:** `feat/studio-overlays-feedback-current-main-2026-12-28`
 **Base:** current `main` at `fb68e98011755fb8ebe049e3b840fd6693681075`
-**Pull request:** current-main reconciliation branch; PR creation pending CI
+**Pull request:** pending creation after current-main reconciliation and CI
 **Status:** Ported onto latest main with the Interactive Checklist composition preserved.
 
 ## Implemented
@@ -49,7 +49,7 @@ The prior implementation branch's latest CI run showed:
 - Base PR #319 at `59aa34aa3b25ecf89afb5fc77f11909149f50ba4`: 512 passed / 27 failed (539 total) in both workflows.
 - The exact same 27 unrelated pre-existing failures appeared in the prior overlays branch; all ten overlay-specific contract tests passed.
 
-The current-main branch has its own workflow push triggers configured. Its CI result must be recorded before creating/marking the new PR ready. Browser visual and keyboard verification at desktop and mobile widths remains open.
+Current-main branch CI completed at `6064a74e9c0378c8ba9fe33a7696425b67b186b2`:\n- Primitive contract tests: **523 passed / 27 failed** (550 total).\n- Visual parity regression tests: **523 passed / 27 failed** (550 total).\n- Current `main` baseline at `fb68e98011755fb8ebe049e3b840fd6693681075`: **512 passed / 27 failed** (539 total).\n- Exact failure-name comparison confirms the same 27 baseline failures and no new failures. All ten overlay-specific tests pass.\n- The branch is **22 commits ahead and 0 behind** current `main`; the Interactive Checklist styles, runtime, progress element and composition are retained.\n\nBrowser visual and keyboard verification at desktop and mobile widths remains open.
 
 ## Next verification gate
 
