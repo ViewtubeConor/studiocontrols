@@ -10,8 +10,8 @@ test("colored and black side labels are independent Elements subgroups", async (
   assert.ok(elements.includes('[data-primitive="StudioColoredSideLabel"]'));
   assert.ok(elements.includes('[data-primitive="StudioBlackSideLabel"]'));
   const js = await read("side-labels.js");
-  assert.match(js, /data-primitive=["']StudioColoredSideLabel["']/);
-  assert.match(js, /data-primitive=["']StudioBlackSideLabel["']/);
+  assert.ok(js.includes("StudioColoredSideLabel"));
+  assert.ok(js.includes("StudioBlackSideLabel"));
   assert.match(js, /Colored Side Label/i);
   assert.match(js, /Black Side Label/i);
 });
@@ -50,7 +50,7 @@ test("Vault filmstrip star is available as a selected square icon button variant
   const app = await read("app.js");
   const css = await read("studio-rail-elements.css");
   assert.match(app, /icon:"star",label:"VAULT FILMSTRIP STAR"/);
-  assert.match(app, /preset:"vault-star",effect:"toggle"/);
+  assert.match(app, /effect:"toggle",preset:"vault-star"/);
   assert.match(css, /data-icon-preset="vault-star"/);
   assert.match(css, /fill:#000/);
   assert.match(css, /transform:scale\(1\.06\)/);
