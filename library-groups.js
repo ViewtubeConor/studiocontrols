@@ -37,6 +37,14 @@
       ]
     },
     {
+      id: "overlays-feedback",
+      title: "Overlays & Feedback",
+      icon: "layers",
+      specimens: [
+        '[data-primitive="StudioOverlays"]'
+      ]
+    },
+    {
       id: "modules",
       title: "Modules",
       icon: "layers",
