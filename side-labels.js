@@ -44,6 +44,17 @@
     { kind:"colored", content:"NOTES", caption:"COLORED SIDE LABEL · L7 SPINE" },
     { kind:"black", content:"SCRIPT", caption:"BLACK SIDE LABEL · L24 EDGE TAPE" }
   ];
+  const registerFieldLabelTreatments = () => {
+    // Field Labels owns the selectable side-label treatments; do not append a
+    // second, stacked specimen grid beside the settings-menu live preview.
+    const section = document.querySelector('[data-primitive="StudioFieldLabel"]');
+    if (!section) return;
+    section.dataset.sideLabelTreatments = "colored black";
+    const picker = section.querySelector('[data-fl-picker="variant"]');
+    if (picker && section.dataset.flStyle === "side") {
+      picker.dataset.sideLabelTreatments = "COLORED SIDE LABEL · L7 SPINE · BLACK SIDE LABEL · L24 EDGE TAPE";
+    }
+  };
   const appendFamilyVariants = (primitive, fieldKind, hostSelector) => {
     const section = document.querySelector('[data-primitive="' + primitive + '"]');
     if (!section || section.querySelector("[data-side-label-variant]")) return;
@@ -71,6 +82,7 @@
     }
   };
   const mount = () => {
+    registerFieldLabelTreatments();
     appendFamilyVariants("StudioTextArea", "text-area", ".sc-textarea-variants");
     appendFamilyVariants("StudioTextBox", "text-box", ".sc-family-container");
     appendFamilyVariants("StudioContainer", "container", ".sc-family-container");
