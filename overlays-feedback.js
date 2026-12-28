@@ -23,7 +23,7 @@
   function createTooltip({ label, side = "top", size = "standard", trigger }) {
     const root = make("span", "sc-overlay-tooltip");
     root.dataset.side = side === "bottom" ? "bottom" : "top";
-    root.dataset.scOverlaySize = tierOf(size);
+    root.dataset.scOverlaySize = tierOf(size);\n    root.dataset.size = tierOf(size);
     const id = `sc-tooltip-${Math.random().toString(36).slice(2)}`;
     if (trigger instanceof Element) {
       trigger.setAttribute("aria-describedby", id);
@@ -110,7 +110,7 @@
       portal = make("div", "sc-overlay-portal");
       portal.dataset.kind = safeKind;
       portal.dataset.side = side === "left" ? "left" : "right";
-      portal.dataset.scOverlaySize = tier;
+      portal.dataset.scOverlaySize = tier;\n      portal.dataset.size = tier;
       const dialog = make("section", "sc-overlay-dialog");
       if (tone && TONES.includes(tone)) dialog.dataset.tone = tone;
       dialog.setAttribute("role", tone === "danger" ? "alertdialog" : "dialog");
