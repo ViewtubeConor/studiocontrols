@@ -1,58 +1,135 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-size="standard">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Overlays &amp; Feedback — Reference</title>
-<!-- Components: StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, StudioToastStack. -->\n<!-- Purpose: standalone Studio Overlays & Feedback specimen. Source: ViewtubeConor/Viewtube src/studio-ui/primitives/StudioOverlays.tsx and src/styles/studio-extended-primitives.css; source contract recorded in tasks/plan.md. Created 2026-12-27. Status: reference reconstruction, not production proof. -->
+<link rel="stylesheet" href="../../studio-controls.css">
+<link rel="stylesheet" href="../../overlays-feedback.css">
 <style>
-:root{--a:#36e0f6;--b:#ff7f6b;--stroke:3px;--radius:6px;--height:44px;--font:38px;--small:11px;--body:15px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#000}
-*{box-sizing:border-box}body{margin:0;background:#fff}.page{max-width:1100px;margin:auto;padding:24px 14px}.kicker,.cap{font-size:10px;font-weight:1000;letter-spacing:.06em}.title{font-size:clamp(28px,5vw,48px);font-weight:1000;margin:8px 0}.sub{font-size:12px;margin:0 0 22px}.settings{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.settings button,.trigger{min-height:var(--height);padding:0 14px;border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--a);font-weight:1000;font-size:var(--small);cursor:pointer}.settings button[aria-pressed=true]{background:var(--b)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{min-width:0;padding:12px;border:1px solid #c7c7c2;background:#f8f8f5}.wide{grid-column:1/-1}.cap{margin:0 0 12px}.stage{display:flex;align-items:center;gap:10px;min-height:var(--height);flex-wrap:wrap}.tooltip{position:relative;display:inline-flex}.bubble{position:absolute;z-index:5;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);padding:6px 10px;white-space:nowrap;background:var(--b);border:var(--stroke) solid #000;border-radius:var(--radius);font-size:var(--small);visibility:hidden;opacity:0}.tooltip:hover .bubble,.tooltip:focus-within .bubble{visibility:visible;opacity:1}.popover{position:relative}.pop-panel{position:absolute;z-index:8;top:calc(100% + 5px);left:0;width:240px;padding:12px;background:#fff;border:var(--stroke) solid #000;border-radius:var(--radius)}[hidden]{display:none!important}.alert{display:flex;align-items:stretch;min-height:var(--height);border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#fff}.alerts{display:grid;gap:8px}.rail{display:grid;place-items:center;flex:0 0 var(--height);width:var(--height);border-right:var(--stroke) solid #000;background:var(--tone);font-weight:1000}.copy{display:grid;align-content:center;gap:2px;flex:1;padding:7px 10px;background:color-mix(in srgb,white 80%,var(--tone) 20%)}.copy strong{font-size:var(--small)}.copy span{font-size:var(--body);font-weight:700}.action{border:0;background:transparent;text-decoration:underline;font-weight:900;padding:0 10px;cursor:pointer}.dismiss{flex:0 0 var(--height);border:0;border-left:var(--stroke) solid #000;background:var(--b);font-weight:1000;cursor:pointer}.info{--tone:#36e0f6}.success{--tone:#3fee56}.warning{--tone:#ffda47}.danger{--tone:#fa618a}.toasts{display:grid;gap:8px;margin-top:10px}.scrim{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#0007}.dialog{display:flex;flex-direction:column;width:min(100%,520px);max-height:100%;border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;overflow:hidden}.head{display:grid;grid-template-columns:minmax(0,1fr) var(--height);align-items:stretch;min-height:var(--height);background:var(--a);border-bottom:var(--stroke) solid #000}.head h2{font-size:var(--font);margin:0;padding:4px;white-space:nowrap;overflow:hidden}.head button{border:0;border-left:var(--stroke) solid #000;background:var(--b);font-weight:1000;cursor:pointer}.body{padding:20px;overflow:auto;font-size:var(--body);font-weight:700}.foot{display:flex;justify-content:flex-end;gap:8px;padding:10px;border-top:var(--stroke) solid #000}.foot button{min-height:var(--height);padding:0 12px;border:var(--stroke) solid #000;background:var(--a);font-weight:1000;cursor:pointer}.drawer{place-items:stretch end;padding:0}.drawer .dialog{width:min(100%,420px);height:100%;border-radius:0}.drawer.left{place-items:stretch start}.drawer .head{background:var(--a)}@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.title{font-size:30px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  body { margin:0; background:#fff; }
+  .reference-page { width:100%; max-width:1100px; margin:0 auto; padding:24px 14px; }
+  .reference-controls { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px; }
+  .reference-controls button { min-height:var(--sc-height); padding:0 12px; border:var(--sc-stroke) solid var(--sc-border); border-radius:var(--sc-radius); background:var(--sc-primary); color:#000; font:inherit; font-size:10px; font-weight:var(--sc-weight); }
+  .reference-controls button[aria-pressed="true"] { background:var(--sc-secondary); }
+  .reference-stage { display:grid; gap:10px; min-width:0; }
+  .reference-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .reference-card { min-width:0; padding:12px; border:1px solid #c7c7c2; background:#f8f8f5; }
+  .reference-card h2 { margin:0 0 10px; font-size:10px; font-weight:1000; letter-spacing:.06em; }
+  .reference-alerts { display:grid; gap:8px; width:100%; }
+  [data-toast-host] { width:100%; }
 </style>
 </head>
 <body>
-<main class="page">
-<div class="kicker">STUDIO CONTROLS / REFERENCE SPECIMEN</div>
-<h1 class="title">STUDIO OVERLAYS &amp; FEEDBACK</h1>
-<p class="sub">TOOLTIP · POPOVER · MODAL · DRAWER · ALERT · TOAST · FIVE-SIZE STUDIO TIERS</p>
-<div class="settings" aria-label="Reference size selector">
-<button data-tier="supreme" aria-pressed="false">SUPREME 60</button><button data-tier="standard" aria-pressed="true">STANDARD 44</button><button data-tier="compact" aria-pressed="false">COMPACT 28</button><button data-tier="mini" aria-pressed="false">MINI 20</button><button data-tier="micro" aria-pressed="false">MICRO 12</button>
-</div>
-<div class="grid">
-<section class="card"><h2 class="cap">TOOLTIP · HOVER OR FOCUS</h2><div class="stage"><span class="tooltip"><button class="trigger">HOVER ME</button><span class="bubble" role="tooltip">TOOLTIP DETAILS</span></span></div></section>
-<section class="card"><h2 class="cap">POPOVER · CLICK TO OPEN</h2><div class="stage popover"><button class="trigger" id="pop-trigger" aria-haspopup="dialog" aria-expanded="false">FILTERS</button><div class="pop-panel" id="pop-panel" role="dialog" aria-label="Filters" hidden><strong>FILTER CONTENT</strong><p>Choose the filters to apply to this view.</p></div></div></section>
-<section class="card wide"><h2 class="cap">ALERT · WARNING + DANGER + INFO</h2><div class="alerts">
-<div class="alert warning" role="alert"><span class="rail">!</span><span class="copy"><strong>API QUOTA 90% USED</strong><span>Uploads pause at 100%.</span></span><button class="action">DETAILS</button></div>
-<div class="alert danger" role="alert"><span class="rail">×</span><span class="copy"><strong>CHANNEL AUTH EXPIRED</strong><span>Reconnect to keep syncing.</span></span></div>
-<div class="alert info" role="status"><span class="rail">i</span><span class="copy"><strong>SCHEDULED</strong><span>Publishes at 6 PM.</span></span></div>
-</div></section>
-<section class="card"><h2 class="cap">MODAL · DESTRUCTIVE CONFIRM</h2><div class="stage"><button class="trigger" id="open-modal">OPEN MODAL</button></div></section>
-<section class="card"><h2 class="cap">DRAWER · RIGHT EDGE SHEET</h2><div class="stage"><button class="trigger" id="open-drawer">OPEN DRAWER</button></div></section>
-<section class="card wide"><h2 class="cap">TOAST STACK · PUSH TOASTS</h2><div class="stage"><button class="trigger" id="push-toast">PUSH TOAST</button></div><div class="toasts" id="toast-stack" aria-live="polite"></div></section>
-</div>
+<main class="reference-page sc-overlay-family sc-tier-scope" data-size="standard" data-size-tier-scope="specimen">
+  <div class="sc-kicker">STUDIO CONTROLS / REFERENCE SPECIMEN</div>
+  <h1 class="sc-title">STUDIO OVERLAYS &amp; FEEDBACK</h1>
+  <p class="sc-subtitle">TOOLTIP · POPOVER · MODAL · DRAWER · ALERT · TOAST · FIVE-SIZE STUDIO TIERS</p>
+  <div class="reference-controls" aria-label="Overlay size tier">
+    <button data-tier="supreme" aria-pressed="false">SUPREME 60</button>
+    <button data-tier="standard" aria-pressed="true">STANDARD 44</button>
+    <button data-tier="compact" aria-pressed="false">COMPACT 28</button>
+    <button data-tier="mini" aria-pressed="false">MINI 20</button>
+    <button data-tier="micro" aria-pressed="false">MICRO 12</button>
+  </div>
+  <div class="sc-overlay-grid">
+    <section class="reference-card">
+      <h2>TOOLTIP · HOVER OR KEYBOARD FOCUS</h2>
+      <div class="reference-actions" id="tooltip-stage"></div>
+    </section>
+    <section class="reference-card">
+      <h2>POPOVER · CLICK / OUTSIDE / ESCAPE</h2>
+      <div class="reference-actions" id="popover-stage"></div>
+    </section>
+    <section class="reference-card sc-overlay-card--wide">
+      <h2>ALERT · GLOBAL TEXT FORMATS AND FIELD / SPLIT COLORS</h2>
+      <div class="reference-alerts" id="alert-stage"></div>
+    </section>
+    <section class="reference-card">
+      <h2>MODAL · DESTRUCTIVE CONFIRM</h2>
+      <div class="reference-actions" id="modal-stage"></div>
+    </section>
+    <section class="reference-card">
+      <h2>DRAWER · RIGHT EDGE SHEET</h2>
+      <div class="reference-actions" id="drawer-stage"></div>
+    </section>
+    <section class="reference-card sc-overlay-card--wide">
+      <h2>TOAST STACK · GLOBAL TEXT FORMATS</h2>
+      <div class="reference-actions" id="toast-actions"></div>
+      <div data-toast-host></div>
+    </section>
+  </div>
 </main>
-<div id="overlay-root"></div>
+<script src="../../overlays-feedback.js"></script>
 <script>
 (() => {
-const tiers={supreme:[60,3,6,52,15,22],standard:[44,3,6,38,11,16],compact:[28,2,4,24,9,12],mini:[20,1.5,3,17.5,8,10],micro:[12,1,2,10,7,10]};
-const root=document.documentElement;
-document.querySelectorAll("[data-tier]").forEach(btn=>btn.addEventListener("click",()=>{const [h,s,r,f,sm,b]=tiers[btn.dataset.tier];root.style.setProperty("--height",h+"px");root.style.setProperty("--stroke",s+"px");root.style.setProperty("--radius",r+"px");root.style.setProperty("--font",f+"px");root.style.setProperty("--small",sm+"px");root.style.setProperty("--body",b+"px");document.querySelectorAll("[data-tier]").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));}));
-const trigger=document.querySelector("#pop-trigger"),panel=document.querySelector("#pop-panel");
-const setPopover=open=>{panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));};
-trigger.addEventListener("click",()=>setPopover(panel.hidden));
-document.addEventListener("pointerdown",e=>{if(!e.target.closest(".popover"))setPopover(false);});
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape"){setPopover(false);closeDialog();return;}
-const dialog=document.querySelector(".scrim .dialog");
-if(e.key==="Tab"&&dialog){const items=[...dialog.querySelectorAll("button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex='-1'])")];if(!items.length){e.preventDefault();dialog.tabIndex=-1;dialog.focus();return;}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
-});
-let opener=null;
-function closeDialog(){const node=document.querySelector(".scrim");if(node){node.remove();document.body.style.overflow="";opener?.focus();}}
-function openDialog(kind){opener=document.activeElement;const scrim=document.createElement("div");scrim.className="scrim"+(kind==="drawer"?" drawer":"");scrim.innerHTML='<section class="dialog" role="'+(kind==="drawer"?"dialog":"alertdialog")+'" aria-modal="true" aria-labelledby="dialog-title"><header class="head"><h2 id="dialog-title">'+(kind==="drawer"?"DETAILS":"DELETE PROJECT?")+'</h2><button aria-label="Close">×</button></header><div class="body">'+(kind==="drawer"?"Right-edge sheet with a scrollable body and accessible close control.":"This action permanently removes the project and its associated draft settings. This cannot be undone.")+'</div><footer class="foot"><button data-close>CANCEL</button><button data-close>'+(kind==="drawer"?"DONE":"DELETE")+'</button></footer></section>';
-scrim.addEventListener("mousedown",e=>{if(e.target===scrim)closeDialog();});scrim.querySelectorAll("[data-close],.head button").forEach(b=>b.addEventListener("click",closeDialog));document.querySelector("#overlay-root").append(scrim);document.body.style.overflow="hidden";scrim.querySelector("button").focus();}
-document.querySelector("#open-modal").addEventListener("click",()=>openDialog("modal"));
-document.querySelector("#open-drawer").addEventListener("click",()=>openDialog("drawer"));
-let count=0;document.querySelector("#push-toast").addEventListener("click",()=>{count++;const toast=document.createElement("div");toast.className="alert "+(["success","info","warning"][count%3]);toast.setAttribute("role","status");toast.innerHTML='<span class="rail">✓</span><span class="copy"><strong>TOAST '+count+'</strong><span>Studio feedback delivered.</span></span><button class="dismiss" aria-label="Dismiss">×</button>';toast.querySelector("button").addEventListener("click",()=>toast.remove());const stack=document.querySelector("#toast-stack");stack.prepend(toast);while(stack.children.length>5)stack.lastElementChild.remove();setTimeout(()=>toast.remove(),5000);});
+  const api = window.StudioOverlays;
+  const scope = document.querySelector(".reference-page");
+  const tier = () => scope.dataset.size || "standard";
+  const button = (label) => {
+    const node = document.createElement("button");
+    node.type = "button";
+    node.className = "sc-overlay-trigger";
+    node.textContent = label;
+    return node;
+  };
+  document.querySelectorAll("[data-tier]").forEach((control) => control.addEventListener("click", () => {
+    scope.dataset.size = control.dataset.tier;
+    document.querySelectorAll("[data-tier]").forEach((item) => item.setAttribute("aria-pressed", String(item === control)));
+  }));
+
+  const tooltipTrigger = button("HOVER ME");
+  document.querySelector("#tooltip-stage").append(api.createTooltip({ label:"TOOLTIP DETAILS", trigger:tooltipTrigger, sizeVariant:tier() }));
+
+  const popTrigger = button("FILTERS");
+  const popContent = document.createElement("div");
+  popContent.className = "sc-overlay-panel-copy";
+  const popTitle = document.createElement("strong");
+  popTitle.textContent = "FILTER CONTENT";
+  const popDescription = document.createElement("p");
+  popDescription.textContent = "Choose the filters to apply to this view.";
+  popContent.append(popTitle, popDescription);
+  document.querySelector("#popover-stage").append(api.createPopover({ trigger:popTrigger, label:"Filters", content:popContent, sizeVariant:tier() }));
+
+  const alertStage = document.querySelector("#alert-stage");
+  alertStage.append(
+    api.createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{label:"DETAILS",onClick:()=>{}}, sizeVariant:tier() }),
+    api.createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", onDismiss:()=>{}, sizeVariant:tier() }),
+    api.createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", sizeVariant:tier() })
+  );
+
+  const modalTrigger = button("OPEN MODAL");
+  modalTrigger.addEventListener("click", () => api.createModal({
+    title:"DELETE PROJECT?", tone:"danger", sizeVariant:tier(),
+    content:"This action permanently removes the project and its associated draft settings. This cannot be undone.",
+    actions:[{label:"CANCEL",variant:"secondary"},{label:"DELETE",variant:"danger"}]
+  }).open());
+  document.querySelector("#modal-stage").append(modalTrigger);
+
+  const drawerTrigger = button("OPEN DRAWER");
+  drawerTrigger.addEventListener("click", () => api.createDrawer({
+    title:"DETAILS", sizeVariant:tier(),
+    content:"Right-edge sheet with a scrollable body, accessible close control and focus management.",
+    actions:[{label:"DONE"}]
+  }).open());
+  document.querySelector("#drawer-stage").append(drawerTrigger);
+
+  const manager = api.createToastManager();
+  const host = document.querySelector("[data-toast-host]");
+  const unsubscribe = api.mountToastStack(host, manager, {inline:true,sizeVariant:tier()});
+  let toastIndex = 0;
+  const push = button("PUSH TOAST");
+  push.addEventListener("click", () => {
+    toastIndex += 1;
+    manager.push({
+      tone:["success","info","warning"][toastIndex % 3],
+      title:"TOAST "+toastIndex,
+      message:"Studio feedback delivered.",
+      textFormat:["one-line","two-line","title-subtitle"][toastIndex % 3]
+    });
+  });
+  document.querySelector("#toast-actions").append(push);
+  window.addEventListener("pagehide", () => { unsubscribe(); manager.destroy(); });
 })();
 </script>
 </body>

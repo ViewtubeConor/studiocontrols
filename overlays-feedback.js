@@ -5,6 +5,7 @@
   const TONES = ["info", "success", "warning", "danger"];
   const TEXT_FORMATS = ["one-line", "two-line", "title-subtitle"];
   const textFormatOf = (value) => TEXT_FORMATS.includes(value) ? value : "title-subtitle";
+  const globalTextFormat = () => document.querySelector("#text-format")?.value || document.documentElement.dataset.textFormat || "one-line";
   const toneIcon = (tone) => {
     const paths = {
       info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
@@ -75,9 +76,9 @@
     return root;
   }
 
-  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat = "title-subtitle" }) {
+  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat }) {
     const safeTone = TONES.includes(tone) ? tone : "info";
-    const format = textFormatOf(textFormat);
+    const format = textFormatOf(textFormat || globalTextFormat());
     const root = make("div", "sc-split-shell sc-split-control sc-overlay-alert");
     root.dataset.split = "left";
     root.dataset.tone = safeTone;
@@ -93,7 +94,9 @@
     const copy = make("div", "sc-overlay-alert__copy");
     const text = make("div", "sc-face sc-overlay-alert__text");
     text.dataset.textFormat = format;
-    const primaryText = format === "one-line" && message ? `${title || ""} · ${message}` : (title || "");
+    text.dataset.textBase = title || "";
+    text.dataset.textSubtitle = message || "";
+    const primaryText = title || "";
     text.append(make("span", "sc-text-title", esc(primaryText)));
     if (message && format !== "one-line") text.append(make("span", "sc-text-subtitle", esc(message)));
     copy.append(text);
@@ -224,7 +227,7 @@
       host.replaceChildren();
       items.forEach((item) => {
         const alert = createAlert({
-          tone: item.tone || "info", title: item.title, message: item.message, textFormat: item.textFormat || "title-subtitle",
+          tone: item.tone || "info", title: item.title, message: item.message, textFormat: globalTextFormat() || item.textFormat || "title-subtitle",
           sizeVariant: tierOf(host.dataset.size || size), role: "status", onDismiss: () => manager.dismiss(item.id),
           action: item.actionLabel ? { label: item.actionLabel, onClick: () => { item.onAction?.(); manager.dismiss(item.id); } } : undefined,
         });
@@ -266,9 +269,9 @@
     alertHost.style.display = "grid";
     alertHost.style.gap = "8px";
     alertHost.append(
-      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", textFormat:"two-line", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
-      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", textFormat:"title-subtitle", size:size() }),
-      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", textFormat:"one-line", size:size() })
+      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
+      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", onDismiss:()=>{}, size:size() }),
+      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", size:size() })
     );
     const modalTrigger = button("OPEN MODAL", "sc-overlay-trigger");
     modalTrigger.addEventListener("click", () => createDialog({

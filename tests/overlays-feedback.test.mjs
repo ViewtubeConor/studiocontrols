@@ -27,14 +27,18 @@ test("overlay styles resolve geometry and pair colors from canonical sc tokens",
   assert.match(css, /\.sc-overlay/);
 });
 
-test("overlay specimen includes all six designs and the requested feedback examples", () => {
+test("overlay specimen includes all six designs and uses the canonical shared styles/runtime", () => {
   const html = read("reference-html/overlays-feedback/studio-overlays-feedback.html");
   for (const phrase of ["STUDIO OVERLAYS &amp; FEEDBACK", "HOVER ME", "FILTERS", "API QUOTA 90% USED", "CHANNEL AUTH EXPIRED", "SCHEDULED", "OPEN MODAL", "OPEN DRAWER", "PUSH TOAST"]) {
     assert.ok(html.includes(phrase), `missing specimen content: ${phrase}`);
   }
-  for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack"]) {
-    assert.ok(html.includes(component), `missing component specimen: ${component}`);
+  for (const asset of ["../../studio-controls.css", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
+    assert.ok(html.includes(asset), `specimen must load shared asset: ${asset}`);
   }
+  for (const api of ["createTooltip", "createPopover", "createAlert", "createModal", "createDrawer", "createToastManager", "mountToastStack"]) {
+    assert.ok(html.includes(api), `missing specimen API: ${api}`);
+  }
+  assert.doesNotMatch(html, /\.alert\s*\{|\.rail\s*\{|\.copy\s*\{|font-size:\s*var\(--small\)/);
 });
 
 test("overlay stylesheet and runtime are loaded by the library entry point", () => {
@@ -91,39 +95,43 @@ test("overlay runtime retains dismissal, focus, tone and toast lifecycle contrac
 });
 
 
-test("alerts and toast cards inherit canonical split-rail geometry and icon sizing", () => {
+test("alerts and toasts preserve semantic two-tone fills while inheriting split-shell geometry", () => {
   const css = read("overlays-feedback.css");
   const runtime = read("overlays-feedback.js");
   const controls = read("studio-controls.css");
-  assert.match(css, /\.sc-overlay-alert[^{]*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(controls, /\.sc-split-shell\s*\{[^}]*height:\s*var\(--sc-height\)/s);
+  assert.match(controls, /\.sc-split-shell\[data-split="left"\]\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\) minmax\(0,1fr\)/s);
+  assert.match(controls, /\.sc-split-shell\[data-split="left"\]\[data-end-rail="true"\]\s*\{[^}]*var\(--sc-split-rail-track\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
+  assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*>\s*svg:not\(\.sc-chevron\)\s*\{[^}]*width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/s);
+  for (const [tone,color] of [["info","#36e0f6"],["success","#3fee56"],["warning","#ffda47"],["danger","#fa618a"]]) {
+    assert.ok(css.includes(`.sc-overlay-alert[data-tone="${tone}"] { --sco-tone:${color}; }`));
+  }
+  assert.match(css, /\.sc-overlay-alert > \.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
+  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*color-mix\(in srgb, white 80%, var\(--sco-tone\) 20%\)/s);
   assert.match(controls, /\.sc-split-shell\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-overlay-alert__rail svg[^}]*width:min\(var\(--sc-icon-size\),90%\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*var\(--sc-field-rest\)/s);
-  assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
-  assert.doesNotMatch(css, /color-mix\(in srgb, white 80%, var\(--sco-tone\)/);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-size:/s);
-  assert.match(runtime, /sc-face sc-overlay-alert__text/);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-size:/s);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-weight:/s);
-  const globalText = read("studio-controls.css");
-  assert.match(globalText, /\.sc-face\[data-text-format="two-line"\]/);
-  assert.match(globalText, /\.sc-face\[data-text-format="title-subtitle"\]/);
-  assert.match(globalText, /\.sc-text-title\s*\{/);
-  assert.match(globalText, /\.sc-text-subtitle\s*\{/);
+  assert.match(controls, /\.sc-rail\[data-rail="end"\]\s*\{[^}]*border-left:\s*var\(--sc-stroke\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert[^}]*\.sc-overlay-alert__dismiss\s*\{/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
+  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
+  assert.match(runtime, /root\.dataset\.endRail\s*=\s*"true"/);
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
-  assert.match(runtime, /dataset\.textFormat/);
-  assert.match(runtime, /sc-text-title/);
-  assert.match(runtime, /sc-text-subtitle/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
+  assert.match(runtime, /const primaryText = title \|\| ""/);
+  assert.match(runtime, /if \(message && format !== "one-line"\)/);
 });
 
-test("alert and toast text uses shared one-line, two-line and title-subtitle formats", () => {
+test("alerts and toasts inherit all three global text formats, including live toast updates", () => {
   const runtime = read("overlays-feedback.js");
+  const app = read("app.js");
   assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
-  assert.match(runtime, /textFormat\s*=\s*"title-subtitle"/);
-  assert.match(runtime, /textFormat:\s*item\.textFormat/);
-  assert.match(runtime, /dataset\.textFormat/);
-  assert.doesNotMatch(runtime, /sc-overlay-alert__title["'][^,]*font|sc-overlay-alert__message["'][^,]*font/);
+  assert.match(runtime, /const globalTextFormat = \(\) => document\.querySelector\("#text-format"\)\?\.value \|\| document\.documentElement\.dataset\.textFormat \|\| "one-line"/);
+  assert.match(runtime, /text\.dataset\.textBase = title \|\| ""/);
+  assert.match(runtime, /text\.dataset\.textSubtitle = message \|\| ""/);
+  assert.match(runtime, /textFormat: globalTextFormat\(\) \|\| item\.textFormat/);
+  assert.match(app, /querySelectorAll\("\[data-text-base\]"\)/);
+  assert.match(app, /node\.dataset\.textFormat = format/);
+  assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
 });
