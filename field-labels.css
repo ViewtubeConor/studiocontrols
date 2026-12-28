@@ -6,7 +6,6 @@
   --sc-fl-inset: calc(var(--sc-radius) * 2);
   --sc-fl-pad: calc(var(--sc-fl-height) * .5);
   --sc-fl-font: calc(var(--sc-fl-height) * .7);
-  --sc-fl-side-font: calc(var(--sc-fl-height) * .95);
   --sc-fl-ease: cubic-bezier(.2, .8, .2, 1);
 }
 :root[data-size="titanic"] { --sc-fl-height: 42px; }
