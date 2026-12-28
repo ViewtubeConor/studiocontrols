@@ -241,35 +241,41 @@ Interactive Checklist is the first worked composition case study, not a universa
 
 ## 7. Source ownership
 
-The standalone repository's source map is:
+The active `index.html` is the authority for the browser's current stylesheet and script inclusion order. The map below lists the verified active entry points and their principal responsibility; it is intentionally not an exhaustive inventory of every helper or consumer.
 
-| Concern | Canonical owner |
+| Concern | Active source owner / entry |
 |---|---|
-| Global tier, pair, typography, focus and geometry tokens | tokens.css |
-| Shared control rendering and base family rules | studio-controls.css |
-| Main library structure and CSS/script load order | index.html |
-| Shared square rails, directional chevrons and reset rail elements | studio-rail-elements.js / studio-rail-elements.css |
-| Text box and container fields | text-box-controls.js / text-box-controls.css |
-| Module controls and body typography | module-controls.js / module-controls.css / module-body-typography.css |
-| Spectrum tag resolver and specimen | spectrum-tags.js / spectrum-tags.css |
-| Spectrum tag dropdown family | spectrum-tag-dropdowns.js / spectrum-tag-dropdowns.css |
-| Closeable badges and badge family | closeable-badges.js / closeable-badges.css / badges.js / badges.css |
-| Field label settings and variants | field-labels.js / field-labels.css |
-| Side-label treatment | side-labels.js / side-labels.css |
-| Upload frame | upload-frame.js / upload-frame.css |
-| Slider geometry and slider-input | slider-geometry.js / slider-geometry.css / studio-slider-input.js / studio-slider-input.css |
-| RectSwitch | rect-switch.js / rect-switch.css |
-| AI components | ai-components.js / ai-components.css |
-| Inventory group layout | library-groups.js / library-groups.css |
-| Publisher Bar | publish-bar.js / publish-bar.css |
-| Word toggles and bar toggles | word-toggle-controls.js / word-toggle-controls.css |
-| Toolbox modules | toolbox-modules.js / toolbox-modules.css |
-| Interactive Checklist | interactive-checklist.js / interactive-checklist.css |
-| Overlays and feedback | overlays-feedback.js / overlays-feedback.css |
-| Reusable Elements gallery | studio-reusable-elements.js / studio-reusable-elements.css |
-| Tests | tests/*.test.mjs |
+| Global tokens and eight tiers | `tokens.css` |
+| Shared control geometry, states and base styles | `studio-controls.css` |
+| Library structure and asset load order | `index.html` |
+| Shared square rails and rail factories | `studio-rail-elements.js` / `studio-rail-elements.css` |
+| Chevron button elements | `chevron-buttons.js` |
+| Direct primitive rendering and core interactions | `app.js`, `studio-button.js`, `studio-button-specimen.js` |
+| Text-box field styling | `text-box-controls.css`; verify the actual renderer/consumer before changing markup or behavior |
+| Module styling and body typography | `module-controls.css`, `module-body-typography.css`; module renderers are family-owned |
+| Spectrum tag resolver and specimen | `spectrum-tags.js` / `spectrum-tags.css` |
+| Spectrum-tag dropdowns | `spectrum-tag-dropdowns.js` / `spectrum-tag-dropdowns.css` |
+| Playlist dropdown | `playlist-dropdown.js` / `playlist-dropdown.css` |
+| Dropdown top-layer support | `dropdown-layer.js` |
+| Closeable badges and badge family | `closeable-badges.js` / `closeable-badges.css`; `badges.js` / `badges.css` |
+| Field labels and settings | `field-labels.js` / `field-labels.css` |
+| Side-label visual treatments | `side-labels.css`; verify the consuming field renderer for markup/behavior |
+| Upload-frame styling | `upload-frame.css`; verify the consuming renderer for markup/behavior |
+| Video catalog | `video-catalog.js` / `video-catalog-dropdown.css` |
+| Sliders and slider-input | `slider-controls.js`, `slider-input-controls.js`, `slider-geometry.css`, `studio-slider-input.css` |
+| RectSwitch | `rect-switch.js` / `rect-switch.css` |
+| AI components | `ai-components.js` / `ai-components.css` |
+| Library grouping and component grid | `library-groups.js` / `library-groups.css`, `component-grid.js` / `studio-component-grid.css` |
+| Publisher Bar | `publish-bar.js` / `publish-bar.css` |
+| Word/bar toggles | `word-toggles.js`, `word-toggle-controls.js` / `word-toggle-controls.css` |
+| Toolbox modules | `toolbox-modules.js` / `toolbox-modules.css` |
+| Interactive Checklist | `interactive-checklist.js` / `interactive-checklist.css`; tier coordination in `interactive-checklist-sizing.js` |
+| Vault asset composition | `vault-asset-composition.js` / `vault-asset-composition.css` |
+| Overlays and feedback | `overlays-feedback.js` / `overlays-feedback.css` |
+| Reusable Elements gallery | `studio-reusable-elements.js` / `studio-reusable-elements.css` |
+| Tests | `tests/*.test.mjs` |
 
-This map is a navigation aid. Verify filenames and load order against the target branch before editing. A file may own only specimen layout while another file owns the underlying reusable element.
+A stylesheet may own only visual treatment while JavaScript elsewhere owns the markup and interaction. Do not infer a JavaScript owner from a CSS filename. Re-read `index.html` and trace actual consumers before editing or moving a source.
 
 ## 8. Authority and change control
 
