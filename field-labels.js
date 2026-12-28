@@ -33,6 +33,8 @@
   };
   const FIXED_SPLITS = [
     { value: "none", label: "NO SPLIT" },
+    { value: "left", label: "SPLIT LEFT" },
+    { value: "right", label: "SPLIT RIGHT" },
     { value: "double", label: "DOUBLE SPLIT" },
   ];
   let serial = 0;
