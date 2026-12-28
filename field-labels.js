@@ -38,7 +38,7 @@
   let serial = 0;
 
   const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
-  const state = { component: "input", placement: "fixed", variant: "top-start", style: "current" };
+  const state = { component: "input", placement: "fixed", variant: "top-start", split: "none", style: "current" };
   const selected = (options, value) => options.find((option) => option.value === value) || options[0];
   const splitFor = () => state.placement === "floating" ? state.variant : "none";
   const labelText = () => state.placement === "side" ? (state.variant === "black" ? "SCRIPT" : "NOTES") : "LABEL";
@@ -123,7 +123,7 @@
     if (state.placement === "side") {
       stage = sideLabelHost();
     } else if (state.component === "button") {
-      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.variant === "top-start" ? "none" : "none", control: "button", node: parse(StudioSplitButton("none")), text: "LABEL" });
+      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.split, control: "button", node: parse(StudioSplitButton("none")), text: "LABEL" });
     } else if (state.component === "textarea") {
       const node = parse(StudioTextArea("sc-fl-textarea-" + (++serial))).querySelector(".sc-textarea");
       stage = fieldHost({ kind: state.placement, placement: state.variant, split: "none", control: "textarea", node, text: "LABEL" });
