@@ -2,14 +2,14 @@
 
 **Branch:** `feat/studio-overlays-feedback-2026-12-27`  
 **Pull request:** [#320](https://github.com/ViewtubeConor/studiocontrols/pull/320) — draft, not merged  
-**Current head:** `db8c7c157ef45c3772aafb2d733c7393fd4a1bc1`  
 **Status:** Initial implementation committed; full verification pending.
 
 ## Implemented
 
 - `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus mode (`stroke` / `glow` / `both`) and active pair colors consume the existing `--sc-*` token authority.
 - `overlays-feedback.js`: framework-neutral DOM API for tooltip, popover, modal, drawer, alert and toast stack, plus a toast manager exposed as `useStudioToasts()`.
-- `library-groups.js`: dedicated Overlays & Feedback primary family. The inventory now contains eleven primary groups; fallback classification indexes were updated to preserve the other groups.\n- `app.js`: the global library navigation dropdown includes Overlays & Feedback.
+- `library-groups.js`: dedicated Overlays & Feedback primary family. The inventory now contains eleven primary groups; fallback classification indexes were updated to preserve the other groups.
+- `app.js`: the global library navigation dropdown includes Overlays & Feedback.
 - `index.html`: overlay CSS/runtime loaded, with the overlay specimen mounted before library-group inventory initialization.
 - `tests/overlays-feedback.test.mjs`: five-tier, token, public API, runtime syntax, reference, entry-point and inventory contract assertions.
 - `tests/broader-inventory-groups.test.mjs`: updated fallback-index assertions and new overlay-group assertion.
