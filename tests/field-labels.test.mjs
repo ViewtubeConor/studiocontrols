@@ -52,7 +52,8 @@ test("fixed labels are static", () => {
 
 test("controls are reused from the library factories, not re-implemented", () => {
   for (const factory of ["inputField(", "StudioSplitButton(", "StudioTextArea("]) assert.ok(js.includes(factory), factory);
-  assert.doesNotMatch(js, /sc-split-shell|sc-rail/);
+  assert.doesNotMatch(js, /sc-rail/);
+  assert.doesNotMatch(js, /sc-input-shell|class="[^"]*sc-button/);
 });
 
 test("accessible names: editable fields get a real label, buttons keep their own name", () => {
@@ -63,4 +64,70 @@ test("accessible names: editable fields get a real label, buttons keep their own
 test("the section loads after app.js", () => {
   assert.ok(html.includes("./field-labels.css"));
   assert.ok(html.indexOf("./app.js") < html.indexOf("./field-labels.js"));
+});
+
+
+test("field label specimens are selected through a compact settings menu, not stacked variant groups", () => {
+  assert.match(js, /pickerMarkup\("component"/);
+  assert.match(js, /pickerMarkup\("placement"/);
+  assert.match(js, /pickerMarkup\("variant"/);
+  assert.match(js, /data-fl-preview/);
+  assert.doesNotMatch(js, /section\.append\(group\(/);
+  assert.doesNotMatch(js, /FLOATING · TEXT INPUT · NONE · SPLIT LEFT/);
+});
+
+test("field label settings preserve input, button, textarea and side-label treatments", () => {
+  for (const choice of ["input", "button", "textarea", "text-box"]) assert.ok(js.includes(`value: "${choice}"`) || js.includes(`"${choice}"`), choice);
+  for (const placement of ["fixed", "floating", "side"]) assert.ok(js.includes(`"${placement}"`), placement);
+  assert.ok(js.includes("StudioTextBox("));
+  assert.ok(js.includes("StudioSplitButton("));
+  assert.ok(js.includes("StudioTextArea("));
+});
+
+test("component and placement changes constrain the available variant options", () => {
+  assert.match(js, /PLACEMENT_OPTIONS/);
+  assert.match(js, /VARIANT_OPTIONS/);
+  assert.match(js, /PLACEMENT_OPTIONS/);
+  assert.match(js, /optionsForVariant/);
+  assert.match(js, /renderPreview/);
+});
+
+test("the Field Label section no longer appends a second stacked side-label specimen grid", () => {
+  const side = read("../side-labels.js");
+  assert.doesNotMatch(side, /mountLabels\(\);/);
+});
+
+
+test("fixed input and button label specimens retain none and double-split control geometry", () => {
+  assert.match(js, /pickerMarkup\("split"/);
+  assert.match(js, /FIXED_SPLITS/);
+  assert.match(js, /state\.split/);
+});
+
+
+test("fixed input and button labels expose every supported split configuration", () => {
+  for (const split of ["none", "left", "right", "double"]) assert.ok(js.includes(`value: "${split}"`), split);
+});
+
+
+test("Field Label settings reuse Component Grid dropdown structure and responsive full-width layout", () => {
+  assert.match(js, /class="sc-grid-picker sc-fl-picker"/);
+  assert.match(js, /class="sc-dropdown sc-scope"/);
+  assert.match(js, /class="sc-menu"/);
+  assert.match(css, /\.sc-fl-settings\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /@media\s*\(max-width:\s*700px\)\s*\{\s*\.sc-fl-settings\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+});
+
+test("side label options retain their full treatment names in the settings menu", () => {
+  assert.match(js, /COLORED SIDE LABEL · L7 SPINE/);
+  assert.match(js, /BLACK SIDE LABEL · L24 EDGE TAPE/);
+});
+
+
+test("side-label picker consumes the native side-label treatment registry", () => {
+  const side = read("../side-labels.js");
+  assert.match(side, /window\.StudioSideLabels\s*=\s*Object\.freeze/);
+  assert.match(js, /window\.StudioSideLabels\?\.treatments/);
+  assert.match(side, /L7 SPINE/);
+  assert.match(side, /L24 EDGE TAPE/);
 });

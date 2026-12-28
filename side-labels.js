@@ -44,21 +44,20 @@
     { kind:"colored", content:"NOTES", caption:"COLORED SIDE LABEL · L7 SPINE" },
     { kind:"black", content:"SCRIPT", caption:"BLACK SIDE LABEL · L24 EDGE TAPE" }
   ];
-  const mountLabels = () => {
+  // Shared treatment registry consumed by the Field Label settings menu.
+  window.StudioSideLabels = Object.freeze({
+    treatments: Object.freeze(TREATMENTS.map(({ kind, caption }) => Object.freeze({ value: kind, label: caption })))
+  });
+  const registerFieldLabelTreatments = () => {
+    // Field Labels owns the selectable side-label treatments; do not append a
+    // second, stacked specimen grid beside the settings-menu live preview.
     const section = document.querySelector('[data-primitive="StudioFieldLabel"]');
-    if (!section || section.querySelector("[data-side-labels]")) return;
-    const group = document.createElement("div");
-    group.dataset.sideLabels = "true";
-    const heading = document.createElement("div");
-    heading.className = "sc-family-versions";
-    heading.textContent = "COLORED SIDE LABEL · L7 SPINE · BLACK SIDE LABEL · L24 EDGE TAPE";
-    const grid = document.createElement("div");
-    grid.className = "sc-family-container";
-    TREATMENTS.forEach(({ kind, content, caption }) => {
-      grid.append(specimen(kind, "text-box", content, caption));
-    });
-    group.append(heading, grid);
-    section.append(group);
+    if (!section) return;
+    section.dataset.sideLabelTreatments = window.StudioSideLabels.treatments.map(({ value }) => value).join(" ");
+    const picker = section.querySelector('[data-fl-picker="variant"]');
+    if (picker && section.dataset.flStyle === "side") {
+      picker.dataset.sideLabelTreatments = window.StudioSideLabels.treatments.map(({ label }) => label).join(" · ");
+    }
   };
   const appendFamilyVariants = (primitive, fieldKind, hostSelector) => {
     const section = document.querySelector('[data-primitive="' + primitive + '"]');
@@ -87,7 +86,7 @@
     }
   };
   const mount = () => {
-    mountLabels();
+    registerFieldLabelTreatments();
     appendFamilyVariants("StudioTextArea", "text-area", ".sc-textarea-variants");
     appendFamilyVariants("StudioTextBox", "text-box", ".sc-family-container");
     appendFamilyVariants("StudioContainer", "container", ".sc-family-container");
