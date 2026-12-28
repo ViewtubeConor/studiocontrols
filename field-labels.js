@@ -29,7 +29,7 @@
       { value: "none", label: "NO SPLIT" }, { value: "left", label: "SPLIT LEFT" },
       { value: "right", label: "SPLIT RIGHT" }, { value: "double", label: "DOUBLE SPLIT" },
     ],
-    side: [{ value: "colored", label: "COLORED · L7 SPINE" }, { value: "black", label: "BLACK · L24 EDGE TAPE" }],
+    side: [{ value: "colored", label: "COLORED SIDE LABEL · L7 SPINE" }, { value: "black", label: "BLACK SIDE LABEL · L24 EDGE TAPE" }],
   };
   const FIXED_SPLITS = [
     { value: "none", label: "NO SPLIT" },
