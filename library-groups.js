@@ -35,7 +35,9 @@
         '[data-primitive="StudioChevronButtons"]',
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
-        '[data-primitive="StudioChecklistProgressBar"]'
+        '[data-primitive="StudioChecklistProgressBar"]',
+        '[data-primitive="StudioColoredSideLabel"]',
+        '[data-primitive="StudioBlackSideLabel"]'
       ]
     },
     {
