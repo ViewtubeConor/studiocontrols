@@ -3,6 +3,8 @@
 
   const OVERLAY_TIERS = ["supreme", "standard", "compact", "mini", "micro"];
   const TONES = ["info", "success", "warning", "danger"];
+  const TEXT_FORMATS = ["one-line", "two-line", "title-subtitle"];
+  const textFormatOf = (value) => TEXT_FORMATS.includes(value) ? value : "title-subtitle";
   const toneIcon = (tone) => {
     const paths = {
       info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
@@ -10,7 +12,7 @@
       warning: '<path d="M10.3 3.9 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 3h.01"/>',
       danger: '<path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86Z"/><path d="m9 9 6 6m0-6-6 6"/>',
     };
-    return '<svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[tone] + '</svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[tone] + '</svg>';
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
   const tierOf = (value) => OVERLAY_TIERS.includes(value) ? value : "standard";
@@ -73,26 +75,42 @@
     return root;
   }
 
-  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role }) {
+  function createAlert({ tone = "info", title, message = "", action, onDismiss, sizeVariant = "standard", size = sizeVariant, role, textFormat = "title-subtitle" }) {
     const safeTone = TONES.includes(tone) ? tone : "info";
-    const root = make("div", "sc-overlay-alert");
+    const format = textFormatOf(textFormat);
+    const root = make("div", "sc-split-shell sc-split-control sc-overlay-alert");
+    root.dataset.split = "left";
     root.dataset.tone = safeTone;
     root.dataset.scOverlaySize = tierOf(size);
     root.dataset.size = tierOf(size);
+    if (onDismiss) root.dataset.endRail = "true";
     root.setAttribute("role", role || (safeTone === "warning" || safeTone === "danger" ? "alert" : "status"));
-    const rail = make("span", "sc-overlay-alert__rail", toneIcon(safeTone));
+
+    const rail = make("span", "sc-rail sc-split-rail sc-overlay-alert__rail", toneIcon(safeTone));
+    rail.dataset.rail = "start";
     rail.setAttribute("aria-hidden", "true");
-    const copy = make("span", "sc-overlay-alert__copy");
-    copy.append(make("span", "sc-overlay-alert__title", esc(title)));
-    if (message) copy.append(make("span", "sc-overlay-alert__message", esc(message)));
-    root.append(rail, copy);
+
+    const copy = make("div", "sc-overlay-alert__copy");
+    const text = make("div", "sc-face sc-overlay-alert__text");
+    text.dataset.textFormat = format;
+    const primaryText = format === "one-line" && message ? `${title || ""} · ${message}` : (title || "");
+    text.append(make("span", "sc-text-title", esc(primaryText)));
+    if (message && format !== "one-line") text.append(make("span", "sc-text-subtitle", esc(message)));
+    copy.append(text);
+
     if (action?.label) {
-      const actionButton = button(action.label, "sc-overlay-alert__action");
+      const actionButton = button("", "sc-face sc-overlay-alert__action");
+      actionButton.dataset.textFormat = "one-line";
+      actionButton.append(make("span", "sc-text-title", esc(action.label)));
       actionButton.addEventListener("click", () => action.onClick?.());
-      root.append(actionButton);
+      copy.append(actionButton);
     }
+
+    root.append(rail, copy);
     if (onDismiss) {
-      const dismiss = button("×", "sc-overlay-alert__dismiss", "Dismiss");
+      const dismiss = button("", "sc-rail sc-split-rail sc-overlay-alert__dismiss", "Dismiss");
+      dismiss.dataset.rail = "end";
+      dismiss.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
       dismiss.addEventListener("click", () => onDismiss());
       root.append(dismiss);
     }
@@ -206,7 +224,7 @@
       host.replaceChildren();
       items.forEach((item) => {
         const alert = createAlert({
-          tone: item.tone || "info", title: item.title, message: item.message,
+          tone: item.tone || "info", title: item.title, message: item.message, textFormat: item.textFormat || "title-subtitle",
           sizeVariant: tierOf(host.dataset.size || size), role: "status", onDismiss: () => manager.dismiss(item.id),
           action: item.actionLabel ? { label: item.actionLabel, onClick: () => { item.onAction?.(); manager.dismiss(item.id); } } : undefined,
         });
@@ -248,9 +266,9 @@
     alertHost.style.display = "grid";
     alertHost.style.gap = "8px";
     alertHost.append(
-      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
-      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", size:size() }),
-      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", size:size() })
+      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", textFormat:"two-line", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
+      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", textFormat:"title-subtitle", size:size() }),
+      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", textFormat:"one-line", size:size() })
     );
     const modalTrigger = button("OPEN MODAL", "sc-overlay-trigger");
     modalTrigger.addEventListener("click", () => createDialog({
