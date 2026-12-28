@@ -1,4 +1,16 @@
 /* StudioInteractiveChecklist: composition-only layout. Primitive geometry remains token-owned. */
+.sc-checklist-module {
+  --sc-height: var(--sc-standard-height);
+  --sc-stroke: var(--sc-standard-stroke);
+  --sc-radius: var(--sc-standard-radius);
+  --sc-font-size: var(--sc-standard-font);
+  --sc-text-stroke: var(--sc-standard-text-stroke);
+  --sc-icon-stroke: var(--sc-standard-icon-stroke);
+  --sc-focus: var(--sc-standard-focus);
+  --sc-icon-size: var(--sc-standard-font);
+  --sc-rail-size: calc(var(--sc-standard-height) - 2 * var(--sc-standard-stroke));
+  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-standard-stroke));
+}
 .sc-checklist-module > .sc-module-body {
   padding: 0;
 }
@@ -98,6 +110,14 @@
   height: min(var(--sc-icon-size), 90%);
 }
 .sc-checklist-subtitle-input {
+  --sc-height: var(--sc-compact-height);
+  --sc-stroke: var(--sc-compact-stroke);
+  --sc-radius: var(--sc-compact-radius);
+  --sc-font-size: var(--sc-compact-font);
+  --sc-text-stroke: var(--sc-compact-text-stroke);
+  --sc-icon-stroke: var(--sc-compact-icon-stroke);
+  --sc-focus: var(--sc-compact-focus);
+  --sc-icon-size: var(--sc-compact-font);
   height: var(--sc-compact-height);
   min-height: var(--sc-compact-height);
   max-height: var(--sc-compact-height);
