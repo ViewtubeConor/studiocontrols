@@ -14,6 +14,14 @@
   };
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[char]);
   const tierOf = (value) => OVERLAY_TIERS.includes(value) ? value : "standard";
+  // Pin an overlay root to one of the five overlay tiers so host applyTier() passes keep it.
+  const pinSize = (node, size) => {
+    const tier = tierOf(size);
+    node.dataset.scOverlaySize = tier;
+    node.dataset.size = tier;
+    node.dataset.fixedSize = tier;
+    return node;
+  };
   const attr = (name, value) => value == null ? "" : ` ${name}="${esc(value)}"`;
   const make = (tag, className, html = "") => {
     const node = document.createElement(tag);
@@ -31,8 +39,7 @@
   function createTooltip({ label, side = "top", sizeVariant = "standard", size = sizeVariant, trigger }) {
     const root = make("span", "sc-overlay-tooltip");
     root.dataset.side = side === "bottom" ? "bottom" : "top";
-    root.dataset.scOverlaySize = tierOf(size);
-    root.dataset.size = tierOf(size);
+    pinSize(root, size);
     const id = `sc-tooltip-${Math.random().toString(36).slice(2)}`;
     if (trigger instanceof Element) {
       trigger.setAttribute("aria-describedby", id);
@@ -48,8 +55,7 @@
   function createPopover({ trigger, content, label = "Popover", align = "start", sizeVariant = "standard", size = sizeVariant, defaultOpen = false, onOpenChange }) {
     const root = make("span", "sc-overlay-popover");
     root.dataset.align = align === "end" ? "end" : "start";
-    root.dataset.scOverlaySize = tierOf(size);
-    root.dataset.size = tierOf(size);
+    pinSize(root, size);
     const triggerNode = trigger instanceof Element ? trigger : button("OPEN POPOVER", "sc-overlay-trigger");
     const panel = make("div", "sc-overlay-popover__panel");
     panel.hidden = !defaultOpen;
@@ -77,8 +83,7 @@
     const safeTone = TONES.includes(tone) ? tone : "info";
     const root = make("div", "sc-overlay-alert");
     root.dataset.tone = safeTone;
-    root.dataset.scOverlaySize = tierOf(size);
-    root.dataset.size = tierOf(size);
+    pinSize(root, size);
     root.setAttribute("role", role || (safeTone === "warning" || safeTone === "danger" ? "alert" : "status"));
     const rail = make("span", "sc-overlay-alert__rail", toneIcon(safeTone));
     rail.setAttribute("aria-hidden", "true");
@@ -121,8 +126,7 @@
       portal = make("div", "sc-overlay-portal");
       portal.dataset.kind = safeKind;
       portal.dataset.side = side === "left" ? "left" : "right";
-      portal.dataset.scOverlaySize = tier;
-      portal.dataset.size = tier;
+      pinSize(portal, tier);
       const dialog = make("section", "sc-overlay-dialog");
       if (tone && TONES.includes(tone)) dialog.dataset.tone = tone;
       dialog.setAttribute("role", tone === "danger" ? "alertdialog" : "dialog");
@@ -200,8 +204,7 @@
     host.classList.add("sc-overlay-toasts");
     host.dataset.inline = String(Boolean(inline));
     host.setAttribute("aria-live", "polite");
-    host.dataset.scOverlaySize = tierOf(size);
-    host.dataset.size = tierOf(size);
+    pinSize(host, size);
     return manager.subscribe((items) => {
       host.replaceChildren();
       items.forEach((item) => {
@@ -236,6 +239,14 @@
       </div>`;
     host.append(section);
     const size = () => tierOf(section.dataset.size || "standard");
+    // Global tier may be any of the eight studio tiers; overlays only support five,
+    // so re-pin every specimen overlay to the clamped tier on change.
+    const sizeSelect = document.querySelector("#size-tier");
+    const repinSpecimens = () => {
+      const tier = tierOf(sizeSelect?.value);
+      section.querySelectorAll("[data-sc-overlay-size]").forEach((node) => pinSize(node, tier));
+    };
+    sizeSelect?.addEventListener("change", repinSpecimens);
     const tooltipTrigger = button("HOVER ME", "sc-overlay-trigger");
     section.querySelector('[data-demo="tooltip"]').append(createTooltip({ label:"TOOLTIP DETAILS", trigger:tooltipTrigger, size:size() }));
     const popTrigger = button("FILTERS", "sc-overlay-trigger sc-overlay-trigger--secondary");
