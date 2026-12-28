@@ -93,7 +93,7 @@
     const copy = make("div", "sc-overlay-alert__copy");
     const text = make("div", "sc-face sc-overlay-alert__text");
     text.dataset.textFormat = format;
-    const primaryText = format === "one-line" && message ? `${title || ""} · ${message}` : (title || "");
+    const primaryText = title || "";
     text.append(make("span", "sc-text-title", esc(primaryText)));
     if (message && format !== "one-line") text.append(make("span", "sc-text-subtitle", esc(message)));
     copy.append(text);
