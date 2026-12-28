@@ -125,10 +125,10 @@ test("alerts and toasts inherit all three global text formats, including live to
   const runtime = read("overlays-feedback.js");
   const app = read("app.js");
   assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
-  assert.match(runtime, /document\.documentElement\.dataset\.textFormat \|\| "title-subtitle"/);
+  assert.match(runtime, /const globalTextFormat = \(\) => document\.querySelector\("#text-format"\)\?\.value \|\| document\.documentElement\.dataset\.textFormat \|\| "one-line"/);
   assert.match(runtime, /text\.dataset\.textBase = title \|\| ""/);
   assert.match(runtime, /text\.dataset\.textSubtitle = message \|\| ""/);
-  assert.match(runtime, /textFormat: document\.documentElement\.dataset\.textFormat \|\| item\.textFormat/);
+  assert.match(runtime, /textFormat: globalTextFormat\(\) \|\| item\.textFormat/);
   assert.match(app, /querySelectorAll\("\[data-text-base\]"\)/);
   assert.match(app, /node\.dataset\.textFormat = format/);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
