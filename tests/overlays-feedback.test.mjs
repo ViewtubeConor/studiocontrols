@@ -53,3 +53,8 @@ test("overlays are assigned once to the dedicated Overlays & Feedback library gr
   assert.match(family, /StudioOverlays/);
   assert.match(read("index.html"), /overlays-feedback\.js[\s\S]*library-groups\.js/);
 });
+
+test("global settings bar exposes the Overlays & Feedback inventory group", () => {
+  const app = read("app.js");
+  assert.match(app, /\["overlays-feedback", "OVERLAYS & FEEDBACK"\]/);
+});
