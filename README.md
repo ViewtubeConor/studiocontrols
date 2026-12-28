@@ -31,7 +31,7 @@ npm test
 
 ## Architecture
 
-- `tokens.css` — one local global token authority, pair variables and five tiers\n- `overlays-feedback.css` / `overlays-feedback.js` — token-driven overlay presentation, accessible interaction helpers and toast manager
+- `tokens.css` — one local global token authority, pair variables, five source-supported overlay tiers and three legacy/extended tiers\n- `overlays-feedback.css` / `overlays-feedback.js` — token-driven overlay presentation, accessible interaction helpers and toast manager
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
