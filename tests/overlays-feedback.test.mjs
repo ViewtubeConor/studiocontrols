@@ -9,7 +9,7 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 test("overlay runtime exposes exactly the five supported Studio tiers", () => {
   const runtime = read("overlays-feedback.js");
   assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]/);
-  assert.match(runtime, /dataset\\.size/);
+  assert.match(runtime, /dataset\.size/);
   for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "useStudioToasts"]) {
     assert.match(runtime, new RegExp(component));
   }
