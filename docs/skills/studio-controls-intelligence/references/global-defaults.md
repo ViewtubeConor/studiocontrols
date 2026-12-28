@@ -1,83 +1,50 @@
-# Global defaults and design-system contract
+# Global Defaults — Intelligence Router
 
-**Local source authority:** tokens.css plus the active implementation and tests.  
-**Upstream donor:** ViewtubeConor/Viewtube; consult its current default branch when parity or provenance matters.  
-**Rule:** This is a navigational summary. The current target-branch source wins; update this reference when ownership or values change.
+**Normative system documents:**
+- [Studio Controls Design System Foundation](../../../studio-controls-design-system-foundation.md)
+- [Global Defaults & Exception Index](../../../studio-controls-global-defaults-and-exception-index.md)
+- [Studio Controls Authoring Guide](../../../studio-controls-authoring-guide.md)
 
-## Shared tokens observed in tokens.css
+**Executable authority:** `tokens.css` for shared tokens and the eight global tiers; current family JavaScript/CSS and tests for actual supported behavior. This file is a concise skill router, not a second token registry.
 
-| Concern | Current local definition |
-|---|---|
-| Font family | Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif |
-| Font weight | 1000 |
-| Text case | uppercase |
-| Letter spacing | 0 |
-| Line height | 1 |
-| Primary | --pair-a, fallback #36e0f6 |
-| Secondary | --pair-b, fallback #ff7f6b |
-| Border | #000 |
-| Face | Primary |
-| Body | White |
-| Accent tone | #ffda47 |
-| Internal gap | 0 |
-| External spacing unit | 4px |
-| Rail face size | Control height minus two border strokes |
-| Split rail track | Rail face plus one stroke |
-| Focus ratio | .65 |
-| Focus offset | 0 |
-| Focus fade | 500ms |
-| Focus hold | 1500ms |
-| Resting field fill | 50% white / 50% primary |
-| Focused field fill | 70% white / 30% primary |
+## Current shared identity
 
-These values are transcribed from the inspected local token file, not asserted as timeless. Verify the current branch before editing.
+- Standalone HTML/CSS/JavaScript library; no ViewTube runtime dependency.
+- Inter, weight 1000, uppercase control labels, zero tracking and single-line line-height 1.
+- Pair A / primary and Pair B / secondary are supplied by the global pair controls.
+- Black is an intentional Studio Controls perimeter, divider, text/glyph and named family treatment. Do not apply a blanket no-black rule.
+- White page/module-body surfaces; primary control faces; secondary split rails; named yellow module accent.
+- Full-row width is the default where family anatomy permits it; editable values and writing content are left-aligned.
+- Split shells use flush shared geometry; internal gap is zero and external spacing uses the 4px unit.
+- Focus outline uses the secondary pair, tier focus width and zero offset in the base token contract.
+- Field rest/focus fills are 50% white / 50% primary and 70% white / 30% primary respectively.
 
-## Five named global tiers
+## Eight canonical global tiers
 
-The README identifies five global tiers. Their current token values are:
+Smallest to largest: Micro (12px), Mini (20px), Compact (28px), Medium (36px), Standard (44px), Supreme (60px), Macro (76px), Titanic (92px).
 
-| Tier | Height | Stroke | Radius | Font | Text stroke | Icon stroke | Focus |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Micro | 12px | 1px | 2px | 10px | .4px | 1.5 | .65px |
-| Mini | 20px | 1.5px | 3px | 17.5px | .4px | 1.6 | .975px |
-| Compact | 28px | 2px | 4px | 24px | .5px | 2 | 1.3px |
-| Standard | 44px | 3px | 6px | 38px | 1px | 1.9 | 1.95px |
-| Supreme | 60px | 3px | 6px | 52px | 1px | 1.9 | 1.95px |
+The full height, stroke, radius, type, text-stroke, icon-stroke and focus dimensions are in the Global Defaults & Exception Index and `tokens.css`. Standard is the reference ratio (1.0). Do not duplicate those metrics or infer that every family supports every tier.
 
-## Unresolved tier inventory mismatch
+## Source and exception rules
 
-Current tokens.css additionally declares Medium (36px), Macro (76px), and Titanic (92px), and index.html exposes all eight values in its global size selector. README and rebuild docs describe five global tiers.
-
-This is a documented mismatch, not permission to guess. Until the user or a current source contract resolves it:
-- Treat the five README tiers as the named global design contract.
-- Treat Medium, Macro, and Titanic as present implementation values with unverified governance status.
-- Do not delete, promote, rename, or normalize these extra values as unrelated cleanup.
-- Include the discrepancy in impact analysis when touching global sizing or the selector.
+- `tokens.css` owns shared values and global tier mappings.
+- `studio-controls.css` and the owning family stylesheets define the cascade and family visual behavior.
+- JavaScript factories own markup/state/interaction; `index.html` owns asset inclusion and load order.
+- Family-specific exceptions must be explicit, narrow and source-backed.
+- Spectrum tags, close controls, word toggles, switches, text areas and overlays retain distinct anatomy where documented.
+- Composition sizing is opt-in. Use the specialist composition reference set; never infer reference tier from children, overwrite immutable origin tiers, or resolve from prior resolved values.
 
 ## Palette
 
-The local 12-stop palette in app.js and index.html is:
-Rose #FA618A, Coral #FF7F6B, Orange #FFA85C, Yellow #FFDA47, Lime #C0F240, Green #3FEE56, Teal #4EE4BE, Cyan #36E0F6, Royal #528FFA, Purple #A467F4, Magenta #F55EFC, Pink #FF7AC8.
+The 12-stop local palette observed in `app.js` and `index.html` is Rose #FA618A, Coral #FF7F6B, Orange #FFA85C, Yellow #FFDA47, Lime #C0F240, Green #3FEE56, Teal #4EE4BE, Cyan #36E0F6, Royal #528FFA, Purple #A467F4, Magenta #F55EFC and Pink #FF7AC8. Confirm current source before changing it.
 
-Shared primary/secondary roles are --pair-a and --pair-b. Do not invent palette stops or duplicate the palette in another production source. If a family needs spectrum identity independent of the active pair, use its documented resolver/exception rather than redefining global pair semantics.
+## Update procedure
 
-## Shared geometry and state principles
+1. Inspect current `tokens.css`, `index.html`, family sources and tests.
+2. Change the canonical owner, not this reference, when production behavior changes.
+3. Update consumers through existing inheritance/import paths.
+4. Update the Defaults & Exception Index and Foundation only when their documented contracts change.
+5. Update this router, README and affected specialist references so links and authority remain coherent.
+6. Run relevant tests and report source, behavior, visual, responsive and accessibility evidence separately.
 
-- Split rails are square relative to the control's inner height; the rail track includes its divider.
-- Split sections are flush; internal gap is zero.
-- External spacing uses the shared 4px unit where applicable.
-- Reuse shared shell geometry only when the contract is genuinely the same.
-- Resting/focus field behavior is defined by the current token and stylesheet contract; do not copy a different upstream snapshot without checking local implementation.
-- Preserve current interaction, keyboard, ARIA, reduced-motion, focus and responsive behavior unless the task explicitly changes it.
-
-## Named family exception
-
-StudioSpectrumTag is a Vault-specific geometry exception, not a sixth global tier. Its documented 16px default and 20px expanded forms live in docs/studio-spectrum-tag-system.md. Do not force it into the five-tier ladder or use its values as global control defaults.
-
-## Updating defaults
-
-1. Change the canonical local token/source first.
-2. Update consumers through existing import/inheritance paths.
-3. Update tests that assert the contract; never weaken them to hide a mismatch.
-4. Update this reference and README if the public contract changes.
-5. Audit consumers and run relevant tests.
+Do not treat README's historical five-tier prose or legacy upstream documentation as current authority.
