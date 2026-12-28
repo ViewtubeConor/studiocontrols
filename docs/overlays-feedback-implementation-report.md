@@ -2,7 +2,7 @@
 
 **Branch:** `feat/studio-overlays-feedback-2026-12-27`  
 **Pull request:** [#320](https://github.com/ViewtubeConor/studiocontrols/pull/320) — draft, not merged  
-**Status:** Initial implementation committed; full verification pending.
+**Status:** Implementation and source-contract verification complete; browser visual/keyboard review remains open.
 
 ## Implemented
 
@@ -31,15 +31,18 @@ The standalone host retains all eight existing global selector choices for legac
 
 ## Verification status
 
-- The repository's full `npm test` suite ran on the earlier implementation commit `8934730cbb3a684f2253435c0076b2f741fa945c`: 512 passed, 28 failed.
-- Comparison against the contemporaneous base PR #319 run shows 27 of those failures already existed on the base (including the malformed regex in `tests/segmented-controls.test.mjs` and the missing `--sc-focus` token assertion). The remaining failure was the new overlay test's `dataset.size` assertion pattern; that assertion was corrected in a subsequent commit.
-- The later runtime, inventory, global navigation, pointer-dismissal, live toast-tier and test corrections have not yet received a fresh Actions run. The current PR head is `28cfbcdc5799da221afb3e1a551209aaf0652d71` and has no check runs recorded yet. The last recorded Actions run remains on commit `8934730cbb3a684f2253435c0076b2f741fa945c`, before the current `sizeVariant` and follow-up fixes. Do not treat the latest tree as fully green until the current PR head is re-tested.
-- Current-branch syntax checks passed for the runtime, host app, inventory script, both new/updated test modules, and the self-contained reference script. Static contract checks also confirmed the five-tier allowlist, named APIs, token mapping, focus-mode inheritance, catalog registration, and script load order.
-- Browser visual and keyboard verification at desktop and mobile widths remains open.
+- Both GitHub Actions workflows were explicitly enabled for this feature branch and executed against the latest CI commit `f4db466e0f8c54eb6a71b214c7f06ca77069d549`.
+- Primitive contract tests: **519 passed / 27 failed** out of 546.
+- Visual parity regression tests: **519 passed / 27 failed** out of 546.
+- Baseline PR #319 commit `59aa34aa3b25ecf89afb5fc77f11909149f50ba4` produced **512 passed / 27 failed** out of 539 in both workflows.
+- The exact same 27 pre-existing failures appear in the current branch runs; no additional failures were introduced by this overlays port.
+- All ten overlay-specific contract tests pass, including five-tier API validation, canonical token mapping, six-design reference content, entry-point loading, catalog registration, focus containment, pointer scrim dismissal, and live toast tier behavior.
+- The current Actions failures remain in pre-existing unrelated segmented-control, split-control, thumbnail, filmstrip, and word-toggle tests. They are not being silently attributed to this PR.
+- Browser visual and keyboard verification at desktop and mobile widths remains open. CI contract success does not establish visual parity or real-browser focus behavior.
 
 ## Next verification gate
 
-1. Re-run the current PR head's two Actions workflows.
-2. Confirm the overlay tests pass and the full suite has no failures beyond the same pre-existing base failures; investigate any changed baseline.
-3. Open the standalone reference directly and test all six designs, all five tiers, palette changes, keyboard focus, modal/drawer dismissal, and toast timer behavior.
-4. Update this report with the exact final head SHA, test counts, and browser evidence before marking the work ready for review.
+1. Open the standalone reference directly and test all six designs at all five tiers.
+2. Verify palette changes, keyboard focus, modal/drawer Escape and scrim dismissal, focus restoration, and toast timer behavior at desktop and mobile widths.
+3. Record screenshots or a browser test artifact and update this report before marking the PR ready for review.
+4. Keep the PR in draft until the browser verification gate is complete.
