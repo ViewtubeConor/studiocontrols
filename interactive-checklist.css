@@ -93,9 +93,9 @@
   border-radius: 0;
   padding: 0;
   margin: 0;
-  width: var(--sc-rail-size);
-  min-width: var(--sc-rail-size);
-  max-width: var(--sc-rail-size);
+  width: var(--sc-split-rail-track);
+  min-width: var(--sc-split-rail-track);
+  max-width: var(--sc-split-rail-track);
   height: 100%;
   background: var(--sc-secondary);
   color: #000;
