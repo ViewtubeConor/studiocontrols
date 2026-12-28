@@ -3,7 +3,7 @@
 **Repository:** `ViewtubeConor/studiocontrols`  
 **Target branch:** `feat/studio-overlays-feedback-2026-12-27`  
 **Upstream source:** `ViewtubeConor/Viewtube`, branch `fix/studio-controls-regression-recovery-2026-10-31`, inspected at commit `96216ebe3b189e0bc8adad49503d4247ac09689f`  
-**Status:** In progress — Phase 1 contract and initial Phase 2 runtime/specimen are committed on the feature branch.
+**Status:** In progress — core overlays, dedicated catalog group, source contract and standalone reference are committed; full verification remains open.
 
 ## Overview
 
@@ -79,7 +79,7 @@ This is a standalone reconstruction, not a runtime code copy: do not add a React
 
 - [x] Task 6: Add the Overlays & Feedback family to the library catalog and navigation. (Added as a single family to the Direct Primitives library entry point.)
 - [x] Task 7: Add the standalone overlay reference HTML and update its indexes. (Added self-contained specimen and both reference indexes.)
-- [ ] Task 8: Complete five-tier responsive, accessibility, regression, and visual verification; update documentation.
+- [ ] Task 8: Complete five-tier responsive, accessibility, regression, and visual verification; update documentation. (In progress: source/implementation reports updated; current-head Actions and browser verification still required.)
 
 ### Checkpoint: Ready for review
 
