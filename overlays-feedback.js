@@ -149,7 +149,7 @@
         dialog.append(foot);
       }
       portal.append(dialog);
-      portal.addEventListener("mousedown", (event) => { if (event.target === portal) close(); });
+      portal.addEventListener("pointerdown", (event) => { if (event.target === portal) close(); });
       keyHandler = (event) => {
         if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); close(); return; }
         if (event.key !== "Tab" || !portal) return;
