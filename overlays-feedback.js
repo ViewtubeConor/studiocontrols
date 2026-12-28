@@ -45,7 +45,7 @@
     panel.hidden = !defaultOpen;
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", label);
-    if (content instanceof Node) panel.append(content); else panel.innerHTML = String(content ?? "");
+    if (content instanceof Node) panel.append(content); else panel.textContent = String(content ?? "");
     triggerNode.setAttribute("aria-haspopup", "dialog");
     triggerNode.setAttribute("aria-expanded", String(Boolean(defaultOpen)));
     root.append(triggerNode, panel);
@@ -124,7 +124,7 @@
       closeButton.addEventListener("click", close);
       head.append(heading, closeButton);
       const body = make("div", "sc-overlay-dialog__body");
-      if (content instanceof Node) body.append(content); else body.innerHTML = String(content);
+      if (content instanceof Node) body.append(content); else body.textContent = String(content);
       dialog.append(head, body);
       if (actions.length) {
         const foot = make("footer", "sc-overlay-dialog__foot");
@@ -225,9 +225,10 @@
     const tooltipTrigger = button("HOVER ME", "sc-overlay-trigger");
     section.querySelector('[data-demo="tooltip"]').append(createTooltip({ label:"TOOLTIP DETAILS", trigger:tooltipTrigger, size:size() }));
     const popTrigger = button("FILTERS", "sc-overlay-trigger sc-overlay-trigger--secondary");
+    const popContent = make("div", "sc-overlay-panel-copy");
+    popContent.append(make("strong", "", "FILTER CONTENT"), make("p", "", "Choose the filters to apply to this view."));
     section.querySelector('[data-demo="popover"]').append(createPopover({
-      trigger:popTrigger, label:"Filters", size:size(),
-      content:'<div class="sc-overlay-panel-copy"><strong>FILTER CONTENT</strong><p>Choose the filters to apply to this view.</p></div>',
+      trigger:popTrigger, label:"Filters", size:size(), content:popContent,
     }));
     const alertHost = section.querySelector('[data-demo="alerts"]');
     alertHost.style.display = "grid";
@@ -247,7 +248,7 @@
     const drawerTrigger = button("OPEN DRAWER", "sc-overlay-trigger");
     drawerTrigger.addEventListener("click", () => createDialog({
       kind:"drawer", title:"DETAILS", size:size(),
-      content:"<strong>DRAWER CONTENT</strong><p>Right-edge sheet with a scrollable body, accessible close control and focus management.</p>",
+      content:"Right-edge sheet with a scrollable body, accessible close control and focus management.",
       actions:[{ label:"DONE" }],
     }).open());
     section.querySelector('[data-demo="drawer"]').append(drawerTrigger);
