@@ -17,7 +17,7 @@ The target is a dependency-free HTML/CSS/JavaScript library. The source React co
 Public browser API: `window.StudioOverlays`.
 
 - `OVERLAY_TIERS`: frozen allowlist `supreme | standard | compact | mini | micro`.
-- `createTooltip({ label, side, size, trigger })`
+- `createTooltip({ label, side, sizeVariant, trigger })`
 - `createPopover({ trigger, content, label, align, sizeVariant, defaultOpen, onOpenChange })`
 - `createModal({ title, content, actions, tone, sizeVariant, onClose })`
 - `createDrawer({ title, content, actions, tone, sizeVariant, side, onClose })`
