@@ -15,7 +15,7 @@
   color: #000;
   font-family: var(--sc-font);
   font-weight: var(--sc-weight);
-  line-height: 1.15;
+  line-height: var(--sc-line, 1);
 }
 .sc-overlay-family *, .sc-overlay-family *::before, .sc-overlay-family *::after,
 .sc-overlay-portal *, .sc-overlay-portal *::before, .sc-overlay-portal *::after { box-sizing: border-box; }
