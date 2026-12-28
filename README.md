@@ -15,7 +15,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
 - `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.
 
-The five global tiers are Supreme, Standard, Compact, Mini and Micro. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum. StudioSpectrumTag is a documented Vault-specific geometry exception, not a sixth global size tier.
+The eight global tiers, smallest to largest, are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum. StudioSpectrumTag is a documented Vault-specific geometry exception, not a sixth global size tier.
 
 ## Run
 
@@ -31,7 +31,7 @@ npm test
 
 ## Architecture
 
-- `tokens.css` — one local global token authority, pair variables and five tiers
+- `tokens.css` — one local global token authority, pair variables and eight tiers
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states, including the combined Rail element buttons specimen with a shared outer border
 - `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
@@ -50,11 +50,14 @@ npm test
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
 - `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
+- `docs/studio-controls-design-system-foundation.md` — normative design-system foundation, taxonomy and source ownership
+- `docs/studio-controls-global-defaults-and-exception-index.md` — normative global defaults, eight-tier metrics and family exceptions
+- `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
 - `tests/` — dependency-free source-contract tests
 
-The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same five global size tiers and shared geometry tokens.
+The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
 
 ## Inventory groups and cross-classification
 
