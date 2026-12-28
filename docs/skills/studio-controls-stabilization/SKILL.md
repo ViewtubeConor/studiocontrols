@@ -54,7 +54,7 @@ Do not split/combine files merely to make the architecture look cleaner. Follow 
 
 - Run documented test command: `npm test`.
 - Record exact output and commit SHA.
-- Capture before screenshots and computed styles for all five tiers, desktop/mobile and relevant states.
+- Capture before screenshots and computed styles for all eight tiers, desktop/mobile and relevant states.
 - Record console errors, keyboard paths and reduced-motion behavior.
 - If browser/screenshot capability is unavailable, record the blocker. Never claim visual parity without evidence.
 
