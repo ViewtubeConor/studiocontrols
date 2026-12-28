@@ -226,7 +226,7 @@
       host.replaceChildren();
       items.forEach((item) => {
         const alert = createAlert({
-          tone: item.tone || "info", title: item.title, message: item.message, textFormat: item.textFormat || "title-subtitle",
+          tone: item.tone || "info", title: item.title, message: item.message, textFormat: document.documentElement.dataset.textFormat || item.textFormat || "title-subtitle",
           sizeVariant: tierOf(host.dataset.size || size), role: "status", onDismiss: () => manager.dismiss(item.id),
           action: item.actionLabel ? { label: item.actionLabel, onClick: () => { item.onAction?.(); manager.dismiss(item.id); } } : undefined,
         });
