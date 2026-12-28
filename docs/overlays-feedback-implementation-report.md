@@ -37,14 +37,16 @@ All alert and toast designs must follow the same global Studio primitive rules a
 
 ## Verification
 
-On the immediately preceding implementation branch, both workflows ran against the same code and new tests:
-- Primitive contract tests: **525 passed / 27 failed** (552 total).
-- Visual parity regression tests: **525 passed / 27 failed** (552 total).
-- Current-main baseline before this correction: **512 passed / 27 failed** (539 total).
-- Failure-name comparison showed the same 27 pre-existing failures and no new failures.
-- Both new alert/toast contract tests passed in both workflows.
+Current follow-up branch head `deca566d39e2deaf66e2f5e96434c4d172c1ee89`:
+- Primitive contract tests: **540 passed / 29 failed** (569 total).
+- Visual parity regression tests: **540 passed / 29 failed** (569 total).
+- Current-main baseline at `97940a3333deb797c16553d1c53a50115b562290`: **538 passed / 29 failed** (567 total).
+- Exact failure-name comparison: the same 29 pre-existing failures; no new failures.
+- Both alert/toast contract tests pass in both workflows.
+- The ten original overlay contract tests also pass.
+- Both workflow failures are the repository's existing baseline failures, not alert/toast regressions.
 
-This follow-up branch has its own CI runs configured. Record the exact branch-head result here before requesting review. Browser visual review at desktop and mobile widths remains required, especially checking all five overlay tiers and all three text formats.
+Browser visual review at desktop and mobile widths remains required, especially checking all five overlay tiers and all three text formats.
 
 ## Review gate
 
