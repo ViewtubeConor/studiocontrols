@@ -21,7 +21,8 @@
       specimens: [
         '[data-primitive="StudioTextInput"]',
         '[data-primitive="StudioTextArea"]',
-        '[data-primitive="StudioTextBox"]'
+        '[data-primitive="StudioTextBox"]',
+        '[data-primitive="StudioSideLabelFields"]'
       ]
     },
     {
@@ -31,6 +32,7 @@
       // Reusable labels, helper text, tooltips and indicators belong here.
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
+        '[data-primitive="StudioSideLabels"]',
         '[data-primitive="StudioChevronButtons"]',
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
