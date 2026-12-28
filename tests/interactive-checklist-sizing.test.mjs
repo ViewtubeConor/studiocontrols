@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  CHECKLIST_REFERENCE_TIER,
-  CHECKLIST_SIZE_METRICS,
-  resolveChecklistChildTier,
-  resolveChecklistCompositionTier
-} from "../interactive-checklist-sizing.js";
+import "../interactive-checklist-sizing.js";
+
+const {
+  referenceTier: CHECKLIST_REFERENCE_TIER,
+  metrics: CHECKLIST_SIZE_METRICS,
+  resolveChildTier: resolveChecklistChildTier,
+  resolveCompositionTier: resolveChecklistCompositionTier
+} = globalThis.StudioChecklistSizing;
 
 test("Interactive Checklist keeps Standard as its fixed reference tier", () => {
   assert.equal(CHECKLIST_REFERENCE_TIER, "standard");
