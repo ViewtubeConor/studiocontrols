@@ -18,12 +18,12 @@ Public browser API: `window.StudioOverlays`.
 
 - `OVERLAY_TIERS`: frozen allowlist `supreme | standard | compact | mini | micro`.
 - `createTooltip({ label, side, size, trigger })`
-- `createPopover({ trigger, content, label, align, size, defaultOpen, onOpenChange })`
-- `createModal({ title, content, actions, tone, size, onClose })`
-- `createDrawer({ title, content, actions, tone, size, side, onClose })`
-- `createAlert({ tone, title, message, action, onDismiss, size, role })`
+- `createPopover({ trigger, content, label, align, sizeVariant, defaultOpen, onOpenChange })`
+- `createModal({ title, content, actions, tone, sizeVariant, onClose })`
+- `createDrawer({ title, content, actions, tone, sizeVariant, side, onClose })`
+- `createAlert({ tone, title, message, action, onDismiss, sizeVariant, role })`
 - `createToastManager({ max, durationMs })` / `useStudioToasts()`
-- `mountToastStack(host, manager, { inline, size })`
+- `mountToastStack(host, manager, { inline, sizeVariant })`
 
 ## Token and tier mapping
 
