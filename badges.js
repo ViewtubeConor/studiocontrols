@@ -61,7 +61,8 @@
     '</div>'
   );
 
-  // split-left-two-line remains a supported legacy alias; actual text format is global.\n  const switchMarkup = ({
+  // split-left-two-line remains a supported legacy alias; actual text format is global.
+  const switchMarkup = ({
     label = "",
     secondaryLabel = "",
     variant = "split-left",
