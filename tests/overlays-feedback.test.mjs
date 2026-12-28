@@ -107,9 +107,9 @@ test("alerts and toasts preserve semantic two-tone fills while inheriting split-
   for (const [tone,color] of [["info","#36e0f6"],["success","#3fee56"],["warning","#ffda47"],["danger","#fa618a"]]) {
     assert.ok(css.includes(`.sc-overlay-alert[data-tone="${tone}"] { --sco-tone:${color}; }`));
   }
-  assert.match(css, /\.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
+  assert.match(css, /\.sc-overlay-alert > \.sc-overlay-alert__rail[^}]*background:\s*var\(--sco-tone\)/s);
   assert.match(css, /\.sc-overlay-alert__copy[^}]*background:\s*color-mix\(in srgb, white 80%, var\(--sco-tone\) 20%\)/s);
-  assert.match(css, /\.sc-overlay-alert__dismiss[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-overlay-alert > \.sc-overlay-alert__dismiss[^}]*background:\s*var\(--sc-secondary\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*background:\s*var\(--sc-field-rest\)/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert(?:__rail|__dismiss) svg[^}]*width:/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
@@ -117,21 +117,19 @@ test("alerts and toasts preserve semantic two-tone fills while inheriting split-
   assert.match(runtime, /sc-split-shell sc-split-control sc-overlay-alert/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__rail/);
   assert.match(runtime, /sc-rail sc-split-rail sc-overlay-alert__dismiss/);
-  assert.match(runtime, /primaryText\s*=\s*format === "one-line"\s*\?\s*\(title \|\| ""\)/);
-  assert.match(runtime, /dataset\.textFormat/);
+  assert.match(runtime, /const primaryText = title \|\| ""/);
+  assert.match(runtime, /if \(message && format !== "one-line"\)/);
 });
 
-test("alert and toast text uses shared one-line, two-line and title-subtitle formats", () => {
+test("alerts and toasts inherit all three global text formats, including live toast updates", () => {
   const runtime = read("overlays-feedback.js");
-  const css = read("overlays-feedback.css");
+  const app = read("app.js");
   assert.match(runtime, /TEXT_FORMATS\s*=\s*\["one-line",\s*"two-line",\s*"title-subtitle"\]/);
-  assert.match(runtime, /textFormat\s*=\s*"title-subtitle"/);
-  assert.match(runtime, /textFormat:\s*item\.textFormat/);
-  assert.match(runtime, /dataset\.textFormat/);
-  assert.match(runtime, /sc-text-title/);
-  assert.match(runtime, /sc-text-subtitle/);
-  assert.match(read("app.js"), /querySelectorAll\\("\\[data-text-base\\]"\\)/);
-  assert.match(css, /\.sc-overlay-alert__text\s*\{[^}]*background:\s*var\(--sc-field-rest\)/s);
-  assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-(?:size|weight):/s);
+  assert.match(runtime, /document\.documentElement\.dataset\.textFormat \|\| "title-subtitle"/);
+  assert.match(runtime, /text\.dataset\.textBase = title \|\| ""/);
+  assert.match(runtime, /text\.dataset\.textSubtitle = message \|\| ""/);
+  assert.match(runtime, /textFormat: document\.documentElement\.dataset\.textFormat \|\| item\.textFormat/);
+  assert.match(app, /querySelectorAll\("\[data-text-base\]"\)/);
+  assert.match(app, /node\.dataset\.textFormat = format/);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
 });
