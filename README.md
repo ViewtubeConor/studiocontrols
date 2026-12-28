@@ -67,7 +67,8 @@ The library inventory is organized by primary interaction family rather than by 
 7. **Switches and toggles** — binary controls and RectSwitch.
 8. **Word controls and toggles** — word toggles and their source-faithful variants.
 9. **Dropdowns** — dropdowns, selectors, multi-dropdowns and Publisher Bar.
-10. **Tags and badges** — spectrum tags, editable tags and closeable badges.
+10. **Tags** — spectrum tags, editable tags and closeable tags.
+11. **Badges** — square icon badges, split badges and the badge-switch composition.
 11. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
 
 A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
