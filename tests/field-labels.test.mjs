@@ -221,3 +221,12 @@ test("cycling a labeled double-side control restores focus to the same side", ()
   assert.ok(js.includes('section.querySelector(".sc-word-control:focus-within")?.dataset.controlId'));
   assert.ok(js.includes('section.querySelector(\'[data-control-id="\' + focusedControlId + \'"] .sc-word-rail button\')?.focus()'));
 });
+
+
+test("library grouping waits for deferred primitive mounts before collecting Elements specimens", () => {
+  const groups = read("../library-groups.js");
+  assert.ok(groups.includes('const mount = () => {'));
+  assert.ok(groups.includes('document.addEventListener("DOMContentLoaded", mount, { once: true })'));
+  assert.ok(groups.includes('else mount();'));
+  assert.ok(groups.indexOf('document.addEventListener("DOMContentLoaded", mount') < groups.indexOf('const originalSections ='));
+});
