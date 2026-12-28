@@ -99,7 +99,7 @@
     copy.append(text);
 
     if (action?.label) {
-      const actionButton = button(action.label, "sc-face sc-overlay-alert__action");
+      const actionButton = button("", "sc-face sc-overlay-alert__action");
       actionButton.dataset.textFormat = "one-line";
       actionButton.append(make("span", "sc-text-title", esc(action.label)));
       actionButton.addEventListener("click", () => action.onClick?.());
