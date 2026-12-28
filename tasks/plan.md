@@ -1,9 +1,9 @@
 # Implementation Plan: Studio Overlays & Feedback
 
 **Repository:** `ViewtubeConor/studiocontrols`  
-**Target branch:** `main`  
+**Target branch:** `feat/studio-overlays-feedback-2026-12-27`  
 **Upstream source:** `ViewtubeConor/Viewtube`, branch `fix/studio-controls-regression-recovery-2026-10-31`, inspected at commit `96216ebe3b189e0bc8adad49503d4247ac09689f`  
-**Status:** Planned — no implementation changes made.
+**Status:** In progress — Phase 1 contract and initial Phase 2 runtime/specimen are committed on the feature branch.
 
 ## Overview
 
@@ -54,8 +54,8 @@ This is a standalone reconstruction, not a runtime code copy: do not add a React
 
 ### Phase 1 — Source and host contract
 
-- [ ] Task 1: Reconcile five-tier overlay contract with target token and selector architecture.
-- [ ] Task 2: Define overlay markup, CSS namespace, API, and accessibility contracts before implementation.
+- [x] Task 1: Reconcile five-tier overlay contract with target token and selector architecture. (Completed: overlay instances use exactly five supported `data-size` values while preserving the eight global tiers for unrelated families.)
+- [x] Task 2: Define overlay markup, CSS namespace, API, and accessibility contracts before implementation. (Completed: `docs/overlays-feedback-source-contract.md`.)
 
 ### Checkpoint: Contract approved
 
@@ -65,9 +65,9 @@ This is a standalone reconstruction, not a runtime code copy: do not add a React
 
 ### Phase 2 — Core interactive designs
 
-- [ ] Task 3: Implement tooltip and popover specimens and behavior.
-- [ ] Task 4: Implement modal and drawer dialog behavior and shared presentation.
-- [ ] Task 5: Implement alert tones and toast stack/state behavior.
+- [x] Task 3: Implement tooltip and popover specimens and behavior. (Initial implementation committed; automated and browser verification pending.)
+- [x] Task 4: Implement modal and drawer dialog behavior and shared presentation. (Initial implementation committed; automated and browser verification pending.)
+- [x] Task 5: Implement alert tones and toast stack/state behavior. (Initial implementation committed; automated and browser verification pending.)
 
 ### Checkpoint: Interaction complete
 
@@ -77,8 +77,8 @@ This is a standalone reconstruction, not a runtime code copy: do not add a React
 
 ### Phase 3 — Catalog, reference artifact, and verification
 
-- [ ] Task 6: Add the Overlays & Feedback family to the library catalog and navigation.
-- [ ] Task 7: Add the standalone overlay reference HTML and update its indexes.
+- [x] Task 6: Add the Overlays & Feedback family to the library catalog and navigation. (Added as a single family to the Direct Primitives library entry point.)
+- [x] Task 7: Add the standalone overlay reference HTML and update its indexes. (Added self-contained specimen and both reference indexes.)
 - [ ] Task 8: Complete five-tier responsive, accessibility, regression, and visual verification; update documentation.
 
 ### Checkpoint: Ready for review
