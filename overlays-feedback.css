@@ -75,42 +75,27 @@
 .sc-overlay-popover[data-align="end"] .sc-overlay-popover__panel { left:auto; right:0; }
 .sc-overlay-popover__panel[hidden] { display:none; }
 .sc-overlay-family .sc-overlay-panel-copy { font-size:var(--sco-body); font-weight:800; text-transform:none; }
-/* Alerts and toast cards compose the canonical split shell. The split shell owns
-   height, border, rail track, icon size, and secondary rail fill; only the
-   editable centre face applies the shared field-rest treatment. */
-.sc-overlay-alert {
-  width:100%;
-  min-width:0;
-  height:var(--sc-height);
-}
+/* Alerts and toasts keep global split-shell geometry and icon sizing.
+   Tone changes only the left rail and the lighter centre fill. */
+.sc-overlay-alert[data-tone="info"] { --sco-tone:#36e0f6; }
+.sc-overlay-alert[data-tone="success"] { --sco-tone:#3fee56; }
+.sc-overlay-alert[data-tone="warning"] { --sco-tone:#ffda47; }
+.sc-overlay-alert[data-tone="danger"] { --sco-tone:#fa618a; }
+.sc-overlay-alert__rail { background:var(--sco-tone); }
 .sc-overlay-alert__copy {
   display:flex;
   align-items:stretch;
-  justify-content:space-between;
-  gap:0;
-  grid-column:2;
   min-width:0;
   height:100%;
-  min-height:0;
-  padding:0;
-  background:transparent;
-  color:#000;
+  background:color-mix(in srgb, white 80%, var(--sco-tone) 20%);
 }
 .sc-overlay-alert__text {
-  position:relative;
-  display:flex;
   flex:1 1 auto;
-  align-items:center;
-  justify-content:center;
   min-width:0;
   min-height:0;
   height:100%;
-  overflow:hidden;
-  background:var(--sc-field-rest);
+  background:transparent;
   color:#000;
-  box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary);
-  text-align:center;
-  pointer-events:none;
 }
 .sc-overlay-alert__action {
   display:flex;
@@ -118,17 +103,19 @@
   align-items:center;
   justify-content:center;
   min-width:0;
-  min-height:0;
   height:100%;
   padding:0 calc(var(--sc-height)*.181818);
   border:0;
-  border-left:var(--sc-stroke) solid var(--sc-border);
   border-radius:0;
-  background:var(--sc-secondary);
+  background:transparent;
   color:#000;
   text-decoration:underline;
 }
-.sc-overlay-alert__dismiss { grid-column:3; }
+.sc-overlay-alert__dismiss {
+  grid-column:-2 / -1;
+  background:var(--sc-secondary);
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
 
 .sc-overlay-portal { position:fixed; inset:0; z-index:800; display:grid; background:rgb(0 0 0 / 45%); }
 .sc-overlay-portal[data-kind="modal"] { place-items:center; padding:16px; }
