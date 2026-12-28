@@ -122,3 +122,12 @@ test("side label options retain their full treatment names in the settings menu"
   assert.match(js, /COLORED SIDE LABEL · L7 SPINE/);
   assert.match(js, /BLACK SIDE LABEL · L24 EDGE TAPE/);
 });
+
+
+test("side-label picker consumes the native side-label treatment registry", () => {
+  const side = read("../side-labels.js");
+  assert.match(side, /window\.StudioSideLabels\s*=\s*Object\.freeze/);
+  assert.match(js, /window\.StudioSideLabels\?\.treatments/);
+  assert.match(side, /L7 SPINE/);
+  assert.match(side, /L24 EDGE TAPE/);
+});
