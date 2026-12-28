@@ -222,7 +222,7 @@
 
   // The badge is cloned from the already-mounted canonical badge specimen;
   // the source implementation remains owned by StudioCloseableBadges.
-  const badgeSource = window.StudioCloseableBadges?.mountCloseableBadges?.();
+  const badgeSource = window.StudioCloseableBadges?.mountCloseableBadges?.() || host.querySelector('[data-primitive="StudioCloseableBadge"]');
   const badge = badgeSource?.querySelector(".sc-closeable-badge")?.cloneNode(true);
   if (badge) {
     const close = badge.querySelector("button");
