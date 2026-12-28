@@ -41,7 +41,11 @@ const trigger=document.querySelector("#pop-trigger"),panel=document.querySelecto
 const setPopover=open=>{panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));};
 trigger.addEventListener("click",()=>setPopover(panel.hidden));
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".popover"))setPopover(false);});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){setPopover(false);closeDialog();}});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){setPopover(false);closeDialog();return;}
+const dialog=document.querySelector(".scrim .dialog");
+if(e.key==="Tab"&&dialog){const items=[...dialog.querySelectorAll("button:not(:disabled),[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex='-1'])")];if(!items.length){e.preventDefault();dialog.tabIndex=-1;dialog.focus();return;}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
 let opener=null;
 function closeDialog(){const node=document.querySelector(".scrim");if(node){node.remove();document.body.style.overflow="";opener?.focus();}}
 function openDialog(kind){opener=document.activeElement;const scrim=document.createElement("div");scrim.className="scrim"+(kind==="drawer"?" drawer":"");scrim.innerHTML='<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><header class="head"><h2 id="dialog-title">'+(kind==="drawer"?"DETAILS":"DELETE PROJECT?")+'</h2><button aria-label="Close">×</button></header><div class="body">'+(kind==="drawer"?"Right-edge sheet with a scrollable body and accessible close control.":"This action permanently removes the project and its associated draft settings. This cannot be undone.")+'</div><footer class="foot"><button data-close>CANCEL</button><button data-close>'+(kind==="drawer"?"DONE":"DELETE")+'</button></footer></section>';
