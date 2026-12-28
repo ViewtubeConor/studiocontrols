@@ -40,8 +40,8 @@ test("button, dropdown and collapsed module rails use square visible faces", () 
 
 test("all split rail icons, including menu and disclosure chevrons, share one size and stroke", () => {
   const icon = rule(".sc-split-shell > .sc-rail > svg");
-  assert.match(icon, /width:\s*min\(var\(--sc-font-size\),90%\)/);
-  assert.match(icon, /height:\s*min\(var\(--sc-font-size\),90%\)/);
+  assert.match(icon, /width:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
+  assert.match(icon, /height:\s*min\(var\(--sc-icon-size,\s*var\(--sc-font-size\)\),90%\)/);
   assert.match(icon, /stroke-width:\s*var\(--sc-icon-stroke\)/);
   const chevron = rule('.sc-split-shell > .sc-rail[data-chevron-rail="true"] > svg');
   assert.doesNotMatch(chevron, /(?:^|[;\s])(?:width|height)\s*:/);
