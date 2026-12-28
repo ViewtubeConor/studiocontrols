@@ -50,8 +50,8 @@ npm test
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
 - `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
-- `docs/studio-controls-design-system-foundation.md` — normative design-system foundation, taxonomy and source ownership
-- `docs/studio-controls-global-defaults-and-exception-index.md` — normative global defaults, eight-tier metrics and family exceptions
+- `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions
+- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work

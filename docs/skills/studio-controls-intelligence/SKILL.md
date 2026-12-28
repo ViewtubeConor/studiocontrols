@@ -42,7 +42,7 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-Consult the three repository design-system documents above before material design-system or authoring work. For implementation workflow, follow docs/studio-controls-authoring-guide.md. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
 
 ## Composition engineering
 
@@ -77,9 +77,9 @@ For behavior changes, use test-driven development: demonstrate the failing behav
 
 The repository's three design-system documents are the shared normative reference layer:
 
-- `docs/studio-controls-design-system-foundation.md` — system identity, taxonomy, architecture, source ownership and high-level contracts.
-- `docs/studio-controls-global-defaults-and-exception-index.md` — operational register of global defaults, eight tier dimensions, geometry, field behavior and named family exceptions.
+- `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions.
 - `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
+- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; not separate authorities.
 
 Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
 
@@ -127,7 +127,7 @@ Inspect the actual default branch and current tip for each task. Follow the user
 
 ## Reference selection
 
-Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents; references/task-routing-and-playbooks.md provides end-to-end task routes; references/pr-reconciliation.md governs stale/overlapping PR preservation. Use templates/pr-reconciliation-record.md to record decisions. Validate the skill against references/skill-validation-benchmarks.md when improving the system. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. The Foundation, Authoring Guide and Defaults Index are the system-level design references; specialist references own focused methods and evidence. If canonical sources conflict, stop and report the conflict.
+Load only references that materially affect the assignment. references/capability-map.md routes the 80 capabilities to relevant documents; references/task-routing-and-playbooks.md provides end-to-end task routes; references/pr-reconciliation.md governs stale/overlapping PR preservation. Use templates/pr-reconciliation-record.md to record decisions. Validate the skill against references/skill-validation-benchmarks.md when improving the system. A reference may be skipped when irrelevant; it must be consulted when it owns a fact or gate needed for correctness. The Global Source of Truth is the sole system-level normative design reference; the Authoring Guide owns workflow, and specialist references own focused methods and evidence. If canonical sources conflict, stop and report the conflict.
 
 ## Completion standard
 
