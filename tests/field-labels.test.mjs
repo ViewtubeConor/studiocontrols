@@ -131,3 +131,16 @@ test("side-label picker consumes the native side-label treatment registry", () =
   assert.match(side, /L7 SPINE/);
   assert.match(side, /L24 EDGE TAPE/);
 });
+
+
+test("Field Label families remain independent and expose the requested controls", () => {
+  assert.match(js, /family: "single", component: "input"/);
+  assert.match(js, /family: "multiline", component: "textarea"/);
+  assert.match(js, /heading: "Single-row field labels"/);
+  assert.match(js, /heading: "Multi-line and container labels"/);
+  assert.match(js, /section\._state = createState\(component\)/);
+  assert.match(js, /value:"container",label:"CONTAINER"/);
+});
+test("Field Label dropdowns are positioned below their triggers", () => {
+  assert.match(css, /\.sc-fl-picker \.sc-menu\s*\{[^}]*top:\s*calc\(100% \+ var\(--sc-dropdown-menu-gap\)\);\s*bottom:\s*auto/);
+});
