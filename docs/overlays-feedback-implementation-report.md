@@ -46,3 +46,10 @@ The standalone host retains all eight existing global selector choices for legac
 2. Verify palette changes, keyboard focus, modal/drawer Escape and scrim dismissal, focus restoration, and toast timer behavior at desktop and mobile widths.
 3. Record screenshots or a browser test artifact and update this report before marking the PR ready for review.
 4. Keep the PR in draft until the browser verification gate is complete.
+
+## Latest branch reconciliation check — 2026-12-28
+
+- CI was run on feature head `f4db466e0f8c54eb6a71b214c7f06ca77069d549`: both workflows completed with 519/546 passing and the same 27 unrelated failures listed above. The overlay-specific tests all passed (including catalog ownership, navigation, modal/drawer focus containment and pointer scrim dismissal, live toast tier inheritance, and the runtime lifecycle contract).
+- The feature branch is 77 commits ahead and 9 commits behind current `main`; GitHub reports the PR merge state as `dirty`. The PR is therefore not mergeable until the branch is reconciled with the newer main-line inventory changes.
+- The CI workflows were updated on the feature branch to include this feature branch in their push triggers. The two new runs were triggered and completed as recorded above.
+- Do not mark this PR ready or merge it yet. Next engineering step is to reconcile the branch's shared-file changes against current `main` (especially `library-groups.js`, README/task indexes and inventory tests), then rerun CI on the reconciled head. Real-browser visual/keyboard review is still outstanding.
