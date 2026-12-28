@@ -42,7 +42,11 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, read references/composition-architecture.md.
+See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+
+## Composition engineering
+
+The composition-architecture reference is an index, not the full specification. For composition work, load the focused references it routes to. Every scalable composition needs an explicit reference blueprint; child tiers are immutable origins; policies and property ownership are explicit; proportional calculations resolve only to canonical tiers; and validation includes all eight tiers plus actual rendered inspection. Do not infer the composition tier from the largest child or silently migrate legacy offset-based compositions.
 
 ## Core architectural principle
 
