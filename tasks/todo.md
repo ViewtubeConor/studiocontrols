@@ -1,7 +1,7 @@
 # Studio Overlays & Feedback — Task List
 
 **Plan:** [tasks/plan.md](./plan.md)  
-**Target:** `ViewtubeConor/studiocontrols` `feat/studio-overlays-feedback-2026-12-27`  
+**Target:** `ViewtubeConor/studiocontrols` `feat/studio-overlays-feedback-current-main-2026-12-28`  
 **Status:** In progress; runtime, dedicated inventory group, source contract and reference artifact committed. Current-head verification remains open.
 
 ## Phase 1 — Source and host contract
