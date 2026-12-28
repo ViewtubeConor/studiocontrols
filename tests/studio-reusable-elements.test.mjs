@@ -13,7 +13,7 @@ test("reusable element gallery is registered exactly once in the Elements interm
   assert.match(index, /studio-reusable-elements\.css/);
   assert.match(index, /studio-reusable-elements\.js/);
   assert.ok(index.indexOf("studio-reusable-elements.js") < index.indexOf("library-groups.js"));
-  assert.match(source, /data-primitive = "StudioReusableElements"/);
+  assert.match(source, /section\\.dataset\\.primitive = "StudioReusableElements"/);
 });
 
 test("the gallery exposes the requested new elements without recreating existing rail, label or overlay primitives", async () => {
