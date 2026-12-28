@@ -34,6 +34,7 @@ npm test
 - `tokens.css` — one local global token authority, pair variables and five tiers
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states
+- `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
 - `spectrum-tags.js` — ViewTube alphabetical resolver, 12-color spectrum and standalone tag renderer
 - `app.js` — six direct primitive specimens and interactions
@@ -41,6 +42,7 @@ npm test
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
+- `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
 - `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
