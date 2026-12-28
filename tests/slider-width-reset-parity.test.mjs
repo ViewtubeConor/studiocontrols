@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const railElements = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 
 test("slider track fills seventy percent of the center width without reducing its thickness", () => {
@@ -26,8 +27,7 @@ test("reset control reuses ViewTube's exact reset classes and Lucide RefreshCw g
 });
 test("reset rail and button remain transparent without a circular fill", () => {
   const railRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\]\s*>\s*\.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
-  const buttonRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\]\s+\.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(railRule, /background:\s*transparent\s*;/);
-  assert.match(buttonRule, /background:\s*transparent\s*;/);
-  assert.doesNotMatch(buttonRule, /border-radius:\s*50%/);
+  assert.match(railCss, /\.sc-rail-element--reset\s*\{\s*background:transparent;\s*\}/);
+  assert.doesNotMatch(railCss.match(/\.sc-rail-element--reset\s*\{[^}]*\}/)?.[0] || "", /border-radius:\s*50%/);
 });
