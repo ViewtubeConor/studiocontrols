@@ -49,7 +49,7 @@ The standalone host retains all eight existing global selector choices for legac
 
 ## Latest branch reconciliation check — 2026-12-28
 
-- CI was run on feature head `f4db466e0f8c54eb6a71b214c7f06ca77069d549`: both workflows completed with 519/546 passing and the same 27 unrelated failures listed above. The overlay-specific tests all passed (including catalog ownership, navigation, modal/drawer focus containment and pointer scrim dismissal, live toast tier inheritance, and the runtime lifecycle contract).
-- The feature branch is 77 commits ahead and 9 commits behind current `main`; GitHub reports the PR merge state as `dirty`. The PR is therefore not mergeable until the branch is reconciled with the newer main-line inventory changes.
+- CI was run on feature head `cf6ed3704f1a086175772af600ed4ac67365c3f4`: both workflows completed with 519/546 passing and the same 27 unrelated failures listed above. The overlay-specific tests all passed (including catalog ownership, navigation, modal/drawer focus containment and pointer scrim dismissal, live toast tier inheritance, and the runtime lifecycle contract).
+- The feature branch is 79 commits ahead and 9 commits behind current `main`; GitHub reports the PR merge state as `dirty`. The PR is therefore not mergeable until the branch is reconciled with the newer main-line inventory changes.
 - The CI workflows were updated on the feature branch to include this feature branch in their push triggers. The two new runs were triggered and completed as recorded above.
 - Do not mark this PR ready or merge it yet. Next engineering step is to reconcile the branch's shared-file changes against current `main` (especially `library-groups.js`, README/task indexes and inventory tests), then rerun CI on the reconciled head. Real-browser visual/keyboard review is still outstanding.
