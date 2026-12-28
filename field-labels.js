@@ -123,7 +123,7 @@
     if (state.placement === "side") {
       stage = sideLabelHost();
     } else if (state.component === "button") {
-      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.split, control: "button", node: parse(StudioSplitButton("none")), text: "LABEL" });
+      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.split, control: "button", node: parse(StudioSplitButton(state.split)), text: "LABEL" });
     } else if (state.component === "textarea") {
       const node = parse(StudioTextArea("sc-fl-textarea-" + (++serial))).querySelector(".sc-textarea");
       stage = fieldHost({ kind: state.placement, placement: state.variant, split: "none", control: "textarea", node, text: "LABEL" });
