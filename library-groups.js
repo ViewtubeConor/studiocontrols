@@ -33,7 +33,8 @@
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioChevronButtons"]',
         '[data-primitive="StudioRailElements"]',
-        '[data-primitive="StudioTooltips"]'
+        '[data-primitive="StudioTooltips"]',
+        '[data-primitive="StudioChecklistProgressBar"]'
       ]
     },
     {
@@ -116,6 +117,7 @@
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive-family="vault-asset-list-filmstrip"]',
+        '[data-primitive="StudioInteractiveChecklist"]',
         "#component-grid"
       ]
     }
