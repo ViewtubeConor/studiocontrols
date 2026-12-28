@@ -7,7 +7,7 @@
 ## Implemented
 
 - `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus mode (`stroke` / `glow` / `both`) and active pair colors consume the existing `--sc-*` token authority.
-- `overlays-feedback.js`: framework-neutral DOM API for tooltip, popover, modal, drawer, alert and toast stack, plus a toast manager exposed as `useStudioToasts()`.
+- `overlays-feedback.js`: framework-neutral DOM API for tooltip, popover, modal, drawer, alert and toast stack, plus a toast manager exposed as `useStudioToasts()`. Public component options accept the source-compatible `sizeVariant` key.
 - `library-groups.js`: dedicated Overlays & Feedback primary family. The inventory now contains eleven primary groups; fallback classification indexes were updated to preserve the other groups.
 - `app.js`: the global library navigation dropdown includes Overlays & Feedback.
 - `index.html`: overlay CSS/runtime loaded, with the overlay specimen mounted before library-group inventory initialization.
@@ -34,7 +34,7 @@ The standalone host retains all eight existing global selector choices for legac
 - The repository's full `npm test` suite ran on the earlier implementation commit `8934730cbb3a684f2253435c0076b2f741fa945c`: 512 passed, 28 failed.
 - Comparison against the contemporaneous base PR #319 run shows 27 of those failures already existed on the base (including the malformed regex in `tests/segmented-controls.test.mjs` and the missing `--sc-focus` token assertion). The remaining failure was the new overlay test's `dataset.size` assertion pattern; that assertion was corrected in a subsequent commit.
 - The later runtime, inventory, global navigation and test corrections have not yet received a fresh Actions run. The current PR head has no check runs recorded yet. Do not treat the latest tree as fully green until the current PR head is re-tested.
-- Browser visual and keyboard verification at desktop and mobile widths remains open.
+- Current-branch syntax checks passed for the runtime, host app, inventory script, both new/updated test modules, and the self-contained reference script. Static contract checks also confirmed the five-tier allowlist, named APIs, token mapping, focus-mode inheritance, catalog registration, and script load order.\n- Browser visual and keyboard verification at desktop and mobile widths remains open.
 
 ## Next verification gate
 
