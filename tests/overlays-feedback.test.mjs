@@ -17,7 +17,7 @@ test("overlay runtime exposes exactly the five supported Studio tiers", () => {
 
 test("overlay styles resolve geometry and pair colors from canonical sc tokens", () => {
   const css = read("overlays-feedback.css");
-  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-primary", "--sc-secondary", "--sc-focus"]) {
+  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-primary", "--sc-secondary", "--sc-focus", "--sc-focus-outline", "--sc-focus-halo"]) {
     assert.ok(css.includes(token), `missing canonical token ${token}`);
   }
   assert.doesNotMatch(css, /--vt-studio-control-/);
