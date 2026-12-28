@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";\nimport vm from "node:vm";
+import path from "node:path";
+import vm from "node:vm";
 
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
@@ -9,7 +10,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 test("overlay runtime exposes exactly the five supported Studio tiers", () => {
   const runtime = read("overlays-feedback.js");
   assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]/);
-  assert.match(runtime, /dataset\.size/);\n  assert.doesNotThrow(() => new vm.Script(runtime), "overlay runtime must parse as browser JavaScript");
+  assert.match(runtime, /dataset\.size/);
+  assert.doesNotThrow(() => new vm.Script(runtime), "overlay runtime must parse as browser JavaScript");
   for (const component of ["StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "useStudioToasts"]) {
     assert.match(runtime, new RegExp(component));
   }
