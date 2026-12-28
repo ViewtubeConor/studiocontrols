@@ -302,7 +302,7 @@ The square rail contract does not convert every control into a square. Checkboxe
 - Module body copy, title and subtitle are distinct typography roles owned by the module-body typography source. Do not apply the heavy uppercase control-label treatment indiscriminately to body copy.
 - Slider readout/reset/chevron sections use the shared divider-inclusive rail track. The reset action itself occupies the square rail face inside that track.
 
-### 3.10 Responsive and overflow constraints
+### 3.10 Viewport bounds and responsive fallback constraints
 
 - Menus must remain within the viewport; the fallback layer constrains width to viewport width minus 16px and height to viewport height minus 16px, with vertical scrolling when required.
 - Flexible center regions may shrink, but fixed square rails must retain their aspect ratio.
@@ -445,12 +445,12 @@ A family does not need to implement meaningless states. It must document which s
 - Avoid animation that delays essential interaction or causes repeated layout movement.
 - Family-specific animation may exist only where its owner defines it.
 
-### 5.7 Native semantics and keyboard behavior
+### 5.7 Native semantics and keyboard baseline
 
 Use native HTML semantics where possible. Every interactive component must have an accessible name, correct role/state, keyboard operation and visible focus. Do not use a visual-only state as a substitute for the semantic state.
 
 
-### 5.7 Keyboard and value-control behavior
+### 5.8 Number-control keyboard and value behavior
 
 Use native semantics and native keyboard behavior first. Where a family adds custom keyboard controls, its contract must define them explicitly.
 
@@ -464,7 +464,7 @@ The current Number Controls contract includes:
 
 Do not apply these repeat timings to unrelated buttons or controls. Family-level keyboard contracts must include cancellation and lost-focus/pointer-capture cases.
 
-### 5.8 Shared dropdown layer behavior
+### 5.9 Shared dropdown layer behavior
 
 The canonical menu-layer owner is `StudioDropdownLayer` in `dropdown-layer.js`.
 
