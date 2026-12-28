@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const app = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const sliderGeometry = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
+const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const railElements = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
@@ -48,8 +50,8 @@ test("slider shell follows Library X2 full-height split-cell geometry", () => {
   assert.ok(css.includes("border-radius:var(--sc-radius)"));
   assert.ok(css.includes("background:var(--sc-secondary)"));
   assert.ok(css.includes("overflow:hidden"));
-  assert.ok(css.includes('.sc-slider-control[data-layout="left"]'));
-  assert.ok(css.includes('.sc-slider-control[data-layout="right"]'));
+  assert.ok(sliderGeometry.includes('.sc-slider-control[data-layout="left"]'));
+  assert.ok(sliderGeometry.includes('.sc-slider-control[data-layout="right"]'));
   assert.ok(css.includes('.sc-slider-control[data-layout="left-reset"]'));
   assert.ok(css.includes('.sc-slider-control[data-layout="right"] > .sc-slider-readout'));
   assert.ok(css.includes('border-right:var(--sc-stroke) solid var(--sc-border)'));
@@ -109,9 +111,8 @@ test("reset uses the ViewTube reset icon and remains visually transparent", () =
   assert.ok(railElements.includes('"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"'));
   assert.ok(railElements.includes('"M8 16H3v5"'));
   const railRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] > \.sc-slider-reset-rail\s*\{([^}]*)\}/)?.[1] ?? "";
-  const buttonRule = css.match(/\.sc-slider-control\[data-layout="left-reset"\] \.vt-studio-side-counter__reset\s*\{([^}]*)\}/)?.[1] ?? "";
   assert.match(railRule, /background:transparent/);
-  assert.match(buttonRule, /background:transparent/);
+  assert.match(railCss, /\.sc-rail-element--reset\s*\{\s*background:transparent;\s*\}/);
 });
 
 test("slider remains keyboard-accessible, disabled-safe and reduced-motion aware", () => {
