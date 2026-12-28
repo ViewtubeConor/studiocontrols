@@ -40,8 +40,8 @@ test("Publisher Bar is primarily a Dropdowns specimen and is not duplicated in C
 test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
   const groups = await read("../library-groups.js");
   assert.match(groups, /if \(\/segmented\/\.test\(identity\)\) return 0/);
-  assert.match(groups, /if \(\/number|slider\/\.test\(identity\)\) return 4/);
-  assert.match(groups, /if \(\/dropdown|catalog|publish\/\.test\(identity\)\) return 6/);
+  assert.match(groups, /if \(\/number|slider\/\.test\(identity\)\) return 5/);
+  assert.match(groups, /if \(\/dropdown|catalog|publish\/\.test\(identity\)\) return 8/);
 });
 
 test("composition cross-references link to the primary specimen instead of duplicating its DOM", async () => {
@@ -51,4 +51,11 @@ test("composition cross-references link to the primary specimen instead of dupli
   assert.match(groups, /subgroup\.id = specimenId/);
   assert.match(groups, /primaryGroup\.open = true/);
   assert.match(groups, /target\.open = true/);
+});
+
+test("Overlays & Feedback owns the six overlay designs as one primary specimen", async () => {
+  const groups = await read("../library-groups.js");
+  const feedback = groups.match(/id: "overlays-feedback",[\s\S]*?specimens: \[([\s\S]*?)\]\s*}/)?.[1] || "";
+  assert.match(feedback, /StudioOverlays/);
+  assert.match(groups, /if \(\/word\/\.test\(identity\)\) return 7/);
 });
