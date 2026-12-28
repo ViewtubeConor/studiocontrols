@@ -266,9 +266,9 @@
     alertHost.style.display = "grid";
     alertHost.style.gap = "8px";
     alertHost.append(
-      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
-      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", size:size() }),
-      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", size:size() })
+      createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", textFormat:"two-line", action:{ label:"DETAILS", onClick:()=>{} }, size:size() }),
+      createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", textFormat:"title-subtitle", size:size() }),
+      createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", textFormat:"one-line", size:size() })
     );
     const modalTrigger = button("OPEN MODAL", "sc-overlay-trigger");
     modalTrigger.addEventListener("click", () => createDialog({
