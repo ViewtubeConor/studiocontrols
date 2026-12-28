@@ -46,3 +46,10 @@ test("overlay family is indexed as a single primary feedback family", () => {
   const domain = read("reference-html/overlays-feedback/README.md");
   assert.match(domain, /studio-overlays-feedback\.html/);
 });
+
+test("overlays are assigned once to the dedicated Overlays & Feedback library group", () => {
+  const groups = read("library-groups.js");
+  const family = groups.match(/id: "overlays-feedback",[\\s\\S]*?specimens: \\[([\\s\\S]*?)\\]\\s*}/)?.[1] || "";
+  assert.match(family, /StudioOverlays/);
+  assert.match(read("index.html"), /overlays-feedback\\.js[\\s\\S]*library-groups\\.js/);
+});
