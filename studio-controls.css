@@ -659,8 +659,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-face[data-text-format="two-line"],
 .sc-option-label[data-text-format="two-line"] {
   flex-direction:column;
-  justify-content:center;
-  gap:1px;
+  justify-content:space-evenly;
+  gap:0;
+  padding-top:0;
+  padding-bottom:0;
   white-space:normal;
   line-height:1;
 }
@@ -696,11 +698,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-face[data-text-format="two-line"] .sc-text-title,
 .sc-option-label[data-text-format="two-line"] .sc-text-title {
-  font-size:calc(var(--sc-font-size)*.72);
+  font-size:calc(var(--sc-font-size)*var(--sc-two-line-font-scale));
 }
 .sc-face[data-text-format="two-line"] .sc-text-subtitle,
 .sc-option-label[data-text-format="two-line"] .sc-text-subtitle {
-  font-size:calc(var(--sc-font-size)*.48);
+  font-size:calc(var(--sc-font-size)*var(--sc-two-line-font-scale));
   font-weight:var(--sc-weight);
   letter-spacing:var(--sc-tracking);
   text-transform:var(--sc-case);
@@ -715,7 +717,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-face[data-text-format="title-subtitle"] .sc-text-subtitle,
 .sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle {
   font-size:calc(var(--sc-font-size)*.34);
-  font-weight:600;
+  font-weight:var(--sc-title-subtitle-weight);
   text-transform:none;
   letter-spacing:0;
   -webkit-text-stroke:0;
@@ -887,21 +889,21 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 
 /* Two-line button text uses one shared typographic treatment for both lines.
-   Equal line boxes and a centered stack keep the pair balanced between the
-   horizontal borders, with the midpoint of the gap on the control centerline. */
+   Space-evenly distributes the three vertical gaps equally: top border to the
+   first line, between the lines, and the second line to the bottom border. */
 .sc-face[data-text-format="two-line"],
 .sc-option-label[data-text-format="two-line"] {
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
+  justify-content:space-evenly;
   width:100%;
   height:100%;
   min-width:0;
   max-height:100%;
-  gap:2px;
-  padding-top:2px;
-  padding-bottom:2px;
+  gap:0;
+  padding-top:0;
+  padding-bottom:0;
   overflow:hidden;
   box-sizing:border-box;
 }
@@ -910,7 +912,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-face[data-text-format="two-line"] .sc-text-subtitle,
 .sc-option-label[data-text-format="two-line"] .sc-text-subtitle {
   flex:0 1 auto;
-  font-size:calc(var(--sc-font-size)*.42);
+  font-size:calc(var(--sc-font-size)*var(--sc-two-line-font-scale));
   font-weight:var(--sc-weight);
   line-height:1;
   letter-spacing:var(--sc-tracking);
@@ -929,7 +931,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-option-label[data-text-format="title-subtitle"] .sc-text-subtitle {
   flex:0 1 auto;
   line-height:1;
-  transform:none;
+  font-weight:var(--sc-title-subtitle-weight);
+  text-transform:none;
+  transform:translateY(var(--sc-title-subtitle-shift));
 }
 
 

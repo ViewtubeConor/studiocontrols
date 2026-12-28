@@ -410,7 +410,7 @@ const designs = [
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
-const textSubtitles = { "STUDIO UI": "STUDIO UI" };
+const textSubtitles = { "STUDIO UI": "Studio UI" };
 function applyTextFormat(format) {
   document.documentElement.dataset.textFormat = format;
   document.querySelectorAll("[data-text-base]").forEach((node) => {
