@@ -191,7 +191,7 @@
   function mountToastStack(host, manager, { inline = false, size = "standard" } = {}) {
     host.classList.add("sc-overlay-toasts");
     host.dataset.inline = String(Boolean(inline));
-    host.dataset.scOverlaySize = tierOf(size);
+    host.dataset.scOverlaySize = tierOf(size);\n    host.dataset.size = tierOf(size);
     return manager.subscribe((items) => {
       host.replaceChildren();
       items.forEach((item) => {
