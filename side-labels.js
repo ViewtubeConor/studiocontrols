@@ -87,7 +87,6 @@
     }
   };
   const mount = () => {
-    mountLabels();
     appendFamilyVariants("StudioTextArea", "text-area", ".sc-textarea-variants");
     appendFamilyVariants("StudioTextBox", "text-box", ".sc-family-container");
     appendFamilyVariants("StudioContainer", "container", ".sc-family-container");
