@@ -8,7 +8,8 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 
 ## Folder map
 
-- `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.\n- `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
+- `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
+- `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
