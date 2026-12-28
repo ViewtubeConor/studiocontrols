@@ -64,3 +64,34 @@ test("the section loads after app.js", () => {
   assert.ok(html.includes("./field-labels.css"));
   assert.ok(html.indexOf("./app.js") < html.indexOf("./field-labels.js"));
 });
+
+
+test("field label specimens are selected through a compact settings menu, not stacked variant groups", () => {
+  assert.match(js, /data-fl-picker="component"/);
+  assert.match(js, /data-fl-picker="placement"/);
+  assert.match(js, /data-fl-picker="variant"/);
+  assert.match(js, /data-fl-preview/);
+  assert.doesNotMatch(js, /section\.append\(group\(/);
+  assert.doesNotMatch(js, /FLOATING · TEXT INPUT · NONE · SPLIT LEFT/);
+});
+
+test("field label settings preserve input, button, textarea and side-label treatments", () => {
+  for (const choice of ["input", "button", "textarea", "text-box"]) assert.ok(js.includes(`value: "${choice}"`) || js.includes(`"${choice}"`), choice);
+  for (const placement of ["fixed", "floating", "side"]) assert.ok(js.includes(`"${placement}"`), placement);
+  assert.ok(js.includes("StudioTextBox("));
+  assert.ok(js.includes("StudioSplitButton("));
+  assert.ok(js.includes("StudioTextArea("));
+});
+
+test("component and placement changes constrain the available variant options", () => {
+  assert.match(js, /PLACEMENT_OPTIONS/);
+  assert.match(js, /VARIANT_OPTIONS/);
+  assert.match(js, /availablePlacements/);
+  assert.match(js, /availableVariants/);
+  assert.match(js, /renderPreview/);
+});
+
+test("the Field Label section no longer appends a second stacked side-label specimen grid", () => {
+  const side = read("../side-labels.js");
+  assert.doesNotMatch(side, /mountLabels\(\);/);
+});
