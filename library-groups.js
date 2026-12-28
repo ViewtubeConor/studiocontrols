@@ -123,7 +123,7 @@
     {
       id: "badges",
       title: "Badges",
-      icon: "badge-check",
+      icon: "info",
       specimens: [
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="studio-split-badges"]',
