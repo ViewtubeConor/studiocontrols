@@ -1,49 +1,74 @@
-# Studio Controls global size-tier and composition contract
+# Studio Controls — Global Size-Tier and Composition Contract
 
-## Canonical picker
+**Canonical selector:** `#size-tier` in `index.html`  
+**Canonical tier ladder:** eight selectable global tiers  
+**Detailed composition specification:** [Composition Design and Scaling System](./COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md)  
+**Global sizing reference:** [Global Size-Tier Scaling Contract](./SIZE-TIER-SCALING.md)
 
-The global picker exposes exactly five tiers. Macro and Titanic are structural baselines for the Toolbox shell only; they are not selectable control tiers.
+## Canonical selectable tiers
 
-| Tier | Height | Stroke | Radius | Font | Text stroke |
-|---|---:|---:|---:|---:|---:|
-| Supreme | 60px | 3px | 6px | 52px | 1px |
-| Standard | 44px | 3px | 6px | 38px | 1px |
-| Compact | 28px | 2px | 4px | 24px | 0.5px |
-| Mini | 20px | 1.5px | 3px | 17.5px | 0.4px |
-| Micro | 12px | 1px | 2px | 10px | 0.4px |
+All eight tiers are selectable global settings:
 
-The tier token contract also includes icon stroke, focus thickness, chevron sizing, icon size, rail size and split-rail track width. A tier change must update all of these together; component styles must not substitute independent fixed geometry for the shared tokens.
+| Tier | Reference height |
+|---|---:|
+| Titanic | 92px |
+| Macro | 76px |
+| Supreme | 60px |
+| Standard | 44px |
+| Medium | 36px |
+| Compact | 28px |
+| Mini | 20px |
+| Micro | 12px |
 
-## Composition inheritance
+Each tier requires a complete geometry and typography contract. Height alone does not make a tier complete. Consumers must use the canonical shared metrics and tokens for strokes, radius, typography, icons, focus, chevrons, split rails, and family-specific dimensions.
 
-Every resizable composition declares `data-size-tier-scope`. The picker assigns the selected tier to the composition and then propagates that tier to descendants unless a descendant has an explicit `data-fixed-size` override.
+Titanic and Macro may also serve as structural baselines in Toolbox/SubToolbox layouts. That structural role does not make them non-selectable or remove them from the global tier ladder.
 
-- `largest` composition policy chooses the largest tier used by its direct controls.
-- `dominant` chooses the most frequently used tier; ties resolve toward the larger tier.
-- `data-size-tier-offset` moves nested scopes down the canonical ladder by actual tiers and clamps at Micro.
-- `--sc-composition-scale` is reserved for composition-specific spacing, gaps and shadows. It must not replace the canonical height, stroke, radius, typography, icon, focus or rail tokens.
-- The active responsive base is recomputed when the viewport crosses the 767px mobile breakpoint.
+## Composition reference and scaling
+
+Every composition that opts into proportional scaling declares an explicit, immutable reference tier and a reference blueprint. Never infer the reference tier from the largest child, most common child tier, header, current selector value, or rendered dimensions.
+
+The composition blueprint records original child tiers, child scaling policies, property ownership, and documented fixed-size exceptions. The two primary child policies are:
+
+- **Follow-base:** the child follows the active composition tier.
+- **Preserve-ratio:** the child retains its original proportional relationship to the composition reference tier, then resolves to the nearest canonical family tier.
+
+Fixed-size exceptions are explicit and property-scoped. Scaling is opt-in; compositions not migrated to the contract retain their existing behavior.
+
+The resolver must calculate from immutable original assignments, use canonical component-family metrics, and return canonical tiers only. It must be deterministic, reversible, and independent of DOM/computed-style measurements. Composition-owned layout properties remain distinct from child-owned component geometry.
+
+See [Composition Design and Scaling System](./COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md) for the full blueprint, ownership, resolver, migration, testing, and governance requirements.
+
+## Legacy composition behavior
+
+Existing compositions may still use established inheritance, tier offsets, responsive baselines, or fixed overrides. Those mechanisms remain valid for their existing consumers unless explicitly migrated.
+
+A discrete `data-size-tier-offset` is a legacy relative-ladder assignment; it is not interchangeable with preserve-ratio scaling. Do not silently reinterpret existing offsets or migrate compositions as a side effect of introducing the proportional resolver.
+
+The composition ratio token (for example, `--sc-composition-scale`) applies only to dimensions explicitly declared proportional. It must not replace canonical component height, stroke, radius, typography, icon, focus, or rail tokens. Invariant dimensions remain invariant unless their owning contract explicitly opts into scaling.
 
 ## Toolbox hierarchy
 
-The Toolbox and SubToolbox use the documented structural baselines: desktop Level 0 Titanic and Level 1 Macro; mobile Level 0 Macro and Level 1 Supreme. Level 2 and Level 3 are progressively smaller. The global picker remains the source of the active selectable tier. Each child level is one actual canonical tier below its parent, clamped at Micro.
+Toolbox and SubToolbox may use documented structural baselines for desktop and mobile hierarchy. These are composition/layout assignments, separate from the global selectable ladder. Child-level offsets must use actual canonical tiers and clamp at the endpoints.
 
-See [ViewTube Toolbox and SubToolbox Reference Modules](./VIEWTUBE-TOOLBOX-MODULE-REFERENCE.md) for the donor geometry, hierarchy and interaction contract.
+See [ViewTube Toolbox and SubToolbox Reference Modules](./VIEWTUBE-TOOLBOX-MODULE-REFERENCE.md) for donor geometry, hierarchy, and interaction requirements.
 
 ## Vault and Publisher
 
-The Vault asset list and filmstrip are a tier-aware composition. Row height, preview dimensions, title/input typography, icon geometry, filmstrip controls, and spacing resolve from the active composition tokens. The square and 16:9 preview modes preserve their aspect ratios while scaling from the selected tier.
+The Vault asset list and filmstrip are tier-aware compositions. Row height, preview dimensions, title/input typography, icon geometry, filmstrip controls, and spacing must resolve through canonical composition and component tokens. Square and 16:9 preview modes preserve their aspect ratios.
 
-The Publisher is also a tier-aware composition. Its three quick-date shortcuts remain one compact row; the hour and minute groups remain side by side with two-column option grids; their labels remain centered; and the footer does not repeat the date already shown in the trigger. Its open panel uses the shared dropdown top-layer/anchoring runtime.
+The Publisher is also tier-aware. Its three quick-date shortcuts remain one compact row; hour and minute groups remain side by side with two-column option grids; labels remain centered; and the footer does not repeat the date already shown in the trigger. Its open panel uses the shared dropdown top-layer and anchoring runtime.
 
 ## Fixed library hierarchy
 
-The seven existing outer intermodules remain Supreme and their nested component groups remain Standard. This integration does not redesign or replace those shells. New specimens must be assigned to the appropriate existing group or the existing unassigned-section classifier without causing the grouping pass to abort.
+Existing outer intermodules and nested component groups retain their documented structural assignments unless deliberately redesigned. Structural shell sizes are not a reason to remove tiers from the global selector.
 
 ## Verification requirements
 
-- Verify all five picker values and every canonical geometry token.
-- Verify nested scopes, fixed overrides, responsive Toolbox offsets and viewport-breakpoint recalculation.
-- Verify Vault list/filmstrip and Publisher geometry at every tier.
-- Verify dropdown top-layer behavior and menu anchoring at every tier.
-- Run the complete Node test suite and inspect the rendered desktop and mobile library before merging.
+- Verify all eight selectable picker values and complete canonical token maps.
+- Verify nested scopes, fixed overrides, responsive Toolbox baselines, and viewport recalculation.
+- Verify opted-in composition reference blueprints, child policies, property ownership, and fixed exceptions.
+- Verify resolver math, canonical family-tier resolution, determinism, reversibility, and isolation.
+- Verify Vault list/filmstrip and Publisher geometry at every applicable tier.
+- Verify dropdown top-layer behavior and menu anchoring.
+- Run the repository's complete Node test suite and inspect rendered desktop and mobile output at all eight tiers before merging.
