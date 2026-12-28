@@ -46,7 +46,7 @@
   display:inline-flex; align-items:center; justify-content:center; min-height:var(--sco-h);
   padding:0 calc(var(--sco-h)*.2); border:var(--sco-stroke) solid #000;
   border-radius:var(--sco-radius); background:var(--sco-a); color:#000;
-  font-size:var(--sco-small); font-weight:1000; line-height:1; text-transform:uppercase;
+  font-size:var(--sco-small); font-weight:var(--sc-weight); line-height:1; text-transform:uppercase;
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
 }
 .sc-overlay-family .sc-overlay-trigger--secondary { background:var(--sco-b); }
@@ -111,7 +111,7 @@
   display:grid; grid-template-columns:minmax(0,1fr) var(--sco-h); align-items:stretch;
   height:var(--sco-h); min-height:var(--sco-h); max-height:var(--sco-h);
   border-bottom:var(--sco-stroke) solid #000; background:var(--sco-a);
-  font-size:var(--sco-font); font-weight:1000; line-height:1; text-transform:uppercase;
+  font-size:var(--sco-font); font-weight:var(--sc-weight); line-height:1; text-transform:uppercase;
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
 }
 .sc-overlay-dialog[data-tone] .sc-overlay-dialog__head { background:var(--sco-tone); }
