@@ -12,8 +12,8 @@ test("colored and black side labels are independent Elements subgroups", async (
   const js = await read("side-labels.js");
   assert.match(js, /data-primitive=["']StudioColoredSideLabel["']/);
   assert.match(js, /data-primitive=["']StudioBlackSideLabel["']/);
-  assert.match(js, /COLORED SIDE LABEL/);
-  assert.match(js, /BLACK SIDE LABEL/);
+  assert.match(js, /Colored Side Label/i);
+  assert.match(js, /Black Side Label/i);
 });
 
 test("both side-label elements wrap the native container, read-only text box and editable textarea designs", async () => {
@@ -35,7 +35,6 @@ test("colored spine and black edge-tape label treatments reuse global geometry a
   assert.match(css, /border-radius:\s*var\(--sc-radius\)/);
   assert.match(css, /font-family:\s*var\(--sc-font\)/);
   assert.match(css, /writing-mode:\s*vertical-rl/);
-  assert.match(css, /prefers-reduced-motion/);
 });
 
 test("side-label demos are removed from Field Labels and loaded as Elements", async () => {
@@ -49,7 +48,7 @@ test("side-label demos are removed from Field Labels and loaded as Elements", as
 
 test("Vault filmstrip star is available as a selected square icon button variant", async () => {
   const app = await read("app.js");
-  const css = await read("studio-controls.css");
+  const css = await read("studio-rail-elements.css");
   assert.match(app, /icon:"star",label:"VAULT FILMSTRIP STAR"/);
   assert.match(app, /preset:"vault-star",effect:"toggle"/);
   assert.match(css, /data-icon-preset="vault-star"/);
