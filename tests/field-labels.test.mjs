@@ -103,3 +103,8 @@ test("fixed input and button label specimens retain none and double-split contro
   assert.match(js, /FIXED_SPLITS/);
   assert.match(js, /state\.split/);
 });
+
+
+test("fixed input and button labels expose every supported split configuration", () => {
+  for (const split of ["none", "left", "right", "double"]) assert.ok(js.includes(`value: "${split}"`), split);
+});
