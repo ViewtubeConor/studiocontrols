@@ -44,22 +44,6 @@
     { kind:"colored", content:"NOTES", caption:"COLORED SIDE LABEL · L7 SPINE" },
     { kind:"black", content:"SCRIPT", caption:"BLACK SIDE LABEL · L24 EDGE TAPE" }
   ];
-  const mountLabels = () => {
-    const section = document.querySelector('[data-primitive="StudioFieldLabel"]');
-    if (!section || section.querySelector("[data-side-labels]")) return;
-    const group = document.createElement("div");
-    group.dataset.sideLabels = "true";
-    const heading = document.createElement("div");
-    heading.className = "sc-family-versions";
-    heading.textContent = "COLORED SIDE LABEL · L7 SPINE · BLACK SIDE LABEL · L24 EDGE TAPE";
-    const grid = document.createElement("div");
-    grid.className = "sc-family-container";
-    TREATMENTS.forEach(({ kind, content, caption }) => {
-      grid.append(specimen(kind, "text-box", content, caption));
-    });
-    group.append(heading, grid);
-    section.append(group);
-  };
   const appendFamilyVariants = (primitive, fieldKind, hostSelector) => {
     const section = document.querySelector('[data-primitive="' + primitive + '"]');
     if (!section || section.querySelector("[data-side-label-variant]")) return;
