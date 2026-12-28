@@ -38,6 +38,14 @@
       ]
     },
     {
+      id: "overlays-feedback",
+      title: "Overlays & Feedback",
+      icon: "layers",
+      specimens: [
+        '[data-primitive="StudioOverlays"]'
+      ]
+    },
+    {
       id: "modules",
       title: "Modules",
       icon: "layers",
@@ -148,7 +156,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the nine primary groups. A
+  // Classify newly added direct sections into the eleven primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
@@ -159,12 +167,13 @@
     if (/button|segmented/.test(identity)) return 0;
     if (/text-input|textarea|text-area|text-box/.test(identity)) return 1;
     if (/field-label|helper-text|tooltip|indicator|element/.test(identity)) return 2;
-    if (/number|slider/.test(identity)) return 4;
-    if (/dropdown|catalog|publish/.test(identity)) return 6;
-    if (/tag|badge/.test(identity)) return 7;
-    if (/upload|composition|vault/.test(identity)) return 8;
-    if (/binary|word|toggle|rect-switch|control/.test(identity)) return 5;
-    return 3;
+    if (/word/.test(identity)) return 7;
+    if (/number|slider/.test(identity)) return 5;
+    if (/dropdown|catalog|publish/.test(identity)) return 8;
+    if (/tag|badge/.test(identity)) return 9;
+    if (/upload|composition|vault/.test(identity)) return 10;
+    if (/binary|toggle|rect-switch|control/.test(identity)) return 6;
+    return 4;
   }
 
   const unassigned = originalSections.filter((section) => !claimed.has(section));
