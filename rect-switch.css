@@ -62,6 +62,22 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
   gap: calc(var(--sc-height)*.181818);
 }
+.sc-rect-switch-examples--pair,
+.sc-rect-switch-examples--row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--sc-height)*.181818);
+}
+.sc-rect-switch-subhead {
+  margin: calc(var(--sc-height)*.27) 0 calc(var(--sc-height)*.09);
+  font: var(--sc-weight) calc(var(--sc-font-size) * 0.7) / 1 var(--sc-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #000;
+}
+.sc-rect-switch-pill-block + .sc-rect-switch-pill-block {
+  margin-top: calc(var(--sc-height)*.36);
+}
 
 /* Reverse split-right: label first, switch rail on the right with its divider facing inward. */
 :root .sc-split-shell.sc-rect-switch[data-layout="split-right"],
@@ -133,8 +149,7 @@
   background: var(--sc-secondary);
 }
 
-/* Fixed and floating specimens reuse StudioFieldLabel's canonical host and tag.
-   The underlying switch remains the same three-column center layout in both cases. */
+/* Fixed and floating specimens reuse StudioFieldLabel's canonical host and tag. */
 .sc-fl--rect-switch-center {
   --sc-fl-rail-start: 0px;
   --sc-fl-rail-end: 0px;
@@ -156,16 +171,14 @@
    PILL-SIDE VARIANT
    One connected component. Single vertical divider.
    Full corner radius / pill shape only on the outer side of the switch.
-   Handle is a perfect circle (only for these layouts).
+   Circular handle only on these layouts.
    ------------------------------------------------------------------ */
 
-/* Perfect circle handle — only on pill-side variants */
 .sc-rect-switch--pill-side .sc-rect-switch__knob,
 .sc-rect-switch--pill-side-right .sc-rect-switch__knob {
   border-radius: 50%;
 }
 
-/* Pill-side left (switch on left, rounded left end) */
 :root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side {
   border-radius: calc(var(--sc-height) / 2) var(--sc-radius) var(--sc-radius) calc(var(--sc-height) / 2);
   overflow: hidden;
@@ -174,7 +187,6 @@
   border-radius: calc(var(--sc-height) / 2) 0 0 calc(var(--sc-height) / 2);
 }
 
-/* Pill-side right (switch on right, rounded right end) */
 :root .sc-split-shell.sc-rect-switch.sc-rect-switch--pill-side-right {
   border-radius: var(--sc-radius) calc(var(--sc-height) / 2) calc(var(--sc-height) / 2) var(--sc-radius);
   overflow: hidden;
