@@ -95,3 +95,10 @@ test("the Field Label section no longer appends a second stacked side-label spec
   const side = read("../side-labels.js");
   assert.doesNotMatch(side, /mountLabels\(\);/);
 });
+
+
+test("fixed input and button label specimens retain none and double-split control geometry", () => {
+  assert.match(js, /data-fl-picker="split"/);
+  assert.match(js, /FIXED_SPLITS/);
+  assert.match(js, /state\.split/);
+});
