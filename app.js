@@ -482,10 +482,13 @@ function applyTier(tier) {
       return;
     }
     const base = responsiveCompositionBase(scope);
+    const ratioManaged = scope.dataset.sizeTierPolicy === "preserve-ratios";
     const offsetValue = Number.parseInt(scope.dataset.sizeTierOffset || "0", 10);
     const offset = Number.isFinite(offsetValue) ? offsetValue : 0;
     const scopedIndex = Math.max(0, Math.min(SIZE_TIERS.length - 1, selectedIndex + offset));
-    const scopedTier = SIZE_TIERS[scopedIndex];
+    const scopedTier = ratioManaged
+      ? (window.StudioChecklistSizing?.resolveCompositionTier(selected) || selected)
+      : SIZE_TIERS[scopedIndex];
     scope.dataset.activeSizeTierBase = base;
     scope.dataset.size = scopedTier;
     scope.style.setProperty("--sc-composition-scale", (SIZE_METRICS[scopedTier].height / SIZE_METRICS[base].height).toFixed(6));
@@ -493,6 +496,16 @@ function applyTier(tier) {
   document.querySelectorAll("[data-size]").forEach((node) => {
     if (node.hasAttribute("data-size-tier-scope")) return;
     const owner = node.closest("[data-size-tier-scope]");
+    if (owner?.dataset.sizeTierPolicy === "preserve-ratios" && node.dataset.sizeTierScaling) {
+      const originTier = node.dataset.sizeTierOrigin || node.dataset.fixedSize || node.dataset.size || "standard";
+      const scaling = node.dataset.sizeTierScaling;
+      if (scaling === "follow-base") {
+        node.dataset.size = owner.dataset.size || selected;
+      } else if (scaling === "preserve-ratio") {
+        node.dataset.size = window.StudioChecklistSizing?.resolveChildTier(originTier, owner.dataset.size || selected) || originTier;
+      }
+      return;
+    }
     const inheritedTier = owner?.dataset.size || selected;
     node.dataset.size = node.dataset.fixedSize || (node.dataset.sizeTierOffset !== undefined ? resolveElementTier(inheritedTier, node.dataset.sizeTierOffset) : inheritedTier);
   });
