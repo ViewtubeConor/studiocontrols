@@ -69,6 +69,10 @@
 .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon {
   animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
 }
+@keyframes sc-slider-reset-spin {
+  from { transform:rotate(0deg); }
+  to { transform:rotate(360deg); }
+}
 @media(prefers-reduced-motion:reduce) {
   .sc-rail-element--disclosure .sc-chevron,
   .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon { animation:none; transition:none; }
@@ -91,6 +95,7 @@
 .sc-rail-element-demo > .sc-rail-element--reset {
   flex:0 0 var(--sc-rail-size);
 }
+.sc-rail-element--reset { background:transparent; }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 
 .sc-dropdown[data-open="true"] .sc-rail-element--disclosure .sc-chevron,
