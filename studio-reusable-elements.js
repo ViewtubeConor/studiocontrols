@@ -201,7 +201,12 @@
   moduleContent.className = "sc-module-body-content";
   const moduleTitle = document.createElement("strong");
   moduleTitle.className = "sc-module-body-title";
-  moduleTitle.textContent = "MODULE TITLE";
+  const moduleIcon = parseMarkup(window.StudioIcon?.markup?.("chart"));
+  if (moduleIcon) {
+    moduleIcon.classList.add("sc-reusable-element__module-icon");
+    moduleTitle.append(moduleIcon);
+  }
+  moduleTitle.append(document.createTextNode("MODULE TITLE"));
   const moduleSubtitle = document.createElement("p");
   moduleSubtitle.className = "sc-module-body-subtitle";
   moduleSubtitle.textContent = "Supporting module description and content.";
