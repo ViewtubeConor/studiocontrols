@@ -146,7 +146,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the nine primary groups. A
+  // Classify newly added direct sections into the ten primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
