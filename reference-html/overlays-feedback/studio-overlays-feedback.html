@@ -93,9 +93,9 @@
 
   const alertStage = document.querySelector("#alert-stage");
   alertStage.append(
-    api.createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", textFormat:"two-line", action:{label:"DETAILS",onClick:()=>{}}, sizeVariant:tier() }),
-    api.createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", textFormat:"title-subtitle", sizeVariant:tier() }),
-    api.createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", textFormat:"one-line", sizeVariant:tier() })
+    api.createAlert({ tone:"warning", title:"API QUOTA 90% USED", message:"Uploads pause at 100%.", action:{label:"DETAILS",onClick:()=>{}}, sizeVariant:tier() }),
+    api.createAlert({ tone:"danger", title:"CHANNEL AUTH EXPIRED", message:"Reconnect to keep syncing.", onDismiss:()=>{}, sizeVariant:tier() }),
+    api.createAlert({ tone:"info", title:"SCHEDULED", message:"Publishes at 6 PM.", sizeVariant:tier() })
   );
 
   const modalTrigger = button("OPEN MODAL");
