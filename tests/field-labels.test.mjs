@@ -228,5 +228,6 @@ test("library grouping waits for deferred primitive mounts before collecting Ele
   assert.ok(groups.includes('const mount = () => {'));
   assert.ok(groups.includes('document.addEventListener("DOMContentLoaded", mount, { once: true })'));
   assert.ok(groups.includes('else mount();'));
-  assert.ok(groups.indexOf('document.addEventListener("DOMContentLoaded", mount') < groups.indexOf('const originalSections ='));
+  assert.ok(groups.indexOf('const mount = () => {') < groups.indexOf('const originalSections ='));
+  assert.ok(groups.indexOf('document.addEventListener("DOMContentLoaded", mount') > groups.indexOf('const originalSections ='));
 });
