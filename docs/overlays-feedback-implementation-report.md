@@ -2,17 +2,17 @@
 
 **Branch:** `feat/studio-overlays-feedback-current-main-2026-12-28`
 **Base:** current `main` at `fb68e98011755fb8ebe049e3b840fd6693681075`
-**Pull request:** pending creation after current-main reconciliation and CI
+**Pull request:** [#322](https://github.com/ViewtubeConor/studiocontrols/pull/322) — draft
 **Status:** Ported onto latest main with the Interactive Checklist composition preserved.
 
 ## Implemented
 
-- `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus mode (`stroke` / `glow` / `both`) and active pair colors consume the existing `--sc-*` token authority.
+- `overlays-feedback.css`: scoped Studio overlay styling. Geometry, typography, focus mode (`stroke` / `glow` / `both`) and active pair colors consume the existing `--sc-*` token authority. Alerts/toasts now use the canonical split shell and split rails, field-rest face fill and inset primary stroke; alert-specific tone fills and local text typography have been removed.
 - `overlays-feedback.js`: framework-neutral DOM API for tooltip, popover, modal, drawer, alert and toast stack, plus a toast manager exposed as `useStudioToasts()`. Public component options accept the source-compatible `sizeVariant` key.
 - `library-groups.js`: dedicated Overlays & Feedback primary family. The existing checklist progress element remains in Elements and the interactive checklist composition remains in Compositions. The inventory now contains eleven primary groups.
 - `app.js`: global library navigation includes Overlays & Feedback.
 - `index.html`: overlay CSS/runtime loaded while preserving the current-main Interactive Checklist stylesheet and runtime.
-- `tests/overlays-feedback.test.mjs`: five-tier, token, public API, runtime syntax, reference, entry-point and inventory contract assertions.
+- `tests/overlays-feedback.test.mjs`: five-tier, token, public API, runtime syntax, reference, entry-point and inventory contract assertions, plus alert/toast shared-rail and global text-format checks.
 - `tests/broader-inventory-groups.test.mjs`: updated fallback-index assertions and overlay-group ownership assertion.
 - `reference-html/overlays-feedback/studio-overlays-feedback.html`: self-contained interactive reference with tooltip, popover, alerts, destructive modal, right drawer, toast stack and five-tier switch.
 - `docs/overlays-feedback-source-contract.md`: source provenance, API and behavior mapping.
@@ -53,8 +53,6 @@ Current-main branch CI completed at `6064a74e9c0378c8ba9fe33a7696425b67b186b2`:\
 
 ## Next verification gate
 
-1. Confirm current-main branch CI results; compare any failures against the current `main` baseline.
-2. Open the standalone reference and test all six designs at all five tiers.
-3. Verify palette changes, keyboard focus, modal/drawer Escape and scrim dismissal, focus restoration, and toast timer behavior at desktop and mobile widths.
-4. Create a new PR from this branch to `main` after CI confirms the port has not regressed the checklist composition.
-5. Keep the PR in draft until browser verification is complete.
+1. Open the standalone reference and test all six designs at all five tiers, especially alert/toast rails and text formats.
+2. Verify palette changes, keyboard focus, modal/drawer Escape and scrim dismissal, focus restoration, and toast timer behavior at desktop and mobile widths.
+3. Keep PR #322 in draft until browser verification is complete.
