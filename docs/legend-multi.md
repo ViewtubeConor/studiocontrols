@@ -7,7 +7,7 @@ Foundation for the Legend multi-select dropdown and every dataset dropdown built
 
 One implementation of the Legend multi-select dropdown owns the trigger, the menu, the selection state, the count badge, the keyboard model and the ARIA contract. Consumers supply data and, when they need extra rows, extend the menu through the `menuTop` and `menuBottom` slots instead of rebuilding the dropdown.
 
-The standalone library still shows a single standard-sized Legend specimen inside the Dropdown family, mounted from this module with no visual change.
+The standalone library shows a single standard-sized Legend specimen as the Legend multi subgroup in Dropdowns, mounted from this module with no visual change.
 
 ## JavaScript API
 

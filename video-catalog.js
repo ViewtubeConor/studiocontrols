@@ -290,7 +290,7 @@
       const hasOverflow = maxScroll > 1;
       const thumbWidth = hasOverflow ? (reel.clientWidth / reel.scrollWidth) * 100 : 100;
       const travel = Math.max(0, 100 - thumbWidth);
-      reelBar.dataset.overflow = String(hasOverflow);
+      if (reelBar.parentElement) reelBar.parentElement.dataset.overflow = String(hasOverflow);
       reelBar.style.width = thumbWidth + "%";
       reelBar.style.left = (hasOverflow ? (reel.scrollLeft / maxScroll) * travel : 0) + "%";
     }

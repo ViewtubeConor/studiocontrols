@@ -108,7 +108,7 @@ test("composed dropdown and button factories remain mounted through their real o
 
   assert.match(app, /StudioLegendMulti\.create/);
   assert.match(playlist, /data-playlist-dropdown-stage/);
-  assert.match(playlist, /\[data-primitive="StudioDropdown"\] \.sc-family-container/);
+  assert.match(playlist, /data-primitive-family="playlist-multi-dropdown"/);
   assert.match(wordToggle, /sc-word-toggle-library/);
   assert.match(button, /data-vt-studio-button="true"/);
   assert.match(html, /studio-button\.js/);

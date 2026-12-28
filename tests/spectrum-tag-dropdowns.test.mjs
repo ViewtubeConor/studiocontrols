@@ -102,10 +102,11 @@ test("trigger shows up to three full tags in spectrum order, trying fewer before
   assert.ok(js.indexOf("full -= 1") < js.indexOf("squares(labels)"));
 });
 
-test("the three spectrum dropdowns are mounted directly inside the StudioDropdown family column", () => {
-  assert.match(js, /document\.querySelector\('\[data-primitive="StudioDropdown"\] \.sc-family-container'\)/);
+test("the three spectrum dropdowns mount as their own Dropdowns subgroup specimen", () => {
+  assert.match(js, /dataset\.primitiveFamily = "spectrum-tag-dropdowns"/);
   assert.match(js, /className = "sc-stage sc-tagdd-stage"/);
   assert.match(js, /collapsed:\s*true/);
+  assert.doesNotMatch(js, /document\.querySelector\('\[data-primitive="StudioDropdown"\] \.sc-family-container'\)/);
   assert.doesNotMatch(js, /sc-tagdd-specimen-label/);
   assert.doesNotMatch(js, /sc-tagdd-family/);
 });

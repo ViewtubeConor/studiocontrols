@@ -102,11 +102,20 @@
       icon: "list-filter",
       specimens: [
         '[data-primitive="StudioDropdown"]',
-        '[data-primitive-family="legend-multi-dropdown"]',
-        '[data-primitive-family="playlist-multi-dropdown"]',
+        '[data-primitive-family="spectrum-tag-dropdowns"]',
         '[data-primitive-family="publish-bar"]',
+        '[data-primitive-family="playlist-multi-dropdown"]',
+        '[data-primitive-family="legend-multi-dropdown"]',
         '.sc-section:has(.sc-video-catalog)'
-      ]
+      ],
+      specimenTitles: {
+        StudioDropdown: "Split dropdown",
+        "spectrum-tag-dropdowns": "Spectrum tags",
+        "publish-bar": "Publisher bar",
+        "playlist-multi-dropdown": "Playlist menu",
+        "legend-multi-dropdown": "Legend multi",
+        "video-catalog": "Video catalog"
+      }
     },
     {
       id: "tags",
@@ -251,7 +260,10 @@
       node.dataset.libraryIndex = String(specimenIndex + 1);
 
       const specimenHeading = node.querySelector(".sc-section-head");
-      const specimenTitle = specimenHeading?.querySelector("h2")?.textContent
+      const specimenTitle = group.specimenTitles?.[node.dataset.primitive]
+        || group.specimenTitles?.[node.dataset.primitiveFamily]
+        || (node.querySelector(".sc-video-catalog") ? group.specimenTitles?.["video-catalog"] : "")
+        || specimenHeading?.querySelector("h2")?.textContent
         .replace(/^\s*\d{2}\s*\/\s*/, "")
         .trim() || node.dataset.primitive || node.dataset.primitiveFamily || "Specimen";
       const specimenDescription = specimenHeading?.querySelector("p")?.textContent.trim() || "";

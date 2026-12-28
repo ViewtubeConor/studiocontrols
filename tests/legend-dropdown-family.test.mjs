@@ -4,15 +4,16 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Legend Multi-Select is one standard-sized specimen inside the 03 Dropdown family", async () => {
+test("Legend Multi-Select is one standard-sized Dropdowns subgroup specimen", async () => {
   const app = await read("../app.js");
   const runtime = await read("../legend-multi.js");
+  const groups = await read("../library-groups.js");
   assert.match(runtime, /globalThis\.StudioLegendMulti = Object\.freeze\(\{ create: createLegendMulti \}\)/);
   assert.match(app, /StudioLegendMulti\.create\(\{\n\s+id: "legend-standard"/);
-  assert.match(app, /legendStage\.append\(StudioLegendMulti\.create/);
-  assert.match(app, /dropdownExamples\.append\(legendStage\)/);
-  assert.doesNotMatch(app, /StudioLegendMultiDropdown|renderLegendDropdownFamily|sc-legend-family|sc-legend-specimen|sc-legend-intro/);
-  assert.doesNotMatch(app, /data-fixed-size=/);
+  assert.match(app, /dataset\.primitiveFamily = "legend-multi-dropdown"/);
+  assert.match(groups, /\[data-primitive-family="legend-multi-dropdown"\]/);
+  assert.doesNotMatch(app, /dropdownExamples\.append\(legendStage\)/);
+  assert.doesNotMatch(app, /StudioLegendMultiDropdown|renderLegendDropdownFamily|sc-legend-family|sc-legend-intro/);
 });
 
 test("Legend dropdown and option checks derive sizing from the active global tier", async () => {

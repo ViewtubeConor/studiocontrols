@@ -14,7 +14,7 @@ The library is grouped by the user's primary interaction model. Implementation f
 | 04 | Modules | Containers, panels, toolbox/sub-toolbox modules, top-split/collapsing modules and AI modules |
 | 05 | Number controls | Number counters, sliders, slider-input combinations, numeric readouts and reset/step rails |
 | 06 | Switches and toggles | Binary controls, word toggles and RectSwitch |
-| 07 | Dropdowns | Dropdowns, selectors, legend/playlist multi-dropdowns and Publisher Bar |
+| 07 | Dropdowns | Split dropdown, Spectrum tags, Publisher bar, Playlist menu, Legend multi, and Video catalog |
 | 08 | Tags and badges | Spectrum tags, tag editors and closeable badges |
 | 09 | Compositions | Multi-primitive layouts and composed workflows |
 
