@@ -103,7 +103,7 @@ test("alerts and toast cards inherit canonical split-rail geometry and icon sizi
   assert.match(css, /\.sc-overlay-alert__copy[^}]*box-shadow:\s*inset 0 0 0 var\(--sc-stroke\) var\(--sc-primary\)/s);
   assert.doesNotMatch(css, /color-mix\(in srgb, white 80%, var\(--sco-tone\)/);
   assert.doesNotMatch(css, /\.sc-overlay-alert__(?:title|message|action)[^}]*font-size:/s);
-  assert.match(css, /\.sc-overlay-alert__text\.sc-face/);
+  assert.match(runtime, /sc-face sc-overlay-alert__text/);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-size:/s);
   assert.doesNotMatch(css, /\.sc-overlay-alert__text[^}]*font-weight:/s);
   const globalText = read("studio-controls.css");
