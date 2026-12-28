@@ -58,7 +58,10 @@
   - [ ] Update `reference-html/README.md` and relevant domain index.
   - **Verify:** open directly from disk; no dev server or external runtime.
 
-- [ ] **Task 8 — Five-tier, accessibility, and regression verification**\n  - [x] Add source-contract, runtime-syntax, reference-index, and inventory tests.\n  - [ ] Re-run Actions on the latest PR head and reconcile against the base branch's existing failures.\n  - [ ] Verify keyboard focus, dismissal, responsive layouts, five tiers and palette behavior in a browser.
+- [ ] **Task 8 — Five-tier, accessibility, and regression verification**
+  - [x] Add source-contract, runtime-syntax, reference-index, and inventory tests.
+  - [ ] Re-run Actions on the latest PR head and reconcile against the base branch's existing failures.
+  - [ ] Verify keyboard focus, dismissal, responsive layouts, five tiers and palette behavior in a browser.
   - [ ] Run `npm test` and browser checks at desktop and 390px.
   - [ ] Compare all six designs across five tiers and active A/B pairs.
   - [ ] Record source revision, screenshots, computed styles, and intentional behavior fixes.
