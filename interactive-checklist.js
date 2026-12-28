@@ -37,7 +37,7 @@
   host.append(element);
 
   // Composition: Standard reference module, Supreme X-checkbox rows,
-  // Standard task input, Compact subtitle input, 20px spectrum tags and live progress.
+  // Standard task input, Medium subtitle input, 20px spectrum tags and live progress.
   const composition = document.createElement("section");
   composition.className = "sc-section sc-tier-scope sc-interactive-checklist-composition";
   composition.dataset.primitive = "StudioInteractiveChecklist";
@@ -59,7 +59,7 @@
           '<div class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-input-split="right" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">',
             '<input class="sc-input" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task">',
           '</div>',
-          '<input class="sc-input sc-checklist-subtitle-input" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
+          '<input class="sc-input sc-checklist-subtitle-input" data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
         '</div>',
         '<div class="sc-checklist-live-progress"></div>',
       '</div>',
