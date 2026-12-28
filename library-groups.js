@@ -169,8 +169,9 @@
     if (/dropdown|catalog|publish/.test(identity)) return 8;
     if (/tag|badge/.test(identity)) return 9;
     if (/upload|composition|vault/.test(identity)) return 10;
-    if (/binary|word|toggle|rect-switch|control/.test(identity)) return 5;
-    return 3;
+    if (/word/.test(identity)) return 7;
+    if (/binary|toggle|rect-switch|control/.test(identity)) return 6;
+    return 4;
   }
 
   const unassigned = originalSections.filter((section) => !claimed.has(section));
