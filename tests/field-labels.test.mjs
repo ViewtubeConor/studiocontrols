@@ -68,11 +68,10 @@ test("the section loads after app.js", () => {
 
 
 test("field label specimens are selected through a compact settings menu, not stacked variant groups", () => {
-  assert.match(js, /pickerMarkup\("component"/);
-  assert.match(js, /pickerMarkup\("placement"/);
-  assert.match(js, /pickerMarkup\("variant"/);
+  assert.ok(js.includes("StudioWordToggles.labeledDoubleSideToggle"));
+  assert.match(js, /data-fl-toggle-mount/);
   assert.match(js, /data-fl-preview/);
-  assert.doesNotMatch(js, /section\.append\(group\(/);
+  assert.ok(!js.includes("section.append(group("));
   assert.doesNotMatch(js, /FLOATING · TEXT INPUT · NONE · SPLIT LEFT/);
 });
 
@@ -85,10 +84,11 @@ test("field label settings preserve input, button, textarea and side-label treat
 });
 
 test("component and placement changes constrain the available variant options", () => {
-  assert.match(js, /PLACEMENT_OPTIONS/);
-  assert.match(js, /VARIANT_OPTIONS/);
-  assert.match(js, /PLACEMENT_OPTIONS/);
-  assert.match(js, /optionsForVariant/);
+  assert.match(js, /DESIGN_OPTIONS/);
+  assert.match(js, /POSITION_WORDS/);
+  assert.match(js, /designValue/);
+  assert.match(js, /positionValue/);
+  assert.match(js, /applyWordChoice/);
   assert.match(js, /renderPreview/);
 });
 
@@ -99,14 +99,14 @@ test("the Field Label section no longer appends a second stacked side-label spec
 
 
 test("fixed input and button label specimens retain none and double-split control geometry", () => {
-  assert.match(js, /pickerMarkup\("split"/);
-  assert.match(js, /FIXED_SPLITS/);
-  assert.match(js, /state\.split/);
+  assert.ok(js.includes('rightOptions: ["NONE", "LEFT", "RIGHT", "DOUBLE"]'));
+  assert.ok(js.includes("StudioSplitButton(state.split)"));
+  assert.ok(js.includes('inputField("sc-fl-input-" + (++serial), "simple", state.split)'));
 });
 
 
 test("fixed input and button labels expose every supported split configuration", () => {
-  for (const split of ["none", "left", "right", "double"]) assert.ok(js.includes(`value: "${split}"`), split);
+  assert.ok(js.includes('rightOptions: ["NONE", "LEFT", "RIGHT", "DOUBLE"]'));
 });
 
 
@@ -114,8 +114,8 @@ test("Field Label settings reuse Component Grid dropdown structure and responsiv
   assert.match(js, /class="sc-grid-picker sc-fl-picker"/);
   assert.match(js, /class="sc-dropdown sc-scope"/);
   assert.match(js, /class="sc-menu"/);
-  assert.match(css, /\.sc-fl-settings\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(css, /@media\s*\(max-width:\s*700px\)\s*\{\s*\.sc-fl-settings\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css, /\.sc-fl-settings\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.ok(css.includes("grid-template-columns: minmax(0, 1fr)"));
 });
 
 test("side label options retain their full treatment names in the settings menu", () => {
@@ -143,4 +143,91 @@ test("Field Label families remain independent and expose the requested controls"
 });
 test("Field Label dropdowns are positioned below their triggers", () => {
   assert.match(css, /\.sc-fl-picker \.sc-menu\s*\{[^}]*top:\s*calc\(100% \+ var\(--sc-dropdown-menu-gap\)\);\s*bottom:\s*auto/);
+});
+
+
+test("Field Labels mount as one Elements specimen containing both ordered family sections", () => {
+  const groups = read("../library-groups.js");
+  assert.ok(groups.includes('id: "elements"'));
+  assert.ok(groups.includes('[data-primitive="StudioFieldLabel"]'));
+  assert.ok(js.includes('root.dataset.primitive = "StudioFieldLabel"'));
+  assert.ok(js.includes("root.append(section)"));
+  assert.ok(js.includes("host.append(root)"));
+  assert.ok(js.includes('picker.closest(".sc-fl-section")'));
+});
+
+
+test("single-row component and split settings use one labeled double-side toggle", () => {
+  assert.ok(js.includes("StudioWordToggles.labeledDoubleSideToggle"));
+  assert.ok(js.includes('leftOptions: ["TEXT INPUT", "BUTTON"]'));
+  assert.ok(js.includes('rightOptions: ["NONE", "LEFT", "RIGHT", "DOUBLE"]'));
+  assert.match(js, /id: "sc-fl-single-control"/);
+  assert.ok(js.includes('doubleSideMarkup("sc-fl-single-control")'));
+  assert.ok(!js.includes('pickerMarkup("split"'));
+});
+
+test("multiline controls can select floating, fixed-floating, fixed and side-label designs", () => {
+  for (const design of ["floating", "fixed-floating", "fixed", "side"]) assert.ok(js.includes('"' + design + '"'), design);
+  assert.ok(js.includes('id: "sc-fl-label-design"'));
+  assert.ok(js.includes("StudioWordToggles.labeledDoubleSideToggle"));
+  for (const placement of ["top-start", "top-center", "top-end", "bottom-start", "bottom-center", "bottom-end"]) assert.ok(js.includes(placement), placement);
+});
+
+test("side-label designs are available to text areas, text boxes and containers but excluded from single-row fields", () => {
+  assert.ok(js.includes('family === "multiline" ? DESIGN_OPTIONS.map'));
+  assert.ok(js.includes('StudioTextArea("sc-fl-side-textarea-'));
+  assert.ok(js.includes("StudioTextBox()"));
+  assert.ok(js.includes("StudioContainer()"));
+  assert.ok(js.includes("DESIGN_OPTIONS.slice(0,3)"));
+  assert.ok(js.includes('state.design === "side"'));
+});
+
+test("field label settings are arranged as two labeled double-side rows", () => {
+  assert.ok(css.includes(".sc-fl-control-row"));
+  assert.ok(css.includes(".sc-labeled-double-side-toggle"));
+  assert.match(css, /grid-template-columns:[^;]+/);
+});
+
+
+test("floating labels support all six positions when resting and when raised", () => {
+  for (const position of ["top-start", "top-center", "top-end", "bottom-start", "bottom-center", "bottom-end"]) {
+    assert.ok(css.includes('[data-placement="' + position + '"]'), position);
+  }
+  assert.match(css, /data-placement\^="top"/);
+  assert.match(css, /data-placement\^="bottom"/);
+  assert.match(css, /data-placement\^="bottom"\] \{ top: auto; bottom: 0; translate: 0 50%/);
+  assert.match(css, /data-placement\$="start"/);
+  assert.match(css, /data-placement\$="center"/);
+  assert.match(css, /data-placement\$="end"/);
+});
+
+test("side label preview builds the matching field type, including an accessible textarea label", () => {
+  assert.ok(js.includes('if (state.component === "container") field = parse(StudioContainer())'));
+  assert.ok(js.includes('else if (state.component === "text-box") field = parse(StudioTextBox())'));
+  assert.ok(js.includes('parse(StudioTextArea("sc-fl-side-textarea-" + (++serial)))'));
+  assert.ok(js.includes('tag.htmlFor = field.id'));
+});
+
+
+test("input label preview avoids nesting a label inside the split-input label shell", () => {
+  assert.ok(js.includes('if (node.matches("label"))'));
+  assert.ok(js.includes('document.createElement("div")'));
+  assert.ok(js.includes("controlNode"));
+  assert.ok(js.includes("wrapper.append(tag, controlNode)"));
+});
+
+
+test("cycling a labeled double-side control restores focus to the same side", () => {
+  assert.ok(js.includes('section.querySelector(".sc-word-control:focus-within")?.dataset.controlId'));
+  assert.ok(js.includes('section.querySelector(\'[data-control-id="\' + focusedControlId + \'"] .sc-word-rail button\')?.focus()'));
+});
+
+
+test("library grouping waits for deferred primitive mounts before collecting Elements specimens", () => {
+  const groups = read("../library-groups.js");
+  assert.ok(groups.includes('const mount = () => {'));
+  assert.ok(groups.includes('document.addEventListener("DOMContentLoaded", mount, { once: true })'));
+  assert.ok(groups.includes('else mount();'));
+  assert.ok(groups.indexOf('const mount = () => {') < groups.indexOf('const originalSections ='));
+  assert.ok(groups.indexOf('document.addEventListener("DOMContentLoaded", mount') > groups.indexOf('const originalSections ='));
 });

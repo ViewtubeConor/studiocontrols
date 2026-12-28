@@ -150,6 +150,7 @@
     }
   ];
 
+  const mount = () => {
   const host = document.querySelector("#direct-primitives");
   if (!host || host.dataset.groupsMounted === "true") return;
 
@@ -347,4 +348,8 @@
   if (compositionGroup) host.parentNode.insertBefore(compositionGroup, host.nextSibling);
   host.dataset.groupsMounted = "true";
   host.setAttribute("aria-label", "Confirmed primitive library, organized into " + resolved.length + " groups");
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
 })();

@@ -77,8 +77,6 @@
   --sc-fl-rest-top: calc(var(--sc-fl-height) / 2 + var(--sc-stroke) * 2);
 }
 .sc-fl[data-label-kind="floating"] > .sc-fl-tag {
-  top: var(--sc-fl-rest-top);
-  left: calc(var(--sc-fl-rail-start) + var(--sc-stroke) + var(--sc-fl-pad));
   translate: 0 -50%;
   padding: 0;
   border-color: transparent;
@@ -87,6 +85,7 @@
   font-size: var(--sc-fl-rest-font);
   transition:
     top var(--sc-focus-fade) var(--sc-fl-ease),
+    bottom var(--sc-focus-fade) var(--sc-fl-ease),
     left var(--sc-focus-fade) var(--sc-fl-ease),
     padding var(--sc-focus-fade) var(--sc-fl-ease),
     font-size var(--sc-focus-fade) var(--sc-fl-ease),
@@ -96,8 +95,6 @@
 }
 .sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag,
 .sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag {
-  top: 0;
-  left: var(--sc-fl-start);
   padding: 0 var(--sc-fl-pad);
   border-color: var(--sc-border);
   background-color: var(--sc-secondary);
@@ -129,10 +126,11 @@
 }
 
 
-/* Field Label settings: compact pickers mirror the Component Grid's settings layout. */
+/* Field Label settings: one full-width row per labeled double-side control. */
 .sc-fl-settings {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 12px;
   width: 100%;
   min-width: 0;
@@ -149,10 +147,36 @@
 .sc-fl-preview-stage { width: 100%; }
 .sc-fl-preview .sc-fl { width: 100%; }
 .sc-fl-preview .sc-side-label-stage { width: 100%; }
-@media (max-width: 700px) {
-  .sc-fl-settings { grid-template-columns: minmax(0, 1fr); }
-}
-
 
 .sc-fl-section + .sc-fl-section { margin-top: 28px; padding-top: 24px; border-top: var(--sc-stroke) solid var(--sc-border); }
 .sc-fl-container-preview { display: flex; align-items: center; min-height: calc(var(--sc-height) * 2.5); padding: var(--sc-inset, 12px); border: var(--sc-stroke) solid var(--sc-border); border-radius: var(--sc-radius); background: var(--sc-primary); color: var(--sc-secondary); font: var(--sc-weight) var(--sc-font-size) / 1 var(--sc-font); text-transform: uppercase; }
+
+
+/* Field Label choices are native labeled double-side toggles, not separate dropdown grids. */
+.sc-fl-settings > .sc-labeled-double-side-toggle,
+.sc-fl-settings > .sc-fl-control-row,
+.sc-fl-settings > .sc-fl-picker { width: 100%; min-width: 0; }
+.sc-fl-settings > .sc-labeled-double-side-toggle .sc-double-side { flex: 1 1 0; min-width: 0; }
+.sc-fl-settings > .sc-labeled-double-side-toggle .sc-word-face { font-size: min(var(--sc-font-size), 12px); }
+.sc-fl-settings > .sc-labeled-double-side-toggle .sc-labeled-double-side-toggle__label { max-width: 25%; }
+.sc-fl-settings > .sc-fl-picker { max-width: 100%; }
+
+
+/* Floating-label resting and raised positions follow the same six-position map as fixed labels. */
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag { right: auto; bottom: auto; }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="top-start"] { top: var(--sc-fl-rest-top); left: var(--sc-fl-start); }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="top-center"] { top: var(--sc-fl-rest-top); left: var(--sc-fl-rail-start); right: var(--sc-fl-rail-end); margin-inline: auto; }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="top-end"] { top: var(--sc-fl-rest-top); left: auto; right: var(--sc-fl-end); }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="bottom-start"] { top: auto; bottom: var(--sc-fl-rest-top); left: var(--sc-fl-start); }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="bottom-center"] { top: auto; bottom: var(--sc-fl-rest-top); left: var(--sc-fl-rail-start); right: var(--sc-fl-rail-end); margin-inline: auto; }
+.sc-fl[data-label-kind="floating"] > .sc-fl-tag[data-placement="bottom-end"] { top: auto; bottom: var(--sc-fl-rest-top); left: auto; right: var(--sc-fl-end); }
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement^="top"],
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement^="top"] { top: 0; bottom: auto; }
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement^="bottom"],
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement^="bottom"] { top: auto; bottom: 0; translate: 0 50%; }
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement$="start"],
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement$="start"] { left: var(--sc-fl-start); right: auto; }
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement$="center"],
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement$="center"] { left: var(--sc-fl-rail-start); right: var(--sc-fl-rail-end); margin-inline: auto; }
+.sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement$="end"],
+.sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement$="end"] { left: auto; right: var(--sc-fl-end); }

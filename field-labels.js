@@ -11,42 +11,53 @@
     ["top-start", "TOP · START"], ["top-center", "TOP · CENTER"], ["top-end", "TOP · END"],
     ["bottom-start", "BOTTOM · START"], ["bottom-center", "BOTTOM · CENTER"], ["bottom-end", "BOTTOM · END"],
   ];
-  const COMPONENT_OPTIONS = [
-    { value: "input", label: "TEXT INPUT" },
-    { value: "button", label: "BUTTON" },
-    { value: "textarea", label: "TEXT AREA" },
-    { value: "text-box", label: "TEXT BOX" },
-  ];
-  const PLACEMENT_OPTIONS = {
-    input: [{ value: "fixed", label: "FIXED" }, { value: "floating", label: "FLOATING" }],
-    button: [{ value: "fixed", label: "FIXED" }],
-    textarea: [{ value: "fixed", label: "FIXED" }, { value: "floating", label: "FLOATING" }],
-    "text-box": [{ value: "side", label: "SIDE LABEL" }],
-    container: [{ value: "side", label: "SIDE LABEL" }],
-  };
-  const VARIANT_OPTIONS = {
-    fixed: FIXED_PLACEMENTS.map(([value, label]) => ({ value, label })),
-    floating: [
-      { value: "none", label: "NO SPLIT" }, { value: "left", label: "SPLIT LEFT" },
-      { value: "right", label: "SPLIT RIGHT" }, { value: "double", label: "DOUBLE SPLIT" },
-    ],
-    side: [{ value: "colored", label: "COLORED SIDE LABEL · L7 SPINE" }, { value: "black", label: "BLACK SIDE LABEL · L24 EDGE TAPE" }],
-  };
-  const FIXED_SPLITS = [
-    { value: "none", label: "NO SPLIT" },
-    { value: "left", label: "SPLIT LEFT" },
-    { value: "right", label: "SPLIT RIGHT" },
-    { value: "double", label: "DOUBLE SPLIT" },
+  const SIDE_LABEL_OPTIONS = [
+    { value: "colored", label: "COLORED SIDE LABEL · L7 SPINE" },
+    { value: "black", label: "BLACK SIDE LABEL · L24 EDGE TAPE" },
   ];
   let serial = 0;
   let state;
   const FAMILY_COMPONENTS = { single: [{value:"input",label:"TEXT INPUT"},{value:"button",label:"BUTTON"}], multiline: [{value:"textarea",label:"TEXT AREA"},{value:"text-box",label:"TEXT BOX"},{value:"container",label:"CONTAINER"}] };
 
   const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
-  const createState = (component) => ({ component, placement: ["text-box","container"].includes(component) ? "side" : "fixed", variant: ["text-box","container"].includes(component) ? "colored" : "top-start", split: "none", style: "current" });
+  const createState = (component) => ({ component, design: "fixed", position: "top-start", split: "none", sideVariant: "colored" });
   const selected = (options, value) => options.find((option) => option.value === value) || options[0];
-  const splitFor = () => state.placement === "floating" ? state.variant : "none";
-  const labelText = () => state.placement === "side" ? (state.variant === "black" ? "SCRIPT" : "NOTES") : "LABEL";
+  const DESIGN_OPTIONS = [
+    { value: "FLOATING LABEL", label: "FLOATING LABEL" },
+    { value: "FIXED FLOATING LABEL", label: "FIXED FLOATING LABEL" },
+    { value: "FIXED LABEL", label: "FIXED LABEL" },
+    { value: "SIDE LABEL", label: "SIDE LABEL" },
+  ];
+  const POSITION_WORDS = [
+    ["top-start", "TOP LEFT"], ["top-center", "TOP CENTER"], ["top-end", "TOP RIGHT"],
+    ["bottom-start", "BOTTOM LEFT"], ["bottom-center", "BOTTOM CENTER"], ["bottom-end", "BOTTOM RIGHT"],
+  ];
+  const positionOptions = POSITION_WORDS.map(([value, label]) => label);
+  const designValue = (word) => ({
+    "FLOATING LABEL": "floating",
+    "FIXED FLOATING LABEL": "fixed-floating",
+    "FIXED LABEL": "fixed",
+    "SIDE LABEL": "side",
+  })[word] || "fixed";
+  const positionValue = (word) => POSITION_WORDS.find(([, label]) => label === word)?.[0] || "top-start";
+  const componentValue = (word) => ({
+    "TEXT INPUT": "input", BUTTON: "button", "TEXT AREA": "textarea", "TEXT BOX": "text-box", CONTAINER: "container"
+  })[word] || "input";
+  const splitValue = (word) => ({ NONE: "none", LEFT: "left", RIGHT: "right", DOUBLE: "double" })[word] || "none";
+  const doubleSideConfig = ({ id, centerLabel, centerSecondaryLabel, leftLabel, leftOptions, leftValue, rightLabel, rightOptions, rightValue }) => ({
+    id, centerLabel, centerSecondaryLabel,
+    left: { label: leftLabel, options: leftOptions, value: leftValue },
+    right: { label: rightLabel, options: rightOptions, value: rightValue }
+  });
+  const doubleSideMarkup = (id) => '<div class="sc-fl-control-row" data-fl-toggle-mount="' + id + '"></div>';
+  const mountDoubleSideToggle = (section, id, config) => {
+    const host = section.querySelector('[data-fl-toggle-mount="' + id + '"]');
+    if (!host || !window.StudioWordToggles?.labeledDoubleSideToggle) return;
+    const node = window.StudioWordToggles.labeledDoubleSideToggle(config);
+    node.classList.add("sc-fl-control-row");
+    node.dataset.flControlRow = id;
+    host.replaceWith(node);
+  };
 
   const fieldHost = ({ kind, placement, split, control, node, text }) => {
     const wrapper = document.createElement("div");
@@ -55,10 +66,16 @@
     wrapper.dataset.labelControl = control;
     wrapper.dataset.split = split;
     const editable = node.matches("label") ? node.querySelector(".sc-input") : node.matches(".sc-textarea") ? node : null;
+    let controlNode = node;
+    if (node.matches("label")) {
+      controlNode = document.createElement("div");
+      [...node.attributes].forEach((attribute) => controlNode.setAttribute(attribute.name, attribute.value));
+      controlNode.append(...node.childNodes);
+    }
     const tag = document.createElement(editable ? "label" : "span");
     tag.className = "sc-fl-tag";
     tag.textContent = text;
-    if (kind === "fixed") tag.dataset.placement = placement;
+    tag.dataset.placement = placement;
     if (editable) {
       editable.id = `sc-fl-${++serial}`;
       editable.removeAttribute("aria-label");
@@ -67,7 +84,7 @@
     } else {
       tag.setAttribute("aria-hidden", "true");
     }
-    wrapper.append(tag, node);
+    wrapper.append(tag, controlNode);
     const stage = document.createElement("div");
     stage.className = "sc-stage sc-fl-preview-stage";
     stage.append(wrapper);
@@ -77,33 +94,31 @@
   const sideLabelHost = () => {
     const wrapper = document.createElement("div");
     wrapper.className = "sc-side-label-surface";
-    wrapper.dataset.sideLabel = state.variant;
-    const field = state.component === "container" ? document.createElement("div") : parse(StudioTextBox());
-    if (state.component === "container") { field.classList.add("sc-fl-container-preview"); field.textContent = "CONTENT CONTAINER"; }
+    wrapper.dataset.sideLabel = state.sideVariant;
+    let field;
+    if (state.component === "container") field = parse(StudioContainer());
+    else if (state.component === "text-box") field = parse(StudioTextBox());
+    else {
+      field = parse(StudioTextArea("sc-fl-side-textarea-" + (++serial))).querySelector(".sc-textarea");
+    }
     field.classList.add("sc-side-label-field");
-    const tag = document.createElement("span");
+    const tag = document.createElement(field.matches("textarea") ? "label" : "span");
     tag.className = "sc-side-label-tag";
-    tag.setAttribute("aria-hidden", "true");
+    if (field.matches("textarea")) {
+      field.id = "sc-fl-side-textarea-label-" + serial;
+      field.removeAttribute("aria-label");
+      tag.htmlFor = field.id;
+    } else {
+      tag.setAttribute("aria-hidden", "true");
+    }
     const word = document.createElement("span");
-    word.textContent = labelText();
+    word.textContent = state.sideVariant === "black" ? "SCRIPT" : "NOTES";
     tag.append(word);
     wrapper.append(tag, field);
     const stage = document.createElement("div");
     stage.className = "sc-stage sc-side-label-stage";
     stage.append(wrapper);
     return stage;
-  };
-
-  const optionsForVariant = () => {
-    if (state.placement === "fixed") {
-      return state.component === "textarea" ? VARIANT_OPTIONS.fixed : FIXED_PLACEMENTS.map(([value, label]) => ({ value, label }));
-    }
-    if (state.placement === "floating") {
-      return state.component === "textarea"
-        ? [{ value: "none", label: "NO SPLIT" }]
-        : state.component === "button" ? [] : VARIANT_OPTIONS.floating;
-    }
-    return window.StudioSideLabels?.treatments || VARIANT_OPTIONS.side;
   };
 
   const pickerMarkup = (key, label, options, value) => {
@@ -126,42 +141,56 @@
 
   const renderPreview = (preview) => {
     let stage;
-    if (state.placement === "side") {
+    if (state.design === "side") {
       stage = sideLabelHost();
     } else if (state.component === "button") {
-      stage = fieldHost({ kind: "fixed", placement: state.variant, split: state.split, control: "button", node: parse(StudioSplitButton(state.split)), text: "LABEL" });
+      stage = fieldHost({ kind: state.design === "floating" ? "floating" : "fixed", placement: state.position, split: state.split, control: "button", node: parse(StudioSplitButton(state.split)), text: "LABEL" });
     } else if (state.component === "textarea") {
       const node = parse(StudioTextArea("sc-fl-textarea-" + (++serial))).querySelector(".sc-textarea");
-      stage = fieldHost({ kind: state.placement, placement: state.variant, split: "none", control: "textarea", node, text: "LABEL" });
+      stage = fieldHost({ kind: state.design === "floating" ? "floating" : "fixed", placement: state.position, split: "none", control: "textarea", node, text: "LABEL" });
+    } else if (state.component === "text-box" || state.component === "container") {
+      const node = state.component === "container" ? parse(StudioContainer()) : parse(StudioTextBox());
+      stage = fieldHost({ kind: state.design === "floating" ? "floating" : "fixed", placement: state.position, split: "none", control: state.component, node, text: "LABEL" });
     } else {
-      const split = state.placement === "fixed" ? state.split : splitFor();
-      stage = fieldHost({ kind: state.placement, placement: state.variant, split, control: "input", node: parse(inputField("sc-fl-input-" + (++serial), "simple", split)), text: "LABEL" });
+      stage = fieldHost({ kind: state.design === "floating" ? "floating" : "fixed", placement: state.position, split: state.split, control: "input", node: parse(inputField("sc-fl-input-" + (++serial), "simple", state.split)), text: "LABEL" });
     }
     preview.replaceChildren(stage);
   };
 
   const renderSettings = (section) => {
     state = section._state;
-    const componentOptions = FAMILY_COMPONENTS[section.dataset.flFamily];
-    const placementOptions = PLACEMENT_OPTIONS[state.component];
-    if (!placementOptions.some((option) => option.value === state.placement)) state.placement = placementOptions[0].value;
-    const variants = optionsForVariant();
-    if (!variants.some((option) => option.value === state.variant)) state.variant = variants[0].value;
-
-    const component = pickerMarkup("component", "COMPONENT", componentOptions, state.component);
-    const placement = pickerMarkup("placement", "LABEL PLACEMENT", placementOptions, state.placement);
-    const variant = pickerMarkup("variant", state.placement === "fixed" ? "POSITION" : state.placement === "floating" ? "SPLIT CONFIGURATION" : "SIDE LABEL STYLE", variants, state.variant);
-    const split = state.placement === "fixed" && ["input", "button"].includes(state.component)
-      ? pickerMarkup("split", "CONTROL SPLIT", FIXED_SPLITS, state.split)
-      : "";
-    const style = state.placement === "fixed"
-      ? pickerMarkup("style", "LABEL TREATMENT", [{ value: "current", label: "STANDARD CHIP" }, { value: "floating", label: "INSET-STROKE CHIP" }], state.style)
-      : "";
-    section.querySelector("[data-fl-settings]").innerHTML = component + placement + variant + split + style;
-    section.dataset.flStyle = state.style;
-    section.querySelectorAll("[data-fl-picker='variant'], [data-fl-picker='style']").forEach((picker) => {
-      picker.hidden = picker.dataset.flPicker === "variant" && variants.length < 2;
+    const family = section.dataset.flFamily;
+    const componentOptions = FAMILY_COMPONENTS[family];
+    if (!componentOptions.some((option) => option.value === state.component)) state.component = componentOptions[0].value;
+    let componentToggle = null;
+    if (family === "single") {
+      componentToggle = doubleSideConfig({
+        id: "sc-fl-single-control", centerLabel: "COMPONENT", centerSecondaryLabel: "SPLIT",
+        leftLabel: "Component", leftOptions: ["TEXT INPUT", "BUTTON"],
+        leftValue: state.component === "button" ? "BUTTON" : "TEXT INPUT",
+        rightLabel: "Control split", rightOptions: ["NONE", "LEFT", "RIGHT", "DOUBLE"],
+        rightValue: ({none:"NONE",left:"LEFT",right:"RIGHT",double:"DOUBLE"})[state.split]
+      });
+    }
+    const componentPicker = family === "multiline"
+      ? pickerMarkup("component", "COMPONENT", componentOptions, state.component)
+      : doubleSideMarkup("sc-fl-single-control");
+    const designOptions = family === "multiline" ? DESIGN_OPTIONS.map(({label}) => label) : DESIGN_OPTIONS.slice(0,3).map(({label}) => label);
+    const designLabel = ({floating:"FLOATING LABEL","fixed-floating":"FIXED FLOATING LABEL",fixed:"FIXED LABEL",side:"SIDE LABEL"})[state.design] || "FIXED LABEL";
+    const labelConfig = doubleSideConfig({
+      id: "sc-fl-label-design", centerLabel: "LABEL", centerSecondaryLabel: "POSITION",
+      leftLabel: "Label design", leftOptions: designOptions, leftValue: designLabel,
+      rightLabel: "Label position", rightOptions: positionOptions,
+      rightValue: POSITION_WORDS.find(([value]) => value === state.position)?.[1] || "TOP LEFT"
     });
+    const labelRow = doubleSideMarkup("sc-fl-label-design");
+    const sideStyle = state.design === "side"
+      ? pickerMarkup("side-style", "SIDE LABEL STYLE", window.StudioSideLabels?.treatments || SIDE_LABEL_OPTIONS, state.sideVariant)
+      : "";
+    section.querySelector("[data-fl-settings]").innerHTML = componentPicker + labelRow + sideStyle;
+    if (componentToggle) mountDoubleSideToggle(section, "sc-fl-single-control", componentToggle);
+    mountDoubleSideToggle(section, "sc-fl-label-design", labelConfig);
+    section.dataset.flStyle = state.design === "fixed-floating" ? "floating" : "current";
     renderPreview(section.querySelector("[data-fl-preview]"));
   };
 
@@ -175,46 +204,72 @@
     dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "true");
   };
   const applyChoice = (picker, option) => {
-    const section = picker.closest("[data-primitive=StudioFieldLabel]");
+    const section = picker.closest(".sc-fl-section");
     state = section._state;
     const key = picker.dataset.flPicker;
     const value = option.dataset.value;
     if (key === "component") {
       state.component = value;
-      state.placement = PLACEMENT_OPTIONS[value][0].value;
-      state.variant = optionsForVariant()[0].value;
-    } else if (key === "placement") {
-      state.placement = value;
-      state.variant = optionsForVariant()[0].value;
-    } else if (key === "variant") {
-      state.variant = value;
-    } else if (key === "split") {
-      state.split = value;
-    } else if (key === "style") {
-      state.style = value;
+      state.split = "none";
+      if (section.dataset.flFamily === "single" && value === "button") state.design = "fixed";
+    } else if (key === "side-style") {
+      state.sideVariant = value;
     }
     closeDropdown(picker.querySelector(".sc-dropdown"), true);
     renderSettings(section);
     section.querySelector('[data-fl-picker="' + key + '"] [data-fl-trigger]')?.focus();
   };
+  const applyWordChoice = (section, event) => {
+    const controlId = event.target?.dataset?.controlId || "";
+    if (!controlId.startsWith("sc-fl-")) return;
+    state = section._state;
+    const isLeft = controlId.endsWith("-left");
+    const focusedControlId = section.querySelector(".sc-word-control:focus-within")?.dataset.controlId;
+    const value = event.detail?.value;
+    if (controlId.includes("single-control")) {
+      if (isLeft) {
+        state.component = componentValue(value);
+        if (state.component === "button") state.design = "fixed";
+      } else {
+        state.split = splitValue(value);
+      }
+    } else if (controlId.includes("label-design")) {
+      if (isLeft) {
+        state.design = designValue(value);
+        if (section.dataset.flFamily === "single" && state.design === "side") state.design = "fixed";
+      } else {
+        state.position = positionValue(value);
+      }
+    }
+    renderSettings(section);
+    if (focusedControlId) {
+      section.querySelector('[data-control-id="' + focusedControlId + '"] .sc-word-rail button')?.focus();
+    }
+  };
 
   const mount = () => {
-    const root = document.querySelector("#direct-primitives");
-    if (!root || root.querySelectorAll("[data-primitive=StudioFieldLabel]").length >= 2) return;
+    const host = document.querySelector("#direct-primitives");
+    if (!host || host.querySelector('[data-primitive="StudioFieldLabel"]')) return;
+
+    const root = document.createElement("section");
+    root.className = "sc-section sc-fl-root";
+    root.dataset.primitive = "StudioFieldLabel";
+    root.innerHTML = "<div class='sc-section-head'><h2>Field Labels</h2><p>REUSABLE FIELD LABEL CONFIGURATIONS</p></div>";
+
     const definitions = [
       { family: "single", component: "input", heading: "Single-row field labels", description: "TEXT INPUTS · BUTTONS" },
       { family: "multiline", component: "textarea", heading: "Multi-line and container labels", description: "TEXT AREAS · TEXT BOXES · CONTAINERS" },
     ];
     definitions.forEach(({ family, component, heading, description }) => {
       const section = document.createElement("section");
-      section.className = "sc-section sc-fl-section";
-      section.dataset.primitive = "StudioFieldLabel";
+      section.className = "sc-fl-section";
       section.dataset.flFamily = family;
       section.dataset.flStyle = "current";
       section._state = createState(component);
       section.innerHTML = "<div class='sc-section-head'><h2>" + heading + "</h2><p>STUDIO FIELD LABEL · " + description + "</p></div><div class='sc-fl-settings' data-fl-settings></div><div class='sc-fl-preview-wrap'><div class='sc-family-versions'>LIVE PREVIEW · ACTIVE CONFIGURATION</div><div class='sc-fl-preview' data-fl-preview></div></div>";
       root.append(section);
       renderSettings(section);
+      section.addEventListener("wordchange", (event) => applyWordChoice(section, event));
       section.addEventListener("click", (event) => {
         const trigger = event.target.closest("[data-fl-trigger]");
         if (trigger) { const dropdown = trigger.closest(".sc-dropdown"); dropdown.dataset.open === "true" ? closeDropdown(dropdown) : openDropdown(dropdown); return; }
@@ -240,6 +295,8 @@
       });
       document.addEventListener("pointerdown", (event) => { section.querySelectorAll(".sc-dropdown[data-open=true]").forEach((dropdown) => { if (!dropdown.contains(event.target)) closeDropdown(dropdown); }); });
     });
+
+    host.append(root);
     if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
     if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format")?.value || "one-line");
   };
