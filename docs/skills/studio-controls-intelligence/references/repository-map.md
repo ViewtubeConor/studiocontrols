@@ -58,6 +58,13 @@ It loads scripts with defer in this order:
 
 This is the observed load order on the inspected branch. Re-read index.html before changing or documenting it.
 
+## Normative design-system documents
+
+- docs/studio-controls-design-system-foundation.md — system identity, taxonomy, architecture and source ownership.
+- docs/studio-controls-global-defaults-and-exception-index.md — shared values, eight-tier metrics and family exceptions.
+- docs/studio-controls-authoring-guide.md — authoring, repair, consolidation and verification workflow.
+- docs/skills/studio-controls-intelligence/references/composition-architecture.md — composition reference router; load its specialist references.
+
 ## Documentation map
 
 - docs/source-research-and-implementation-blueprint.md: upstream research and initial implementation contract.
@@ -72,6 +79,6 @@ This is the observed load order on the inspected branch. Re-read index.html befo
 
 The README architecture list is shorter than the actual stylesheet/script list in index.html. The active entry point wins for load order; reconcile README when the discrepancy is resolved.
 
-The README describes five global tiers, while tokens.css and index.html currently contain/expose additional Medium, Macro, and Titanic values. Do not silently treat those extra values as approved global tiers or delete them. Record provenance and obtain a source-backed decision before changing the contract.
+The current tokens.css and index.html define/expose eight global tiers: Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README's older five-tier statement is stale and must not be used to restrict the current contract. The Foundation and Global Defaults & Exception Index document the current ladder; family support remains source-specific.
 
 The README describes app.js as the main renderer, but several newer families have dedicated scripts. Keep family ownership explicit rather than moving all rendering into one file or treating the older summary as exhaustive.

@@ -17,7 +17,7 @@ The full execution plan is `docs/studio-controls-stability-plan.md`.
 
 ## Protected contracts
 
-- Five tiers: `micro`, `mini`, `compact`, `standard`, `supreme`; preserve current token values.
+- Eight global tiers: `micro`, `mini`, `compact`, `medium`, `standard`, `supreme`, `macro`, `titanic`; preserve current token values and family-specific support boundaries.
 - Existing direct primitive families, binary controls, word/bar toggles, variants and compositions.
 - Shared split-shell perimeter, rail and divider geometry.
 - Text, icon, focus, hover, active, selected, disabled, open/closed and responsive states.
@@ -25,11 +25,11 @@ The full execution plan is `docs/studio-controls-stability-plan.md`.
 - Keyboard/pointer behavior, native semantics, ARIA state, reduced-motion behavior and public events.
 - Standalone/no-runtime-dependency architecture.
 
-Read the rebuild plan, rebuild report, source research blueprint and stability plan before changing implementation.
+Read the Design System Foundation, Global Defaults & Exception Index and Authoring Guide for system contracts; read the rebuild plan, source research blueprint and stability plan when their scope is relevant. Preserve the distinction between the master Intelligence skill and this behavior-preserving specialist.
 
 ## Repository ownership
 
-- `tokens.css`: canonical shared tokens and five tiers.
+- `tokens.css`: canonical shared tokens and eight tiers.
 - `studio-controls.css`: shared geometry, styles, states, responsive rules and motion.
 - `app.js`: direct primitive rendering and interactions.
 - `binary-controls.js`: binary-control specimens and interactions.
@@ -54,7 +54,7 @@ Do not split/combine files merely to make the architecture look cleaner. Follow 
 
 - Run documented test command: `npm test`.
 - Record exact output and commit SHA.
-- Capture before screenshots and computed styles for all five tiers, desktop/mobile and relevant states.
+- Capture before screenshots and computed styles for all eight tiers, desktop/mobile and relevant states.
 - Record console errors, keyboard paths and reduced-motion behavior.
 - If browser/screenshot capability is unavailable, record the blocker. Never claim visual parity without evidence.
 
