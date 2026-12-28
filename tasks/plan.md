@@ -1,7 +1,7 @@
 # Implementation Plan: Studio Overlays & Feedback
 
 **Repository:** `ViewtubeConor/studiocontrols`  
-**Target branch:** `feat/studio-overlays-feedback-2026-12-27`  
+**Target branch:** `feat/studio-overlays-feedback-current-main-2026-12-28`  
 **Upstream source:** `ViewtubeConor/Viewtube`, branch `fix/studio-controls-regression-recovery-2026-10-31`, inspected at commit `96216ebe3b189e0bc8adad49503d4247ac09689f`  
 **Status:** In progress — core overlays, dedicated catalog group, source contract and standalone reference are committed; full verification remains open.
 
