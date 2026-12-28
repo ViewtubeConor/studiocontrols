@@ -8,3 +8,4 @@
 - **Sizes.** Only the tag height is tier specific (`--sc-fl-height`, 42 / 35 / 28 / 20 / 17 / 14 / 12 / 10). Stroke, radius, font and colours come from the global tier tokens.
 - **Accessibility.** Text inputs and text areas get a real `<label for>`. Buttons keep their own accessible name and the tag is `aria-hidden`.
 - **Markup.** The section builds controls from `inputField`, `StudioSplitButton` and `StudioTextArea` in `app.js`; it adds no control markup of its own.
+- **Side labels.** Colored L7 SPINE and black L24 EDGE TAPE side labels are included in this Field Labels subgroup. The same wrapper is reused as text-area, text-box and container variants in those families.

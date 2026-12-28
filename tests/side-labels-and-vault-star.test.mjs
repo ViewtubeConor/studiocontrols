@@ -4,21 +4,24 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("colored and black side labels are independent Elements subgroups", async () => {
+test("colored and black side labels live in the Field Labels subgroup, not standalone Elements entries", async () => {
   const groups = await read("library-groups.js");
   const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "modules"'));
-  assert.ok(elements.includes('[data-primitive="StudioColoredSideLabel"]'));
-  assert.ok(elements.includes('[data-primitive="StudioBlackSideLabel"]'));
+  assert.ok(elements.includes('[data-primitive="StudioFieldLabel"]'));
+  assert.doesNotMatch(elements, /StudioColoredSideLabel|StudioBlackSideLabel/);
   const js = await read("side-labels.js");
-  assert.ok(js.includes("StudioColoredSideLabel"));
-  assert.ok(js.includes("StudioBlackSideLabel"));
-  assert.match(js, /Colored Side Label/i);
-  assert.match(js, /Black Side Label/i);
+  assert.match(js, /StudioFieldLabel/);
+  assert.match(js, /Colored Side Label|COLORED SIDE LABEL/);
+  assert.match(js, /Black Side Label|BLACK SIDE LABEL/);
+  assert.doesNotMatch(js, /primitive:"StudioColoredSideLabel"|primitive:"StudioBlackSideLabel"/);
 });
 
-test("both side-label elements wrap the native container, read-only text box and editable textarea designs", async () => {
+test("side-label text area, text box and container designs are variants of their native families", async () => {
   const js = await read("side-labels.js");
   for (const factory of ["StudioContainer(", "StudioTextBox(", "StudioTextArea("]) assert.ok(js.includes(factory), factory);
+  assert.match(js, /StudioTextArea/);
+  assert.match(js, /StudioTextBox/);
+  assert.match(js, /StudioContainer/);
   assert.match(js, /L7 SPINE/);
   assert.match(js, /L24 EDGE TAPE/);
   assert.match(js, /NOTES/);
@@ -35,14 +38,16 @@ test("colored spine and black edge-tape label treatments reuse global geometry a
   assert.match(css, /border-radius:\s*var\(--sc-radius\)/);
   assert.match(css, /font-family:\s*var\(--sc-font\)/);
   assert.match(css, /writing-mode:\s*vertical-rl/);
+  assert.doesNotMatch(css, /!important/);
 });
 
-test("side-label demos are removed from Field Labels and loaded as Elements", async () => {
+test("side-label assets load before library grouping and Field Labels remains the labels owner", async () => {
   const fields = await read("field-labels.js");
   const html = await read("index.html");
   assert.doesNotMatch(fields, /side\("spine"|side\("tape"/);
   assert.ok(html.includes('href="./side-labels.css"'));
   assert.ok(html.indexOf("./app.js") < html.indexOf("./side-labels.js"));
+  assert.ok(html.indexOf("./field-labels.js") < html.indexOf("./side-labels.js"));
   assert.ok(html.indexOf("./side-labels.js") < html.indexOf("./library-groups.js"));
 });
 

@@ -2,14 +2,20 @@
 
 ## Side-label elements
 
-The former text-area-only side-label specimens have been promoted out of Field Labels into two independent Elements entries:
+Colored and black side labels belong to the existing **Field labels** subgroup under Elements. They are not standalone Elements entries.
 
 - **Colored Side Label** — L7 SPINE treatment; secondary-color tag with black type.
 - **Black Side Label** — L24 EDGE TAPE treatment; black tag with white type.
 
-Each entry demonstrates the same side-label wrapper around the canonical StudioContainer, StudioTextBox (read-only multiline display), and StudioTextArea (editable multiline field). The side-label wrapper owns the single perimeter and inherits border, radius, focus and typography tokens; the wrapped field retains its native multiline sizing and behavior.
+The same side-label wrapper is also offered as versions of the native families it composes:
 
-The old side-label samples (NOTES and SCRIPT) remain specimen copy, not element names. The L7 SPINE and L24 EDGE TAPE identifiers are preserved in each subgroup subtitle.
+- **Text Fields → Text area** — colored and black side-label text-area variants beside the simple writing surface.
+- **Text Fields → Text box** — colored and black side-label read-only text-box variants.
+- **Modules → Container** — colored and black side-label container variants.
+
+The side-label wrapper owns the single perimeter and inherits border, radius, focus and typography tokens; the wrapped field retains its native multiline sizing and behavior.
+
+The old side-label samples (NOTES and SCRIPT) remain specimen copy, not element names. The L7 SPINE and L24 EDGE TAPE identifiers are preserved in the Field Labels subgroup.
 
 ## Vault filmstrip star
 

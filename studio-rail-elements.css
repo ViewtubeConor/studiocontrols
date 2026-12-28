@@ -205,7 +205,8 @@
   .sc-rail-chevron > svg,
   .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon,
   .sc-square-icon-button,
-  .sc-square-icon-button * {
+  .sc-square-icon-button *,
+  .sc-chevron-button-rail > button[data-chevron-pop="true"] svg {
     animation:none;
     transition:none;
   }
@@ -224,11 +225,65 @@
   gap:calc(var(--sc-height)*.136364);
   min-width:var(--sc-split-rail-track);
 }
-.sc-rail-element-demo > .sc-rail-element--icon-button,
-.sc-rail-element-demo > .sc-rail-element--disclosure-button,
-.sc-rail-element-demo > .sc-rail-element--reset {
-  flex:0 0 var(--sc-rail-size);
+.sc-rail-element-square,
+.sc-chevron-button-square {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-height);
+  height:var(--sc-height);
+  min-width:var(--sc-height);
+  min-height:var(--sc-height);
+  aspect-ratio:1 / 1;
+  overflow:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-rail-bg);
 }
+.sc-rail-element-square > .sc-chevron-button-rail,
+.sc-chevron-button-square > .sc-chevron-button-rail,
+.sc-rail-element-square > .sc-rail-element--icon-button,
+.sc-rail-element-square > .sc-rail-element--disclosure-button,
+.sc-rail-element-square > .sc-rail-element--reset,
+.sc-chevron-button-square > .sc-rail-element--icon-button,
+.sc-chevron-button-square > .sc-rail-element--disclosure-button,
+.sc-chevron-button-square > .sc-rail-element--reset {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  flex:1 1 auto;
+  border:0;
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-rail-element-square > .sc-chevron-button-rail[data-rail="start"],
+.sc-chevron-button-square > .sc-chevron-button-rail[data-rail="start"] {
+  border:0;
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-chevron-button-rail[data-orientation="vertical"] { position:relative; flex-direction:column; }
+.sc-chevron-button-rail[data-orientation="horizontal"] { flex-direction:row; }
+.sc-chevron-button-rail[data-orientation="vertical"]::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  top:50%;
+  height:var(--sc-stroke);
+  background:var(--sc-border);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+.sc-chevron-button-rail[data-orientation="single"] { display:grid; place-items:center; flex-direction:row; }
+.sc-chevron-button-rail[data-orientation="single"] > button { flex:0 0 100%; width:100%; height:100%; }
+.sc-chevron-button-rail[data-orientation="single"]::after { display:none; }
+.sc-chevron-button-rail[data-orientation="horizontal"] > button + button { border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-chevron-button-demo-label { color:var(--sc-primary); font:1000 calc(var(--sc-font-size)*.5)/1 var(--sc-font,Inter,ui-sans-serif,system-ui,sans-serif); text-transform:uppercase; }
+.sc-rail-element-demo output { color:var(--sc-primary); font:1000 calc(var(--sc-font-size)*.45)/1 var(--sc-font,Inter,ui-sans-serif,system-ui,sans-serif); }
 .sc-rail-element--reset { background:transparent; }
 .sc-rail-element--icon-button[data-activated="true"] { background:var(--sc-primary); }
 

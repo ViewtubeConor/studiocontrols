@@ -56,7 +56,8 @@
   color:#fff;
 }
 .sc-side-label-field.sc-textarea,
-.sc-side-label-field.sc-text-box {
+.sc-side-label-field.sc-text-box,
+.sc-side-label-field.sc-container {
   flex:1 1 0;
   min-width:0;
   height:auto;
@@ -69,5 +70,6 @@
     inset 0 calc(var(--sc-stroke) * -1) 0 0 var(--sc-primary),
     inset calc(var(--sc-stroke) * -1) 0 0 0 var(--sc-primary);
 }
-.sc-side-label-field.sc-text-box { min-height:var(--sc-textbox-min-height); }
+.sc-side-label-field.sc-text-box,
+.sc-side-label-field.sc-container { min-height:var(--sc-textbox-min-height); }
 .sc-side-label-field.sc-textarea { resize:vertical; }

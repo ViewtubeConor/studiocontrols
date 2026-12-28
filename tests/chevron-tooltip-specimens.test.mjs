@@ -7,20 +7,32 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("single-direction chevron rails have no divider and use the standalone square-button treatment", async () => {
   const chevrons = await read("studio-rail-elements.js");
   const css = await read("studio-controls.css");
+  const railCss = await read("studio-rail-elements.css");
   assert.match(chevrons, /directions\.length\s*===\s*1[\s\S]*?["']single["']/);
   assert.match(chevrons, /sc-rail-chevron--stacked/);
   assert.match(chevrons, /sc-rail-chevron--full/);
-  assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']vertical["']\]::after/);
-  assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']single["']\][^{]*\{[^}]*display:\s*grid/s);
-  assert.match(css, /\.sc-chevron-button-rail\[data-orientation=["']single["']\]::after\s*\{[^}]*display:\s*none/s);
+  assert.match(css + railCss, /\.sc-chevron-button-rail\[data-orientation=["']vertical["']\]::after/);
+  assert.match(css + railCss, /\.sc-chevron-button-rail\[data-orientation=["']single["']\][^{]*\{[^}]*display:\s*grid/s);
+  assert.match(css + railCss, /\.sc-chevron-button-rail\[data-orientation=["']single["']\]::after\s*\{[^}]*display:\s*none/s);
 });
 
-test("Elements tooltip specimen renders the real panel rail and its visible production tooltip", async () => {
+test("Elements tooltip specimens render only the standalone tooltip treatments", async () => {
   const app = await read("app.js");
+  const tooltipDesign = app.slice(app.indexOf('["StudioTooltips"'), app.indexOf('["StudioSquareIconButtonEffects"'));
+  assert.match(tooltipDesign, /sc-bar-tooltip/);
+  assert.match(tooltipDesign, /sc-panel-tooltip/);
+  assert.doesNotMatch(tooltipDesign, /StudioPanelModule\(/);
+  assert.doesNotMatch(tooltipDesign, /sc-bar-cell/);
+  assert.doesNotMatch(tooltipDesign, /sc-tooltip-demo-bar/);
+  assert.doesNotMatch(tooltipDesign, /sc-panel-module/);
+  assert.doesNotMatch(tooltipDesign, /data-tooltip-demo=["']visible["']/);
+});
+
+test("standalone tooltip specimens reuse the canonical visible tooltip treatments", async () => {
+  const css = await read("studio-controls.css");
   const moduleCss = await read("module-controls.css");
-  assert.ok(app.includes("StudioPanelModule(\"tooltip-demo\")"));
-  assert.ok(app.includes("data-tooltip-demo=\"visible\""));
-  assert.match(app, /data-tooltip-demo=["']visible["']/);
-  assert.ok(app.includes("sc-panel-tooltip"));
-  assert.match(moduleCss, /\.sc-panel-rail\[data-tooltip-demo=["']visible["']\]\s+\.sc-panel-tooltip\s*\{[^}]*visibility:\s*visible[^}]*opacity:\s*1/s);
+  assert.match(css, /\.sc-bar-tooltip\s*\{/);
+  assert.match(moduleCss, /\.sc-panel-tooltip\s*\{/);
+  assert.match(css + moduleCss, /\.sc-tooltip-specimen[^{]*\.sc-bar-tooltip|\.sc-tooltip-specimen[^{]*\.sc-panel-tooltip/);
+  assert.doesNotMatch(css, /\.sc-tooltip-specimen[^{]*\{[^}]*!important/s);
 });

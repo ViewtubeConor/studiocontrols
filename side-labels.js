@@ -40,28 +40,57 @@
     stage.append(heading, wrapper);
     return stage;
   };
-  const mountElement = ({ primitive, title, subtitle, kind, content }) => {
-    const root = document.querySelector("#direct-primitives");
-    if (!root || root.querySelector('[data-primitive="' + primitive + '"]')) return;
-    const section = document.createElement("section");
-    section.className = "sc-section sc-tier-scope";
-    section.dataset.primitive = primitive;
-    section.dataset.size = "standard";
-    section.innerHTML = '<div class="sc-section-head"><h2>' + title + '</h2><p>' + subtitle + '</p></div>' +
-      '<div class="sc-family-versions">STUDIO CONTAINER · READ-ONLY TEXT BOX · EDITABLE TEXT AREA</div>';
-    const specimens = document.createElement("div");
-    specimens.className = "sc-family-container";
-    specimens.append(
-      specimen(kind, "container", content, "CONTAINER"),
-      specimen(kind, "text-box", content, "TEXT BOX · READ ONLY"),
-      specimen(kind, "text-area", content, "TEXT AREA · EDITABLE")
-    );
-    section.append(specimens);
-    root.append(section);
+  const TREATMENTS = [
+    { kind:"colored", content:"NOTES", caption:"COLORED SIDE LABEL · L7 SPINE" },
+    { kind:"black", content:"SCRIPT", caption:"BLACK SIDE LABEL · L24 EDGE TAPE" }
+  ];
+  const mountLabels = () => {
+    const section = document.querySelector('[data-primitive="StudioFieldLabel"]');
+    if (!section || section.querySelector("[data-side-labels]")) return;
+    const group = document.createElement("div");
+    group.dataset.sideLabels = "true";
+    const heading = document.createElement("div");
+    heading.className = "sc-family-versions";
+    heading.textContent = "COLORED SIDE LABEL · L7 SPINE · BLACK SIDE LABEL · L24 EDGE TAPE";
+    const grid = document.createElement("div");
+    grid.className = "sc-family-container";
+    TREATMENTS.forEach(({ kind, content, caption }) => {
+      grid.append(specimen(kind, "text-box", content, caption));
+    });
+    group.append(heading, grid);
+    section.append(group);
+  };
+  const appendFamilyVariants = (primitive, fieldKind, hostSelector) => {
+    const section = document.querySelector('[data-primitive="' + primitive + '"]');
+    if (!section || section.querySelector("[data-side-label-variant]")) return;
+    const host = section.querySelector(hostSelector);
+    if (!host) return;
+    TREATMENTS.forEach(({ kind, content, caption }) => {
+      const node = fieldKind === "text-area"
+        ? (() => {
+            const wrap = document.createElement("div");
+            wrap.className = "sc-textarea-specimen";
+            wrap.dataset.sideLabelVariant = kind;
+            wrap.append(specimen(kind, fieldKind, content, caption));
+            return wrap;
+          })()
+        : (() => {
+            const stage = specimen(kind, fieldKind, content, caption);
+            stage.dataset.sideLabelVariant = kind;
+            return stage;
+          })();
+      host.append(node);
+    });
+    const versions = section.querySelector(":scope > .sc-family-versions");
+    if (versions && !/SIDE LABEL/.test(versions.textContent)) {
+      versions.textContent = versions.textContent.trim() + " · COLORED SIDE LABEL · BLACK SIDE LABEL";
+    }
   };
   const mount = () => {
-    mountElement({ primitive:"StudioColoredSideLabel", title:"Colored Side Label", subtitle:"L7 SPINE", kind:"colored", content:"NOTES" });
-    mountElement({ primitive:"StudioBlackSideLabel", title:"Black Side Label", subtitle:"L24 EDGE TAPE", kind:"black", content:"SCRIPT" });
+    mountLabels();
+    appendFamilyVariants("StudioTextArea", "text-area", ".sc-textarea-variants");
+    appendFamilyVariants("StudioTextBox", "text-box", ".sc-family-container");
+    appendFamilyVariants("StudioContainer", "container", ".sc-family-container");
     if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
     if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format")?.value || "single");
   };
