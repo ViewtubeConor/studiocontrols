@@ -83,10 +83,6 @@
 .sc-checklist-add .sc-input-shell {
   grid-template-columns: minmax(0, 1fr) var(--sc-split-rail-track);
 }
-.sc-checklist-add .sc-input-shell > .sc-split-field {
-  grid-column: 1;
-  min-width: 0;
-}
 .sc-checklist-add .sc-input-shell > .sc-rail[data-rail="end"] {
   grid-column: 2;
   grid-row: 1;
@@ -155,7 +151,7 @@
 }
 .sc-checklist-progress-stage {
   width: 100%;
-  max-width: 520px;
+  min-width: 0;
 }
 .sc-checklist-progress-element .sc-checklist-progress {
   width: 100%;
