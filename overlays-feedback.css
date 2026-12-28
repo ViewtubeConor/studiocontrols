@@ -127,14 +127,7 @@
   overflow:hidden;
   background:transparent;
   color:#000;
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:var(--sc-weight);
-  line-height:var(--sc-line);
-  letter-spacing:var(--sc-tracking);
   text-align:center;
-  text-transform:var(--sc-case);
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
   pointer-events:none;
 }
 .sc-overlay-alert__action {
