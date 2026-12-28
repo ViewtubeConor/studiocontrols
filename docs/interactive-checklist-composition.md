@@ -1,5 +1,9 @@
 # Interactive Checklist Composition
 
+**Composition-system contract:** [Studio Controls — Composition Design, Size-Tier Scaling & Ratio System](./COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md).
+
+This document is the source-specific anatomy and implementation case study. The linked system specification defines the general reference-blueprint, scaling, ownership, exception, resolver, and verification rules. If a general rule here conflicts with the system specification, reconcile the source-specific details rather than maintaining competing global rules.
+
 The standalone library port is sourced from the ViewTube production implementation:
 
 - `src/studio-ui/primitives/StudioInteractiveChecklist.tsx`
@@ -31,12 +35,16 @@ The composition's checkbox state drives both the visible fill and the accessible
 
 Interactive Checklist is explicitly registered as a composition with a permanent Standard reference tier. Its composition tier is always the tier selected in the global size control; it is never inferred from the largest or most common child.
 
-- Standard-origin structural elements, module, header, task input and add button follow the selected composition tier.
-- The Supreme-origin checkbox and Compact-origin subtitle preserve their original height ratios against the Standard 44px reference. The resolver chooses the nearest of the eight canonical tiers using logarithmic proportional error.
+- Standard-origin structural elements, module, header, task title input, add-task input and add button follow the selected composition tier.
+- The Supreme-origin checkbox and Compact-origin subtitle preserve their original height ratios against the Standard 44px reference. The resolver chooses the nearest of the eight canonical tiers using logarithmic proportional error and the relevant component-family metric.
 - At Supreme composition size, the Compact subtitle resolves to Medium (36px), and the Supreme checkbox resolves to Macro (76px).
 - At Standard composition size, the original Compact subtitle and Supreme checkbox are restored exactly.
 - The resolver always starts from the recorded origin tier, so repeated global size changes cannot accumulate rounding or tier drift.
-- The composition-owned row typography, spacing and completion indicator scale from the Standard composition reference. Spectrum tags remain a 20px source-defined exception.
-- Every child tier remains one of Titanic, Macro, Supreme, Standard, Medium, Compact, Mini or Micro. No intermediate primitive tiers are introduced.
+- Composition-owned row typography, spacing, and completion-indicator dimensions scale from the Standard composition reference according to their declared ownership and metrics. Spectrum tags remain a 20px source-defined exception.
+- Every child tier remains one of Titanic, Macro, Supreme, Standard, Medium, Compact, Mini, or Micro. No intermediate primitive tiers are introduced.
 
-The composition's proportional policy is opt-in and does not change the base-tier inference or offset behavior of other compositions.
+The composition's proportional policy is opt-in and does not change the legacy base-tier inference or offset behavior of other compositions.
+
+## Verification
+
+Verify all eight composition tiers, including Standard → Supreme → Standard and Standard → Compact → Standard reversibility. Check the resolved checkbox and subtitle tiers, row/checkbox alignment, progress behavior, dynamic task creation, and preservation of the fixed spectrum-tag exception. Inspect actual rendered desktop and mobile output; source-level resolver tests alone do not certify visual correctness.
