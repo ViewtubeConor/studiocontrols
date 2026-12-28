@@ -1,6 +1,6 @@
 # Building blocks and component families
 
-Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support.
+Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For system taxonomy and authoring, see docs/studio-controls-design-system-foundation.md and docs/studio-controls-authoring-guide.md. Elements, primitives, component families, modules and Compositions are distinct levels; do not create a duplicate merely to obtain a different presentation.
 
 ## Direct primitive family
 
@@ -32,6 +32,10 @@ The current app.js may not expose every newer family or variant listed elsewhere
 | Video catalog dropdown | video-catalog.js, video-catalog-dropdown.css | Family-specific media/catalog behavior |
 | Component grid | component-grid.js, studio-component-grid.css | Composition/catalog grid; not a control primitive by itself |
 | Text boxes/modules/upload frames | text-box-controls.css, module-controls.css, module-body-typography.css, upload-frame.css, module-header-geometry.css | Find current JS/markup consumers before editing |
+
+## Composition note
+
+Compositions coordinate existing primitives, components and Elements; they own layout/orchestration while children retain internal geometry and interaction. Use the composition reference index and specialist references for explicit reference tiers, immutable child origins, opt-in scaling policies, property ownership and canonical resolution. Interactive Checklist is a worked example, not a universal composition template.
 
 ## Reuse-first decision
 
