@@ -72,7 +72,9 @@ test("hours and minutes are adjacent sections with three-column option grids", (
 test("hour and minute labels are centered above their own grids using fixed Elements", () => {
   assert.match(js, /data-pb-label="HOUR"/);
   assert.match(js, /data-pb-label="MIN"/);
-  assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);\n  assert.match(js, /StudioFieldLabels\.createFixedLabel/);\n  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
+  assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);
+  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
+  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
 });
 
 test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
