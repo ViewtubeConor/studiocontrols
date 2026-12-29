@@ -210,30 +210,6 @@
     );
   }
 
-  if (window.StudioOverlays?.createPopover) {
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "sc-overlay-trigger sc-overlay-trigger--secondary";
-    trigger.textContent = "OPEN SURFACE";
-    const content = document.createElement("div");
-    content.className = "sc-overlay-panel-copy";
-    const title = document.createElement("strong");
-    title.textContent = "OVERLAY SURFACE";
-    const body = document.createElement("p");
-    body.textContent = "Shared popover panel surface, border, radius and spacing.";
-    content.append(title, body);
-    const popover = window.StudioOverlays.createPopover({
-      trigger, content, label: "Overlay surface element", sizeVariant: "standard"
-    });
-    const panel = popover.querySelector(".sc-overlay-popover__panel");
-    if (panel) panel.dataset.elementId = "overlay-surface-element";
-    elementRow(
-      "overlay-surface-element",
-      "Overlay Surface Element",
-      "An interactive surface from the canonical StudioOverlays popover factory, not a second overlay implementation.",
-      panel
-    );
-  }
 
 
 
