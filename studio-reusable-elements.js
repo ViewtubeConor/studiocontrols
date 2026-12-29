@@ -50,20 +50,6 @@
   }
 
 
-  // Split icon cells use the same markup factory consumed by StudioSplitButton,
-  // StudioTextInput and StudioDropdown. They are not a parallel rail implementation.
-  if (window.StudioIcon?.rail) {
-    const splitRail = parseMarkup(window.StudioIcon.rail("search", "start"));
-    elementRow(
-      "split-icon-rail-cell",
-      "Split Icon Rail Cell",
-      "One square icon rail face, directly rendered by the shared StudioIcon rail factory.",
-      splitRail
-    );
-
-
-  }
-
   // Readout elements are extracted from their canonical production factories.
   // Only the individual output/input node is mounted in the gallery.
   if (window.StudioSlider?.create) {
@@ -174,22 +160,6 @@
       "Button Text Body",
       "One-line and title/subtitle button-face content comes from the canonical StudioButton markup factory.",
       face
-    );
-  }
-
-  // Toolbox transform is shown as the pure standalone rail-button Element.
-  // The gallery does not wrap it in a mock split rail or own its animation.
-  if (window.StudioRailElements?.createToolboxTransformButton) {
-    const transformButton = window.StudioRailElements.createToolboxTransformButton({
-      expanded: false,
-      label: "Toggle toolbox expansion"
-    });
-    elementRow(
-      "toolbox-transform-rail-button",
-      "Toolbox Transform Rail Button",
-      "A standalone square rail-section button with the four-arrow outward/inward transform. Its icon group spins and cross-fades between states using the canonical Toolbox motion.",
-      transformButton,
-      { category: "interaction-bearing", tierSupport: "inherits", motion: "toolbox-spin-fade-600ms" }
     );
   }
 
