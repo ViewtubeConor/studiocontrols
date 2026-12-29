@@ -112,3 +112,23 @@ test("side-label variants and thumbnail module variants render as independent ga
   assert.doesNotMatch(sideRenderer, /topSplit|collapsingTopSplit|makeModuleSpecimen/);
   assert.doesNotMatch(moduleRenderer, /createSideLabelVariant\(\{ kind, label, placeholderTone: tone \}\), caption/);
 });
+
+
+test("thumbnail module specimens use plain containers without side labels", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.match(moduleRenderer, /const preview = create\(\{ aspectRatio: "16:9"/);
+  assert.doesNotMatch(moduleRenderer, /createSideLabelVariant|sc-side-label/);
+  const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
+  assert.match(sideRenderer, /createSideLabelVariant/);
+});
+
+
+test("thumbnail module specimens use plain containers without side labels", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.match(moduleRenderer, /const preview = create\(\{ aspectRatio: "16:9"/);
+  assert.doesNotMatch(moduleRenderer, /createSideLabelVariant|sc-side-label/);
+  const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
+  assert.match(sideRenderer, /createSideLabelVariant/);
+});
