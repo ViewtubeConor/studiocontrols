@@ -216,8 +216,8 @@ test("date trigger has a canonical up/down day stepper beside the month/day valu
   assert.match(js, /addDays\(s\.date,\s*delta\)/);
 });
 
-test("Schedule Now row is first in the open menu and successful activation closes it", () => {
-  assert.match(js, /<div class="pb-foot"[\s\S]*?<div class="pb-sides">/);
+test("Schedule Now action row is first in the open menu and successful activation closes it", () => {
+  assert.match(js, /<div class="pb-action-row"><button[^>]*data-go>SCHEDULE NOW<\/button><\/div>[\s\S]*?<div class="pb-sides">/);
   assert.match(js, /if \(d\.go !== undefined\)[\s\S]*?setOpen\(false\)[\s\S]*?publishschedule/);
 });
 
@@ -245,18 +245,18 @@ test("calendar controller inherits canonical word-control geometry and typograph
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
-test("Schedule Now has no unused horizontal panel inset and the menu uses compact section spacing", () => {
-  assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
-  assert.match(css, /\.pb-foot\s*\{[^}]*padding:[^;]*0\s*0\s*0/s);
-  assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
+test("Schedule Now action row has no status slot or horizontal inset", () => {
+  assert.match(css, /\.pb-action-row\s*\{[^}]*justify-content:flex-start[^}]*padding:var\(--sc-dropdown-menu-padding\) 0 0/s);
+  assert.doesNotMatch(js, /THAT TIME HAS PASSED|aria-live="polite"|\.pb-foot/);
   assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
 });
 
-test("hour and minute fixed labels and option text use compact tier-scaled sizing", () => {
-  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-fl-height\) \* \.68\)[^}]*translate:0 0/s);
+test("hour and minute heading and option text use clean tier-scaled sizing", () => {
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-weight:\s*800/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
-  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
+  assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
 
@@ -294,8 +294,9 @@ test("hour and minute fixed labels use compact same-tier geometry without floati
   assert.match(css, /\.pb-heads \.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-fl-height\\) \\* \.68\\)/s);
 });
 
-test("Schedule Now footer only reserves vertical spacing, not unused left or right space", () => {
-  assert.match(css, /\.pb-foot\\s*\\{[^}]*padding:[^;]*0\\s*0\\s*0/s);
+test("Schedule Now action row only reserves vertical separation", () => {
+  assert.match(css, /\.pb-action-row\s*\{[^}]*padding:var\(--sc-dropdown-menu-padding\) 0 0/s);
+  assert.doesNotMatch(css, /\.pb-foot|\.pb-action-row > span/);
 });
 
 
