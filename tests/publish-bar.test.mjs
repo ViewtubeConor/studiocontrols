@@ -244,7 +244,7 @@ test("calendar controller inherits canonical word-control geometry and typograph
   assert.doesNotMatch(css, /\.pb-calendar-period\s*\{|\.pb-arrow-toggle\s*\{/);
   assert.doesNotMatch(js, /pb-calendar-controller|pb-calendar-period|pb-arrow-toggle/);
   const controls = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
-  assert.match(controls, /\.sc-word-control\s*\{[^}]*font-family:var\(--sc-font\)[^}]*font-size:var\(--sc-font-size\)[^}]*font-weight:1000/s);
+  assert.match(controls, /\.sc-word-control,\.sc-bar-toggle\s*\{[^}]*font-family:var\(--sc-font\)[^}]*font-size:var\(--sc-font-size\)[^}]*font-weight:1000/s);
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
