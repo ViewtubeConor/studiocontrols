@@ -33,8 +33,8 @@ test("Rail Elements inventory includes a standalone AM/PM element specimen", () 
 });
 
 test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
+  assert.match(publishJs, /createAmPmToggleRail/);
   assert.ok(publishJs.includes("ampmRail.setValue(half(s.t))"));
-  assert.match(publishJs, /ampmRail\\.setValue\\(half\\(s\\.t\\)\\)/);
   assert.doesNotMatch(publishJs, /<button[^>]+data-half=["']AM["'][^>]*>AM<\/button>/);
   assert.doesNotMatch(publishCss, /\.pb-stack \[data-half\]\[aria-pressed=["']true["']\]/);
 });
