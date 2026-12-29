@@ -60,17 +60,15 @@
 .pb-week span { display:flex; align-items:center; justify-content:center; min-width:0; padding-block:calc(var(--sc-stroke) * .35); text-align:center; font-size:min(calc(var(--sc-font-size) * .42),calc(100cqi / 7 * .3)); font-weight:700; line-height:1; letter-spacing:.015em; }
 .pb-heads { display:flex; align-items:center; justify-content:center; }
 
-/* Time lists: hour and minute groups sit side by side, each with three buttons per row. */
-.pb-time-group { display:flex; flex-direction:column; gap:0; min-width:0; }
+/* Time lists: compact, balanced hour/minute groups with plain typographic headings. */
+.pb-time-group { display:flex; flex-direction:column; gap:calc(var(--sc-dropdown-row-gap) * .5); min-width:0; }
+.pb-time-heading { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:100%; min-width:0; min-height:calc(var(--sc-height) * .55); margin:0; padding:0; font-family:var(--sc-font); font-size:min(calc(var(--sc-font-size) * .58),calc(100cqi / 6 * .36)); font-weight:800; line-height:1; letter-spacing:.02em; text-align:center; }
 .pb-time-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); min-width:0; }
 .pb-time-options .sc-option { box-sizing:border-box; width:100%; min-width:0; height:calc(var(--sc-height) * .82); min-height:calc(var(--sc-height) * .82); aspect-ratio:auto; justify-content:center; font-size:min(calc(var(--sc-font-size) * .78),calc(100cqi / 6 * .54)); line-height:1; padding:0; }
-.pb-heads { --sc-pb-label-height:var(--sc-fl-height); box-sizing:border-box; display:flex; align-items:center; justify-content:center; height:var(--sc-pb-label-height); min-height:0; margin:0; padding:0; text-align:center; }
 
-/* Footer: no repeated date row; only show an expiry warning when needed. */
-.pb-foot { display:flex; align-items:center; justify-content:flex-start; gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-menu-padding) 0 0; border-bottom:0; }
-.pb-foot > span { margin:0; min-width:0; font:var(--sc-weight) calc(var(--sc-font-size) * .5)/1 var(--sc-font); text-transform:uppercase; }
-.pb-foot > span:empty { display:none; }
-.pb-foot .pb-go { width:max-content; min-width:0; }
+/* Schedule action: the removed expiry-status slot has no remaining footprint. */
+.pb-action-row { display:flex; align-items:center; justify-content:flex-start; padding:var(--sc-dropdown-menu-padding) 0 0; border-bottom:0; }
+.pb-action-row .pb-go { width:max-content; min-width:0; }
 
 /* Responsive stacking follows the resolved composition tier, not only the page root.
    The menu itself remains trigger-width; only the trigger's two date/time parts stack
