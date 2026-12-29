@@ -10,6 +10,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 
 - `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
+- `buttons/` — segmented button, pagination and navigation-control reference specimens.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -88,3 +89,9 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 - `overlays-feedback/studio-overlays-feedback.html` — self-contained interactive reference specimen for tooltip, popover, warning/danger/info alerts, destructive modal, right-edge drawer, and toast stack.
 - Source: `ViewtubeConor/Viewtube/src/studio-ui/primitives/StudioOverlays.tsx` and `src/styles/studio-extended-primitives.css`.
 - Status: reference reconstruction; see `reference-html/overlays-feedback/README.md` and `tasks/plan.md`.
+
+
+## Buttons
+
+- `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
+- Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
