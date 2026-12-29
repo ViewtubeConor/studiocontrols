@@ -35,19 +35,24 @@
 
   function createDoubleChevronButton({
     direction="left", label, disabled=false,
-    className="sc-rail-element sc-rail-element--double-chevron",
+    className="sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double sc-rail-element--double-chevron",
     onActivate
   }={}) {
     if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
     const button = document.createElement("button");
     button.type = "button";
     button.className = className;
-    button.dataset.railElement = "double-chevron";
+    button.dataset.railElement = "chevron-action";
     button.dataset.direction = direction;
+    button.dataset.chevronButton = "true";
+    button.dataset.chevronStack = "full";
     button.dataset.chevronVariant = "double";
     button.setAttribute("aria-label", label || (direction === "left" ? "First page" : "Last page"));
     button.disabled = Boolean(disabled);
     button.innerHTML = doubleChevronSvg(direction);
+    button.addEventListener("pointerdown", () => {
+      if (!button.disabled) popChevron(button);
+    });
     if (onActivate) button.addEventListener("click", event => {
       if (!button.disabled) onActivate(event, button, direction);
     });
@@ -272,6 +277,8 @@
     const section = document.createElement("section");
     section.className = "sc-section sc-reusable-elements sc-rail-elements-gallery";
     section.dataset.primitive = "StudioRailElements";
+    section.dataset.subgroup = "03";
+    section.dataset.subgroupTitle = "Rail Elements";
     section.innerHTML = `
       <div class="sc-section-head">
         <h2>Rail Elements</h2>
