@@ -283,6 +283,13 @@ const StudioPanelModule = (id) => {
 };
 
 
+/** Empty, content-sized grid with a canonical split-rail icon header cell. */
+const StudioSplitRailIconGrid = () => {
+  const headings = ["THUMBNAIL", "TITLE", "TAGS", "PROJECTS"];
+  const header = '<div class="sc-split-rail-icon-grid__icon" role="columnheader" aria-label="Grid">' + rail("layout-grid", "start") + '</div>' + headings.map(label => '<div class="sc-split-rail-icon-grid__heading" role="columnheader">' + label + '</div>').join("");
+  const rows = Array.from({length:3},(_,row)=>Array.from({length:5},(_,column)=> '<div class="sc-split-rail-icon-grid__cell" role="gridcell" data-grid-empty-cell aria-label="Empty ' + (row+1) + '-' + (column+1) + '"></div>').join("")).join("");
+  return '<div class="sc-split-rail-icon-grid" data-vt-studio-control="true" data-vt-studio-control-family="module" data-vt-library-component="StudioSplitRailIconGrid" data-size="standard" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-policy="largest" role="grid" aria-label="Split rail icon grid">' + header + rows + '</div>';
+};
 /** Thumbnail preview paired with the canonical responsive segmented control. */
 const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY","MOTION","RESEARCH","THUMBNAIL","VIDEO","VISUALS"];
 const thumbnailSpectrumColor = (index) => PALETTE[index % PALETTE.length];
@@ -440,6 +447,7 @@ const designs = [
   ["StudioUploadFrame", "Upload frame", (_split,id) => StudioUploadFrame(id), "16:9 MEDIA CANVAS · DRAG / DROP · IMAGE PREVIEW"],
   ["StudioVideoCatalogDropdown", "Video catalog dropdown", (_split,id) => StudioVideoCatalogDropdown(id), "SEARCH · FORMAT FILTER · SORT · THUMBNAIL ROWS"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
+  ["StudioSplitRailIconGrid", "Split rail icon grid", () => StudioSplitRailIconGrid(), "EMPTY CONTENT-SIZED GRID · CANONICAL SPLIT RAIL ICON · FOUR COLUMN HEADERS"],
   ["StudioDropdown", "Dropdown", (split, id) => StudioDropdown(split, id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitModule", "Top split module", (split) => StudioTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioTopSplitInputModule", "Top split module · text input header", (split, id) => StudioTopSplitInputModule(split, id), "TEXT INPUT HEADER · NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -703,7 +711,7 @@ function render() {
     const compositionNames = new Set([
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
-      "StudioPanelModule", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioRailElements", "StudioTooltips",
+      "StudioPanelModule", "StudioSplitRailIconGrid", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioRailElements", "StudioTooltips",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const splitCompositionNames = new Set([
