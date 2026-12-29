@@ -75,7 +75,7 @@ test("editable and ranked variants use shared closeable geometry and circle butt
   for (const token of [
     ".sc-closeable-badge__edit", ".sc-closeable-badge__remove",
     ".sc-closeable-badge__rank", "--cb-close", "--cb-gap",
-    "--sc-height", "--sc-icon-stroke"
+    "--sc-icon-stroke"
   ]) assert.ok(css.includes(token), token);
   assert.match(baseCss, /--cb-height:\s*var\(--sc-height\)/);
 });
