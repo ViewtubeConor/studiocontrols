@@ -21,6 +21,8 @@ test("reusable Elements gallery is registered in the existing Elements intermodu
   assert.ok(slider.includes('readout.dataset.geometryException = "wide-readout-1-75"'));
   assert.ok(sliderInput.includes('field.dataset.studioElement = "slider-value-input-readout"'));
   assert.ok(sliderInput.includes('field.dataset.geometryException = "wide-readout-1-75"'));
+  assert.ok(sliderInput.includes("window.StudioInputPrimitive.create("));
+  assert.ok(sliderInput.includes('fieldShell.classList.add("sc-slider-readout", "sc-slider-input__field-shell")'));
   assert.match(source, /element-slider-value-rail"[\s\S]*?value: 100,[\s\S]*?max: 100/);
   assert.match(source, /element-slider-value-input"[\s\S]*?value: 100,[\s\S]*?max: 100/);
 });
