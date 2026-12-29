@@ -29,7 +29,7 @@ test("grid sizing and typography resolve from the selected global Studio tier", 
   const app = await read("../app.js");
   const css = await read("../module-controls.css");
   assert.match(app, /data-size-tier-scope="composition"/);
-  assert.match(app, /data-size="standard"/);
+  assert.doesNotMatch(app, /StudioSplitRailIconGrid" data-size="standard"/);
   assert.match(css, /height:\s*var\(--sc-rail-size\)/);
   assert.match(css, /font-size:\s*var\(--sc-font-size\)/);
   assert.match(css, /font-weight:\s*var\(--sc-weight\)/);

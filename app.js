@@ -288,7 +288,7 @@ const StudioSplitRailIconGrid = () => {
   const headings = ["THUMBNAIL", "TITLE", "TAGS", "PROJECTS"];
   const header = '<div class="sc-split-rail-icon-grid__icon" role="columnheader" aria-label="Grid">' + rail("layout-grid", "start") + '</div>' + headings.map(label => '<div class="sc-split-rail-icon-grid__heading" role="columnheader">' + label + '</div>').join("");
   const rows = Array.from({length:3},(_,row)=>Array.from({length:5},(_,column)=> '<div class="sc-split-rail-icon-grid__cell" role="gridcell" data-grid-empty-cell aria-label="Empty ' + (row+1) + '-' + (column+1) + '"></div>').join("")).join("");
-  return '<div class="sc-split-rail-icon-grid" data-vt-studio-control="true" data-vt-studio-control-family="module" data-vt-library-component="StudioSplitRailIconGrid" data-size="standard" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-policy="largest" role="grid" aria-label="Split rail icon grid">' + header + rows + '</div>';
+  return '<div class="sc-split-rail-icon-grid" data-vt-studio-control="true" data-vt-studio-control-family="module" data-vt-library-component="StudioSplitRailIconGrid" data-size-tier-scope="composition" data-size-tier-base="standard" data-size-tier-policy="largest" role="grid" aria-label="Split rail icon grid">' + header + rows + '</div>';
 };
 /** Thumbnail preview paired with the canonical responsive segmented control. */
 const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY","MOTION","RESEARCH","THUMBNAIL","VIDEO","VISUALS"];
