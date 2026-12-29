@@ -153,5 +153,6 @@ Run:
 - tests/unified-rail-chevron-contract.test.mjs
 - tests/split-rail-geometry.test.mjs
 - tests/rail-element-buttons-combined.test.mjs
+- tests/toolbox-transform-rail-element.test.mjs
 
 These source tests verify the single factory, canonical token ratios, 1:1 square faces, divider/track relationships, disabled color, consumer delegation and script load order. Browser verification is still required for visual parity, focus, touch targets, pointer interaction, animation and responsive behavior.
