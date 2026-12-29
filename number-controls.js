@@ -29,8 +29,8 @@
 
   function createNumberControl({
     id, label = "Number value", value = 0, min = DEFAULT_MIN, max = DEFAULT_MAX,
-    step = DEFAULT_STEP, precision, layout = "arrow", arrowSide = "double",
-    disabled = false, holdDelayMs = HOLD_DELAY_MS, repeatIntervalMs = REPEAT_INTERVAL_MS
+    step = DEFAULT_STEP, precision, layout = "arrow", arrowSide = "double", resetLayout = null,
+    resetValue, resetLabel = "Reset value", disabled = false, holdDelayMs = HOLD_DELAY_MS, repeatIntervalMs = REPEAT_INTERVAL_MS
   }) {
     min = Number.isFinite(Number(min)) ? Number(min) : DEFAULT_MIN;
     max = Number.isFinite(Number(max)) ? Number(max) : DEFAULT_MAX;
@@ -44,6 +44,8 @@
     const factor = 10 ** decimals;
     const normalize = (next) => Math.round(Math.max(min, Math.min(max, Number(next) || 0)) * factor) / factor;
     let current = normalize(value);
+    const baseline = normalize(resetValue === undefined ? value : resetValue);
+    let resetButton = null;
     let repeatTimer = null;
     let repeatActive = false;
     let heldButton = null;
@@ -73,6 +75,7 @@
       face.dataset.motion = "rest";
       if (lowerButton) lowerButton.disabled = disabled || current <= min;
       if (upperButton) upperButton.disabled = disabled || current >= max;
+      if (resetButton) resetButton.disabled = disabled || current === baseline;
     };
     const stepValue = (direction) => {
       if (disabled) return;
@@ -122,9 +125,52 @@
         ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
       }
     });
+    // Canonical direction contracts: directions:["up","down"], directions:["left"], directions:["right"].
     const side = (position) => makeChevronRail(position,["up","down"]);
     const arrow = (position) => makeChevronRail(position,[position === "start" ? "left" : "right"]);
-    if (layout === "side") {
+    if (resetLayout) {
+      const layouts = {
+        "double-reset-left": ["reset", "chevron-left", "value", "chevron-right"],
+        "double-reset-right": ["chevron-left", "value", "chevron-right", "reset"],
+        "side-reset-left-rail-first": ["reset", "chevron-up-down", "value"],
+        "side-reset-left-value-first": ["reset", "value", "chevron-up-down"],
+        "side-reset-right-rail-first": ["chevron-up-down", "value", "reset"],
+        "side-reset-right-value-first": ["value", "chevron-up-down", "reset"]
+      };
+      const order = layouts[resetLayout];
+      if (!order) throw new TypeError("Unknown number counter reset layout: " + resetLayout);
+      root.classList.add("sc-number-reset-control");
+      root.dataset.resetLayout = resetLayout;
+      const leftRail = () => {
+        const rail = arrow("start"); lowerButton = rail.querySelector("button"); return rail;
+      };
+      const rightRail = () => {
+        const rail = arrow("end"); upperButton = rail.querySelector("button"); return rail;
+      };
+      const verticalRail = () => {
+        const rail = side("start");
+        const buttons = rail.querySelectorAll("button");
+        upperButton = buttons[0]; lowerButton = buttons[1];
+        return rail;
+      };
+      resetButton = window.StudioRailElements.createResetButton({
+        label: resetLabel, disabled: disabled || current === baseline,
+        className: "sc-number-reset-cell sc-rail-element sc-rail-element--reset",
+        onActivate: () => root.reset()
+      });
+      resetButton.dataset.resetSection = "X";
+      const sections = {
+        reset: resetButton,
+        "chevron-left": leftRail,
+        "chevron-right": rightRail,
+        "chevron-up-down": verticalRail,
+        value: face
+      };
+      order.forEach((section) => {
+        const create = sections[section];
+        root.append(typeof create === "function" ? create() : create);
+      });
+    } else if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
       upperButton = rail.querySelectorAll("button")[0];
       lowerButton = rail.querySelectorAll("button")[1];
@@ -152,12 +198,34 @@
       current = normalize(numeric); paint(); return true;
     };
     root.getValue = () => current;
+    root.resetValue = baseline;
+    root.reset = () => {
+      if (disabled || current === baseline) return false;
+      stopRepeat();
+      const previous = current;
+      current = baseline;
+      paint();
+      face.dataset.motion = "reset";
+      root.dispatchEvent(new CustomEvent("numberreset", { bubbles:true, detail:{ value:current, previousValue:previous, resetValue:baseline } }));
+      root.dispatchEvent(new CustomEvent("numberchange", { bubbles:true, detail:{ value:current, previousValue:previous, min, max, step, reset:true } }));
+      return true;
+    };
     root.destroy = () => {
       stopRepeat();
       root.querySelectorAll("[data-press-holding]").forEach((button) => delete button.dataset.pressHolding);
       focus.clear();
     };
     return root;
+  }
+
+  function createResetNumberControl({ id, label = "Number value", value = 0, resetValue, min = DEFAULT_MIN, max = DEFAULT_MAX, step = DEFAULT_STEP, precision, layout = "double-reset-left", disabled = false, resetLabel = "Reset value" }) {
+    const sideLayout = layout.startsWith("side-");
+    return createNumberControl({
+      id, label, value, resetValue, min, max, step, precision,
+      layout: sideLayout ? "side" : "arrow",
+      arrowSide: sideLayout ? "left" : "double",
+      resetLayout: layout, disabled, resetLabel
+    });
   }
 
   function doubleSideNumberCounter({ id, left, right, variant = "v1", rightAppearance = "primary", disabled = false }) {
@@ -225,13 +293,13 @@
     return root;
   }
 
-  window.StudioNumberControls = Object.freeze({ createNumberControl, doubleSideNumberCounter, labeledDoubleSideNumberCounter });
+  window.StudioNumberControls = Object.freeze({ createNumberControl, createResetNumberControl, doubleSideNumberCounter, labeledDoubleSideNumberCounter });
   const host = document.querySelector("#direct-primitives");
   if (!host || document.querySelector("[data-primitive-family='number-controls']")) return;
   const section = document.createElement("section");
   section.className = "sc-section sc-number-family";
   section.dataset.primitiveFamily = "number-controls";
-  section.innerHTML = '<div class="sc-section-head"><h2>07 / Number controls</h2><p>VIEWTUBE NUMERIC-COUNTER FAMILY</p></div><p class="sc-number-intro">Numeric counterparts to the shared Word Toggle designs. All counters inherit the same five-tier sizing, paired colors, square split rails, chevrons, focus treatment and motion contract.</p><div class="sc-number-grid" data-number-grid></div>';
+  section.innerHTML = '<div class="sc-section-head"><h2>07 / Number controls</h2><p>VIEWTUBE NUMERIC-COUNTER FAMILY</p></div><p class="sc-number-intro">Numeric counterparts to the shared Word Toggle designs. All counters inherit the eight-tier sizing system, paired colors, square split rails, chevrons, focus treatment and motion contract. Reset Number Counter variants reuse the canonical reset rail and restore their configured baseline.</p><div class="sc-number-grid" data-number-grid></div>';
   const grid = section.querySelector("[data-number-grid]");
   const add = (label, control, wide = false) => {
     const heading = document.createElement("h3");
@@ -253,6 +321,12 @@
     left:{label:"Selected items",value:8,min:0,max:99},
     right:{label:"Total items",value:32,min:0,max:99}
   }), true);
+  add("Double-Sided Counter · Reset Left", createResetNumberControl({ id:"double-reset-left", label:"Quantity", value:12, min:0, max:99, layout:"double-reset-left" }));
+  add("Double-Sided Counter · Reset Right", createResetNumberControl({ id:"double-reset-right", label:"Quantity", value:24, min:0, max:99, layout:"double-reset-right" }));
+  add("Side Counter · Reset Left · Rail Before Value", createResetNumberControl({ id:"side-reset-left-rail-first", label:"Quantity", value:36, min:0, max:99, layout:"side-reset-left-rail-first" }));
+  add("Side Counter · Reset Left · Rail After Value", createResetNumberControl({ id:"side-reset-left-value-first", label:"Quantity", value:48, min:0, max:99, layout:"side-reset-left-value-first" }));
+  add("Side Counter · Reset Right · Rail Before Value", createResetNumberControl({ id:"side-reset-right-rail-first", label:"Quantity", value:60, min:0, max:99, layout:"side-reset-right-rail-first" }));
+  add("Side Counter · Reset Right · Rail After Value", createResetNumberControl({ id:"side-reset-right-value-first", label:"Quantity", value:72, min:0, max:99, layout:"side-reset-right-value-first" }));
   const note = document.createElement("p");
   note.className = "sc-toggle-footnote";
   note.textContent = "Counters support bounded numeric values, configurable step and precision, keyboard adjustment, Home/End bounds, disabled states and press-and-hold repeat.";
