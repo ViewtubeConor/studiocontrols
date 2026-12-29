@@ -32,7 +32,7 @@
 
 
   // The single word-control source used by Arrow, Side and both halves of Double Side.
-  function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel }) {
+  function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel, canStep }) {
     let current = options.indexOf(value);
     if (current < 0) current = 0;
     const root = document.createElement("div");
@@ -67,6 +67,7 @@
       if (disabled || !options.length) return;
       const nextIndex = (current + direction + options.length) % options.length;
       if (nextIndex === current) return;
+      if (canStep && !canStep(direction, options[nextIndex], options[current], nextIndex, current)) return;
       current = nextIndex;
       render(direction);
       root.dispatchEvent(new CustomEvent("wordchange", { bubbles:true, detail:{ value:options[current], index:current } }));
