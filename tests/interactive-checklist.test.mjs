@@ -46,3 +46,9 @@ test("interactive checklist script parses and loads after its primitive dependen
   assert.ok(html.indexOf("./spectrum-tags.js") < html.indexOf("./interactive-checklist.js"));
   assert.ok(html.indexOf("./interactive-checklist.js") < html.indexOf("./library-groups.js"));
 });
+
+
+test("checklist first row has a tier-scaled inset below the module header divider", async () => {
+  const css = await read("../interactive-checklist.css");
+  assert.match(css, /\.sc-checklist-list\s*\{[^}]*padding-top:\s*calc\(8px\s*\*\s*var\(--sc-checklist-scale,\s*1\)\)/s);
+});

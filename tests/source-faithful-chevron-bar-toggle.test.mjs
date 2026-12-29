@@ -27,11 +27,26 @@ test("bar-toggle cells receive tier dimensions inside the organized library subg
   assert.match(css, /\.sc-bar-cell\[data-active=["']true["']\]\s*\{[^}]*background:\s*#000/s);
 });
 
-test("bar toggle continues to render both active and inactive cells from its shared source", async () => {
+test("bar toggle cells are directly selectable, keyboard reachable buttons", async () => {
   const js = await read("word-toggles.js");
   assert.match(js, /cell\.className\s*=\s*["']sc-bar-cell["']/);
+  assert.match(js, /cell\.type\s*=\s*["']button["']/);
+  assert.match(js, /cell\.addEventListener\(["']click["']/);
+  assert.match(js, /selectCell\(index\)/);
+  assert.match(js, /aria-pressed/);
+  assert.match(js, /meter\.setAttribute\(["']role["'],["']meter["']\)/);
+  assert.match(js, /meter\.setAttribute\(["']aria-valuenow["']/);
   assert.match(js, /cell\.dataset\.active\s*=\s*String\(index\s*<\s*filled\)/);
-  assert.match(js, /bars\.append\(cell\)/);
+});
+
+test("bar-toggle fill and empty changes animate one cell at a time and can be retargeted", async () => {
+  const js = await read("word-toggles.js");
+  const css = await read("studio-controls.css");
+  assert.match(js, /--sc-bar-cell-delay/);
+  assert.match(js, /animationGeneration/);
+  assert.match(css, /\.sc-bar-cell\s*\{[^}]*transition:\s*background-color/s);
+  assert.match(css, /transition-delay:\s*var\(--sc-bar-cell-delay/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("all eight size tiers apply bar geometry to the bar-toggle root and library scopes", async () => {

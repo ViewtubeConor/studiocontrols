@@ -189,40 +189,116 @@
     let repeatTimer = null;
     let repeatActive = false;
     let tooltipTimer = null;
+    let cellAnimationTimer = null;
+    let animationGeneration = 0;
+    let cells = [];
     const root = document.createElement("div");
     root.className = "sc-bar-toggle";
     root.dataset.controlId = id;
     root.dataset.size = activeSize;
     root.setAttribute("role","group");
-    root.setAttribute("aria-label","Bar Toggle");
+    root.setAttribute("aria-label",label);
     let left;
     let right;
     const bars = document.createElement("div");
     bars.className = "sc-bar-track";
-    bars.setAttribute("role","meter");
-    bars.setAttribute("aria-label","Level");
-    bars.setAttribute("aria-valuemin","0");
-    bars.setAttribute("aria-valuemax","100");
+    bars.setAttribute("role","group");
+    bars.setAttribute("aria-label",label+" level");
     const tooltip = document.createElement("span");
     tooltip.className = "sc-bar-tooltip";
     tooltip.setAttribute("aria-hidden","true");
-    const paint = () => {
-      const filled = Math.max(0,Math.min(count,Math.round(percent/100*count)));
+    const meter = document.createElement("span");
+    meter.className = "sc-bar-meter-sr-only";
+    meter.setAttribute("role","meter");
+    meter.setAttribute("aria-label",label+" level");
+    meter.setAttribute("aria-valuemin","0");
+    meter.setAttribute("aria-valuemax","100");
+    const filledCount = () => Math.max(0,Math.min(count,Math.round(percent/100*count)));
+    const clearCellAnimation = () => {
+      animationGeneration++;
+      if(cellAnimationTimer!==null) window.clearTimeout(cellAnimationTimer);
+      cellAnimationTimer=null;
+      delete bars.dataset.animating;
+      cells.forEach((cell)=>cell.style.removeProperty("--sc-bar-cell-delay"));
+    };
+    const selectCell = (index) => {
+      if(disabled || index<0 || index>=count) return;
+      const previousFilled=filledCount();
+      const nextPercent=(index+1)/count*100;
+      if(Math.abs(nextPercent-percent)<.0001) return;
+      percent=nextPercent;
+      paint(previousFilled,true);
+      flashTooltip();
+      root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent,index}}));
+    };
+    const createCells = () => {
+      cells=[];
       bars.replaceChildren();
       for(let index=0;index<count;index++){
-        const cell=document.createElement("span");
+        const cell=document.createElement("button");
+        cell.type="button";
         cell.className="sc-bar-cell";
-        cell.dataset.active=String(index<filled);
-        if(filled>0 && index===filled-1) { tooltip.textContent=Math.round(percent)+"%"; cell.append(tooltip); }
+        cell.dataset.index=String(index);
+        cell.disabled=disabled;
+        cell.addEventListener("click",()=>selectCell(index));
+        cell.addEventListener("keydown",(event)=>{
+          let next=index;
+          if(event.key==="ArrowRight"||event.key==="ArrowUp") next=Math.min(count-1,index+1);
+          else if(event.key==="ArrowLeft"||event.key==="ArrowDown") next=Math.max(0,index-1);
+          else if(event.key==="Home") next=0;
+          else if(event.key==="End") next=count-1;
+          else return;
+          event.preventDefault();
+          if(next!==index){selectCell(next);cells[next]?.focus();}
+        });
+        cells.push(cell);
         bars.append(cell);
       }
-      if(filled===0){ tooltip.textContent=Math.round(percent)+"%"; tooltip.classList.add("is-empty"); bars.append(tooltip); }
-      else tooltip.classList.remove("is-empty");
-      bars.setAttribute("aria-valuenow",String(Math.round(percent)));
+    };
+    const paint = (previousFilled=null,animate=false) => {
+      if(cells.length!==count) createCells();
+      if(animate) clearCellAnimation();
+      const filled=filledCount();
+      const reducedMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      cells.forEach((cell,index)=>{
+        cell.dataset.active=String(index<filled);
+        cell.setAttribute("aria-pressed",String(index<filled));
+        cell.setAttribute("aria-label","Set "+label+" to "+Math.round((index+1)/count*100)+" percent");
+        cell.tabIndex=index===Math.max(0,filled-1)?0:-1;
+        const changed=previousFilled!==null && index>=Math.min(previousFilled,filled) && index<Math.max(previousFilled,filled);
+        if(animate && !reducedMotion && changed){
+          const order=filled>previousFilled ? index-previousFilled : previousFilled-1-index;
+          cell.style.setProperty("--sc-bar-cell-delay",(order*55)+"ms");
+        } else cell.style.removeProperty("--sc-bar-cell-delay");
+      });
+      if(filled>0){
+        tooltip.textContent=Math.round(percent)+"%";
+        tooltip.classList.remove("is-empty");
+        cells[filled-1].append(tooltip);
+      } else {
+        tooltip.textContent=Math.round(percent)+"%";
+        tooltip.classList.add("is-empty");
+        bars.append(tooltip);
+      }
+      bars.setAttribute("aria-label",label+" level "+Math.round(percent)+" percent");
+      meter.setAttribute("aria-valuenow",String(Math.round(percent)));
       bars.dataset.barCount=String(count);
       root.dataset.value=String(Math.round(percent));
       if(left) left.disabled=disabled || percent<=0;
       if(right) right.disabled=disabled || percent>=100;
+      if(animate && !reducedMotion && previousFilled!==null && previousFilled!==filled){
+        bars.dataset.animating="true";
+        const generation=animationGeneration;
+        const duration=Math.abs(filled-previousFilled)*55+130;
+        cellAnimationTimer=window.setTimeout(()=>{
+          if(generation!==animationGeneration) return;
+          delete bars.dataset.animating;
+          cells.forEach((cell)=>cell.style.removeProperty("--sc-bar-cell-delay"));
+          cellAnimationTimer=null;
+        },duration);
+      } else if(!animate) {
+        clearCellAnimation();
+      }
     };
     const flashTooltip = () => {
       bars.dataset.adjusting="true";
@@ -233,9 +309,13 @@
     const stepSize = () => 100/count;
     const step = (direction) => {
       if(disabled) return;
+      const previousFilled=filledCount();
       const at=Math.round(percent/stepSize())*stepSize();
-      percent=Math.max(0,Math.min(100,at+direction*stepSize()));
-      paint(); flashTooltip();
+      const nextPercent=Math.max(0,Math.min(100,at+direction*stepSize()));
+      if(nextPercent===percent) return;
+      percent=nextPercent;
+      paint(previousFilled,true);
+      flashTooltip();
       root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
     };
     const leftRail=window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,railLabel:label+" controls"});
@@ -250,7 +330,7 @@
     left.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(-1);}});
     right.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(1);}});
     const focus=focusContract(root);
-    root.append(leftRail,bars,rightRail);
+    root.append(leftRail,bars,rightRail,meter);
     const measure=()=>{
       if(barCount) return;
       const metric=metrics[activeSize]||metrics.standard;
@@ -258,8 +338,8 @@
       const padding=(parseFloat(computed.paddingLeft)||0)+(parseFloat(computed.paddingRight)||0);
       const inner=Math.max(0,bars.clientWidth-padding);
       const gap=parseFloat(computed.columnGap||computed.gap)||metric.gap;
-      count=Math.max(1,Math.min(40,Math.floor((inner+gap)/(metric.bar+gap))||1));
-      paint();
+      const nextCount=Math.max(1,Math.min(40,Math.floor((inner+gap)/(metric.bar+gap))||1));
+      if(nextCount!==count){clearCellAnimation();count=nextCount;paint();}
     };
     paint();
     const sizeSelector=document.querySelector("#size-tier");
@@ -271,7 +351,7 @@
       root._observer=observer;
     }
     root.setValue=(next)=>{percent=Math.max(0,Math.min(100,Number(next)||0));paint();};
-    root.destroy=()=>{stopRepeat();if(tooltipTimer!==null)window.clearTimeout(tooltipTimer);if(root._observer)root._observer.disconnect();focus.clear();};
+    root.destroy=()=>{stopRepeat();clearCellAnimation();if(tooltipTimer!==null)window.clearTimeout(tooltipTimer);if(root._observer)root._observer.disconnect();focus.clear();};
     return root;
   }
 

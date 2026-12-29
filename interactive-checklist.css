@@ -23,6 +23,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
+  padding-top: calc(8px * var(--sc-checklist-scale, 1));
   list-style: none;
 }
 .sc-checklist-row {

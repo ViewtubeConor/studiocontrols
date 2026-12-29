@@ -26,8 +26,11 @@ test("panel module uses square global-tier rails and the read-only StudioTextBox
   assert.match(app, /data-vt-library-component="StudioPanelModule"/);
   assert.match(app, /class="sc-text-box"/);
   assert.match(app, /contenteditable="false"/);
-  assert.match(css, /grid-template-columns:var\(--sc-height\) minmax\(0,1fr\)/);
-  assert.match(css, /aspect-ratio:1\/1/);
+  assert.match(css, /grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/);
+  assert.match(css, /height:var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-panel-rail:last-child\s*\{[^}]*height:var\(--sc-rail-size\)/s);
+  assert.doesNotMatch(css, /\.sc-panel-icon/);
+  assert.doesNotMatch(css, /\.sc-ms-rail svg/);
   assert.match(css, /var\(--sc-focus-ratio\)/);
   assert.ok(html.includes('href="./module-controls.css"'));
 });
@@ -55,4 +58,19 @@ test("collapsing top-split modules preserve all four split layouts alongside a s
   assert.match(css, /data-split="double"\]\[data-end-rail="true"\][\s\S]*?grid-template-columns/);
   assert.match(css, /data-vt-split-right/);
   assert.match(css, /data-chevron-rail/);
+});
+
+
+test("panel and multi-section icon rails use global icon sizing without optical offset hacks", async () => {
+  const css = await read("../module-body-typography.css");
+  assert.match(css, /\.sc-panel-icon svg\s*\{[^}]*width:min\(var\(--sc-icon-size/);
+  assert.match(css, /\.sc-ms-rail svg\s*\{[^}]*width:min\(var\(--sc-icon-size/);
+  assert.doesNotMatch(css, /\.sc-panel-icon svg\s*\{[^}]*transform:/s);
+  assert.doesNotMatch(css, /\.sc-ms-rail svg\s*\{[^}]*transform:/s);
+});
+
+test("panel module rails follow the canonical global split-track geometry", async () => {
+  const css = await read("../module-controls.css");
+  assert.match(css, /\.sc-panel-module\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-panel-rail\s*\{[^}]*height:var\(--sc-split-rail-track\)/s);
 });

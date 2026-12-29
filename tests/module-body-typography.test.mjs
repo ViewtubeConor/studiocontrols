@@ -20,11 +20,12 @@ test("module body typography scales from the global tier and is shared by non-pa
   assert.doesNotMatch(app.match(/const StudioPanelModule =([\s\S]*?)const designs =/)?.[1] || "", /sc-module-body-title|sc-module-body-subtitle/);
 });
 
-test("panel icons use global icon defaults and multi-section rail faces are square", async () => {
+test("panel and multi-section icons use canonical tier sizing and remain optically centered", async () => {
   const shared = await read("../module-body-typography.css");
-  assert.match(shared, /width:min\(var\(--sc-icon-size, var\(--sc-font-size\)\),90%\)/);
+  assert.match(shared, /width:min\(var\(--sc-icon-size,var\(--sc-font-size\)\),calc\(var\(--sc-rail-size\)\*\.9\)\)/);
   assert.match(shared, /stroke-width:var\(--sc-icon-stroke\)/);
-  assert.match(shared, /transform:translateY\(calc\(var\(--sc-height\)\*-.068182\)\)/);
+  assert.doesNotMatch(shared, /\.sc-panel-icon svg\s*\{[^}]*transform:/s);
+  assert.doesNotMatch(shared, /\.sc-ms-rail svg\s*\{[^}]*transform:/s);
   assert.match(shared, /height:calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)/);
   assert.match(shared, /width:calc\(var\(--sc-ms-height\) - var\(--sc-ms-stroke\)\)/);
 });
