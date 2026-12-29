@@ -34,7 +34,7 @@
       const selected = item === current;
       return `<button class="sc-pagination-button sc-pagination-number" type="button" data-page-number="${item}" data-current="${selected}" aria-label="Page ${item}"${selected ? ' aria-current="page" aria-pressed="true"' : ' aria-pressed="false"'}${disabled ? " disabled" : ""}>${item}</button>`;
     }).join("");
-    return `<div class="sc-pagination-scroll"><nav id="${id}" class="sc-pagination-group sc-control sc-split-shell" data-vt-studio-control="true" data-vt-studio-control-family="pagination" data-size="standard" data-current-page="${current}" data-total-pages="${total}" aria-label="Pagination">${nav("first", "First page", icon("first"))}${nav("previous", "Previous page", icon("previous"))}${pages}${nav("next", "Next page", icon("next"))}${nav("last", "Last page", icon("last"))}</nav></div>`;
+    return `<div class="sc-pagination-scroll"><nav id="${id}" class="sc-pagination-group sc-control sc-split-shell" data-vt-studio-control="true" data-vt-studio-control-family="pagination" data-size="standard" data-current-page="${current}" data-total-pages="${total}" data-disabled="${disabled}" aria-label="Pagination">${nav("first", "First page", icon("first"))}${nav("previous", "Previous page", icon("previous"))}${pages}${nav("next", "Next page", icon("next"))}${nav("last", "Last page", icon("last"))}</nav></div>`;
   }
 
   function setPage(group, requestedPage) {
