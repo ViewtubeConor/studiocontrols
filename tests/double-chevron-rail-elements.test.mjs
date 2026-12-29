@@ -98,14 +98,12 @@ test("expandable rail cells retain square minimum width and grow for intrinsic c
   assert.match(rule, /white-space:nowrap/);
 });
 
-test("both directions are catalogued as standalone Rail Elements", () => {
-  assert.match(reusable, /double-chevron-left-rail-button/);
-  assert.match(reusable, /double-chevron-right-rail-button/);
-  assert.match(reusable, /createDoubleChevronButton/);
-  assert.match(source, /section\.dataset\.subgroup = "03"/);
-  assert.match(source, /section\.dataset\.subgroupTitle = "Rail Elements"/);
-  assert.match(source, /function createDoubleChevronRail/);
-  assert.match(source, /createDoubleChevronRail\(\{/);
-  assert.match(source, /createDoubleChevronRail,/);
-  assert.match(source, /button\.addEventListener\("pointerdown"/);
+test("both directions are catalogued inside the StudioRailElements gallery, not Reusable Elements", () => {
+  assert.ok(source.includes("double-chevron-left-rail-action"));
+  assert.ok(source.includes("double-chevron-right-rail-action"));
+  assert.ok(source.includes("createDoubleChevronRail({"));
+  assert.doesNotMatch(reusable, /double-chevron-left-rail-button|double-chevron-right-rail-button/);
+  assert.ok(source.includes('section.dataset.subgroup = "03"'));
+  assert.ok(source.includes('section.dataset.subgroupTitle = "Rail Elements"'));
+  assert.ok(source.includes('button.addEventListener("pointerdown"'));
 });
