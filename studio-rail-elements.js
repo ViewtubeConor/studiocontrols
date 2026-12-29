@@ -223,7 +223,7 @@
   // exposes native buttons so pointer, touch and keyboard activation share one path.
   function createAmPmToggleRail({
     value="AM", disabled=false, onChange=()=>{},
-    railClass="sc-ampm-toggle-rail sc-word-rail sc-split-rail",
+    railClass="sc-ampm-toggle-rail",
     railLabel="Select AM or PM", side="end", size
   }={}) {
     let current = value === "PM" ? "PM" : "AM";
@@ -238,7 +238,7 @@
     const buttons = ["AM", "PM"].map(option => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "sc-side-action sc-ampm-toggle__option";
+      button.className = "sc-ampm-toggle__option";
       button.dataset.half = option;
       button.dataset.railElement = "ampm-option";
       button.textContent = option;

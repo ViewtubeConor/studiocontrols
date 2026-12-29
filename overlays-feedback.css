@@ -117,26 +117,89 @@
 .sc-overlay-portal[data-kind="drawer"][data-side="right"] { justify-items:end; }
 .sc-overlay-portal[data-kind="drawer"][data-side="left"] { justify-items:start; }
 .sc-overlay-dialog {
-  display:flex; flex-direction:column; width:min(100%,520px); max-height:100%;
-  overflow:hidden; border:var(--sco-stroke) solid #000; border-radius:var(--sco-radius); background:#fff;
+  display:flex;
+  flex-direction:column;
+  width:min(100%,520px);
+  max-height:100%;
+  overflow:hidden;
+  flex:0 1 auto;
 }
 .sc-overlay-portal[data-kind="drawer"] .sc-overlay-dialog {
-  width:min(100%,420px); height:100%; border-radius:0; border-top:0; border-bottom:0;
+  width:min(100%,420px);
+  height:100%;
+  border-radius:0;
+  border-top:0;
+  border-bottom:0;
 }
 .sc-overlay-dialog__head {
-  display:grid; grid-template-columns:minmax(0,1fr) var(--sco-h); align-items:stretch;
-  height:var(--sco-h); min-height:var(--sco-h); max-height:var(--sco-h);
-  border-bottom:var(--sco-stroke) solid #000; background:var(--sco-a);
-  font-size:var(--sco-font); font-weight:var(--sc-weight); line-height:1; text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track);
+  flex:0 0 var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  border:0;
+  background:var(--sc-primary);
 }
-.sc-overlay-dialog[data-tone] .sc-overlay-dialog__head { background:var(--sco-tone); }
-.sc-overlay-dialog__title { display:flex; align-items:center; min-width:0; overflow:hidden; padding:0 6px; white-space:nowrap; }
-.sc-overlay-dialog__close { height:auto; min-height:0; border:0; border-left:var(--sco-stroke) solid #000; background:var(--sco-b); font-size:var(--sco-small); }
-.sc-overlay-dialog__body { flex:1 1 auto; overflow:auto; padding:calc(var(--sco-stroke)*4); font-size:var(--sco-body); font-weight:700; line-height:1.35; }
-.sc-overlay-dialog__foot { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:calc(var(--sco-stroke)*2); padding:calc(var(--sco-stroke)*3); border-top:var(--sco-stroke) solid #000; background:color-mix(in srgb,white 80%,var(--sco-a) 20%); }
-.sc-overlay-dialog__foot button { min-height:var(--sco-h); padding:0 calc(var(--sco-h)*.2); border:var(--sco-stroke) solid #000; border-radius:var(--sco-radius); background:var(--sco-a); font-size:var(--sco-small); text-transform:uppercase; }
-.sc-overlay-dialog__foot button[data-variant="danger"] { background:#fa618a; }
+.sc-overlay-dialog[data-tone] > .sc-overlay-dialog__head { background:var(--sco-tone); }
+.sc-overlay-dialog__title {
+  grid-column:1;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  padding:0 calc(var(--sc-height)*.136364);
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:clip;
+  background:transparent;
+  color:#000;
+  font:inherit;
+  text-transform:uppercase;
+}
+.sc-overlay-dialog__close {
+  grid-column:2;
+  grid-row:1;
+  border:0;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+  background:var(--sc-secondary);
+}
+.sc-overlay-dialog__close > svg {
+  display:block;
+  width:min(var(--sc-icon-size,var(--sc-font-size)),90%);
+  height:min(var(--sc-icon-size,var(--sc-font-size)),90%);
+}
+.sc-overlay-dialog__body {
+  flex:1 1 auto;
+  min-height:0;
+  overflow:auto;
+  padding:calc(var(--sc-height)*.272727);
+}
+.sc-overlay-dialog__foot {
+  display:flex;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:calc(var(--sc-stroke)*2);
+  padding:calc(var(--sc-height)*.136364);
+  border-top:var(--sc-stroke) solid var(--sc-border);
+  background:color-mix(in srgb,white 80%,var(--sc-primary) 20%);
+}
+.sc-overlay-dialog__foot .sc-studio-button {
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+}
+.sc-overlay-dialog__foot .sc-studio-button .sc-split-label {
+  background:var(--sc-primary);
+}
+.sc-overlay-dialog__foot .sc-studio-button[data-variant="secondary"] .sc-split-label {
+  background:var(--sc-secondary);
+}
+.sc-overlay-dialog__foot .sc-studio-button[data-variant="danger"] .sc-split-label {
+  background:#fa618a;
+}
 .sc-overlay-toasts { position:fixed; z-index:900; right:12px; bottom:12px; display:grid; gap:8px; width:min(92vw,380px); pointer-events:none; }
 .sc-overlay-toasts > * { width:100%; pointer-events:auto; }
 .sc-overlay-toasts[data-inline="true"] { position:static; width:100%; }

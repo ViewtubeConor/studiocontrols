@@ -8,4 +8,4 @@ Standalone interactive reference for the ViewTube-derived overlay and feedback f
 - Target production reconstruction: `overlays-feedback.js` and `overlays-feedback.css` at the repository root.
 - Status: reference reconstruction; production parity is established only by the implementation tests and review, not by this HTML artifact alone.
 
-The specimen includes a local five-tier switch and interactive popover, modal, drawer, and toast controls. It has no external assets or runtime dependencies.
+The specimen includes a local eight-tier switch and interactive popover, modal, drawer, and toast controls. It has no external assets or runtime dependencies.

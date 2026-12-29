@@ -7,9 +7,9 @@ import vm from "node:vm";
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("overlay runtime exposes exactly the five supported Studio tiers", () => {
+test("overlay runtime exposes exactly the eight supported Studio tiers", () => {
   const runtime = read("overlays-feedback.js");
-  assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]/);
+  assert.ok(runtime.includes('const OVERLAY_TIERS = ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"];'));
   assert.match(runtime, /dataset\.size/);
   assert.match(runtime, /sizeVariant/);
   assert.doesNotThrow(() => new vm.Script(runtime), "overlay runtime must parse as browser JavaScript");
@@ -32,7 +32,7 @@ test("overlay specimen includes all six designs and uses the canonical shared st
   for (const phrase of ["STUDIO OVERLAYS &amp; FEEDBACK", "HOVER ME", "FILTERS", "API QUOTA 90% USED", "CHANNEL AUTH EXPIRED", "SCHEDULED", "OPEN MODAL", "OPEN DRAWER", "PUSH TOAST"]) {
     assert.ok(html.includes(phrase), `missing specimen content: ${phrase}`);
   }
-  for (const asset of ["../../studio-controls.css", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
+  for (const asset of ["../../studio-controls.css", "../../studio-button.js", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
     assert.ok(html.includes(asset), `specimen must load shared asset: ${asset}`);
   }
   for (const api of ["createTooltip", "createPopover", "createAlert", "createModal", "createDrawer", "createToastManager", "mountToastStack"]) {
@@ -134,4 +134,19 @@ test("alerts and toasts inherit all three global text formats, including live to
   assert.match(app, /querySelectorAll\("\[data-text-base\]"\)/);
   assert.match(app, /node\.dataset\.textFormat = format/);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
+});
+
+test("modal and drawer are Studio module compositions with canonical split buttons", () => {
+  const runtime = read("overlays-feedback.js");
+  const css = read("overlays-feedback.css");
+  assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["titanic",\s*"macro",\s*"supreme",\s*"standard",\s*"medium",\s*"compact",\s*"mini",\s*"micro"\]/);
+  assert.match(runtime, /StudioButton\.create\(/);
+  assert.match(runtime, /sc-module sc-overlay-dialog/);
+  assert.match(runtime, /sc-module-head sc-split-shell sc-split-control sc-overlay-dialog__head/);
+  assert.match(runtime, /sc-module-body sc-overlay-dialog__body/);
+  assert.match(runtime, /sc-module-foot sc-overlay-dialog__foot/);
+  assert.match(runtime, /sc-rail sc-split-rail sc-overlay-dialog__close/);
+  assert.match(runtime, /item\.size\s*\|\|\s*actionSize/);
+  assert.match(css, /\.sc-overlay-dialog__foot\s+\.sc-studio-button/);
+  assert.doesNotMatch(css, /\.sc-overlay-dialog__foot button\s*\{/);
 });

@@ -67,3 +67,32 @@ The follow-up in PR #331 restores the source tone palette while preserving canon
 - Alert centre face is transparent over the lighter tone copy; it no longer uses the editable field fill/inset treatment.
 
 The regression tests assert all four source tone colors, lighter copy blend, shared split-shell geometry, global icon sizing, end-rail inheritance, and global text-format propagation. Fresh CI and browser review are tracked in PR #331.
+
+
+## Modal composition + AM/PM rail correction — 2026-12-29
+
+**Branch:** `fix/modal-top-split-ampm-rail-2026-12-29`
+
+### Modal and drawer
+
+- Rebuilt both dialog shells as `.sc-module.sc-overlay-dialog` compositions.
+- Reused the canonical `.sc-module-head` top-split shell, with title restricted to the main grid column and a single canonical end close rail.
+- Reused `.sc-module-body` for content and `.sc-module-foot` for footer structure.
+- Footer actions now require `StudioButton.create()`; no flat-button fallback remains.
+- Default action tier is Medium for Standard/Supreme compositions and Compact for all other tiers. `actions[].size` is the explicit per-action override.
+- Expanded overlay tier support and the standalone reference specimen to all eight global tiers; the specimen now loads `studio-button.js` before the overlay runtime.
+
+### AM/PM rail
+
+- Default rail class is now only `.sc-ampm-toggle-rail`.
+- Option buttons no longer inherit `.sc-side-action`.
+- Explicitly suppress inline borders on the rail and its options, including compatibility selectors for legacy word/split rail classes. The internal AM/PM horizontal divider remains.
+
+### Regression coverage
+
+- Added assertions for the eight-tier allowlist, canonical module composition, Studio Split Button actions, action sizing override, AM/PM class ownership and inline-border suppression.
+- Updated source contracts and reference specimen tier controls.
+
+### Verification status
+
+Automated tests and browser visual verification must be confirmed from the pull request checks and preview before merge. In particular, inspect the modal at all eight tiers, confirm title/close-rail separation, and verify that AM/PM has only one outer perimeter and one internal divider.
