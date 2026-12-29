@@ -55,7 +55,7 @@ See [ViewTube Toolbox and SubToolbox Reference Modules](./VIEWTUBE-TOOLBOX-MODUL
 
 ## Vault and Publisher
 
-The Vault asset list and filmstrip are tier-aware compositions. Row height, preview dimensions, title/input typography, icon geometry, filmstrip controls, and spacing must resolve through canonical composition and component tokens. Square and 16:9 preview modes preserve their aspect ratios.
+The Vault Asset Grid is the canonical tier-aware composition. Row-face geometry, preview dimensions, title and metadata typography, icon geometry, and spacing resolve through canonical composition and component tokens. Square and 16:9 preview modes preserve their aspect ratios.
 
 The Publisher is also tier-aware. Its three quick-date shortcuts remain one compact row; hour and minute groups remain side by side with two-column option grids; labels remain centered; and the footer does not repeat the date already shown in the trigger. Its open panel uses the shared dropdown top-layer and anchoring runtime.
 

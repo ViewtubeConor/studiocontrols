@@ -1,88 +1,30 @@
 # Studio Controls — Confirmed Primitive Library
 
-A standalone, source-led reconstruction of ViewTube Studio Controls primitives and separately catalogued control families. The upstream application is inspected for exact token, primitive and stylesheet contracts; this project does not import ViewTube runtime code.
+A standalone, source-led reconstruction of ViewTube Studio Controls primitives and separately catalogued control families.
 
-## Phase 1: Direct Primitives only
-
-- `StudioSplitButton` — native button perimeter with shared face-only split geometry.
-- `StudioTextInput` — native simple, floating-label and fixed-label input variants.
-- `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces.
-- `StudioSliderInput` — reset-left slider with divided up/down chevrons and an editable numeric value cell sharing the slider value.
-- `StudioDropdown` — single-select listbox and split-rail arrangements.
-- `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
-- `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
-- `StudioSegmentedButton` — exclusive ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
-- `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
-- `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.
-
-The eight global tiers, smallest to largest, are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum. StudioSpectrumTag is a documented Vault-specific geometry exception, not a sixth global size tier.
-
-## Run
-
-Open `index.html` in a browser or serve the repository root with a static file server. No build step or runtime dependency is required.
-
-## Test
-
-Requires Node.js 18 or newer:
+## Run and test
+Open index.html in a browser or serve the repository root with a static file server. Requires Node.js 18 or newer:
 
 ```sh
 npm test
 ```
 
 ## Architecture
+- tokens.css — global token authority, palette pairs and eight selectable tiers.
+- studio-controls.css — consolidated standalone geometry and states.
+- studio-rail-elements.js/.css — canonical reusable rail elements.
+- studio-thumbnail-container.js/.css — canonical thumbnail frame and ratio variants.
+- binary-controls.js — binary control family, including canonical X checkbox factory.
+- spectrum-tags.js — canonical StudioSpectrumTag factory and alphabetical spectrum.
+- vault-asset-grid.js/.css — canonical Vault Asset Grid composition.
+- library-groups.js — primary inventory grouping and Compositions placement.
+- docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md — normative global defaults and exceptions.
+- docs/COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md — composition reference blueprints, child tiers, ownership and scaling.
+- docs/vault-asset-grid-composition.md — Vault Asset Grid implementation contract.
+- reference-html/vault/vault-asset-grid-standard.html — approved standalone HTML reference.
 
-- `tokens.css` — one local global token authority, pair variables and eight tiers
-- `studio-controls.css` — consolidated standalone geometry and states
-- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional- and double-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border
-- `studio-rail-elements-specimen.js` — Rail Elements inventory specimen, including the standalone AM/PM Toggle Rail
-- `docs/studio-ampm-toggle-rail-element.md` — AM/PM Toggle Rail anatomy, API, ownership and Publisher Bar integration contract
-- `docs/double-chevron-rail-elements.md` — First/Last double-chevron Rail Elements and expandable rail-cell geometry
-- `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
-- `side-labels.js` / `side-labels.css` — colored L7 SPINE and black L24 EDGE TAPE side labels, shown in Field Labels and as text-area, text-box and container variants
-- `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
-- `spectrum-tags.js` — ViewTube alphabetical resolver, 12-color spectrum and standalone tag renderer
-- `app.js` — six direct primitive specimens and interactions
-- `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
-- `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
-- `index.html` — Direct Primitives library
-- `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
-- `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
-- `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action
-- `editable-closeable-badges.js` / `editable-closeable-badges.css` — clones the canonical Tags subgroup 2 badge and inserts a pencil button using the exact same circular close-button class and geometry
-- `docs/editable-closeable-badge.md` — editable tag anatomy, source reuse, API and verification contract
-- `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
-- `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
-- `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
-- `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
-- `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
-- `docs/studio-controls-stability-plan.md` — behavior-preserving repository stabilization plan and audit gates
-- `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
-- `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions
-- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth
-- `docs/skills/studio-controls-intelligence/references/element-image-display-system.md` — image/thumbnail frame contract, aspect ratios, API, ownership and visual QA
-- `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
-- `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
-- `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
-- `tests/editable-closeable-badge.test.mjs` — source contract for subgroup placement, canonical clone reuse, identical action-circle styling and inline editing
-- `tests/` — dependency-free source-contract tests
+## Inventory groups
+Buttons; Text Fields; Elements; Overlays & Feedback; Modules; Number Controls; Switches & Toggles; Word Controls & Toggles; Dropdowns; Tags; Badges; Compositions. A specimen has one primary placement; cross-classification is metadata, not duplicate mounting.
 
-The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
-
-## Inventory groups and cross-classification
-
-The library inventory is organized by primary interaction family rather than by implementation file:
-
-1. **Buttons** — standard/split/icon buttons and segmented button groups.
-2. **Text fields** — text inputs, text areas and text boxes.
-3. **Elements** — individual reusable split-rail faces, slider value/input readouts, bar-toggle cells, word-toggle label cells, counter value faces, button text faces and canonical badge elements; field labels, tooltips, status indicators and other element families are catalogued only when their standalone source renderers are verified.
-4. **Overlays & Feedback** — tooltips, popovers, modals, drawers, alerts and toast stacks.
-5. **Modules** — panels, toolbox/sub-toolbox modules, split modules and AI modules.
-6. **Number controls** — numeric counters, sliders, and the combined Slider + Number Input.
-7. **Switches and toggles** — binary controls and RectSwitch.
-8. **Word controls and toggles** — word toggles and their source-faithful variants.
-9. **Dropdowns** — dropdowns, selectors, multi-dropdowns and Publisher Bar.
-10. **Tags** — spectrum tags, editable tags and closeable tags. The closeable badge is subgroup 2; its editable clone is displayed within that same subgroup.
-11. **Badges** — square icon badges, split badges and the badge-switch composition.
-12. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
-
-A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
+## Vault composition governance
+Vault Asset Grid is the sole active Vault asset-grid composition. The former List + Filmstrip runtime is removed from active imports and the Compositions selector. Historical Vault HTML donors remain preserved in reference-html/vault/; see its README for provenance and status.

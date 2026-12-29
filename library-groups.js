@@ -147,7 +147,7 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
-        '[data-primitive-family="vault-asset-list-filmstrip"]',
+        '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         "#component-grid"
       ]
