@@ -906,6 +906,7 @@ The evidence baseline for this revision is the repository's current `main` sourc
 - `docs/skills/studio-controls-intelligence/references/element-chevron-rail-system.md` — canonical chevron and rail contract.
 - `docs/skills/studio-controls-intelligence/references/element-icon-system.md` — icon glyph, rail and button boundaries.
 - `docs/skills/studio-controls-intelligence/references/element-tooltip-system.md` — tooltip treatments and behavior status.
+- `docs/skills/studio-controls-intelligence/references/element-image-display-system.md` — reusable image/thumbnail frame and aspect-ratio variants.
 - `docs/skills/studio-controls-intelligence/references/element-testing-and-visual-qa.md` — element validation and regression.
 - `docs/skills/studio-controls-intelligence/references/composition-architecture.md` — composition reference router.
 - `docs/skills/studio-controls-intelligence/references/composition-design-and-scaling-system.md` — composition blueprint and scaling policies.
