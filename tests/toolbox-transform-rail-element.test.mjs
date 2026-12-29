@@ -32,7 +32,6 @@ test("Toolbox transform button keeps square rail geometry and 600ms spin-fade mo
   assert.match(css, /var\(--sc-icon-stroke\)/);
 });
 
-
 test("Toolbox transform is catalogued only in the dedicated Rail Elements subgroup", async () => {
   const reusable = await read("../studio-reusable-elements.js");
   const rail = await read("../studio-rail-elements.js");
@@ -40,7 +39,7 @@ test("Toolbox transform is catalogued only in the dedicated Rail Elements subgro
   const authoring = await read("../docs/skills/studio-controls-intelligence/references/elements-design-and-authoring-system.md");
   const railContract = await read("../docs/skills/studio-controls-intelligence/references/element-chevron-rail-system.md");
   const groups = await read("../library-groups.js");
-  assert.match(groups, /id: "elements"[\\s\\S]*?StudioRailElements/);
+  assert.match(groups, /id: "elements"[\s\S]*?StudioRailElements/);
   assert.match(rail, /createToolboxTransformButton/);
   assert.match(rail, /toolbox-transform-rail-button/);
   assert.match(rail, /Toolbox Transform Rail Button/);
@@ -55,10 +54,10 @@ test("Toolbox transform is catalogued only in the dedicated Rail Elements subgro
 test("Elements group receives a dedicated Rail Elements subgroup with the standalone transform specimen", async () => {
   const source = await read("../studio-rail-elements.js");
   const groups = await read("../library-groups.js");
-  assert.match(groups, /\\[data-primitive="StudioRailElements"\\]/);
-  assert.match(source, /section\\.dataset\\.primitive = "StudioRailElements"/);
-  assert.match(source, /<h2>Rail Elements<\\/h2>/);
+  assert.match(groups, /\[data-primitive="StudioRailElements"\]/);
+  assert.match(source, /section\.dataset\.primitive = "StudioRailElements"/);
+  assert.match(source, /<h2>Rail Elements<\/h2>/);
   assert.match(source, /createToolboxTransformButton/);
   assert.match(source, /toolbox-transform-rail-button/);
-  assert.match(source, /preview\\.dataset\\.elementPreview = id/);
+  assert.match(source, /preview\.dataset\.elementPreview = id/);
 });
