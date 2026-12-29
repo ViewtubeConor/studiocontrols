@@ -157,15 +157,15 @@ test("binary-control skin density follows the global tier contract", async () =>
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-binary-matrix-viewport\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /\.sc-binary-skin-headings\s*,\s*\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s);
-  assert.ok(css.includes(':root[data-size="supreme"] .sc-binary-skin-headings,:root[data-size="supreme"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
+  assert.ok(css.includes('.sc-binary-family[data-size="supreme"] .sc-binary-skin-headings,.sc-binary-family[data-size="supreme"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
   for (const tier of ["macro", "titanic"]) {
-    assert.ok(css.includes(':root[data-size="' + tier + '"] .sc-binary-skin-headings,:root[data-size="' + tier + '"] .sc-binary-matrix-row { grid-template-columns:repeat(1,minmax(0,1fr)); }'), "missing one-column density for " + tier);
+    assert.ok(css.includes('.sc-binary-family[data-size="' + tier + '"] .sc-binary-skin-headings,.sc-binary-family[data-size="' + tier + '"] .sc-binary-matrix-row { grid-template-columns:repeat(1,minmax(0,1fr)); }'), "missing one-column density for " + tier);
   }
   for (const tier of ["micro", "mini", "compact", "medium"]) {
     assert.ok(!css.includes(':root[data-size="' + tier + '"] .sc-binary-matrix-row'), tier + " should inherit the four-column default");
   }
   assert.ok(css.includes('@media(max-width:360px)'));
-  assert.ok(css.includes(':root[data-size="standard"] .sc-binary-skin-headings,:root[data-size="standard"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
+  assert.ok(css.includes('.sc-binary-family[data-size="standard"] .sc-binary-skin-headings,.sc-binary-family[data-size="standard"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
   assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*min-height:\s*var\(--sc-height\)/s);
 });
 test("binary controls use one compact matrix with five component headings and four skin headings", async () => {
