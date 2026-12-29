@@ -65,6 +65,90 @@
     aspectRatios: Object.freeze(Object.keys(RATIOS))
   });
 
+
+  function createSideLabelVariant(kind, label, tone) {
+    const surface = document.createElement("div");
+    surface.className = "sc-side-label-surface sc-thumbnail-container-side-label";
+    surface.dataset.sideLabel = kind;
+    const tag = document.createElement("span");
+    tag.className = "sc-side-label-tag";
+    tag.setAttribute("aria-hidden", "true");
+    const word = document.createElement("span");
+    word.textContent = label;
+    tag.append(word);
+    const frame = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
+    frame.classList.add("sc-side-label-field");
+    surface.append(tag, frame);
+    return surface;
+  }
+
+  function makeModuleSpecimen(factory, split, kind, label, tone, attribute) {
+    const template = document.createElement("template");
+    template.innerHTML = factory(split).trim();
+    const module = template.content.firstElementChild;
+    if (!module) throw new Error("Unable to create Thumbnail Container module variant");
+    const body = module.querySelector(".sc-module-body");
+    if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
+    module.dataset[attribute] = split;
+    const preview = createSideLabelVariant(kind, label, tone);
+    preview.classList.add("sc-thumbnail-container-module-preview");
+    body.prepend(preview);
+    const stage = document.createElement("article");
+    stage.className = "sc-thumbnail-container-module-variant";
+    const caption = document.createElement("p");
+    caption.className = "sc-thumbnail-container-module__label";
+    caption.textContent = label + " · " + split.toUpperCase();
+    stage.append(module, caption);
+    return stage;
+  }
+
+  function appendCompositionVariants(section) {
+    const api = window.StudioModuleCompositions;
+    if (!api?.topSplit || !api?.collapsingTopSplit) return;
+    const groups = document.createElement("div");
+    groups.className = "sc-thumbnail-container-module__variant-groups";
+
+    const sideGroup = document.createElement("section");
+    sideGroup.className = "sc-thumbnail-container-module__variant-group";
+    const sideHeading = document.createElement("h3");
+    sideHeading.className = "sc-thumbnail-container-module__variant-heading";
+    sideHeading.textContent = "SIDE LABEL TREATMENTS";
+    const sideGrid = document.createElement("div");
+    sideGrid.className = "sc-thumbnail-container-module__side-labels";
+    [
+      { kind: "colored", label: "COLORED SIDE LABEL", tone: 0 },
+      { kind: "black", label: "BLACK SIDE LABEL", tone: 5 }
+    ].forEach(({ kind, label, tone }) => {
+      const item = document.createElement("article");
+      item.className = "sc-thumbnail-container-module-variant";
+      const caption = document.createElement("p");
+      caption.className = "sc-thumbnail-container-module__label";
+      caption.textContent = label;
+      item.append(createSideLabelVariant(kind, label, tone), caption);
+      sideGrid.append(item);
+    });
+    sideGroup.append(sideHeading, sideGrid);
+    groups.append(sideGroup);
+
+    const splitOptions = ["none", "left", "right", "double"];
+    [
+      { factory: api.topSplit, kind: "colored", label: "TOP SPLIT MODULE", tone: 2, attribute: "thumbnailTopSplit" },
+      { factory: api.collapsingTopSplit, kind: "black", label: "COLLAPSING TOP SPLIT MODULE", tone: 8, attribute: "thumbnailCollapsingTopSplit" }
+    ].forEach(({ factory, kind, label, tone, attribute }) => {
+      const group = document.createElement("section");
+      group.className = "sc-thumbnail-container-module__variant-group";
+      const heading = document.createElement("h3");
+      heading.className = "sc-thumbnail-container-module__variant-heading";
+      heading.textContent = label + " · NONE / LEFT / RIGHT / DOUBLE";
+      const grid = document.createElement("div");
+      grid.className = "sc-thumbnail-container-module__module-grid";
+      splitOptions.forEach((split) => grid.append(makeModuleSpecimen(factory, split, kind, label, tone, attribute)));
+      group.append(heading, grid);
+      groups.append(group);
+    });
+    section.append(groups);
+  }
+
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector('[data-primitive="StudioThumbnailContainer"]')) return;
 
@@ -88,5 +172,6 @@
     item.append(preview, label);
     specimens.append(item);
   }
+  appendCompositionVariants(section);
   host.append(section);
 })();
