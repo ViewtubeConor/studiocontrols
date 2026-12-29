@@ -62,6 +62,7 @@
         '[data-primitive="StudioThumbnailSegmentedModule"]',
         '[data-primitive="StudioThumbnailTextInputHeaderModule"]',
         '[data-primitive="StudioPanelModule"]',
+        '[data-primitive="StudioSplitRailIconGrid"]',
         '[data-primitive="StudioTopSplitModule"]',
         '[data-primitive="StudioTopSplitInputModule"]',
         '[data-primitive="StudioTopSplitTextAreaModule"]',
