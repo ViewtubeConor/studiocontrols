@@ -75,6 +75,35 @@ const StudioTextInput = (id) => `
   </div>`;
 
 
+/* Shared DOM form of the canonical text-input primitive. Slider numeric entry
+   composes this exact shell and field instead of creating a parallel input. */
+function createStudioInputPrimitive({
+  id, label = "STUDIO UI", value = "", inputMode = "text", disabled = false
+} = {}) {
+  if (!id) throw new TypeError("StudioInputPrimitive requires an id.");
+  const template = document.createElement("template");
+  template.innerHTML = inputField(id, "simple", "none").trim();
+  const root = template.content.firstElementChild;
+  const field = root?.querySelector(".sc-input");
+  if (!root || !field) throw new Error("Canonical Studio text-input markup could not be created.");
+
+  root.classList.add("sc-input-primitive");
+  root.removeAttribute("data-size");
+  field.removeAttribute("data-size");
+  field.value = String(value);
+  field.inputMode = inputMode;
+  field.autocomplete = "off";
+  field.spellcheck = false;
+  field.disabled = Boolean(disabled);
+  field.setAttribute("aria-label", label);
+  return { root, field };
+}
+
+window.StudioInputPrimitive = Object.freeze({
+  create: createStudioInputPrimitive
+});
+
+
 const StudioTextArea = (id) => `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><textarea id="${id}-simple" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea></div></div></div>`;
 
 
