@@ -50,7 +50,7 @@ test("empty thumbnails use the catalog mountain-and-sun artwork instead of a fla
 test("Video Catalog and Thumbnail Container share one placeholder artwork source", async () => {
   const index = await read("index.html");
   const catalog = await read("video-catalog.js");
-  assert.ok(index.indexOf("studio-thumbnail-container.js") < index.indexOf("video-catalog.js"));
+  assert.ok(index.indexOf('<script defer src="./studio-thumbnail-container.js"') < index.indexOf('<script defer src="./video-catalog.js"'));
   assert.ok(catalog.includes("StudioThumbnailContainer.createPlaceholder"));
 });
 
