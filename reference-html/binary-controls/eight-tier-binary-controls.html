@@ -99,7 +99,7 @@ body[data-tier="macro"] .skin-headings,body[data-tier="macro"] .row,body[data-ti
     document.body.style.setProperty("--h",height+"px");
     document.body.style.setProperty("--radius",({titanic:12,macro:8,supreme:6,standard:6,medium:6,compact:4,mini:3,micro:2})[tier]+"px");
     document.querySelector("#tier-name").textContent=tier.toUpperCase()+" · "+height+"PX";
-    document.querySelector("#density").textContent=(height>76?"1":height>44?"2": "4")+" SKINS PER ROW";
+    document.querySelector("#density").textContent=(height>=76?"1":height>44?"2":"4")+" SKINS PER ROW";
   }
   selector.addEventListener("change",()=>applyTier(selector.value));
   applyTier(selector.value);
