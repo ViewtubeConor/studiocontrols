@@ -1,5 +1,5 @@
-/* Reusable Element specimens are compositions of existing canonical factories.
-   This stylesheet owns only the gallery layout; each element retains its source CSS. */
+/* Reusable Element gallery layout. Each preview is one canonical element node;
+   these rules supply only isolated footprints where a parent normally does so. */
 .sc-reusable-elements {
   width:100%;
   min-width:0;
@@ -54,60 +54,6 @@
 .sc-reusable-element__stage > * {
   min-width:0;
   max-width:100%;
-}
-.sc-reusable-elements__double-rail {
-  display:grid;
-  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
-  align-items:stretch;
-  width:100%;
-  min-height:var(--sc-height);
-  border:var(--sc-stroke) solid var(--sc-border);
-  background:var(--sc-primary);
-}
-.sc-reusable-elements__double-rail > .sc-rail-element:first-child { grid-column:1; }
-.sc-reusable-elements__double-rail > .sc-rail-element:last-child { grid-column:3; }
-.sc-reusable-element [data-element-focus="true"] {
-  outline:var(--sc-stroke) solid var(--sc-border);
-  outline-offset:calc(var(--sc-stroke)*-1);
-}
-.sc-reusable-element [data-slider-track-part="outer-border"] {
-  grid-template-columns:minmax(0,1fr);
-}
-.sc-reusable-element [data-slider-track-part="outer-border"] > .sc-slider-track {
-  grid-column:1;
-}
-.sc-reusable-element .sc-labeled-double-side-toggle,
-.sc-reusable-element .sc-number-control {
-  width:100%;
-  min-width:0;
-}
-.sc-reusable-element .sc-number-control > .sc-number-face {
-  grid-column:1;
-}
-.sc-reusable-element .sc-module-body {
-  width:100%;
-}
-.sc-reusable-element .sc-module-body-title {
-  display:flex;
-  align-items:center;
-  gap:calc(var(--sc-space)*.5);
-}
-.sc-reusable-element__module-icon {
-  display:block;
-  flex:0 0 auto;
-  width:calc(var(--sc-font-size)*.5);
-  height:calc(var(--sc-font-size)*.5);
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--sc-icon-stroke);
-}
-.sc-reusable-element .sc-overlay-popover {
-  position:relative;
-  display:inline-flex;
-  max-width:100%;
-}
-.sc-reusable-element .sc-overlay-popover__panel {
-  z-index:20;
 }
 @media (max-width:700px) {
   .sc-reusable-element {
