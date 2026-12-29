@@ -59,3 +59,8 @@
   border-radius:var(--sc-radius);
   background:var(--sc-secondary);
 }
+
+.sc-slider-input__field[data-standalone-element="true"]:focus,
+.sc-slider-input__field[data-standalone-element="true"]:focus-visible {
+  background:var(--sc-field-focus);
+}
