@@ -251,9 +251,14 @@
     function measureTitle() {
       const label = title.parentElement;
       if (!label || !title.textContent) return;
+      const lineCount = () => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getClientRects().length;
+      };
       let scale = 1;
       title.style.setProperty("--sc-vc-title-scale", String(scale));
-      while (scale > 0.28 && (title.scrollHeight > label.clientHeight + 1 || title.scrollWidth > label.clientWidth + 1)) {
+      while (scale > 0.28 && (lineCount() > 4 || title.scrollHeight > label.clientHeight + 1 || title.scrollWidth > label.clientWidth + 1)) {
         scale = Math.max(0.28, Number((scale - 0.04).toFixed(2)));
         title.style.setProperty("--sc-vc-title-scale", String(scale));
       }
