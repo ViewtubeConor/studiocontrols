@@ -125,6 +125,7 @@
         ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,hold.stop));
       }
     });
+    // Canonical direction contracts: directions:["up","down"], directions:["left"], directions:["right"].
     const side = (position) => makeChevronRail(position,["up","down"]);
     const arrow = (position) => makeChevronRail(position,[position === "start" ? "left" : "right"]);
     if (resetLayout) {
@@ -298,7 +299,7 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-number-family";
   section.dataset.primitiveFamily = "number-controls";
-  section.innerHTML = '<div class="sc-section-head"><h2>07 / Number controls</h2><p>VIEWTUBE NUMERIC-COUNTER FAMILY</p></div><p class="sc-number-intro">Numeric counterparts to the shared Word Toggle designs. All counters inherit the same five-tier sizing, paired colors, square split rails, chevrons, focus treatment and motion contract.</p><div class="sc-number-grid" data-number-grid></div>';
+  section.innerHTML = '<div class="sc-section-head"><h2>07 / Number controls</h2><p>VIEWTUBE NUMERIC-COUNTER FAMILY</p></div><p class="sc-number-intro">Numeric counterparts to the shared Word Toggle designs. All counters inherit the eight-tier sizing system, paired colors, square split rails, chevrons, focus treatment and motion contract. Reset Number Counter variants reuse the canonical reset rail and restore their configured baseline.</p><div class="sc-number-grid" data-number-grid></div>';
   const grid = section.querySelector("[data-number-grid]");
   const add = (label, control, wide = false) => {
     const heading = document.createElement("h3");
