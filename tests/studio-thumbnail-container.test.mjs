@@ -90,8 +90,8 @@ test("Thumbnail Container renders four top-split and four collapsing top-split m
   for (const split of ["none", "left", "right", "double"]) {
     assert.ok(source.includes('"'+split+'"'), "missing split variant "+split);
   }
-  assert.match(source, /data-thumbnail-top-split/);
-  assert.match(source, /data-thumbnail-collapsing-top-split/);
+  assert.match(source, /thumbnailTopSplit/);
+  assert.match(source, /thumbnailCollapsingTopSplit/);
   assert.match(source, /\.sc-module-body/);
   assert.match(source, /StudioThumbnailContainer\.create/);
 });
