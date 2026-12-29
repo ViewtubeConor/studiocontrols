@@ -90,7 +90,7 @@ test("word-control arrow layout supports directional step guards without changin
   assert.match(js, /function createWordControl\([\s\S]*?canStep/);
   assert.match(js, /if\s*\(canStep\s*&&\s*!canStep\(/);
   assert.match(js, /disabled:isStepDisabled/);
-  assert.match(js, /syncRailDisabled\(\)/);
+  assert.match(js, /syncRailDisabled\(\)/);\n  assert.match(js, /current = index; render\(0\); syncRailDisabled\(\)/);
   assert.match(js, /layout:\s*"arrow"/);
   assert.match(js, /arrowSide:\s*"double"/);
 });
