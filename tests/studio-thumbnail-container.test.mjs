@@ -150,3 +150,18 @@ test("thumbnail module specimens contain only edge-to-edge thumbnail media with 
   assert.match(containerCss, /outline:\s*var\(--sc-focus\)\s+solid\s+var\(--sc-secondary\)/);
   assert.match(css, /border:var\(--sc-stroke\) solid var\(--sc-primary\)/);
 });
+
+
+test("thumbnail module variants retain module text and share one body perimeter border", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const css = await read("studio-thumbnail-container.css");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.doesNotMatch(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
+  assert.match(moduleRenderer, /body\.append\(preview\)/);
+  assert.doesNotMatch(moduleRenderer, /body\.replaceChildren\(preview\)/);
+  assert.match(moduleRenderer, /sc-module-body-content/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-module > \.sc-module-body\s*\{[^}]*padding:\s*0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*outline:\s*0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*border:\s*0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*box-shadow:\s*none/);
+});
