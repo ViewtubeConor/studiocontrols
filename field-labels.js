@@ -301,6 +301,24 @@
     if (typeof applyTextFormat === "function") applyTextFormat(document.querySelector("#text-format")?.value || "one-line");
   };
 
+  // Reusable fixed-label Element for compositions that need the canonical Field Labels treatment.
+  function createFixedLabel(text, placement = "top-center") {
+    const host = document.createElement("div");
+    host.className = "sc-fl pb-fixed-label";
+    host.dataset.labelKind = "fixed";
+    host.dataset.labelControl = "element";
+    host.dataset.fieldLabel = "fixed";
+    const tag = document.createElement("span");
+    tag.className = "sc-fl-tag";
+    tag.dataset.placement = placement;
+    tag.dataset.labelKind = "fixed";
+    tag.textContent = String(text || "");
+    tag.setAttribute("aria-hidden", "true");
+    host.append(tag);
+    return host;
+  }
+  window.StudioFieldLabels = Object.freeze({ createFixedLabel });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
 })();
