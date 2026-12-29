@@ -99,5 +99,6 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 
 ## Buttons
 
-- `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
-- Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
+- `buttons/studio-pagination-control-v2.html` — current standalone working Pagination reference, including beginning, middle, end and compact-range examples, interactive page changes and all eight tier previews.
+- Status: current design reference for `StudioPagination`; production source and tests are maintained separately.
+- `buttons/studio-pagination-button-group.html` — earlier historical Pagination reference; retained as design history and not used as the current implementation.
