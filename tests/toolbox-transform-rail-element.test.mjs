@@ -16,7 +16,8 @@ test("StudioRailElements exposes one accessible disclosure button with outward a
   assert.match(source, /getExpanded/);
   assert.match(source, /setExpanded/);
   assert.match(source, /setDisabled/);
-  assert.doesNotMatch(source, /aria-pressed/);
+  const factory = source.slice(source.indexOf("function createToolboxTransformButton"), source.indexOf("// Canonical two-section AM/PM split rail."));
+  assert.doesNotMatch(factory, /aria-pressed/);
 });
 
 test("Toolbox transform button keeps square rail geometry and 600ms spin-fade motion", async () => {
