@@ -6,6 +6,7 @@ const css = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8")
 const js = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const fieldLabelCss = readFileSync(new URL("../field-labels.css", import.meta.url), "utf8");
 
 test("publish bar adds no tier values: geometry comes from tokens.css", () => {
   assert.doesNotMatch(css, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
@@ -120,8 +121,8 @@ test("calendar period navigation is one canonical horizontal arrow-toggle primit
 test("trigger fills its available width in both natural and stacked layouts", () => {
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
   assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
-  assert.match(css, /\.pb-bar\.pb-stacked\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
-  assert.match(css, /\.pb-stacked \.pb-part\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
 
@@ -199,4 +200,6 @@ test("time row removes excess vertical spacing and uses next-tier fixed label si
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-(mini|compact|medium|standard|supreme|macro|titanic)-height\)/);
   assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
+  assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
+  assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
 });
