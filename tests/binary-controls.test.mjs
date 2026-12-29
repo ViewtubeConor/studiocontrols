@@ -93,7 +93,17 @@ test("check and X marks match the library x2 paths and 8px stroke", async () => 
   assert.ok(app.includes('viewBox="0 0 50 50"'));
   assert.ok(app.includes("M 7 26 L 19 39 L 43 11"));
   assert.ok(app.includes("M 10 10 L 40 40") && app.includes("M 40 10 L 10 40"));
-  assert.ok(css.includes("stroke-width:8"));
+  assert.ok(css.includes("stroke-width:var(--sc-binary-mark-stroke)"));
+});
+
+test("binary check and radio marks scale proportionally from the active global tier height", async () => {
+  const css = await read("../studio-controls.css");
+  assert.ok(css.includes("--sc-binary-mark-stroke:calc(var(--sc-height)*.181818)"));
+  assert.ok(css.includes("--sc-binary-radio-stroke:calc(var(--sc-height)*.068182)"));
+  assert.ok(css.includes("stroke-width:var(--sc-binary-mark-stroke)"));
+  assert.ok(css.includes("stroke-width:var(--sc-binary-radio-stroke)"));
+  assert.ok(css.includes("calc(var(--sc-height)*.056818)"));
+  assert.ok(css.includes("calc(var(--sc-height)*.079545)"));
 });
 
 test("X checkbox has its own 8px two-stroke draw animation in every skin", async () => {
@@ -103,7 +113,7 @@ test("X checkbox has its own 8px two-stroke draw animation in every skin", async
   assert.ok(app.includes('data-mark", "xwide"'));
   assert.ok(css.includes(".sc-binary-choice.is-x-checkbox .sc-binary-mark"));
   assert.ok(css.includes(".sc-binary-choice.is-x-checkbox .sc-binary-mark path"));
-  assert.ok(css.includes("stroke-width:8"));
+  assert.ok(css.includes("stroke-width:var(--sc-binary-mark-stroke)"));
   assert.ok(css.includes("stroke-dasharray:100"));
   assert.ok(css.includes("stroke-dashoffset:100"));
   assert.ok(css.includes(".sc-binary-choice.is-x-checkbox.is-on .sc-binary-mark path"));
