@@ -122,11 +122,10 @@ test("calendar period navigation is the canonical Word Controls double-sided Arr
   assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle/);
 });
 
-test("trigger fills its available width in both natural and stacked layouts", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
-  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
-  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
+test("trigger fills its available width with equal date and time columns", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*flex:\s*1 1 0/s);
+  assert.match(css, /\.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 0/s);
 });
 
 
@@ -170,9 +169,10 @@ test("hour and minute labels are created through the canonical fixed-label Eleme
   assert.match(js, /StudioFieldLabels\.createFixedLabel/);
 });
 
-test("trigger date and time sections use natural content widths, not a fractional split", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
-  assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(max-content,1fr\) max-content/);
+test("trigger date and time sections share the available row width equally", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*flex:\s*1 1 0/s);
+  assert.match(css, /\.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 0/s);
 });
 
 test("field label source exposes the reusable fixed-label Element factory", () => {
@@ -194,9 +194,8 @@ test("calendar header is rebuilt from the shared Word Controls Arrow Toggle sour
   assert.doesNotMatch(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
 });
 
-test("publisher trigger remains full width when its two sections wrap", () => {
+test("publisher trigger remains full width when its two equal sections wrap", () => {
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
   assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
   assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
@@ -248,8 +247,9 @@ test("calendar controller inherits canonical word-control geometry and typograph
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
-test("Schedule Now is left-aligned without an empty leading spacer and the menu uses compact section spacing", () => {
+test("Schedule Now has no unused horizontal panel inset and the menu uses compact section spacing", () => {
   assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
+  assert.match(css, /\.pb-foot\s*\{[^}]*padding:[^;]*0\s*0\s*0/s);
   assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
   assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
