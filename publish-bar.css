@@ -93,12 +93,16 @@
   gap:calc(var(--sc-dropdown-row-gap) * .5);
   width:100%;
   min-width:0;
+  max-width:none;
+  max-height:none;
   height:var(--sc-height);
+  aspect-ratio:auto;
   padding:0 calc(var(--sc-dropdown-row-gap) * .5);
   font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);
 }
 .pb-picker-toggle .sc-rail-element__glyph { flex:0 0 auto; width:var(--sc-chevron-size); height:var(--sc-chevron-size); }
 .pb-picker-label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.pb-picker-toggle[data-calendar-picker="year"] .pb-picker-label { font-size:calc(var(--sc-font-size) * .7); }
 .pb-picker-menu { display:grid; gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-row-gap) 0; }
 .pb-month-options { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .pb-year-options { grid-template-columns:repeat(4,minmax(0,1fr)); }
