@@ -7,6 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("Toolbox specimens mount after component rendering and before intermodule grouping", async () => {
   const html = await read("../index.html");
   const at = (needle) => html.indexOf(needle);
+  assert.ok(at('src="./studio-rail-elements.js"') < at('src="./toolbox-modules.js"'));
   assert.ok(at('src="./toolbox-modules.js"') > at('src="./component-grid.js"'));
   assert.ok(at('src="./toolbox-modules.js"') < at('src="./library-groups.js"'));
   assert.ok(at('href="./toolbox-modules.css"') > at('href="./module-header-geometry.css"'));
