@@ -302,8 +302,7 @@
         createChevronRail({
           side: "start",
           directions: [direction],
-          railLabel: direction.charAt(0).toUpperCase() + direction.slice(1) + " chevron action",
-          railClass: "sc-chevron-button-rail"
+          railLabel: direction.charAt(0).toUpperCase() + direction.slice(1) + " chevron action"
         })
       );
     });
