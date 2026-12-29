@@ -5,6 +5,10 @@
     left:"m15 18-6-6 6-6", right:"m9 18 6-6-6-6",
     up:"m18 15-6-6-6 6", down:"m6 9 6 6 6-6"
   });
+  const DOUBLE_PATHS = Object.freeze({
+    left: ["m18 18-6-6 6-6", "M10 18 4 12l6-6"],
+    right: ["m6 18 6-6-6-6", "M14 18l6-6-6-6"]
+  });
   const DELTAS = Object.freeze({ left:-1, down:-1, right:1, up:1 });
   const LABELS = Object.freeze({ left:"Previous", down:"Decrease", right:"Next", up:"Increase" });
   const RESET_PATHS = [
@@ -21,6 +25,33 @@
       ? "var(--sc-rail-chevron-stacked-stroke)"
       : "var(--sc-rail-chevron-stroke)";
     return '<svg class="' + className + '" data-chevron-direction="' + direction + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + stroke + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + PATHS[direction] + '"/></svg>';
+  }
+
+  function doubleChevronSvg(direction, className = "sc-double-chevron__glyph") {
+    if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
+    const paths = DOUBLE_PATHS[direction].map(path => '<path d="' + path + '"/>').join("");
+    return '<svg class="' + className + '" data-double-chevron-direction="' + direction + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-rail-chevron-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';
+  }
+
+  function createDoubleChevronButton({
+    direction="left", label, disabled=false,
+    className="sc-rail-element sc-rail-element--double-chevron",
+    onActivate
+  }={}) {
+    if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.dataset.railElement = "double-chevron";
+    button.dataset.direction = direction;
+    button.dataset.chevronVariant = "double";
+    button.setAttribute("aria-label", label || (direction === "left" ? "First page" : "Last page"));
+    button.disabled = Boolean(disabled);
+    button.innerHTML = doubleChevronSvg(direction);
+    if (onActivate) button.addEventListener("click", event => {
+      if (!button.disabled) onActivate(event, button, direction);
+    });
+    return button;
   }
 
   function popChevron(button) {
