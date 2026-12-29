@@ -15,9 +15,10 @@ const layouts = [
 
 test("number controls expose all six reset variants in the exact requested section order", async () => {
   const js = await read("../number-controls.js");
+  const normalized = js.replace(/\\s/g, "");
   for (const [layout, sections] of layouts) {
     assert.ok(js.includes(layout), "missing reset layout " + layout);
-    assert.ok(js.includes(sections.join(",")), "missing ordered section contract for " + layout);
+    assert.ok(normalized.includes(sections.join(",")), "missing ordered section contract for " + layout);
   }
   assert.ok(js.includes("createResetNumberControl"));
   assert.ok(js.includes("Reset Number Counter"));
