@@ -6,11 +6,20 @@ The slider family is rebuilt against the final slider rules in `ViewtubeConor/Vi
 
 - Outer shell: one global control-height tall, three-column grid with a full-height leading rail, center field and trailing value cell; left/right layouts omit the unused cell.
 - Rail cells: exactly one global control height wide, secondary-color fill, black split divider.
-- Trailing value: exactly one global control height wide with secondary fill; default text uses the global 50%-white mix and global text stroke, while focus uses the global active text and stroke colors. It inherits the complete global typography (family, size, weight, tracking, transform and line height) without a slider-specific scale override.
+- Trailing value readout: a deliberate 7:4 (1.75:1) Element geometry exception, with width `calc(var(--sc-height) * 1.75)` and height equal to the active global tier height. At Standard this is 77 × 44px. The width comfortably fits `100` without reducing typography. It uses the secondary fill; default text uses the global 50%-white mix and global text stroke, while focus uses the global active text and stroke colors. Font family, size, weight, tracking, transform, line height and text stroke all inherit the complete global tier defaults—no slider-specific typography scale.
 - Center inset: 18% of global control height on each side; field-rest fill and field-focus fill.
 - Track: a filled primary-to-white horizontal gradient, with the active percentage supplied by the slider value; the visible track is two-thirds of the available center field, centered, and uses the global rounded-rectangle radius with an inset border using the exact global `--sc-stroke` width.
 - Handle: tall rectangular primary-color thumb, 28% of global control height wide and 78% high, with the global border stroke, border color and radius.
 - Native range input keeps keyboard, pointer, accessibility and change/commit behavior.
+
+## Reusable Elements
+
+The two value sections are registered in the Elements intermodule as separate canonical Elements:
+
+- **Slider Value Readout** (`slider-value-readout`) — read-only `<output>` created by `StudioSlider`; owner: `slider-controls.js` + `slider-geometry.css` + the shared slider typography rules in `studio-controls.css`.
+- **Slider Input Value Readout** (`slider-value-input-readout`) — editable numeric input created by `StudioSliderInput`; owner: `slider-input-controls.js` + `studio-slider-input.css`, sharing the exact geometry contract from `slider-geometry.css`.
+
+Both use the same tier-scaled 1.75:1 footprint and global typography. The Elements gallery composes the real production factories; it does not create a parallel readout implementation. All eight tiers are supported by the proportional width/height rule.
 
 ## Layouts
 
