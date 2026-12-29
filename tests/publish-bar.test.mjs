@@ -252,3 +252,21 @@ test("hour and minute fixed labels and option text use the corrected larger tier
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
+
+
+test("calendar month/year controller imports the canonical Word Controls Arrow Toggle", () => {
+  assert.match(js, /StudioWordToggles\\.createWordControl\\(/);
+  assert.match(js, /layout:\\s*"arrow"/);
+  assert.match(js, /arrowSide:\\s*"double"/);
+  assert.match(js, /data-calendar-controller/);
+  assert.doesNotMatch(js, /StudioChevronButtons\\.createRail\\(\\{[\\s\\S]*?directions:\\s*\\["left",\\s*"right"\\]/);
+  assert.doesNotMatch(js, /pb-calendar-period|pb-arrow-toggle/);
+});
+
+test("calendar controller keeps month navigation chronological across year boundaries", () => {
+  assert.match(js, /calendarMonths/);
+  assert.match(js, /monthIndex/);
+  assert.match(js, /year/);
+  assert.match(js, /canStep:/);
+  assert.match(js, /addMonths\\(s\\.view,\\s*delta\\)/);
+});
