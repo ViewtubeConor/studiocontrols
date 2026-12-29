@@ -63,6 +63,13 @@
       face.dataset.motion = direction > 0 ? "next" : direction < 0 ? "previous" : "rest";
       face.dataset.previousValue = previous;
     };
+    const isStepDisabled = (direction) => {
+      if (disabled) return true;
+      if (!canStep || !options.length) return false;
+      const delta = direction === "left" || direction === "up" ? -1 : 1;
+      const nextIndex = (current + delta + options.length) % options.length;
+      return !canStep(delta, options[nextIndex], options[current], nextIndex, current);
+    };
     const step = (direction) => {
       if (disabled || !options.length) return;
       const nextIndex = (current + direction + options.length) % options.length;
@@ -74,13 +81,13 @@
     };
     render(0);
     if (layout === "side") {
-      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled:isStepDisabled,labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
-      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled:isStepDisabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
       root.append(face);
-      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,labels:{right:"Next option"},railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled:isStepDisabled,labels:{right:"Next option"},railLabel:label+" controls"}));
     }
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
