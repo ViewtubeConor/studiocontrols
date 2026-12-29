@@ -15,7 +15,7 @@
   section.dataset.primitiveFamily = "binary-controls";
   section.innerHTML = [
     '<div class="sc-section-head"><h2>07 / Binary Controls</h2><p>STUDIO SWITCH · RADIO · CHECKBOX</p></div>',
-    '<p class="sc-toggle-intro">Twenty specimens inherit the active global size tier. Five components share four skin treatments, arranged 4 / 2 / 1 by tier.</p>',
+    '<p class="sc-toggle-intro">Twenty specimens inherit the active global size tier across all eight global size tiers. Five components share four skin treatments, arranged 4 / 2 / 1 by tier.</p>',
     '<div class="sc-binary-component-headings" data-component-headings><span>ROUND</span><span>RECTANGLE</span><span>RADIO</span><span>CHECKBOX</span><span>X CHECKBOX</span></div>',
     '<div class="sc-binary-matrix-viewport">',
     '<div class="sc-binary-skin-headings" data-skin-headings><span>SOLID</span><span>COLOR SWAP</span><span>BLACK</span><span>WHITE</span></div>',
