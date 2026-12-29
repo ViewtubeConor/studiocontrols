@@ -12,6 +12,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - `buttons/` — segmented button and navigation-control reference specimens.
 - `compositions/` — interactive checklist composition reference and task-priority authoring behavior.
+- `binary-controls/` — five binary control designs, four skin treatments, and the eight-tier global sizing reference.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -101,3 +102,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 
 - `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
 - Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
+
+
+## Binary Controls reference
+
+- [Eight-tier Binary Controls](./binary-controls/eight-tier-binary-controls.html) — interactive standalone comparison of round/rectangular switches, radio, checkbox and X checkbox across Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The specimen keeps all 20 controls while changing density from four to two to one skin variants per row. Reference-only tier selector; production remains governed by GLOBAL SIZE and `tokens.css`.
