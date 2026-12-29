@@ -15,7 +15,9 @@ test("StudioRailElements exposes a native toolbox transform button using the two
   assert.match(source, /M15 15 21 21M15 9l6-6/);
   assert.match(source, /m15 15 6 6m-6-6v4\.8m0-4\.8h4\.8/);
   assert.match(source, /sc-toolbox-transform-stack/);
-  assert.match(source, /prefers-reduced-motion/);
+  assert.match(source, /getExpanded/);
+  assert.match(source, /setExpanded/);
+  assert.match(source, /setDisabled/);
 });
 
 test("toolbox transform rail button keeps square global rail geometry and toolbox spin-fade timing", async () => {
