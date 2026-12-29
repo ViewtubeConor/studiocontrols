@@ -42,7 +42,8 @@ npm test
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
-- `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge and overlay sources
+- `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
+- `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
@@ -52,9 +53,11 @@ npm test
 - `docs/studio-controls-stability-audit.md` — initial file inventory, candidate conflicts and audit status register
 - `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions
 - `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth
+- `docs/skills/studio-controls-intelligence/references/element-image-display-system.md` — image/thumbnail frame contract, aspect ratios, API, ownership and visual QA
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
+- `tests/studio-image-display.test.mjs` — image display ratio, frame, registration and documentation contracts
 - `tests/` — dependency-free source-contract tests
 
 The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
