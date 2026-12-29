@@ -164,6 +164,12 @@ const StudioCollapsingTopSplitModule = (split) => {
     </details>`;
 };
 
+window.StudioModuleCompositions = Object.freeze({
+  topSplit: StudioTopSplitModule,
+  collapsingTopSplit: StudioCollapsingTopSplitModule
+});
+
+
 
 
 
