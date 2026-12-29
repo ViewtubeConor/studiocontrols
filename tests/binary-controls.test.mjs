@@ -220,3 +220,16 @@ test("binary specimen description reflects global tier inheritance instead of fi
   assert.doesNotMatch(app, /Twenty Standard 44px specimens/i);
   assert.match(app, /eight global size tiers/i);
 });
+
+
+test("standalone binary reference exposes all eight tiers and the 4/2/1 density behavior", async () => {
+  const html = await read("../reference-html/binary-controls/eight-tier-binary-controls.html");
+  const index = await read("../reference-html/README.md");
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(html.includes('value="' + tier + '"'), "missing reference tier " + tier);
+  }
+  assert.ok(html.includes('repeat(4,minmax(0,1fr))'));
+  assert.ok(html.includes('repeat(2,minmax(0,1fr))'));
+  assert.ok(html.includes('repeat(1,minmax(0,1fr))'));
+  assert.ok(index.includes("./binary-controls/eight-tier-binary-controls.html"));
+});
