@@ -144,9 +144,9 @@ test("thumbnail module specimens contain only edge-to-edge thumbnail media with 
   assert.doesNotMatch(moduleRenderer, /sc-module-body-content|sc-module-body-title|sc-module-body-subtitle/);
   assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-(?:module|collapsing) > \.sc-module-body\s*\{[^}]*padding:0/);
   assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*margin:0/);
-  assert.match(css, /border-radius:0 0 var\(--sc-radius\) var\(--sc-radius\)/);
+  assert.match(css, /border-radius:0 0 max\(0px,calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)\) max\(0px,calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)\)/);
   assert.match(css, /outline-offset:calc\(var\(--sc-focus\) \* -1\)/);
-  assert.match(css, /border-radius:0 0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)/);
+  assert.match(css, /border-radius:0 0 max\(0px,calc\(var\(--sc-radius\) - 2 \* var\(--sc-stroke\)\)\) max\(0px,calc\(var\(--sc-radius\) - 2 \* var\(--sc-stroke\)\)\)/);
   assert.match(containerCss, /outline:\s*var\(--sc-focus\)\s+solid\s+var\(--sc-secondary\)/);
   assert.match(css, /border:var\(--sc-stroke\) solid var\(--sc-primary\)/);
 });
