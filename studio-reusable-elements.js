@@ -176,6 +176,22 @@
     );
   }
 
+  // Toolbox transform is shown as the pure standalone rail-button Element.
+  // The gallery does not wrap it in a mock split rail or own its animation.
+  if (window.StudioRailElements?.createToolboxTransformButton) {
+    const transformButton = window.StudioRailElements.createToolboxTransformButton({
+      expanded: false,
+      label: "Toggle toolbox expansion"
+    });
+    elementRow(
+      "toolbox-transform-rail-button",
+      "Toolbox Transform Rail Button",
+      "A standalone square rail-section button with the four-arrow outward/inward transform. Its icon group spins and cross-fades between states using the canonical Toolbox motion.",
+      transformButton,
+      { category: "interaction-bearing", tierSupport: "inherits", motion: "toolbox-spin-fade-600ms" }
+    );
+  }
+
   // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
