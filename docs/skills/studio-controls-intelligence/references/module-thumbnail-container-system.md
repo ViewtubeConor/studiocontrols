@@ -114,12 +114,14 @@ This gallery is exclusively for module compositions. Its examples do not use or 
 
 Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.
 
-### Thumbnail module text and shared perimeter contract
+### Thumbnail module media-only body and shared perimeter contract
 
-- Preserve the canonical Top Split and Collapsing Top Split module header text, split rails, body title, subtitle, and nested inner-section content.
-- Append one plain base Thumbnail Container after the module's existing body content. Do not use either side-label treatment inside these module compositions.
-- Keep the body as a zero-padding vertical stack. The text content retains the canonical module-body inset; the thumbnail itself is full width, with zero margin and padding.
+- Preserve the canonical Top Split and Collapsing Top Split module header, header labels, split rails and disclosure behavior.
+- Remove every factory-provided body item from each module specimen, including body titles, subtitles, explanatory copy, text fields and nested inner sections.
+- Mount exactly one plain base Thumbnail Container as the module body's only child. Use `body.replaceChildren(preview)`, not append, so no pre-existing copy or nested content can survive.
+- Do not use either side-label treatment inside these module compositions. Side-label examples remain exclusively in the separate Thumbnail Side Labels gallery.
+- The module body has zero padding; the thumbnail fills the body width and reaches the body perimeter with zero margin and padding.
 - Remove the Thumbnail Container's secondary colored outline in these module specimens.
-- Do not draw a second black perimeter around the thumbnail. The enclosing module's black perimeter is the single shared border for the body and thumbnail: the thumbnail frame reaches the body perimeter exactly, so the two edges coincide as one stroke.
+- Do not draw a second black perimeter around the thumbnail. The enclosing module's black perimeter is the single shared black border for the body and thumbnail.
 - Keep the Thumbnail Container's primary colored inset stroke. Its lower corners follow the module's inner bottom radius; its upper corners remain square at the header/body seam.
 - Keep the thumbnail at 16:9 and preserve its image/placeholder behavior. The outer specimen caption remains gallery metadata, not module content.
