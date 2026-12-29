@@ -111,7 +111,7 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(js.includes('class="pb-q-date"'));
   assert.ok(css.includes(".pb-quick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));"));
   assert.ok(css.includes("min-height:calc(var(--sc-height) * 1.2)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .42)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
 test("calendar period navigation is the canonical Word Controls double-sided Arrow Toggle", () => {
@@ -143,7 +143,7 @@ test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three
   assert.ok(!js.includes("+1 WEEK") && !js.includes('"SATURDAY"'));
   assert.ok(css.includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
   assert.ok(css.includes("min-height:calc(var(--sc-height) * 1.2)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .42)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
 
