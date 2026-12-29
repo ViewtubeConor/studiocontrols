@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const railJs = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
-const specimenJs = readFileSync(new URL("../studio-rail-elements-specimen.js", import.meta.url), "utf8");
+const appJs = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const publishJs = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
 const publishCss = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8");
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -26,15 +26,15 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
 });
 
 test("Rail Elements inventory includes a standalone AM/PM element specimen", () => {
-  assert.match(specimenJs, /section\.dataset\.primitive = "StudioRailElements"/);
-  assert.match(specimenJs, /createAmPmToggleRail/);
-  assert.match(specimenJs, /AM\/PM TOGGLE RAIL/);
+  assert.match(appJs, /data-rail-square="ampm"/);
+  assert.match(appJs, /createAmPmToggleRail/);
+  assert.match(appJs, /AM\/PM TOGGLE/);
   assert.match(index, /studio-rail-elements-specimen\.js/);
 });
 
 test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
+  assert.match(publishJs, /createAmPmToggleRail/);
   assert.ok(publishJs.includes("ampmRail.setValue(half(s.t))"));
-  assert.match(publishJs, /ampmRail\\.setValue\\(half\\(s\\.t\\)\\)/);
   assert.doesNotMatch(publishJs, /<button[^>]+data-half=["']AM["'][^>]*>AM<\/button>/);
   assert.doesNotMatch(publishCss, /\.pb-stack \[data-half\]\[aria-pressed=["']true["']\]/);
 });
