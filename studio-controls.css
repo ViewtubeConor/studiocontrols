@@ -2603,3 +2603,24 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media (prefers-reduced-motion:reduce) {
   .sc-square-icon-button[data-icon-preset="vault-star"] .sc-square-icon-stage svg { transition:none; }
 }
+
+
+/* Collapsing top-split compositions reserve a dedicated final disclosure rail.
+   Optional right split rails occupy the preceding track, so none/left/right/double
+   remain visually distinct without sacrificing the collapse affordance. */
+.sc-collapsing > .sc-module-head[data-split="right"][data-end-rail="true"] {
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track);
+}
+.sc-collapsing > .sc-module-head[data-split="double"][data-end-rail="true"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track);
+}
+.sc-collapsing > .sc-module-head > .sc-rail[data-vt-split-right="true"] {
+  grid-column:-3 / -2;
+  grid-row:1;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-collapsing > .sc-module-head > .sc-rail[data-chevron-rail="true"] {
+  grid-column:-2 / -1;
+  grid-row:1;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
