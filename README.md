@@ -33,7 +33,9 @@ npm test
 
 - `tokens.css` — one local global token authority, pair variables and eight tiers
 - `studio-controls.css` — consolidated standalone geometry and states
-- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron and reset rail factories/states, including the combined Rail element buttons specimen with a shared outer border
+- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border
+- `studio-rail-elements-specimen.js` — Rail Elements inventory specimen, including the standalone AM/PM Toggle Rail
+- `docs/studio-ampm-toggle-rail-element.md` — AM/PM Toggle Rail anatomy, API, ownership and Publisher Bar integration contract
 - `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
 - `side-labels.js` / `side-labels.css` — colored L7 SPINE and black L24 EDGE TAPE side labels, shown in Field Labels and as text-area, text-box and container variants
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
