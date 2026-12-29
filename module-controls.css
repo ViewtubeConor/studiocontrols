@@ -897,6 +897,7 @@
   width:var(--sc-split-rail-track);
   height:var(--sc-rail-size);
   padding:0;
+  border-right:0;
   background:var(--sc-secondary);
 }
 .sc-split-rail-icon-grid__icon > .sc-rail {
