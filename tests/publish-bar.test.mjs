@@ -235,8 +235,8 @@ test("day, hour and minute choices are shorter than square and keep their longes
 });
 
 test("month navigation keeps its canonical left and right buttons side by side", () => {
-  assert.match(css, /\.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
-  assert.match(css, /\.pb-arrow-toggle\[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
+  assert.match(css, /\.pb \.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
+  assert.match(css, /\.pb \.pb-arrow-toggle[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
   assert.match(js, /directions:\s*\["left",\s*"right"\]/);
 });
 
