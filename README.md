@@ -33,9 +33,9 @@ npm test
 
 - `tokens.css` — one local global token authority, pair variables and eight tiers
 - `studio-controls.css` — consolidated standalone geometry and states
-- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border
+- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, single- and double-chevron, reset and AM/PM toggle rail factories/states; includes the expandable rail-cell width contract
 - `studio-rail-elements-specimen.js` — Rail Elements inventory specimen, including the standalone AM/PM Toggle Rail
-- `docs/studio-ampm-toggle-rail-element.md` — AM/PM Toggle Rail anatomy, API, ownership and Publisher Bar integration contract
+- `docs/studio-ampm-toggle-rail-element.md` — AM/PM Toggle Rail anatomy, API, ownership and Publisher Bar integration contract\n- `docs/double-chevron-rail-elements.md` — First/Last double-chevron variants, global-token geometry, expandable-cell sizing and API
 - `interactive-checklist.js` / `interactive-checklist.css` — source-backed interactive checklist composition and standalone completion-bar element
 - `side-labels.js` / `side-labels.css` — colored L7 SPINE and black L24 EDGE TAPE side labels, shown in Field Labels and as text-area, text-box and container variants
 - `spectrum-tags.css` — donor-exact StudioSpectrumTag geometry and specimen layout
@@ -62,7 +62,7 @@ npm test
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
-- `tests/editable-closeable-badge.test.mjs` — source contract for subgroup placement, canonical clone reuse, identical action-circle styling and inline editing
+- `tests/editable-closeable-badge.test.mjs` — source contract for subgroup placement, canonical clone reuse, identical action-circle styling and inline editing\n- `tests/double-chevron-rail-elements.test.mjs` — double-chevron direction, native button API, disabled/callback behavior, global-token geometry and expandable-cell contract
 - `tests/` — dependency-free source-contract tests
 
 The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
