@@ -11,8 +11,9 @@ test("StudioSliderInput composes the canonical reset, divided-chevron slider and
   const css = await read("../studio-slider-input.css");
   const html = await read("../index.html");
   assert.ok(js.includes('layout: "left-reset"'));
-  assert.ok(js.includes('readout.replaceWith(field)'));
-  assert.ok(js.includes('field.className = "sc-slider-readout sc-slider-input__field"'));
+  assert.ok(js.includes("window.StudioInputPrimitive.create("));
+  assert.ok(js.includes('fieldShell.classList.add("sc-slider-readout", "sc-slider-input__field-shell")'));
+  assert.ok(js.includes("readout.replaceWith(fieldShell)"));
   assert.ok(js.includes('root.dataset.vtLibraryComponent = "StudioSliderInput"'));
   assert.ok(css.includes(".sc-slider-input__field"));
   assert.ok(html.includes('<link rel="stylesheet" href="./studio-slider-input.css">'));
@@ -36,16 +37,18 @@ test("StudioSliderInput exposes bounded min-anchored numeric snapping and decima
 test("StudioSliderInput follows the global tier and shared slider value-cell typography", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-slider-input.css");
+  const primitiveCss = await read("../studio-controls.css");
   const geometry = await read("../slider-geometry.css");
   for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
   assert.ok(geometry.includes("var(--sc-slider-readout-width)"));
   assert.ok(css.includes("width:100%"));
-  assert.ok(css.includes("font-size:var(--sc-font-size)"));
-  assert.ok(css.includes("font-weight:var(--sc-weight)"));
-  assert.ok(css.includes("line-height:var(--sc-line)"));
-  assert.ok(css.includes("letter-spacing:var(--sc-tracking)"));
-  assert.ok(css.includes("text-transform:var(--sc-case)"));
-  assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
+  assert.ok(css.includes(".sc-slider-input__field-shell .sc-input"));
+  assert.ok(primitiveCss.includes(".sc-input {"));
+  assert.ok(primitiveCss.includes("font-size:var(--sc-font-size)"));
+  assert.ok(primitiveCss.includes("font-weight:var(--sc-weight)"));
+  assert.ok(primitiveCss.includes("line-height:var(--sc-line)"));
+  assert.ok(primitiveCss.includes("text-transform:uppercase"));
+  assert.ok(primitiveCss.includes(".sc-input:focus,.sc-input:focus-visible"));
   assert.doesNotMatch(css, /font-size:\s*16px/, "mobile must not override the selected global tier");
   const js = await read("../slider-input-controls.js");
   assert.ok(!js.includes('field.dataset.size = "standard"'), "editable readout must inherit the active global tier");
