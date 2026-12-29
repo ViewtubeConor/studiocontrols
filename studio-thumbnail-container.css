@@ -165,9 +165,9 @@
 }
 
 
-/* Thumbnail module specimens: the body is a media-only, edge-to-edge surface.
-   The module header remains as the structural top section, with split rails
-   preserved but its text face removed by the specimen factory. */
+/* Thumbnail module specimens are intentionally media-only. Keep the
+   canonical module header and split rails; the body contains exactly one
+   full-bleed Thumbnail Container and no title, subtitle or nested copy. */
 .sc-thumbnail-container-module-variant > .sc-module > .sc-module-body,
 .sc-thumbnail-container-module-variant > .sc-collapsing > .sc-module-body {
   display:block;
@@ -182,49 +182,7 @@
 }
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
   display:block;
-  width:100%;
-  min-width:0;
-  height:auto;
-  margin:0;
-  padding:0;
-  border-radius:0 0 var(--sc-radius) var(--sc-radius);
-  aspect-ratio:16 / 9;
-  outline-offset:calc(var(--sc-focus) * -1);
-}
-/* Match all three frame strokes to the module-body seam: square at the top,
-   rounded only at the bottom. The primary inset follows the inner radius. */
-.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
-  border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
-}
-
-
-/* Thumbnail module variants retain their canonical header and descriptive copy.
-   The body becomes a vertical text + full-bleed-media stack. The module's own
-   black perimeter is the single shared black border around the body/thumbnail. */
-.sc-thumbnail-container-module-variant > .sc-module > .sc-module-body,
-.sc-thumbnail-container-module-variant > .sc-collapsing > .sc-module-body {
-  display:flex;
-  flex-direction:column;
   box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  min-height:0;
-  margin:0;
-  padding:0;
-  overflow:visible;
-  border-radius:0 0 max(0px,calc(var(--sc-radius) - var(--sc-stroke))) max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
-}
-.sc-thumbnail-container-module-variant .sc-module-body > .sc-module-body-content {
-  box-sizing:border-box;
-  width:100%;
-  min-width:0;
-  margin:0;
-  padding:var(--sc-module-body-inset);
-}
-.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
-  display:block;
-  box-sizing:border-box;
-  flex:0 0 auto;
   width:100%;
   min-width:0;
   height:auto;
@@ -237,9 +195,9 @@
   border-radius:0 0 max(0px,calc(var(--sc-radius) - var(--sc-stroke))) max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
   aspect-ratio:16 / 9;
 }
-/* The secondary outline and duplicate black frame border are intentionally
-   absent here. The enclosing module perimeter supplies that one shared edge;
-   the canonical primary inset stroke remains part of the Thumbnail Container. */
+/* The module perimeter is the one shared black edge; no duplicate black
+   frame or secondary outline is drawn around the embedded thumbnail. The
+   canonical primary inset stroke remains visible over the image. */
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
   border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
 }

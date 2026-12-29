@@ -92,11 +92,11 @@
     if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
     if (module.matches("details.sc-collapsing")) module.open = true;
     module.dataset[attribute] = split;
-    // Preserve the canonical module header and body copy. The thumbnail is
-    // appended as a full-bleed media surface after the module text content.
+    // Keep the canonical module header and split rails, but make the body
+    // media-only: remove all factory-provided text, copy and nested content.
     const preview = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
     preview.classList.add("sc-thumbnail-container-module-preview");
-    body.append(preview);
+    body.replaceChildren(preview);
     const stage = document.createElement("article");
     stage.className = "sc-thumbnail-container-module-variant";
     const caption = document.createElement("p");
