@@ -104,7 +104,7 @@
     root.setValue = (nextValue) => {
       const index = options.indexOf(nextValue);
       if (index < 0) return false;
-      current = index; render(0); return true;
+      current = index; render(0); syncRailDisabled(); return true;
     };
     return root;
   }
