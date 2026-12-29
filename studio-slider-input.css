@@ -46,3 +46,16 @@
   white-space:nowrap;
   border:0;
 }
+
+/* Standalone editable readout uses the same input source and tier typography;
+   only the parent-supplied perimeter and 7:4 footprint are restored here. */
+.sc-slider-input__field[data-standalone-element="true"] {
+  width:calc(var(--sc-height)*1.75);
+  min-width:calc(var(--sc-height)*1.75);
+  max-width:calc(var(--sc-height)*1.75);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-secondary);
+}
