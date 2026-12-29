@@ -10,7 +10,7 @@
   section.innerHTML = `
     <div class="sc-section-head">
       <h2>Reusable Elements</h2>
-      <p>CANONICAL BUILDING BLOCKS · SHARED SOURCE DEMONSTRATIONS</p>
+      <p>CANONICAL BUILDING BLOCKS · INDIVIDUAL STANDALONE ELEMENTS</p>
     </div>
     <div class="sc-reusable-elements__list" data-reusable-elements-list></div>`;
 
@@ -18,6 +18,8 @@
   const fragment = document.createDocumentFragment();
 
   function elementRow(id, title, description, preview, metadata = {}) {
+    if (!preview) return null;
+    preview.dataset.elementPreview = id;
     const row = document.createElement("article");
     row.className = "sc-reusable-element";
     row.dataset.elementId = id;
@@ -33,6 +35,7 @@
     copy.append(heading, detail);
     const stage = document.createElement("div");
     stage.className = "sc-reusable-element__stage";
+    stage.dataset.previewId = id;
     stage.append(preview);
     row.append(copy, stage);
     fragment.append(row);
@@ -45,9 +48,6 @@
     return template.content.firstElementChild;
   }
 
-  function hideSiblings(root, keep) {
-    [...root.children].forEach(child => { if (child !== keep) child.hidden = true; });
-  }
 
   // Split icon cells use the same markup factory consumed by StudioSplitButton,
   // StudioTextInput and StudioDropdown. They are not a parallel rail implementation.
@@ -60,55 +60,28 @@
       splitRail
     );
 
-    const doubleRail = document.createElement("div");
-    doubleRail.className = "sc-reusable-elements__double-rail";
-    doubleRail.innerHTML = window.StudioIcon.rail("search", "start") + window.StudioIcon.rail("panel-top", "end");
-    elementRow(
-      "double-split-icon-rail",
-      "Double Split Icon Rail",
-      "Paired start/end icon rails using the same face geometry and divider ownership as split controls.",
-      doubleRail
-    );
+
   }
 
-  // Slider readout, editable value rail and complete track all come from the
-  // existing StudioSlider / StudioSliderInput factories and their shared CSS.
+  // Readout elements are extracted from their canonical production factories.
+  // Only the individual output/input node is mounted in the gallery.
   if (window.StudioSlider?.create) {
     const slider = window.StudioSlider.create({
       id: "element-slider-value-rail", label: "Slider value", value: 100,
       min: 0, max: 100, step: 1, precision: 0, layout: "left"
     });
     const valueRail = slider.querySelector(".sc-slider-readout");
-    hideSiblings(slider, valueRail);
-    slider.style.gridTemplateColumns = "minmax(0,1fr)";
-    valueRail.style.gridColumn = "1";
+    valueRail.dataset.standaloneElement = "true";
+    slider.destroy?.();
     elementRow(
       "slider-value-rail",
       "Slider Value Readout",
       "Read-only numeric output Element. Its 7:4 footprint fits three-digit values while retaining the complete global typography for the active size tier.",
-      slider,
+      valueRail,
       { category: "informational", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
 
-    const trackSlider = window.StudioSlider.create({
-      id: "element-slider-track", label: "Slider track preview", value: 65,
-      min: 0, max: 100, step: 1, precision: 0, layout: "left"
-    });
-    const track = trackSlider.querySelector(".sc-slider-track");
-    const range = trackSlider.querySelector(".sc-slider-range");
-    hideSiblings(trackSlider, track);
-    trackSlider.style.gridTemplateColumns = "minmax(0,1fr)";
-    track.style.gridColumn = "1";
-    track.dataset.sliderTrackPart = "primary-background";
-    range.dataset.sliderTrackPart = "secondary-progress-and-white-handle";
-    range.style.setProperty("--sc-slider-pct", "65%");
-    trackSlider.dataset.sliderTrackPart = "outer-border";
-    elementRow(
-      "slider-track-section",
-      "Complete Slider Track Section",
-      "One complete track composition: black outer perimeter, primary track background, secondary progress fill, inset border and white rectangular handle. The original range input remains interactive.",
-      trackSlider
-    );
+
   }
 
   if (window.StudioSliderInput?.create) {
@@ -116,20 +89,17 @@
       id: "element-slider-value-input", label: "Slider value", value: 100,
       min: 0, max: 100, step: 1, resetValue: 50
     });
-    const inputSlider = input.querySelector(".sc-slider-control");
     const valueField = input.querySelector(".sc-slider-input__field");
-    if (inputSlider && valueField) {
-      hideSiblings(inputSlider, valueField);
-      inputSlider.style.gridTemplateColumns = "minmax(0,1fr)";
-      valueField.style.gridColumn = "1";
-    }
-    elementRow(
+    valueField.dataset.standaloneElement = "true";
+    const inputRow = elementRow(
       "slider-value-input-rail",
       "Slider Input Value Readout",
       "Editable numeric value Element sharing the readout's 7:4 footprint and full global tier typography; typed values retain canonical bounds and step snapping.",
-      input,
+      valueField,
       { category: "interaction-bearing", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
+    const inputDescription = input.querySelector(".sc-visually-hidden");
+    if (inputDescription && inputRow) inputRow.append(inputDescription);
   }
 
   if (window.StudioWordToggles?.barToggle) {
@@ -139,12 +109,16 @@
     });
     const track = bar.querySelector(".sc-bar-track");
     const firstCell = track?.querySelector(".sc-bar-cell");
-    if (firstCell) firstCell.dataset.elementFocus = "true";
+    if (firstCell) {
+      firstCell.classList.add("sc-reusable-element__standalone-bar-cell");
+      firstCell.dataset.standaloneElement = "true";
+      firstCell.setAttribute("aria-label", "Standalone bar-toggle cell");
+    }
     elementRow(
       "bar-toggle-cell",
       "Bar Toggle Cell",
-      "A real cell from the canonical bar-toggle renderer, shown in its production track and interaction context.",
-      bar
+      "One individual bar cell from the canonical bar-toggle renderer, isolated from its track and neighboring cells.",
+      firstCell
     );
   }
 
@@ -157,14 +131,13 @@
       right: { label: "Sort", options: ["DATE", "VIEWS"], value: "DATE" }
     });
     const label = toggle.querySelector(".sc-labeled-double-side-toggle__label");
-    hideSiblings(toggle, label);
-    toggle.style.gridTemplateColumns = "minmax(0,1fr)";
-    label.style.gridColumn = "1";
+    label.removeAttribute("aria-hidden");
+    label.dataset.standaloneElement = "true";
     elementRow(
       "word-toggle-label-cell",
       "Word Toggle Label Cell",
-      "The center label cell extracted from the production labeled double-side word toggle; typography remains source-owned.",
-      toggle
+      "One individual center label cell from the canonical labeled word-toggle renderer, isolated from both side controls.",
+      label
     );
   }
 
@@ -174,14 +147,12 @@
       min: 0, max: 99, layout: "side", arrowSide: "left"
     });
     const face = counter.querySelector(".sc-number-face");
-    hideSiblings(counter, face);
-    counter.style.gridTemplateColumns = "minmax(0,1fr)";
-    face.style.gridColumn = "1";
+    face.dataset.standaloneElement = "true";
     elementRow(
       "counter-value-cell",
       "Counter Value Cell",
       "The numeric face from the canonical number-control factory, retaining the counter's output semantics and typography.",
-      counter
+      face
     );
   }
 
@@ -193,41 +164,19 @@
       disabled: true
     });
     const face = button.querySelector(".sc-face");
-    if (face) face.dataset.elementId = "button-text-body";
+    if (face) {
+      face.dataset.elementId = "button-text-body";
+      face.dataset.standaloneElement = "true";
+    }
     elementRow(
       "button-text-body",
       "Button Text Body",
       "One-line and title/subtitle button-face content comes from the canonical StudioButton markup factory.",
-      button
+      face
     );
   }
 
-  const moduleBody = document.createElement("div");
-  moduleBody.className = "sc-module-body";
-  const moduleContent = document.createElement("div");
-  moduleContent.className = "sc-module-body-content";
-  const moduleTitle = document.createElement("strong");
-  moduleTitle.className = "sc-module-body-title";
-  const moduleIcon = parseMarkup(window.StudioIcon?.markup?.("chart"));
-  if (moduleIcon) {
-    moduleIcon.classList.add("sc-reusable-element__module-icon");
-    moduleTitle.append(moduleIcon);
-  }
-  moduleTitle.append(document.createTextNode("MODULE TITLE"));
-  const moduleSubtitle = document.createElement("p");
-  moduleSubtitle.className = "sc-module-body-subtitle";
-  moduleSubtitle.textContent = "Supporting module description and content.";
-  moduleContent.append(moduleTitle, moduleSubtitle);
-  moduleBody.append(moduleContent);
-  moduleBody.dataset.elementId = "icon-title-module-body";
-  elementRow(
-    "icon-title-module-body",
-    "Icon Title Module Body",
-    "Shared module body typography and content structure used by title/subtitle module compositions.",
-    moduleBody
-  );
-
-  // The badge face is produced by the existing informational split-badge factory.
+  // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
     split: "left",
@@ -242,29 +191,6 @@
     );
   }
 
-  if (window.StudioOverlays?.createPopover) {
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "sc-overlay-trigger sc-overlay-trigger--secondary";
-    trigger.textContent = "OPEN SURFACE";
-    const content = document.createElement("div");
-    content.className = "sc-overlay-panel-copy";
-    const title = document.createElement("strong");
-    title.textContent = "OVERLAY SURFACE";
-    const body = document.createElement("p");
-    body.textContent = "Shared popover panel surface, border, radius and spacing.";
-    content.append(title, body);
-    const popover = window.StudioOverlays.createPopover({
-      trigger, content, label: "Overlay surface element", sizeVariant: "standard"
-    });
-    popover.dataset.elementId = "overlay-surface-element";
-    elementRow(
-      "overlay-surface-element",
-      "Overlay Surface Element",
-      "An interactive surface from the canonical StudioOverlays popover factory, not a second overlay implementation.",
-      popover
-    );
-  }
 
 
 
