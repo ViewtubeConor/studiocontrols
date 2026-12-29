@@ -76,7 +76,7 @@
     const paintTime = () => {
       timeFace.textContent = clock(s.t);
       timeFace.setAttribute("aria-label", `Publish time ${clock(s.t)} ${half(s.t)}`);
-      root.querySelectorAll("[data-half]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.half === half(s.t))));
+      ampmRail.setValue(half(s.t));
       root.querySelectorAll("[data-h]").forEach((b) => { const on = String(Number(b.dataset.h) % 12 === Math.floor(s.t / 60) % 12); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       root.querySelectorAll("[data-m]").forEach((b) => { const on = String(Number(b.dataset.m) === s.t % 60); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();
