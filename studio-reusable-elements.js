@@ -78,7 +78,7 @@
       "slider-value-rail",
       "Slider Value Readout",
       "Read-only numeric output Element. Its 7:4 footprint fits three-digit values while retaining the complete global typography for the active size tier.",
-      slider,
+      valueRail,
       { category: "informational", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
 
@@ -100,7 +100,7 @@
       "slider-value-input-rail",
       "Slider Input Value Readout",
       "Editable numeric value Element sharing the readout's 7:4 footprint and full global tier typography; typed values retain canonical bounds and step snapping.",
-      input,
+      valueField,
       { category: "interaction-bearing", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
   }
@@ -124,7 +124,7 @@
     elementRow(
       "bar-toggle-cell",
       "Bar Toggle Cell",
-      "A real cell from the canonical bar-toggle renderer, shown in its production track and interaction context.",
+      "One individual bar cell from the canonical bar-toggle renderer, isolated from its track and neighboring cells.",
       firstCell
     );
   }
@@ -143,7 +143,7 @@
     elementRow(
       "word-toggle-label-cell",
       "Word Toggle Label Cell",
-      "The center label cell extracted from the production labeled double-side word toggle; typography remains source-owned.",
+      "One individual center label cell from the canonical labeled word-toggle renderer, isolated from both side controls.",
       label
     );
   }
