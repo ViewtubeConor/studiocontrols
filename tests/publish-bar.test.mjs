@@ -88,9 +88,10 @@ test("publisher menu has a Schedule Now action row with no passed-time status se
   assert.match(js, /q\("\[data-go\]"\)\.disabled = !selectedAvailable/);
 });
 
-test("publisher sections size naturally without fixed date/time or footer ratios", () => {
+test("publisher sections size naturally without fixed date/time or status footer", () => {
   assert.match(css, /\.pb-sides\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
-  assert.match(css, /\.pb-foot\s*\{[^}]*display:\s*flex/);
+  assert.match(css, /\.pb-action-row\s*\{[^}]*display:flex/s);
+  assert.doesNotMatch(js + css, /THAT TIME HAS PASSED|aria-live="polite"|\.pb-foot/);
   assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(0,2fr\) minmax\(0,1fr\)/);
 });
 
@@ -288,10 +289,12 @@ test("quick-date labels are larger but use a reduced text weight", () => {
   assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-weight:\\s*750/s);
 });
 
-test("hour and minute fixed labels use compact same-tier geometry without floating margins", () => {
-  assert.match(css, /\.pb-heads\\s*\\{[^}]*height:var\\(--sc-fl-height\\)/s);
-  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\\s*\\{[^}]*margin:\\s*0[^}]*padding:\\s*0/s);
-  assert.match(css, /\.pb-heads \.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-fl-height\\) \\* \.68\\)/s);
+test("hour and minute headings use simple semantic composition styling", () => {
+  assert.match(js, /data-pb-heading/);
+  assert.doesNotMatch(js, /data-pb-label|StudioFieldLabels\.createFixedLabel/);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* \.55\)/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-weight:\s*800/s);
+  assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
 test("Schedule Now action row only reserves vertical separation", () => {
