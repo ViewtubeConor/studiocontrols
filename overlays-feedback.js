@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const OVERLAY_TIERS = ["supreme", "standard", "compact", "mini", "micro"];
+  const OVERLAY_TIERS = ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"];
   const TONES = ["info", "success", "warning", "danger"];
   const TEXT_FORMATS = ["one-line", "two-line", "title-subtitle"];
   const textFormatOf = (value) => TEXT_FORMATS.includes(value) ? value : "title-subtitle";
@@ -123,6 +123,7 @@
   function createDialog({ kind = "modal", open = false, title, content = "", actions = [], tone, sizeVariant = "standard", size = sizeVariant, side = "right", closeLabel = "Close", onClose }) {
     const safeKind = kind === "drawer" ? "drawer" : "modal";
     const tier = tierOf(size);
+    const actionSize = ["standard", "supreme"].includes(tier) ? "medium" : "compact";
     let opener = null;
     let portal = null;
     let keyHandler = null;
@@ -144,25 +145,42 @@
       portal.dataset.side = side === "left" ? "left" : "right";
       portal.dataset.scOverlaySize = tier;
       portal.dataset.size = tier;
-      const dialog = make("section", "sc-overlay-dialog");
+
+      // A dialog is a composition of canonical Studio module and split-control
+      // primitives. The module owns its perimeter; the header owns one end rail.
+      const dialog = make("section", "sc-module sc-overlay-dialog");
       if (tone && TONES.includes(tone)) dialog.dataset.tone = tone;
       dialog.setAttribute("role", tone === "danger" ? "alertdialog" : "dialog");
       dialog.setAttribute("aria-modal", "true");
       const titleId = `sc-dialog-title-${Math.random().toString(36).slice(2)}`;
       dialog.setAttribute("aria-labelledby", titleId);
-      const head = make("header", "sc-overlay-dialog__head");
-      const heading = make("h2", "sc-overlay-dialog__title", esc(title));
+
+      const head = make("header", "sc-module-head sc-split-shell sc-split-control sc-overlay-dialog__head");
+      head.dataset.split = "none";
+      head.dataset.endRail = "true";
+      const heading = make("h2", "sc-face sc-overlay-dialog__title", esc(title));
       heading.id = titleId;
-      const closeButton = button("×", "sc-overlay-dialog__close", closeLabel);
+      const closeButton = button("", "sc-rail sc-split-rail sc-overlay-dialog__close", closeLabel);
+      closeButton.dataset.rail = "end";
+      closeButton.setAttribute("aria-label", closeLabel);
+      closeButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>';
       closeButton.addEventListener("click", close);
       head.append(heading, closeButton);
-      const body = make("div", "sc-overlay-dialog__body");
+
+      const body = make("div", "sc-module-body sc-overlay-dialog__body");
       if (content instanceof Node) body.append(content); else body.textContent = String(content);
       dialog.append(head, body);
       if (actions.length) {
-        const foot = make("footer", "sc-overlay-dialog__foot");
+        const foot = make("footer", "sc-module-foot sc-overlay-dialog__foot");
         actions.forEach((item) => {
-          const actionButton = button(item.label, "", item.label);
+          const actionButton = globalThis.StudioButton?.create
+            ? globalThis.StudioButton.create({
+                label: item.label,
+                size: item.size || actionSize,
+                className: "sc-overlay-dialog__action",
+                ariaLabel: item.label
+              })
+            : button(item.label, "sc-control sc-split-shell sc-split-control sc-button sc-studio-button sc-overlay-dialog__action", item.label);
           if (item.variant) actionButton.dataset.variant = item.variant;
           actionButton.addEventListener("click", () => { item.onClick?.(); if (item.close !== false) close(); });
           foot.append(actionButton);
