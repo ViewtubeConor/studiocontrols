@@ -163,3 +163,44 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+/* Thumbnail module specimens: the body is a media-only, edge-to-edge surface.
+   The module header remains as the structural top section, with split rails
+   preserved but its text face removed by the specimen factory. */
+.sc-thumbnail-container-module-variant > .sc-module > .sc-module-body,
+.sc-thumbnail-container-module-variant > details.sc-module > .sc-module-body {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border-radius:0 0 var(--sc-radius) var(--sc-radius);
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+  margin:0;
+  padding:0;
+  border-radius:0 0 var(--sc-radius) var(--sc-radius);
+  aspect-ratio:16 / 9;
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview > .sc-thumbnail-container {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border-radius:0 0 var(--sc-radius) var(--sc-radius);
+  outline-offset:0;
+}
+/* Match all three frame strokes to the module-body seam: square at the top,
+   rounded only at the bottom. The primary inset follows the inner radius. */
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview > .sc-thumbnail-container::after {
+  border-radius:0 0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke));
+}
