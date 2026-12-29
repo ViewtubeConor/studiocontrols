@@ -1,17 +1,14 @@
 (() => {
   "use strict";
 
-  const RATIOS = Object.freeze({
-    "16:9": "16 / 9",
-    "1:1": "1 / 1",
-    "9:16": "9 / 16"
-  });
+  const RATIOS = Object.freeze({ "16:9": "16 / 9", "1:1": "1 / 1", "9:16": "9 / 16" });
   const PALETTE = Object.freeze([
     "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47",
     "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6",
     "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
   ]);
 
+  // One authoritative mountain-and-sun thumbnail stand-in, shared with Video Catalog.
   function createPlaceholder(tone = 0) {
     const index = ((Math.trunc(Number(tone) || 0) % PALETTE.length) + PALETTE.length) % PALETTE.length;
     const base = PALETTE[index];
@@ -30,11 +27,15 @@
       throw new TypeError("Unsupported Thumbnail Container aspect ratio: " + aspectRatio);
     }
 
+    // Reuse the Container module's exact text-box shell. The image replaces only
+    // its pale primary-tinted fill; the black perimeter, secondary outline,
+    // radius and primary inset stroke retain the Container's geometry.
     const frame = document.createElement("figure");
-    frame.className = "sc-thumbnail-container";
+    frame.className = "sc-text-box sc-container sc-thumbnail-container";
     frame.dataset.module = "thumbnail-container";
     frame.dataset.aspectRatio = aspectRatio;
     frame.style.setProperty("--sc-thumbnail-container-ratio", RATIOS[aspectRatio]);
+    frame.setAttribute("aria-label", alt || "Thumbnail preview");
 
     const media = document.createElement("div");
     media.className = "sc-thumbnail-container__media";
@@ -58,12 +59,11 @@
     return frame;
   }
 
-  const api = Object.freeze({
+  window.StudioThumbnailContainer = Object.freeze({
     create,
     createPlaceholder,
     aspectRatios: Object.freeze(Object.keys(RATIOS))
   });
-  window.StudioThumbnailContainer = api;
 
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector('[data-primitive="StudioThumbnailContainer"]')) return;
@@ -71,7 +71,7 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-thumbnail-container-module";
   section.dataset.primitive = "StudioThumbnailContainer";
-  section.innerHTML = '<div class="sc-section-head"><h2>THUMBNAIL CONTAINER</h2><p>STANDALONE MODULE · REUSABLE IMAGE VIEWPORT</p></div><div class="sc-thumbnail-container-module__intro">One reusable thumbnail frame with independent 16:9, 1:1 and 9:16 formats. Empty states use the same mountain-and-sun artwork as the Video Catalog.</div><div class="sc-thumbnail-container-module__specimens" data-thumbnail-container-specimens></div>';
+  section.innerHTML = '<div class="sc-section-head"><h2>THUMBNAIL CONTAINER</h2><p>STANDALONE MODULE · IMAGE-BASED CONTAINER</p></div><div class="sc-thumbnail-container-module__specimens" data-thumbnail-container-specimens></div>';
   const specimens = section.querySelector("[data-thumbnail-container-specimens]");
 
   for (const variant of [
@@ -88,6 +88,5 @@
     item.append(preview, label);
     specimens.append(item);
   }
-
   host.append(section);
 })();
