@@ -2,8 +2,8 @@
 
 **Repository:** ViewtubeConor/studiocontrols  
 **Base:** main  
-**Branch:** feat/binary-controls-eight-tier-integration-2026-12-29  
-**Status:** Implementation in progress; automated and visual verification remain.
+**Branch:** feat/binary-controls-eight-tier-integration-rebased-2026-12-29  
+**Status:** Implemented on the rebased feature branch; PR #402 is open as a draft. Native Node tests and visual verification remain.
 
 ## Goal
 Connect every Binary Controls specimen to the canonical GLOBAL SIZE setting. Support the eight existing tiers: Micro, Mini, Compact, Medium, Standard, Supreme, Macro, Titanic. Do not create a binary-only selector, tier registry, or duplicate global token values.
