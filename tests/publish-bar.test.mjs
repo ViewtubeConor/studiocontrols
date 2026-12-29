@@ -136,3 +136,37 @@ test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
+
+
+test("hour and minute option grids use three columns", () => {
+  assert.match(css, /\.pb-time-options\\s*\\{[^}]*grid-template-columns:\\s*repeat\\(3,minmax\\(0,1fr\\)\\)/s);
+});
+
+test("numeric time buttons and calendar day cells are reduced by thirty percent", () => {
+  assert.match(css, /\.pb-time-options \.sc-option\\s*\\{[^}]*font-size:\\s*calc\\(var\\(--sc-font-size\\) \\* \\.7\\)/s);
+  assert.match(css, /\.pb-g7 \.sc-option\\s*\\{[^}]*font-size:\\s*calc\\(var\\(--sc-font-size\\) \\* \\.84\\)/s);
+});
+
+test("month and year are selectable from arrow-toggle controls in the calendar menu", () => {
+  assert.match(js, /data-calendar-picker="month"/);
+  assert.match(js, /data-calendar-picker="year"/);
+  assert.match(js, /data-calendar-option/);
+  assert.match(js, /createDisclosureButton/);
+});
+
+test("hour and minute labels are created through the canonical fixed-label Element source", () => {
+  assert.match(js, /StudioFieldLabels\\.createFixedLabel/);
+  assert.match(js, /data-field-label="fixed"/);
+  assert.match(js, /data-label-kind="fixed"/);
+});
+
+test("trigger date and time sections use natural content widths, not a fractional split", () => {
+  assert.match(css, /\.pb \.pb-bar\\s*\\{[^}]*grid-template-columns:\\s*max-content max-content/s);
+  assert.doesNotMatch(css, /grid-template-columns:\\s*minmax\\(max-content,1fr\\) max-content/);
+});
+
+test("field label source exposes the reusable fixed-label Element factory", () => {
+  const labels = readFileSync(new URL("../field-labels.js", import.meta.url), "utf8");
+  assert.match(labels, /createFixedLabel/);
+  assert.match(labels, /StudioFieldLabels/);
+});
