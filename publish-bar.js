@@ -106,6 +106,7 @@
       arrowToggle.dataset.calendarArrowToggle = "true";
       q(".pb-calendar-controller").append(arrowToggle);
       const dateStepper = globalThis.StudioChevronButtons.createRail({
+        side: "end",
         directions: ["up", "down"],
         labels: { up: "Next day", down: "Previous day" },
         disabled: (direction) => direction === "down" && s.date <= today,
@@ -184,7 +185,11 @@
     root.addEventListener("keydown", (e) => { if (e.key === "Escape" && s.open) { setOpen(false); dateFace.focus(); } });
 
     root.getValue = () => ({ date: s.date, minutes: s.t });
-    root.destroy = () => { stop(); window.removeEventListener("blur", stop); };
+    root.destroy = () => {
+      stop();
+      window.removeEventListener("blur", stop);
+      globalThis.StudioDropdownLayer?.detach(q(".pb-panel"));
+    };
     paintDate();
     paintTime();
     setOpen(s.open);
