@@ -69,6 +69,7 @@ test("blank values are rejected and committed values notify the caller", () => {
 test("editable badge loads after the canonical closeable badge source", () => {
   assert.ok(html.indexOf("./closeable-badges.js") < html.indexOf("./editable-closeable-badges.js"));
   assert.ok(html.includes("./editable-closeable-badges.css"));
-  assert.doesNotMatch(html, /tag-rank-colors\.js/);
-  assert.doesNotMatch(editableJs, /rankColor|createRankedEditableBadge|sc-closeable-badge__rank/);
+  assert.ok(html.indexOf("./tag-rank-colors.js") < html.indexOf("./editable-closeable-badges.js"));
+  assert.match(editableJs, /createRankedEditableBadge/);
+  assert.match(editableJs, /sc-closeable-badge__rank/);
 });
