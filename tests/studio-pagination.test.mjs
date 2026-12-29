@@ -20,7 +20,7 @@ test("page window normalizes zero, invalid and out-of-range inputs", () => {
   const p = api();
   assert.deepEqual(Array.from(p.pageItems(0, 1)), []);
   assert.deepEqual(Array.from(p.pageItems(5, 0)), []);
-  assert.deepEqual(Array.from(p.pageItems(-3, 9)), [1, 2, 3, 4, 5]);
+  assert.deepEqual(Array.from(p.pageItems(-3, 9)), [1, 2, 3, 4, "…", 9]);
   assert.deepEqual(Array.from(p.pageItems(99, 5)), [1, 2, 3, 4, 5]);
   assert.deepEqual(Array.from(p.pageItems(2.8, 5)), [1, 2, 3, 4, 5]);
   assert.deepEqual(Array.from(p.pageItems(NaN, 5)), [1, 2, 3, 4, 5]);
