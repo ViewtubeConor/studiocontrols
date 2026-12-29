@@ -114,11 +114,12 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
-test("calendar period navigation is one canonical horizontal arrow-toggle primitive", () => {
-  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
-  assert.match(js, /data-calendar-period/);
-  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
-  assert.match(js, /onStep:\s*\(delta\)\s*=>/);
+test("calendar period navigation is the canonical Word Controls double-sided Arrow Toggle", () => {
+  assert.match(js, /StudioWordToggles\.createWordControl/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+  assert.match(js, /data-calendar-controller/);
+  assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle/);
 });
 
 test("trigger fills its available width in both natural and stacked layouts", () => {
