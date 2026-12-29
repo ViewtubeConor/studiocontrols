@@ -46,6 +46,9 @@ npm test
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
+- `editable-closeable-badges.js` / `editable-closeable-badges.css` — editable two-action and ranked three-circle closeable badge variants
+- `tag-rank-colors.js` — standalone adapter synchronized with ViewTube's current tag-rank color bands
+- `docs/editable-ranked-closeable-badges.md` — anatomy, API, rank-color ownership and verification contract
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
