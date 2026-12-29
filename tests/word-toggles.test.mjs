@@ -95,3 +95,12 @@ test("word-control arrow layout supports directional step guards without changin
   assert.match(js, /layout:\s*"arrow"/);
   assert.match(js, /arrowSide:\s*"double"/);
 });
+
+
+test("Arrow Toggle honors a directional boundary guard when the caller supplies one", async () => {
+  const js = await read("../word-toggles.js");
+  assert.match(js, /function createWordControl\(\{[\s\S]*?canStep/);
+  assert.match(js, /const nextIndex = current \+ direction/);
+  assert.match(js, /canStep\(direction, options\[nextIndex\], options\[current\]\)/);
+  assert.match(js, /if \(canStep && !canStep\(direction, options\[nextIndex\], options\[current\]\)\) return/);
+});
