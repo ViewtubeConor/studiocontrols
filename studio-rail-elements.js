@@ -133,6 +133,45 @@
     return button;
   }
 
+  // Reusable Toolbox/SubToolbox transform rail button. The two icon states
+  // intentionally mirror the reference module's four-arrow spin/fade treatment.
+  function createToolboxTransformButton({
+    expanded=false, label="Toggle toolbox expansion icon", disabled=false,
+    onChange=()=>{}, className="sc-rail-element sc-rail-element--icon-button sc-rail-element--toolbox-transform"
+  }={}) {
+    let current = Boolean(expanded);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.dataset.railElement = "toolbox-transform";
+    button.setAttribute("aria-label", label);
+    button.disabled = Boolean(disabled);
+    const outward = "M15 15 21 21M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M9 9 3 3";
+    const inward = "m15 15 6 6m-6-6v4.8m0-4.8h4.8M9 19.8V15H4.2M9 15l-6 6M15 4.2V9h4.8M15 9l6-6M9 4.2V9H4.2M9 9 3 3";
+    const svg = (kind, path) => '<svg class="sc-toolbox-transform-icon sc-toolbox-transform-icon--' + kind + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+    button.innerHTML = '<span class="sc-toolbox-transform-stack" aria-hidden="true">' +
+      svg("outward", outward) + svg("inward", inward) + '</span>';
+
+    const sync = () => {
+      button.setAttribute("aria-pressed", String(current));
+      button.dataset.expanded = String(current);
+    };
+    button.addEventListener("click", event => {
+      if (button.disabled) return;
+      current = !current;
+      sync();
+      onChange(current, event, button);
+    });
+    button.getExpanded = () => current;
+    button.setExpanded = next => {
+      current = Boolean(next);
+      sync();
+    };
+    button.setDisabled = next => { button.disabled = Boolean(next); };
+    sync();
+    return button;
+  }
+
   // Canonical two-section AM/PM split rail. It owns exclusive selection and
   // exposes native buttons so pointer, touch and keyboard activation share one path.
   function createAmPmToggleRail({
@@ -197,6 +236,6 @@
 
   globalThis.StudioRailElements = Object.freeze({
     chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton, createAmPmToggleRail
+    createDisclosureButton, createResetButton, createIconButton, createToolboxTransformButton, createAmPmToggleRail
   });
 })();
