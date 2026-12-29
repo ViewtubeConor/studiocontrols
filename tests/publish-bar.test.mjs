@@ -27,10 +27,10 @@ test("trigger text inherits the library face and weight", () => {
 });
 
 test("time and date steppers both use the canonical Chevron Buttons rail factory", () => {
-  assert.match(js, /StudioChevronButtons\\.createRail\\(\\{[\\s\\S]*?directions:\\s*\\["up",\\s*"down"\\]/);
-  assert.match(js, /railClass:\\s*"sc-word-rail sc-split-rail pb-stack/);
-  assert.match(js, /labels:\\s*\\{\\s*up:/);
-  assert.doesNotMatch(js, /StudioRailElements\\.chevronSvg/);
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["up",\s*"down"\]/);
+  assert.match(js, /railClass:\s*"sc-word-rail sc-split-rail pb-stack/);
+  assert.match(js, /labels:\s*\{\s*up:/);
+  assert.doesNotMatch(js, /StudioRailElements\.chevronSvg/);
 });
 
 test("press and hold matches the number-controls delay and repeat", () => {
@@ -224,28 +224,28 @@ test("quick-date shortcuts close the menu after selecting their date", () => {
 
 
 test("day, hour and minute choices are shorter than square and keep their longest values readable", () => {
-  assert.match(css, /\\.pb-g7 \\.sc-option\\s*\\{[^}]*height:calc\\(var\\(--sc-height\\) \\* \\.82\\)[^}]*aspect-ratio:\\s*auto/s);
-  assert.match(css, /\\.pb-time-options \\.sc-option\\s*\\{[^}]*height:calc\\(var\\(--sc-height\\) \\* \\.82\\)[^}]*aspect-ratio:\\s*auto/s);
-  assert.match(css, /\\.pb-time-options \\.sc-option\\s*\\{[^}]*font-size:min\\(/s);
-  assert.match(css, /\\.pb-g7 \\.sc-option\\s*\\{[^}]*font-size:min\\(/s);
-  assert.match(js, /":" \\+ pad\\(i \\* 5\\)/);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*aspect-ratio:\s*auto/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*aspect-ratio:\s*auto/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(js, /":" \+ pad\(i \* 5\)/);
 });
 
 test("month navigation keeps its canonical left and right buttons side by side", () => {
-  assert.match(css, /\\.pb-arrow-toggle\\s*\\{[^}]*display:flex[^}]*flex-direction:row/s);
-  assert.match(css, /\\.pb-arrow-toggle\\[data-orientation="horizontal"\\] > button\\s*\\{[^}]*width:50%[^}]*max-width:50%/s);
-  assert.match(js, /directions:\\s*\\["left",\\s*"right"\\]/);
+  assert.match(css, /\.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
+  assert.match(css, /\.pb-arrow-toggle\[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
 });
 
 test("Schedule Now is left-aligned without an empty leading spacer and the menu uses compact section spacing", () => {
-  assert.match(css, /\\.pb-foot\\s*\\{[^}]*justify-content:flex-start/s);
-  assert.doesNotMatch(css, /\\.pb-foot > span\\s*\\{[^}]*margin-right:auto/s);
-  assert.match(css, /\\.pb-cal\\s*\\{[^}]*gap:calc\\(var\\(--sc-dropdown-row-gap\\) \\* \\.65\\)/s);
-  assert.match(css, /\\.pb-time\\s*\\{[^}]*padding-block:0/s);
+  assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
+  assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
+  assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:0/s);
 });
 
 test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
-  assert.match(css, /\\.pb-heads \\.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-pb-next-label-height\\) \\* \\.8\\)/s);
-  assert.match(css, /\\.pb-time-options \\.sc-option\\s*\\{[^}]*font-size:min\\(/s);
-  assert.match(css, /\\.pb-heads \\.sc-fl\\.pb-fixed-label\\s*\\{[^}]*margin:0[^}]*padding:0/s);
+  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
