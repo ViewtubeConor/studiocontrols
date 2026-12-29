@@ -43,3 +43,16 @@ test("module designs render once as compositions, not four split-button variants
   assert.match(app, /const splitCompositionNames = new Set\(/);
   assert.match(app, /splitCompositionNames\.has\(name\) \? make\("double", `input-\$\{index\}`\) : make(`input-\$\{index\}`)/);
 });
+
+
+test("collapsing top-split modules preserve all four split layouts alongside a separate disclosure rail", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /const splitRight = split === "right" \|\| split === "double"/);
+  assert.match(app, /data-vt-split-right="true"/);
+  assert.match(app, /data-chevron-rail="true"/);
+  assert.match(css, /data-split="right"\]\[data-end-rail="true"\][\s\S]*?grid-template-columns/);
+  assert.match(css, /data-split="double"\]\[data-end-rail="true"\][\s\S]*?grid-template-columns/);
+  assert.match(css, /data-vt-split-right/);
+  assert.match(css, /data-chevron-rail/);
+});
