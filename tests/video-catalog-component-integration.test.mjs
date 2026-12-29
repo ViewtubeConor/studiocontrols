@@ -44,3 +44,18 @@ test("Video Catalog filmstrip displays five 16:9 thumbnail slots", async () => {
   assert.ok(css.includes("flex: 0 0 calc((100% - (var(--sc-vc-per) - 1) * var(--sc-vc-gap)) / var(--sc-vc-per));"));
   assert.ok(css.includes("aspect-ratio: 16 / 9;"));
 });
+
+
+test("Video Catalog trigger separates the thumbnail and fits complete titles in up to four rows", async () => {
+  const source = await read("video-catalog.js");
+  const css = await read("video-catalog-dropdown.css");
+  assert.match(css, /sc-video-thumb-rail[\s\S]*?border-right:\s*var\(--sc-vc-divider-width\)/);
+  assert.match(css, /\.sc-video-trigger-title[\s\S]*?white-space:\s*normal/);
+  assert.match(css, /max-height:\s*100%/);
+  assert.match(css, /text-overflow:\s*clip/);
+  assert.doesNotMatch(css, /\.sc-video-trigger-title[^}]*text-overflow:\s*ellipsis/);
+  assert.match(source, /function measureTitle\(\)[\s\S]*?--sc-vc-title-scale/);
+  assert.match(source, /range\.getClientRects\(\)\.length/);
+  assert.match(source, /lineCount\(\) > 4/);
+  assert.match(source, /measureTitle\(\)[\s\S]*?clientHeight/);
+});

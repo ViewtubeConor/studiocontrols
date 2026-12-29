@@ -246,10 +246,22 @@
       title.textContent = selected ? selected.title : "SELECT A VIDEO";
       measureTitle();
     };
-    // One line at full size; when the title does not fit, switch to the two-line row typography.
+    // Keep the complete title visible: use the full trigger label height (up to four rows),
+    // reducing type size only as much as needed when a title wraps beyond the available space.
     function measureTitle() {
-      title.removeAttribute("data-two-line");
-      if (title.scrollWidth > title.clientWidth + 1) title.setAttribute("data-two-line", "true");
+      const label = title.parentElement;
+      if (!label || !title.textContent) return;
+      const lineCount = () => {
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return range.getClientRects().length;
+      };
+      let scale = 1;
+      title.style.setProperty("--sc-vc-title-scale", String(scale));
+      while (scale > 0.28 && (lineCount() > 4 || title.scrollHeight > label.clientHeight + 1 || title.scrollWidth > label.clientWidth + 1)) {
+        scale = Math.max(0.28, Number((scale - 0.04).toFixed(2)));
+        title.style.setProperty("--sc-vc-title-scale", String(scale));
+      }
     }
     const setOpen = (open, restoreFocus) => {
       state.open = open;
