@@ -2,7 +2,15 @@
    One tag element, one placement attribute, one transition. Sizes come from the global tier
    tokens (tokens.css); only the tag height needs its own per-tier value. */
 :root {
-  --sc-fl-height: 20px;
+  --sc-fl-height-micro: 10px;
+  --sc-fl-height-mini: 12px;
+  --sc-fl-height-compact: 14px;
+  --sc-fl-height-medium: 17px;
+  --sc-fl-height-standard: 20px;
+  --sc-fl-height-supreme: 28px;
+  --sc-fl-height-macro: 35px;
+  --sc-fl-height-titanic: 42px;
+  --sc-fl-height: var(--sc-fl-height-standard);
   --sc-fl-inset: calc(var(--sc-radius) * 2);
   --sc-fl-pad: calc(var(--sc-fl-height) * .5);
   --sc-fl-font: calc(var(--sc-fl-height) * .7);
