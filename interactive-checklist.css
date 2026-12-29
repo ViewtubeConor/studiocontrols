@@ -79,6 +79,25 @@
 .sc-checklist-add .sc-input-shell {
   grid-template-columns: minmax(0, 1fr) var(--sc-split-rail-track);
 }
+.sc-checklist-priority {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3px * var(--sc-checklist-scale, 1));
+  min-width: 0;
+}
+.sc-checklist-priority-label {
+  color: #000;
+  font-family: var(--sc-font);
+  font-size: calc(10px * var(--sc-checklist-scale, 1));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.sc-checklist-priority-dropdown {
+  width: 100%;
+  min-width: 0;
+}
 .sc-checklist-add .sc-input-shell > .sc-rail[data-rail="end"] {
   grid-column: 2;
   grid-row: 1;

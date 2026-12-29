@@ -22,7 +22,7 @@ test("checklist uses the canonical Text Input for subtitles and keeps the Medium
   assert.match(js, /StudioInputPrimitive\.create/);
   assert.match(js, /subtitlePrimitive\.field/);
   assert.doesNotMatch(js, /StudioTextArea|sc-textarea|<textarea/);
-  assert.match(js, /data-size-tier-origin = "medium"/);
+  assert.match(js, /dataset\.sizeTierOrigin = "medium"/);
   assert.match(js, /data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"/);
   assert.match(js, /size: "20px"/);
   assert.match(css, /height: calc\(32px \* var\(--sc-checklist-scale, 1\)\)/);
@@ -69,5 +69,5 @@ test("new checklist tasks can receive every supported Spectrum priority and rese
   assert.match(js, /resetPriority\(\)/);
   assert.match(js, /selectedPriority/);
   assert.match(js, /spectrumKey: item\.tone \|\| item\.badge/);
-  assert.match(js, /badge: selectedPriority/);
+  assert.match(js, /makeRow\(\{ label, description, badge, tone: badge/);
 });
