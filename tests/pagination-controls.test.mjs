@@ -32,7 +32,7 @@ test("last pages keep a trailing run and only show a real leading gap", () => {
 
 test("invalid inputs are normalized and never produce duplicate or out-of-range pages", () => {
   assert.deepEqual(Array.from(pagination.getPageItems(0, 4)), [1, 2, 3, 4]);
-  assert.deepEqual(Array.from(pagination.getPageItems(500, 7)), [1, "ellipsis", 4, 5, 6, 7]);
+  assert.deepEqual(Array.from(pagination.getPageItems(500, 7)), [1, 2, 3, 4, 5, 6, 7]);
   for (let total = 1; total <= 120; total += 1) {
     for (let current = 1; current <= total; current += 1) {
       const items = pagination.getPageItems(current, total).filter(Number.isInteger);
