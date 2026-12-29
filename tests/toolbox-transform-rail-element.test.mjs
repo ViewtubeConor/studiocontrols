@@ -48,3 +48,14 @@ test("Elements catalog displays the pure standalone transform button from the sh
   assert.match(railContract, /createToolboxTransformButton/);
   assert.doesNotMatch(gallery, /sc-reusable-elements__toolbox-rail-preview/);
 });
+
+test("Elements group receives a dedicated Rail Elements subgroup with the standalone transform specimen", async () => {
+  const source = await read("../studio-rail-elements.js");
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /\[data-primitive="StudioRailElements"\]/);
+  assert.match(source, /data-primitive=["']StudioRailElements["']/);
+  assert.match(source, /<h2>Rail Elements<\/h2>/);
+  assert.match(source, /createToolboxTransformButton/);
+  assert.match(source, /toolbox-transform-rail-button/);
+  assert.match(source, /data-element-preview/);
+});
