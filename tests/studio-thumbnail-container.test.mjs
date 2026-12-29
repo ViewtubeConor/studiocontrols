@@ -137,6 +137,7 @@ test("thumbnail module specimens use plain containers without side labels", asyn
 test("thumbnail module specimens contain only edge-to-edge thumbnail media with square top and rounded bottom strokes", async () => {
   const source = await read("studio-thumbnail-container.js");
   const css = await read("studio-thumbnail-container.css");
+  const containerCss = await read("text-box-controls.css");
   const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
   assert.match(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
   assert.match(moduleRenderer, /body\.replaceChildren\(preview\)/);
