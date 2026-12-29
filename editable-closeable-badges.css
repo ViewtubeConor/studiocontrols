@@ -1,31 +1,15 @@
-/* Only the pencil glyph and inline text editor are new.
-   Both action circles use the original .sc-closeable-badge__close rules unchanged. */
-.sc-closeable-badge__close svg path {
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--sc-icon-stroke);
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.sc-closeable-badge__input {
-  box-sizing:border-box;
-  width:min(18em,45vw);
-  min-width:4em;
-  max-width:100%;
-  height:calc(var(--cb-rail)*.72);
-  margin:0;
-  padding:0 .2em;
-  border:var(--sc-stroke) solid var(--sc-secondary);
-  border-radius:var(--sc-radius);
-  outline:0;
-  background:#fff;
-  color:#000;
-  font:var(--sc-weight) var(--cb-font)/1 var(--sc-font);
-  letter-spacing:var(--sc-tracking);
-  text-transform:var(--sc-case);
-  -webkit-text-stroke:var(--cb-text-stroke) currentColor;
-}
-.sc-closeable-badge__input:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:1px;
-}
+/* Canonical circle buttons retain their original class and geometry. */
+.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge{--cb-gap:calc(var(--cb-rail)*.08)}
+.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
+.sc-closeable-badge__editor.sc-te-item{position:absolute;z-index:3;left:0;top:50%;height:var(--cb-height);width:max-content;max-width:min(100vw,calc(100vw - 24px));transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity var(--sc-focus-fade) ease-out}
+.sc-closeable-badge__editor.sc-te-item.is-open{opacity:1;pointer-events:auto}
+.sc-closeable-badge__editor .sc-te-shell{display:flex;align-items:stretch;height:var(--cb-height);width:100%;overflow:hidden;border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:var(--sc-field-rest);transition:background-color var(--sc-focus-fade) ease-out}
+.sc-closeable-badge__editor:focus-within .sc-te-shell{background:var(--sc-field-focus)}
+.sc-closeable-badge__editor .sc-te-field{flex:0 0 auto;height:100%;min-width:0;overflow:hidden}
+.sc-closeable-badge__editor .sc-te-input{display:block;box-sizing:border-box;height:100%;min-width:0;margin:0;padding:0 calc(var(--cb-height)*.272727);border:0;border-radius:0;outline:0;background:transparent;color:#000;-webkit-text-fill-color:#000;-webkit-text-stroke:var(--sc-text-stroke) #000;caret-color:var(--sc-primary);font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);letter-spacing:0;text-transform:uppercase;box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-primary)}
+.sc-closeable-badge__editor .sc-te-apply{flex:0 0 auto;display:grid;place-items:center;width:calc(var(--sc-rail-size) + var(--sc-stroke));height:100%;margin:0;padding:0;border:0;border-left:var(--sc-stroke) solid #000;border-radius:0;background:var(--sc-secondary);color:#000;cursor:pointer}
+.sc-closeable-badge__editor .sc-te-apply svg{display:block;width:min(var(--sc-icon-size),90%);height:min(var(--sc-icon-size),90%);fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.sc-closeable-badge__editor .sc-te-apply:focus-visible{outline:var(--sc-focus) solid #000;outline-offset:calc(var(--sc-stroke)*-1)}
+.sc-closeable-badge__editor.is-closing{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge,.sc-closeable-badge__editor.sc-te-item,.sc-closeable-badge__editor .sc-te-shell{transition:none}}
