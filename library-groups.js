@@ -12,7 +12,6 @@
         '[data-primitive="StudioSquareIconButtonEffects"]',
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioSegmentedControls"]',
-        '[data-primitive="StudioPagination"]'
       ]
     },
     {
