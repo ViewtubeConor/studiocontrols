@@ -24,8 +24,9 @@ The editable factory clones the actual `.sc-closeable-badge-slot` from that spec
 
 ## Interaction
 
-- Pencil enters inline text editing.
-- Enter or blur commits a non-empty trimmed value.
+- Pencil transitions the badge into the Tag Editor split-right text-input design in the same position.
+- The text field expands to fit the label and uses the shared Studio tier, typography, field and focus tokens.
+- The split-right checkmark button applies the edited text; Enter also applies.
 - Escape cancels and restores the prior label.
 - Empty or whitespace-only values are rejected.
 - X continues to use the original closeable badge's delegated removal behavior.
@@ -42,11 +43,11 @@ const editable = StudioCloseableBadges.createEditableBadge({
 
 container.append(editable.element);
 editable.setLabel("Military History");
-editable.edit();
+editable.edit(); // opens the split-right Tag Editor field
 ```
 
 The library's specimen is mounted directly into the existing closeable badge row in Tags subgroup 02. It does not create another top-level specimen or alter the subgroup order.
 
 ## Verification
 
-Run `npm test`. Visually inspect the original and editable tags side by side at all eight global size tiers. Confirm the two circles are indistinguishable in diameter, fill, color, border, position and icon scale; verify keyboard focus, Enter, Escape, blur, blank-value rejection and X removal.
+Run `npm test`. Visually inspect the original and editable tags side by side at all eight global size tiers. Confirm the two circles are indistinguishable in diameter, fill, color, border and icon scale; verify the reduced inter-circle gap, in-place split-right editor transition, Apply, Enter, Escape, blank-value rejection and X removal.
