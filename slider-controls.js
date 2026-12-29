@@ -32,7 +32,9 @@
     root.className = "sc-slider-control";
     root.dataset.layout = layout;
     root.dataset.vtStudioSplit = layout;
-    root.dataset.vtStudioSlider = layout === "left-reset" ? "split-left-reset" : "split-" + layout;
+    root.dataset.vtStudioSlider = layout.endsWith("-reset")
+      ? (layout === "left-reset" ? "split-left-reset" : "split-right-reset")
+      : "split-" + layout;
     root.dataset.vtStudioControl = "true";
     root.dataset.controlId = id;
     root.setAttribute("role", "group");
@@ -61,11 +63,13 @@
     readout.dataset.studioElement = "slider-value-readout";
     readout.dataset.geometryException = "wide-readout-1-75";
 
+    // Canonical reset source: StudioRailElements.createResetButton (same as number controls).
     const resetRail = document.createElement("span");
     resetRail.className = "sc-slider-reset-rail";
     const resetButton = window.StudioRailElements.createResetButton({
-      label:"Reset " + label + " to its original setting",
-      disabled:Boolean(disabled) || current === resetValue
+      label: "Reset " + label + " to its original setting",
+      disabled: Boolean(disabled) || current === resetValue,
+      className: "sc-rail-element sc-rail-element--reset"
     });
     const cancelResetAnimation = () => {
       if (resetTimer !== null) window.clearTimeout(resetTimer);
@@ -151,48 +155,50 @@
       return true;
     }
 
+    // Canonical up/down source: StudioChevronButtons.createRail → StudioRailElements.createChevronRail.
     const makeRail = side => window.StudioChevronButtons.createRail({
       side,
-      directions:["up","down"],
-      railLabel:"Slider value adjustment",
-      sliderRail:true,
-      disabled:direction => disabled || (direction === "up" ? current >= max : current <= min),
-      onStep:(delta,_event,button)=> {
-        if (button._didRepeat) { button._didRepeat=false; return; }
-        setValue(current + delta * step,true);
+      directions: ["up", "down"],
+      railLabel: "Slider value adjustment",
+      sliderRail: true,
+      disabled: direction => disabled || (direction === "up" ? current >= max : current <= min),
+      onStep: (delta, _event, button) => {
+        if (button._didRepeat) { button._didRepeat = false; return; }
+        setValue(current + delta * step, true);
       },
-      onButton:(button,direction,delta)=> {
-        const action=delta>0?"increment":"decrement";
-        button.dataset.action=action;
-        button.title=action==="increment"?"Increase value":"Decrease value";
-        let holdDelay=null,repeatTimer=null;
-        const stopHold=()=>{
-          if(holdDelay!==null)window.clearTimeout(holdDelay);
-          if(repeatTimer!==null)window.clearInterval(repeatTimer);
-          holdDelay=null;repeatTimer=null;
-          button.dataset.pressHolding="false";
+      onButton: (button, direction, delta) => {
+        const action = delta > 0 ? "increment" : "decrement";
+        button.dataset.action = action;
+        button.title = action === "increment" ? "Increase value" : "Decrease value";
+        let holdDelay = null, repeatTimer = null;
+        const stopHold = () => {
+          if (holdDelay !== null) window.clearTimeout(holdDelay);
+          if (repeatTimer !== null) window.clearInterval(repeatTimer);
+          holdDelay = null; repeatTimer = null;
+          button.dataset.pressHolding = "false";
         };
-        button.stopHold=stopHold;
-        button.addEventListener("pointerdown",()=>{
-          if(button.disabled)return;
-          button._didRepeat=false;
-          button.dataset.pressHolding="true";
-          holdDelay=window.setTimeout(()=>{
-            button._didRepeat=true;
-            setValue(current+delta*step,true);
-            repeatTimer=window.setInterval(()=>{
-              const atLimit=delta>0?current>=max:current<=min;
-              if(atLimit){stopHold();return;}
-              setValue(current+delta*step,true);
-            },100);
-          },350);
+        button.stopHold = stopHold;
+        button.addEventListener("pointerdown", () => {
+          if (button.disabled) return;
+          button._didRepeat = false;
+          button.dataset.pressHolding = "true";
+          holdDelay = window.setTimeout(() => {
+            button._didRepeat = true;
+            setValue(current + delta * step, true);
+            repeatTimer = window.setInterval(() => {
+              const atLimit = delta > 0 ? current >= max : current <= min;
+              if (atLimit) { stopHold(); return; }
+              setValue(current + delta * step, true);
+            }, 100);
+          }, 350);
         });
-        ["pointerup","pointerleave","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,stopHold));
+        ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(type => button.addEventListener(type, stopHold));
       }
     });
 
     if (layout === "right") root.append(readout, track, makeRail("end"));
     else if (layout === "left-reset") root.append(resetRail, makeRail("start"), track, readout);
+    else if (layout === "right-reset") root.append(readout, track, makeRail("end"), resetRail);
     else root.append(makeRail("start"), track, readout);
 
     function paint() {
@@ -238,12 +244,13 @@
   const section = document.createElement("section");
   section.className = "sc-section sc-slider-family";
   section.dataset.primitiveFamily = "sliders";
-  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">Split Left and Split Right both include the counter rail, range track and value readout. Split Right mirrors the complete Split Left composition; Split Left Reset adds the original-value reset cell.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">All three designs use the same track, handle, counter-chevron and value-cell geometry. Only the left/right arrangement and optional reset cell differ.</p>';
+  section.innerHTML = '<div class="sc-section-head"><h2>08 / Sliders</h2><p>UNIFIED STUDIO SLIDER FAMILY</p></div><p class="sc-slider-intro">Split Left and Split Right both include the counter rail, range track and value readout. Reset variants add the original-value reset cell from the shared StudioRailElements factory.</p><div class="sc-slider-examples" data-slider-examples></div><p class="sc-slider-footnote">All designs use the same track, handle, counter-chevron and value-cell geometry. Only the left/right arrangement and optional reset cell differ.</p>';
   const examples = section.querySelector("[data-slider-examples]");
   const specimens = [
     ["Slider Split Left", "left", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
     ["Slider Split Right", "right", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
-    ["Slider Split Left Reset", "left-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
+    ["Slider Split Left Reset", "left-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }],
+    ["Slider Split Right Reset", "right-reset", { value: 65, min: 0, max: 99, step: 1, precision: 0 }]
   ];
   specimens.forEach(([title, layout, config], index) => {
     const specimen = document.createElement("div");
