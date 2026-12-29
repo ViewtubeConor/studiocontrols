@@ -2697,3 +2697,92 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   height:var(--sc-height);
   border:var(--sc-stroke) solid var(--sc-border);
 }
+
+
+/* Resettable Number Controls — six canonical section arrangements.
+   Every cell uses the shared reset/chevron/value primitives and global tier tokens. */
+.sc-number-reset-control {
+  display:grid;
+  align-items:stretch;
+  overflow:hidden;
+}
+.sc-number-reset-control[data-reset-layout^="double-"] {
+  grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
+}
+.sc-number-reset-control[data-reset-layout="side-reset-left-rail-first"] {
+  grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr);
+}
+.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
+}
+.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
+}
+.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] {
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track);
+}
+.sc-number-reset-control .sc-number-reset-cell {
+  grid-column:auto;
+  align-self:stretch;
+  flex:0 0 auto;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:auto;
+  box-sizing:border-box;
+  padding:0;
+  border:0;
+  border-radius:0;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  background:transparent;
+  color:#000;
+}
+.sc-number-reset-control[data-reset-layout="double-reset-right"] > .sc-number-reset-cell,
+.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-reset-cell,
+.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-reset-cell {
+  border-right:0;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-number-reset-control .sc-number-rail {
+  grid-column:auto;
+  display:flex;
+  align-self:stretch;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  min-height:0;
+  border:0;
+  border-radius:0;
+}
+.sc-number-reset-control .sc-number-face {
+  position:relative;
+  inset:auto;
+  grid-column:auto;
+  min-width:0;
+  width:100%;
+  height:100%;
+}
+.sc-number-reset-control .sc-number-rail > button {
+  flex:1 1 0;
+  min-width:0;
+  min-height:0;
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-number-reset-control .sc-number-reset-cell { transition:none; }
+}
+
+/* Keep the interior dividers continuous between adjacent reset, chevron and value cells. */
+.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="start"],
+.sc-number-reset-control[data-reset-layout="side-reset-left-rail-first"] > .sc-number-rail,
+.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-rail {
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="end"],
+.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] > .sc-number-rail,
+.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-rail {
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
