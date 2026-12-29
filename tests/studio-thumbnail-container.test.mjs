@@ -93,6 +93,7 @@ test("Thumbnail Container renders four top-split and four collapsing top-split m
   }
   assert.match(source, /thumbnailTopSplit/);
   assert.match(source, /thumbnailCollapsingTopSplit/);
+  assert.match(source, /module\.open = true/);
   assert.match(source, /\.sc-module-body/);
   assert.match(source, /create\(\{ aspectRatio: "16:9"/);
 });
