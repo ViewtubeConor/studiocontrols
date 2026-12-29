@@ -135,3 +135,18 @@ test("alerts and toasts inherit all three global text formats, including live to
   assert.match(app, /node\.dataset\.textFormat = format/);
   assert.doesNotMatch(runtime, /fontSize|fontWeight|font-size|font-weight/);
 });
+
+test("modal and drawer are Studio module compositions with canonical split buttons", () => {
+  const runtime = read("overlays-feedback.js");
+  const css = read("overlays-feedback.css");
+  assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["titanic",\s*"macro",\s*"supreme",\s*"standard",\s*"medium",\s*"compact",\s*"mini",\s*"micro"\]/);
+  assert.match(runtime, /StudioButton\.create\(/);
+  assert.match(runtime, /sc-module sc-overlay-dialog/);
+  assert.match(runtime, /sc-module-head sc-split-shell sc-split-control sc-overlay-dialog__head/);
+  assert.match(runtime, /sc-module-body sc-overlay-dialog__body/);
+  assert.match(runtime, /sc-module-foot sc-overlay-dialog__foot/);
+  assert.match(runtime, /sc-rail sc-split-rail sc-overlay-dialog__close/);
+  assert.match(runtime, /item\.size\s*\|\|\s*actionSize/);
+  assert.match(css, /\.sc-overlay-dialog__foot\s+\.sc-studio-button/);
+  assert.doesNotMatch(css, /\.sc-overlay-dialog__foot button\s*\{/);
+});
