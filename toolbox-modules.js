@@ -20,7 +20,7 @@
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths[kind]}</svg>`;
   };
 
-  const disclosure = (id, label, size, open = true) => `
+  const disclosure = (id, label, open = true) => `
     <span data-vt-demo-toggle-mount data-controls="${id}" data-label="${label}" data-expanded="${open}"></span>`;
 
   const levelTwo = ({ title, iconName, id, value, option, tierOffset = -2 }) => `
@@ -41,7 +41,7 @@
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <h4 class="sc-vt-subtoolbox-title">${title}</h4>
-        ${disclosure(id, title, 30, open)}
+        ${disclosure(id, title, open)}
       </header>
       <div class="sc-vt-module-content" id="${id}" aria-hidden="${!open}" ${open ? "" : "inert"}>
         <div class="sc-vt-subtoolbox-body">${body}</div>
@@ -102,7 +102,7 @@
         <header class="sc-vt-toolbox-header">
           <span class="sc-vt-toolbox-rail" aria-hidden="true">${icon("layers", 34)}</span>
           <h3 class="sc-vt-toolbox-title">STUDIO SYSTEMS TOOLBOX</h3>
-          ${disclosure("vt-demo-main-body", "Studio Systems Toolbox", 34)}
+          ${disclosure("vt-demo-main-body", "Studio Systems Toolbox")}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-main-body"><div class="sc-vt-toolbox-body">${mainBody}</div></div>
       </section>
@@ -126,7 +126,7 @@
         <header class="sc-vt-subtoolbox-header">
           <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon("sliders", 28)}</span>
           <h4 class="sc-vt-subtoolbox-title">SUB-TOOLBOX MODULE</h4>
-          ${disclosure("vt-demo-sub-body", "SubToolbox Module", 30)}
+          ${disclosure("vt-demo-sub-body", "SubToolbox Module")}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-sub-body">
           <div class="sc-vt-subtoolbox-body">
