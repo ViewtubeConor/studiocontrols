@@ -2,7 +2,7 @@
 
 **Status:** System reference and task router  
 **Scope:** Reusable visual, structural and interaction building blocks used by Studio Controls primitives, components, modules and compositions.  
-**Implementation baseline:** Repository main, inspected 2026-12-28.
+**Implementation baseline:** Repository main, inspected 2026-12-29.
 
 This is the entry point for all Elements work in the Studio Controls Intelligence System. It routes to focused normative references; it does not duplicate their detailed rules.
 
@@ -80,6 +80,7 @@ A square icon button is a complete interactive control, not merely an icon eleme
 | Field Labels settings and live preview | field-labels.js, field-labels.css | Implemented; two independently configured families |
 | Side-label treatments | side-labels.js, side-labels.css | Implemented; L7 SPINE and L24 EDGE TAPE |
 | Reusable element specimens | studio-reusable-elements.js, studio-reusable-elements.css | Implemented; gallery layout only, factories own element internals |
+| Slider Value Readout / Slider Input Value Readout | slider-controls.js, slider-input-controls.js, slider-geometry.css, studio-controls.css, studio-slider-input.css | Implemented Elements; shared 1.75:1 tier-height geometry exception; global typography; read-only and editable variants |
 | Tooltip specimen registrations | app.js design registry | Implemented specimens; see Tooltip System for limits |
 | Bar and panel tooltip styling | studio-controls.css, module-controls.css | Implemented class treatments |
 | Icon glyph and button renderers | app.js and StudioRailElements consumers | Implemented; verify exact glyph owner before editing |
