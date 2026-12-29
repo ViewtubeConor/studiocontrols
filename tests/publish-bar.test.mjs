@@ -110,13 +110,18 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
-test("month and year selectors use the canonical tier-scaled disclosure control", () => {
-  assert.match(css, /\.pb-picker-toggle[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)/s);
+test("calendar period navigation is one canonical horizontal arrow-toggle primitive", () => {
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
+  assert.match(js, /onStep:\s*\(delta\)\s*=>/);
 });
 
-test("trigger uses natural content widths and stacked rows keep a square face", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
-  assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+test("trigger fills its available width in both natural and stacked layouts", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
+  assert.match(css, /\.pb-bar\.pb-stacked\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
+  assert.match(css, /\.pb-stacked \.pb-part\s*\{[^}]*width:\s*100%/s);
 });
 
 
@@ -170,4 +175,27 @@ test("field label source exposes the reusable fixed-label Element factory", () =
   assert.match(labels, /StudioFieldLabels/);
   assert.match(labels, /fieldLabel = "fixed"/);
   assert.match(labels, /labelKind = "fixed"/);
+});
+
+
+test("calendar header contains one left/right arrow-toggle and no independent month/year menus", () => {
+  assert.match(js, /StudioChevronButtons\.createRail/);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu|data-month=/);
+  assert.match(js, /addMonths\(s\.view,\s*delta\)/);
+});
+
+test("publisher trigger remains full width when its two sections wrap", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.pb-stacked \.pb-part\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.pb-stacked \.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
+});
+
+test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
+  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:\s*0/s);
+  assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
+  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-(mini|compact|medium|standard|supreme|macro|titanic)-height\)/);
+  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
 });
