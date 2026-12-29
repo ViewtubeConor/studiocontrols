@@ -198,7 +198,7 @@ test("publisher trigger remains full width when its two sections wrap", () => {
 });
 
 test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
-  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:\s*0/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\) var\(--sc-dropdown-menu-padding\) var\(--sc-dropdown-menu-padding\)/s);
   assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-height-(mini|compact|medium|standard|supreme|macro|titanic)\)/);
