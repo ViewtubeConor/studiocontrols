@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../studio-reusable-elements.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../studio-reusable-elements.css", import.meta.url), "utf8");
+const canonicalStyles = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("Reusable Elements does not catalogue compositions as individual elements", () => {
   assert.doesNotMatch(source, /double-split-icon-rail|Complete Slider Track Section|slider-track-section/);
@@ -31,4 +32,10 @@ test("standalone element geometry is owned by the element preview layer without 
   assert.match(styles, /sc-reusable-element__standalone-readout/);
   assert.match(styles, /sc-reusable-element__standalone-bar-cell/);
   assert.match(styles, /sc-reusable-element__standalone-word-label/);
+});
+
+test("bar-toggle cells retain canonical tier geometry when rendered without a track", () => {
+  assert.match(source, /firstCell\.dataset\.standaloneElement = "true"/);
+  assert.match(canonicalStyles, /\.sc-bar-cell\[data-standalone-element="true"\][\s\S]*?--sc-bar-width:calc\(var\(--sc-font-size\)\*\.4\)/);
+  assert.match(canonicalStyles, /--sc-bar-height:calc\(var\(--sc-font-size\)\*\.75\)/);
 });
