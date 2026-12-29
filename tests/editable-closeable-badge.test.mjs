@@ -12,18 +12,18 @@ const editableCss = readFileSync(new URL("../editable-closeable-badges.css", imp
 test("editable closeable badge is placed inside Tags subgroup 2, beside its canonical specimen", () => {
   assert.match(groups, /id: "tags"[\s\S]*?\[data-primitive="StudioSpectrumTag"\][\s\S]*?\[data-primitive="StudioCloseableBadge"\]/);
   assert.match(editableJs, /data-primitive="StudioCloseableBadge"[\s\S]*?sc-closeable-badge-slot/);
-  assert.match(editableJs, /row\.append\(editable\.element\)/);
+  assert.match(editableJs, /row\.append\(item\.element\)/);
   assert.doesNotMatch(editableJs, /StudioEditableCloseableBadges|mountEditableBadgeShowcase/);
 });
 
 test("editable badge clones the existing subgroup-2 closeable badge as its source", () => {
-  assert.match(editableJs, /sourceSlot\.cloneNode\(true\)/);
+  assert.match(editableJs, /source\.cloneNode\(true\)/);
   assert.match(baseJs, /sc-closeable-badge-slot/);
   assert.match(baseJs, /sc-closeable-badge__close/);
 });
 
 test("pencil and X share the exact canonical close button class and geometry", () => {
-  assert.match(editableJs, /edit\.className = close\.className/);
+  assert.match(editableJs, /edit\.className=close\.className/);
   assert.match(editableJs, /close\.before\(edit\)/);
   assert.match(baseCss, /\.sc-closeable-badge__close\s*\{/);
   assert.match(baseCss, /width:\s*var\(--cb-close\)/);
@@ -37,12 +37,33 @@ test("pencil uses the existing close button icon box and global icon stroke toke
   assert.match(editableCss, /stroke-width:\s*var\(--sc-icon-stroke\)/);
 });
 
-test("inline editing commits on Enter or blur, cancels on Escape, and rejects blank labels", () => {
-  assert.match(editableJs, /event\.key === "Enter"/);
-  assert.match(editableJs, /event\.key === "Escape"/);
-  assert.match(editableJs, /addEventListener\("blur"/);
-  assert.match(editableJs, /if \(!value\) return false/);
-  assert.match(editableJs, /onLabelChange\(value, previousLabel\)/);
+test("edit action opens the Tag Editor split-right field in place of the badge", () => {
+  assert.match(editableJs, /sc-te-item/);
+  assert.match(editableJs, /sc-te-shell/);
+  assert.match(editableJs, /sc-te-input/);
+  assert.match(editableJs, /sc-te-apply/);
+  assert.match(editableJs, /classList\.add\("is-editing"\)/);
+  assert.match(editableCss, /\.sc-te-item/);
+  assert.match(editableCss, /\.sc-te-apply/);
+});
+
+test("the split-right apply action commits; Escape cancels without blur auto-save", () => {
+  assert.match(editableJs, /e\.key==="Enter"/);
+  assert.match(editableJs, /e\.key==="Escape"/);
+  assert.match(editableJs, /sc-te-apply/);
+  assert.match(editableJs, /finish\(true\)/);
+  assert.match(editableJs, /finish\(false\)/);
+  assert.doesNotMatch(editableJs, /addEventListener\("blur",\s*\(\) => finishEditing\(true\)/);
+});
+
+test("edit and X circles have reduced inter-button spacing", () => {
+  assert.match(editableCss, /\.sc-closeable-badge-slot\[data-variant="editable"\] \.sc-closeable-badge__close\s*\{[^}]*margin-left:calc\(var\(--cb-rail\)\*-.22\)/s);
+});
+
+test("blank values are rejected and committed values notify the caller", () => {
+  assert.match(editableJs, /if\(!value\)return false/);
+  assert.match(editableJs, /onLabelChange\(value,previous\)/);
+  assert.match(editableJs, /input\.value\.toUpperCase\(\)/);
 });
 
 test("editable badge loads after the canonical closeable badge source", () => {
