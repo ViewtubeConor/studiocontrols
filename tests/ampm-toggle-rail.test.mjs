@@ -44,6 +44,7 @@ test("Publisher Bar synchronization maps minute-of-day boundaries to the correct
   runInNewContext(publishJs, { window: browserWindow, document: undefined });
   const syncAmPmRail = browserWindow.StudioPublishBar.syncAmPmRail;
   assert.equal(typeof syncAmPmRail, "function");
+  assert.match(publishJs, /syncAmPmRail\s*\(\s*s\.t\s*,\s*ampmRail\s*\)/);
 
   const rail = { value: null, setValue(value) { this.value = value; } };
   syncAmPmRail(11 * 60 + 59, rail);
