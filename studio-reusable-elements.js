@@ -119,11 +119,7 @@
     const firstCell = track?.querySelector(".sc-bar-cell");
     if (firstCell) {
       firstCell.classList.add("sc-reusable-element__standalone-bar-cell");
-      const barStyle = getComputedStyle(track);
-      ["--sc-bar-width", "--sc-bar-height", "--sc-bar-radius"].forEach(property => {
-        const value = barStyle.getPropertyValue(property);
-        if (value) firstCell.style.setProperty(property, value);
-      });
+      firstCell.dataset.standaloneElement = "true";
       firstCell.setAttribute("aria-label", "Standalone bar-toggle cell");
     }
     elementRow(
