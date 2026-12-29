@@ -114,6 +114,7 @@ Do not invent a field value to make the record appear complete. Mark unknowns as
 - StudioChevronButtons in chevron-buttons.js is a compatibility/consumer adapter to StudioRailElements.createChevronRail; it is not a second chevron implementation.
 - StudioSideLabels in side-labels.js exposes the selectable side-label treatment registry. The Field Labels specimen owns its settings and live preview.
 - StudioReusableElements is a gallery/specimen registry; it reuses existing factories and does not own their internal behavior.
+- StudioImageDisplay in studio-image-display.js owns the reusable black image/thumbnail frame and its validated 16:9, 1:1 and 9:16 aspect-ratio variants; studio-image-display.css owns only that element's frame/media treatment.
 
 ## 6. Inheritance and size tiers
 
