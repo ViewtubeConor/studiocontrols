@@ -12,6 +12,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - `buttons/` — segmented button and navigation-control reference specimens.
 - `compositions/` — interactive checklist composition reference and task-priority authoring behavior.
+- `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -101,3 +102,11 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 
 - `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
 - Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
+
+
+## Number Controls
+
+- `number-controls/reset-counter-layouts.html` — standalone interactive reference for the six reset-capable number counter compositions: `X L T R`, `L T R X`, `X U T`, `X T U`, `U T X`, and `T U X`.
+- Production implementation: `number-controls.js` and the shared geometry additions in `studio-controls.css`.
+- Canonical reset action: `StudioRailElements.createResetButton()`. Horizontal and vertical chevrons remain sourced from `StudioChevronButtons.createRail()`; numeric text remains the `.sc-number-face` value element.
+- Status: standalone reference and production specimens added on the reset-variants feature branch; automated regression coverage is in `tests/number-control-reset-variants.test.mjs`.
