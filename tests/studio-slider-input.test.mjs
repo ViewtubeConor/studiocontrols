@@ -36,8 +36,9 @@ test("StudioSliderInput exposes bounded min-anchored numeric snapping and decima
 test("StudioSliderInput follows the global tier and shared slider value-cell typography", async () => {
   const tokens = await read("../tokens.css");
   const css = await read("../studio-slider-input.css");
+  const geometry = await read("../slider-geometry.css");
   for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
-  assert.ok(css.includes("var(--sc-slider-readout-width)"));
+  assert.ok(geometry.includes("var(--sc-slider-readout-width)"));
   assert.ok(css.includes("width:100%"));
   assert.ok(css.includes("font-size:var(--sc-font-size)"));
   assert.ok(css.includes("font-weight:var(--sc-weight)"));
@@ -45,6 +46,9 @@ test("StudioSliderInput follows the global tier and shared slider value-cell typ
   assert.ok(css.includes("letter-spacing:var(--sc-tracking)"));
   assert.ok(css.includes("text-transform:var(--sc-case)"));
   assert.ok(css.includes("-webkit-text-stroke:var(--sc-text-stroke) currentColor"));
+  assert.doesNotMatch(css, /font-size:\s*16px/, "mobile must not override the selected global tier");
+  const js = await read("../slider-input-controls.js");
+  assert.ok(!js.includes('field.dataset.size = "standard"'), "editable readout must inherit the active global tier");
 });
 
 test("StudioSliderInput script parses as valid JavaScript", async () => {
