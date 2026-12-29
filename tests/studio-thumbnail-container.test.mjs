@@ -72,8 +72,8 @@ test("Thumbnail Container reference documents Container-shell inheritance and al
 
 
 test("Thumbnail Container exposes colored and black side-label variants using the shared side-label treatment", async () => {
-  const source = await read("../studio-thumbnail-container.js");
-  const css = await read("../studio-thumbnail-container.css");
+  const source = await read("studio-thumbnail-container.js");
+  const css = await read("studio-thumbnail-container.css");
   assert.match(source, /data-side-label/);
   assert.match(source, /sc-side-label-tag/);
   assert.match(source, /colored/);
@@ -83,15 +83,15 @@ test("Thumbnail Container exposes colored and black side-label variants using th
 
 test("Thumbnail Container renders four top-split and four collapsing top-split module compositions", async () => {
   const source = await read("../studio-thumbnail-container.js");
-  const app = await read("../app.js");
+  const app = await read("app.js");
   assert.match(app, /window\.StudioModuleCompositions/);
-  assert.match(source, /StudioModuleCompositions\.topSplit/);
-  assert.match(source, /StudioModuleCompositions\.collapsingTopSplit/);
+  assert.match(source, /api\?\.topSplit/);
+  assert.match(source, /api\?\.collapsingTopSplit/);
   for (const split of ["none", "left", "right", "double"]) {
     assert.ok(source.includes('"'+split+'"'), "missing split variant "+split);
   }
   assert.match(source, /thumbnailTopSplit/);
   assert.match(source, /thumbnailCollapsingTopSplit/);
   assert.match(source, /\.sc-module-body/);
-  assert.match(source, /StudioThumbnailContainer\.create/);
+  assert.match(source, /create\(\{ aspectRatio: "16:9"/);
 });
