@@ -200,12 +200,12 @@ test("publisher trigger remains full width when its two equal sections wrap", ()
   assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
-test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
+test("time row removes excess vertical spacing and uses compact same-tier fixed labels", () => {
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\) var\(--sc-dropdown-menu-padding\) var\(--sc-dropdown-menu-padding\)/s);
   assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-height-(mini|compact|medium|standard|supreme|macro|titanic)\)/);
-  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
+  assert.match(css, /--sc-pb-label-height:\s*var\(--sc-fl-height\)/);
+  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.68\)/);
   assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
   assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
 });
@@ -255,8 +255,8 @@ test("Schedule Now has no unused horizontal panel inset and the menu uses compac
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
 });
 
-test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
-  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)[^}]*translate:0 0/s);
+test("hour and minute fixed labels and option text use compact tier-scaled sizing", () => {
+  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-fl-height\) \* \.68\)[^}]*translate:0 0/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
