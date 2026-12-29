@@ -47,7 +47,7 @@ test("readout standalone geometry remains owned by canonical slider family style
   assert.match(source, /valueRail\.dataset\.standaloneElement = "true"/);
   assert.match(source, /valueField\.dataset\.standaloneElement = "true"/);
   assert.match(sliderGeometry, /\.sc-slider-readout\[data-standalone-element="true"\]/);
-  assert.match(sliderInputStyles, /\.sc-slider-input__field\[data-standalone-element="true"\]/);
+  assert.match(sliderInputStyles, /\.sc-slider-input__field-shell\[data-standalone-element="true"\]/);
 });
 
 test("detached number and button faces retain source-owned visual contracts", () => {
