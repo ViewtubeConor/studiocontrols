@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 const source = readFileSync(new URL("../studio-reusable-elements.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../studio-reusable-elements.css", import.meta.url), "utf8");
 const canonicalStyles = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const sliderGeometry = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
+const sliderInputStyles = readFileSync(new URL("../studio-slider-input.css", import.meta.url), "utf8");
 
 test("Reusable Elements does not catalogue compositions as individual elements", () => {
   assert.doesNotMatch(source, /double-split-icon-rail|Complete Slider Track Section|slider-track-section/);
@@ -38,4 +40,18 @@ test("bar-toggle cells retain canonical tier geometry when rendered without a tr
   assert.match(source, /firstCell\.dataset\.standaloneElement = "true"/);
   assert.match(canonicalStyles, /\.sc-bar-cell\[data-standalone-element="true"\][\s\S]*?--sc-bar-width:calc\(var\(--sc-font-size\)\*\.4\)/);
   assert.match(canonicalStyles, /--sc-bar-height:calc\(var\(--sc-font-size\)\*\.75\)/);
+});
+
+test("readout standalone geometry remains owned by canonical slider family styles", () => {
+  assert.match(source, /valueRail\.dataset\.standaloneElement = "true"/);
+  assert.match(source, /valueField\.dataset\.standaloneElement = "true"/);
+  assert.match(sliderGeometry, /\.sc-slider-readout\[data-standalone-element="true"\]/);
+  assert.match(sliderInputStyles, /\.sc-slider-input__field\[data-standalone-element="true"\]/);
+});
+
+test("detached number and button faces retain source-owned visual contracts", () => {
+  assert.match(source, /face\.dataset\.standaloneElement = "true"/);
+  assert.match(canonicalStyles, /\.sc-number-face\[data-standalone-element="true"\]/);
+  assert.match(canonicalStyles, /\.sc-face\[data-standalone-element="true"\]/);
+  assert.match(canonicalStyles, /\.sc-labeled-double-side-toggle__label\[data-standalone-element="true"\]/);
 });
