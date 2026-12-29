@@ -14,6 +14,16 @@
   outline-offset:var(--sc-stroke);
   background:#000;
 }
+.sc-image-display::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  box-sizing:border-box;
+  border:var(--sc-stroke) solid var(--sc-primary);
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke));
+  pointer-events:none;
+}
 .sc-image-display[data-aspect-ratio="16:9"] { --sc-image-display-ratio:16 / 9; }
 .sc-image-display[data-aspect-ratio="1:1"] { --sc-image-display-ratio:1 / 1; }
 .sc-image-display[data-aspect-ratio="9:16"] { --sc-image-display-ratio:9 / 16; }
