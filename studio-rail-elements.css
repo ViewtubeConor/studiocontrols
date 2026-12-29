@@ -146,16 +146,24 @@
 
 /* AM/PM Toggle Rail: two equal, stacked native action cells. The parent
    receives its square perimeter and dimensions from the owning split rail. */
-.sc-ampm-toggle-rail {
+.sc-ampm-toggle-rail,
+.sc-ampm-toggle-rail.sc-word-rail,
+.sc-ampm-toggle-rail.sc-split-rail {
   box-sizing:border-box;
+  border-inline:0;
+  box-shadow:none;
   display:flex;
   flex-direction:column;
   align-self:stretch;
   min-width:0;
   overflow:hidden;
 }
-.sc-ampm-toggle-rail > .sc-ampm-toggle__option {
+.sc-ampm-toggle-rail > .sc-ampm-toggle__option,
+.sc-ampm-toggle-rail.sc-word-rail > .sc-ampm-toggle__option,
+.sc-ampm-toggle-rail.sc-split-rail > .sc-ampm-toggle__option {
   box-sizing:border-box;
+  border-inline:0;
+  box-shadow:none;
   display:grid;
   place-items:center;
   flex:1 1 0;
