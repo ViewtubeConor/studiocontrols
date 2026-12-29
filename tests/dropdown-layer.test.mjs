@@ -21,3 +21,16 @@ test("global close synchronizes expanded state on the associated trigger", () =>
   assert.match(dc, /aria-expanded/);
   assert.match(dc, /function close\(menu\)/);
 });
+
+test("outside dismissal only targets menus registered as open through the shared layer", () => {
+  assert.match(dc, /menu\.dataset\.scLayerOpen === "true"/);
+  assert.match(dc, /menu\.dataset\.scLayerOpen = "true"/);
+  assert.match(dc, /menu\.dataset\.scLayerOpen = "false"/);
+});
+
+test("global source of truth documents outside pointer dismissal as a default", () => {
+  const docs = readFileSync(new URL("../docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md", import.meta.url), "utf8");
+  assert.match(docs, /Global dismissal default/);
+  assert.match(docs, /outside pointer interaction/);
+  assert.match(docs, /studio-dropdown-dismiss/);
+});
