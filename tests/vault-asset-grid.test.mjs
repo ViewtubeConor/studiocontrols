@@ -44,3 +44,32 @@ test("Vault Asset Grid browser script parses successfully",async()=>{
  const source=await read("vault-asset-grid.js");
  assert.doesNotThrow(()=>new vm.Script(source));
 });
+test("row faces use the video-catalog title and metadata row treatment",async()=>{
+ const js=await read("vault-asset-grid.js"),css=await read("vault-asset-grid.css"),menu=await read("video-catalog-dropdown.css");
+ assert.match(js,/sc-video-catalog-option__title/);
+ assert.match(js,/sc-video-catalog-option__tags/);
+ assert.match(css,/font-size:\s*14px/);
+ assert.match(css,/sc-video-catalog-option__title/);
+ assert.match(css,/sc-video-catalog-option__tags/);
+ assert.match(css,/--sc-vc-row-h/);
+ assert.match(menu,/sc-video-catalog-option__title/);
+});
+test("asset cells have no nested square border and retain one outer divider",async()=>{
+ const css=await read("vault-asset-grid.css");
+ assert.match(css,/\.vault-assets__type\s*\{[^}]*border:\s*0/s);
+ assert.match(css,/\.sc-square-icon-button\.vault-assets__pin\s*\{[^}]*border:\s*0/s);
+ assert.match(css,/\.vault-assets__cell\s*\{[^}]*border-left:/s);
+});
+test("X checkboxes fill their cells with square corners and row dividers paint above cells",async()=>{
+ const css=await read("vault-asset-grid.css");
+ assert.match(css,/\.vault-assets__checkbox\.sc-binary-choice\.is-x-checkbox\s*\{[^}]*border-radius:\s*0/s);
+ assert.match(css,/\.vault-assets__checkbox\.sc-binary-choice\.is-x-checkbox\s*\{[^}]*background:/s);
+ assert.match(css,/\.vault-assets__row::after/);
+});
+test("spectrum tags are vertically stacked with non-overlapping fixed rows",async()=>{
+ const css=await read("vault-asset-grid.css");
+ assert.match(css,/\.vault-assets__tags\s*\{[^}]*grid-template-rows:\s*repeat\(3,minmax\(0,1fr\)\)/s);
+ assert.match(css,/\.vault-assets__tag\s*\{[^}]*height:\s*100%/s);
+ assert.match(css,/\.vault-assets__tag-slot\s*\{[^}]*min-height:\s*0/s);
+ assert.match(css,/\.vault-assets__tag\s*\{[^}]*position:\s*relative/s);
+});
