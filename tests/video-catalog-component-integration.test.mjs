@@ -12,7 +12,7 @@ test("Video Catalog trigger thumbnail occupies its full dedicated 16:9 split col
   assert.match(css, /--sc-vc-thumb-track:[^;]*16\s*\/\s*9/);
   assert.match(css, /\.sc-video-catalog \.sc-video-trigger\.sc-split-shell\s*\{[\s\S]*?grid-template-columns:\s*var\(--sc-vc-thumb-track\)/);
   assert.match(css, /\.sc-video-catalog \.sc-video-trigger > \.sc-video-thumb-rail\s*\{[\s\S]*?width:\s*var\(--sc-vc-thumb-track\)[\s\S]*?height:\s*100%/);
-  assert.match(source, /\[data-vc-trigger-thumb\]\)\.innerHTML\s*=\s*standIn\(/);
+  assert.ok(source.includes('$("[data-vc-trigger-thumb]").innerHTML = standIn('));
 });
 
 test("Video Catalog uses the shared canonical labeled double-side toggle primitive", async () => {
