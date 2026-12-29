@@ -40,7 +40,7 @@
 .vault-assets__type{display:grid;place-items:center;flex:none;width:var(--sc-height);min-width:var(--sc-height);height:var(--sc-height);min-height:var(--sc-height);margin:auto;border:var(--sc-stroke) solid #000;background:var(--sc-primary);color:#000}
 .vault-assets__type .sc-rail{width:calc(var(--sc-height) - var(--sc-stroke)*2);min-width:calc(var(--sc-height) - var(--sc-stroke)*2);height:calc(var(--sc-height) - var(--sc-stroke)*2);border:0}
 .vault-assets__type .sc-icon{width:var(--sc-font-size);height:var(--sc-font-size);stroke-width:var(--sc-icon-stroke)}
-.vault-assets__pin{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:#000;font:1000 var(--sc-font-size)/1 var(--sc-font)}
+.vault-assets__pin{flex:none;margin:auto}
 .vault-assets__pin.is-on{background:var(--sc-secondary)}
 .vault-assets__pin:focus-visible,.vault-assets__checkbox:focus-visible{outline:var(--sc-focus) solid var(--sc-secondary);outline-offset:-2px}
 .vault-assets__cell--tags{align-items:stretch;padding:0}
