@@ -46,9 +46,13 @@ Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-
 
 ## Elements engineering
 
-The Elements system has its own reference router. For any task involving reusable labels, icons, chevrons/rails, tooltips, glyphs or extracted structural details, load references/element-architecture.md first, then the relevant specialist documents. Use references/elements-design-and-authoring-system.md for taxonomy, admission, source ownership, inheritance, authoring and change gates; references/element-label-system.md for Field Labels; references/element-chevron-rail-system.md for directional rails and shared rail factories; references/element-icon-system.md for glyphs and icon containers; references/element-tooltip-system.md for current tooltip treatments and unresolved behavior; and references/element-testing-and-visual-qa.md for impact analysis and validation; use references/element-image-display-system.md for image/thumbnail frames and their aspect-ratio contract.
+The Elements system has its own reference router. For any task involving reusable labels, icons, chevrons/rails, tooltips, glyphs or extracted structural details, load references/element-architecture.md first, then the relevant specialist documents. Use references/elements-design-and-authoring-system.md for taxonomy, admission, source ownership, inheritance, authoring and change gates; references/element-label-system.md for Field Labels; references/element-chevron-rail-system.md for directional rails and shared rail factories; references/element-icon-system.md for glyphs and icon containers; references/element-tooltip-system.md for current tooltip treatments and unresolved behavior; and references/element-testing-and-visual-qa.md for impact analysis and validation;
 
 An Element is a reusable feature, not automatically a complete primitive or standalone catalog specimen. Preserve one canonical source and many consumers. Keep the element's internal geometry/behavior separate from consumer task semantics and composition layout. Never duplicate shared SVG paths, rail geometry, label markup, tooltip styling or state logic in a consumer. The Elements catalog demonstrates canonical sources; it does not replace them.
+
+## Module engineering
+
+Standalone, reusable content modules belong in the Modules inventory, not Elements. The Thumbnail Container is a standalone module that reuses the exact `sc-text-box sc-container` shell of the Container module and replaces its inner pale field surface with media. Load `references/module-thumbnail-container-system.md` for its source ownership, image overlay, placeholder artwork and aspect-ratio contract.
 
 ## Composition engineering
 
