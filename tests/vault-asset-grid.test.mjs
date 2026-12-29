@@ -14,7 +14,7 @@ test("grid uses canonical X checkbox, thumbnail, icon rail and spectrum tag fact
  const app=await read("app.js");
  assert.match(app,/globalThis\.StudioSquareIconButton = StudioSquareIconButton/);
  assert.match(source,/StudioSquareIconButton\(\{icon:"star"/);
- assert.match(source,/preset:"vault-star"/);
+ assert.match(source,/preset:"asset-pin-star"/);
  assert.match(source,/StudioXCheckbox\.create/);assert.match(source,/StudioThumbnailContainer\.create/);
  assert.match(source,/StudioIcon\.rail/);assert.match(source,/StudioSpectrumTag\.createStudioSpectrumTag/);
 });
