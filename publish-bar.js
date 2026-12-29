@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  /* StudioPublishBar: 2/3 date, 1/3 time. Time side: clock | H:MM | minute steppers (press and hold) | AM/PM.
+  /* StudioPublishBar: content-sized date and time sections. Time side: clock | H:MM | minute steppers (press and hold) | AM/PM.
      Composes library primitives only: split shell, split rails, side-actions, dropdown menu, options, button.
      Styles live in publish-bar.css; geometry and type come from tokens.css. */
 
@@ -40,12 +40,11 @@
   const UP = '<path d="m18 15-6-6-6 6"/>';
   const DOWN = '<path d="m6 9 6 6 6-6"/>';
   const LEFT = '<path d="m15 18-6-6 6-6"/>';
-  const RIGHT = '<path d="m9 18 6-6-6-6"/>';
   const slash = (iso) => faceText(iso);
   const btn = (attrs, text, on, cls = "") => `<button type="button" class="sc-option ${cls}" ${attrs} aria-pressed="${Boolean(on)}" aria-selected="${Boolean(on)}">${text}</button>`;
 
   function create({ date, minutes = 18 * 60, open = false } = {}) {
-    const s = { date: date || addDays(todayIso(), 1), t: wrap(minutes), open: Boolean(open) };
+    const s = { date: date || addDays(todayIso(), 1), t: wrap(minutes), open: Boolean(open), picker: null };
     s.view = s.date.slice(0, 8) + "01";
     const root = document.createElement("div");
     root.className = "pb";
@@ -59,13 +58,14 @@
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
         <div class="pb-sides"><section class="pb-cal"></section><section class="pb-time">
-          <div class="pb-time-group pb-hours"><div class="pb-heads"><span>HOUR</span></div><div class="pb-time-options" data-hours></div></div>
-          <div class="pb-time-group pb-minutes"><div class="pb-heads"><span>MIN</span></div><div class="pb-time-options" data-mins></div></div>
+          <div class="pb-time-group pb-hours"><div class="pb-heads" data-pb-label="HOUR"></div><div class="pb-time-options" data-hours></div></div>
+          <div class="pb-time-group pb-minutes"><div class="pb-heads" data-pb-label="MIN"></div><div class="pb-time-options" data-mins></div></div>
         </section></div>
         <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
       </div>`;
     const q = (sel) => root.querySelector(sel);
     const [dateFace, timeFace] = root.querySelectorAll(".pb-face");
+    root.querySelectorAll("[data-pb-label]").forEach((host) => host.replaceChildren(globalThis.StudioFieldLabels.createFixedLabel(host.dataset.pbLabel)));
     const emit = (name) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { date: s.date, minutes: s.t } }));
 
     // Cheap repaint used on every minute tick: never rebuilds the buttons being held.
@@ -86,10 +86,41 @@
       const today = todayIso(), view = utc(s.view), month = view.getUTCMonth();
       const quick = [["TODAY", today], ["TOMORROW", addDays(today, 1)], ["NEXT DAY", addDays(today, 2)]];
       const quickFace = (name, iso) => `<span class="pb-q-label">${name}</span><span class="pb-q-date">${slash(iso)}</span>`;
+      const year = view.getUTCFullYear();
+      const monthChoices = MON.map((name, index) => {
+        const disabled = year === utc(today).getUTCFullYear() && index < utc(today).getUTCMonth();
+        return btn(`data-calendar-option="month" data-value="${index}" aria-label="Choose ${name}"${disabled ? " disabled" : ""}`, name, index === month, "pb-picker-option");
+      }).join("");
+      const firstYear = utc(today).getUTCFullYear();
+      const yearChoices = Array.from({ length: 12 }, (_, index) => firstYear + index).map((choice) =>
+        btn(`data-calendar-option="year" data-value="${choice}" aria-label="Choose ${choice}"`, choice, choice === year, "pb-picker-option")
+      ).join("");
+      const pickerChoices = s.picker === "month" ? `<div class="pb-picker-menu pb-month-options" role="group" aria-label="Choose month">${monthChoices}</div>`
+        : s.picker === "year" ? `<div class="pb-picker-menu pb-year-options" role="group" aria-label="Choose year">${yearChoices}</div>` : "";
       q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
-        <div class="pb-head">${btn('data-month="-1" data-key="prev" aria-label="Previous month"' + (s.view <= today ? " disabled" : ""), svg(LEFT, "sc-icon"), false, "pb-nav")}<strong>${MON[month]} ${view.getUTCFullYear()}</strong>${btn('data-month="1" data-key="next" aria-label="Next month"', svg(RIGHT, "sc-icon"), false, "pb-nav")}</div>
+        <div class="pb-head">${btn('data-month="-1" data-key="prev" aria-label="Previous month"' + (s.view <= today ? " disabled" : ""), svg(LEFT, "sc-icon"), false, "pb-nav")}
+          <div class="pb-calendar-selectors"><span data-picker-mount="month"></span><span data-picker-mount="year"></span></div>
+          ${btn('data-month="1" data-key="next" aria-label="Next month"', svg('<path d="m9 18 6-6-6-6"/>', "sc-icon"), false, "pb-nav")}</div>
+        ${pickerChoices}
         <div class="pb-week">${DOW.map((d) => `<span>${d.slice(0, 2)}</span>`).join("")}</div>
-        <div class="pb-g7">${monthGrid(view.getUTCFullYear(), month).map((iso) => btn(`data-date="${iso}" data-key="d${iso}" aria-label="${dateText(iso)}"${iso < today ? " disabled" : ""}${iso === today ? ' aria-current="date"' : ""}`, utc(iso).getUTCDate(), iso === s.date, utc(iso).getUTCMonth() === month ? "" : "pb-out")).join("")}</div>`;
+        <div class="pb-g7">${monthGrid(year, month).map((iso) => btn(`data-date="${iso}" data-key="d${iso}" aria-label="${dateText(iso)}"${iso < today ? " disabled" : ""}${iso === today ? ' aria-current="date"' : ""}`, utc(iso).getUTCDate(), iso === s.date, utc(iso).getUTCMonth() === month ? "" : "pb-out")).join("")}</div>`;
+      ["month", "year"].forEach((kind) => {
+        const mount = q('[data-picker-mount="' + kind + '"]');
+        const expanded = s.picker === kind;
+        const disclosure = globalThis.StudioRailElements.createDisclosureButton({
+          label: "Choose " + kind,
+          expanded,
+          className: "sc-option pb-picker-toggle"
+        });
+        disclosure.dataset.calendarPicker = kind;
+        disclosure.setAttribute("aria-haspopup", "true");
+        disclosure.setAttribute("aria-expanded", String(expanded));
+        const label = document.createElement("span");
+        label.className = "pb-picker-label";
+        label.textContent = kind === "month" ? MON[month] : String(year);
+        disclosure.append(label);
+        mount.replaceWith(disclosure);
+      });
     };
     q("[data-hours]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-h="${i + 1}"`, i + 1)).join("");
     q("[data-mins]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-m="${i * 5}"`, ":" + pad(i * 5))).join("");
@@ -131,6 +162,21 @@
       if (!b || b.disabled || b.dataset.step) return;
       const d = b.dataset;
       if (d.toggle !== undefined) return setOpen(!s.open);
+      if (d.calendarPicker) { s.picker = s.picker === d.calendarPicker ? null : d.calendarPicker; paintDate(); return; }
+      if (d.calendarOption) {
+        const chosen = Number(d.value);
+        const current = utc(s.view);
+        let nextYear = current.getUTCFullYear(), nextMonth = current.getUTCMonth();
+        if (d.calendarOption === "month") nextMonth = chosen;
+        if (d.calendarOption === "year") nextYear = chosen;
+        const todayDate = utc(todayIso());
+        if (nextYear === todayDate.getUTCFullYear() && nextMonth < todayDate.getUTCMonth()) nextMonth = todayDate.getUTCMonth();
+        s.view = toIso(new Date(Date.UTC(nextYear, nextMonth, 1)));
+        s.picker = null;
+        paintDate();
+        emit("publishchange");
+        return;
+      }
       if (d.go !== undefined) {
         const selected = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`);
         if (selected <= new Date()) { paintTime(); return; }
