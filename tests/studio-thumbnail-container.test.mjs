@@ -134,20 +134,17 @@ test("thumbnail module specimens use plain containers without side labels", asyn
 });
 
 
-test("thumbnail module variants retain text and share one body perimeter border", async () => {
+test("thumbnail module bodies contain only the media preview and no text or copy", async () => {
   const source = await read("studio-thumbnail-container.js");
   const css = await read("studio-thumbnail-container.css");
-  const appSource = await read("app.js");
   const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
-  assert.match(appSource, /\$\{splitLabel\(\)\}/);
-  assert.match(appSource, /MODULE CONTENT/);
-  assert.match(appSource, /Supporting content sits in the outer module body/);
-  assert.doesNotMatch(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
-  assert.match(moduleRenderer, /body\.append\(preview\)/);
-  assert.doesNotMatch(moduleRenderer, /body\.replaceChildren\(preview\)/);
-  const moduleCss = css.slice(css.lastIndexOf("Thumbnail module variants retain"));
+  assert.match(moduleRenderer, /body\.replaceChildren\(preview\)/);
+  assert.doesNotMatch(moduleRenderer, /body\.append\(preview\)/);
+  assert.doesNotMatch(moduleRenderer, /\.sc-module-body-content|textContent|innerHTML/);
+  const moduleCss = css.slice(css.lastIndexOf("Thumbnail module specimens"));
+  assert.match(moduleCss, /display:block/);
   assert.match(moduleCss, /padding:0/);
-  assert.match(moduleCss, /padding:var\(--sc-module-body-inset\)/);
+  assert.doesNotMatch(moduleCss, /sc-module-body-content|module-body-inset|flex-direction:\s*column/);
   assert.match(moduleCss, /border:0/);
   assert.match(moduleCss, /outline:0/);
   assert.match(moduleCss, /box-shadow:none/);
