@@ -51,7 +51,9 @@ test("custom dropdown owners synchronize their state after global dismissal", ()
   const fieldLabels = readFileSync(new URL("../field-labels.js", import.meta.url), "utf8");
   const componentGrid = readFileSync(new URL("../component-grid.js", import.meta.url), "utf8");
   const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
-  for (const source of [fieldLabels, componentGrid, app]) {
+  const legend = readFileSync(new URL("../legend-multi.js", import.meta.url), "utf8");
+  const catalog = readFileSync(new URL("../video-catalog.js", import.meta.url), "utf8");
+  for (const source of [fieldLabels, componentGrid, app, legend, catalog]) {
     assert.match(source, /studio-dropdown-dismiss/);
     assert.match(source, /dataset\.open = "false"/);
   }
