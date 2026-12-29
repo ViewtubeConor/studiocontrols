@@ -196,3 +196,50 @@
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
   border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
 }
+
+
+/* Thumbnail module variants retain their canonical header and descriptive copy.
+   The body becomes a vertical text + full-bleed-media stack. The module's own
+   black perimeter is the single shared black border around the body/thumbnail. */
+.sc-thumbnail-container-module-variant > .sc-module > .sc-module-body,
+.sc-thumbnail-container-module-variant > .sc-collapsing > .sc-module-body {
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:visible;
+  border-radius:0 0 max(0px,calc(var(--sc-radius) - var(--sc-stroke))) max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-module-body-content {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:var(--sc-module-body-inset);
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
+  display:block;
+  box-sizing:border-box;
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+  height:auto;
+  margin:0;
+  padding:0;
+  border:0;
+  outline:0;
+  outline-offset:0;
+  box-shadow:none;
+  border-radius:0 0 max(0px,calc(var(--sc-radius) - var(--sc-stroke))) max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
+  aspect-ratio:16 / 9;
+}
+/* The secondary outline and duplicate black frame border are intentionally
+   absent here. The enclosing module perimeter supplies that one shared edge;
+   the canonical primary inset stroke remains part of the Thumbnail Container. */
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
+  border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
+}
