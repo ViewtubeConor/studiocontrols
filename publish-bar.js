@@ -37,8 +37,6 @@
   const face = () => `<button type="button" class="sc-split-label sc-face pb-face" data-toggle aria-expanded="false"></button>`;
   const CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>';
   const CLK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
-  const UP = '<path d="m18 15-6-6-6 6"/>';
-  const DOWN = '<path d="m6 9 6 6 6-6"/>';
   const LEFT = '<path d="m15 18-6-6 6-6"/>';
   const slash = (iso) => faceText(iso);
   const btn = (attrs, text, on, cls = "") => `<button type="button" class="sc-option ${cls}" ${attrs} aria-pressed="${Boolean(on)}" aria-selected="${Boolean(on)}">${text}</button>`;
