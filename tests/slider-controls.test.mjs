@@ -94,11 +94,20 @@ test("slider center field stays fully primary while the unfilled range uses a 50
   assert.ok(css.includes("color-mix(in srgb,var(--sc-secondary) 50%,var(--sc-primary)) var(--sc-slider-pct) 100%"));
 });
 
-test("slider readout retains the Library X2 value cell typography and focus state", () => {
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size)*.72)"));
-  assert.ok(css.includes("font-weight:var(--sc-weight)"));
-  assert.ok(css.includes("line-height:inherit"));
-  assert.ok(css.includes("letter-spacing:-.055em"));
+test("slider value readout uses complete global tier typography and its dedicated wide Element geometry", () => {
+  const readout = css.match(/\.sc-slider-control > \.sc-slider-readout\s*\{([^}]*)\}/)?.[1] ?? "";
+  for (const declaration of [
+    "font-size:var(--sc-font-size)",
+    "font-weight:var(--sc-weight)",
+    "line-height:var(--sc-line)",
+    "letter-spacing:var(--sc-tracking)",
+    "text-transform:var(--sc-case)",
+    "-webkit-text-stroke:var(--sc-text-stroke) currentColor"
+  ]) assert.ok(readout.includes(declaration), "missing global readout typography: " + declaration);
+  assert.ok(!readout.includes("*.72"));
+  assert.ok(!readout.includes("-.055em"));
+  assert.ok(app.includes('readout.dataset.studioElement = "slider-value-readout"'));
+  assert.ok(app.includes('readout.dataset.geometryException = "wide-readout-1-75"'));
   assert.ok(css.includes("color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary))"));
   assert.ok(css.includes("color:var(--sc-number-active-color)"));
   assert.ok(css.includes("-webkit-text-stroke-color:var(--sc-number-active-stroke)"));
