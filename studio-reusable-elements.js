@@ -26,6 +26,7 @@
     if (metadata.category) row.dataset.elementCategory = metadata.category;
     if (metadata.geometryException) row.dataset.geometryException = metadata.geometryException;
     if (metadata.tierSupport) row.dataset.tierSupport = metadata.tierSupport;
+    if (metadata.motion) row.dataset.motion = metadata.motion;
     const copy = document.createElement("div");
     copy.className = "sc-reusable-element__copy";
     const heading = document.createElement("h3");
