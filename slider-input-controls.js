@@ -41,7 +41,7 @@
     const readout = slider.querySelector(".sc-slider-readout");
     const inputPrimitive = window.StudioInputPrimitive.create({
       id: id + "-value-input",
-      label: label.replace(/\\s+value$/i, "") + " number input",
+      label: label.replace(/\s+value$/i, "") + " number input",
       value: initial,
       inputMode: "decimal",
       disabled
