@@ -132,3 +132,17 @@ test("thumbnail module specimens use plain containers without side labels", asyn
   const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
   assert.match(sideRenderer, /createSideLabelVariant/);
 });
+
+
+test("thumbnail module specimens contain only edge-to-edge thumbnail media with square top and rounded bottom strokes", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const css = await read("studio-thumbnail-container.css");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.match(moduleRenderer, /\.sc-split-label/);
+  assert.match(moduleRenderer, /\.sc-module-body-content/);
+  assert.match(css, /\.sc-module-body[^{]*\{[^}]*padding:\s*0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body[^}]*overflow:\s*hidden/);
+  assert.match(css, /border-radius:\s*0\s+0\s+var\(--sc-radius\)\s+var\(--sc-radius\)/);
+  assert.match(css, /outline[^;]*var\(--sc-secondary\)/);
+  assert.match(css, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-primary\)/);
+});
