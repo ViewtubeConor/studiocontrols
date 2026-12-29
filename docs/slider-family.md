@@ -4,8 +4,8 @@ The slider family is rebuilt against the final slider rules in `ViewtubeConor/Vi
 
 ## Reference implementation copied
 
-- Outer shell: one global control-height tall, three-column grid with a full-height leading rail, center field and trailing value cell; left/right layouts omit the unused cell.
-- Rail cells: exactly one global control height wide, secondary-color fill, black split divider.
+- Outer shell: one global control-height tall; Split Left uses a leading square split rail, center field and trailing wide value readout, while Split Right mirrors the readout and action-rail positions.
+- Action rail cells: one divider-inclusive `--sc-split-rail-track` wide, with a canonical square `--sc-rail-size` face, secondary-color fill and black split divider.
 - Trailing value readout: a deliberate 7:4 (1.75:1) Element geometry exception, with width `calc(var(--sc-height) * 1.75)` and height equal to the active global tier height. At Standard this is 77 × 44px. The width comfortably fits `100` without reducing typography. It uses the secondary fill; default text uses the global 50%-white mix and global text stroke, while focus uses the global active text and stroke colors. Font family, size, weight, tracking, transform, line height and text stroke all inherit the complete global tier defaults—no slider-specific typography scale.
 - Center inset: 18% of global control height on each side; field-rest fill and field-focus fill.
 - Track: a filled primary-to-white horizontal gradient, with the active percentage supplied by the slider value; the visible track is two-thirds of the available center field, centered, and uses the global rounded-rectangle radius with an inset border using the exact global `--sc-stroke` width.
