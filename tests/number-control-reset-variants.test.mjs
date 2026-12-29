@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -64,4 +65,136 @@ test("number reset variants are mounted as six distinct Number Controls specimen
     "Side Counter · Reset Right · Rail Before Value",
     "Side Counter · Reset Right · Rail After Value"
   ]) assert.ok(js.includes(title), "missing specimen " + title);
+});
+
+
+class FakeElement {
+  constructor() {
+    this.children = [];
+    this.dataset = {};
+    this.attributes = {};
+    this.listeners = new Map();
+    this.classList = { add: (name) => { this.className = [this.className, name].filter(Boolean).join(" "); } };
+    this.disabled = false;
+  }
+  append(...children) { this.children.push(...children); }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  addEventListener(type, callback) {
+    const list = this.listeners.get(type) || [];
+    list.push(callback);
+    this.listeners.set(type, list);
+  }
+  dispatchEvent(event) {
+    this.dispatched = this.dispatched || [];
+    this.dispatched.push(event);
+    for (const callback of this.listeners.get(event.type) || []) callback(event);
+    return true;
+  }
+  trigger(type, event = {}) {
+    for (const callback of this.listeners.get(type) || []) callback({ detail: 0, ...event, type });
+  }
+  querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+  querySelectorAll(selector) {
+    if (selector === "button") return this.children.filter((child) => child.tagName === "button");
+    return [];
+  }
+  contains(node) { return this === node || this.children.includes(node); }
+}
+
+class FakeCustomEvent {
+  constructor(type, options = {}) { this.type = type; Object.assign(this, options); }
+}
+
+async function loadNumberControls() {
+  const source = await read("../number-controls.js");
+  const document = { createElement: () => new FakeElement(), querySelector: () => null };
+  const window = {
+    setTimeout, clearTimeout,
+    StudioRailElements: {
+      createResetButton({ label, disabled, className, onActivate }) {
+        const button = new FakeElement();
+        button.tagName = "button";
+        button.className = className;
+        button.disabled = Boolean(disabled);
+        button.setAttribute("aria-label", label);
+        button.dataset.resetSection = "X";
+        button.addEventListener("click", onActivate);
+        return button;
+      }
+    },
+    StudioChevronButtons: {
+      createRail({ directions, disabled, onStep, onButton }) {
+        const rail = new FakeElement();
+        rail.dataset.directions = directions.join(",");
+        for (const direction of directions) {
+          const button = new FakeElement();
+          button.tagName = "button";
+          button.disabled = Boolean(disabled);
+          const delta = direction === "left" || direction === "down" ? -1 : 1;
+          button.dataset.direction = direction;
+          button.addEventListener("click", (event) => onStep(delta, event));
+          onButton(button, direction, delta);
+          rail.append(button);
+        }
+        return rail;
+      }
+    }
+  };
+  vm.runInNewContext(source, { window, document, CustomEvent: FakeCustomEvent, Number, Math, String, TypeError });
+  return window.StudioNumberControls;
+}
+
+test("runtime DOM child order matches all six reset arrangements", async () => {
+  const api = await loadNumberControls();
+  const expected = [
+    ["double-reset-left", ["reset", "chevron-left", "value", "chevron-right"]],
+    ["double-reset-right", ["chevron-left", "value", "chevron-right", "reset"]],
+    ["side-reset-left-rail-first", ["reset", "chevron-up-down", "value"]],
+    ["side-reset-left-value-first", ["reset", "value", "chevron-up-down"]],
+    ["side-reset-right-rail-first", ["chevron-up-down", "value", "reset"]],
+    ["side-reset-right-value-first", ["value", "chevron-up-down", "reset"]]
+  ];
+  const describe = (node) => {
+    if (node.dataset.resetSection === "X") return "reset";
+    if (node.className === "sc-number-face") return "value";
+    if (node.dataset.directions === "left") return "chevron-left";
+    if (node.dataset.directions === "right") return "chevron-right";
+    if (node.dataset.directions === "up,down") return "chevron-up-down";
+    return "unknown";
+  };
+  for (const [layout, order] of expected) {
+    const control = api.createResetNumberControl({ id: layout, value: 12, layout });
+    assert.deepEqual(control.children.map(describe), order, layout);
+  }
+});
+
+test("reset restores the configured baseline, emits reset/change events and disables at baseline", async () => {
+  const api = await loadNumberControls();
+  const control = api.createResetNumberControl({ id: "reset-runtime", value: 12, resetValue: 4, layout: "double-reset-left" });
+  const reset = control.children[0];
+  const events = [];
+  control.addEventListener("numberreset", (event) => events.push(event));
+  control.addEventListener("numberchange", (event) => events.push(event));
+  assert.equal(control.getValue(), 12);
+  assert.equal(reset.disabled, false);
+  assert.equal(control.reset(), true);
+  assert.equal(control.getValue(), 4);
+  assert.equal(reset.disabled, true);
+  assert.deepEqual(events.map((event) => event.type), ["numberreset", "numberchange"]);
+  assert.equal(control.reset(), false);
+});
+
+test("reset stays disabled for disabled counters and setValue synchronizes its state", async () => {
+  const api = await loadNumberControls();
+  const control = api.createResetNumberControl({ id: "disabled-reset", value: 5, layout: "side-reset-left-rail-first", disabled: true });
+  const reset = control.children[0];
+  assert.equal(reset.disabled, true);
+  assert.equal(control.reset(), false);
+  assert.equal(control.getValue(), 5);
+  const active = api.createResetNumberControl({ id: "set-value-reset", value: 5, layout: "side-reset-right-value-first" });
+  const activeReset = active.children[2];
+  active.setValue(8);
+  assert.equal(activeReset.disabled, false);
+  active.setValue(5);
+  assert.equal(activeReset.disabled, true);
 });
