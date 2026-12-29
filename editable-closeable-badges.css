@@ -1,0 +1,86 @@
+/* Editable badge compositions reuse the canonical closeable badge and circle geometry. */
+.sc-closeable-badge-slot--editable { max-width:100%; }
+.sc-closeable-badge--editable { gap:var(--cb-gap); padding-right:var(--cb-inset); }
+.sc-closeable-badge__edit,
+.sc-closeable-badge__remove {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  flex:0 0 var(--cb-close);
+  width:var(--cb-close);
+  min-width:var(--cb-close);
+  height:var(--cb-close);
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  box-shadow:none;
+  overflow:hidden;
+  background:var(--sc-secondary);
+  color:var(--sc-primary);
+  cursor:pointer;
+  -webkit-text-stroke:0;
+  line-height:0;
+  transition:background-color 60ms linear,color 60ms linear;
+}
+.sc-closeable-badge__edit:focus-visible,
+.sc-closeable-badge__remove:focus-visible { outline:var(--sc-focus) solid #000; outline-offset:1px; }
+.sc-closeable-badge__edit svg,
+.sc-closeable-badge__remove svg { display:block; width:60%; height:60%; pointer-events:none; }
+.sc-closeable-badge__edit svg path,
+.sc-closeable-badge__remove svg line {
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sc-closeable-badge__edit:disabled,
+.sc-closeable-badge__remove:disabled { cursor:not-allowed; opacity:.45; }
+.sc-closeable-badge__rank {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  flex:0 0 var(--cb-close);
+  width:var(--cb-close);
+  min-width:var(--cb-close);
+  height:var(--cb-close);
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:var(--cb-rank-color,#36E0F6);
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:calc(var(--cb-font)*.78);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  -webkit-text-stroke:0;
+  font-variant-numeric:tabular-nums;
+  user-select:none;
+}
+.sc-closeable-badge__input {
+  box-sizing:border-box;
+  width:min(18em,45vw);
+  min-width:4em;
+  max-width:100%;
+  height:calc(var(--cb-rail)*.72);
+  margin:0;
+  padding:0 .2em;
+  border:var(--sc-stroke) solid var(--sc-secondary);
+  border-radius:var(--sc-radius);
+  outline:0;
+  background:#fff;
+  color:#000;
+  font:var(--sc-weight) var(--cb-font)/1 var(--sc-font);
+  letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);
+  -webkit-text-stroke:var(--cb-text-stroke) currentColor;
+}
+.sc-closeable-badge__input:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:1px; }
+.sc-closeable-badge-variants__body { display:grid; gap:calc(var(--sc-height)*.3); width:100%; }
+.sc-closeable-badge-variant { display:grid; grid-template-columns:minmax(9em,auto) minmax(0,1fr); align-items:center; gap:calc(var(--sc-height)*.25); min-width:0; }
+.sc-closeable-badge-variant__stage { display:flex; align-items:center; min-width:0; min-height:var(--sc-height); overflow:visible; }
+@media(max-width:520px) {
+  .sc-closeable-badge-variant { grid-template-columns:1fr; gap:calc(var(--sc-height)*.1); }
+}
