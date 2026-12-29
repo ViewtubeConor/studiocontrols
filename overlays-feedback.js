@@ -264,7 +264,7 @@
     section.dataset.primitive = "StudioOverlays";
     section.innerHTML = `
       <div class="sc-section-head"><h2>STUDIO OVERLAYS &amp; FEEDBACK</h2><p>StudioOverlays · Tooltip / Popover / Modal / Drawer / Alert / Toast</p></div>
-      <div class="sc-family-versions">FIVE-SIZE STUDIO TIERS · TONE RAILS · CANONICAL PAIR TOKENS · KEYBOARD + POINTER BEHAVIOR</div>
+      <div class="sc-family-versions">EIGHT-SIZE STUDIO TIERS · TONE RAILS · CANONICAL PAIR TOKENS · KEYBOARD + POINTER BEHAVIOR</div>
       <div class="sc-overlay-grid">
         <article class="sc-overlay-card"><h3 class="sc-overlay-caption">TOOLTIP · HOVER OR FOCUS</h3><div class="sc-overlay-stage" data-demo="tooltip"></div></article>
         <article class="sc-overlay-card"><h3 class="sc-overlay-caption">POPOVER · CLICK TO OPEN</h3><div class="sc-overlay-stage" data-demo="popover"></div></article>
