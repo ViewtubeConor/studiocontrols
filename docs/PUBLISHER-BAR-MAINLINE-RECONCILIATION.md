@@ -20,7 +20,10 @@
 - Hour and minute sections second, side by side.
 - Each hour/minute section uses a two-column, equal-width option grid.
 - Quick date shortcuts remain a compact three-column row: Today, Tomorrow, Next Day.
-- Footer retains the Schedule Now action and only displays the expiry warning when relevant.
+- The Schedule Now action row contains only its button; the expired-time warning and its reserved status space are removed.
+- HOUR and MIN are plain semantic composition headings, centered above their own three-column grids with matched tier-relative sizing and controlled spacing. They do not use the Fixed Label Element factory or label-chip styling.
+- Past date/time choices are disabled in the hour/minute grids. On the current date, an hour is disabled when no five-minute option remains in that hour, and minute choices are disabled when they are no longer in the future. Future dates remain fully selectable.
+- Availability refreshes every 30 seconds while mounted. Schedule Now is disabled whenever the selected date/time is unavailable, without rendering an explanatory status message.
 
 ## Global size tiers
 
