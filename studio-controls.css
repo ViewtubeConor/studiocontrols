@@ -2783,6 +2783,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border-right:var(--sc-stroke) solid var(--sc-border);
 }
 .sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="end"],
-.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] > .sc-number-rail {
+.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] > .sc-number-rail,
+.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-rail {
   border-left:var(--sc-stroke) solid var(--sc-border);
 }
