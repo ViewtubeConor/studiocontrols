@@ -361,6 +361,22 @@
     );
 
     addElement(
+      "double-chevron-left-rail-button",
+      "Double Chevron Left Rail Button",
+      "First-page navigation Element. A single centered SVG contains two left-facing chevrons and inherits the canonical square rail geometry and interaction states.",
+      createDoubleChevronButton({ direction: "left", label: "First page" }),
+      { tierSupport: "all-eight" }
+    );
+
+    addElement(
+      "double-chevron-right-rail-button",
+      "Double Chevron Right Rail Button",
+      "Last-page navigation Element. A single centered SVG contains two right-facing chevrons and inherits the canonical square rail geometry and interaction states.",
+      createDoubleChevronButton({ direction: "right", label: "Last page" }),
+      { tierSupport: "all-eight" }
+    );
+
+    addElement(
       "toolbox-transform-rail-button",
       "Toolbox Transform Rail Button",
       "The four-arrow outward/inward transform as one standalone square rail button. Its icon group spins and cross-fades between disclosure states.",
@@ -382,7 +398,7 @@
   }
 
   globalThis.StudioRailElements = Object.freeze({
-    chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton, createToolboxTransformButton, createAmPmToggleRail
+    chevronSvg, doubleChevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
+    createDisclosureButton, createDoubleChevronButton, createResetButton, createIconButton, createToolboxTransformButton, createAmPmToggleRail
   });
 })();
