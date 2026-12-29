@@ -74,7 +74,7 @@ test("Thumbnail Container reference documents Container-shell inheritance and al
 test("Thumbnail Container exposes colored and black side-label variants using the shared side-label treatment", async () => {
   const source = await read("studio-thumbnail-container.js");
   const css = await read("studio-thumbnail-container.css");
-  assert.match(source, /data-side-label/);
+  assert.match(source, /dataset\.sideLabel/);
   assert.match(source, /sc-side-label-tag/);
   assert.match(source, /colored/);
   assert.match(source, /black/);
