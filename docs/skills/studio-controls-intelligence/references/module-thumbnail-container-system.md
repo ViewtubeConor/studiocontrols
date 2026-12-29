@@ -108,8 +108,3 @@ The module gallery independently demonstrates thumbnails embedded in the canonic
 These examples reuse the existing module factories and mount the Thumbnail Container into each module's canonical body. The collapsing variants retain the source module's native disclosure interaction and nested section behavior.
 
 This gallery is exclusively for module compositions. Its examples do not use or demonstrate the side-label variants; the side-label gallery remains separate.
-
-
-### Module preview restriction
-
-Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.
