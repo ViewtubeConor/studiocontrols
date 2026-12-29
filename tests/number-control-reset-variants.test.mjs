@@ -198,3 +198,19 @@ test("reset stays disabled for disabled counters and setValue synchronizes its s
   active.setValue(5);
   assert.equal(activeReset.disabled, true);
 });
+
+
+test("horizontal and vertical chevrons retain decrease/increase direction semantics", async () => {
+  const api = await loadNumberControls();
+  const horizontal = api.createResetNumberControl({ id: "horizontal-directions", value: 10, layout: "double-reset-left" });
+  horizontal.children[1].children[0].trigger("click");
+  assert.equal(horizontal.getValue(), 9);
+  horizontal.children[3].children[0].trigger("click");
+  assert.equal(horizontal.getValue(), 10);
+
+  const vertical = api.createResetNumberControl({ id: "vertical-directions", value: 10, layout: "side-reset-left-rail-first" });
+  vertical.children[1].children[0].trigger("click");
+  assert.equal(vertical.getValue(), 11);
+  vertical.children[1].children[1].trigger("click");
+  assert.equal(vertical.getValue(), 10);
+});
