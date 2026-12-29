@@ -96,7 +96,8 @@ test("the checkbox starts at Standard and every new row follows the selected com
 });
 
 test("the subtitle starts Medium and is resolved proportionally instead of being fixed", () => {
-  assert.ok(checklistSource.includes('data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"'));
+  assert.ok(checklistSource.includes('subtitlePrimitive.root.dataset.size = "medium"'));
+  assert.ok(checklistSource.includes('subtitlePrimitive.field.dataset.sizeTierScaling = "preserve-ratio"'));
   assert.ok(!checklistSource.includes('data-fixed-size="medium"'));
   assert.ok(!checklistSource.includes('data-size="compact" data-size-tier-origin="compact"'));
 });

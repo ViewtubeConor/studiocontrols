@@ -23,7 +23,8 @@ test("checklist uses the canonical Text Input for subtitles and keeps the Medium
   assert.match(js, /subtitlePrimitive\.field/);
   assert.doesNotMatch(js, /StudioTextArea|sc-textarea|<textarea/);
   assert.match(js, /dataset\.sizeTierOrigin = "medium"/);
-  assert.match(js, /data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"/);
+  assert.match(js, /subtitlePrimitive\.root\.dataset\.size = "medium"/);
+  assert.match(js, /subtitlePrimitive\.field\.dataset\.sizeTierScaling = "preserve-ratio"/);
   assert.match(js, /size: "20px"/);
   assert.match(css, /height: calc\(32px \* var\(--sc-checklist-scale, 1\)\)/);
   assert.match(css, /font-size: calc\(14\.8px \* var\(--sc-checklist-scale, 1\)\)/);
