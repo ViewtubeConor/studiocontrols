@@ -2,8 +2,8 @@
 
 **Plan:** [binary-controls-eight-tier-plan.md](./binary-controls-eight-tier-plan.md)  
 **Repository:** `ViewtubeConor/studiocontrols`  
-**Target:** `feat/binary-controls-eight-tier-integration-2026-12-29` (branched from `main`)  
-**Status:** Implementation in progress; tests and visual QA pending
+**Target:** `feat/binary-controls-eight-tier-integration-rebased-2026-12-29` (branched from `main`)  
+**Status:** Implementation committed; draft PR #402 open. Native tests and visual QA pending.
 
 ## Phase 1 — Global integration
 
@@ -56,7 +56,7 @@
 
 ## Phase 4 — Test and release readiness
 
-**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. A local checkout could not be obtained in this environment, so the focused test callbacks were executed against the fetched branch files with an in-memory harness instead. This is useful assertion coverage, but it is not a substitute for the native Node runner or full suite.
+**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. GitHub Actions did not report a workflow run for the push or pull-request event, and a local checkout could not be obtained because GitHub DNS resolution was unavailable. Focused test callbacks were executed against the rebased branch files with an in-memory harness: 20/20 binary-control assertions and 27/27 related global-tier/composition assertions passed. This is useful assertion coverage, but it is not a substitute for the native Node runner or full suite.
 
 - [ ] **Task 7 — Update automated tests first**
   - [x] Replace stale five-tier and fixed four-column assumptions with eight-tier and 4/2/1 contract assertions.
@@ -64,10 +64,12 @@
   - [x] Focused binary-controls assertions: 20/20 passed in an in-memory harness.
   - [x] Related global tier/composition assertions: 27/27 passed in an in-memory harness.
   - [ ] Run the repository's Node test runner and full `npm test` in a Node-enabled checkout.
+  - [x] Rebase safely onto current `main`; branch is one commit ahead and zero commits behind.
+  - [x] Open draft PR #402; GitHub reports it mergeable.
   - [x] Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
   - [x] Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
   - [x] Add all-eight-tier propagation and geometry tests.
-  - [x] Add dynamic insertion and state-preservation tests.
+  - [ ] Add browser/runtime coverage for dynamic insertion and state preservation if runtime evidence identifies a need; CSS inheritance currently avoids a JS tier adapter.
   - [x] Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
   - **Verify:** assertion logic passes in the in-memory harness; native Node execution remains pending.
 
@@ -75,6 +77,7 @@
   - Run `node --test tests/binary-controls.test.mjs tests/eight-tier-global-sizing.test.mjs tests/size-tier-contract.test.mjs tests/size-tier-ladder.test.mjs tests/composition-tier-coverage.test.mjs`.
   - Run full `npm test`.
   - Inspect all eight tiers and the 4/2/1 layout at desktop and narrow mobile widths.
+  - Verify the reference in a browser at Micro, Standard, Supreme, Macro and Titanic.
   - Confirm radio animations, X-check draw behavior, focus, disabled, and selected states.
   - Confirm unrelated families are unchanged.
   - **Verify:** record test results and visual evidence in the implementation report before requesting review.
