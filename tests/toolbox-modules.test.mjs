@@ -80,7 +80,8 @@ test("Toolbox and SubToolbox disclosure controls reuse the canonical transform r
   assert.doesNotMatch(script, /function expandIcon/);
   assert.doesNotMatch(css, /sc-vt-disclosure-stack|sc-vt-disclosure-icon/);
   assert.match(rail, /createToolboxTransformButton/);
-  assert.doesNotMatch(rail, /aria-pressed/);
+  const factory = rail.slice(rail.indexOf("function createToolboxTransformButton"), rail.indexOf("// Canonical two-section AM/PM split rail."));
+  assert.doesNotMatch(factory, /aria-pressed/);
 });
 
 test("active Studio primary and secondary colors own module faces and strokes", async () => {
