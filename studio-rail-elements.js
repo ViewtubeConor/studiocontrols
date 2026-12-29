@@ -35,23 +35,44 @@
 
   function createDoubleChevronButton({
     direction="left", label, disabled=false,
-    className="sc-rail-element sc-rail-element--double-chevron",
+    className="sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double",
     onActivate
   }={}) {
     if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
     const button = document.createElement("button");
     button.type = "button";
     button.className = className;
-    button.dataset.railElement = "double-chevron";
+    button.dataset.railElement = "chevron-action";
     button.dataset.direction = direction;
+    button.dataset.chevronButton = "true";
+    button.dataset.chevronStack = "full";
     button.dataset.chevronVariant = "double";
     button.setAttribute("aria-label", label || (direction === "left" ? "First page" : "Last page"));
     button.disabled = Boolean(disabled);
     button.innerHTML = doubleChevronSvg(direction);
+    button.addEventListener("pointerdown", () => {
+      if (!button.disabled) popChevron(button);
+    });
     if (onActivate) button.addEventListener("click", event => {
       if (!button.disabled) onActivate(event, button, direction);
     });
     return button;
+  }
+
+  function createDoubleChevronRail({
+    direction="left", label, disabled=false, railLabel, onActivate,
+    railClass="sc-word-rail sc-split-rail"
+  }={}) {
+    if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
+    const rail = document.createElement("span");
+    rail.className = "sc-chevron-button-rail " + railClass;
+    rail.dataset.rail = "start";
+    rail.dataset.orientation = "single";
+    rail.dataset.railElement = "chevron";
+    rail.setAttribute("role", "group");
+    rail.setAttribute("aria-label", railLabel || label || (direction === "left" ? "First page" : "Last page"));
+    rail.append(createDoubleChevronButton({ direction, label, disabled, onActivate }));
+    return rail;
   }
 
   function popChevron(button) {
@@ -272,6 +293,8 @@
     const section = document.createElement("section");
     section.className = "sc-section sc-reusable-elements sc-rail-elements-gallery";
     section.dataset.primitive = "StudioRailElements";
+    section.dataset.subgroup = "03";
+    section.dataset.subgroupTitle = "Rail Elements";
     section.innerHTML = `
       <div class="sc-section-head">
         <h2>Rail Elements</h2>
@@ -345,7 +368,7 @@
         "double-chevron-" + direction + "-rail-action",
         "Double Chevron " + (direction === "left" ? "Left" : "Right") + " Rail Action",
         "A standalone " + direction + " double-chevron action, using the same square rail face, stroke, focus, disabled and pressed treatment as the single-chevron rail buttons.",
-        createDoubleChevronButton({
+        createDoubleChevronRail({
           direction,
           label: firstLast + " page"
         }),
@@ -397,7 +420,7 @@
 
   globalThis.StudioRailElements = Object.freeze({
     chevronSvg, doubleChevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton, createDoubleChevronButton,
+    createDisclosureButton, createResetButton, createIconButton, createDoubleChevronButton, createDoubleChevronRail,
     createToolboxTransformButton, createAmPmToggleRail
   });
 })();

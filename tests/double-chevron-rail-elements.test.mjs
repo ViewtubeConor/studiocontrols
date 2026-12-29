@@ -46,10 +46,14 @@ test("left and right factories create accessible native rail buttons", () => {
   const right = api.createDoubleChevronButton({ direction: "right" });
   assert.equal(left.tagName, "BUTTON");
   assert.equal(left.type, "button");
-  assert.equal(left.dataset.railElement, "double-chevron");
+  assert.equal(left.dataset.railElement, "chevron-action");
   assert.equal(left.dataset.direction, "left");
+  assert.equal(left.className, "sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
+  assert.equal(left.dataset.chevronButton, "true");
+  assert.equal(left.dataset.chevronStack, "full");
   assert.equal(left.attributes["aria-label"], "First page");
   assert.equal(right.attributes["aria-label"], "Last page");
+  assert.equal(right.className, "sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
   assert.match(left.innerHTML, /data-double-chevron-direction="left"/);
   assert.match(right.innerHTML, /data-double-chevron-direction="right"/);
 });
@@ -98,4 +102,10 @@ test("both directions are catalogued as standalone Rail Elements", () => {
   assert.match(reusable, /double-chevron-left-rail-button/);
   assert.match(reusable, /double-chevron-right-rail-button/);
   assert.match(reusable, /createDoubleChevronButton/);
+  assert.match(source, /section\.dataset\.subgroup = "03"/);
+  assert.match(source, /section\.dataset\.subgroupTitle = "Rail Elements"/);
+  assert.match(source, /function createDoubleChevronRail/);
+  assert.match(source, /createDoubleChevronRail\(\{/);
+  assert.match(source, /createDoubleChevronRail,/);
+  assert.match(source, /button\.addEventListener\("pointerdown"/);
 });
