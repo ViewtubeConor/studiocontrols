@@ -1,6 +1,6 @@
 # Studio Pagination — New Design Todo
 
-**Status:** Planning only. No implementation or HTML specimen has started.  
+**Status:** Implementation files and standalone HTML reference have been created on `feat/studio-pagination-composition-mainline-2026-12-29`; verification remains pending.  
 **Plan:** [pagination-redesign-plan.md](./pagination-redesign-plan.md)  
 **Removal prerequisite:** PR #387 must merge before implementation begins.
 
