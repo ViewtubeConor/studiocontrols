@@ -84,5 +84,4 @@
   display:block;
   width:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
   height:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
-  transform:none;
 }
