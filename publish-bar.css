@@ -22,6 +22,12 @@
 .pb-part:first-child > .pb-face { min-width:calc(var(--sc-font-size) * 2.6); }
 .pb-part + .pb-part > .pb-face { min-width:calc(var(--sc-font-size) * 2.75); }
 
+
+/* Date trigger uses the same canonical vertical chevron rail as the time minute stepper. */
+.pb-part .pb-date-stack { border-left:var(--sc-stroke) solid var(--sc-border); }
+.pb-date-stack .sc-rail-chevron { touch-action:manipulation; }
+.pb-date-stack .sc-rail-chevron:disabled { opacity:.35; }
+
 /* Up/down chevron stepper and AM/PM stack: two library side-actions per split-rail track. */
 .pb-bar .pb-stack { border-left:var(--sc-stroke) solid var(--sc-border); }
 .pb-stack .sc-side-action { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; font:var(--sc-weight) calc(var(--sc-font-size) * .45)/1 var(--sc-font); }
@@ -66,7 +72,7 @@
 .pb-heads { --sc-pb-next-label-height:var(--sc-fl-height); box-sizing:border-box; display:block; height:var(--sc-pb-next-label-height); margin:0; padding:0; text-align:center; }
 
 /* Footer: no repeated date row; only show an expiry warning when needed. */
-.pb-foot { display:flex; align-items:center; justify-content:flex-end; gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-menu-padding); border-top:var(--sc-stroke) solid var(--sc-border); }
+.pb-foot { display:flex; align-items:center; justify-content:flex-end; gap:var(--sc-dropdown-row-gap); padding:var(--sc-dropdown-menu-padding); border-bottom:var(--sc-stroke) solid var(--sc-border); }
 .pb-foot > span { margin-right:auto; min-width:0; font:var(--sc-weight) calc(var(--sc-font-size) * .5)/1 var(--sc-font); text-transform:uppercase; }
 .pb-foot > span:empty { display:none; }
 .pb-foot .pb-go { width:max-content; min-width:0; }
