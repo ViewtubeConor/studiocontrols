@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const railJs = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
-const specimenJs = readFileSync(new URL("../studio-rail-elements-specimen.js", import.meta.url), "utf8");
+const appJs = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const publishJs = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
 const publishCss = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8");
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -25,11 +25,11 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
   assert.doesNotMatch(railCss, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
 });
 
-test("Rail Elements inventory includes a standalone AM/PM element specimen", () => {
-  assert.match(specimenJs, /section\.dataset\.primitive = "StudioRailElements"/);
-  assert.match(specimenJs, /createAmPmToggleRail/);
-  assert.match(specimenJs, /AM\/PM TOGGLE RAIL/);
-  assert.match(index, /studio-rail-elements-specimen\.js/);
+test("Rail Elements inventory includes AM/PM inside the canonical Elements specimen", () => {
+  assert.match(appJs, /data-rail-square="ampm"/);
+  assert.match(appJs, /createAmPmToggleRail/);
+  assert.match(appJs, /AM\/PM TOGGLE/);
+  assert.doesNotMatch(index, /studio-rail-elements-specimen\.js/);
 });
 
 test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
