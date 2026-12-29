@@ -339,6 +339,20 @@
       );
     });
 
+    ["left", "right"].forEach(direction => {
+      const firstLast = direction === "left" ? "First" : "Last";
+      addElement(
+        "double-chevron-" + direction + "-rail-action",
+        "Double Chevron " + (direction === "left" ? "Left" : "Right") + " Rail Action",
+        "A standalone " + direction + " double-chevron action, using the same square rail face, stroke, focus, disabled and pressed treatment as the single-chevron rail buttons.",
+        createDoubleChevronButton({
+          direction,
+          label: firstLast + " page"
+        }),
+        { tierSupport: "all-eight" }
+      );
+    });
+
     addElement(
       "disclosure-rail-button",
       "Disclosure Rail Button",
