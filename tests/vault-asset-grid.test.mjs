@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 const read=path=>readFile(new URL("../"+path,import.meta.url),"utf8");
 test("Vault Asset Grid replaces the old active composition",async()=>{
  const html=await read("index.html"),groups=await read("library-groups.js");
@@ -34,4 +35,8 @@ test("historical Vault donor HTML remains indexed",async()=>{
  const ledger=await read("reference-html/vault/README.md");
  assert.match(ledger,/historical donor\/reference material/);
  assert.match(ledger,/vault-asset-grid-standard\.html/);
+});
+test("Vault Asset Grid browser script parses successfully",async()=>{
+ const source=await read("vault-asset-grid.js");
+ assert.doesNotThrow(()=>new vm.Script(source));
 });
