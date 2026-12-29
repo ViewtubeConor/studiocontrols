@@ -54,7 +54,7 @@
 .pb-q-label { font-size:calc(var(--sc-font-size) * .36); line-height:1; white-space:nowrap; }
 .pb-q-date { font-size:calc(var(--sc-font-size) * .72); line-height:1; }
 .pb-head { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
-.pb-head [data-calendar-controller] { display:block; width:100%; min-width:0; }
+.pb-head [data-calendar-controller] { width:100%; min-width:0; }
 .pb-week,.pb-g7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
 /* Calendar day numerals are 30% smaller than the previous 1.2× treatment. */
 .pb-g7 { gap:calc(var(--sc-dropdown-row-gap) * .5); }
