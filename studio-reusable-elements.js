@@ -26,6 +26,7 @@
     if (metadata.category) row.dataset.elementCategory = metadata.category;
     if (metadata.geometryException) row.dataset.geometryException = metadata.geometryException;
     if (metadata.tierSupport) row.dataset.tierSupport = metadata.tierSupport;
+    if (metadata.motion) row.dataset.motion = metadata.motion;
     const copy = document.createElement("div");
     copy.className = "sc-reusable-element__copy";
     const heading = document.createElement("h3");
@@ -173,6 +174,22 @@
       "Button Text Body",
       "One-line and title/subtitle button-face content comes from the canonical StudioButton markup factory.",
       face
+    );
+  }
+
+  // Toolbox transform is shown as the pure standalone rail-button Element.
+  // The gallery does not wrap it in a mock split rail or own its animation.
+  if (window.StudioRailElements?.createToolboxTransformButton) {
+    const transformButton = window.StudioRailElements.createToolboxTransformButton({
+      expanded: false,
+      label: "Toggle toolbox expansion"
+    });
+    elementRow(
+      "toolbox-transform-rail-button",
+      "Toolbox Transform Rail Button",
+      "A standalone square rail-section button with the four-arrow outward/inward transform. Its icon group spins and cross-fades between states using the canonical Toolbox motion.",
+      transformButton,
+      { category: "interaction-bearing", tierSupport: "inherits", motion: "toolbox-spin-fade-600ms" }
     );
   }
 
