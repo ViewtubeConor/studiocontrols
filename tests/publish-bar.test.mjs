@@ -129,10 +129,10 @@ test("trigger fills its available width in both natural and stacked layouts", ()
 });
 
 
-test("calendar day cells use half spacing and 30-percent-smaller tier-scaled numerals without changing cell height", () => {
+test("calendar day cells use half spacing and shorter tier-scaled numerals", () => {
   assert.match(css, /\.pb-g7\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
   assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
-  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:var\(--sc-height\)[^}]*min-height:var\(--sc-height\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*min-height:calc\(var\(--sc-height\) \* \.82\)/s);
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
 });
