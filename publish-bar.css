@@ -89,6 +89,7 @@
   flex:1 1 auto;
   align-items:center;
   justify-content:center;
+  flex-direction:row-reverse;
   gap:calc(var(--sc-dropdown-row-gap) * .5);
   width:100%;
   min-width:0;
