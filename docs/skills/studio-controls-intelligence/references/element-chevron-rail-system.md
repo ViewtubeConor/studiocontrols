@@ -20,6 +20,7 @@ StudioRailElements owns:
 - Disclosure rail markup and disclosure button creation.
 - Reset button creation.
 - Icon button creation.
+- Toolbox Transform Rail Button creation, including its paired outward/inward four-arrow glyph group and toggle state.
 
 StudioChevronButtons is intentionally a thin adapter that delegates to StudioRailElements.createChevronRail. Do not add a second rail builder to it.
 
@@ -85,6 +86,7 @@ The current source exposes:
 - createDisclosureButton(options)
 - createResetButton(options)
 - createIconButton(options)
+- createToolboxTransformButton(options)
 
 The directional rail factory accepts options for side, directions, step callback, disabled state/predicate, labels, button hook, rail class, group label, size and slider-rail context. Verify the current source signature before changing or documenting a new option.
 
@@ -93,6 +95,17 @@ The rail wrapper is a labeled group. Each directional action is a native button 
 For a disclosure action, use the disclosure button/rail factory and expose the actual expanded state through the consumer's state. The glyph alone is not the state owner.
 
 Decorative icon rail markup is aria-hidden; do not use it as the only accessible name for a button.
+
+### Toolbox Transform Rail Button
+
+`StudioRailElements.createToolboxTransformButton(options)` returns a native square rail-section button. It uses the same face dimensions, border ownership, focus, disabled foreground, icon size and icon stroke as other split-rail buttons. The gallery specimen places the button in a divider-inclusive split shell; consumers should use the factory directly inside their own split rail.
+
+- The default state shows four arrows pointing outward; the pressed state shows four arrows pointing inward.
+- Both SVGs are decorative and remain inside one accessible native button.
+- The button exposes `aria-pressed`, `getExpanded()`, `setExpanded(value)` and `setDisabled(value)`; `onChange(expanded, event, button)` reports user toggles.
+- The icon group reproduces the Toolbox/SubToolbox reference: a 45-degree group rotation and 600ms ease-out transitions for icon rotation, scale and opacity.
+- The animation does not change rail geometry or button dimensions.
+- `prefers-reduced-motion: reduce` removes the transitions without changing the state or icon meaning.
 
 ## 7. State and motion
 
