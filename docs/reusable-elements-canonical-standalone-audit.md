@@ -36,6 +36,20 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 | Badge Element | `StudioBadges.splitBadgeMarkup` | Retain the canonical badge specimen as one badge element. |
 | Overlay Surface Element | `StudioOverlays.createPopover` → panel | Remove pending a source-owned standalone panel factory; the existing panel depends on its parent popover/trigger state. |
 
+## Slider value input — primitive composition
+
+The editable slider value is not a separate, slider-styled input primitive. It is a composition of the canonical single-line text-input primitive with slider numeric behavior.
+
+- `app.js` owns `createStudioInputPrimitive`, exposed as `window.StudioInputPrimitive.create`.
+- The factory derives its shell and inner `.sc-input` from the same `inputField(id, "simple", "none")` source used by the Text Input family.
+- The slider input wraps that source-owned shell with its 7:4 slider readout footprint and attaches numeric behavior to the inner input.
+- The standard input primitive owns border, fill, typography, focus, caret and field geometry.
+- Slider-specific behavior owns decimal entry, min/max bounds, min-anchored step snapping, Enter/Escape/blur handling, arrow-key stepping, disabled state and synchronization with the slider.
+- The standalone Elements preview mounts the complete input shell and field, without the slider track or adjustment rails.
+- The primitive factory removes hard-coded `data-size="standard"` attributes so the field inherits the active global size tier.
+
+This boundary prevents a second visual implementation of text inputs while allowing the slider to retain its own numeric interaction contract.
+
 ## Architecture contract
 
 1. One element entry has one preview node.
