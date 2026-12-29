@@ -27,10 +27,16 @@
 }
 .sc-video-catalog .sc-video-trigger > .sc-video-thumb-rail {
   grid-column: 1;
+  display: block;
+  box-sizing: border-box;
   width: var(--sc-vc-thumb-track);
   min-width: var(--sc-vc-thumb-track);
   max-width: none;
   height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  align-self: stretch;
   padding: 0;
   overflow: hidden;
   background: var(--sc-secondary);
