@@ -53,10 +53,11 @@ test("custom dropdown owners synchronize their state after global dismissal", ()
   const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
   const legend = readFileSync(new URL("../legend-multi.js", import.meta.url), "utf8");
   const catalog = readFileSync(new URL("../video-catalog.js", import.meta.url), "utf8");
-  for (const source of [fieldLabels, componentGrid, app, legend, catalog]) {
+  for (const source of [fieldLabels, componentGrid, app, legend]) {
     assert.match(source, /studio-dropdown-dismiss/);
     assert.match(source, /dataset\.open = "false"/);
   }
+  assert.match(catalog, /studio-dropdown-dismiss[\s\S]*?setOpen\(false, false\)/);
 });
 
 test("Legend Multi and Video Catalog use the shared layer without local outside listeners", () => {
