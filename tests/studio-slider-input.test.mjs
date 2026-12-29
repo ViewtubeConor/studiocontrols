@@ -65,6 +65,9 @@ test("slider value input is built from the canonical StudioInputPrimitive", asyn
   const app = await read("../app.js");
   assert.match(app, /window\.StudioInputPrimitive\s*=\s*Object\.freeze/);
   assert.match(app, /create\s*:\s*createStudioInputPrimitive/);
+  assert.match(app, /template\.innerHTML\s*=\s*inputField\(id,\s*"simple",\s*"none"\)/);
+  assert.match(app, /root\.removeAttribute\("data-size"\)/);
+  assert.match(app, /field\.removeAttribute\("data-size"\)/);
   assert.match(js, /window\.StudioInputPrimitive\.create\(/);
   assert.match(js, /inputPrimitive\.root/);
   assert.match(js, /inputPrimitive\.field/);
