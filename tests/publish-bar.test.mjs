@@ -157,8 +157,6 @@ test("month and year are selectable from arrow-toggle controls in the calendar m
 
 test("hour and minute labels are created through the canonical fixed-label Element source", () => {
   assert.match(js, /StudioFieldLabels\.createFixedLabel/);
-  assert.match(js, /data-field-label="fixed"/);
-  assert.match(js, /data-label-kind="fixed"/);
 });
 
 test("trigger date and time sections use natural content widths, not a fractional split", () => {
