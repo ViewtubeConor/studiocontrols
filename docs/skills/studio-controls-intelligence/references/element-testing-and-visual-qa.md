@@ -70,6 +70,7 @@ Decorative elements should not acquire independent focus or interaction state.
 | Concern | Test files |
 |---|---|
 | Reusable Elements gallery and factory reuse | tests/studio-reusable-elements.test.mjs |
+| Studio Image Display ratios, frame contract and registration | tests/studio-image-display.test.mjs |
 | Canonical square rails and source order | tests/canonical-square-rail-elements.test.mjs |
 | Chevron adapter and consumer reuse | tests/chevron-buttons-shared-source.test.mjs |
 | Chevron/tooltip specimens | tests/chevron-tooltip-specimens.test.mjs |
@@ -87,6 +88,7 @@ This map is a navigation aid. Inspect the current tests and package scripts befo
 
 For elements that affect layout or geometry, inspect:
 - Correct tier-derived face and track dimensions.
+- Image display: 16:9, 1:1 and 9:16 frame ratios; black perimeter; visible secondary outside stroke; rounded clipping; object-fit crop; empty-state behavior.
 - 1:1 square faces where required.
 - Divider position and ownership.
 - No doubled borders.
