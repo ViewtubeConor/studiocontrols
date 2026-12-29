@@ -59,7 +59,7 @@ test("ranked and unranked badges use the same pencil, X, and split-right editor"
 test("ranked badge validates integer ranks from 1 through 100 and supports resolved color input", () => {
   assert.match(editable, /Number\.isInteger\(rank\)/);
   assert.match(editable, /rank<1\|\|rank>100/);
-  assert.match(editable, /rankColor\|\|globalThis\.StudioTagRankColors/);
+  assert.match(editable, /rankColor.*resolve/);
   assert.match(editable, /setRank/);
   assert.match(editable, /onRankChange/);
 });
