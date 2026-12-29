@@ -56,3 +56,20 @@ test("custom dropdown owners synchronize their state after global dismissal", ()
     assert.match(source, /dataset\.open = "false"/);
   }
 });
+
+test("Legend Multi and Video Catalog use the shared layer without local outside listeners", () => {
+  const legend = readFileSync(new URL("../legend-multi.js", import.meta.url), "utf8");
+  const catalog = readFileSync(new URL("../video-catalog.js", import.meta.url), "utf8");
+  for (const source of [legend, catalog]) {
+    assert.match(source, /StudioDropdownLayer\?\.attach/);
+    assert.match(source, /studio-dropdown-dismiss/);
+    assert.doesNotMatch(source, /document\.addEventListener\(["']pointerdown["']/);
+  }
+});
+
+test("Studio app dropdowns rely on the shared layer instead of duplicate document listeners", () => {
+  const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(app, /StudioDropdownLayer\?\.attach/);
+  assert.match(app, /studio-dropdown-dismiss/);
+  assert.doesNotMatch(app, /document\.addEventListener\(["']pointerdown["']/);
+});
