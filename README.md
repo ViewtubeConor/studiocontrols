@@ -44,6 +44,8 @@ npm test
 - `app.js` — six direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
+- `studio-pagination.js` / `studio-pagination.css` — accessible single-row Pagination composition with adaptive page windows, canonical rail navigation, global typography and Secondary current/pressed states
+- `docs/studio-pagination.md` — Pagination composition anatomy, API, event contract and verification rules
 - `index.html` — Direct Primitives library
 - `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
@@ -72,7 +74,7 @@ The library keeps direct primitives and related control families in one catalog.
 
 The library inventory is organized by primary interaction family rather than by implementation file:
 
-1. **Buttons** — standard/split/icon buttons and segmented button groups.
+1. **Buttons** — standard/split/icon buttons, segmented button groups and the Pagination Button Group composition.
 2. **Text fields** — text inputs, text areas and text boxes.
 3. **Elements** — individual reusable split-rail faces, slider value/input readouts, bar-toggle cells, word-toggle label cells, counter value faces, button text faces and canonical badge elements; field labels, tooltips, status indicators and other element families are catalogued only when their standalone source renderers are verified.
 4. **Overlays & Feedback** — tooltips, popovers, modals, drawers, alerts and toast stacks.
