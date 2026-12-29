@@ -38,11 +38,13 @@ test("word controls and counters delegate directional rail creation to the canon
   assert.match(slider, /StudioRailElements\.createResetButton/);
 });
 
-test("slider reset, adjustment and numeric sections use the same square track token", async () => {
+test("slider action and reset rails retain square split geometry while numeric readout uses its wide Element footprint", async () => {
   const css = await read("slider-geometry.css");
   const base = await read("studio-controls.css");
-  assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track)"));
+  assert.ok(css.includes("--sc-slider-readout-width:calc(var(--sc-height)*1.75)"));
+  assert.ok(css.includes("grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-slider-readout-width)"));
   assert.match(css, /\.sc-slider-control\s*>\s*:is\([^)]*sc-slider-reset-rail[^)]*\)[\s\S]*?width:\s*var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-slider-control\s*>\s*\.sc-slider-readout\s*\{[^}]*width:\s*var\(--sc-slider-readout-width\)/s);
   assert.doesNotMatch(base, /\.sc-slider-control\[data-layout="left-reset"\]\s*\{\s*grid-template-columns:\s*var\(--sc-height\)/);
   assert.doesNotMatch(base, /\.sc-slider-control\s*>\s*\.sc-word-rail\s*\{[^}]*width:\s*var\(--sc-height\)/s);
 });
