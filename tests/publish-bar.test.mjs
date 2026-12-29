@@ -279,13 +279,13 @@ test("calendar controller keeps month navigation chronological across year bound
 
 
 test("weekday headings are larger and lighter than calendar date numerals", () => {
-  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-size:min\\(/s);
-  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-weight:\\s*700/s);
+  assert.match(css, /\.pb-week span\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-week span\s*\{[^}]*font-weight:\s*700/s);
 });
 
 test("quick-date labels are larger but use a reduced text weight", () => {
-  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \.42\\)/s);
-  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-weight:\\s*750/s);
+  assert.match(css, /\.pb-q-label\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \\* \.42\)/s);
+  assert.match(css, /\.pb-q-label\s*\{[^}]*font-weight:\s*750/s);
 });
 
 test("hour and minute headings use simple semantic composition styling", () => {
