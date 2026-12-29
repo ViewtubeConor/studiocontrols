@@ -70,6 +70,11 @@
       const nextIndex = (current + delta + options.length) % options.length;
       return !canStep(delta, options[nextIndex], options[current], nextIndex, current);
     };
+    const syncRailDisabled = () => {
+      root.querySelectorAll("[data-direction]").forEach((button) => {
+        button.disabled = isStepDisabled(button.dataset.direction);
+      });
+    };
     const step = (direction) => {
       if (disabled || !options.length) return;
       const nextIndex = (current + direction + options.length) % options.length;
@@ -77,6 +82,7 @@
       if (canStep && !canStep(direction, options[nextIndex], options[current], nextIndex, current)) return;
       current = nextIndex;
       render(direction);
+      syncRailDisabled();
       root.dispatchEvent(new CustomEvent("wordchange", { bubbles:true, detail:{ value:options[current], index:current } }));
     };
     render(0);
@@ -89,6 +95,7 @@
       root.append(face);
       if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled:isStepDisabled,labels:{right:"Next option"},railLabel:label+" controls"}));
     }
+    syncRailDisabled();
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
       if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1); }
