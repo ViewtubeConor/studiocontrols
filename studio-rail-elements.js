@@ -229,6 +229,127 @@
     return rail;
   }
 
+
+  // Dedicated Elements > Rail Elements library subgroup. This gallery is
+  // composed from the canonical factories above; every stage contains one
+  // standalone rail Element, never a fabricated split-rail composition.
+  function mountRailElementsGallery() {
+    const host = document.querySelector("#direct-primitives");
+    if (!host || host.querySelector('[data-primitive="StudioRailElements"]')) return;
+
+    const section = document.createElement("section");
+    section.className = "sc-section sc-reusable-elements sc-rail-elements-gallery";
+    section.dataset.primitive = "StudioRailElements";
+    section.innerHTML = `
+      <div class="sc-section-head">
+        <h2>Rail Elements</h2>
+        <p>CANONICAL RAIL PRIMITIVES · INDIVIDUAL STANDALONE FORMS</p>
+      </div>
+      <div class="sc-reusable-elements__list" data-rail-elements-list></div>`;
+    const list = section.querySelector("[data-rail-elements-list]");
+    const fragment = document.createDocumentFragment();
+
+    function addElement(id, title, description, preview, metadata = {}) {
+      if (!preview) return;
+      preview.dataset.elementPreview = id;
+      const row = document.createElement("article");
+      row.className = "sc-reusable-element";
+      row.dataset.elementId = id;
+      if (metadata.motion) row.dataset.motion = metadata.motion;
+      if (metadata.tierSupport) row.dataset.tierSupport = metadata.tierSupport;
+      const copy = document.createElement("div");
+      copy.className = "sc-reusable-element__copy";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      const detail = document.createElement("p");
+      detail.textContent = description;
+      copy.append(heading, detail);
+      const stage = document.createElement("div");
+      stage.className = "sc-reusable-element__stage";
+      stage.dataset.previewId = id;
+      stage.append(preview);
+      row.append(copy, stage);
+      fragment.append(row);
+    }
+
+    function parseMarkup(markup) {
+      const template = document.createElement("template");
+      template.innerHTML = String(markup || "").trim();
+      return template.content.firstElementChild;
+    }
+
+    const searchIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/></svg>';
+
+    addElement(
+      "icon-rail-cell",
+      "Icon Rail Cell",
+      "One canonical square icon face, rendered directly by iconRailMarkup with no adjoining control or mock split rail.",
+      parseMarkup(iconRailMarkup({ iconMarkup: searchIcon, side: "start" }))
+    );
+
+    addElement(
+      "disclosure-rail-cell",
+      "Disclosure Rail Cell",
+      "One canonical square disclosure-chevron face, rendered directly by disclosureRailMarkup.",
+      parseMarkup(disclosureRailMarkup({ side: "end" }))
+    );
+
+    ["up", "down", "left", "right"].forEach(direction => {
+      addElement(
+        "chevron-" + direction + "-rail-action",
+        direction.charAt(0).toUpperCase() + direction.slice(1) + " Chevron Rail Action",
+        "One directional action button from the shared chevron rail factory, isolated from neighboring buttons and parent controls.",
+        createChevronRail({
+          side: "start",
+          directions: [direction],
+          railLabel: direction.charAt(0).toUpperCase() + direction.slice(1) + " chevron action",
+          railClass: "sc-chevron-button-rail"
+        })
+      );
+    });
+
+    addElement(
+      "disclosure-rail-button",
+      "Disclosure Rail Button",
+      "One standalone accessible disclosure button using the canonical square rail geometry and chevron glyph.",
+      createDisclosureButton({ label: "Expand section", expanded: false })
+    );
+
+    addElement(
+      "reset-rail-button",
+      "Reset Rail Button",
+      "One standalone reset-action button using the canonical reset icon, square rail face and disabled/focus states.",
+      createResetButton({ label: "Reset value" })
+    );
+
+    addElement(
+      "icon-rail-button",
+      "Icon Rail Button",
+      "One standalone icon-action button using the canonical square rail face and shared icon sizing.",
+      createIconButton({ label: "Search", iconMarkup: searchIcon })
+    );
+
+    addElement(
+      "toolbox-transform-rail-button",
+      "Toolbox Transform Rail Button",
+      "The four-arrow outward/inward transform as one standalone square rail button. Its icon group spins and cross-fades between disclosure states.",
+      createToolboxTransformButton({ expanded: false, label: "Toggle toolbox expansion" }),
+      { motion: "toolbox-spin-fade-600ms", tierSupport: "all-eight" }
+    );
+
+    list.append(fragment);
+    host.append(section);
+    globalThis.StudioRailElementsGallery = Object.freeze({
+      elementIds: Object.freeze([...list.children].map(node => node.dataset.elementId))
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountRailElementsGallery, { once: true });
+  } else {
+    mountRailElementsGallery();
+  }
+
   globalThis.StudioRailElements = Object.freeze({
     chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
     createDisclosureButton, createResetButton, createIconButton, createToolboxTransformButton, createAmPmToggleRail
