@@ -30,5 +30,5 @@ test("a missing or newly added specimen cannot abort the twelve intermodule grou
   assert.match(groups, /resolved\[targetIndex\]\.nodes\.push\(section\)/);
   assert.doesNotMatch(groups, /if \(resolved\.some\(\(group\) => group\.nodes\.some\(\(node\) => !node\)\)\)[\s\S]{0,400}return;/);
   assert.doesNotMatch(groups, /id: "additional-components"/);
-  assert.equal((groups.match(/id: "(buttons|text-fields|elements|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 8);
+  assert.equal((groups.match(/id: "(buttons|text-fields|elements|overlays-feedback|modules|number-controls|controls|word-controls-toggles|dropdowns|tags|badges|compositions)"/g) || []).length, 12);
 });
