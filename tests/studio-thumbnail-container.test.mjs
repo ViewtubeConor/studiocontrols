@@ -69,3 +69,29 @@ test("Thumbnail Container reference documents Container-shell inheritance and al
   assert.ok(guide.includes("mountain-and-sun"));
   assert.ok(guide.includes("sc-text-box sc-container"));
 });
+
+
+test("Thumbnail Container exposes colored and black side-label variants using the shared side-label treatment", async () => {
+  const source = await read("../studio-thumbnail-container.js");
+  const css = await read("../studio-thumbnail-container.css");
+  assert.match(source, /data-side-label/);
+  assert.match(source, /sc-side-label-tag/);
+  assert.match(source, /colored/);
+  assert.match(source, /black/);
+  assert.match(css, /sc-thumbnail-container-side-label/);
+});
+
+test("Thumbnail Container renders four top-split and four collapsing top-split module compositions", async () => {
+  const source = await read("../studio-thumbnail-container.js");
+  const app = await read("../app.js");
+  assert.match(app, /window\.StudioModuleCompositions/);
+  assert.match(source, /StudioModuleCompositions\.topSplit/);
+  assert.match(source, /StudioModuleCompositions\.collapsingTopSplit/);
+  for (const split of ["none", "left", "right", "double"]) {
+    assert.ok(source.includes('"'+split+'"'), "missing split variant "+split);
+  }
+  assert.match(source, /data-thumbnail-top-split/);
+  assert.match(source, /data-thumbnail-collapsing-top-split/);
+  assert.match(source, /\.sc-module-body/);
+  assert.match(source, /StudioThumbnailContainer\.create/);
+});
