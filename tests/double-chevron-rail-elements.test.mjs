@@ -81,7 +81,7 @@ test("double-chevron buttons inherit canonical rail tokens and preserve a square
   assert.match(styles, /height:var\(--sc-rail-size\)/);
   assert.match(styles, /aspect-ratio:1\s*\/\s*1/);
   assert.match(styles, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
-  assert.match(styles, /background:var\(--sc-secondary\)/);
+  assert.doesNotMatch(styles, /\.sc-rail-element--double-chevron:active:not\(:disabled\)\s*\{[^}]*background:var\(--sc-secondary\)/);
   assert.match(styles, /outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
 });
 
