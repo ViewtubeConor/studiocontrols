@@ -233,3 +233,17 @@ test("standalone binary reference exposes all eight tiers and the 4/2/1 density 
   assert.ok(html.includes('repeat(1,minmax(0,1fr))'));
   assert.ok(index.includes("./binary-controls/eight-tier-binary-controls.html"));
 });
+
+
+test("binary controls own a live global-tier scope so primitive geometry follows the selected tier", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /section\.className\s*=\s*"sc-section sc-tier-scope sc-binary-family"/);
+  assert.match(app, /section\.dataset\.size\s*=\s*"standard"/);
+  assert.match(app, /section\.dataset\.sizeTierScope\s*=\s*"specimen"/);
+  assert.match(app, /section\.dataset\.sizeTierPolicy\s*=\s*"largest"/);
+  assert.ok(css.includes('.sc-binary-family[data-size="supreme"] .sc-binary-matrix-row'));
+  assert.ok(css.includes('.sc-binary-family[data-size="macro"] .sc-binary-matrix-row'));
+  assert.ok(css.includes('.sc-binary-family[data-size="titanic"] .sc-binary-matrix-row'));
+  assert.ok(!css.includes(':root[data-size="supreme"] .sc-binary-matrix-row'));
+});
