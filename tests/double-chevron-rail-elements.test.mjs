@@ -104,5 +104,8 @@ test("both directions are catalogued as standalone Rail Elements", () => {
   assert.match(reusable, /createDoubleChevronButton/);
   assert.match(source, /section\.dataset\.subgroup = "03"/);
   assert.match(source, /section\.dataset\.subgroupTitle = "Rail Elements"/);
+  assert.match(source, /function createDoubleChevronRail/);
+  assert.match(source, /createDoubleChevronRail\(\{/);
+  assert.match(source, /createDoubleChevronRail,/);
   assert.match(source, /button\.addEventListener\("pointerdown"/);
 });
