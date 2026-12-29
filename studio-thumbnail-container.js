@@ -92,9 +92,12 @@
     if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
     if (module.matches("details.sc-collapsing")) module.open = true;
     module.dataset[attribute] = split;
+    // Keep the module header and its split rails, but remove all text. The body
+    // is a single edge-to-edge media surface with no secondary content nodes.
+    module.querySelectorAll(".sc-split-label").forEach((node) => node.remove());
     const preview = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
     preview.classList.add("sc-thumbnail-container-module-preview");
-    body.prepend(preview);
+    body.replaceChildren(preview);
     const stage = document.createElement("article");
     stage.className = "sc-thumbnail-container-module-variant";
     const caption = document.createElement("p");
