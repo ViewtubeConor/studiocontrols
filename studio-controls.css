@@ -2774,3 +2774,15 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 @media(prefers-reduced-motion:reduce) {
   .sc-number-reset-control .sc-number-reset-cell { transition:none; }
 }
+
+/* Keep the interior dividers continuous between adjacent reset, chevron and value cells. */
+.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="start"],
+.sc-number-reset-control[data-reset-layout="side-reset-left-rail-first"] > .sc-number-rail,
+.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-rail,
+.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-rail {
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="end"],
+.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] > .sc-number-rail {
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
