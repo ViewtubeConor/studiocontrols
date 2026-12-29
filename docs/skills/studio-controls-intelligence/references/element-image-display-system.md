@@ -16,9 +16,11 @@ The reusable Elements gallery demonstrates all three aspect ratios from the same
 - The image viewport has a black background and a black perimeter.
 - The frame uses the inherited Studio tier radius and stroke.
 - A secondary-color outside stroke/outline distinguishes the frame from its surroundings.
+- The black border remains the actual perimeter border; it is not replaced or recolored by the accent treatment.
+- A primary-color inset stroke is rendered as a non-interactive overlay above the thumbnail image, inside the black border. It follows the inner rounded corners and does not alter the image layout or aspect ratio.
 - The image fills the viewport with `object-fit: cover` and centered positioning; it is cropped as necessary, never stretched.
-- The frame clips image pixels to its rounded inner corners.
-- The secondary outline is outside the black perimeter and must remain visible without adding a second inset border.
+- The frame clips image pixels and the primary overlay to the rounded inner corners.
+- Layer order is: secondary outside outline → black perimeter border → primary inset overlay → image. The primary overlay uses the canonical primary pair token; the outside outline continues to use the secondary pair token.
 - Empty state remains black and displays a restrained IMAGE marker outlined in the secondary color.
 - The frame is full-width by default and derives its height from its selected aspect ratio.
 
@@ -76,7 +78,7 @@ The element inherits the current Studio size tier. It does not define a private 
 
 Source-contract coverage is in `tests/studio-image-display.test.mjs`. It verifies the allowed ratios, 16:9 default, black/secondary frame contract, canonical token inheritance, image fitting, asset load order, Elements registration and documentation.
 
-Before claiming visual certification, inspect all three variants at representative wide and narrow viewports, at the relevant Studio tiers, with both a loaded image and the empty state. Check rounded clipping, outside-stroke visibility, image crop, overflow and reduced zoom/reflow. Automated source tests do not prove rendered parity.
+Before claiming visual certification, inspect all three variants at representative wide and narrow viewports, at the relevant Studio tiers, with both a loaded image and the empty state. Check rounded clipping, secondary outside-outline visibility, black perimeter continuity, primary inset overlay visibility above image pixels, image crop, overflow and reduced zoom/reflow. Automated source tests do not prove rendered parity.
 
 ## 8. Change gates
 
