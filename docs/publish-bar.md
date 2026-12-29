@@ -32,11 +32,14 @@ A video publish date/time composition with a full-width responsive split trigger
 - On a single row, each section retains its natural content width; when responsive tier breakpoints stack them, each section and its face expands to the full row width.
 - The time face reserves the width of `12:58` so minute stepping does not shift the rails.
 - Hour and minute grids remain adjacent, with three buttons per row in each grid.
-- Numeric hour/minute button text and calendar day numerals are 30% smaller than their previous rendered sizes.
-- HOUR and MIN use the shared Fixed Label Element factory from `field-labels.js` and are promoted exactly one Field Label size tier above the composition tier (Titanic remains capped at Titanic).
-- The time row removes vertical padding and inter-label margins; only the label's own tier-sized height remains before its option grid.
+- Calendar day, hour, and minute buttons use 82% of the canonical tier height rather than a square face.
+- Day numerals and hour/minute values scale with the active tier, then cap to the actual available cell width using container-relative sizing. This keeps two-digit dates and three-character minute values such as `:55` and `:00` fully visible at every tier and trigger width.
+- The horizontal month/year arrow rail explicitly overrides the generic vertical `.sc-word-rail` layout; its two buttons each occupy half of the rail, side by side.
+- HOUR and MIN use the shared Fixed Label Element factory from `field-labels.js`, are promoted exactly one Field Label size tier above the composition tier (Titanic remains capped at Titanic), and use a larger tier-relative label face aligned flush with the label row.
+- The time row removes redundant inter-label margins and excess vertical spacing below the labels. The fixed labels sit flush at the top of their own tier-sized row, immediately above the shorter option buttons.
 - Rail geometry, strokes, radii, typography and tier metrics continue to come from canonical tokens and shared Element sources.
-- The Schedule Now action and its status row appear at the top of the open menu, above the calendar and time sections. A successful Schedule Now activation closes the menu.
+- The Schedule Now action and its status row appear at the top of the open menu, above the calendar and time sections. The action is left-aligned without an empty leading spacer. A successful Schedule Now activation closes the menu.
+- The menu's vertical section gaps and top/bottom padding are compacted after the section reflow; horizontal panel padding remains tied to the canonical dropdown spacing token.
 - The shared `StudioDropdownLayer` closes any managed open dropdown on an outside pointer interaction (mouse, pen or touch); interactions inside the menu or its trigger do not close it.
 
 ## Behavior and events
