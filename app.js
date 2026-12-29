@@ -1110,16 +1110,6 @@ document.querySelector("#direct-primitives").addEventListener("change", (event) 
   const catalog = event.target.closest(".sc-video-catalog");
   if (catalog && (event.target.matches("[data-video-format]") || event.target.matches("[data-video-sort]"))) updateVideoCatalog(catalog);
 });
-document.addEventListener("pointerdown", (event) => {
-  document.querySelectorAll(".sc-video-catalog[data-open='true']").forEach((catalog) => {
-    if (!catalog.contains(event.target)) {
-      catalog.dataset.open = "false";
-      catalog.querySelector("[data-video-trigger]")?.setAttribute("aria-expanded","false");
-      globalThis.StudioDropdownLayer?.close(catalog.querySelector(".sc-video-menu"));
-    }
-  });
-});
-
 randomizePalette();
 buildGlobalSettingsBar();
 render();
