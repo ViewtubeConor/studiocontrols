@@ -27,7 +27,7 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 | Double Split Icon Rail | Two `StudioIcon.rail` outputs | Remove from Elements; paired rails are a composition. |
 | Slider Value Readout | `StudioSlider.create` → `.sc-slider-readout` | Retain only the output node; apply the documented 7:4 standalone footprint and its own perimeter. |
 | Complete Slider Track Section | `StudioSlider.create` → track/range | Remove from Elements; this is a complete slider-track composition. |
-| Slider Input Value Readout | `StudioSliderInput.create` → `.sc-slider-input__field` | Retain only the editable input node; preserve the canonical field behavior and 7:4 footprint. |
+| Slider Value Input | `StudioSliderInput.create` → `StudioInputPrimitive.create` → `.sc-input-shell` + `.sc-input` | Retain the complete standalone input primitive shell and field; preserve numeric behavior and the 7:4 footprint without the slider track or adjustment rails. |
 | Bar Toggle Cell | `StudioWordToggles.barToggle` → one `.sc-bar-cell` | Retain one cell only; copy the canonical measured cell dimensions before detaching it from its track. |
 | Word Toggle Label Cell | `StudioWordToggles.labeledDoubleSideToggle` → center label | Retain only the center label node; remove both side controls and give the standalone label its own perimeter. |
 | Counter Value Cell | `StudioNumberControls.createNumberControl` → `.sc-number-face` | Retain the numeric face only, with its standalone cell boundary and tier typography. |
