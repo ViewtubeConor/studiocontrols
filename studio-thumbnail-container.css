@@ -1,20 +1,47 @@
-/* Thumbnail Container — standalone module and shared video-thumbnail frame.
-   Canonical global tokens own stroke, radius, typography and color-pair values. */
+/* Thumbnail Container — the Container module shell with its inner field surface
+   replaced by media. Global Studio tokens remain the sole source of geometry. */
 .sc-thumbnail-container {
   position:relative;
   display:block;
   box-sizing:border-box;
   width:100%;
   min-width:0;
+  min-height:0;
+  height:auto;
   margin:0;
-  aspect-ratio:var(--sc-thumbnail-container-ratio, 16 / 9);
+  padding:0;
+  aspect-ratio:var(--sc-thumbnail-container-ratio,16 / 9);
   overflow:hidden;
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
-  outline:var(--sc-stroke) solid var(--sc-secondary);
-  outline-offset:var(--sc-stroke);
-  background:#000;
+  cursor:default;
+  user-select:none;
+  white-space:normal;
+  outline-offset:0;
+  background:var(--sc-field-rest);
+  box-shadow:none;
 }
+.sc-thumbnail-container[data-aspect-ratio="16:9"] { --sc-thumbnail-container-ratio:16 / 9; }
+.sc-thumbnail-container[data-aspect-ratio="1:1"] { --sc-thumbnail-container-ratio:1 / 1; }
+.sc-thumbnail-container[data-aspect-ratio="9:16"] { --sc-thumbnail-container-ratio:9 / 16; }
+.sc-thumbnail-container__media {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:inherit;
+  background:var(--sc-field-rest);
+}
+.sc-thumbnail-container__image,
+.sc-thumbnail-container__placeholder-art {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+/* Same inset primary stroke as the Container module's text-box shell,
+   promoted to an overlay so it stays visibly above the thumbnail image. */
 .sc-thumbnail-container::after {
   content:"";
   position:absolute;
@@ -24,36 +51,6 @@
   border:var(--sc-stroke) solid var(--sc-primary);
   border-radius:calc(var(--sc-radius) - var(--sc-stroke));
   pointer-events:none;
-}
-.sc-thumbnail-container[data-aspect-ratio="16:9"] { --sc-thumbnail-container-ratio:16 / 9; }
-.sc-thumbnail-container[data-aspect-ratio="1:1"] { --sc-thumbnail-container-ratio:1 / 1; }
-.sc-thumbnail-container[data-aspect-ratio="9:16"] { --sc-thumbnail-container-ratio:9 / 16; }
-.sc-thumbnail-container__media {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  border-radius:inherit;
-  background:#000;
-}
-.sc-thumbnail-container__image,
-.sc-thumbnail-container__placeholder-art {
-  display:block;
-  width:100%;
-  height:100%;
-}
-.sc-thumbnail-container__image {
-  object-fit:cover;
-  object-position:center;
-}
-.sc-thumbnail-container__placeholder-art {
-  object-fit:cover;
-}
-.sc-thumbnail-container-module__intro {
-  margin:0 0 var(--sc-space);
-  color:#000;
-  font:700 max(10px,calc(var(--sc-font-size)*.26))/1.35 var(--sc-font);
 }
 .sc-thumbnail-container-module__specimens {
   display:grid;
