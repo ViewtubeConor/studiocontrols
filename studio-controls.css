@@ -1291,6 +1291,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   :root[data-size="standard"] .sc-binary-skin-headings,:root[data-size="standard"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 .sc-binary-control {
+  --sc-binary-mark-stroke:calc(var(--sc-height)*.181818);
+  --sc-binary-radio-stroke:calc(var(--sc-height)*.068182);
   position:relative;
   display:grid;
   flex:0 0 auto;
@@ -1374,7 +1376,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-binary-radio-motion circle,.sc-binary-radio-motion path {
   fill:none;
   stroke:currentColor;
-  stroke-width:3;
+  stroke-width:var(--sc-binary-radio-stroke);
   stroke-linecap:round;
   stroke-linejoin:round;
 }
@@ -1382,17 +1384,17 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-binary-choice.is-color-swap.is-on .sc-binary-radio-motion { color:var(--pair-a,#36e0f6); }
 .sc-binary-choice.is-black-indicator .sc-binary-radio-motion { color:#000; }
 .sc-binary-choice.is-white-indicator .sc-binary-radio-motion { color:#fff; }
-.sc-binary-radio-motion[data-motion="build"] .sc-binary-radio-ring { stroke-width:2.5; }
-.sc-binary-radio-motion[data-motion="orbit"] .sc-binary-radio-ring { stroke-width:3.5; }
-.sc-binary-radio-motion[data-motion="spiral"] .sc-binary-radio-spiral { stroke-width:3.5; }
+.sc-binary-radio-motion[data-motion="build"] .sc-binary-radio-ring { stroke-width:calc(var(--sc-height)*.056818); }
+.sc-binary-radio-motion[data-motion="orbit"] .sc-binary-radio-ring { stroke-width:calc(var(--sc-height)*.079545); }
+.sc-binary-radio-motion[data-motion="spiral"] .sc-binary-radio-spiral { stroke-width:calc(var(--sc-height)*.079545); }
 .sc-binary-radio-rings,.sc-binary-radio-spirals { pointer-events:none; }
 .sc-binary-mark { display:block; width:96%; height:96%; overflow:visible; pointer-events:none; }
 .sc-binary-choice.is-x-checkbox .sc-binary-mark { width:96%; height:96%; }
-.sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:8; }
+.sc-binary-choice.is-x-checkbox .sc-binary-mark path { stroke-width:var(--sc-binary-mark-stroke); }
 .sc-binary-mark path {
   fill:none;
   stroke:var(--sc-binary-indicator,var(--pair-b,#ff7f6b));
-  stroke-width:8;
+  stroke-width:var(--sc-binary-mark-stroke);
   stroke-linecap:round;
   stroke-linejoin:round;
   stroke-dasharray:100 100;
