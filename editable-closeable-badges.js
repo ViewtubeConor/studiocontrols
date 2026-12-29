@@ -102,16 +102,18 @@
     };
 
     const remove = () => {
-      if (disabled || badge.dataset.fading === "true") return;
+      if (disabled || badge.dataset.swapping === "true" || badge.dataset.fading === "true") return;
       const reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       const finish = () => {
         badge.dataset.fading = "true";
+        let removed = false;
         const detach = () => {
+          if (removed) return;
+          removed = true;
           badge.dispatchEvent(new CustomEvent("sc-badge-remove", {
             bubbles: true, detail: { label: badge.dataset.badge }
           }));
-          onRemove(badge.dataset.badge);
-          slot.remove();
+          try { onRemove(badge.dataset.badge); } finally { slot.remove(); }
         };
         if (reduced) { detach(); return; }
         badge.addEventListener("transitionend", (event) => {
@@ -120,6 +122,7 @@
         setTimeout(detach, 1100);
       };
       if (reduced) { finish(); return; }
+      badge.dataset.swapping = "true";
       close.dataset.swapping = "true";
       close.addEventListener("animationend", finish, { once: true });
     };
