@@ -2608,7 +2608,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 /* Collapsing top-split compositions reserve a dedicated final disclosure rail.
    Optional right split rails occupy the preceding track, so none/left/right/double
    remain visually distinct without sacrificing the collapse affordance. */
-.sc-collapsing > .sc-module-head[data-split="right"][data-end-rail="true"],
 .sc-collapsing > .sc-module-head[data-split="right"][data-end-rail="true"] {
   grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track);
 }
