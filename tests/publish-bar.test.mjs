@@ -241,7 +241,8 @@ test("day, hour and minute choices are shorter than square and keep their longes
 test("calendar controller inherits canonical word-control geometry and typography", () => {
   assert.match(css, /\.pb-head \[data-calendar-controller\]\s*\{[^}]*width:100%[^}]*min-width:0/s);
   assert.doesNotMatch(css, /\.pb-head \[data-calendar-controller\][^}]*display:/);
-  assert.doesNotMatch(css, /\.pb-calendar-period\s*\{|\.pb-arrow-toggle\s*\{/);\n  assert.doesNotMatch(js, /pb-calendar-controller|pb-calendar-period|pb-arrow-toggle/);
+  assert.doesNotMatch(css, /\.pb-calendar-period\s*\{|\.pb-arrow-toggle\s*\{/);
+  assert.doesNotMatch(js, /pb-calendar-controller|pb-calendar-period|pb-arrow-toggle/);
   const controls = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
   assert.match(controls, /\.sc-word-control\s*\{[^}]*font-family:var\(--sc-font\)[^}]*font-size:var\(--sc-font-size\)[^}]*font-weight:1000/s);
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
