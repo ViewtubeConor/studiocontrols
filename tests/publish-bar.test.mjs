@@ -114,11 +114,12 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
-test("calendar period navigation is one canonical horizontal arrow-toggle primitive", () => {
-  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
-  assert.match(js, /data-calendar-period/);
-  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
-  assert.match(js, /onStep:\s*\(delta\)\s*=>/);
+test("calendar period navigation is the canonical Word Controls double-sided Arrow Toggle", () => {
+  assert.match(js, /StudioWordToggles\.createWordControl/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+  assert.match(js, /data-calendar-controller/);
+  assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle/);
 });
 
 test("trigger fills its available width in both natural and stacked layouts", () => {
@@ -157,11 +158,12 @@ test("time and day numerals scale up by tier but cap to the available cell width
   assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
 });
 
-test("calendar month/year navigation uses the library arrow-toggle primitive", () => {
-  assert.match(js, /StudioChevronButtons\.createRail/);
-  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
-  assert.match(js, /data-calendar-period/);
-  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
+test("calendar month/year navigation uses the canonical Word Controls Arrow Toggle", () => {
+  assert.match(js, /StudioWordToggles\.createWordControl/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+  assert.match(js, /data-calendar-controller/);
+  assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle|createDisclosureButton|data-picker-mount/);
 });
 
 test("hour and minute labels are created through the canonical fixed-label Element source", () => {
@@ -182,12 +184,14 @@ test("field label source exposes the reusable fixed-label Element factory", () =
 });
 
 
-test("calendar header contains one left/right arrow-toggle and no independent month/year menus", () => {
-  assert.match(js, /StudioChevronButtons\.createRail/);
-  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
-  assert.match(js, /data-calendar-period/);
-  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu|data-month=/);
-  assert.match(js, /addMonths\(s\.view,\s*delta\)/);
+test("calendar header is rebuilt from the shared Word Controls Arrow Toggle source", () => {
+  assert.match(js, /StudioWordToggles\.createWordControl/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+  assert.match(js, /calendarMonths/);
+  assert.match(js, /monthByLabel/);
+  assert.match(js, /addMonths\(firstMonth,\s*index\)/);
+  assert.doesNotMatch(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
 });
 
 test("publisher trigger remains full width when its two sections wrap", () => {
@@ -234,10 +238,14 @@ test("day, hour and minute choices are shorter than square and keep their longes
   assert.match(js, /":" \+ pad\(i \* 5\)/);
 });
 
-test("month navigation keeps its canonical left and right buttons side by side", () => {
-  assert.match(css, /\.pb \.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
-  assert.match(css, /\.pb \.pb-arrow-toggle\[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
-  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+test("calendar controller inherits canonical word-control geometry and typography", () => {
+  assert.match(css, /\.pb-head \[data-calendar-controller\]\s*\{[^}]*width:100%[^}]*min-width:0/s);
+  assert.doesNotMatch(css, /\.pb-head \[data-calendar-controller\][^}]*display:/);
+  assert.doesNotMatch(css, /\.pb-calendar-period\s*\{|\.pb-arrow-toggle\s*\{/);
+  assert.doesNotMatch(js, /pb-calendar-controller|pb-calendar-period|pb-arrow-toggle/);
+  const controls = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+  assert.match(controls, /\.sc-word-control,\.sc-bar-toggle\s*\{[^}]*font-family:var\(--sc-font\)[^}]*font-size:var\(--sc-font-size\)[^}]*font-weight:1000/s);
+  assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
 test("Schedule Now is left-aligned without an empty leading spacer and the menu uses compact section spacing", () => {
@@ -251,4 +259,22 @@ test("hour and minute fixed labels and option text use the corrected larger tier
   assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)[^}]*translate:0 0/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
+});
+
+
+test("calendar month/year controller imports the canonical Word Controls Arrow Toggle", () => {
+  assert.match(js, /StudioWordToggles\.createWordControl\(/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+  assert.match(js, /data-calendar-controller/);
+  assert.doesNotMatch(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
+  assert.doesNotMatch(js, /pb-calendar-period|pb-arrow-toggle/);
+});
+
+test("calendar controller keeps month navigation chronological across year boundaries", () => {
+  assert.match(js, /calendarMonths/);
+  assert.match(js, /monthIndex/);
+  assert.match(js, /monthByLabel/);
+  assert.match(js, /canStep:[^\n]*calendarMonths\[0\]\.label[^\n]*calendarMonths\[calendarMonths\.length - 1\]\.label/);
+  assert.match(js, /addMonths\(firstMonth,\s*index\)/);
 });

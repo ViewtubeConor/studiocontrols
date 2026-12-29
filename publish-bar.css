@@ -54,10 +54,7 @@
 .pb-q-label { font-size:calc(var(--sc-font-size) * .36); line-height:1; white-space:nowrap; }
 .pb-q-date { font-size:calc(var(--sc-font-size) * .72); line-height:1; }
 .pb-head { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
-.pb-calendar-controller { box-sizing:border-box; display:flex; align-items:center; width:100%; min-width:0; min-height:var(--sc-height); border:var(--sc-stroke) solid var(--sc-border); background:var(--sc-primary); }
-.pb-calendar-period { flex:1 1 auto; min-width:0; text-align:center; font:var(--sc-weight) var(--sc-font-size)/1 var(--sc-font); font-variant-numeric:tabular-nums; }
-.pb .pb-arrow-toggle { box-sizing:border-box; display:flex; flex-direction:row; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start; flex:0 0 calc(var(--sc-height) * 2); width:calc(var(--sc-height) * 2); min-width:calc(var(--sc-height) * 2); max-width:calc(var(--sc-height) * 2); height:var(--sc-height); border-left:var(--sc-stroke) solid var(--sc-border); overflow:hidden; }
-.pb .pb-arrow-toggle[data-orientation="horizontal"] > button { box-sizing:border-box; flex:0 0 50%; width:50%; min-width:0; max-width:50%; height:100%; aspect-ratio:auto; }
+.pb-head [data-calendar-controller] { width:100%; min-width:0; }
 .pb-week,.pb-g7 { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sc-dropdown-row-gap); }
 /* Calendar day numerals are 30% smaller than the previous 1.2× treatment. */
 .pb-g7 { gap:calc(var(--sc-dropdown-row-gap) * .5); }
@@ -90,9 +87,6 @@
 @container (max-width:260px) { :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part { height:var(--sc-rail-size); } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
 
 
-/* One horizontal left/right arrow-toggle primitive controls the visible month and year. */
-.pb-calendar-controller .pb-arrow-toggle { align-self:stretch; }
-.pb-arrow-toggle .sc-rail-chevron__glyph { width:var(--sc-rail-glyph-size); height:var(--sc-rail-glyph-size); }
 .pb-heads .sc-fl.pb-fixed-label {
   --sc-fl-height:var(--sc-pb-next-label-height);
   --sc-fl-font:calc(var(--sc-fl-height) * .7);

@@ -32,7 +32,7 @@
 
 
   // The single word-control source used by Arrow, Side and both halves of Double Side.
-  function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel }) {
+  function createWordControl({ id, label, options = DEFAULT_OPTIONS, value, layout = "arrow", arrowSide = "right", disabled = false, reserveLabel, canStep }) {
     let current = options.indexOf(value);
     if (current < 0) current = 0;
     const root = document.createElement("div");
@@ -63,24 +63,39 @@
       face.dataset.motion = direction > 0 ? "next" : direction < 0 ? "previous" : "rest";
       face.dataset.previousValue = previous;
     };
+    const isStepDisabled = (direction) => {
+      if (disabled) return true;
+      if (!canStep || !options.length) return false;
+      const delta = direction === "left" || direction === "up" ? -1 : 1;
+      const nextIndex = (current + delta + options.length) % options.length;
+      return !canStep(delta, options[nextIndex], options[current], nextIndex, current);
+    };
+    const syncRailDisabled = () => {
+      root.querySelectorAll("[data-direction]").forEach((button) => {
+        button.disabled = isStepDisabled(button.dataset.direction);
+      });
+    };
     const step = (direction) => {
       if (disabled || !options.length) return;
       const nextIndex = (current + direction + options.length) % options.length;
       if (nextIndex === current) return;
+      if (canStep && !canStep(direction, options[nextIndex], options[current], nextIndex, current)) return;
       current = nextIndex;
       render(direction);
+      syncRailDisabled();
       root.dispatchEvent(new CustomEvent("wordchange", { bubbles:true, detail:{ value:options[current], index:current } }));
     };
     render(0);
     if (layout === "side") {
-      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled,labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
+      const sideRail = window.StudioChevronButtons.createRail({side:arrowSide === "left" ? "start" : "end",directions:["up","down"],onStep:step,disabled:isStepDisabled,labels:{up:"Next option",down:"Previous option"},railLabel:label+" controls"});
       if (arrowSide === "left") root.append(sideRail, face);
       else root.append(face, sideRail);
     } else {
-      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "left" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"start",directions:["left"],onStep:step,disabled:isStepDisabled,labels:{left:"Previous option"},railLabel:label+" controls"}));
       root.append(face);
-      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled,labels:{right:"Next option"},railLabel:label+" controls"}));
+      if (layout === "arrow" && (arrowSide === "right" || arrowSide === "double")) root.append(window.StudioChevronButtons.createRail({side:"end",directions:["right"],onStep:step,disabled:isStepDisabled,labels:{right:"Next option"},railLabel:label+" controls"}));
     }
+    syncRailDisabled();
     root.addEventListener("keydown", (event) => {
       if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
       if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1); }
@@ -89,7 +104,7 @@
     root.setValue = (nextValue) => {
       const index = options.indexOf(nextValue);
       if (index < 0) return false;
-      current = index; render(0); return true;
+      current = index; render(0); syncRailDisabled(); return true;
     };
     return root;
   }

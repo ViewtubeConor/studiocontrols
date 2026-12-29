@@ -83,3 +83,24 @@ test("all word-toggle and split-rail chevrons use the canonical black arrow-butt
   const css = await read("../studio-controls.css");
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:#000"));
 });
+
+
+test("word-control arrow layout supports directional step guards without changing its canonical default", async () => {
+  const js = await readFile(new URL("../word-toggles.js", import.meta.url), "utf8");
+  assert.match(js, /function createWordControl\([\s\S]*?canStep/);
+  assert.match(js, /if\s*\(canStep\s*&&\s*!canStep\(/);
+  assert.match(js, /disabled:isStepDisabled/);
+  assert.match(js, /syncRailDisabled\(\)/);
+  assert.match(js, /current = index; render\(0\); syncRailDisabled\(\)/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+});
+
+
+test("Arrow Toggle honors a directional boundary guard when the caller supplies one", async () => {
+  const js = await read("../word-toggles.js");
+  assert.match(js, /function createWordControl\(\{[\s\S]*?canStep/);
+  assert.match(js, /const nextIndex = \(current \+ direction \+ options\.length\) % options\.length/);
+  assert.match(js, /canStep\(direction, options\[nextIndex\], options\[current\], nextIndex, current\)/);
+  assert.match(js, /if \(canStep && !canStep\(direction, options\[nextIndex\], options\[current\], nextIndex, current\)\) return/);
+});
