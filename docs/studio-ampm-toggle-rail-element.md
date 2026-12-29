@@ -17,7 +17,7 @@ The AM/PM Toggle Rail is a reusable two-section split-rail element for choosing 
 - The active option uses the same black/white selected treatment as the existing Publisher Bar control.
 - Typography, stroke, focus and disabled foreground inherit shared Studio tokens.
 
-The element does not define a size tier or local tier metrics. It inherits the active global tier through the surrounding Studio scope.
+The element does not define a size tier or local tier metrics. It inherits the active global tier through the surrounding Studio scope. Its default class is only `.sc-ampm-toggle-rail`; child options do not use `.sc-side-action`. The owning square shell supplies the only outside perimeter. The rail and options suppress inline borders (including compatibility overrides for legacy `.sc-word-rail` / `.sc-split-rail` class combinations), while the AM/PM divider remains a single horizontal stroke.
 
 ## API
 
@@ -26,7 +26,7 @@ const rail = StudioRailElements.createAmPmToggleRail({
   value: "AM",                 // "AM" | "PM"
   disabled: false,             // boolean or (option) => boolean
   onChange: (value, event, button) => {},
-  railClass: "sc-ampm-toggle-rail sc-word-rail sc-split-rail",
+  railClass: "sc-ampm-toggle-rail",
   railLabel: "Select AM or PM",
   side: "end",
   size: undefined
