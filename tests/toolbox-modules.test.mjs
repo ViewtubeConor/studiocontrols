@@ -68,13 +68,18 @@ test("main Toolbox and SubToolbox source geometry is documented", async () => {
   assert.match(doc, /composition scale/);
 });
 
-test("disclosure controls use keyboard-operable buttons with independent targets", async () => {
+test("Toolbox and SubToolbox disclosure buttons reuse the canonical transform rail Element", async () => {
   const script = await read("../toolbox-modules.js");
-  assert.match(script, /<button class="sc-vt-module-toggle" type="button"/);
-  assert.match(script, /aria-expanded=/);
-  assert.match(script, /aria-controls=/);
+  const rail = await read("../studio-rail-elements.js");
+  const css = await read("../toolbox-modules.css");
+  assert.match(script, /createToolboxTransformButton/);
+  assert.match(script, /data-vt-demo-toggle-mount/);
+  assert.match(script, /aria-expanded/);
+  assert.match(script, /aria-controls/);
   assert.match(script, /addEventListener\("click"/);
-  assert.doesNotMatch(script, /addEventListener\("keydown"/);
+  assert.doesNotMatch(script, /function expandIcon/);
+  assert.doesNotMatch(css, /sc-vt-disclosure-stack|sc-vt-disclosure-icon/);
+  assert.match(rail, /createToolboxTransformButton/);
 });
 
 test("active Studio primary and secondary colors own module faces and strokes", async () => {
