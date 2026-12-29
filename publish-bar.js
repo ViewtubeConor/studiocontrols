@@ -97,9 +97,8 @@
       const monthByLabel = new Map(calendarMonths.map((item) => [item.label, item.iso]));
       const monthOptions = calendarMonths.map((item) => item.label);
       const currentMonth = s.view.slice(0, 8) + "01";
-      const selectedMonth = monthByLabel.has(calendarMonths.find((item) => item.iso === currentMonth)?.label)
-        ? calendarMonths.find((item) => item.iso === currentMonth).label
-        : calendarMonths[0].label;
+      const monthIndex = calendarMonths.findIndex((item) => item.iso === currentMonth);
+      const selectedMonth = monthIndex >= 0 ? calendarMonths[monthIndex].label : calendarMonths[0].label;
       const monthController = globalThis.StudioWordToggles.createWordControl({
         id: "publisher-calendar-month-year",
         label: "Calendar month and year",
