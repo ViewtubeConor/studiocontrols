@@ -16,7 +16,6 @@
     frame.className = "sc-image-display";
     frame.dataset.elementId = "studio-image-display";
     frame.dataset.aspectRatio = aspectRatio;
-    frame.setAttribute("aria-label", alt || "Image preview");
     frame.style.setProperty("--sc-image-display-ratio", RATIOS[aspectRatio]);
 
     const media = document.createElement("div");
