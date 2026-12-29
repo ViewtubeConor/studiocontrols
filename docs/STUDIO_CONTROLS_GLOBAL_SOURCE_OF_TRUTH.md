@@ -476,8 +476,12 @@ Verified source behavior:
 - Trigger width is the default menu width. `data-sc-layer-width="content"` opts into content width, still constrained to the viewport.
 - Without Popover support, the layer preserves the menu family's ancestor-relative positioning and applies the legacy high z-index rather than incorrectly switching to viewport-fixed positioning.
 - The most recently opened native popover is above earlier popovers in the browser top layer.
+- **Global dismissal default:** every menu attached to the shared layer automatically closes on an outside pointer interaction (mouse click, pen tap or touch tap). The listener runs in the document capture phase so it applies consistently to all dropdown families and compositions.
+- An interaction whose composed event path is inside the open menu or its associated trigger does not dismiss that menu. Interacting with a different trigger closes the previously open menu before the new trigger's activation is handled.
+- Outside dismissal synchronizes the associated trigger's `aria-expanded` state and emits `studio-dropdown-dismiss` from the menu so a composition can synchronize its own open state.
+- Menus must use `StudioDropdownLayer.open/close` to participate in the global open-state registry; direct, untracked visibility changes are not the canonical path.
 
-The menu layer owns attachment, positioning and open/close mechanics. Menu content, selection semantics, keyboard navigation and trigger behavior remain owned by the dropdown family.
+The menu layer owns attachment, positioning, global outside dismissal and open/close mechanics. Menu content, selection semantics, keyboard navigation and trigger behavior remain owned by the dropdown family.
 
 ---
 
