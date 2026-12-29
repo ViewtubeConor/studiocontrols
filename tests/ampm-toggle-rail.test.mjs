@@ -11,7 +11,7 @@ const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("AM/PM toggle is a canonical rail element with exclusive, accessible options", () => {
   assert.match(railJs, /function createAmPmToggleRail\(/);
-  assert.match(railJs, /data-rail-element\s*=\s*["']ampm-toggle["']/);
+  assert.match(railJs, /rail\.dataset\.railElement = "ampm-toggle"/);
   assert.match(railJs, /data-half/);
   assert.match(railJs, /aria-pressed/);
   assert.match(railJs, /createAmPmToggleRail/);
@@ -26,9 +26,9 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
 });
 
 test("Rail Elements inventory includes a standalone AM/PM element specimen", () => {
-  assert.match(specimenJs, /data-primitive=["']StudioRailElements["']/);
+  assert.match(specimenJs, /data-primitive = "StudioRailElements"/);
   assert.match(specimenJs, /createAmPmToggleRail/);
-  assert.match(specimenJs, /AM\/PM Toggle Rail/);
+  assert.match(specimenJs, /AM\/PM TOGGLE RAIL/);
   assert.match(index, /studio-rail-elements-specimen\.js/);
 });
 
