@@ -1,5 +1,5 @@
-/* StudioSliderInput reuses the slider's reset, divided chevrons, track and value-cell geometry.
-   The value cell becomes an editable Studio field without changing its rail dimensions. */
+/* The editable readout is the input variant of the canonical wide slider value Element.
+   Its 7:4 tier-scaled width is owned by slider-geometry.css; this file owns input behavior only. */
 .sc-slider-input { display:block; width:100%; min-width:0; }
 .sc-slider-input .sc-slider-control { width:100%; min-width:0; }
 .sc-slider-input__field {
@@ -7,7 +7,7 @@
   box-sizing:border-box;
   appearance:none;
   margin:0;
-  padding:0 3px;
+  padding:0;
   border:0;
   border-radius:0;
   outline:0;
@@ -15,16 +15,15 @@
   color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary));
   caret-color:var(--sc-number-active-color);
   font-family:var(--sc-font);
-  font-size:calc(var(--sc-font-size)*.72);
-  font-weight:1000;
-  line-height:.8;
-  letter-spacing:-.055em;
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
   text-align:center;
-  text-transform:none;
+  text-transform:var(--sc-case);
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  font-variant-numeric:tabular-nums;
   min-width:0;
-  width:var(--sc-split-rail-track);
-  max-width:var(--sc-split-rail-track);
 }
 .sc-slider-input__field:focus,
 .sc-slider-input__field:focus-visible {
@@ -46,7 +45,4 @@
   clip:rect(0,0,0,0);
   white-space:nowrap;
   border:0;
-}
-@media(max-width:700px) {
-  .sc-slider-input__field { font-size:16px; }
 }
