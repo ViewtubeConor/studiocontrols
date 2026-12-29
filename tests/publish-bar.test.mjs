@@ -203,3 +203,21 @@ test("time row removes excess vertical spacing and uses next-tier fixed label si
   assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
   assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
 });
+
+
+test("date trigger has a canonical up/down day stepper beside the month/day value", () => {
+  assert.match(js, /pb-date-stack/);
+  assert.match(js, /data-date-step/);
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["up",\s*"down"\]/);
+  assert.match(js, /addDays\(s\.date,\s*delta\)/);
+});
+
+test("Schedule Now row is first in the open menu and successful activation closes it", () => {
+  assert.match(js, /<div class="pb-foot"[\s\S]*?<div class="pb-sides">/);
+  assert.match(js, /if \(d\.go !== undefined\)[\s\S]*?setOpen\(false\)[\s\S]*?publishschedule/);
+});
+
+test("quick-date shortcuts close the menu after selecting their date", () => {
+  assert.match(js, /data-quick-date/);
+  assert.match(js, /if \(d\.quickDate\) setOpen\(false\)/);
+});
