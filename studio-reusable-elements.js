@@ -24,6 +24,7 @@
     if (metadata.category) row.dataset.elementCategory = metadata.category;
     if (metadata.geometryException) row.dataset.geometryException = metadata.geometryException;
     if (metadata.tierSupport) row.dataset.tierSupport = metadata.tierSupport;
+    if (metadata.motion) row.dataset.motion = metadata.motion;
     const copy = document.createElement("div");
     copy.className = "sc-reusable-element__copy";
     const heading = document.createElement("h3");
@@ -68,6 +69,29 @@
       "Double Split Icon Rail",
       "Paired start/end icon rails using the same face geometry and divider ownership as split controls.",
       doubleRail
+    );
+  }
+
+  // The Toolbox transform is a reusable interactive rail-section button.
+  // Its button face comes from StudioRailElements; the specimen only supplies
+  // a split-shell context so the shared divider and square rail face are visible.
+  if (window.StudioRailElements?.createToolboxTransformButton) {
+    const railShell = document.createElement("div");
+    railShell.className = "sc-reusable-elements__toolbox-rail-preview";
+    const center = document.createElement("span");
+    center.className = "sc-reusable-elements__toolbox-rail-center";
+    center.setAttribute("aria-hidden", "true");
+    const transformButton = window.StudioRailElements.createToolboxTransformButton({
+      expanded: false,
+      label: "Toggle toolbox expansion icon"
+    });
+    railShell.append(center, transformButton);
+    elementRow(
+      "toolbox-transform-rail-button",
+      "Toolbox Transform Rail Button",
+      "A standard square split-rail button with the Toolbox/SubToolbox four-arrow outward/inward icon group. Activating it cross-fades and rotates between states using the reference 600ms ease-out motion.",
+      railShell,
+      { category: "interaction-bearing", tierSupport: "inherits", motion: "toolbox-spin-fade-600ms" }
     );
   }
 
