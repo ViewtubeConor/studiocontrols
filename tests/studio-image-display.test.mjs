@@ -44,12 +44,12 @@ test("image display contract documents YouTube landscape, square and Shorts form
 
 test("primary-color inset stroke overlays the image inside the black perimeter without replacing the secondary outside outline", async () => {
   const css = await read("studio-image-display.css");
-  assert.match(css, /\\.sc-image-display::after\\s*\\{/);
-  const overlay = css.match(/\\.sc-image-display::after\\s*\\{([^}]+)\\}/)?.[1] || "";
-  assert.match(overlay, /inset:\\s*0/);
-  assert.match(overlay, /border:\\s*var\\(--sc-stroke\\)\\s+solid\\s+var\\(--sc-primary\\)/);
-  assert.match(overlay, /z-index:\\s*2/);
-  assert.match(overlay, /pointer-events:\\s*none/);
-  assert.match(css, /border:\\s*var\\(--sc-stroke\\)\\s+solid\\s+var\\(--sc-border\\)/);
-  assert.match(css, /outline:\\s*var\\(--sc-stroke\\)\\s+solid\\s+var\\(--sc-secondary\\)/);
+  assert.match(css, /\.sc-image-display::after\s*\{/);
+  const overlay = css.match(/\.sc-image-display::after\s*\{([^}]+)\}/)?.[1] || "";
+  assert.match(overlay, /inset:\s*0/);
+  assert.match(overlay, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-primary\)/);
+  assert.match(overlay, /z-index:\s*2/);
+  assert.match(overlay, /pointer-events:\s*none/);
+  assert.match(css, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
+  assert.match(css, /outline:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-secondary\)/);
 });
