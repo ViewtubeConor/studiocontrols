@@ -38,7 +38,7 @@
   function makeButton({ action, label, direction, doubled = false, disabled = false, page, onClick }) {
     let button;
     if (doubled && globalThis.StudioRailElements?.createDoubleChevronButton) {
-      button = globalThis.StudioRailElements.createDoubleChevronButton({ direction, label, disabled, className: "sc-pagination__button sc-pagination__nav-button" });
+      button = globalThis.StudioRailElements.createDoubleChevronButton({ direction, label, disabled, className: "sc-rail-element sc-rail-element--double-chevron sc-pagination__button sc-pagination__nav-button" });
     } else if (!doubled && globalThis.StudioRailElements?.createChevronRail) {
       const rail = globalThis.StudioRailElements.createChevronRail({
         side: "start", directions: [direction], railClass: "sc-pagination__rail",
@@ -98,6 +98,8 @@
       if (!normalized || normalized === current) return false;
       current = normalized;
       render();
+      const currentButton = group.querySelector('[data-page="' + current + '"]');
+      currentButton?.focus?.();
       const detail = { page: current, totalPages: total };
       nav.dispatchEvent(new CustomEvent("pagechange", { bubbles: true, detail }));
       onChange(detail, sourceButton || null);
@@ -107,8 +109,8 @@
     function render() {
       group.replaceChildren();
       const controls = [
-        makeButton({ action: "first", label: "First page", direction: "left", doubled: true, disabled: !total || current <= 1, onClick: () => change(1) }),
-        makeButton({ action: "previous", label: "Previous page", direction: "left", disabled: !total || current <= 1, onClick: () => change(current - 1) })
+        makeButton({ action: "first", label: "First page", direction: "left", doubled: true, disabled: !total || current <= 1, onClick: event => change(1, event.currentTarget) }),
+        makeButton({ action: "previous", label: "Previous page", direction: "left", disabled: !total || current <= 1, onClick: event => change(current - 1, event.currentTarget) })
       ];
       controls.forEach(button => group.append(button));
 
@@ -131,15 +133,15 @@
         button.setAttribute("aria-label", "Page " + item);
         if (item === current) {
           button.setAttribute("aria-current", "page");
-          button.disabled = true;
+          button.disabled = false;
         }
         button.addEventListener("click", () => change(item, button));
         group.append(button);
       });
 
       group.append(
-        makeButton({ action: "next", label: "Next page", direction: "right", disabled: !total || current >= total, onClick: () => change(current + 1) }),
-        makeButton({ action: "last", label: "Last page", direction: "right", doubled: true, disabled: !total || current >= total, onClick: () => change(total) })
+        makeButton({ action: "next", label: "Next page", direction: "right", disabled: !total || current >= total, onClick: event => change(current + 1, event.currentTarget) }),
+        makeButton({ action: "last", label: "Last page", direction: "right", doubled: true, disabled: !total || current >= total, onClick: event => change(total, event.currentTarget) })
       );
       nav.dataset.currentPage = String(current);
       nav.dataset.totalPages = String(total);
