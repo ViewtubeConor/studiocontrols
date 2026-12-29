@@ -1,6 +1,6 @@
 # Closeable Badge System — Design Contract
 
-**Status:** Agreed design; implementation not started  
+**Status:** Original closeable badge implemented; editable and ranked extensions implemented on a feature branch. See `docs/editable-ranked-closeable-badges.md` for the additive extension contract.  
 **Scope:** Studio Controls component system  
 **Decision source:** GrillMe design interview, 2026-12-21
 
