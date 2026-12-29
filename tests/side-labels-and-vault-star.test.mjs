@@ -51,13 +51,13 @@ test("side-label assets load before library grouping and Field Labels remains th
   assert.ok(html.indexOf("./side-labels.js") < html.indexOf("./library-groups.js"));
 });
 
-test("Vault filmstrip star is available as a selected square icon button variant", async () => {
+test("Vault Asset Grid star is available as a selected square icon button variant", async () => {
   const app = await read("app.js");
   const css = await read("studio-controls.css");
-  assert.match(app, /icon:"star",label:"VAULT FILMSTRIP STAR"/);
+  assert.match(app, /icon:"star",label:"VAULT ASSET GRID STAR"/);
   assert.ok(app.includes("m12 2.8 2.85 5.78 6.38.93"));
-  assert.match(app, /effect:"toggle",preset:"vault-star"/);
-  assert.match(css, /data-icon-preset="vault-star"/);
+  assert.match(app, /effect:"toggle",preset:"asset-pin-star"/);
+  assert.match(css, /data-icon-preset="asset-pin-star"/);
   assert.match(css, /fill:#000/);
   assert.match(css, /transform:scale\(1\.06\)/);
 });
