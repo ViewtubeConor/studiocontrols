@@ -35,7 +35,7 @@
 
   function createDoubleChevronButton({
     direction="left", label, disabled=false,
-    className="sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double",
+    className="sc-rail-element--double-chevron sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double",
     onActivate
   }={}) {
     if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
