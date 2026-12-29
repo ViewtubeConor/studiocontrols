@@ -34,6 +34,6 @@ test("multi-section header face equals its square icon rail height (inner rail s
 test("multi-section icon alignment uses global sizing and fixed header flex geometry", async () => {
   const geometry = await read("../module-header-geometry.css");
   const typography = await read("../module-body-typography.css");
-  assert.match(geometry, /\.sc-multi-section \.sc-ms-header\s*\{[^}]*flex:\s*0 0 calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)/s);
+  assert.match(geometry, /\.sc-multi-section \.sc-ms-header\s*\{[^}]*flex:\s*0 0 calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)[^}]*flex-shrink:\s*0/s);
   assert.doesNotMatch(typography, /\.sc-ms-rail svg\s*\{[^}]*transform:/s);
 });

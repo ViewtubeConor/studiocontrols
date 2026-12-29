@@ -5,7 +5,6 @@
   --sc-ms-height:var(--sc-height);
   --sc-ms-radius:var(--sc-radius);
   --sc-ms-font:var(--sc-font-size);
-  --sc-ms-icon:var(--sc-icon-size, var(--sc-font-size));
   display:block;
   width:100%;
   min-width:0;
@@ -128,6 +127,7 @@
   display:grid;
   place-items:center;
   box-sizing:border-box;
+  flex:0 0 var(--sc-split-rail-track);
   width:100%;
   min-width:0;
   height:var(--sc-split-rail-track);
@@ -142,7 +142,13 @@
   cursor:pointer;
 }
 .sc-panel-rail:first-child { border-top-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke))); }
-.sc-panel-rail:last-child { border-bottom:0; border-bottom-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke))); }
+.sc-panel-rail:last-child {
+  flex-basis:var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  border-bottom:0;
+  border-bottom-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
+}
 .sc-panel-rail[data-active="true"] { background:var(--sc-primary); }
 .sc-panel-rail:focus-visible {
   z-index:1;

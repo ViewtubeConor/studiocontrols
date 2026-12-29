@@ -20,6 +20,7 @@
 :root .sc-multi-section .sc-ms-header {
   display:flex;
   flex:0 0 calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+  flex-shrink:0;
   box-sizing:border-box;
   align-items:stretch;
   height:calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
