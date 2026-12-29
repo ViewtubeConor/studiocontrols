@@ -10,7 +10,7 @@ A video publish date/time composition with a full-width responsive split trigger
 | Calendar / clock icon sections | `.sc-rail.sc-split-rail` (rail track = `--sc-split-rail-track`) |
 | Date and time text | `.sc-split-label.sc-face` |
 | Date increment/decrement | `StudioChevronButtons.createRail` using the canonical vertical up/down chevron rail |
-| Month/year navigation | `StudioChevronButtons.createRail` using the canonical horizontal left/right chevron rail |
+| Month/year navigation | `StudioWordToggles.createWordControl` using the canonical double-sided Word Controls Arrow Toggle |
 | HOUR / MIN labels | `StudioFieldLabels.createFixedLabel` |
 | Minute up/down chevrons, AM/PM | `.sc-word-rail` + `.sc-side-action` |
 | Panel, rows and day cells | `.sc-menu` and `.sc-option` |
@@ -19,8 +19,10 @@ A video publish date/time composition with a full-width responsive split trigger
 ## Calendar navigation
 
 - The calendar header has one month/year controller showing the current month and year together.
-- Its only navigation control is the canonical horizontal arrow-toggle primitive: one left chevron and one right chevron, created by `StudioChevronButtons.createRail`.
-- The arrows move the visible calendar by one month; previous-month navigation is disabled at the current month.
+- Its only navigation control is the canonical Word Controls Arrow Toggle, created by `StudioWordToggles.createWordControl` with `layout: "arrow"` and `arrowSide: "double"`.
+- The controller imports the Word Controls source directly, so its default Studio typography, text formatting, color pair, rail geometry, chevron appearance, focus behavior, interaction focus and arrow-control behavior are inherited without Publisher Bar-specific restyling.
+- The shared word-control source supports a directional `canStep` guard. The calendar uses it to prevent navigation before the current month or beyond the supported future range while retaining the canonical Arrow Toggle interaction.
+- The arrows move the visible calendar by one month, with month and year changing together across year boundaries.
 - There are no separate month/year dropdowns, disclosure buttons, or duplicate navigation arrows.
 - The date trigger has its own canonical up/down chevron rail to move the selected date forward or backward by one day; the previous-day action is disabled at today.
 - Today / Tomorrow / Next Day shortcuts, 42 date cells, and UTC-safe date arithmetic remain intact.
