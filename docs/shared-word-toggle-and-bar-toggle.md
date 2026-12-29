@@ -48,6 +48,6 @@ Bar Toggle is a 0–100 meter, not a five-step counter. It:
 3. Arrow Toggle supports left, right and double horizontal chevron rails.
 4. Double Side Toggle has independent left/right values, V1/V2 divider behavior and right appearance variants.
 5. Bar Toggle adapts its bar count to available center width, uses a 0–100 value, supports direct cell selection, sequential fill/empty animation, timed hold-repeat and tooltip.
-6. All five tiers, color pairs, focus and motion states are inherited from the shared Studio contract.
+6. All eight tiers, color pairs, focus and motion states are inherited from the shared Studio contract.
 7. Existing Direct Primitive specimens and interactions remain unchanged.
 8. The new tests and existing test suite pass.
