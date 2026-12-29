@@ -6,6 +6,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const reusable = readFileSync(new URL("../studio-reusable-elements.js", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 function loadApi() {
   const sandbox = {
@@ -37,7 +38,7 @@ test("double-chevron SVGs expose two vector paths in the requested direction", (
   assert.match(left, /data-double-chevron-direction="left"/);
   assert.match(right, /data-double-chevron-direction="right"/);
   assert.match(left, /var\(--sc-rail-chevron-stroke\)/);
-  assert.throws(() => api.doubleChevronSvg("up"), TypeError);
+  assert.throws(() => api.doubleChevronSvg("up"), /Unsupported double-chevron direction/);
 });
 
 test("left and right factories create accessible native rail buttons", () => {
@@ -48,12 +49,12 @@ test("left and right factories create accessible native rail buttons", () => {
   assert.equal(left.type, "button");
   assert.equal(left.dataset.railElement, "chevron-action");
   assert.equal(left.dataset.direction, "left");
-  assert.equal(left.className, "sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
+  assert.equal(left.className, "sc-rail-element--double-chevron sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
   assert.equal(left.dataset.chevronButton, "true");
   assert.equal(left.dataset.chevronStack, "full");
   assert.equal(left.attributes["aria-label"], "First page");
   assert.equal(right.attributes["aria-label"], "Last page");
-  assert.equal(right.className, "sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
+  assert.equal(right.className, "sc-rail-element--double-chevron sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-chevron--double");
   assert.match(left.innerHTML, /data-double-chevron-direction="left"/);
   assert.match(right.innerHTML, /data-double-chevron-direction="right"/);
 });
@@ -77,7 +78,7 @@ test("factory supports custom labels, disabled state and activation callback", (
   button.disabled = true;
   button.click();
   assert.equal(activated, 1);
-  assert.throws(() => api.createDoubleChevronButton({ direction: "up" }), TypeError);
+  assert.throws(() => api.createDoubleChevronButton({ direction: "up" }), /Unsupported double-chevron direction/);
 });
 
 test("double-chevron buttons inherit canonical rail tokens and preserve a square minimum", () => {
@@ -85,7 +86,8 @@ test("double-chevron buttons inherit canonical rail tokens and preserve a square
   assert.match(styles, /height:var\(--sc-rail-size\)/);
   assert.match(styles, /aspect-ratio:1\s*\/\s*1/);
   assert.match(styles, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
-  assert.match(styles, /background:var\(--sc-secondary\)/);
+  assert.match(styles, /background:var\(--sc-rail-bg\)/);
+  assert.match(tokens, /--sc-rail-bg:\s*var\(--sc-secondary\)/);
   assert.match(styles, /outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
 });
 
@@ -99,8 +101,8 @@ test("expandable rail cells retain square minimum width and grow for intrinsic c
 });
 
 test("both directions are catalogued inside the StudioRailElements gallery, not Reusable Elements", () => {
-  assert.ok(source.includes("double-chevron-left-rail-action"));
-  assert.ok(source.includes("double-chevron-right-rail-action"));
+  assert.match(source, /\["left",\s*"right"\]\.forEach\(direction => \{/);
+  assert.ok(source.includes('"double-chevron-" + direction + "-rail-action"'));
   assert.ok(source.includes("createDoubleChevronRail({"));
   assert.doesNotMatch(reusable, /double-chevron-left-rail-button|double-chevron-right-rail-button/);
   assert.ok(source.includes('section.dataset.subgroup = "03"'));
