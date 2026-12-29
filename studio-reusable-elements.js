@@ -176,6 +176,38 @@
     );
   }
 
+  // First/Last page rail buttons are independently reusable Elements. Their
+  // SVG glyph and square button shell come from the canonical rail factories.
+  if (window.StudioRailElements?.createDoubleChevronButton) {
+    [
+      {
+        id: "double-chevron-left-rail-button",
+        title: "First Page Double-Chevron Rail Button",
+        label: "First page",
+        direction: "left"
+      },
+      {
+        id: "double-chevron-right-rail-button",
+        title: "Last Page Double-Chevron Rail Button",
+        label: "Last page",
+        direction: "right"
+      }
+    ].forEach(({ id, title, label, direction }) => {
+      const button = window.StudioRailElements.createDoubleChevronButton({
+        direction,
+        label
+      });
+      button.dataset.elementPreview = id;
+      elementRow(
+        id,
+        title,
+        "Standalone " + label.toLowerCase() + " action with two " + direction + "-facing chevrons. Uses the canonical square rail face, shared stroke and focus tokens, and all eight global size tiers.",
+        button,
+        { category: "interaction-bearing", tierSupport: "all-eight" }
+      );
+    });
+  }
+
   // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
