@@ -6,7 +6,7 @@
 
 ## 1. Ownership and inheritance
 
-Binary Controls does not own a size selector, tier registry, or duplicate tier metrics. Its controls inherit the active `GLOBAL SIZE` value from `:root[data-size]` and consume the canonical `--sc-height`, `--sc-radius`, `--sc-focus`, and other global tokens.
+Binary Controls does not own a size selector, tier registry, or duplicate tier metrics. The family section is a `.sc-tier-scope` with `data-size-tier-scope="specimen"`; the global size application updates this scope's `data-size`, and the canonical scoped token rules supply `--sc-height`, `--sc-radius`, `--sc-focus`, and other global tokens. This local scope is required because the family is mounted inside `#direct-primitives`, whose own Standard scope would otherwise override root-level tier inheritance.
 
 The family consists of five designs and four skins:
 
@@ -53,9 +53,9 @@ The check and X path geometry, skin pairing, state animation, accessible labels,
 
 ## 4. Runtime behavior
 
-- Initial specimens inherit the root tier through CSS custom-property inheritance.
-- The global size setting updates the root `data-size`; no binary-only JavaScript tier adapter is needed.
-- Dynamically mounted size-bearing binary controls are covered by the global tier observer in `app.js`.
+- - The global size setting updates the Binary Controls family scope through the existing `applyTier()` traversal in `app.js`.
+- All 20 controls inherit their actual geometry from the family scope's canonical tier tokens; no per-control size attributes or binary-only tier adapter are needed.
+- Matrix density selectors are scoped to `.sc-binary-family[data-size]`, so layout and primitive geometry follow the same selected tier rather than relying on the root selector.
 - `StudioXCheckbox.create()` may accept a caller-provided size attribute; when mounted in the document, the global size application continues to own the active tier unless the caller explicitly marks a fixed-size exception.
 - Checked state, `aria-checked`, `aria-pressed`, radio animation state, and all 20 comparison specimens are independent of matrix density.
 
