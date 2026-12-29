@@ -8,15 +8,19 @@ test("reusable Elements gallery is registered in the existing Elements intermodu
   const groups = await read("library-groups.js");
   const index = await read("index.html");
   const source = await read("studio-reusable-elements.js");
+  const slider = await read("slider-controls.js");
+  const sliderInput = await read("slider-input-controls.js");
   assert.ok(groups.includes('id: "elements"'));
   assert.ok(groups.includes('[data-primitive="StudioReusableElements"]'));
   assert.ok(index.includes('href="./studio-reusable-elements.css"'));
   assert.ok(index.includes('src="./studio-reusable-elements.js"'));
   assert.ok(index.indexOf("studio-reusable-elements.js") < index.indexOf("library-groups.js"));
   assert.ok(source.includes('section.dataset.primitive = "StudioReusableElements"'));
-  assert.ok(source.includes('valueRail.dataset.studioElement = "slider-value-readout"'));
-  assert.ok(source.includes('valueField.dataset.studioElement = "slider-value-input-readout"'));
   assert.ok(source.includes('row.dataset.elementId = id'));
+  assert.ok(slider.includes('readout.dataset.studioElement = "slider-value-readout"'));
+  assert.ok(slider.includes('readout.dataset.geometryException = "wide-readout-1-75"'));
+  assert.ok(sliderInput.includes('field.dataset.studioElement = "slider-value-input-readout"'));
+  assert.ok(sliderInput.includes('field.dataset.geometryException = "wide-readout-1-75"'));
 });
 
 test("new Elements reuse the canonical production factories", async () => {
