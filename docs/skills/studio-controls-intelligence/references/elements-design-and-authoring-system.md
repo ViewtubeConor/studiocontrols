@@ -164,7 +164,7 @@ An Element may explicitly break a general geometry default when its reusable pur
 - The same dimensions apply to the read-only output and editable input variants.
 - Do not reduce the text size to preserve a square. Do not let the exception leak to adjacent action rails, which remain canonical square split tracks.
 
-### 6.2 Tier support
+### 6.3 Tier support
 
 For every element, explicitly record one of:
 - **All eight:** verified at all canonical tiers.
