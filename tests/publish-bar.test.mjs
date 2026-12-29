@@ -134,7 +134,7 @@ test("calendar day cells use half spacing and shorter tier-scaled numerals", () 
   assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
   assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*min-height:calc\(var\(--sc-height\) \* \.82\)/s);
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
-  assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* \.82\)/s);
 });
 
 
@@ -236,7 +236,7 @@ test("day, hour and minute choices are shorter than square and keep their longes
 
 test("month navigation keeps its canonical left and right buttons side by side", () => {
   assert.match(css, /\.pb \.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
-  assert.match(css, /\.pb \.pb-arrow-toggle[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
+  assert.match(css, /\.pb \.pb-arrow-toggle\[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
   assert.match(js, /directions:\s*\["left",\s*"right"\]/);
 });
 
