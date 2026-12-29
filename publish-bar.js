@@ -25,6 +25,12 @@
     return Array.from({ length: 42 }, (_, i) => addDays(start, i));
   };
   const todayIso = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; };
+  const isTimeAvailable = (dateIso, minutes, now = new Date()) => {
+    const today = todayIso();
+    if (dateIso > today) return true;
+    if (dateIso < today) return false;
+    return minutes > now.getHours() * 60 + now.getMinutes();
+  };
 
   const faceText = (iso) => `${utc(iso).getUTCMonth() + 1}/${utc(iso).getUTCDate()}`;
   const dateText = (iso) => `${DOW[utc(iso).getUTCDay()]} ${MON[utc(iso).getUTCMonth()]} ${utc(iso).getUTCDate()}`;
@@ -55,10 +61,10 @@
           <span class="pb-stack" data-half-toggle></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
-        <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
+        <div class="pb-action-row"><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
         <div class="pb-sides"><section class="pb-cal"></section><section class="pb-time">
-          <div class="pb-time-group pb-hours"><div class="pb-heads" data-pb-label="HOUR"></div><div class="pb-time-options" data-hours></div></div>
-          <div class="pb-time-group pb-minutes"><div class="pb-heads" data-pb-label="MIN"></div><div class="pb-time-options" data-mins></div></div>
+          <div class="pb-time-group pb-hours"><div class="pb-time-heading" data-pb-heading role="heading" aria-level="3">HOUR</div><div class="pb-time-options" data-hours></div></div>
+          <div class="pb-time-group pb-minutes"><div class="pb-time-heading" data-pb-heading role="heading" aria-level="3">MIN</div><div class="pb-time-options" data-mins></div></div>
         </section></div>
       </div>`;
     const q = (sel) => root.querySelector(sel);
@@ -70,7 +76,6 @@
       railLabel: "Select publish time AM or PM"
     });
     q("[data-half-toggle]").replaceWith(ampmRail);
-    root.querySelectorAll("[data-pb-label]").forEach((host) => host.replaceChildren(globalThis.StudioFieldLabels.createFixedLabel(host.dataset.pbLabel)));
     const emit = (name) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { date: s.date, minutes: s.t } }));
 
     // Cheap repaint used on every minute tick: never rebuilds the buttons being held.
@@ -78,13 +83,30 @@
       timeFace.textContent = clock(s.t);
       timeFace.setAttribute("aria-label", `Publish time ${clock(s.t)} ${half(s.t)}`);
       syncAmPmRail(s.t, ampmRail);
-      root.querySelectorAll("[data-h]").forEach((b) => { const on = String(Number(b.dataset.h) % 12 === Math.floor(s.t / 60) % 12); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
-      root.querySelectorAll("[data-m]").forEach((b) => { const on = String(Number(b.dataset.m) === s.t % 60); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
-      const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();
-      q(".pb-foot span").textContent = past ? "THAT TIME HAS PASSED" : "";
-      q("[data-go]").disabled = past;
+      const now = new Date();
+      const hourMinutes = Math.floor(s.t / 60) * 60;
+      root.querySelectorAll("[data-h]").forEach((b) => {
+        const hour = Number(b.dataset.h) % 12 + (s.t >= 720 ? 12 : 0);
+        const on = String(hour === Math.floor(s.t / 60));
+        const available = isTimeAvailable(s.date, hour * 60 + 55, now);
+        b.disabled = !available;
+        b.setAttribute("aria-pressed", on);
+        b.setAttribute("aria-selected", on);
+        b.setAttribute("aria-disabled", String(!available));
+      });
+      root.querySelectorAll("[data-m]").forEach((b) => {
+        const on = String(Number(b.dataset.m) === s.t % 60);
+        const available = isTimeAvailable(s.date, hourMinutes + Number(b.dataset.m), now);
+        b.disabled = !available;
+        b.setAttribute("aria-pressed", on);
+        b.setAttribute("aria-selected", on);
+        b.setAttribute("aria-disabled", String(!available));
+      });
+      const selectedAvailable = isTimeAvailable(s.date, s.t, now);
+      q("[data-go]").disabled = !selectedAvailable;
       q("[data-go]").textContent = "SCHEDULE NOW";
     };
+    const timeAvailabilityTimer = setInterval(paintTime, 30000);
     const paintDate = () => {
       dateFace.textContent = faceText(s.date);
       dateFace.setAttribute("aria-label", "Publish date " + dateText(s.date));
@@ -225,6 +247,7 @@
     root.getValue = () => ({ date: s.date, minutes: s.t });
     root.destroy = () => {
       stop();
+      clearInterval(timeAvailabilityTimer);
       window.removeEventListener("blur", stop);
       globalThis.StudioDropdownLayer?.detach(q(".pb-panel"));
     };
