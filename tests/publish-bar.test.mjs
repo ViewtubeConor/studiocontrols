@@ -273,6 +273,6 @@ test("calendar controller keeps month navigation chronological across year bound
   assert.match(js, /calendarMonths/);
   assert.match(js, /monthIndex/);
   assert.match(js, /monthByLabel/);
-  assert.match(js, /canStep:/);
+  assert.match(js, /canStep:[^\n]*calendarMonths\[0\]\.label[^\n]*calendarMonths\[calendarMonths\.length - 1\]\.label/);
   assert.match(js, /addMonths\(firstMonth,\s*index\)/);
 });
