@@ -193,6 +193,34 @@
     );
   }
 
+  // First/Last double-chevron buttons are canonical standalone Rail Elements.
+  // Both inherit the active global tier and share the existing rail icon/stroke tokens.
+  if (window.StudioRailElements?.createDoubleChevronButton) {
+    const firstButton = window.StudioRailElements.createDoubleChevronButton({
+      direction: "left",
+      label: "First page"
+    });
+    elementRow(
+      "double-chevron-left-rail-button",
+      "Double Chevron Left Rail Button",
+      "Reusable First/Beginning navigation rail button. Two left chevrons share one SVG viewBox and inherit the canonical rail glyph, stroke, focus and disabled tokens.",
+      firstButton,
+      { category: "navigation", tierSupport: "all-eight" }
+    );
+
+    const lastButton = window.StudioRailElements.createDoubleChevronButton({
+      direction: "right",
+      label: "Last page"
+    });
+    elementRow(
+      "double-chevron-right-rail-button",
+      "Double Chevron Right Rail Button",
+      "Reusable Last/End navigation rail button. Mirrors the left variant with two right chevrons; its minimum footprint remains square and can expand for wider content when composed as an expandable rail cell.",
+      lastButton,
+      { category: "navigation", tierSupport: "all-eight" }
+    );
+  }
+
   // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
