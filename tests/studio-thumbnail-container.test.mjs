@@ -134,34 +134,17 @@ test("thumbnail module specimens use plain containers without side labels", asyn
 });
 
 
-test("thumbnail module specimens contain only edge-to-edge thumbnail media with square top and rounded bottom strokes", async () => {
-  const source = await read("studio-thumbnail-container.js");
-  const css = await read("studio-thumbnail-container.css");
-  const containerCss = await read("text-box-controls.css");
-  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
-  assert.match(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
-  assert.match(moduleRenderer, /body\.replaceChildren\(preview\)/);
-  assert.doesNotMatch(moduleRenderer, /sc-module-body-content|sc-module-body-title|sc-module-body-subtitle/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-(?:module|collapsing) > \.sc-module-body\s*\{[^}]*padding:0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*margin:0/);
-  assert.match(css, /border-radius:0 0 max\(0px,calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)\) max\(0px,calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)\)/);
-  assert.match(css, /outline-offset:calc\(var\(--sc-focus\) \* -1\)/);
-  assert.match(css, /border-radius:0 0 max\(0px,calc\(var\(--sc-radius\) - 2 \* var\(--sc-stroke\)\)\) max\(0px,calc\(var\(--sc-radius\) - 2 \* var\(--sc-stroke\)\)\)/);
-  assert.match(containerCss, /outline:\s*var\(--sc-focus\)\s+solid\s+var\(--sc-secondary\)/);
-  assert.match(css, /border:var\(--sc-stroke\) solid var\(--sc-primary\)/);
-});
-
-
-test("thumbnail module variants retain module text and share one body perimeter border", async () => {
+test("thumbnail module variants retain text and share one body perimeter border", async () => {
   const source = await read("studio-thumbnail-container.js");
   const css = await read("studio-thumbnail-container.css");
   const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
   assert.doesNotMatch(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
   assert.match(moduleRenderer, /body\.append\(preview\)/);
   assert.doesNotMatch(moduleRenderer, /body\.replaceChildren\(preview\)/);
-  assert.match(moduleRenderer, /sc-module-body-content/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-module > \.sc-module-body\s*\{[^}]*padding:\s*0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*outline:\s*0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*border:\s*0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*box-shadow:\s*none/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-module > \.sc-module-body\s*\{[^}]*padding:0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-module-body-content\s*\{[^}]*padding:var\(--sc-module-body-inset\)/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*border:0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*outline:0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*box-shadow:none/);
+  assert.match(css, /single shared black border around the body\/thumbnail/);
 });
