@@ -19,8 +19,6 @@
   const MAX_PINS = 5;
   const VISIBLE_PIN_SLOTS = 3;
   const PINS_KEY = "sc-video-catalog-pins";
-  const FALLBACK_PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
-  const palette = typeof PALETTE !== "undefined" ? PALETTE : FALLBACK_PALETTE;
   if (typeof ICONS === "object") {
     Object.assign(ICONS, {
       x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
@@ -72,11 +70,7 @@
     return hours > 0 ? hours + ":" + pad(minutes) + ":" + pad(seconds) : minutes + ":" + pad(seconds);
   };
 
-  const standIn = (tone) => {
-    const base = palette[((tone % 12) + 12) % 12];
-    const accent = palette[(((tone + 4) % 12) + 12) % 12];
-    return '<svg class="sc-video-catalog-standin" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="' + base + '"/><circle cx="124" cy="24" r="10" fill="' + accent + '"/><path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="' + accent + '"/><circle cx="80" cy="45" r="17" fill="#fff"/><path d="M75 37 L90 45 L75 53 Z" fill="#000"/></svg>';
-  };
+  const standIn = (tone) => window.StudioThumbnailContainer.createPlaceholder(tone);
   const tag = (iconKind, label, ariaLabel) => '<span class="vt-studio-split-left-spectrum-tag" role="img" aria-label="' + ariaLabel + '"><span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">' + icon(iconKind) + '</span><span class="vt-studio-split-left-spectrum-tag__text" aria-hidden="true">' + label + '</span></span>';
 
   // Holds the shared interaction-focus state for the same 1500ms as the other value toggles.
