@@ -178,7 +178,7 @@
   margin:0;
   padding:0;
   overflow:visible;
-  border-radius:0 0 var(--sc-radius) var(--sc-radius);
+  border-radius:0 0 max(0px,calc(var(--sc-radius) - var(--sc-stroke))) max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
 }
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
   display:block;
@@ -194,5 +194,5 @@
 /* Match all three frame strokes to the module-body seam: square at the top,
    rounded only at the bottom. The primary inset follows the inner radius. */
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
-  border-radius:0 0 calc(var(--sc-radius) - var(--sc-stroke)) calc(var(--sc-radius) - var(--sc-stroke));
+  border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
 }
