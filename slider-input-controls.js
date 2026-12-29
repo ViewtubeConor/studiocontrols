@@ -39,21 +39,26 @@
     });
     slider.dataset.vtLibraryComponent = "StudioSliderInputSlider";
     const readout = slider.querySelector(".sc-slider-readout");
-    const field = document.createElement("input");
-    field.className = "sc-slider-readout sc-slider-input__field";
+    const inputPrimitive = window.StudioInputPrimitive.create({
+      id: id + "-value-input",
+      label: label.replace(/\s+value$/i, "") + " number input",
+      value: initial,
+      inputMode: "decimal",
+      disabled
+    });
+    const field = inputPrimitive.field;
+    const fieldShell = inputPrimitive.root;
+    field.classList.add("sc-slider-input__field");
     field.type = "text";
     field.inputMode = "decimal";
-    field.autocomplete = "off";
-    field.spellcheck = false;
-    field.value = String(initial);
-    field.disabled = Boolean(disabled);
-    field.setAttribute("aria-label", label.replace(/\s+value$/i, "") + " number input");
     field.setAttribute("aria-describedby", id + "-slider-description");
-    field.dataset.vtStudioControl = "true";
     field.dataset.vtStudioFieldKind = "number";
     field.dataset.studioElement = "slider-value-input-readout";
     field.dataset.geometryException = "wide-readout-1-75";
-    readout.replaceWith(field);
+    fieldShell.classList.add("sc-slider-readout", "sc-slider-input__field-shell");
+    fieldShell.dataset.studioElement = "slider-value-input-shell";
+    fieldShell.dataset.geometryException = "wide-readout-1-75";
+    readout.replaceWith(fieldShell);
 
     const description = document.createElement("span");
     description.id = id + "-slider-description";

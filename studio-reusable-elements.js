@@ -89,12 +89,12 @@
       id: "element-slider-value-input", label: "Slider value", value: 100,
       min: 0, max: 100, step: 1, resetValue: 50
     });
-    const valueField = input.querySelector(".sc-slider-input__field");
+    const valueField = input.querySelector(".sc-slider-input__field-shell");
     valueField.dataset.standaloneElement = "true";
     const inputRow = elementRow(
       "slider-value-input-rail",
-      "Slider Input Value Readout",
-      "Editable numeric value Element sharing the readout's 7:4 footprint and full global tier typography; typed values retain canonical bounds and step snapping.",
+      "Slider Value Input",
+      "The canonical Studio text-input shell and editable field, isolated from the slider track and adjustment rails; numeric bounds and step snapping are supplied by the slider behavior.",
       valueField,
       { category: "interaction-bearing", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );

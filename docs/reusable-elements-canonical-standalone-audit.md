@@ -27,7 +27,7 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 | Double Split Icon Rail | Two `StudioIcon.rail` outputs | Remove from Elements; paired rails are a composition. |
 | Slider Value Readout | `StudioSlider.create` → `.sc-slider-readout` | Retain only the output node; apply the documented 7:4 standalone footprint and its own perimeter. |
 | Complete Slider Track Section | `StudioSlider.create` → track/range | Remove from Elements; this is a complete slider-track composition. |
-| Slider Input Value Readout | `StudioSliderInput.create` → `.sc-slider-input__field` | Retain only the editable input node; preserve the canonical field behavior and 7:4 footprint. |
+| Slider Value Input | `StudioSliderInput.create` → `StudioInputPrimitive.create` → `.sc-input-shell` + `.sc-input` | Retain the complete standalone input primitive shell and field; preserve numeric behavior and the 7:4 footprint without the slider track or adjustment rails. |
 | Bar Toggle Cell | `StudioWordToggles.barToggle` → one `.sc-bar-cell` | Retain one cell only; copy the canonical measured cell dimensions before detaching it from its track. |
 | Word Toggle Label Cell | `StudioWordToggles.labeledDoubleSideToggle` → center label | Retain only the center label node; remove both side controls and give the standalone label its own perimeter. |
 | Counter Value Cell | `StudioNumberControls.createNumberControl` → `.sc-number-face` | Retain the numeric face only, with its standalone cell boundary and tier typography. |
@@ -35,6 +35,20 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 | Icon Title Module Body | Manually assembled markup in the old gallery | Removed from the canonical catalog pending a real source-owned module-body element factory. Do not replace this with another hand-built approximation. |
 | Badge Element | `StudioBadges.splitBadgeMarkup` | Retain the canonical badge specimen as one badge element. |
 | Overlay Surface Element | `StudioOverlays.createPopover` → panel | Remove pending a source-owned standalone panel factory; the existing panel depends on its parent popover/trigger state. |
+
+## Slider value input — primitive composition
+
+The editable slider value is not a separate, slider-styled input primitive. It is a composition of the canonical single-line text-input primitive with slider numeric behavior.
+
+- `app.js` owns `createStudioInputPrimitive`, exposed as `window.StudioInputPrimitive.create`.
+- The factory derives its shell and inner `.sc-input` from the same `inputField(id, "simple", "none")` source used by the Text Input family.
+- The slider input wraps that source-owned shell with its 7:4 slider readout footprint and attaches numeric behavior to the inner input.
+- The standard input primitive owns border, fill, typography, focus, caret and field geometry.
+- Slider-specific behavior owns decimal entry, min/max bounds, min-anchored step snapping, Enter/Escape/blur handling, arrow-key stepping, disabled state and synchronization with the slider.
+- The standalone Elements preview mounts the complete input shell and field, without the slider track or adjustment rails.
+- The primitive factory removes hard-coded `data-size="standard"` attributes so the field inherits the active global size tier.
+
+This boundary prevents a second visual implementation of text inputs while allowing the slider to retain its own numeric interaction contract.
 
 ## Architecture contract
 
