@@ -141,6 +141,72 @@
   z-index:2;
 }
 
+/* Toolbox/SubToolbox expansion transform rail button.
+   The button face stays the standard square split-rail Element; only its icon
+   group uses the Toolbox reference's 600ms rotate + cross-fade transition. */
+.sc-rail-element--toolbox-transform {
+  flex:0 0 var(--sc-rail-size);
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
+  aspect-ratio:1 / 1;
+}
+.sc-toolbox-transform-stack {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:var(--sc-icon-size);
+  height:var(--sc-icon-size);
+  transform:rotate(45deg);
+  transform-origin:center;
+  transition:transform 600ms ease-out;
+}
+.sc-toolbox-transform-icon {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform-origin:center;
+  transition:opacity 600ms ease-out,transform 600ms ease-out;
+}
+.sc-toolbox-transform-icon--outward {
+  opacity:.8;
+  transform:rotate(0deg) scale(1);
+}
+.sc-toolbox-transform-icon--inward {
+  opacity:0;
+  transform:rotate(180deg) scale(.75);
+}
+.sc-rail-element--toolbox-transform[aria-pressed="true"] .sc-toolbox-transform-icon--outward {
+  opacity:0;
+  transform:rotate(180deg) scale(.75);
+}
+.sc-rail-element--toolbox-transform[aria-pressed="true"] .sc-toolbox-transform-icon--inward {
+  opacity:.8;
+  transform:rotate(180deg) scale(1);
+}
+.sc-rail-element--toolbox-transform:hover:not(:disabled) .sc-toolbox-transform-stack {
+  transform:rotate(45deg) scale(1.08);
+}
+.sc-rail-element--toolbox-transform:active:not(:disabled) .sc-toolbox-transform-stack {
+  transform:rotate(45deg) scale(.95);
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-toolbox-transform-stack,
+  .sc-toolbox-transform-icon {
+    transition:none;
+  }
+}
+
 /* AM/PM Toggle Rail: two equal, stacked native action cells. The parent
    receives its square perimeter and dimensions from the owning split rail. */
 .sc-ampm-toggle-rail {
