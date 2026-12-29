@@ -96,6 +96,11 @@
     const trigger = root.querySelector("[data-legend-trigger]");
     const menu = root.querySelector(".sc-legend-menu");
     globalThis.StudioDropdownLayer?.attach(trigger, menu);
+    menu.addEventListener("studio-dropdown-dismiss", () => {
+      root.dataset.open = "false";
+      trigger.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-hidden", "true");
+    });
     const optionsHost = root.querySelector("[data-legend-options]");
     const empty = root.querySelector("[data-legend-empty]");
     const badge = root.querySelector("[data-legend-count]");
@@ -296,11 +301,6 @@
       options[next]?.focus({ preventScroll: true });
     });
 
-    const onDocumentPointerDown = (event) => {
-      if (root.dataset.open === "true" && !root.contains(event.target)) closeMenu();
-    };
-    document.addEventListener("pointerdown", onDocumentPointerDown);
-
     root.setSelected = setSelected;
     root.getSelected = getSelected;
     root.getItems = getItems;
@@ -311,7 +311,6 @@
     root.open = openMenu;
     root.close = closeMenu;
     root.destroy = () => {
-      document.removeEventListener("pointerdown", onDocumentPointerDown);
       globalThis.StudioDropdownLayer?.detach(menu);
       root.replaceChildren();
     };
