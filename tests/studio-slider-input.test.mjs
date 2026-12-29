@@ -75,9 +75,9 @@ test("slider value input is built from the canonical StudioInputPrimitive", asyn
 test("slider value input retains the input primitive's field shell and semantic input", async () => {
   const js = await read("../slider-input-controls.js");
   const css = await read("../studio-slider-input.css");
-  assert.match(js, /inputPrimitive\.root\.classList\.add\("sc-slider-readout"/);
-  assert.match(js, /inputPrimitive\.field\.inputMode\s*=\s*"decimal"/);
-  assert.match(js, /inputPrimitive\.field\.type\s*=\s*"text"/);
+  assert.match(js, /fieldShell\.classList\.add\("sc-slider-readout"/);
+  assert.match(js, /field\.inputMode\s*=\s*"decimal"/);
+  assert.match(js, /field\.type\s*=\s*"text"/);
   assert.match(css, /\.sc-slider-input__field-shell/);
   assert.match(css, /\.sc-slider-input__field-shell\s+\.sc-input/);
 });
