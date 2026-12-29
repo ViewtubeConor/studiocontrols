@@ -58,6 +58,8 @@
     readout.className = "sc-slider-readout";
     readout.setAttribute("aria-live", "off");
     readout.setAttribute("aria-label", label + " current value");
+    readout.dataset.studioElement = "slider-value-readout";
+    readout.dataset.geometryException = "wide-readout-1-75";
 
     const resetRail = document.createElement("span");
     resetRail.className = "sc-slider-reset-rail";
