@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIEWTUBE — Desktop Dense Widget</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root{
+ --pink:#FA618A;--coral:#FF7F6B;--orange:#FFA85C;--yellow:#FFDA47;
+ --lime:#C0F240;--green:#3FEE56;--mint:#4EE4BE;--cyan:#36E0F6;
+ --blue:#528FFA;--violet:#A467F4;--magenta:#F55EFC;--rose:#FF7AC8;
+ --ink:#050505;--dark:#0B0B18;--line:#22243b;--white:#F7F7F2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050505;color:white;font-family:Arial Black,Impact,sans-serif}
+body{padding:8px}
+#app{max-width:1200px;margin:auto;background:#080812;border:2px solid #1d1f31;border-radius:16px;overflow:hidden}
+header{height:62px;background:var(--lime);color:#050505;border-bottom:3px solid #050505;display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
+h1{font-size:27px;line-height:.9;margin:0;letter-spacing:-1px}.sub{font:900 8px Arial;margin-top:4px}
+.range{background:var(--yellow);border:2px solid #050505;border-radius:999px;padding:7px 11px;font:900 8px Arial}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:5px}
+.kpi{border:2px solid #050505;border-radius:10px;color:#050505;padding:7px 9px}
+.kpi b{display:block;font-size:19px;line-height:1}.kpi span{font:900 7px Arial}
+.grid{display:grid;grid-template-columns:1.35fr .88fr .88fr;grid-template-rows:260px 240px;gap:4px;padding:0 5px 5px}
+.card{position:relative;background:var(--dark);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.microtag{position:absolute;z-index:5;left:6px;top:6px;border:2px solid #050505;background:var(--lime);color:#050505;border-radius:999px;padding:2px 6px;font:900 8px Arial}
+.chart{position:absolute;inset:26px 4px 4px}
+.legend{position:absolute;z-index:6;left:8px;bottom:5px;background:#050505cc;border-radius:999px;padding:4px 7px;font:900 7px Arial;display:flex;gap:9px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:3px}
+#velocityCard{grid-column:span 2}
+.vringLegend{position:absolute;z-index:6;left:10px;bottom:8px;font:900 7px Arial;line-height:1.55}
+.footer{height:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 9px;font:900 7px Arial;color:#9a9caf}
+@media(max-width:850px){.grid{grid-template-columns:1fr;grid-template-rows:repeat(5,240px)}#velocityCard{grid-column:span 1}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div><h1>VIEWTUBE</h1><div class="sub">DESKTOP DENSE CHANNEL WIDGET · ALPHA 17 VISUAL LANGUAGE</div></div>
+ <div class="range">6 MONTHS · FEB — JUL</div>
+</header>
+
+<div class="kpis">
+ <div class="kpi" style="background:var(--pink)"><b>2.48M</b><span>VIEWS</span></div>
+ <div class="kpi" style="background:var(--cyan)"><b>142.6K</b><span>WATCH HOURS</span></div>
+ <div class="kpi" style="background:var(--orange)"><b>$18,932</b><span>REVENUE</span></div>
+ <div class="kpi" style="background:var(--lime)"><b>+24.7K</b><span>SUBSCRIBERS</span></div>
+</div>
+
+<div class="grid">
+ <section class="card">
+   <div class="microtag">6 MONTH CHANNEL PULSE</div>
+   <div id="sixMonth" class="chart"></div>
+   <div class="legend">
+    <span><i class="dot" style="background:var(--pink)"></i>VIEWS</span>
+    <span><i class="dot" style="background:var(--cyan)"></i>WATCH</span>
+    <span><i class="dot" style="background:var(--orange)"></i>REVENUE</span>
+    <span><i class="dot" style="background:var(--lime)"></i>SUBS</span>
+   </div>
+ </section>
+
+ <section class="card" style="background:#000">
+   <div class="microtag">AUDIENCE SUNBURST</div>
+   <div id="audiencePlot" class="chart"></div>
+ </section>
+
+ <section class="card" style="background:#000">
+   <div class="microtag">OS X DEVICE SUNBURST</div>
+   <div id="devicePlot" class="chart"></div>
+ </section>
+
+ <section class="card">
+   <div class="microtag">TRAFFIC SOURCES AREA</div>
+   <div id="trafficPlot" class="chart"></div>
+ </section>
+
+ <section class="card" id="velocityCard">
+   <div class="microtag">VELOCITY RINGS</div>
+   <div id="velocitySvg" class="chart"></div>
+   <div class="vringLegend">
+     <div style="color:var(--pink)">VIEWS · CURRENT 642K · AVG 1.02M</div>
+     <div style="color:var(--cyan)">WATCH · CURRENT 28.9K · AVG 41.7K</div>
+     <div style="color:var(--orange)">REVENUE · CURRENT $4.12K · AVG $6.33K</div>
+     <div style="color:var(--lime)">SUBS · CURRENT 4.1K · AVG 6.2K</div>
+   </div>
+ </section>
+</div>
+<div class="footer"><span>VIEWTUBE DESKTOP MINI MODULE</span><span>ALPHA 17 CHART STYLES · MOCK DATA</span></div>
+</div>
+
+<script>
+const C=['#FA618A','#FF7F6B','#FFA85C','#FFDA47','#C0F240','#3FEE56','#4EE4BE','#36E0F6','#528FFA','#A467F4','#F55EFC','#FF7AC8'];
+const M={displayModeBar:false,responsive:true};
+const dark={
+ paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',
+ font:{family:'Arial Black',color:'#fff',size:8},
+ margin:{l:28,r:16,t:20,b:26},showlegend:false,
+ xaxis:{gridcolor:'#17314d',tickfont:{size:8},zeroline:false},
+ yaxis:{gridcolor:'#17314d',tickfont:{size:7},zeroline:false}
+};
+
+// 6-month combined line graph.
+const months=['FEB','MAR','APR','MAY','JUN','JUL'];
+Plotly.newPlot('sixMonth',[
+ {x:months,y:[350,470,590,700,705,655],type:'scatter',mode:'lines+markers',line:{color:'#FA618A',width:4,shape:'spline'},marker:{size:7},name:'VIEWS'},
+ {x:months,y:[265,370,455,565,590,520],type:'scatter',mode:'lines+markers',line:{color:'#36E0F6',width:4,shape:'spline'},marker:{size:7},name:'WATCH'},
+ {x:months,y:[180,250,330,400,485,440],type:'scatter',mode:'lines+markers',line:{color:'#FFA85C',width:4,shape:'spline'},marker:{size:7},name:'REVENUE'},
+ {x:months,y:[110,155,195,260,330,380],type:'scatter',mode:'lines+markers',line:{color:'#C0F240',width:4,shape:'spline'},marker:{size:7},name:'SUBS'}
+],{...dark,margin:{l:30,r:10,t:18,b:28}},M);
+
+// EXACT alpha17 audience chart style: Plotly hierarchical circular sunburst.
+Plotly.newPlot('audiencePlot',[{
+ type:'sunburst',
+ labels:['ALL','W','M','O','18–24','25–34','35–44','45+','18–24 ','25–34 ','35–44 ','45+ '],
+ parents:['','ALL','ALL','ALL','W','W','W','W','M','M','M','M'],
+ values:[100,44,54,2,12,17,10,5,16,21,11,6],
+ branchvalues:'total',
+ marker:{colors:['#050505','#FA618A','#36E0F6','#FFDA47','#FF7AC8','#F55EFC','#FF7F6B','#FFA85C','#528FFA','#A467F4','#4EE4BE','#3FEE56']},
+ textinfo:'none',
+ insidetextorientation:'radial',
+ hovertemplate:'%{label}<br>%{value}%<extra></extra>'
+}],{
+ ...dark,margin:{l:3,r:3,t:17,b:3},paper_bgcolor:'#000',plot_bgcolor:'#000'
+},M);
+
+// Device sunburst: same alpha17 circular hierarchy style.
+Plotly.newPlot('devicePlot',[{
+ type:'sunburst',
+ labels:['ALL DEVICES','APPLE','OTHER','MAC','IPHONE','IPAD','TVOS','WINDOWS','ANDROID','OTHER OS'],
+ parents:['','ALL DEVICES','ALL DEVICES','APPLE','APPLE','APPLE','APPLE','OTHER','OTHER','OTHER'],
+ values:[100,66,34,25,21,13,7,14,13,7],
+ branchvalues:'total',
+ marker:{colors:['#050505','#36E0F6','#A467F4','#528FFA','#4EE4BE','#C0F240','#FFDA47','#FA618A','#FF7F6B','#FFA85C']},
+ textinfo:'none',
+ hovertemplate:'%{label}<br>%{value}%<extra></extra>'
+}],{
+ ...dark,margin:{l:3,r:3,t:17,b:3},paper_bgcolor:'#000',plot_bgcolor:'#000'
+},M);
+
+// EXACT alpha17 discovery/traffic area style: stacked percent area.
+// Smoothed edges, no text over shapes.
+const days=Array.from({length:48},(_,i)=>i);
+const series=['SHORTS','SUB FEED','SEARCH','PAGES','EXTERNAL','FEATURES','SUGGESTED','NOTIFS','AUDIO','PLAYLISTS','DIRECT'];
+let vals=series.map((s,j)=>days.map((_,i)=>Math.max(1,30*Math.abs(Math.sin(i/(3+j*.35)+j))+7+4*Math.sin(i/5+j)));
+let sums=days.map((_,i)=>vals.reduce((a,v)=>a+v[i],0));
+vals=vals.map(v=>v.map((n,i)=>n/sums[i]*100));
+Plotly.newPlot('trafficPlot',
+ series.map((s,j)=>({
+   x:days,y:vals[j],stackgroup:'one',groupnorm:'percent',type:'scatter',mode:'lines',
+   line:{width:1,color:C[j],shape:'spline',smoothing:1.05},
+   fillcolor:C[j],name:s,hovertemplate:s+' %{y:.1f}%<extra></extra>'
+ })),
+ {
+  ...dark,margin:{l:22,r:4,t:18,b:18},
+  yaxis:{range:[0,100],showgrid:true,gridcolor:'#273343',tickvals:[25,50,75],tickfont:{size:6}},
+  xaxis:{showticklabels:false,gridcolor:'#273343'}
+ },M);
+
+// Alpha17-like velocity rings + requested avg/current treatment.
+(function(){
+ const host=document.getElementById('velocitySvg');
+ const NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 560 190');svg.style.width='100%';svg.style.height='100%';host.appendChild(svg);
+ const cx=395,cy=95,current=[.63,.69,.65,.66];
+ current.forEach((v,i)=>{
+   const r=23+i*18,circ=2*Math.PI*r;
+   const avg=document.createElementNS(NS,'circle');
+   Object.entries({cx,cy,r,fill:'none',stroke:C[i],'stroke-width':8,opacity:.18}).forEach(([k,val])=>avg.setAttribute(k,val));svg.appendChild(avg);
+   const q=document.createElementNS(NS,'circle');
+   Object.entries({cx,cy,r,fill:'none',stroke:C[i],'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':`${circ*v} 999`,transform:`rotate(-90 ${cx} ${cy})`}).forEach(([k,val])=>q.setAttribute(k,val));svg.appendChild(q);
+ });
+})();
+</script>
+</body>
+</html>

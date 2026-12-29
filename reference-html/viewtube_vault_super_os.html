@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTubeX Vault Super OS</title>
+<style>
+:root{--cy:#18C5EF;--pk:#F06AA4;--hot:#F72E91;--li:#BAFF12;--gr:#45F34F;--ye:#FFF34F;--or:#FFAD52;--bl:#4E91EE;--pu:#CA27ED;--co:#FF6B6B;--bg:#E9EAEC;--ink:#050505;--b:4px solid #050505;--b2:2.5px solid #050505;--sh:6px 6px 0 #050505;--s2:3px 3px 0 #050505}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Arial Black',Impact,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:900}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--hot);border-bottom:var(--b);display:flex;height:64px;position:sticky;top:0;z-index:20}
+.logo{width:64px;background:var(--ink);color:var(--hot);display:grid;place-items:center;font-size:28px;border-right:var(--b)}
+h1{font-size:clamp(18px,3.4vw,38px);color:#fff;text-transform:uppercase;letter-spacing:-2px;align-self:center;padding:0 14px;flex:1;white-space:nowrap}
+h1 i{color:var(--li);font-style:normal}
+.hb{display:flex;gap:6px;align-items:center;padding-right:10px}
+.btn{border:var(--b2);border-radius:9px;background:#fff;padding:6px 11px;font-size:10px;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 #050505;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.on{background:var(--ink);color:#fff}.btn.p{background:var(--li)}.btn.d{background:var(--co)}.btn.c{background:var(--cy)}
+#bar{background:#fff;border-bottom:var(--b);padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:64px;z-index:19}
+#q{flex:1;min-width:180px;height:40px;border:var(--b);border-radius:10px;padding:0 12px;text-transform:uppercase;font-size:12px;box-shadow:var(--s2)}
+select{border:var(--b2);border-radius:8px;height:34px;padding:0 6px;font-size:10px;background:#fff;text-transform:uppercase}
+#main{display:grid;gap:18px;padding:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-width:1700px;margin:auto}
+.tb{background:#fff;border:var(--b);border-radius:14px;box-shadow:var(--sh);overflow:hidden;grid-column:span 1;min-width:0}
+.tb.full{grid-column:1/-1}
+.th{height:54px;display:flex;border-bottom:var(--b);cursor:pointer;user-select:none}
+.ti{width:54px;display:grid;place-items:center;border-right:var(--b);font-size:24px}
+.tn{flex:1;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:clamp(14px,2vw,22px);text-transform:uppercase;letter-spacing:-1px;min-width:0;overflow:hidden;white-space:nowrap}
+.bd{background:var(--ink);color:#fff;font-size:9px;padding:2px 7px;border-radius:5px;letter-spacing:0}
+.tg{width:46px;display:grid;place-items:center;font-size:20px;transition:transform .4s}
+.tb.shut .tg{transform:rotate(180deg)}.tb.shut .tc{display:none}.tb.shut .th{border-bottom:0}
+.tc{padding:14px}
+.lbl{font-size:9px;text-transform:uppercase;opacity:.5;margin:10px 0 5px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-flex;gap:4px;align-items:center;border:var(--b2);border-radius:7px;padding:2px 8px;font-size:9px;text-transform:uppercase;cursor:pointer;box-shadow:2px 2px 0 #050505}
+.tag.off{opacity:.4;box-shadow:none;background:#ccc!important}.tag.ai{border-style:dashed}
+.in{border:var(--b2);border-radius:8px;height:36px;padding:0 10px;font-size:11px;text-transform:uppercase;min-width:0}
+.drop{border:3px dashed #888;border-radius:16px;min-height:130px;display:grid;place-items:center;text-align:center;padding:16px;cursor:pointer;font-size:12px;text-transform:uppercase}
+.drop.ov,.drop:hover{background:var(--li);border:3px solid #050505;box-shadow:var(--s2)}
+.prog{height:14px;border:var(--b2);border-radius:7px;overflow:hidden;background:var(--bg);margin-top:10px}.prog i{display:block;height:100%;background:var(--li);border-right:2px solid #050505;width:0;transition:width .2s}
+.grid{display:grid;gap:12px}
+.card{border:3px solid #050505;border-radius:12px;box-shadow:var(--s2);background:#fff;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.card:hover{transform:translateY(-2px)}.card.sel{outline:4px solid var(--cy)}
+.card.tall{flex-direction:row-reverse}
+.th2{position:relative;aspect-ratio:16/9;border-bottom:3px solid #050505;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.th2.sq{aspect-ratio:1/1}
+.card.tall .th2{width:38%;aspect-ratio:1/1;border-bottom:0;border-left:3px solid #050505;flex-shrink:0}
+.th2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ty{position:absolute;top:5px;left:5px;background:var(--ink);color:#fff;font-size:8px;padding:2px 5px;border-radius:4px}
+.rib{position:absolute;bottom:5px;left:5px;font-size:8px;padding:2px 5px;border:2px solid #050505;border-radius:4px}
+.cb{padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.nm{font-size:10px;text-transform:uppercase;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.mt{font-size:8px;opacity:.45;text-transform:uppercase}
+.acts{display:flex;gap:4px;margin-top:auto}.acts span{border:2px solid #050505;border-radius:6px;padding:1px 6px;font-size:10px;background:var(--bg)}
+.li{display:flex;gap:8px;align-items:center;border:var(--b2);border-radius:8px;padding:6px 8px;cursor:pointer;background:#fff;box-shadow:2px 2px 0 #050505;margin-bottom:6px}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:8px;overflow-x:auto}
+.kc{background:var(--bg);border:var(--b2);border-radius:9px;padding:6px;min-height:60px}.kc h4{font-size:9px;padding:3px 6px;border:2px solid #050505;border-radius:5px;margin-bottom:6px;text-align:center}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.sc{border:var(--b2);border-radius:10px;background:var(--bg);padding:8px}.sc b{font-size:22px;display:block}.sc span{font-size:8px;opacity:.5;text-transform:uppercase}
+.bar{height:10px;border:2px solid #050505;border-radius:5px;background:#fff;overflow:hidden;flex:1}.bar i{display:block;height:100%}
+.fo{display:flex;gap:6px;align-items:center;padding:5px 7px;border:2px solid transparent;border-radius:7px;cursor:pointer;font-size:10px;text-transform:uppercase}.fo:hover{border-color:#050505}.fo.on{border-color:#050505;box-shadow:2px 2px 0 #050505}.dot{width:12px;height:12px;border-radius:50%;border:2px solid #050505}
+.rb{height:10px;border:2px solid #050505;border-radius:9px;background:linear-gradient(90deg,#F06AA4,#FFAD52,#FFF34F,#BAFF12,#45F34F,#18C5EF,#4E91EE,#CA27ED)}
+.mo{position:fixed;inset:0;background:rgba(5,5,5,.65);display:none;place-items:center;z-index:50;padding:14px}.mo.on{display:grid}
+.mb{background:#fff;border:var(--b);border-radius:16px;box-shadow:10px 10px 0 #050505;width:min(680px,100%);max-height:92vh;overflow:auto}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--b);font-size:18px;text-transform:uppercase}
+#toast{position:fixed;right:14px;bottom:14px;background:var(--ink);color:#fff;border-radius:12px;padding:11px 15px;font-size:11px;text-transform:uppercase;display:none;z-index:99}
+textarea{width:100%;border:var(--b2);border-radius:8px;padding:8px;font-size:12px;font-weight:700;background:var(--bg)}
+.chat{max-height:180px;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:5px}.msg{border:var(--b2);border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700}.msg.u{background:var(--ye);align-self:flex-end}.msg.a{background:var(--cy)}
+.chk{display:flex;gap:6px;align-items:center;font-size:10px;text-transform:uppercase;padding:5px;border:2px solid #050505;border-radius:7px;background:var(--bg)}
+@media(max-width:900px){#main{grid-template-columns:1fr}.tb{grid-column:1/-1}.kan{grid-template-columns:repeat(5,130px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="logo">▣</div><h1>ViewTube<i>X</i> Vault <span class="bd" style="vertical-align:middle">SUPER OS</span></h1>
+<div class="hb"><button class="btn" onclick="openSet()">⚙ Settings</button><button class="btn p" onclick="openAI()">✦ Ask</button></div></header>
+<div id="bar"><input id="q" placeholder="Search name, tag, note… (or ask: 'unedited videos tagged hook')" oninput="S.q=this.value;G()">
+<select id="ty" onchange="S.type=this.value;R()"></select><select id="stg" onchange="S.stage=this.value;R()"></select>
+<select id="sort" onchange="S.sort=this.value;R()"><option value="new">Newest</option><option value="name">Name</option><option value="size">Size</option><option value="star">Starred</option></select>
+<button class="btn" onclick="clearF()">Clear filters</button></div>
+<div id="main"></div>
+<div class="mo" id="mo" onclick="if(event.target===this)closeM()"><div class="mb" id="mb"></div></div>
+<div id="toast"></div>
+<input type="file" id="fi" multiple hidden><input type="file" id="fd" webkitdirectory hidden>
+<script>
+const SP=["#F06AA4","#F72E91","#FF6D54","#FFAD52","#FFD94A","#FFF34F","#BAFF12","#82F72B","#45F34F","#18DF9C","#18C5EF","#4E91EE","#8A62FF","#CA27ED","#E647E6","#FF8FB5"];
+const PAL=["#FF83EA","#FF8AAF","#FFB570","#FFFF61","#4FFF5B","#40C6E9","#579AFF","#CC00FF"];
+const TY={video:["▶","#F06AA4"],image:["▧","#18C5EF"],audio:["♫","#CA27ED"],doc:["▤","#FFAD52"],script:["✎","#BAFF12"],archive:["⊞","#FFF34F"],other:["◆","#E9EAEC"]};
+const ST=[["raw","RAW","#E9EAEC"],["edit","IN EDIT","#18C5EF"],["review","REVIEW","#FFAD52"],["final","FINAL","#BAFF12"],["archived","ARCHIVED","#aaa"]];
+const TBX=[["command","Vault Command","⌕",PAL[3]],["upload","Dragon Drop Uploader","↥",PAL[4]],["tags","Tag Wall","◎",PAL[0]],["folders","Folders","▤",PAL[2]],["grid","Media Grid Lab","▦",PAL[5],1],["story","Storyboard","✦",PAL[3]],["health","Health Dashboard","◉",PAL[7]],["bulk","Bulk Tagger","◈",PAL[6]],["auto","Auto-Organizer","⟲",PAL[2]],["ai","AI Vault","✧",PAL[1]],["bridge","Editor Bridge","⇥",PAL[4]],["lib","Resource Library","☰",PAL[6]],["export","Export Manifest","⬇",PAL[2]]];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tc=t=>SP[Math.max(0,Math.min(15,Math.round(((t||"a").toLowerCase().charCodeAt(0)-97)/25*15)))||0];
+const id=()=>Math.random().toString(36).slice(2,9),now=Date.now();
+const fb=n=>n>=1e9?(n/1e9).toFixed(1)+" GB":n>=1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round(n/1e3))+" KB";
+const seed=(n,t,sz,tags,stage,o={})=>({id:id(),name:n,type:t,bytes:sz,tags,stage,star:0,note:"",folder:null,ratio:1.78,added:now-Math.random()*9e8,...o});
+let S;
+const KEY="vtx_vault_v2";
+function def(){return{media:[seed("Napoleon Pyramid Thumbnail.png","image",2.4e6,["Napoleon","Thumbnail"],"final",{star:1,folder:"f1",ratio:1.78,note:"Boost contrast"}),seed("Portrait Poster Draft.png","image",1.1e6,["Thumbnail","Generated"],"review",{folder:"f1",ratio:0.6}),seed("Austerlitz Research.pdf","doc",1.1e6,["Research","PDF"],"review",{folder:"f2"}),seed("Cavalry Charge.mp4","video",84e6,["Cavalry","Hook","Editor Ready"],"edit",{star:1,folder:"f3"}),seed("Imperial Drum Loop.wav","audio",3.2e6,["Music","SFX"],"final",{folder:"f4"}),seed("Marengo Script.txt","script",48e3,["Script","Longform"],"edit"),seed("Drone Flyover.mp4","video",1.8e9,["B-Roll","Shorts"],"raw",{folder:"f3"}),seed("Battle Map Anim.mp4","video",32e7,["Hook","Editor Ready"],"review",{star:1,folder:"f3"}),seed("Creator Research Pack.pdf","doc",8.2e6,["Public Library","Research"],"raw")],
+tags:["Napoleon","Thumbnail","Generated","Research","PDF","Cavalry","Hook","Editor Ready","Music","SFX","Script","Longform","B-Roll","Shorts","Public Library"],
+folders:[{id:"f1",name:"Thumbnails",color:PAL[5],p:null},{id:"f2",name:"Research",color:PAL[2],p:null},{id:"f3",name:"B-Roll",color:PAL[0],p:null},{id:"f4",name:"Audio FX",color:PAL[7],p:"f3"}],
+custom:[],story:[],pre:[],preFolder:"",q:"",type:"all",stage:"all",sort:"new",ftag:[],folder:"all",view:"grid",cols:3,sel:[],bridge:[],chat:[],
+set:{showTags:1,showNotes:1,showSize:1,showStage:1,upStage:"raw",hidden:{},shut:{story:1,health:1,bulk:1,auto:1,ai:1,bridge:1,lib:1,export:1},layout:2}}}
+try{S=JSON.parse(localStorage.getItem(KEY))||def()}catch(e){S=def()}
+if(!S.set)S=def();
+let UP=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2000)}
+function tag(t,on=1,x="",oc=""){return`<span class="tag${on?"":" off"}" style="background:${tc(t)}" onclick="${oc}">${esc(t)}${x?`<b onclick="event.stopPropagation();${x}">×</b>`:""}</span>`}
+function addTag(t){t=t.trim();if(t&&!S.tags.some(x=>x.toLowerCase()===t.toLowerCase()))S.tags.push(t);return S.tags.find(x=>x.toLowerCase()===t.toLowerCase())}
+function descendants(fid){const o=[fid];S.folders.filter(f=>f.p===fid).forEach(f=>o.push(...descendants(f.id)));return o}
+function parseQ(q){// Ask-the-Vault natural filters
+const l=q.toLowerCase(),f={types:[],tags:[],stage:null,days:null,text:l};
+["video","image","audio","script"].forEach(t=>{if(new RegExp("\\b"+t+"s?\\b").test(l))f.types.push(t)});
+S.tags.forEach(t=>{if(l.includes("tagged "+t.toLowerCase())||l.includes("#"+t.toLowerCase()))f.tags.push(t)});
+if(/unedited|raw/.test(l))f.stage="raw";if(/final/.test(l))f.stage="final";if(/last week/.test(l))f.days=7;if(/today/.test(l))f.days=1;return f}
+function filtered(t){let m=S.media.filter(x=>{
+if((t||S.type)!=="all"&&x.type!==(t||S.type))return 0;
+if(S.stage!=="all"&&x.stage!==S.stage)return 0;
+if(S.folder!=="all"&&!descendants(S.folder).includes(x.folder))return 0;
+if(S.ftag.length&&!S.ftag.every(g=>x.tags.includes(g)))return 0;
+if(S.q){const q=S.q.toLowerCase();const nl=/tagged|unedited|last week|today|show me/.test(q);
+if(nl){const f=parseQ(q);if(f.types.length&&!f.types.includes(x.type))return 0;if(f.tags.length&&!f.tags.every(g=>x.tags.includes(g)))return 0;if(f.stage&&x.stage!==f.stage)return 0;if(f.days&&now-x.added>f.days*864e5)return 0}
+else if(!(x.name+" "+x.tags.join(" ")+" "+x.note).toLowerCase().includes(q))return 0}
+return 1});
+const so=S.sort;return m.sort((a,b)=>so==="name"?a.name.localeCompare(b.name):so==="size"?b.bytes-a.bytes:so==="star"?b.star-a.star:b.added-a.added)}
+// ---------- cards ----------
+function card(m){const[ic,col]=TY[m.type]||TY.other,tall=m.type==="image"||m.type==="video"?m.ratio<0.67:0,sq=!tall&&m.ratio<1.2&&m.ratio>0.8;
+const stg=ST.find(s=>s[0]===m.stage),sel=S.sel.includes(m.id);
+return`<div class="card${tall?" tall":""}${sel?" sel":""}" onclick="openAsset('${m.id}')">
+<div class="th2${sq?" sq":""}" style="background:${col}33">${m.url&&m.type==="image"?`<img src="${m.url}" alt="">`:`<span style="color:${col};text-shadow:2px 2px 0 #050505">${ic}</span>`}<span class="ty" style="color:${col}">${m.type}</span>${S.set.showStage&&m.stage!=="raw"?`<span class="rib" style="background:${stg[2]}">${stg[1]}</span>`:""}${m.dup?`<span class="rib" style="background:var(--co);bottom:auto;top:24px">DUPLICATE</span>`:""}</div>
+<div class="cb"><div class="nm">${esc(m.name)}</div>${S.set.showSize?`<div class="mt">${fb(m.bytes)}${tall?" · tall":""}</div>`:""}
+${S.set.showTags?`<div class="row">${m.tags.slice(0,3).map(t=>tag(t)).join("")}${m.tags.length>3?`<span class="mt">+${m.tags.length-3}</span>`:""}</div>`:""}
+${m.sug&&m.sug.length?`<div class="row">${m.sug.map(t=>`<span class="tag ai" style="background:${tc(t)}66" title="AI suggestion – click to accept" onclick="event.stopPropagation();acceptSug('${m.id}','${esc(t)}')">+${esc(t)}</span>`).join("")}</div>`:""}
+${S.set.showNotes&&m.note?`<div class="mt" style="font-style:italic">“${esc(m.note.slice(0,40))}”</div>`:""}
+<div class="acts"><span onclick="event.stopPropagation();star('${m.id}')">${m.star?"★":"☆"}</span><span onclick="event.stopPropagation();pick('${m.id}')">${sel?"✓":"□"}</span><span onclick="event.stopPropagation();addNote('${m.id}')">✎ note</span></div></div></div>`}
+function listRow(m){const[ic,col]=TY[m.type]||TY.other;return`<div class="li" onclick="openAsset('${m.id}')"><span style="color:${col};font-size:18px">${ic}</span><div class="nm" style="flex:1;-webkit-line-clamp:1">${esc(m.name)}</div><span class="mt">${fb(m.bytes)}</span>${m.tags.slice(0,2).map(t=>tag(t)).join("")}<span>${m.star?"★":""}</span></div>`}
+function gridHTML(list){if(!list.length)return`<div class="drop" style="cursor:default">No assets match — clear filters or upload</div>`;
+if(S.view==="list")return list.map(listRow).join("");
+if(S.view==="kanban")return`<div class="kan">${ST.map(s=>`<div class="kc"><h4 style="background:${s[2]}">${s[1]} · ${list.filter(m=>m.stage===s[0]).length}</h4>${list.filter(m=>m.stage===s[0]).map(listRow).join("")}</div>`).join("")}</div>`;
+return`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(${[0,0,260,200,160,130][S.cols]||200}px,1fr))">${list.map(card).join("")}</div>`}
+function G(){const g=$("#g1");if(g){const l=filtered();g.innerHTML=gridHTML(l);const b=$("#gb");if(b)b.textContent=l.length+" / "+S.media.length}else R()}
+// ---------- toolbox shells ----------
+function box(k,name,ic,col,body,badge="",full=0,icc){const shut=S.set.shut[k];return`<section class="tb${shut?" shut":""}${full?" full":""}" id="tb-${k}"><div class="th" style="background:${col}" onclick="fold('${k}')"><div class="ti" style="background:${icc||PAL[(PAL.indexOf(col)+4)%8]}">${ic}</div><div class="tn">${esc(name)}${badge?`<span class="bd" id="${k==="grid"?"gb":""}">${badge}</span>`:""}</div><div class="tg">⌃</div></div><div class="tc">${body}</div></section>`}
+function fold(k){S.set.shut[k]=!S.set.shut[k];$("#tb-"+k).classList.toggle("shut");save()}
+const BODY={
+command(){const sel=S.sel.length,tot=S.media.reduce((a,m)=>a+m.bytes,0);return`<div class="st"><div class="sc"><b>${S.media.length}</b><span>Assets</span></div><div class="sc"><b>${S.media.filter(m=>m.star).length}</b><span>Starred</span></div><div class="sc"><b>${S.folders.length}</b><span>Folders</span></div><div class="sc"><b>${fb(tot)}</b><span>Total size</span></div></div>
+<div class="lbl">View · columns</div><div class="row">${["grid","list","kanban"].map(v=>`<button class="btn${S.view===v?" on":""}" onclick="S.view='${v}';R()">${v}</button>`).join("")}${[2,3,4,5].map(n=>`<button class="btn${S.cols===n?" on":""}" onclick="S.cols=${n};R()">${n}</button>`).join("")}</div>
+${sel?`<div class="row" style="margin-top:10px;background:var(--cy);border:var(--b2);border-radius:9px;padding:7px">${sel} selected <button class="btn" onclick="bulkTagPrompt()">Tag</button><button class="btn" onclick="bulkStage()">Stage</button><button class="btn d" onclick="bulkDel()">Delete</button><button class="btn" onclick="S.sel=[];R()">Clear</button></div>`:""}`},
+upload(){return`<div class="drop" id="dz" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="dropFiles(event)" onclick="$('#fi').click()"><div><div style="font-size:30px">↥</div>Drop files, folders or ZIPs<br><span class="mt">click to browse · tags below apply to every file</span></div></div>
+<div class="row" style="margin-top:8px"><button class="btn" onclick="$('#fd').click()">📁 Upload folder</button><select id="uf" onchange="S.preFolder=this.value" title="Target folder"><option value="">No folder</option>${S.folders.map(f=>`<option value="${f.id}"${S.preFolder===f.id?" selected":""}>${esc(f.name)}</option>`).join("")}</select></div>
+<div class="lbl">Pre-upload tags</div><div class="row">${S.pre.length?S.pre.map(t=>tag(t,1,`rmPre('${esc(t)}')`)).join(""):`<span class="mt">None — uploads still work untagged</span>`}</div>
+<div class="row" style="margin-top:6px"><input class="in" id="pt" placeholder="new tag" onkeydown="if(event.key==='Enter')addPre(this.value)"><button class="btn p" onclick="addPre($('#pt').value)">+ Add</button></div>
+<div class="row" style="margin-top:6px">${S.tags.slice(0,14).map(t=>tag(t,S.pre.includes(t),"",`addPre('${esc(t)}')`)).join("")}</div>
+<div class="prog" ${UP?"":'hidden'}><i id="pb" style="width:${UP?UP.pct:0}%"></i></div><div class="mt" id="pt2">${UP?esc(UP.msg):""}</div>`},
+tags(){return`<div class="rb"></div><div class="mt" style="text-align:center;margin:4px 0 8px">Alphabet-locked spectrum · click to filter</div><div class="row" style="max-height:170px;overflow:auto">${[...S.tags].sort((a,b)=>a.localeCompare(b)).map(t=>tag(t,!S.ftag.length||S.ftag.includes(t),"",`ftg('${esc(t)}')`)).join("")}</div>
+<div class="row" style="margin-top:10px"><input class="in" id="nt" placeholder="new tag(s), comma-separated"><button class="btn p" onclick="newTags()">+ Create</button><button class="btn" onclick="S.ftag=[];R()">Clear</button><button class="btn c" onclick="tagAudit()">✧ Audit</button></div><div id="aud"></div>`},
+folders(){const ren=f=>S.folders.filter(x=>x.p===f).map(x=>fo(x,0)).join("");function fo(x){return`<div class="fo${S.folder===x.id?" on":""}" onclick="S.folder='${x.id}';R()" style="margin-left:${dep(x)*16}px"><span class="dot" style="background:${x.color}"></span><span style="flex:1">${esc(x.name)}</span><span class="mt">${S.media.filter(m=>m.folder===x.id).length}</span></div>`}
+function dep(x){let d=0;while(x.p){x=S.folders.find(f=>f.id===x.p)||{};d++}return d}
+const walk=(p)=>S.folders.filter(f=>f.p===p).map(f=>fo(f)+walk(f.id)).join("");
+const cur=S.folders.find(f=>f.id===S.folder);
+return`<div class="fo${S.folder==="all"?" on":""}" onclick="S.folder='all';R()"><span class="dot" style="background:#fff"></span>All files</div>${walk(null)}
+<div class="row" style="margin-top:10px"><button class="btn p" onclick="addFolder(null)">+ Folder</button><button class="btn" ${cur?"":"disabled"} onclick="addFolder('${S.folder}')">+ Subfolder</button><button class="btn" ${cur?"":"disabled"} onclick="renFolder()">Rename</button><button class="btn" ${cur?"":"disabled"} onclick="colFolder()">Color</button><button class="btn d" ${cur?"":"disabled"} onclick="delFolder()">Delete</button></div>`},
+grid(){const l=filtered();return`<div class="row" style="margin-bottom:10px">${[["all","⊞"],...Object.entries(TY).map(([k,v])=>[k,v[0]])].map(([k,i])=>`<button class="btn${S.type===k?" on":""}" onclick="S.type='${k}';R()">${i} ${k} ${k==="all"?S.media.length:S.media.filter(m=>m.type===k).length}</button>`).join("")}</div>${S.recent&&S.recent.length?`<div class="lbl">Recently viewed</div><div class="row">${S.recent.map(i=>S.media.find(m=>m.id===i)).filter(Boolean).map(m=>`<span class="tag" onclick="openAsset('${m.id}')" style="background:#fff">${esc(m.name.slice(0,18))}</span>`).join("")}</div>`:""}<div id="g1" style="margin-top:8px">${gridHTML(l)}</div>`},
+story(){return`<div class="mt" style="margin-bottom:8px">Arrange assets into story beats · ◀ ▶ reorder</div><div class="row">${S.story.map((b,i)=>{const m=S.media.find(x=>x.id===b);return m?`<div class="card" style="width:130px"><div class="th2 sq" style="background:${TY[m.type][1]}33;aspect-ratio:16/9">${TY[m.type][0]}</div><div class="cb"><div class="nm">${i+1}. ${esc(m.name)}</div><div class="acts"><span onclick="mvBeat(${i},-1)">◀</span><span onclick="mvBeat(${i},1)">▶</span><span onclick="S.story.splice(${i},1);R()">✕</span></div></div></div>`:""}).join("")||`<span class="mt">Empty — select assets in the grid, then add them</span>`}</div>
+<div class="row" style="margin-top:10px"><button class="btn p" onclick="S.story.push(...S.sel.filter(i=>!S.story.includes(i)));R()">+ Add selected (${S.sel.length})</button><button class="btn d" onclick="S.story=[];R()">Clear</button></div>`},
+health(){const tot=S.media.length||1,miss=S.media.filter(m=>!m.tags.length).length;return`<div class="st"><div class="sc"><b>${S.media.filter(m=>m.dup).length}</b><span>Duplicates</span></div><div class="sc"><b>${miss}</b><span>Untagged</span></div><div class="sc"><b>${S.media.filter(m=>!m.folder).length}</b><span>Unfiled</span></div><div class="sc"><b>${S.tags.length}</b><span>Tags</span></div></div><div class="lbl">By type</div>${Object.keys(TY).map(k=>{const n=S.media.filter(m=>m.type===k).length;return`<div class="row" style="margin-bottom:4px"><span class="mt" style="width:52px">${k}</span><div class="bar"><i style="width:${n/tot*100}%;background:${TY[k][1]}"></i></div><span class="mt">${n}</span></div>`}).join("")}<div class="lbl">By stage</div><div class="row">${ST.map(s=>`<span class="tag" style="background:${s[2]}">${s[1]} ${S.media.filter(m=>m.stage===s[0]).length}</span>`).join("")}</div>
+<div class="lbl">Content gaps</div>${gaps()}<div class="row" style="margin-top:8px"><button class="btn p" onclick="dupScan()">Scan duplicates</button></div>`},
+bulk(){return S.sel.length?`<div class="mt">${S.sel.length} selected</div><div class="row" style="margin:6px 0">${S.tags.map(t=>tag(t,1,"",`bulkTag('${esc(t)}')`)).join("")}</div><div class="row"><button class="btn" onclick="bulkTagPrompt()">Custom tag</button><button class="btn" onclick="bulkStage()">Set stage</button><button class="btn" onclick="bulkFolder()">Move to folder</button><button class="btn d" onclick="bulkDel()">Delete</button></div>`:`<div class="drop" style="cursor:default">Tick ▢ on cards to select assets</div>`},
+auto(){return`<div class="row"><button class="btn p" onclick="autoTag()">Auto-tag by type</button><button class="btn" onclick="autoFile()">Auto-file by type</button><button class="btn" onclick="S.media.sort((a,b)=>ST.findIndex(s=>s[0]===a.stage)-ST.findIndex(s=>s[0]===b.stage));R();toast('Sorted by stage')">Sort by stage</button><button class="btn c" onclick="markReady()">Mark A/V Editor Ready</button></div><div class="lbl">Smart collections</div><div class="row">${[["Unedited B-Roll",()=>{S.ftag=["B-Roll"];S.stage="raw"}],["Final cuts",()=>{S.type="video";S.stage="final"}],["Starred",()=>{S.sort="star"}]].map(([n],i)=>`<button class="btn" onclick="smart(${i})">${n}</button>`).join("")}</div>`},
+ai(){return`<div class="mt">AI suggestions show a reason, need your confirmation, and can be rejected.</div><div class="row" style="margin:6px 0"><button class="btn p" onclick="runAI()">✧ Suggest tags</button><button class="btn" onclick="openAI()">Open chat</button></div><div id="ai-out"></div><div class="row"><input class="in" id="aq" placeholder="how many videos?" style="flex:1" onkeydown="if(event.key==='Enter')ask($('#aq').value)"><button class="btn on" onclick="ask($('#aq').value)">Ask</button></div><div class="chat" id="chat1">${chatHTML()}</div>`},
+bridge(){const q=S.media.filter(m=>m.tags.includes("Editor Ready"));return`<div class="row">${["Video Publisher","Thumbnail Studio","VT_E1 Editor","Storyboard Studio"].map(n=>`<button class="btn c" onclick="send('${n}')">→ ${n}</button>`).join("")}</div><div class="lbl">Editor Ready queue (${q.length})</div>${q.map(listRow).join("")||'<span class="mt">Tag assets “Editor Ready”</span>'}<div class="lbl">Sent</div>${S.bridge.slice(-4).map(b=>`<div class="mt">${esc(b)}</div>`).join("")||'<span class="mt">Nothing sent</span>'}`},
+lib(){const l=S.media.filter(m=>m.tags.includes("Public Library")||m.tags.includes("Research")||m.type==="doc");return["Creator Knowledge","Video Editing","Research","Tax + Docs"].map(c=>`<button class="btn" style="background:${tc(c)};margin:0 4px 6px 0" onclick="S.q='${c.split(" ")[0].toLowerCase()}';$('#q').value=S.q;G()">${c}</button>`).join("")+l.map(listRow).join("")},
+export(){return`<div class="row"><button class="btn p" onclick="exportM()">⬇ Download JSON</button><button class="btn c" onclick="copyM()">Copy</button><button class="btn" onclick="$('#imp').click()">Import</button><button class="btn d" onclick="if(confirm('Reset vault to defaults?')){S=def();save();R()}">Reset</button></div><input type="file" id="imp" accept=".json" hidden onchange="importM(this.files[0])"><div class="mt" style="margin-top:6px">Manifest holds metadata only — never tokens or secrets.</div>`}};
+function customBox(c){return`<div class="mt">${esc(c.note||"")}</div><div class="row" style="margin:6px 0"><span class="mt">Shows tag:</span>${c.tag?tag(c.tag):"<span class='mt'>all assets</span>"}<button class="btn d" onclick="delCustom('${c.id}')">Delete toolbox</button></div>${gridHTML(S.media.filter(m=>!c.tag||m.tags.includes(c.tag)))}`}
+function gaps(){const out=[];S.folders.forEach(f=>{const ms=S.media.filter(m=>m.folder===f.id);if(ms.length&&f.name!=="Research"&&!ms.some(m=>m.type==="image")&&/thumb/i.test(f.name))out.push(f.name+": no thumbnail")});if(!S.media.some(m=>m.type==="script"))out.push("No script in vault");if(!S.media.some(m=>m.stage==="final"&&m.type==="video"))out.push("No final video cut yet");return out.length?out.map(o=>`<div class="tag" style="background:var(--co);margin:2px">⚠ ${esc(o)}</div>`).join(""):'<span class="mt">No gaps detected</span>'}
+// ---------- render ----------
+function R(){
+$("#ty").innerHTML='<option value="all">All types</option>'+Object.keys(TY).map(k=>`<option ${S.type===k?"selected":""}>${k}</option>`).join("");
+$("#stg").innerHTML='<option value="all">All stages</option>'+ST.map(s=>`<option value="${s[0]}" ${S.stage===s[0]?"selected":""}>${s[1]}</option>`).join("");
+$("#sort").value=S.sort;$("#q").value=S.q;
+const m=$("#main");m.style.gridTemplateColumns=innerWidth>900?`repeat(${S.set.layout},minmax(0,1fr))`:"1fr";
+let h=TBX.filter(t=>!S.set.hidden[t[0]]).map(t=>box(t[0],t[1],t[2],t[3],BODY[t[0]](),t[0]==="grid"?filtered().length+" / "+S.media.length:t[0]==="bridge"?S.media.filter(x=>x.tags.includes("Editor Ready")).length+" READY":t[0]==="upload"?"PINNED":"",t[4]||t[0]==="upload"&&0)).join("");
+h+=S.custom.map((c,i)=>box("c"+c.id,c.name,c.icon||"◈",PAL[c.pal%8],customBox(c),"CUSTOM",c.w==="full")).join("");
+m.innerHTML=h;save()}
+// ---------- actions ----------
+function ftg(t){S.ftag.includes(t)?S.ftag=S.ftag.filter(x=>x!==t):S.ftag.push(t);R()}
+function newTags(){$("#nt").value.split(",").forEach(addTag);R();toast("Tags created")}
+function addPre(v){v.split(",").forEach(t=>{const g=addTag(t);if(g&&!S.pre.includes(g))S.pre.push(g)});R()}
+function rmPre(t){S.pre=S.pre.filter(x=>x!==t);R()}
+function clearF(){S.q="";S.type="all";S.stage="all";S.ftag=[];S.folder="all";R()}
+function star(i){const m=S.media.find(x=>x.id===i);m.star=m.star?0:1;R()}
+function pick(i){S.sel.includes(i)?S.sel=S.sel.filter(x=>x!==i):S.sel.push(i);R()}
+function addNote(i){const m=S.media.find(x=>x.id===i),v=prompt("Note:",m.note);if(v!==null){m.note=v;R()}}
+function acceptSug(i,t){const m=S.media.find(x=>x.id===i);if(!m.tags.includes(t))m.tags.push(t);m.sug=m.sug.filter(x=>x!==t);R()}
+function bulkTag(t){S.media.filter(m=>S.sel.includes(m.id)).forEach(m=>{if(!m.tags.includes(t))m.tags.push(t)});R();toast("Tagged "+S.sel.length)}
+function bulkTagPrompt(){const v=prompt("Tag(s), comma-separated:");if(v)v.split(",").forEach(t=>{const g=addTag(t);if(g)bulkTag(g)})}
+function bulkStage(){const v=prompt("Stage: "+ST.map(s=>s[0]).join(", "));const s=ST.find(x=>x[0]===(v||"").toLowerCase());if(s){S.media.forEach(m=>{if(S.sel.includes(m.id))m.stage=s[0]});R()}}
+function bulkFolder(){const v=prompt("Folder name:\n"+S.folders.map(f=>f.name).join(", "));const f=S.folders.find(x=>x.name.toLowerCase()===(v||"").toLowerCase());if(f){S.media.forEach(m=>{if(S.sel.includes(m.id))m.folder=f.id});R();toast("Moved")}}
+function bulkDel(){if(S.sel.length&&confirm("Remove "+S.sel.length+" assets from the Vault? (Drive files are not touched)")){S.media=S.media.filter(m=>!S.sel.includes(m.id));S.sel=[];R()}}
+function addFolder(p){const n=prompt("Folder name:");if(n){const f={id:id(),name:n,color:PAL[S.folders.length%8],p};S.folders.push(f);S.folder=f.id;R()}}
+function renFolder(){const f=S.folders.find(x=>x.id===S.folder),n=prompt("Rename:",f.name);if(n){f.name=n;R()}}
+function colFolder(){const f=S.folders.find(x=>x.id===S.folder);f.color=PAL[(PAL.indexOf(f.color)+1)%8];R()}
+function delFolder(){const f=S.folders.find(x=>x.id===S.folder);if(!confirm('Delete folder "'+f.name+'"? Assets move to root; no files are deleted.'))return;const d=descendants(f.id);S.media.forEach(m=>{if(d.includes(m.folder))m.folder=null});S.folders=S.folders.filter(x=>!d.includes(x.id));S.folder="all";R()}
+function autoTag(){S.media.forEach(m=>{const t=m.type[0].toUpperCase()+m.type.slice(1);addTag(t);if(!m.tags.includes(t))m.tags.push(t)});R();toast("Auto-tagged")}
+function autoFile(){let n=0;S.media.filter(m=>!m.folder).forEach(m=>{let f=S.folders.find(x=>x.name.toLowerCase()===m.type+"s");if(!f){f={id:id(),name:m.type[0].toUpperCase()+m.type.slice(1)+"s",color:PAL[S.folders.length%8],p:null};S.folders.push(f)}m.folder=f.id;n++});R();toast("Filed "+n)}
+function markReady(){S.media.filter(m=>["video","audio"].includes(m.type)).forEach(m=>{addTag("Editor Ready");if(!m.tags.includes("Editor Ready"))m.tags.push("Editor Ready")});R()}
+function smart(i){clearF();[()=>{S.ftag=["B-Roll"];S.stage="raw"},()=>{S.type="video";S.stage="final"},()=>{S.sort="star"}][i]();R()}
+function dupScan(){let n=0;const key=m=>m.name.toLowerCase().replace(/\.[^.]+$/,"").replace(/[\s_\-\d()]+/g," ").trim().split(" ").slice(0,3).join(" ");S.media.forEach((m,i)=>{m.dup=S.media.some((o,j)=>j!==i&&key(o)===key(m));if(m.dup)n++});R();toast(n+" duplicates flagged")}
+function mvBeat(i,d){const j=i+d;if(j<0||j>=S.story.length)return;[S.story[i],S.story[j]]=[S.story[j],S.story[i]];R()}
+function send(n){const q=S.media.filter(m=>m.tags.includes("Editor Ready")).length;S.bridge.push(n+": "+q+" assets queued · "+new Date().toLocaleTimeString());R();toast("Queued for "+n)}
+function tagAudit(){const o=[];S.tags.forEach((a,i)=>S.tags.slice(i+1).forEach(b=>{const x=a.toLowerCase().replace(/[^a-z]/g,""),y=b.toLowerCase().replace(/[^a-z]/g,"");if(x===y||x+"s"===y||y+"s"===x)o.push([a,b])}));$("#aud").innerHTML=o.length?o.map(([a,b])=>`<div class="row" style="margin-top:6px">${tag(a)}≈${tag(b)}<span class="mt">near-duplicate</span><button class="btn p" onclick="mergeTag('${esc(a)}','${esc(b)}')">Merge into ${esc(a)}</button></div>`).join(""):'<div class="mt" style="margin-top:6px">No near-duplicate tags found.</div>'}
+function mergeTag(a,b){S.media.forEach(m=>{if(m.tags.includes(b)){m.tags=m.tags.filter(t=>t!==b);if(!m.tags.includes(a))m.tags.push(a)}});S.tags=S.tags.filter(t=>t!==b);R();toast("Merged")}
+function suggest(m){const n=m.name.toLowerCase(),out=[];[[/napoleon/,"Napoleon","name contains “napoleon”"],[/cavalry/,"Cavalry","filename"],[/thumb|poster/,"Thumbnail","filename"],[/script/,"Script","filename"],[/drum|loop|wav|mp3/,"Music","audio loop pattern"],[/research|report|pdf/,"Research","document name"],[/short/,"Shorts","filename"],[/hook|intro/,"Hook","filename"]].forEach(([r,t,why])=>{if(r.test(n)&&!m.tags.includes(t))out.push([t,why,.8])});if(m.type==="video"&&!m.tags.includes("Editor Ready"))out.push(["Editor Ready","video asset",.55]);return out.slice(0,3)}
+function runAI(){let n=0,h="";S.media.forEach(m=>{const s=suggest(m);if(s.length){m.sug=s.map(x=>x[0]);n++;h+=`<div class="mt">${esc(m.name)}: ${s.map(x=>x[0]+" ("+Math.round(x[2]*100)+"% – "+x[1]+")").join("; ")}</div>`}});R();const o=$("#ai-out");if(o)o.innerHTML=`<div class="tag" style="background:var(--li)">✧ ${n} assets · dashed tags on cards need your click to accept</div>${h}`}
+function ask(q){if(!q)return;S.chat.push({u:1,t:q},{t:answer(q)});R();const c=$("#chat1");if(c)c.scrollTop=1e5}
+function chatHTML(){return S.chat.slice(-8).map(m=>`<div class="msg ${m.u?"u":"a"}">${esc(m.t)}</div>`).join("")}
+function answer(q){const l=q.toLowerCase(),M=S.media,n=t=>M.filter(m=>m.type===t);
+if(/how many/.test(l)){const t=Object.keys(TY).find(k=>l.includes(k));return t?`${n(t).length} ${t} assets (confidence high, counted directly).`:`${M.length} assets: ${Object.keys(TY).map(k=>n(k).length+" "+k).join(", ")}.`}
+if(/star|favou?rite/.test(l))return M.filter(m=>m.star).map(m=>m.name).join(", ")||"None starred.";
+if(/duplicate/.test(l))return M.filter(m=>m.dup).map(m=>m.name).join(", ")||"No duplicates flagged — run a scan in Health.";
+if(/untagged/.test(l))return M.filter(m=>!m.tags.length).map(m=>m.name).join(", ")||"Everything is tagged.";
+if(/editor/.test(l))return M.filter(m=>m.tags.includes("Editor Ready")).map(m=>m.name).join(", ")||"None.";
+if(/storage|size/.test(l))return fb(M.reduce((a,m)=>a+m.bytes,0))+" total.";
+if(/show|find|tagged|unedited/.test(l)){const f=parseQ(l);S.q=q;$("#q").value=q;G();return`Applied filters → types: ${f.types.join(",")||"any"}, tags: ${f.tags.join(",")||"any"}, stage: ${f.stage||"any"}${f.days?", last "+f.days+"d":""}. Showing ${filtered().length} assets (confidence medium — heuristic parser).`}
+return"Try: how many videos? · show starred · unedited videos tagged Hook · any duplicates?"}
+// ---------- upload ----------
+function typeOf(f){const n=f.name.toLowerCase(),t=f.type||"";if(t.startsWith("video"))return"video";if(t.startsWith("image"))return"image";if(t.startsWith("audio"))return"audio";if(/\.(zip|rar|7z|tar|gz)$/.test(n))return"archive";if(/\.(txt|md|fountain|srt)$/.test(n))return"script";if(/\.(pdf|docx?|xlsx?|pptx?|csv)$/.test(n))return"doc";return"other"}
+function dropFiles(e){e.preventDefault();const items=[...(e.dataTransfer.items||[])];const ents=items.map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);if(ents.some(x=>x.isDirectory)){const out=[];let p=ents.length;const walk=(en,path,done)=>{if(en.isFile)en.file(f=>{f._p=path;out.push(f);done()});else{const r=en.createReader(),all=[];const rd=()=>r.readEntries(es=>{if(!es.length){let c=all.length;if(!c)return done();all.forEach(x=>walk(x,path+en.name+"/",()=>{if(!--c)done()}))}else{all.push(...es);rd()}});rd()}};ents.forEach(en=>walk(en,"",()=>{if(!--p)ingest(out)}))}else ingest([...e.dataTransfer.files])}
+$("#fi").onchange=e=>{ingest([...e.target.files]);e.target.value=""};$("#fd").onchange=e=>{ingest([...e.target.files]);e.target.value=""};
+function folderPath(path){if(!path)return S.preFolder||null;let p=S.preFolder||null;path.split("/").filter(Boolean).forEach(n=>{let f=S.folders.find(x=>x.name===n&&x.p===p);if(!f){f={id:id(),name:n,color:PAL[S.folders.length%8],p};S.folders.push(f)}p=f.id});return p}
+function ingest(files){if(!files.length)return;let i=0,skip=0;UP={pct:0,msg:""};
+const step=()=>{if(i>=files.length){UP=null;R();toast(files.length-skip+" added"+(skip?", "+skip+" skipped":""));return}
+const f=files[i++];try{const path=f._p!==undefined?f._p:(f.webkitRelativePath?f.webkitRelativePath.split("/").slice(0,-1).join("/")+"/":"");const t=typeOf(f);const m={id:id(),name:f.name,type:t,bytes:f.size,tags:[...S.pre],stage:S.set.upStage,star:0,note:t==="archive"?"Archive record — extract to import contents":"",folder:folderPath(path),ratio:1.78,added:Date.now()};
+if(t==="other"&&!f.size){skip++}else{m.sug=suggest(m).map(x=>x[0]);if(t==="image"){m.url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{m.ratio=im.width/im.height;G()};im.src=m.url}S.media.unshift(m)}}catch(err){skip++}
+UP={pct:Math.round(i/files.length*100),msg:`${i}/${files.length} · ${esc(f.name)} · skipped ${skip}`};const b=$("#pb");if(b){b.style.width=UP.pct+"%";b.parentElement.hidden=false;$("#pt2").textContent=UP.msg}setTimeout(step,60)};step()}
+// ---------- modals ----------
+function openM(h){$("#mb").innerHTML=h;$("#mo").classList.add("on")}function closeM(){$("#mo").classList.remove("on");R()}
+function openAsset(i){const m=S.media.find(x=>x.id===i);if(!m)return;S.recent=[i,...(S.recent||[]).filter(x=>x!==i)].slice(0,5);const[ic,col]=TY[m.type]||TY.other;
+openM(`<div class="mh" style="background:${col}55"><span>${esc(m.name)}</span><button class="btn d" onclick="closeM()">✕</button></div><div class="tc">${m.url&&m.type==="image"?`<img src="${m.url}" style="max-width:100%;max-height:320px;border:var(--b2);border-radius:10px">`:`<div style="font-size:60px;text-align:center;color:${col};text-shadow:3px 3px 0 #050505">${ic}</div>`}
+<div class="lbl">${m.type} · ${fb(m.bytes)} · added ${new Date(m.added).toLocaleDateString()}</div>
+<div class="lbl">Stage</div><div class="row">${ST.map(s=>`<button class="btn${m.stage===s[0]?" on":""}" onclick="S.media.find(x=>x.id==='${m.id}').stage='${s[0]}';openAsset('${m.id}')">${s[1]}</button>`).join("")}</div>
+<div class="lbl">Folder</div><select onchange="S.media.find(x=>x.id==='${m.id}').folder=this.value||null"><option value="">None</option>${S.folders.map(f=>`<option value="${f.id}"${m.folder===f.id?" selected":""}>${esc(f.name)}</option>`).join("")}</select>
+<div class="lbl">Tags</div><div class="row">${m.tags.map(t=>tag(t,1,`rmT('${m.id}','${esc(t)}')`)).join("")}<button class="btn p" onclick="addT('${m.id}')">+ tag</button></div>
+${m.sug&&m.sug.length?`<div class="lbl">AI suggestions (with reason) — click to accept</div><div class="row">${suggest(m).map(([t,w,c])=>`<span class="tag ai" style="background:${tc(t)}66" onclick="acceptSug('${m.id}','${esc(t)}');openAsset('${m.id}')">+${esc(t)} · ${Math.round(c*100)}% · ${esc(w)}</span>`).join("")}<button class="btn" onclick="S.media.find(x=>x.id==='${m.id}').sug=[];openAsset('${m.id}')">Reject all</button></div>`:""}
+<div class="lbl">Note</div><textarea rows="3" onchange="S.media.find(x=>x.id==='${m.id}').note=this.value">${esc(m.note)}</textarea>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="star('${m.id}');openAsset('${m.id}')">${m.star?"★ Unstar":"☆ Star"}</button><button class="btn c" onclick="S.bridge.push('${esc(m.name)} → Editor');toast('Sent to editor bridge')">→ Editor</button><button class="btn" onclick="const n=prompt('Rename:',${JSON.stringify(m.name).replace(/"/g,"&quot;")});if(n){S.media.find(x=>x.id==='${m.id}').name=n;openAsset('${m.id}')}">Rename</button><button class="btn d" onclick="if(confirm('Remove from Vault?')){S.media=S.media.filter(x=>x.id!=='${m.id}');closeM()}">Remove</button></div></div>`)}
+function addT(i){const v=prompt("Tag:");if(v){const g=addTag(v),m=S.media.find(x=>x.id===i);if(g&&!m.tags.includes(g))m.tags.push(g);openAsset(i)}}
+function rmT(i,t){const m=S.media.find(x=>x.id===i);m.tags=m.tags.filter(x=>x!==t);openAsset(i)}
+function openAI(){openM(`<div class="mh" style="background:var(--pu);color:#fff"><span>✧ Ask the Vault</span><button class="btn d" onclick="closeM()">✕</button></div><div class="tc"><div class="chat" id="chat2" style="max-height:300px">${chatHTML()||'<div class="msg a">Ask me about your vault.</div>'}</div><div class="row" style="margin-top:8px"><input class="in" id="aq2" style="flex:1" placeholder="show unedited clips tagged Hook" onkeydown="if(event.key==='Enter')a2()"><button class="btn on" onclick="a2()">Ask</button></div></div>`)}
+function a2(){const v=$("#aq2").value;if(!v)return;S.chat.push({u:1,t:v},{t:answer(v)});$("#chat2").innerHTML=chatHTML();$("#aq2").value=""}
+function openSet(){const s=S.set;openM(`<div class="mh" style="background:var(--bl);color:#fff"><span>⚙ Vault Settings</span><button class="btn d" onclick="closeM()">✕</button></div><div class="tc">
+<div class="lbl">Layout columns</div><div class="row">${[1,2,3].map(n=>`<button class="btn${s.layout===n?" on":""}" onclick="S.set.layout=${n};openSet()">${n}</button>`).join("")}</div>
+<div class="lbl">Card fields</div><div class="row">${[["showTags","Tags"],["showNotes","Notes"],["showSize","Size"],["showStage","Stage ribbon"]].map(([k,l])=>`<label class="chk"><input type="checkbox" ${s[k]?"checked":""} onchange="S.set['${k}']=+this.checked">${l}</label>`).join("")}</div>
+<div class="lbl">Default upload stage</div><div class="row">${ST.map(x=>`<button class="btn${s.upStage===x[0]?" on":""}" onclick="S.set.upStage='${x[0]}';openSet()">${x[1]}</button>`).join("")}</div>
+<div class="lbl">Default upload tags</div><div class="row">${S.pre.map(t=>tag(t)).join("")||'<span class="mt">Set in the uploader — persists across reloads</span>'}</div>
+<div class="lbl">Sub-toolbox visibility</div><div class="row">${TBX.map(t=>`<label class="chk"><input type="checkbox" ${s.hidden[t[0]]?"":"checked"} onchange="S.set.hidden['${t[0]}']=!this.checked">${t[1]}</label>`).join("")}</div>
+<div class="lbl">Custom sub-toolboxes</div>${S.custom.map(c=>`<div class="row mt">${esc(c.name)} <button class="btn" onclick="S.custom.splice(S.custom.findIndex(x=>x.id==='${c.id}'),1);openSet()">✕</button></div>`).join("")}
+<div class="row"><input class="in" id="cn" placeholder="name"><select id="cw"><option value="half">Half width</option><option value="full">Full width</option></select><select id="ct"><option value="">All assets</option>${S.tags.map(t=>`<option>${esc(t)}</option>`).join("")}</select><button class="btn p" onclick="mkCustom()">+ Create</button></div>
+<div class="mt" style="margin-top:10px">Settings store no secrets. Data persists in this browser (localStorage) as draft metadata.</div>
+<button class="btn d" style="margin-top:8px" onclick="S.set=def().set;openSet()">Reset settings</button></div>`)}
+function mkCustom(){const n=$("#cn").value.trim();if(!n)return toast("Name required");S.custom.push({id:id(),name:n.toUpperCase(),w:$("#cw").value,tag:$("#ct").value,pal:S.custom.length+2,note:"Custom library sub-toolbox"});openSet()}
+function delCustom(i){S.custom=S.custom.filter(c=>c.id!==i);R()}
+// ---------- export ----------
+function manifest(){return JSON.stringify({exported:new Date().toISOString(),tags:S.tags,folders:S.folders,assets:S.media.map(({url,sug,...m})=>m)},null,2)}
+function exportM(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([manifest()],{type:"application/json"}));a.download="viewtube-vault-manifest.json";a.click();toast("Manifest exported")}
+function copyM(){navigator.clipboard.writeText(manifest()).then(()=>toast("Copied"),()=>toast("Copy blocked by browser"))}
+function importM(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);d.assets.forEach(a=>{if(!S.media.some(m=>m.id===a.id))S.media.push(a)});(d.tags||[]).forEach(addTag);(d.folders||[]).forEach(x=>{if(!S.folders.some(y=>y.id===x.id))S.folders.push(x)});R();toast("Imported")}catch(e){toast("Invalid manifest")}})}
+addEventListener("resize",()=>{clearTimeout(window._r);window._r=setTimeout(R,150)});
+R();
+</script></body></html>

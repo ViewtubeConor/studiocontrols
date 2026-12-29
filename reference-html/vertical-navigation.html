@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vertical and extended navigation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap">
+<style>
+:root{--pg:#fff;--tx:#000;--bd:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--pg:#000;--tx:#fff}
+:root[data-bd="white"]{--bd:#fff}
+:root[data-bd="clear"]{--bd:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;padding:0 max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));background:var(--pg);color:var(--tx);font:500 15px/1.4 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--pg)}
+main{max-width:1100px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;background:var(--pg)}
+@media(max-height:520px){header{position:static}}
+h1{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0}
+h2{font-size:18px;font-weight:900;letter-spacing:-.01em;margin:30px 0 2px}
+p{margin:0 0 8px;opacity:.8}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sg{display:flex;gap:4px;align-items:center;font-weight:900;font-size:12px;text-transform:uppercase}
+.tg{all:unset;box-sizing:border-box;flex:none;height:36px;padding:0 12px;border:3px solid var(--tx);border-radius:6px;font:1000 14px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;cursor:pointer;color:var(--tx);background:var(--pg)}
+.tg.on{background:var(--tx);color:var(--pg)}
+.tg:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.cmp{--h:44px;--b:3px;--r:6px;--fs:38px;--ic:38px;--vh:400px;--pd:calc(var(--h)*.3);--is:calc(var(--h) - 2*var(--b))}
+:root[data-size="c"] .cmp{--h:28px;--b:2px;--r:4px;--fs:24px;--ic:24px;--vh:270px}
+:root[data-size="m"] .cmp{--h:14px;--b:1px;--r:2px;--fs:12px;--ic:12px;--vh:150px}
+.cmp svg{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rail{position:relative;border:var(--b) solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--bd)}
+.t{all:unset;box-sizing:border-box;display:flex;cursor:pointer;font:1000 var(--fs)/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.t i{box-sizing:border-box;display:grid;place-items:center;width:var(--is);height:var(--is);flex:none;background:var(--s);color:#000;font-style:normal}
+.t b{flex:none;display:flex;background:var(--bd);overflow:hidden}
+.t em{flex:none;display:flex;align-items:center;justify-content:center;font:inherit;font-style:normal;white-space:nowrap;overflow:hidden;background:var(--p);color:#000;-webkit-text-stroke:calc(var(--b)*.3) currentColor}
+.t em.nt{color:transparent!important;-webkit-text-stroke-color:transparent!important}
+.t:focus-visible{outline:calc(var(--b)*.65) solid var(--pg);outline-offset:calc(var(--b)*-.65)}
+.vp{width:100%;height:100%;overflow:hidden}
+/* horizontal and vertical accordion */
+.h .rail{width:100%;height:var(--h)}
+.v .rail{width:var(--h);height:var(--vh)}
+.h .trk{display:flex;width:max-content;height:var(--is)}
+.v .trk{display:flex;flex-direction:column;width:var(--is);height:max-content}
+.h .t{height:var(--is)}.v .t{flex-direction:column;width:var(--is)}
+.h .t b{height:100%;width:0}.v .t b{width:100%;height:0}
+.h .t em{width:max(0px,calc(100% - 2*var(--b)));margin:0 var(--b)}
+.h .t:last-child em{margin-right:0;width:max(0px,calc(100% - var(--b)))}
+.v .t em{width:100%;height:max(0px,calc(100% - 2*var(--b)));margin:var(--b) 0;writing-mode:vertical-rl;transform:rotate(180deg)}
+.v .t:last-child em{margin-bottom:0;height:max(0px,calc(100% - var(--b)))}
+/* styles */
+.k2 .t i{background:#000;color:var(--s)}.k2 .t.on i{background:var(--s);color:#000}
+.k2 .t em{background:#000;color:var(--p);box-shadow:inset 0 0 0 var(--b) var(--p);-webkit-text-stroke-color:var(--p)}
+.k2 .pn{background:#000;color:var(--p);box-shadow:inset 0 0 0 var(--b) var(--p)}
+.k4 .t i{background:var(--p)}.k4 .t em,.k4 .pn{background:var(--s)}
+.fc.h .rail{height:calc(var(--h) + 2*var(--pd))}.fc.h .vp{padding-block:var(--pd)}
+.fc.v .rail{width:calc(var(--h) + 2*var(--pd))}.fc.v .vp{padding-inline:var(--pd)}
+.fc .t.on{position:relative;z-index:1;border-radius:var(--r);overflow:hidden;outline:calc(var(--b)*.7) solid var(--s);outline-offset:calc(var(--b)*.7);box-shadow:0 0 calc(var(--h)*.32) calc(var(--b)*.4) var(--s)}
+/* extended left navigation */
+.xn{display:flex;gap:calc(var(--b)*2);align-items:flex-start}
+.xc{display:flex;flex-direction:column;gap:6px;align-items:flex-start;flex:none}
+.xv .col{display:flex;flex-direction:column;gap:var(--b);background:var(--bd)}
+.xv.xg .col{gap:calc(var(--h)*10/44)}
+.xv .t{height:var(--is)}.xv .t b{width:0;height:100%}
+.xv .t em{width:max(0px,calc(100% - var(--b)));margin-left:var(--b);padding:0 calc(var(--h)*.3)}
+.xv.fly .rail{overflow:visible}.xv.fly .t{position:relative}.xv.fly .t.fo{z-index:3}
+.mock{flex:1;min-width:0;min-height:calc(var(--h)*3.4);border:var(--b) solid var(--bd);border-radius:var(--r);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 14px;background:color-mix(in srgb,var(--p,#999) 30%,transparent)}
+.mock b{font:1000 calc(var(--fs)*.75)/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+/* sliding sections inside their border */
+.sf .rail{display:flex;gap:var(--b);width:100%}
+.sf.h .rail{flex-direction:column}.sf.v .rail{flex-direction:row;height:var(--vh)}
+.ib{display:flex;gap:var(--b);flex:none}.sf.v .ib,.sg2 .vz{flex-direction:column}
+.t.sq{width:var(--is);height:var(--is)}
+.sv{position:relative;overflow:hidden;flex:1;min-width:0;min-height:0}
+.sf.h .sv{height:calc(var(--h)*3.2)}
+.pn{position:absolute;display:flex;align-items:center;background:var(--p);color:#000;font:1000 var(--fs)/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;-webkit-text-stroke:calc(var(--b)*.3) currentColor;overflow:hidden}
+.pn span{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pn small{font-size:.45em;opacity:.8}
+.sf.h .pn{top:0;height:100%}.sf.h .pn span{width:var(--L);height:100%}
+.sf.v .pn{left:0;width:100%;align-items:flex-start}.sf.v .pn span{height:var(--L);width:100%}
+.sg2 .rail{display:grid;grid-template-columns:var(--is) 1fr;grid-template-rows:var(--is) auto;gap:var(--b)}
+.sg2 .hz{grid-column:2}.sg2 .vz{grid-row:2;grid-column:1}
+.sg2 .sv{grid-column:2;grid-row:2;height:calc(var(--h)*4.6)}
+.crn{background:var(--bd);border-radius:var(--r)}
+/* horizontal plus vertical combinations */
+.cb{display:grid;gap:calc(var(--b)*2);align-items:start}
+.cb.lt{grid-template-columns:auto 1fr;grid-template-areas:"c t" "l m"}
+.cb.lb{grid-template-columns:auto 1fr;grid-template-areas:"l m" "c b"}
+.cb .crn{grid-area:c;width:var(--h);height:var(--h)}
+.cb .tc{grid-area:t;min-width:0}.cb .lc{grid-area:l}.cb .bc{grid-area:b;min-width:0}
+.cb .mock{grid-area:m;min-height:var(--vh)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Vertical and extended navigation</h1><div class="ctl">
+<button class="tg" id="tg">Black background</button>
+<div class="sg" id="sg"><span>Borders</span><button class="tg on" data-v="">Black</button><button class="tg" data-v="white">White</button><button class="tg" data-v="clear">None</button></div>
+<div class="sg" id="sz"><span>Size</span><button class="tg on" data-v="">Std</button><button class="tg" data-v="c">Cmp</button><button class="tg" data-v="m">Micro</button></div>
+<div class="sg" id="sn"><span>Sections</span><button class="tg on" data-v="3">3</button><button class="tg" data-v="4">4</button><button class="tg" data-v="5">5</button></div>
+</div></header>
+<p>The accordion rotated to vertical, grown into an extended left navigation, combined with horizontal rails, and as sections that slide inside their border. Tap icons. Jumping several sections sends the icons across as a staggered train.</p>
+<div id="lib"></div>
+</main>
+<script>
+const D=[["Dashboard","#FF5B85","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"],["Studio","#FF735C","M4 5h16v14H4zM10 9l5 3-5 3z"],["Projects","#FFA451","M3 6h7l2 2h9v11H3z"],["AI Brain","#FFD541","M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"],["Analytics","#BCE742","M5 20v-8M12 20V4M19 20V9"],["Editor","#3DE364","M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"],["Vault","#33D7FF","M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"],["Resources","#4D8BFF","M12 6v14M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z"],["Settings","#9D5CFF","M4 7h16M4 17h16M9 4v6M15 14v6"],["User Guide","#FF6EC7","M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18v.5"]];
+const sv=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,sty=i=>`--p:${D[i][1]};--s:${D[(i+1)%10][1]}`,
+ixs=(st,n)=>[...Array(n)].map((_,j)=>(st+j)%10),NSn=()=>window.NS||3,
+btn=(g,j)=>`<button class="t" data-j="${j}" style="${sty(g)}"><i>${sv(D[g][2])}</i><b><em>${D[g][0]}</em></b></button>`,
+E=t=>1-Math.pow(1-Math.pow(t,1.8),4),
+einv=y=>{let a=0,b=1;for(let k=0;k<20;k++){const m=(a+b)/2;E(m)<y?a=m:b=m}return(a+b)/2};
+// compounding departure: leader first, followers leave after ~2, 1, 1/2, 1/4 ... icon-widths of travel
+function trn(from,to,S,cb,o={}){
+const D0=o.D||1000,dl=[],mv=from.map((_,i)=>i).filter(i=>Math.abs(to[i]-from[i])>.5);
+(o.asc?[mv]:[mv.filter(i=>to[i]<from[i]),mv.filter(i=>to[i]>from[i]).reverse()]).forEach(g=>{if(!g.length)return;const K0=Math.abs(to[g[0]]-from[g[0]]);let t=0;g.forEach((i,k)=>{if(k)t+=einv(Math.min(.95,2*S*Math.pow(.5,k-1)/K0))*D0;dl[i]=t})});
+const end=Math.max(0,...dl.filter(x=>x!=null))+D0,t0=performance.now(),cur=from.slice();let raf=0;
+const f=now=>{const t=now-t0;from.forEach((a,i)=>{cur[i]=dl[i]==null?to[i]:a+(to[i]-a)*E(Math.max(0,Math.min(1,(t-dl[i])/D0)))});cb(cur,t>=end);if(t<end)raf=requestAnimationFrame(f)};
+raf=requestAnimationFrame(f);return()=>cancelAnimationFrame(raf)}
+const tw=(a,b,D0,cb)=>{const t0=performance.now();let raf=0;const f=n=>{const t=Math.min(1,(n-t0)/D0),e=E(t);cb(a.map((x,i)=>x+(b[i]-x)*e));if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);return()=>cancelAnimationFrame(raf)};
+// accordion on either axis
+function acc(host,o){
+if(host._cl)host._cl();
+const V=o.ax=='v',n=o.n,ix=ixs(o.st,n),dim=V?'height':'width';
+host.innerHTML=`<div class="nv ${o.cls||''} ${V?'v':'h'}"><div class="rail"><div class="vp"><div class="trk">${ix.map(btn).join('')}</div></div></div></div>`;
+const rl=host.querySelector('.rail'),vp=host.querySelector('.vp'),ts=[...host.querySelectorAll('.t')];
+let op=Math.min(o.idx||0,n-1),cur=[],vis=new Set([op]),S=0,bd=1,inner=0,K=0,tot=0,stop=null;
+const pos=k=>ts.map((t,i)=>i*(S+bd)+(k<i?K:0)),stp=()=>{const l=ts.length;return 0};
+const meas=()=>{S=ts[0].querySelector('i').offsetWidth;bd=parseFloat(getComputedStyle(rl).getPropertyValue('--b'))||1;inner=V?rl.clientHeight:rl.clientWidth;K=Math.max(4*S,inner-n*S-(n-1)*bd);tot=n*S+(n-1)*bd+K};
+const draw=()=>{ts.forEach((t,i)=>{const r=Math.max(bd,(i<n-1?cur[i+1]:tot)-cur[i]-S),b=t.querySelector('b');b.style[dim]=r+'px';b.firstChild.classList.toggle('nt',!vis.has(i));t.classList.toggle('on',i==op)});
+if(tot>inner)vp[V?'scrollTop':'scrollLeft']=Math.max(0,Math.min(tot-inner,cur[op]+(S+bd+K)/2-inner/2))};
+const go=(j,quiet)=>{if(j==op&&!stop)return;stop&&stop();vis.add(op);vis.add(j);op=j;stop=trn(cur.slice(),pos(j),S,(c,d)=>{cur=c.slice();draw();if(d){stop=null;vis=new Set([op]);draw()}});if(!quiet&&o.onGo)o.onGo(j)};
+const onc=e=>{const t=e.target.closest('.t');if(t)go(+t.dataset.j)};
+host.addEventListener('click',onc);
+const reset=()=>{if(stop)return;meas();cur=pos(op);vis=new Set([op]);draw()};
+const ro=new ResizeObserver(reset);ro.observe(rl);
+host._cl=()=>{stop&&stop();host.removeEventListener('click',onc);ro.disconnect()};
+reset();if(o.onGo)o.onGo(op,1)}
+// extended left navigation: every icon's button extends out, or one flies out
+function ext(host,o){
+if(host._cl)host._cl();
+const ix=ixs(o.st||0,o.n),fly=o.mode=='fly';
+host.innerHTML=`<div class="xn"><div class="xc"><div class="nv ${o.cls||''} xv${fly?' fly':''}${o.gap?' xg':''}"><div class="rail"><div class="col">${ix.map(btn).join('')}</div></div></div>${fly?'':'<button class="tg xt">Expand</button>'}</div>${o.nomock?'':'<div class="mock"><b></b><span>Section</span></div>'}</div>`;
+const rl=host.querySelector('.rail'),ts=[...host.querySelectorAll('.t')],tgl=host.querySelector('.xt'),mk=host.querySelector('.mock');
+let act=0,exp=false,fl=-1,cur=ts.map(()=>0),S=0,bd=1,W=0,stop=null;
+const tgt=()=>ts.map((_,i)=>fly?(i==fl?W:0):(exp?W:0));
+const draw=()=>{ts.forEach((t,i)=>{t.querySelector('b').style.width=cur[i]+'px';t.classList.toggle('on',i==act);t.classList.toggle('fo',fly&&cur[i]>1)});
+rl.style.width=(2*bd+S+(fly?0:Math.max(0,...cur)))+'px';
+if(mk){mk.querySelector('b').textContent=D[ix[act]][0];mk.style.setProperty('--p',D[ix[act]][1])}};
+const run=()=>{stop&&stop();stop=trn(cur.slice(),tgt(),S,(c,d)=>{cur=c.slice();draw();if(d)stop=null},{asc:!fly})};
+const meas=()=>{S=ts[0].querySelector('i').offsetWidth;bd=parseFloat(getComputedStyle(rl).getPropertyValue('--b'))||1;W=bd+Math.max(...ts.map(t=>{const e=t.querySelector('em');e.style.width='auto';e.style.margin='0';const w=e.offsetWidth;e.style.width='';e.style.margin='';return w}))};
+const onc=e=>{const t=e.target.closest('.t');if(t){const j=ts.indexOf(t);act=j;if(fly)fl=fl==j?-1:j;draw();if(fly)run();if(o.onSel)o.onSel(j)}else if(e.target.closest('.xt')){exp=!exp;tgl.textContent=exp?'Collapse':'Expand';run()}};
+host.addEventListener('click',onc);
+const reset=()=>{if(stop)return;meas();cur=tgt();draw()};
+const ro=new ResizeObserver(reset);ro.observe(rl);
+host._cl=()=>{stop&&stop();host.removeEventListener('click',onc);ro.disconnect()};
+reset();if(o.onSel)o.onSel(0,1)}
+// icon bar plus panels that slide inside the border; panel colour fills the space between travelling panels
+function sld(host,o){
+if(host._cl)host._cl();
+const V=o.ax=='v',n=o.n,ix=ixs(o.st,n);
+host.innerHTML=`<div class="nv ${o.cls||''} sf ${V?'v':'h'}"><div class="rail"><div class="ib">${ix.map((g,j)=>`<button class="t sq" data-j="${j}" style="${sty(g)}"><i>${sv(D[g][2])}</i></button>`).join('')}</div><div class="sv">${ix.map(g=>`<div class="pn" style="${sty(g)}"><span>${D[g][0]}</span></div>`).join('')}</div></div></div>`;
+const sv_=host.querySelector('.sv'),ts=[...host.querySelectorAll('.t')],ps=[...host.querySelectorAll('.pn')];
+let op=Math.min(o.idx||0,n-1),L=0,S=0,cur=[],stop=null;
+const tgt=j=>ps.map((_,i)=>(i-j)*L);
+const draw=()=>{ps.forEach((p,i)=>{const w=Math.max(L,i<n-1?cur[i+1]-cur[i]:L);if(V){p.style.top=cur[i]+'px';p.style.height=w+'px'}else{p.style.left=cur[i]+'px';p.style.width=w+'px'}});ts.forEach((t,i)=>t.classList.toggle('on',i==op))};
+const go=j=>{if(j==op&&!stop)return;stop&&stop();op=j;stop=trn(cur.slice(),tgt(j),S,(c,d)=>{cur=c.slice();draw();if(d)stop=null})};
+const onc=e=>{const t=e.target.closest('.t');if(t)go(+t.dataset.j)};
+host.addEventListener('click',onc);
+const reset=()=>{if(stop)return;S=ts[0].querySelector('i').offsetWidth;L=V?sv_.clientHeight:sv_.clientWidth;sv_.style.setProperty('--L',L+'px');cur=tgt(op);draw()};
+const ro=new ResizeObserver(reset);ro.observe(sv_);
+host._cl=()=>{stop&&stop();host.removeEventListener('click',onc);ro.disconnect()};reset()}
+// two icon bars select a column and a row; the grid of sections slides inside the border
+function sgrid(host,o){
+if(host._cl)host._cl();
+const n=o.n,cs=ixs(o.st,n),rs=ixs(o.st+3,n),ic=(g,a,j)=>`<button class="t sq" data-${a}="${j}" style="${sty(g)}"><i>${sv(D[g][2])}</i></button>`;
+host.innerHTML=`<div class="nv ${o.cls||''} sg2"><div class="rail"><div class="crn"></div><div class="ib hz">${cs.map((g,j)=>ic(g,'c',j)).join('')}</div><div class="ib vz">${rs.map((g,j)=>ic(g,'r',j)).join('')}</div><div class="sv">${cs.map((cg,c)=>rs.map((rg,r)=>`<div class="pn" data-c="${c}" data-r="${r}" style="${sty(cg)}"><span>${D[cg][0]}<small>${D[rg][0]}</small></span></div>`).join('')).join('')}</div></div></div>`;
+const sv_=host.querySelector('.sv'),ps=[...host.querySelectorAll('.pn')],tc=[...host.querySelectorAll('.t[data-c]')],tr=[...host.querySelectorAll('.t[data-r]')];
+let c0=0,r0=0,W_=0,H_=0,xy=[0,0],stop=null;
+const draw=()=>{ps.forEach(p=>{p.style.left=(+p.dataset.c*W_-xy[0])+'px';p.style.top=(+p.dataset.r*H_-xy[1])+'px';p.style.width=W_+'px';p.style.height=H_+'px'});tc.forEach((t,i)=>t.classList.toggle('on',i==c0));tr.forEach((t,i)=>t.classList.toggle('on',i==r0))};
+const go=()=>{stop&&stop();stop=tw(xy.slice(),[c0*W_,r0*H_],900,v=>{xy=v;draw()})};
+const onc=e=>{const t=e.target.closest('.t');if(!t)return;if(t.dataset.c!=null)c0=+t.dataset.c;else r0=+t.dataset.r;draw();go()};
+host.addEventListener('click',onc);
+const reset=()=>{if(stop)return;W_=sv_.clientWidth;H_=sv_.clientHeight;xy=[c0*W_,r0*H_];draw()};
+const ro=new ResizeObserver(reset);ro.observe(sv_);
+host._cl=()=>{stop&&stop();host.removeEventListener('click',onc);ro.disconnect()};reset()}
+// a vertical rail and a horizontal rail around one content area
+function combo(host,o){
+if(host._cl)host._cl();
+const n=NSn(),top=ixs(o.st||0,n),left=ixs((o.st||0)+3,o.left=='ext'?Math.min(10,n*2):n);
+host.innerHTML=`<div class="cb ${o.lay}"><div class="crn"></div><div class="${o.lay=='lt'?'tc':'bc'}"></div><div class="lc"></div><div class="mock"><b></b><span></span></div></div>`;
+const hz=host.querySelector(o.lay=='lt'?'.tc':'.bc'),lc=host.querySelector('.lc'),mk=host.querySelector('.mock');
+let a=0,b=0;
+const upd=()=>{mk.querySelector('b').textContent=D[top[a]][0];mk.querySelector('span').textContent=D[left[b]][0];mk.style.setProperty('--p',D[top[a]][1])};
+acc(hz,{ax:'h',n,st:o.st||0,cls:o.cls,idx:0,onGo:(j)=>{a=j;upd()}});
+if(o.left=='ext')ext(lc,{mode:'all',n:left.length,st:(o.st||0)+3,cls:o.cls,nomock:1,onSel:j=>{b=j;upd()}});
+else acc(lc,{ax:'v',n,st:(o.st||0)+3,cls:o.cls,idx:0,onGo:(j)=>{b=j;upd()}});
+upd();
+host._cl=()=>[hz,lc].forEach(h=>h._cl&&h._cl())}
+const N=NSn;
+const V=[
+["Vertical accordion","Icons stacked; the open panel runs downward with its label reading upward.",h=>acc(h,{ax:'v',n:N(),st:0,idx:1})],
+["Vertical accordion: black and color","Black sections with colored icons and text; the open panel gets an inset line.",h=>acc(h,{ax:'v',cls:'k2',n:N(),st:4,idx:0})],
+["Vertical accordion: outline and glow","The open section gets a secondary outline and glow.",h=>acc(h,{ax:'v',cls:'fc',n:N(),st:6,idx:2})],
+["Extended left navigation","Press Expand: each icon's button extends out to the right, top to bottom, in a staggered cascade. The content area reflows as the rail grows.",h=>ext(h,{mode:'all',n:Math.min(10,N()*2),st:0})],
+["Extended left navigation: black and color","The same extension in black with colored icons and text.",h=>ext(h,{mode:'all',cls:'k2',n:Math.min(10,N()*2),st:3})],
+["Extended left navigation: flyout","The rail stays icons only. Tap an icon and just its button extends out over the content; tap another and it takes over.",h=>ext(h,{mode:'fly',cls:'k4',n:Math.min(10,N()*2),st:5})],
+["Extended left navigation: gapped","Separate buttons with gaps between them, extending out from their icons.",h=>ext(h,{mode:'all',gap:1,n:Math.min(10,N()*2),st:2})],
+["Vertical rail plus horizontal rail","A vertical rail on the left and a horizontal rail on top, each with its own open section.",h=>combo(h,{lay:'lt',left:'acc',st:0})],
+["Extended left navigation plus horizontal rail","The extended navigation on the left pushes the content and the horizontal rail aside as it opens.",h=>combo(h,{lay:'lt',left:'ext',st:2})],
+["Vertical rail with horizontal rail below","Black and color: the vertical rail beside the content, the horizontal rail underneath.",h=>combo(h,{lay:'lb',left:'acc',cls:'k2',st:5})],
+["Sections sliding inside their border: horizontal","Icons on top; the sections slide sideways inside the border, passing panels travel as a train and the space between them takes the panel color.",h=>sld(h,{ax:'h',n:N(),st:0})],
+["Sections sliding inside their border: vertical","Icons down the left; the sections slide up and down inside the border.",h=>sld(h,{ax:'v',n:N(),st:3,cls:'k4'})],
+["Sections sliding inside their border: grid","A column rail and a row rail: sections slide in both directions inside the border.",h=>sgrid(h,{n:N(),st:5})]];
+document.getElementById('lib').innerHTML=V.map(([t,d],k)=>`<section><h2>${String(k+1).padStart(2,'0')} ${t}</h2><p>${d}</p><div class="cmp"></div></section>`).join('');
+const H=[...document.querySelectorAll('.cmp')],buildAll=()=>H.forEach((h,i)=>V[i][2](h));
+buildAll();
+const bt=(sel,fn)=>document.querySelector(sel).addEventListener('click',e=>{const x=e.target.closest('[data-v]');if(!x)return;fn(x.dataset.v);document.querySelectorAll(sel+' .tg').forEach(y=>y.classList.toggle('on',y===x))});
+bt('#sg',v=>{document.documentElement.dataset.bd=v});
+bt('#sz',v=>{document.documentElement.dataset.size=v;buildAll()});
+bt('#sn',v=>{window.NS=+v;buildAll()});
+const tg=document.getElementById('tg');
+tg.onclick=()=>{const d=document.documentElement,dk=d.dataset.theme=='dark';d.dataset.theme=dk?'':'dark';tg.textContent=dk?'Black background':'White background'};
+</script>
+</body>
+</html>

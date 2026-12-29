@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTube Studio: page compositions</title>
+<style>
+:root{--c0:#FA618A;--c1:#FF7F6B;--c2:#FFA85C;--c3:#FFDA47;--c4:#C0F240;--c5:#3FEE56;--c6:#4EE4BE;--c7:#36E0F6;--c8:#528FFA;--c9:#A467F4;--c10:#F55EFC;--c11:#FF7AC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:1000 14px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:24px}
+button{font:inherit;text-transform:uppercase;letter-spacing:-.02em;color:#000;background:#fff;border:0;cursor:pointer;min-width:0;overflow:hidden;white-space:nowrap}
+button:focus-visible{outline:3px solid var(--b,#000);outline-offset:-5px}
+nav button{height:36px;padding:0 8px;border:3px solid;border-radius:6px}
+nav button[aria-current]{background:#000;color:#fff}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,328px),1fr));gap:24px;align-items:start}
+.m{border:3px solid;border-radius:6px;overflow:hidden;min-width:0}
+.m>*+*{border-top:3px solid}
+.x{display:flex;min-height:36px}
+.x>*{display:flex;align-items:center;padding:0 8px;min-width:0;overflow:hidden;white-space:nowrap}
+.x>*+*,.g>*{border-left:2px solid}
+.x>.l{width:52px;flex:none;justify-content:center;background:var(--b);padding:0}
+.x>.t{flex:1}
+.h{min-height:44px;font-size:22px;background:var(--a)}
+.a{background:var(--a)}.bb{background:var(--b)}.k{background:#000;color:#fff}
+.q{background:color-mix(in srgb,#fff 50%,var(--a) 50%)}
+.g{display:grid;gap:0}
+.g>*{min-height:36px;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap;padding:0 2px}
+.g>:first-child{border-left:0}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}
+.pics>*{height:68px;border:3px solid;border-radius:4px;background:var(--h);display:flex;flex-direction:column;justify-content:flex-end}
+.pics b{background:#fff;border-top:2px solid;padding:3px;overflow:hidden;white-space:nowrap}
+.big{font-size:38px;min-height:60px}
+p{padding:8px;line-height:1.2}
+</style>
+</head>
+<body>
+<nav aria-label="Pages"></nav>
+<main></main>
+<script>
+/* primitives: s is each composition's state */
+const H=(t,l='◆')=>`<div class="x h"><span class="l">${l}</span><span class="t">${t}</span></div>`;
+const A=(act,label,cls='')=>`<button class="${cls}" data-a="${act}">${label}</button>`;
+const R=(l,t,r='',c='',act='')=>`<div class="x">${act?A(act,l,'l'):`<span class="l">${l}</span>`}<span class="t ${c}">${t}</span>${r===''?'':`<span>${r}</span>`}</div>`;
+const G=(cells,n=cells.length)=>`<div class="g" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${cells.join('')}</div>`;
+const S=(t,c='')=>`<span class="${c}">${t}</span>`;
+const T=(o,v)=>G(o.map((x,i)=>A('v:'+i,x,v==i?'bb':'')));
+const M=(n,of=10)=>G(Array.from({length:of},(_,i)=>S('',i<n?'k':'q')));
+const C=(label,lbl='Value')=>`<div class="x big">${A('d:-1','−','l')}<span class="t a" style="justify-content:center">${label}</span>${A('d:1','+','l')}</div>`;
+const B=(label,act,c='a')=>G([A(act,label,c)]);
+const K=(items,s)=>items.map((x,i)=>R(s.on[i]?'✓':'+',x,'',s.on[i]?'q':'','t:'+i)).join('');
+const P=items=>`<div class="pics">${items.map(([t,h],i)=>`<div style="--h:var(--c${h})"><b>${t}</b></div>`).join('')}</div>`;
+const done=s=>s.on.filter(Boolean).length;
+
+/* page: [name, pair, [title, initial state, view] x3] */
+const PAGES=[
+['Dashboard',[7,1],[
+['Profile menu',{},s=>`<div class="x h">${A('d:1','VT','l')}<span class="t">Creator name</span>${A('d:1',s.v%2?'▲':'▼','l')}</div>`+(s.v%2?['Account settings','Channels','Billing','Appearance','Sign out'].map((x,i)=>R('›',x,'',s.n==i?'bb':'','n:'+i)).join(''):'')],
+['AI credits',{},s=>H('AI credits','✦')+`<div class="x big"><span class="t a">${640-s.p}</span><span>of 1,000</span></div>`+M(Math.round((640-s.p)/100))+R('TXT','Scripts',210)+R('IMG','Thumbnails',120)+R('AUD','Voice',30+s.p)+B('Simulate generation','spend')],
+['Generation queue',{},s=>H('Generation tracker','▶')+['Thumbnail set','Hook rewrite','Voiceover'].map((x,i)=>{const p=Math.max(0,Math.min(100,s.p*3-i*80));return R(p==100?'✓':i+1,x,p+'%',p?'a':'')+M(p/10)}).join('')+B('Run queue','run')]]],
+['Projects',[9,3],[
+['Publishing package',{},s=>H('Publish package','▲')+P([['Thumb A',3],['Thumb B',9],['Thumb C',6]])+T(['YouTube','Shorts','Clips'],s.v)+K(['Title','Description','Tags','End screen'],s)+R(done(s)+'/4',done(s)==4?'Package ready':'Still missing items','',done(s)==4?'bb':'')],
+['Storyboard',{},s=>H('Storyboard','▦')+P(['Hook','Setup','Problem','Demo','Proof','Outro'].map((x,i)=>[(s.v==i?'● ':'')+x,(i*2+1)%12]))+G([0,1,2,3,4,5].map(i=>A('v:'+i,i+1,s.v==i?'bb':'')))+R(s.v+1,['Cold open on result','Who this is for','What goes wrong','Screen capture','Before and after','Ask to subscribe'][s.v],[5,12,20,90,25,8][s.v]+'s')],
+['Stage board',{},s=>H('Project stages','≡')+T(['Idea','Script','Edit','Live'],s.v)+[['Studio tour','Q and A'],['Gear review'],['Shorts test','Vlog 12'],['Trailer']][s.v].map((x,i)=>R(i+1,x)).join('')]]],
+['Studio',[0,6],[
+['Chapter bars',{},s=>H('Script architect','§')+['Hook','Context','Build','Payoff','Outro'].map((x,i)=>R(i+1,x,[1,3,6,4,1][i]+' min',s.v==i?'a':'','v:'+i)+M([1,3,6,4,1][i])).join('')],
+['Analysis progress',{},s=>H('Content analysis','◎')+['Transcript','Pacing','Hooks','Retention risks','Report'].map((x,i)=>R(s.p>=(i+1)*20?'✓':i+1,x,'',s.p>=(i+1)*20?'q':s.p>i*20?'bb':'')).join('')+M(s.p/10)+B(s.p==100?'Run again':'Run analysis','run')],
+['Deliverable output',{},s=>H('Output format','⇩')+T(['Brief','Script','Shot list'],s.v)+[['Summary','Audience','Angle'],['Hook line','Body beats','Call to action'],['Wide shot','Screen capture','Close up']][s.v].map((x,i)=>R(i+1,x)).join('')+G(['PDF','DOC','TXT'].map((x,i)=>A('n:'+i,x,s.n==i?'k':'')))+R('✓','Preview only: '+['PDF','DOC','TXT'][s.n])]]],
+['AI Brain',[10,4],[
+['Answer card',{v:-1},s=>H('Brain answer','✦')+`<p>Open on the finished result, then explain how you got there.</p>`+R('72%','Confidence','Sample','q')+T(['Useful','Wrong','Save'],s.v)],
+['Context sources',{},s=>H('What the brain reads','◉')+K(['Channel history','Scripts','Comments','Analytics'],s)+M(done(s),4)+R(done(s),'Sources on')],
+['Prompt composer',{},s=>H('Ask','?')+['Find my best hooks','Plan next week','Why did views drop?'].map((x,i)=>R(i+1,x,'',s.n==i?'a':'','n:'+i)).join('')+T(['Short','Deep'],s.v)+B('Ask (demo)','d:0','bb')]]],
+['Analytics',[8,2],[
+['Metric switch',{},s=>H('Last 28 days','▥')+T(['Views','Hours','Subs'],s.v)+`<div class="x big"><span class="t a">${['48.2K','3,190','+612'][s.v]}</span><span class="bb">${['+12%','+4%','−3%'][s.v]}</span></div>`+[4,6,5,9].map((n,i)=>R('W'+(i+1),'','')+M(n)).join('')],
+['Video leaderboard',{},s=>H('Top videos','★')+T(['CTR','Watch'],s.v)+['Studio tour','Gear review','Q and A'].map((x,i)=>R(i+1,x,s.v?['6:12','5:40','4:02'][i]:['8.1%','6.4%','5.2%'][i])).join('')],
+['Goal pacing',{v:20,lo:1},s=>H('Weekly upload goal','◎')+C(s.v+' videos')+M(Math.min(10,Math.round(120/s.v*1)/1))+R('12','Done so far')+R(Math.max(0,s.v-12),'Left to publish','','q')]]],
+['Editor',[11,5],[
+['Timeline tracks',{},s=>H('Tracks','▤')+['Video','Voice','Music','Captions'].map((x,i)=>R(s.on[i]?'Off':'On',x,'',s.on[i]?'q':'a','t:'+i)+G([0,1,2,3,4,5,6,7].map(j=>S('',!s.on[i]&&(j+i)%3?'k':'')))).join('')],
+['Transport',{v:42,hi:59},s=>H('Playhead','▶')+C('00:'+String(Math.max(0,Math.min(59,s.v))).padStart(2,'0'))+M(Math.round(s.v/6))+G([A('v:0','|◀'),A('n:'+(s.n?0:1),s.n?'❚❚':'▶','bb'),A('v:59','▶|')])+R('1x',s.n?'Playing (demo)':'Paused')],
+['Clip inspector',{v:100},s=>H('Clip speed','»')+C(s.v+'%')+R('IN','00:04:12')+R('OUT','00:11:00')+K(['Mute audio','Stabilise','Auto captions'],s)]]],
+['Vault',[6,0],[
+['Asset module',{},s=>H('Intro_sting','▶')+P([['V1',7],['V2',10],['V3',3]])+T(['V1','V2','V3'],s.v)+R('KB',['820','910','1,040'][s.v]+' KB','Video')+G([A('d:0','Use','a'),A('t:0',s.on[0]?'♥':'♡','bb')])],
+['Library list',{},s=>H('Assets','≡')+T(['All','Video','Image'],s.v)+[['Intro_sting',1],['Logo_mark',2],['B_roll_desk',1],['Thumb_bg',2]].filter(a=>!s.v||a[1]==s.v).map((a,i)=>R(a[1]==1?'VID':'IMG',a[0],'›',s.n==i?'a':'','n:'+i)).join('')],
+['Bulk tray',{},s=>H('Select assets','✓')+K(['Outro_card','Lower_third','Sub_button','Music_bed'],s)+R(done(s),'Selected')+G([A('d:0','Move'),A('d:0','Tag'),A('clear','Clear','bb')])]]],
+['Resource library',[3,9],[
+['Pack shelf',{},s=>H('Resource packs','▦')+P([['Titles',0],['Sounds',8],['LUTs',2]])+['Titles','Sounds','LUTs'].map((x,i)=>R(s.on[i]?'✓':'+',x+' pack','',s.on[i]?'q':'','t:'+i)).join('')],
+['Template finder',{},s=>H('Templates','⌕')+T(['Hook','Outro','CTA'],s.v)+[['Question first','Result first'],['Next video','Recap'],['Soft ask','Direct ask']][s.v].map((x,i)=>R(i+1,x,'Use',s.n==i?'a':'','n:'+i)).join('')],
+['Sound preview',{},s=>H('Sound effects','♪')+['Whoosh','Pop','Riser'].map((x,i)=>R(s.n==i+1?'❚❚':'▶',x,['0:01','0:01','0:06'][i],s.n==i+1?'a':'','n:'+(s.n==i+1?0:i+1))+M(s.n==i+1?6:0)).join('')+R('!','Silent demo')]]],
+['User guide',[5,11],[
+['Lesson path',{},s=>H('Getting started','?')+M(done(s),4)+K(['Create a project','Draft a script','Store an asset','Publish'],s)],
+['Step walkthrough',{v:1,lo:1,hi:4},s=>{const n=Math.max(1,Math.min(4,s.v));return H('How to storyboard','»')+C('Step '+n)+`<p>${['Open a project.','Add one frame per beat.','Write the shot under each frame.','Reorder, then export.'][n-1]}</p>`+M(n,4)}],
+['Questions',{},s=>H('Help','i')+[['What uses credits?','AI generations.'],['Where are files?','In the Vault.'],['Can I undo?','Use version history.']].map(([q,a],i)=>R(s.on[i]?'−':'+',q,'','','t:'+i)+(s.on[i]?`<p class="q">${a}</p>`:'')).join('')]]],
+['Settings',[1,7],[
+['Preferences',{},s=>H('Preferences','⚙')+K(['Email digest','Comment alerts','Reduced motion','Autosave'],s)],
+['Plan and usage',{},s=>H('Plan','$')+T(['Free','Pro','Team'],s.v)+R('AI',['100','1,000','5,000'][s.v]+' credits')+R('GB',['5','100','500'][s.v]+' storage')+R('ID',['1','1','5'][s.v]+' seats')+R('!','Example limits','','q')],
+['Connections',{},s=>H('Connected accounts','⇄')+['YouTube','Drive','GitHub'].map((x,i)=>R(x[0],x,A('t:'+i,s.on[i]?'Disconnect':'Connect',s.on[i]?'q':'bb'),s.on[i]?'a':'')).join('')+R(done(s),'Connected (demo)')]]]];
+
+const nav=document.querySelector('nav'),main=document.querySelector('main');
+let page=0;
+PAGES.forEach(p=>p[2].forEach(c=>c[1]={v:0,n:0,p:0,on:[],t:0,...c[1]}));
+function show(i){
+ page=i;
+ [...nav.children].forEach((b,j)=>j==i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ const [name,[a,b],list]=PAGES[i];
+ main.style.cssText=`--a:var(--c${a});--b:var(--c${b})`;
+ main.setAttribute('aria-label',name);
+ main.replaceChildren(...list.map(([title,s,view])=>{
+  const el=document.createElement('section');el.className='m';el.setAttribute('aria-label',title);
+  const draw=()=>{const k=[...el.querySelectorAll('button')].indexOf(document.activeElement);el.innerHTML=view(s);if(k>=0){const all=el.querySelectorAll('button');all[Math.min(k,all.length-1)].focus({preventScroll:true})}};
+  s.draw=draw;
+  el.onclick=e=>{
+   const btn=e.target.closest('[data-a]');if(!btn)return;
+   const [act,x]=btn.dataset.a.split(':'),n=+x;
+   if(act=='v'||act=='n')s[act]=n;
+   if(act=='d')s.v=Math.max(s.lo||0,Math.min(s.hi||1e4,s.v+n*(s.v>=50?5:1)));
+   if(act=='t')s.on[n]=!s.on[n];
+   if(act=='clear')s.on=[];
+   if(act=='spend')s.p=Math.min(640,s.p+40);
+   if(act=='run'&&!s.t){s.p=0;s.t=setInterval(()=>{s.p+=5;if(s.p>=100){clearInterval(s.t);s.t=0}s.draw()},200)}
+   draw();
+  };
+  draw();return el;
+ }));
+}
+PAGES.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(i);nav.append(b)});
+show(0);
+</script>
+</body>
+</html>

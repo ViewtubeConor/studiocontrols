@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en" data-size="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Vault Asset List + Filmstrip (standalone prototype)</title>
+<style>
+/* ── Tokens (subset of tokens.css) ───────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --pair-a: #36E0F6;
+  --pair-b: #FF7F6B;
+  --sc-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-primary: var(--pair-a);
+  --sc-secondary: var(--pair-b);
+  --sc-border: #000;
+  --sc-body: #fff;
+  --sc-weight: 1000;
+  --sc-tracking: 0;
+  --sc-half: color-mix(in srgb, var(--sc-primary) 50%, #fff);
+
+  --sc-standard-height: 44px;
+  --sc-standard-stroke: 3px;
+  --sc-standard-radius: 6px;
+  --sc-standard-font: 38px;
+  --sc-standard-text-stroke: 1px;
+  --sc-standard-icon-stroke: 1.9;
+
+  /* Row cells use a 63px face so the specimen’s list geometry is preserved.
+     This is a composition-local row height, not a new global tier. */
+  --vault-row-height: 63px;
+  --vault-row-stroke: 3px;
+  --vault-icon-size: 63px;
+  --vault-select: 60px;
+  --vault-preview-width: 60px; /* 1:1 default; 16:9 → 107 */
+  --vault-name: 323px;
+  --vault-tags: 123px;
+  --vault-source: 183px;
+  --vault-frame-width: 189px;
+  --vault-pic-height: 189px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff;
+  color: #000;
+  font: 1000 24px/1 var(--sc-font);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-synthesis: none;
+  -webkit-text-stroke: 1px currentColor;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+button, input {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #000;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  min-width: 0;
+}
+button { cursor: pointer; }
+button:focus-visible {
+  outline: 2px solid var(--sc-secondary);
+  outline-offset: -6px;
+}
+
+.ic {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ic.sm { width: 38px; height: 38px; }
+.ic.fill-on { fill: #000; }
+
+/* ── Ratio segmented control (standard tier) ─────────────────────────────── */
+.vault-ratio {
+  display: flex;
+  height: var(--sc-standard-height);
+  width: max-content;
+  border: var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius: var(--sc-standard-radius);
+  overflow: hidden;
+  justify-self: start;
+}
+.vault-ratio button {
+  min-width: 96px;
+  height: 100%;
+  padding: 0 8px;
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+  background: var(--sc-primary);
+}
+.vault-ratio button + button {
+  border-left: var(--sc-standard-stroke) solid var(--sc-border);
+}
+.vault-ratio [aria-pressed="true"] {
+  background: var(--sc-secondary);
+}
+
+/* ── Module shells ───────────────────────────────────────────────────────── */
+.vault-mod {
+  border: var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius: var(--sc-standard-radius);
+  overflow: hidden;
+  min-width: 0;
+  justify-self: start;
+  max-width: 100%;
+  background: #fff;
+}
+.vault-mod.film { width: 100%; }
+
+/* ── List grid ───────────────────────────────────────────────────────────── */
+.vault-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.vault-table {
+  width: max-content;
+  min-width: 100%;
+  background: #fff;
+}
+.vault-tr {
+  display: grid;
+  grid-template-columns:
+    var(--vault-select)
+    calc(var(--vault-preview-width) + var(--vault-row-stroke))
+    var(--vault-name)
+    var(--vault-icon-size)
+    var(--vault-icon-size)
+    var(--vault-tags)
+    var(--vault-source);
+  align-items: stretch;
+}
+.vault-tr > * {
+  min-width: 0;
+  overflow: hidden;
+}
+.vault-tr > * + * {
+  border-left: var(--vault-row-stroke) solid var(--sc-border);
+}
+
+/* Header: standard tier */
+.vault-tr.head {
+  height: var(--sc-standard-height);
+}
+.vault-tr.head > * {
+  display: grid;
+  place-items: center;
+  background: var(--sc-primary);
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+  white-space: nowrap;
+}
+.vault-tr.head > .rail {
+  background: var(--sc-secondary);
+}
+.vault-tr.head .x svg {
+  width: 38px;
+  height: 38px;
+}
+
+/* Data rows */
+.vault-tr[data-row] {
+  height: var(--vault-row-height);
+  border-top: var(--vault-row-stroke) solid var(--sc-border);
+}
+.vault-tr.sel > .name,
+.vault-tr.sel > .src {
+  background: var(--sc-half);
+}
+
+/* X checkbox — cell is the box */
+.x {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--sc-half);
+  transition: background-color .18s ease-out;
+}
+.x:not([aria-checked="false"]) {
+  background: var(--sc-primary);
+}
+.x svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--sc-secondary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.x path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  opacity: 0;
+  transition: stroke-dashoffset .33s cubic-bezier(.2, .8, .2, 1), opacity .24s;
+}
+.x[aria-checked="true"] path:not(.dash) {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.x[aria-checked="true"] path + path {
+  transition-delay: .33s;
+}
+.x[aria-checked="mixed"] .dash {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* Type square icon badge */
+.type {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--sc-primary);
+}
+.type .ic {
+  width: 48px;
+  height: 48px;
+}
+
+/* Star square icon button */
+.star {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.star[aria-pressed="true"] {
+  background: var(--sc-secondary);
+}
+.star[aria-pressed="true"] .ic {
+  fill: #000;
+}
+.star .ic {
+  width: 48px;
+  height: 48px;
+}
+
+/* Title — fills cell; becomes input on edit */
+.title {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  background: transparent;
+  font-size: 38px;
+  -webkit-text-stroke: 1px currentColor;
+  line-height: var(--vault-row-height);
+}
+input.title {
+  background: color-mix(in srgb, #fff 85%, var(--sc-primary) 15%);
+  box-shadow: inset 0 0 0 3px var(--sc-primary);
+  outline: 0;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+
+/* Source cell */
+.src {
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  -webkit-text-stroke: .6px currentColor;
+}
+
+/* Thumbnail */
+.thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Spectrum tags — stacked in list, radius removed (composition exception) */
+.tags {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+.vault-tr .tags {
+  grid-template-rows: repeat(3, 1fr);
+}
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  --f: color-mix(in srgb, var(--c) 35%, #fff);
+  background: var(--f);
+  color: var(--c);
+  border: 2px solid color-mix(in srgb, var(--c) 50%, var(--f));
+  border-radius: 0; /* composition exception: no radius in vault tag cells */
+  font-size: 16px;
+  font-weight: 900;
+  -webkit-text-stroke: 0;
+}
+
+/* ── Filmstrip ───────────────────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  height: var(--sc-standard-height);
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+}
+.bar button {
+  width: var(--sc-standard-height);
+  display: grid;
+  place-items: center;
+  background: var(--sc-secondary);
+}
+.bar button .ic {
+  width: 38px;
+  height: 38px;
+}
+.bar span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: var(--sc-primary);
+  border-inline: var(--sc-standard-stroke) solid var(--sc-border);
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+}
+.strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.frame {
+  width: var(--vault-frame-width);
+  flex: none;
+  border-right: var(--vault-row-stroke) solid var(--sc-border);
+}
+.frame .cap {
+  height: var(--vault-row-height);
+  border-bottom: var(--vault-row-stroke) solid var(--sc-border);
+}
+.frame.sel .cap {
+  background: var(--sc-half);
+}
+.frame .cap .title {
+  font-size: 28px;
+  line-height: var(--vault-row-height);
+}
+.frame .pic {
+  height: var(--vault-pic-height);
+  border-bottom: var(--vault-row-stroke) solid var(--sc-border);
+}
+.trio {
+  display: grid;
+  grid-template-columns: var(--vault-select) var(--vault-icon-size) var(--vault-icon-size);
+  height: var(--vault-row-height);
+  border-bottom: var(--vault-row-stroke) solid var(--sc-border);
+}
+.trio > * + * {
+  border-left: var(--vault-row-stroke) solid var(--sc-border);
+}
+.frame .tags {
+  height: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.frame .tag {
+  font-size: 12px;
+}
+
+/* 16:9 ratio */
+body.wide {
+  --vault-preview-width: 107px;
+  --vault-pic-height: 108px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
+  text-transform: none;
+  color: #444;
+  max-width: 72ch;
+  line-height: 1.4;
+}
+.meta code {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  background: #f0f0f0;
+  padding: 1px 4px;
+}
+</style>
+</head>
+<body>
+<p class="meta">
+  Standalone prototype for <code>Vault Asset List + Filmstrip</code> composition.
+  Uses Studio Controls tokens, mixed tiers (standard chrome / 63px row cells),
+  X-checkbox, square type badge, square star button, spectrum tags with radius removed,
+  editable titles, shared selection, pin reorder, and filmstrip glide.
+  Port target: <code>vault-asset-composition.js/css</code> in studiocontrols.
+</p>
+
+<div class="vault-ratio" role="group" aria-label="Thumbnail ratio">
+  <button type="button" data-r="1" aria-pressed="true">1:1</button>
+  <button type="button" data-r="0" aria-pressed="false">16:9</button>
+</div>
+
+<section class="vault-mod" aria-label="List view" data-vt-studio-composition-part="list">
+  <div class="vault-scroll">
+    <div class="vault-table" role="table"></div>
+  </div>
+</section>
+
+<section class="vault-mod film" aria-label="Filmstrip" data-vt-studio-composition-part="filmstrip">
+  <div class="bar">
+    <button type="button" data-s="-1" aria-label="Glide left"></button>
+    <span>Filmstrip</span>
+    <button type="button" data-s="1" aria-label="Glide right"></button>
+  </div>
+  <div class="strip"></div>
+</section>
+
+<script>
+(() => {
+  "use strict";
+
+  const P = {
+    lib: "M4 4h6v16H4zM14 4h6v16h-6z",
+    image: "M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1",
+    video: "M3 6h13v12H3zM16 10l5-3v10l-5-3",
+    document: "M6 3h9l4 4v14H6zM9 11h7M9 15h7",
+    audio: "M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4",
+    left: "M15 4 7 12l8 8",
+    right: "m9 4 8 8-8 8",
+    star: "m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+  };
+  const I = (n, c = "") =>
+    `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+  const S = [
+    "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56",
+    "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
+  ];
+
+  /* Alphabetical spectrum — same maths as getAlphabeticalSpectrumColor */
+  const spectrum = (label) => {
+    const l = label.toUpperCase().match(/[A-Z]/g) || ["A"];
+    const pos =
+      Math.min(
+        1,
+        (l[0].charCodeAt(0) - 65 +
+          l.slice(1).reduce((p, c, i) => p + (c.charCodeAt(0) - 64) / 27 ** (i + 1), 0)) /
+          26
+      ) * 11;
+    const a = Math.floor(pos);
+    const b = Math.min(a + 1, 11);
+    return `color-mix(in srgb,${S[b]} ${(pos - a) * 100}%,${S[a]})`;
+  };
+
+  const data = [
+    ["Tour intro", "video", ["intro", "set", "broll"]],
+    ["Face shot", "image", ["thumb", "face", "hero"]],
+    ["Ep 12 script", "document", ["script", "draft", "vlog"]],
+    ["Desk hum", "audio", ["amb", "loop", "desk"]],
+    ["Gear broll", "video", ["gear", "broll", "cam"]],
+    ["Logo mark", "image", ["brand", "logo", "mark"]],
+    ["Brief", "document", ["deal", "brief", "legal"]],
+    ["Sub sting", "audio", ["sting", "cta", "outro"]]
+  ];
+
+  const art = (t, i) =>
+    `<svg class="thumb" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">` +
+    `<rect width="160" height="90" fill="${S[(i * 5 + 7) % 12]}"/>` +
+    (t === "image" || t === "video"
+      ? `<path d="M0 90 55 38l30 28 22-18 53 42z" fill="${S[(i * 5 + 10) % 12]}"/><circle cx="102" cy="24" r="12"/>`
+      : `<path transform="translate(56 21) scale(2)" d="${P[t]}" fill="none" stroke="#000" stroke-width="2"/>`) +
+    `</svg>`;
+
+  const X = (i, label) =>
+    `<button type="button" class="x" role="checkbox" aria-checked="false" aria-label="${label}" data-c="${i}">` +
+    `<svg viewBox="0 0 50 50" aria-hidden="true">` +
+    `<path d="M10 10L40 40"/><path d="M40 10L10 40"/><path class="dash" d="M10 25H40"/>` +
+    `</svg></button>`;
+
+  const tags = (list) =>
+    `<div class="tags">${list
+      .map((t) => `<span class="tag" style="--c:${spectrum(t)}">${t}</span>`)
+      .join("")}</div>`;
+
+  const title = (i) =>
+    `<button type="button" class="title" data-t="${i}" aria-label="Rename ${data[i][0]}">${data[i][0]}</button>`;
+
+  const star = (i, n) =>
+    `<button type="button" class="star" aria-pressed="false" aria-label="Pin ${n}" data-p="${i}">${I("star")}</button>`;
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const table = $(".vault-table");
+  const strip = $(".strip");
+  const sel = new Set();
+  const pins = new Set();
+  let anchor = null;
+
+  table.innerHTML =
+    `<div class="vault-tr head" role="row">` +
+    `<div class="rail" role="columnheader" aria-label="Library">${I("lib", "sm")}</div>` +
+    `<div role="columnheader">${X("all", "Select all")}</div>` +
+    `<div role="columnheader">Name</div>` +
+    `<div role="columnheader" aria-label="Type">${I("document", "sm")}</div>` +
+    `<div role="columnheader" aria-label="Pinned">${I("star", "sm")}</div>` +
+    `<div role="columnheader">Tags</div>` +
+    `<div role="columnheader">Source</div>` +
+    `</div>` +
+    data
+      .map(
+        (a, i) =>
+          `<div class="vault-tr" role="row" data-row="${i}">` +
+          `<div role="cell">${X(i, "Select " + a[0])}</div>` +
+          `<div role="cell">${art(a[1], i)}</div>` +
+          `<div class="name" role="cell">${title(i)}</div>` +
+          `<div class="type" role="cell" aria-label="${a[1]}">${I(a[1])}</div>` +
+          `<div role="cell">${star(i, a[0])}</div>` +
+          `<div role="cell">${tags(a[2])}</div>` +
+          `<div class="src" role="cell">${["Upload", "AI", "Project", "Import"][i % 4]}</div>` +
+          `</div>`
+      )
+      .join("");
+
+  strip.innerHTML = data
+    .map(
+      (a, i) =>
+        `<article class="frame" data-row="${i}">` +
+        `<div class="cap">${title(i)}</div>` +
+        `<div class="pic">${art(a[1], i)}</div>` +
+        `<div class="trio">` +
+        `<div>${X(i, "Select " + a[0])}</div>` +
+        `<div class="type" role="img" aria-label="${a[1]}">${I(a[1])}</div>` +
+        `<div>${star(i, a[0])}</div>` +
+        `</div>` +
+        tags(a[2]) +
+        `</article>`
+    )
+    .join("");
+
+  $$("[data-s]").forEach((b) => {
+    b.innerHTML = I(b.dataset.s < 0 ? "left" : "right", "sm");
+  });
+
+  const sync = () => {
+    $$("[data-row]").forEach((r) => r.classList.toggle("sel", sel.has(+r.dataset.row)));
+    $$(".x").forEach((b) => {
+      const c = b.dataset.c;
+      b.setAttribute(
+        "aria-checked",
+        c === "all"
+          ? sel.size === data.length
+            ? "true"
+            : sel.size
+              ? "mixed"
+              : "false"
+          : String(sel.has(+c))
+      );
+    });
+  };
+
+  /* Glide */
+  let raf = 0;
+  let target = 0;
+  function glide(dir) {
+    const step = strip.firstElementChild.offsetWidth;
+    const max = strip.scrollWidth - strip.clientWidth;
+    target = Math.max(0, Math.min(max, (raf ? target : strip.scrollLeft) + dir * step));
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      strip.scrollLeft = target;
+      raf = 0;
+      return;
+    }
+    const from = strip.scrollLeft;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / 450));
+      const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+      strip.scrollLeft = from + (target - from) * e;
+      raf = k < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function edit(btn) {
+    const i = +btn.dataset.t;
+    const input = document.createElement("input");
+    input.className = "title";
+    input.value = data[i][0];
+    input.setAttribute("aria-label", "Asset title");
+    btn.replaceWith(input);
+    input.focus();
+    input.select();
+    let closed = false;
+    const close = (save, refocus) => {
+      if (closed) return;
+      closed = true;
+      if (save && input.value.trim()) data[i][0] = input.value.trim();
+      input.replaceWith(btn);
+      $$(`[data-t="${i}"]`).forEach((b) => {
+        b.textContent = data[i][0];
+        b.setAttribute("aria-label", "Rename " + data[i][0]);
+      });
+      if (refocus) btn.focus({ preventScroll: true });
+    };
+    input.onblur = () => close(true);
+    input.onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        close(true, true);
+      }
+      if (e.key === "Escape") close(false, true);
+    };
+  }
+
+  document.body.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const d = b.dataset;
+    if (d.s) glide(+d.s);
+    else if (d.t) edit(b);
+    else if (d.r) {
+      const wide = d.r === "0";
+      document.body.classList.toggle("wide", wide);
+      $$("[data-r]").forEach((r) => r.setAttribute("aria-pressed", String(r === b)));
+    } else if (d.p) {
+      const i = +d.p;
+      pins.has(i) ? pins.delete(i) : pins.add(i);
+      $$(`[data-p="${i}"]`).forEach((x) => x.setAttribute("aria-pressed", String(pins.has(i))));
+      const order = data.map((_, k) => k).sort((x, y) => pins.has(y) - pins.has(x) || x - y);
+      const left = strip.scrollLeft;
+      order.forEach((k) => {
+        strip.append(strip.querySelector(`[data-row="${k}"]`));
+        table.append(table.querySelector(`[data-row="${k}"]`));
+      });
+      strip.scrollLeft = left;
+      b.focus({ preventScroll: true });
+    } else if (d.c) {
+      if (d.c === "all") {
+        const fill = sel.size < data.length;
+        data.forEach((_, i) => (fill ? sel.add(i) : sel.delete(i)));
+      } else {
+        const i = +d.c;
+        const on = !sel.has(i);
+        const ids = $$(".strip [data-row]").map((x) => +x.dataset.row);
+        const to = ids.indexOf(i);
+        const from = e.shiftKey && anchor !== null ? ids.indexOf(anchor) : to;
+        ids.slice(Math.min(from, to), Math.max(from, to) + 1).forEach((k) =>
+          on ? sel.add(k) : sel.delete(k)
+        );
+        anchor = i;
+      }
+      sync();
+    }
+  });
+})();
+</script>
+</body>
+</html>

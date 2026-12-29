@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTube Vault: asset grid</title>
+<style>
+:root{--a:#36E0F6;--b:#FF7F6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:1000 16px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:0;font-synthesis:none;-webkit-text-stroke:.5px currentColor;padding:16px}
+button{font:inherit;text-transform:uppercase;letter-spacing:0;color:#000;background:#fff;border:0;cursor:pointer;min-width:0}
+button:focus-visible{outline:2px solid var(--b);outline-offset:-5px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;border:3px solid;border-radius:6px;overflow:hidden;background:#000;gap:3px}
+.seg>*{height:38px;padding:0 8px;background:var(--a);font-size:24px;display:flex;align-items:center}
+.seg [aria-pressed=true],.seg>span{background:var(--b)}
+.scroll{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(156px,1fr));gap:8px;align-items:start}
+.card{border:3px solid;border-radius:6px;overflow:hidden}
+.pic{display:block;width:100%;aspect-ratio:1}
+.row{display:flex;width:100%;border-top:3px solid;height:28px;align-items:stretch}
+.row>span:not(.rail){flex:1;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 4px}
+.title{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:44px;border-top:3px solid;background:var(--a);font-size:18px;line-height:1;overflow:hidden;white-space:nowrap}
+.type{height:44px}
+.rail{width:38px;flex:none;display:grid;place-items:center;background:var(--b);border-right:3px solid}
+.rail svg{width:28px;height:28px;fill:none;stroke:#000;stroke-width:2.2}
+.badge{background:color-mix(in srgb,var(--a) 50%,#fff)}
+.tag{display:flex;align-items:center;justify-content:center;width:100%;height:20px;border:2px solid color-mix(in srgb,var(--c) 50%,var(--f));--f:color-mix(in srgb,var(--c) 35%,#fff);background:var(--f);color:var(--c);-webkit-text-stroke:0;font-weight:900}
+.d-title .meta{display:none}
+.d-none .meta,.d-none .title,.d-none .type{display:none}
+#more{height:44px;text-align:center;padding-top:16px}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="seg" role="group" aria-label="Order by"><span>Order</span></div>
+ <div class="seg"><button id="dir" aria-label="Reverse order">A–Z ↓</button></div>
+ <div class="seg" role="group" aria-label="Card details"><button data-d="all" aria-pressed="true">Full</button><button data-d="title" aria-pressed="false">Titles</button><button data-d="none" aria-pressed="false">Assets</button></div>
+</div>
+<div class="scroll"><main class="grid d-all" aria-label="Vault assets"></main></div>
+<div id="more" role="status"></div>
+<script>
+const P={image:'M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1',video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',document:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',audio:'M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4'};
+const S=['#FA618A','#FF7F6B','#FFA85C','#FFDA47','#C0F240','#3FEE56','#4EE4BE','#36E0F6','#528FFA','#A467F4','#F55EFC','#FF7AC8'];
+const spectrum=t=>{const l=t.toUpperCase().match(/[A-Z]/g)||['A'],p=Math.min(1,(l[0].charCodeAt(0)-65+l.slice(1).reduce((s,c,i)=>s+(c.charCodeAt(0)-64)/27**(i+1),0))/26)*11,a=Math.floor(p);return`color-mix(in srgb,${S[Math.min(a+1,11)]} ${(p-a)*100}%,${S[a]})`};
+const names=[['Studio','tour'],['Face','close up'],['Episode','script'],['Desk','ambience'],['Gear','review'],['Channel','logo'],['Sponsor','brief'],['Outro','sting'],['Hook','b-roll'],['Lower','third'],['Title','card'],['Voice','take']];
+const types=['video','image','document','audio','video','image','document','audio','video','image','image','audio'];
+const words=['intro','broll','thumb','script','brand','outro','hero','draft','music','vlog'];
+const groups=['Launch','Weekly','Brand kit','Archive'],projects=['Tour','Season 2','Shorts','Gear lab','Trailer'];
+/* sample assets, made 60 at a time */
+let all=[],key='title',dir=1,shown=0;
+const make=()=>{for(let k=0;k<60;k++){const i=all.length,m=i%12;all.push({i,title:names[m],n:Math.floor(i/12)+1,type:types[m],tags:[words[i*3%10],words[(i*7+1)%10],words[(i+4)%10]].filter((t,j,a)=>a.indexOf(t)==j),group:groups[i*5%4],project:projects[i*3%5]})}};
+const val={title:a=>a.title.join(' ')+String(a.n).padStart(4,'0'),type:a=>a.type,tags:a=>[...a.tags].sort().join(),group:a=>a.group,project:a=>a.project,added:a=>String(a.i).padStart(6,'0')};
+const icon=t=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[t]}"/></svg>`;
+const art=a=>`<svg class="pic" viewBox="0 0 90 90" role="img" aria-label="${a.title.join(' ')} ${a.n}"><rect width="90" height="90" fill="${S[(a.i*5+7)%12]}"/>${a.type=='image'||a.type=='video'?`<path d="M0 90 30 45l18 20 14-12 28 37z" fill="${S[(a.i*5+10)%12]}"/><circle cx="66" cy="24" r="10"/>`:`<path transform="translate(21 21) scale(2)" d="${P[a.type]}" fill="none" stroke="#000" stroke-width="2"/>`}</svg>`;
+const card=a=>`<article class="card">${art(a)}<button class="title" aria-label="${a.title.join(' ')} ${a.n}" aria-pressed="false"><span>${a.title[0]}</span><span>${a.title[1]} ${a.n}</span></button><div class="row type"><span class="rail">${icon(a.type)}</span><span>${a.type=='document'?'Doc':a.type}</span></div><div class="meta"><button class="row drop" aria-expanded="false"><span>Tags ${a.tags.length}</span><span style="flex:none;width:38px;border-left:3px solid;background:var(--b)">▼</span></button><div hidden style="border-top:3px solid">${a.tags.map(t=>`<span class="tag" style="--c:${spectrum(t)}">${t}</span>`).join('')}</div><div class="row badge" title="Group: ${a.group}"><span>${a.group}</span></div><div class="row" title="Project: ${a.project}"><span>${a.project}</span></div></div></article>`;
+const grid=document.querySelector('main'),more=document.getElementById('more'),order=document.querySelector('[aria-label="Order by"]');
+const sorted=()=>[...all].sort((x,y)=>dir*val[key](x).localeCompare(val[key](y))||x.i-y.i);
+function render(count){shown=Math.min(count,all.length);grid.innerHTML=sorted().slice(0,shown).map(card).join('');more.textContent=shown+' assets'}
+function reorder(){render(60)}
+for(const [k,l] of [['title','Title'],['type','Type'],['tags','Tags'],['group','Group'],['project','Project'],['added','Added']]){
+ const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',k==key);
+ b.onclick=()=>{key=k;[...order.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x==b));reorder()};order.append(b)}
+document.getElementById('dir').onclick=e=>{dir*=-1;e.currentTarget.textContent=dir>0?'A–Z ↓':'Z–A ↑';reorder()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{grid.className='grid d-'+b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+grid.onclick=e=>{
+ const d=e.target.closest('.drop'),t=e.target.closest('.title');
+ if(d){const l=d.nextSibling;l.hidden=!l.hidden;d.setAttribute('aria-expanded',!l.hidden)}
+ if(t){const on=t.getAttribute('aria-pressed')!='true';t.setAttribute('aria-pressed',on);t.style.background=on?'var(--b)':''}
+};
+/* endless rows: sorting always covers every asset loaded so far */
+for(let i=0;i<5;i++)make();
+render(60);
+new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;while(all.length<shown+60)make();
+ const next=sorted().slice(shown,shown+30);grid.insertAdjacentHTML('beforeend',next.map(card).join(''));shown+=next.length;more.textContent=shown+' assets'},{rootMargin:'400px'}).observe(more);
+</script>
+</body>
+</html>

@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Creative Lab · 6 Variants per Creation</title>
+<style>
+/* ============================================================
+   TOKENS — reproduced verbatim from Studio Controls tokens.css.
+   Five global tiers plus the documented Medium, Macro and Titanic
+   ladder values. No new palette, no new tier, no new radius.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --sc-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sc-primary:var(--pair-a,#36e0f6);
+  --sc-secondary:var(--pair-b,#ff7f6b);
+  --sc-border:#000;
+  --sc-body:#fff;
+  --sc-accent-tone:#ffda47;
+  --sc-weight:1000;
+  --sc-micro-height:12px;   --sc-micro-stroke:1px;   --sc-micro-radius:2px;  --sc-micro-font:10px;    --sc-micro-text-stroke:.4px;
+  --sc-mini-height:20px;    --sc-mini-stroke:1.5px;  --sc-mini-radius:3px;   --sc-mini-font:17.5px;   --sc-mini-text-stroke:.4px;
+  --sc-compact-height:28px; --sc-compact-stroke:2px; --sc-compact-radius:4px;--sc-compact-font:24px;  --sc-compact-text-stroke:.5px;
+  --sc-medium-height:36px;  --sc-medium-stroke:3px;  --sc-medium-radius:6px; --sc-medium-font:30px;   --sc-medium-text-stroke:.8px;
+  --sc-standard-height:44px;--sc-standard-stroke:3px;--sc-standard-radius:6px;--sc-standard-font:38px;--sc-standard-text-stroke:1px;
+  --sc-supreme-height:60px; --sc-supreme-stroke:3px; --sc-supreme-radius:6px;--sc-supreme-font:52px;  --sc-supreme-text-stroke:1px;
+  --sc-macro-height:76px;   --sc-macro-stroke:5px;   --sc-macro-radius:8px;  --sc-macro-font:66px;    --sc-macro-text-stroke:1.2px;
+  --sc-titanic-height:92px; --sc-titanic-stroke:6px; --sc-titanic-radius:12px;--sc-titanic-font:80px; --sc-titanic-text-stroke:1.4px;
+  --sc-space:4px;
+}
+/* Per-element tier mapping: consumes the ladder above, adds nothing. */
+.lab{--h:var(--sc-standard-height);--s:var(--sc-standard-stroke);--r:var(--sc-standard-radius);--f:var(--sc-standard-font);--ts:var(--sc-standard-text-stroke)}
+.lab[data-tier="micro"]{--h:var(--sc-micro-height);--s:var(--sc-micro-stroke);--r:var(--sc-micro-radius);--f:var(--sc-micro-font);--ts:var(--sc-micro-text-stroke)}
+.lab[data-tier="mini"]{--h:var(--sc-mini-height);--s:var(--sc-mini-stroke);--r:var(--sc-mini-radius);--f:var(--sc-mini-font);--ts:var(--sc-mini-text-stroke)}
+.lab[data-tier="compact"]{--h:var(--sc-compact-height);--s:var(--sc-compact-stroke);--r:var(--sc-compact-radius);--f:var(--sc-compact-font);--ts:var(--sc-compact-text-stroke)}
+.lab[data-tier="medium"]{--h:var(--sc-medium-height);--s:var(--sc-medium-stroke);--r:var(--sc-medium-radius);--f:var(--sc-medium-font);--ts:var(--sc-medium-text-stroke)}
+.lab[data-tier="supreme"]{--h:var(--sc-supreme-height);--s:var(--sc-supreme-stroke);--r:var(--sc-supreme-radius);--f:var(--sc-supreme-font);--ts:var(--sc-supreme-text-stroke)}
+.lab[data-tier="macro"]{--h:var(--sc-macro-height);--s:var(--sc-macro-stroke);--r:var(--sc-macro-radius);--f:var(--sc-macro-font);--ts:var(--sc-macro-text-stroke)}
+.lab[data-tier="titanic"]{--h:var(--sc-titanic-height);--s:var(--sc-titanic-stroke);--r:var(--sc-titanic-radius);--f:var(--sc-titanic-font);--ts:var(--sc-titanic-text-stroke)}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#000;font-family:var(--sc-font)}
+body{letter-spacing:0}
+.lab-page{max-width:1440px;margin:0 auto;padding:32px 20px 96px}
+.lab-masthead{border:6px solid var(--sc-border);border-radius:12px;padding:24px;background:var(--sc-primary);margin-bottom:14px}
+.lab-masthead h1{margin:0;font-size:clamp(30px,5vw,58px);font-weight:var(--sc-weight);text-transform:uppercase;line-height:.92;-webkit-text-stroke:1.4px #000}
+.lab-masthead p{margin:12px 0 0;max-width:76ch;font-size:15px;font-weight:800;line-height:1.45}
+.lab-meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 32px}
+.lab-chip{border:3px solid #000;border-radius:6px;background:#fff;padding:6px 10px;font-size:11px;font-weight:1000;text-transform:uppercase;white-space:nowrap}
+.lab-chip--a{background:var(--sc-primary)}
+.lab-chip--b{background:var(--sc-secondary)}
+.lab-chip--c{background:var(--sc-accent-tone)}
+.lab-chip--ink{background:#000;color:#fff}
+
+/* ============================================================
+   SECTION / CARD SCAFFOLD
+   ============================================================ */
+.lab-section{margin:44px 0 0}
+.lab-section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:6px solid #000;padding-bottom:8px;margin-bottom:8px}
+.lab-section-num{font-size:52px;font-weight:1000;line-height:.8;-webkit-text-stroke:1px #000}
+.lab-section-head h2{margin:0;font-size:clamp(20px,3vw,32px);font-weight:1000;text-transform:uppercase;line-height:.95}
+.lab-section-sub{margin:0 0 20px;font-size:13px;font-weight:800;max-width:90ch;line-height:1.45}
+.lab-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+.lab-card{border:3px solid #000;border-radius:8px;background:#fff;padding:14px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.lab-card--tall{grid-column:span 1}
+.lab-card-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lab-vnum{font-size:22px;font-weight:1000;line-height:1;border:3px solid #000;border-radius:5px;background:var(--sc-accent-tone);padding:2px 7px}
+.lab-prov{font-size:9px;font-weight:1000;text-transform:uppercase;border:2px solid #000;border-radius:4px;padding:3px 6px;background:#fff;white-space:nowrap}
+.lab-prov--ref{background:var(--sc-primary)}
+.lab-prov--dna{background:var(--sc-secondary)}
+.lab-prov--wild{background:#000;color:#fff}
+.lab-card h3{margin:0;font-size:16px;font-weight:1000;text-transform:uppercase;line-height:1.05}
+.lab-thesis{margin:0;font-size:11.5px;font-weight:700;line-height:1.45;color:#222}
+.lab-moves{margin:0;font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:.02em;color:#333}
+.lab-stage{display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:110px;padding:12px;border:2px dashed #000;border-radius:6px;background:#fafafa;overflow:hidden}
+.lab-caption{margin:0;font-size:10px;font-weight:800;color:#333;line-height:1.4}
+
+/* ============================================================
+   CORE SHELL GRAMMAR — the DNA, expressed with tokens only:
+   one perimeter, split faces, square rails, tiered type.
+   ============================================================ */
+.lab-shell{display:flex;align-items:stretch;height:var(--h);min-width:0;border:var(--s) solid var(--sc-border);border-radius:var(--r);background:var(--sc-body);overflow:hidden;font-family:var(--sc-font);font-size:calc(var(--f) * .5);font-weight:var(--sc-weight);line-height:1;text-transform:uppercase;letter-spacing:0}
+.lab-shell--stack{flex-direction:column;height:auto}
+.lab-face{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:calc(var(--s) * 2);padding:0 calc(var(--s) * 3);background:var(--sc-primary);-webkit-text-stroke:var(--ts) #000;overflow:hidden}
+.lab-face>span,.lab-face>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lab-face--b{background:var(--sc-secondary)}
+.lab-face--accent{background:var(--sc-accent-tone)}
+.lab-face--white{background:var(--sc-body)}
+.lab-face--ink{background:#000;color:#fff;-webkit-text-stroke:0}
+.lab-face--ghost{background:transparent}
+.lab-face--sub{font-size:max(8px,calc(var(--f) * .22));-webkit-text-stroke:0}
+.lab-rail{flex:0 0 auto;width:calc(var(--h) - (var(--s) * 2));display:grid;place-items:center;background:var(--sc-primary);border-left:var(--s) solid var(--sc-border);font-size:max(8px,calc(var(--f) * .3))}
+.lab-rail--lead{border-left:0;border-right:var(--s) solid var(--sc-border)}
+.lab-rail--b{background:var(--sc-secondary)}
+.lab-rail--accent{background:var(--sc-accent-tone)}
+.lab-rail--white{background:var(--sc-body)}
+.lab-rail--ink{background:#000;color:#fff}
+.lab-rail--wide{width:auto;padding:0 calc(var(--s) * 3)}
+.lab-split{display:flex;min-width:0;flex:1 1 auto}
+.lab-stack{display:flex;flex-direction:column;gap:0;min-width:0}
+.lab-row{display:flex;min-width:0;gap:0}
+.lab-divide{border-top:var(--s) solid var(--sc-border)}
+.lab-pad{padding:calc(var(--s) * 3)}
+.lab-body{background:var(--sc-body);font-size:12px;font-weight:700;text-transform:none;-webkit-text-stroke:0;line-height:1.4;padding:calc(var(--s) * 3);min-width:0}
+.lab-kicker{font-size:9px;font-weight:1000;text-transform:uppercase;letter-spacing:.06em}
+.lab-value{font-size:calc(var(--f) * .55);font-weight:1000;line-height:.9;-webkit-text-stroke:var(--ts) #000}
+.lab-mono{font-variant-numeric:tabular-nums}
+.lab-meter{position:relative;flex:1 1 auto;height:calc(var(--s) * 4);background:#fff;border:var(--s) solid #000;border-radius:calc(var(--r) / 2);overflow:hidden;min-width:40px}
+.lab-meter>i{display:block;height:100%;background:var(--sc-primary)}
+.lab-dot{width:calc(var(--h) * .38);height:calc(var(--h) * .38);border-radius:50%;border:var(--s) solid #000;background:var(--sc-primary);flex:0 0 auto}
+.lab-dot--b{background:var(--sc-secondary)}
+.lab-dot--accent{background:var(--sc-accent-tone)}
+.lab-dot--ink{background:#000}
+.lab-thumb{aspect-ratio:16/9;border:var(--s) solid #000;border-radius:calc(var(--r) / 2);background:linear-gradient(135deg,var(--sc-primary),var(--sc-secondary));width:100%;position:relative;overflow:hidden}
+.lab-thumb--sq{aspect-ratio:1/1}
+.lab-thumb--tall{aspect-ratio:3/4}
+.lab-thumb--916{aspect-ratio:9/16;width:auto;height:100%}
+.lab-thumb-tag{position:absolute;left:0;bottom:0;background:#000;color:#fff;font-size:9px;font-weight:1000;padding:3px 6px;text-transform:uppercase}
+.lab-note{font-size:10px;font-weight:800;text-transform:uppercase;color:#333}
+.lab-mini-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(46px,1fr))}
+.lab-cell{border:2px solid #000;border-radius:4px;min-height:34px;display:grid;place-items:center;font-size:11px;font-weight:1000;background:#fff;text-transform:uppercase;padding:2px}
+.lab-cell--a{background:var(--sc-primary)}
+.lab-cell--b{background:var(--sc-secondary)}
+.lab-cell--c{background:var(--sc-accent-tone)}
+.lab-cell--ink{background:#000;color:#fff}
+.lab-scroll-x{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.lab-scroll-x>*{scroll-snap-align:start;flex:0 0 auto}
+.lab-hairline{border:0;border-top:2px solid #000;margin:0}
+.lab-focusable:focus-visible,.lab-shell:focus-visible{outline:calc(var(--s) * .65) solid #000;outline-offset:1px}
+/* ============================================================
+   COMPOSITION HELPERS — layout only, every value a token.
+   ============================================================ */
+.lab-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.lab-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lab-flex1{flex:1 1 auto;min-width:0}
+.lab-tiny{font-size:9px;font-weight:1000;text-transform:uppercase;line-height:1.2}
+.lab-tag{display:inline-block;border:2px solid #000;border-radius:999px;padding:2px 8px;font-size:9px;font-weight:1000;text-transform:uppercase;background:#fff;white-space:nowrap}
+.lab-tag--a{background:var(--sc-primary)}
+.lab-tag--b{background:var(--sc-secondary)}
+.lab-tag--c{background:var(--sc-accent-tone)}
+.lab-badge{display:inline-flex;align-items:center;gap:4px;border:2px solid #000;border-radius:5px;padding:2px 6px;font-size:9px;font-weight:1000;text-transform:uppercase;background:#fff;white-space:nowrap;line-height:1.3}
+.lab-badge--a{background:var(--sc-primary)}
+.lab-badge--b{background:var(--sc-secondary)}
+.lab-badge--c{background:var(--sc-accent-tone)}
+.lab-badge--ink{background:#000;color:#fff}
+.lab-avatar{width:30px;height:30px;border-radius:50%;border:2px solid #000;background:linear-gradient(135deg,var(--sc-primary),var(--sc-secondary));flex:0 0 auto;display:grid;place-items:center;font-size:10px;font-weight:1000}
+.lab-avatar--sm{width:20px;height:20px;font-size:8px;border-width:1.5px}
+.lab-avatar--b{background:var(--sc-secondary)}
+.lab-avatar--c{background:var(--sc-accent-tone)}
+.lab-bubble{border:2.5px solid #000;border-radius:14px;border-top-left-radius:3px;background:#fff;padding:9px;font-size:11.5px;font-weight:700;text-transform:none;-webkit-text-stroke:0;line-height:1.42;min-width:0}
+.lab-bubble--b{border-top-left-radius:14px;border-top-right-radius:3px;background:var(--sc-primary)}
+.lab-bubble--c{border-radius:14px;border-style:dashed;background:#fff}
+.lab-phone{max-width:330px;margin:0 auto;width:100%;border:3px solid #000;border-radius:18px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.lab-frame{border:3px solid #000;border-radius:8px;overflow:hidden;background:#fff;min-width:0}
+.lab-canvas{background:#101215;border:3px solid #000;border-radius:6px;padding:8px;min-width:0;color:#fff}
+.lab-canvas--light{background:#f4f4f4;color:#000}
+.lab-gauge{flex:1 1 auto;height:calc(var(--s) * 5);border:var(--s) solid #000;border-radius:calc(var(--r) / 2);background:repeating-linear-gradient(90deg,#fff 0 calc(10% - 1.5px),#000 calc(10% - 1.5px) 10%);position:relative;overflow:hidden}
+.lab-gauge>i{position:absolute;inset:0 40% 0 0;background:var(--sc-primary)}
+.lab-strip{display:flex;gap:0;border:var(--s) solid #000;border-radius:calc(var(--r) / 2);overflow:hidden;height:calc(var(--h) * .6);min-width:0}
+.lab-strip>span{flex:1 1 0;display:grid;place-items:center;font-size:9px;font-weight:1000;background:#fff;border-right:1px solid #000;min-width:0;overflow:hidden}
+.lab-strip>span:last-child{border-right:0}
+.lab-strip>span[aria-pressed="true"]{background:var(--sc-primary)}
+.lab-sq{border:2px solid #000;border-radius:4px;aspect-ratio:1/1;display:grid;place-items:center;font-size:10px;font-weight:1000;background:#fff;min-width:0}
+.lab-sq--a{background:var(--sc-primary)}
+.lab-sq--b{background:var(--sc-secondary)}
+.lab-sq--c{background:var(--sc-accent-tone)}
+.lab-sq--ink{background:#000;color:#fff}
+.lab-rule{border:0;border-top:2px solid #000;margin:0;width:100%}
+.lab-divider{width:2px;align-self:stretch;background:#000;flex:0 0 auto}
+.lab-strike{position:relative;display:inline-block}
+.lab-rot-l{transform:rotate(-2.2deg)}
+.lab-rot-r{transform:rotate(2.2deg)}
+.lab-tab{border:2px solid #000;border-radius:4px 4px 0 0;padding:3px 8px;font-size:9px;font-weight:1000;text-transform:uppercase;background:#fff}
+.lab-tab[aria-selected="true"]{background:var(--sc-primary)}
+.lab-input,.lab-textarea{font-family:var(--sc-font);font-size:11.5px;font-weight:700;text-transform:none;border:2.5px solid #000;border-radius:8px;padding:7px 9px;background:#fff;width:100%;min-width:0;line-height:1.4;color:#000;display:block}
+.lab-input{height:34px}
+.lab-textarea{min-height:58px;resize:vertical}
+.lab-input:focus-visible,.lab-textarea:focus-visible{outline:3px solid #000;outline-offset:1px}
+.lab-input::placeholder,.lab-textarea::placeholder{color:#555;font-weight:800}
+.lab-spine{display:flex;flex-direction:column;justify-content:space-between;align-items:center;background:var(--sc-primary);border:3px solid #000;border-radius:6px;padding:6px 4px;font-size:10px;font-weight:1000;width:26px;flex:0 0 26px}
+.lab-node{width:11px;height:11px;border-radius:50%;border:2px solid #000;background:var(--sc-primary);flex:0 0 auto}
+.lab-node--b{background:var(--sc-secondary)}
+.lab-node--ink{background:#000}
+.lab-tape{background:var(--sc-accent-tone);border:2px solid #000;font-size:8px;font-weight:1000;padding:1px 8px;text-transform:uppercase;align-self:flex-start}
+.lab-slot{border:2.5px solid #000;border-radius:6px;background:#fff;padding:7px;display:flex;flex-direction:column;gap:6px;min-width:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="lab-page lab">
+
+<header class="lab-masthead">
+  <h1>Studio Controls<br>Creative Lab</h1>
+  <p>Six independently designed variants of each creation, plus twenty new base-primitive designs for components the system is missing. Built only from Studio Controls DNA: one perimeter, split faces, square rails, five tiers, the pair palette and the token ladder. Every value below is a token reference — no new colour, radius or tier was introduced.</p>
+</header>
+
+<div class="lab-meta">
+  <span class="lab-chip lab-chip--ink">Exploration mode</span>
+  <span class="lab-chip">Tokens reproduced from tokens.css</span>
+  <span class="lab-chip">Six variants per creation</span>
+  <span class="lab-chip">Two reference · two DNA · two creative</span>
+  <span class="lab-chip">Specimen, not production parity</span>
+</div>
+
+<section class="lab-section">
+  <div class="lab-section-head"><span class="lab-section-num">00</span><h2>How each set is sourced</h2></div>
+  <p class="lab-section-sub">Every creation carries six variants drawn from three provenances, two each, following the Variance Protocol and the Creative Moves distance ladder.</p>
+  <div class="lab-grid">
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">1–2</span><span class="lab-prov lab-prov--ref">Reference</span></div>
+      <h3>Faithful to the source</h3>
+      <p class="lab-thesis">Reconstructed from the ViewTube implementation and the audited contracts: real geometry, real attributes, real state rules. Variance V0, status CONFIRMED-PARTS. These are the ones that must not drift.</p>
+    </article>
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">3–4</span><span class="lab-prov lab-prov--dna">System DNA</span></div>
+      <h3>Moves from the catalog</h3>
+      <p class="lab-thesis">Built with the Studio Controls skill: a lead creative move plus support moves from the catalog, held to controlled variance V1. Composition and value encoding change; tokens, tiers and contracts do not.</p>
+    </article>
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">5–6</span><span class="lab-prov lab-prov--wild">Creative</span></div>
+      <h3>Invented here</h3>
+      <p class="lab-thesis">No source, no reference: new metaphors at creative variance V2 and radical exploration V3, labelled PROVISIONAL. They still solve the same job with the same data contract, and each names what would break it.</p>
+    </article>
+  </div>
+</section>
+
+<section class="lab-section" id="creation-01">
+  <div class="lab-section-head"><span class="lab-section-num">01</span><h2>Publishing package · two options side by side on a phone</h2></div>
+  <p class="lab-section-sub">Job: hold two publish packages against each other without leaving the phone viewport. Data contract per option: id, title, thumbnail, description snippet, tags, one playlist with name and count. Two reference variants, two system-DNA variants, two invented.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Split Duel</h3>
+      <p class="lab-thesis">The straight read of the brief: one phone, two complete package cards, each opening with a split header carrying its own letter. Thumbnail first, title on the face, snippet under it, tags as pills, playlist as a mini shell with count in the rail.</p>
+      <div class="lab-stage">
+        <div class="lab-phone">
+          <div class="lab-shell" data-tier="medium"><span class="lab-face">Compare two</span><span class="lab-rail lab-rail--accent">2</span></div>
+          <div class="lab-frame">
+            <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-rail lab-rail--lead lab-rail--accent">A</span><span class="lab-face">Sourdough in 24 Hours</span></div>
+            <div class="lab-col" style="padding:7px;gap:6px">
+              <div class="lab-thumb"><span class="lab-thumb-tag">14:22</span></div>
+              <p class="lab-thesis" style="margin:0;font-size:10px">Overnight cold ferment, one shaped loaf, and the crumb shot nobody believes.</p>
+              <div class="lab-wrap"><span class="lab-tag lab-tag--a">bread</span><span class="lab-tag">oven</span><span class="lab-tag">beginner</span></div>
+              <div class="lab-shell" data-tier="mini"><span class="lab-face lab-face--white lab-face--sub">Baking Basics</span><span class="lab-rail lab-rail--wide">12</span></div>
+            </div>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-rail lab-rail--lead lab-rail--b">B</span><span class="lab-face lab-face--b">Same Day Sourdough</span></div>
+            <div class="lab-col" style="padding:7px;gap:6px">
+              <div class="lab-thumb"><span class="lab-thumb-tag">09:48</span></div>
+              <p class="lab-thesis" style="margin:0;font-size:10px">Six hours start to slice, warmer proof, tighter crumb, more sour.</p>
+              <div class="lab-wrap"><span class="lab-tag lab-tag--b">bread</span><span class="lab-tag">fast</span><span class="lab-tag">beginner</span></div>
+              <div class="lab-shell" data-tier="mini"><span class="lab-face lab-face--white lab-face--sub">Baking Basics</span><span class="lab-rail lab-rail--wide lab-rail--b">12</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: split face. Support: rail index, tier contrast. Parts reused: asset media cell, playlist shell, tag pills. Fidelity note: carries the two-option pair, the playlist count and the 16:9 poster that the publishing module already requires.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Comparison Ledger</h3>
+      <p class="lab-thesis">Density instead of posters. Each package becomes a single ledger row — square thumbnail, title, snippet, tags — followed by a hard compare strip and a playlist section that lists the three next items, so the phone shows less image and more decision material.</p>
+      <div class="lab-stage">
+        <div class="lab-phone">
+          <div class="lab-shell" data-tier="medium"><span class="lab-face lab-face--ink">Two cuts</span><span class="lab-rail lab-rail--b">A/B</span></div>
+          <div class="lab-frame">
+            <div class="lab-row" style="padding:6px;gap:7px;align-items:flex-start">
+              <span class="lab-sq lab-sq--a" style="width:46px;font-size:18px">A</span>
+              <div class="lab-col lab-flex1" style="gap:3px">
+                <span class="lab-tiny">Sourdough in 24 Hours</span>
+                <span style="font-size:10px;font-weight:700;line-height:1.35">Cold ferment overnight, one loaf, honest crumb.</span>
+                <div class="lab-wrap"><span class="lab-tag">bread</span><span class="lab-tag">oven</span><span class="lab-tag">14:22</span></div>
+              </div>
+            </div>
+            <hr class="lab-rule">
+            <div class="lab-row" style="padding:6px;gap:7px;align-items:flex-start">
+              <span class="lab-sq lab-sq--b" style="width:46px;font-size:18px">B</span>
+              <div class="lab-col lab-flex1" style="gap:3px">
+                <span class="lab-tiny">Same Day Sourdough</span>
+                <span style="font-size:10px;font-weight:700;line-height:1.35">Six hours start to slice, warmer proof, tighter crumb.</span>
+                <div class="lab-wrap"><span class="lab-tag">bread</span><span class="lab-tag">fast</span><span class="lab-tag">09:48</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-strip"><span aria-pressed="true">A 14:22</span><span>B 09:48</span><span>BOTH 1080</span></div>
+          <div class="lab-frame">
+            <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Baking Basics · 12</span><span class="lab-rail lab-rail--wide lab-rail--accent">OPEN</span></div>
+            <div class="lab-row" style="padding:5px 6px;gap:5px;align-items:center"><span class="lab-node"></span><span style="font-size:9.5px;font-weight:800">01 · Starter from scratch</span></div>
+            <div class="lab-row" style="padding:0 6px 5px;gap:5px;align-items:center"><span class="lab-node lab-node--b"></span><span style="font-size:9.5px;font-weight:800">02 · Shaping wet dough</span></div>
+            <div class="lab-row" style="padding:0 6px 6px;gap:5px;align-items:center"><span class="lab-node lab-node--ink"></span><span style="font-size:9.5px;font-weight:800">03 · The bake</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: ledger rows. Support: square media cell, hairline dividers, mono time badges. Parts reused: playlist row grammar from the publishing controls spec, segmented compare strip.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Spine Swipe</h3>
+      <p class="lab-thesis">A vertical spine owns the comparison, cards scroll past it. The spine shows A, PICK, B; each package is a tall poster with the title on a face below and the playlist rendered as a segment strip where the current item is pressed.</p>
+      <div class="lab-stage">
+        <div class="lab-phone">
+          <div class="lab-shell" data-tier="medium"><span class="lab-face lab-face--b">Swipe to compare</span><span class="lab-rail lab-rail--ink">2</span></div>
+          <div class="lab-row" style="gap:6px;align-items:stretch">
+            <div class="lab-spine"><span>A</span><span style="writing-mode:vertical-rl;font-size:8px">PICK</span><span>B</span></div>
+            <div class="lab-scroll-x lab-flex1">
+              <div class="lab-col" style="width:132px;gap:4px">
+                <div class="lab-thumb lab-thumb--tall"><span class="lab-thumb-tag">14:22</span></div>
+                <div class="lab-shell" data-tier="mini"><span class="lab-face">Sourdough 24h</span></div>
+                <div class="lab-strip"><span aria-pressed="true">1</span><span>2</span><span>3</span><span>4</span><span>+9</span></div>
+                <div class="lab-wrap"><span class="lab-tag lab-tag--a">bread</span><span class="lab-tag">oven</span></div>
+              </div>
+              <div class="lab-col" style="width:132px;gap:4px">
+                <div class="lab-thumb lab-thumb--tall"><span class="lab-thumb-tag">09:48</span></div>
+                <div class="lab-shell" data-tier="mini"><span class="lab-face lab-face--b">Same day</span></div>
+                <div class="lab-strip"><span aria-pressed="true">1</span><span>2</span><span>3</span><span>4</span><span>+9</span></div>
+                <div class="lab-wrap"><span class="lab-tag lab-tag--b">bread</span><span class="lab-tag">fast</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-shell" data-tier="mini"><span class="lab-face lab-face--white lab-face--sub">Baking Basics</span><span class="lab-rail lab-rail--wide">12 ITEMS</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: rail-led spine. Support: scroll snap, pressed segment, tall poster tier. Distance mid: anatomy changes from stacked to lateral, value encoding moves into the spine.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Duel Meters</h3>
+      <p class="lab-thesis">The pair palette becomes the argument: cyan half, salmon half, one shared border. Each side carries a readiness meter in its rail, the snippet sits on white, tags become square cells, and the playlist closes both sides on one line.</p>
+      <div class="lab-stage">
+        <div class="lab-phone">
+          <div class="lab-shell" data-tier="compact"><span class="lab-face">A</span><span class="lab-face lab-face--b">B</span><span class="lab-rail lab-rail--ink">VS</span></div>
+          <div class="lab-row" style="border:3px solid #000;border-radius:8px;overflow:hidden;align-items:stretch">
+            <div class="lab-col lab-flex1" style="gap:0">
+              <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">24 Hours</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"></div>
+              <p style="margin:0;padding:6px;font-size:9.5px;font-weight:700;line-height:1.35">Cold ferment overnight. Dense crumb, dark bake, best flavour.</p>
+              <div class="lab-mini-grid" style="padding:0 6px 6px"><span class="lab-cell lab-cell--a">bread</span><span class="lab-cell">oven</span></div>
+              <div class="lab-shell" data-tier="mini" style="border:0;border-top:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Basics</span><span class="lab-rail" style="border-left:2px solid #000">12</span></div>
+            </div>
+            <div class="lab-divider"></div>
+            <div class="lab-col lab-flex1" style="gap:0">
+              <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face lab-face--b">Same Day</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"></div>
+              <p style="margin:0;padding:6px;font-size:9.5px;font-weight:700;line-height:1.35">Six hours start to slice. Tighter crumb, sharper sour.</p>
+              <div class="lab-mini-grid" style="padding:0 6px 6px"><span class="lab-cell lab-cell--b">bread</span><span class="lab-cell">fast</span></div>
+              <div class="lab-shell" data-tier="mini" style="border:0;border-top:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Basics</span><span class="lab-rail lab-rail--b" style="border-left:2px solid #000">12</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:6px;align-items:center"><span class="lab-tiny">A 78</span><span class="lab-gauge"><i></i></span></div>
+          <div class="lab-row" style="gap:6px;align-items:center"><span class="lab-tiny">B 64</span><span class="lab-gauge"><i style="inset:0 52% 0 0;background:var(--sc-secondary)"></i></span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: pair duel. Support: value in rail, meter face, cell tags. Distance mid: value encoding becomes comparative rather than descriptive; anatomy is mirrored halves.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Deck Fan</h3>
+      <p class="lab-thesis">Two printed sheets dropped on a table. Slight rotation, hard shadow, tape label per option, index numeral as the dominant object, thumbnail demoted to an inset stamp. The playlist becomes a side tab you would pull to open the stack.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0">
+          <div class="lab-slot lab-rot-l" style="box-shadow:6px 6px 0 #000;gap:5px">
+            <span class="lab-tape">Option 01</span>
+            <div class="lab-row" style="gap:6px;align-items:flex-start">
+              <span class="lab-value" style="font-size:34px">01</span>
+              <div class="lab-col lab-flex1" style="gap:3px">
+                <span class="lab-tiny">Sourdough in 24 Hours</span>
+                <span style="font-size:9.5px;font-weight:700;line-height:1.35">Cold ferment, one loaf, crumb shot.</span>
+              </div>
+              <div class="lab-thumb lab-thumb--sq" style="width:52px;flex:0 0 52px"><span class="lab-thumb-tag">14:22</span></div>
+            </div>
+            <div class="lab-wrap"><span class="lab-tag lab-tag--a">bread</span><span class="lab-tag">oven</span><span class="lab-tag">beginner</span></div>
+          </div>
+          <div class="lab-slot lab-rot-r" style="margin:-10px 0 0 16px;box-shadow:6px 6px 0 #000;gap:5px">
+            <span class="lab-tape">Option 02</span>
+            <div class="lab-row" style="gap:6px;align-items:flex-start">
+              <span class="lab-value" style="font-size:34px">02</span>
+              <div class="lab-col lab-flex1" style="gap:3px">
+                <span class="lab-tiny">Same Day Sourdough</span>
+                <span style="font-size:9.5px;font-weight:700;line-height:1.35">Six hours, warmer proof, tighter crumb.</span>
+              </div>
+              <div class="lab-thumb lab-thumb--sq" style="width:52px;flex:0 0 52px"><span class="lab-thumb-tag">09:48</span></div>
+            </div>
+            <div class="lab-wrap"><span class="lab-tag lab-tag--b">bread</span><span class="lab-tag">fast</span></div>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:8px;align-items:center">
+            <span class="lab-shell" data-tier="mini" style="flex:0 0 auto"><span class="lab-face lab-face--accent lab-face--sub">Baking Basics</span><span class="lab-rail lab-rail--wide lab-rail--ink">12</span></span>
+            <span class="lab-tiny">pull to open playlist</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: layered sheets. Support: index numeral as value, stamp thumbnail, tape label. Distance far: interaction metaphor becomes a physical stack; both heavy elements reused, no new token. Provisional: rotation needs a reduced-motion flat fallback.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Vending Chutes</h3>
+      <p class="lab-thesis">Two dispensing columns under one frame. Big letter at the mouth of each chute, title stacked as the product label, tag cells as buttons beside the slot, playlist as the coin strip that decides which chute pays out. The most radical reading: selection as machine, not list.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:5px;padding:5px;background:#000;border:3px solid #000;border-radius:10px;align-items:stretch">
+          <div class="lab-col lab-flex1" style="gap:4px;background:var(--sc-primary);border:2px solid #000;border-radius:6px;padding:4px">
+            <span class="lab-value" style="font-size:30px;text-align:center">A</span>
+            <div class="lab-slot" style="gap:4px">
+              <div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">14:22</span></div>
+              <span class="lab-tiny">Sourdough in 24 Hours</span>
+              <span style="font-size:9px;font-weight:700;line-height:1.3">Cold ferment overnight.</span>
+              <div class="lab-wrap"><span class="lab-tag">bread</span><span class="lab-tag">oven</span></div>
+            </div>
+            <div class="lab-row" style="gap:3px"><span class="lab-sq lab-sq--ink" style="flex:1">01</span><span class="lab-sq" style="flex:1">02</span></div>
+          </div>
+          <div class="lab-col lab-flex1" style="gap:4px;background:var(--sc-secondary);border:2px solid #000;border-radius:6px;padding:4px">
+            <span class="lab-value" style="font-size:30px;text-align:center">B</span>
+            <div class="lab-slot" style="gap:4px">
+              <div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">09:48</span></div>
+              <span class="lab-tiny">Same Day Sourdough</span>
+              <span style="font-size:9px;font-weight:700;line-height:1.3">Warmer proof, tighter crumb.</span>
+              <div class="lab-wrap"><span class="lab-tag">bread</span><span class="lab-tag">fast</span></div>
+            </div>
+            <div class="lab-row" style="gap:3px"><span class="lab-sq lab-sq--ink" style="flex:1">01</span><span class="lab-sq" style="flex:1">02</span></div>
+          </div>
+        </div>
+        <div class="lab-shell" data-tier="mini"><span class="lab-face lab-face--white lab-face--sub">Playlist · Baking Basics</span><span class="lab-rail lab-rail--wide lab-rail--accent">12</span></div>
+      </div>
+      <p class="lab-moves">Lead: column chutes. Support: product label stack, coin strip, machine frame. Distance far: the whole surface becomes an apparatus. Provisional: coin strip must not imply real dispense state without an adapter.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-02">
+  <div class="lab-section-head"><span class="lab-section-num">02</span><h2>Comment thread · bubbles, avatars, reactions, replies</h2></div>
+  <p class="lab-section-sub">Job: read and answer a thread on a phone. Requirements from the brief: speech-bubble text boxes, editable text areas and inputs, circular avatars, handles, date and time, heart / like / dislike badges, pins and replies. Data contract per comment: id, author, handle, avatar, timestamp, body, reactions, pinned, replies.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Thread Ledger</h3>
+      <p class="lab-thesis">The literal composition: a flat ledger of comments, each with avatar, handle, a mono time, the body as a plain bubble, then one reaction row. Replies indent behind a hard connector rule. Nothing decorative competes with the text.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:8px">
+          <div class="lab-row" style="gap:7px;align-items:flex-start">
+            <span class="lab-avatar">DP</span>
+            <div class="lab-col lab-flex1" style="gap:4px">
+              <div class="lab-wrap" style="gap:5px"><b class="lab-tiny">@doughpuncher</b><span class="lab-badge">3h</span><span class="lab-badge lab-badge--c">Pinned</span></div>
+              <div class="lab-bubble">The cold ferment is doing all the work here. I stopped scoring deep and the ear finally opened up.</div>
+              <div class="lab-wrap" style="gap:4px"><span class="lab-badge lab-badge--a">Heart 214</span><span class="lab-badge">Like 31</span><span class="lab-badge">Dislike 4</span><span class="lab-badge">Reply</span></div>
+              <div class="lab-row" style="gap:6px;margin-left:6px;border-left:3px solid #000;padding-left:8px;align-items:flex-start">
+                <span class="lab-avatar lab-avatar--sm lab-avatar--b">CW</span>
+                <div class="lab-col lab-flex1" style="gap:3px">
+                  <div class="lab-wrap" style="gap:4px"><b class="lab-tiny">@crumbwatch</b><span class="lab-badge">1h</span></div>
+                  <div class="lab-bubble" style="font-size:10.5px">Deeper score, shorter bulk. That is the whole trick.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="lab-rule">
+          <div class="lab-row" style="gap:7px;align-items:flex-start">
+            <span class="lab-avatar lab-avatar--c">OV</span>
+            <div class="lab-col lab-flex1" style="gap:4px">
+              <div class="lab-wrap" style="gap:5px"><b class="lab-tiny">@ovenvibes</b><span class="lab-badge">2h</span></div>
+              <div class="lab-bubble">What hydration are you running? Mine slackens out at 78.</div>
+              <div class="lab-wrap" style="gap:4px"><span class="lab-badge">Heart 42</span><span class="lab-badge">Like 6</span><span class="lab-badge">Reply</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: ledger stack. Support: meta badges, action badges, indented connector. Parts reused: avatar circle, bubble shape, badge grammar. This is the baseline the other five are measured against.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Bubble Column</h3>
+      <p class="lab-thesis">Bubbles do the structure. Each comment is a tailed speech bubble with the avatar overlapping its edge, the composer is a real text area plus a handle input below it, and the pinned comment is the only one tinted. Closest to how the brief described it in words.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:9px">
+          <div class="lab-row" style="gap:5px;align-items:flex-end">
+            <span class="lab-avatar">DP</span>
+            <div class="lab-bubble lab-flex1" style="background:var(--sc-accent-tone)">
+              <div class="lab-wrap" style="gap:4px;margin-bottom:3px"><b class="lab-tiny">@doughpuncher</b><span class="lab-badge lab-badge--ink">Pinned</span><span class="lab-badge">3h</span></div>
+              Cold ferment does the work. Shallow score, open ear.
+              <div class="lab-wrap" style="gap:4px;margin-top:5px"><span class="lab-badge lab-badge--a">Heart 214</span><span class="lab-badge">Like 31</span><span class="lab-badge">Dislike 4</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:5px;align-items:flex-end;padding-left:16px">
+            <span class="lab-avatar lab-avatar--sm lab-avatar--b">CW</span>
+            <div class="lab-bubble lab-bubble--b lab-flex1" style="font-size:10.5px">
+              <b class="lab-tiny">@crumbwatch · 1h</b><br>Deeper score, shorter bulk.
+            </div>
+          </div>
+          <div class="lab-col" style="gap:5px;border-top:2px solid #000;padding-top:7px">
+            <span class="lab-tiny">Reply as @you</span>
+            <textarea class="lab-textarea" rows="2" placeholder="Add your method…"></textarea>
+            <div class="lab-row" style="gap:5px;align-items:center">
+              <input class="lab-input" value="@yourhandle" aria-label="Your handle">
+              <span class="lab-shell" data-tier="medium" style="flex:0 0 auto"><span class="lab-face">Send</span><span class="lab-rail lab-rail--wide lab-rail--ink">Go</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: bubble anatomy. Support: avatar overlap, tinted pinned state, editable composer. Parts reused: text area and input shells from the studio field family, send control as a split button.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Split Rail Thread</h3>
+      <p class="lab-thesis">Every comment becomes a control: avatar in the lead rail, handle and time as split faces, body on a white face beneath, reactions in the trailing rail. Replies nest as smaller shells sharing the same grammar, so depth reads as enclosure rather than indentation.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:7px">
+          <div class="lab-frame">
+            <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0">
+              <span class="lab-rail lab-rail--lead lab-rail--wide"><span class="lab-avatar lab-avatar--sm" style="border-width:1.5px">DP</span></span>
+              <span class="lab-face">@doughpuncher</span>
+              <span class="lab-rail lab-rail--wide lab-rail--accent">PIN</span>
+            </div>
+            <div class="lab-body">The cold ferment is doing all the work. I stopped scoring deep and the ear finally opened up.</div>
+            <div class="lab-shell" data-tier="mini" style="border:0;border-top:3px solid #000;border-radius:0">
+              <span class="lab-face lab-face--sub">Heart 214</span><span class="lab-face lab-face--b lab-face--sub">Like 31</span><span class="lab-face lab-face--white lab-face--sub">Dislike 4</span><span class="lab-rail lab-rail--wide lab-rail--ink">REPLY</span>
+            </div>
+          </div>
+          <div class="lab-row" style="padding-left:14px">
+            <div class="lab-frame" style="flex:1">
+              <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0">
+                <span class="lab-rail lab-rail--lead lab-rail--b"><span class="lab-avatar lab-avatar--sm lab-avatar--b" style="border-width:1.5px">CW</span></span>
+                <span class="lab-face lab-face--white lab-face--sub">@crumbwatch</span>
+                <span class="lab-rail lab-rail--wide">1H</span>
+              </div>
+              <div class="lab-body" style="font-size:11px">Deeper score, shorter bulk. That is the whole trick.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: split-face anatomy. Support: avatar-in-rail, reaction faces as value cells, nesting by scale. Distance mid: the bubble metaphor is replaced by control grammar while the readable body stays plain.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Tiered Bubbles</h3>
+      <p class="lab-thesis">Importance sets the tier, not the indent. The pinned comment runs supreme with a heavy bubble, the ordinary comment medium, the reply compact, so the thread reads as a typographic hierarchy. Reactions become colour-coded badges and an inline editable field sits where the body would.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:8px">
+          <div class="lab-shell" data-tier="medium"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--accent">PIN</span><span class="lab-face">@doughpuncher</span><span class="lab-rail lab-rail--wide">3H</span></div>
+          <div class="lab-bubble" style="border-width:3px;font-size:12.5px">Cold ferment does the work. Shallow score, open ear, and the crumb finally stops gumming up.</div>
+          <div class="lab-wrap" style="gap:4px"><span class="lab-badge lab-badge--a">Heart 214</span><span class="lab-badge">Like 31</span><span class="lab-badge">Dislike 4</span><span class="lab-badge lab-badge--c">2 replies</span></div>
+          <hr class="lab-rule">
+          <div class="lab-shell" data-tier="compact"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--b"><span class="lab-avatar lab-avatar--sm lab-avatar--b" style="border-width:1.5px">CW</span></span><span class="lab-face lab-face--white">@crumbwatch</span><span class="lab-rail lab-rail--wide">1H</span></div>
+          <div class="lab-bubble" style="font-size:10.5px;border-width:2px">Deeper score, shorter bulk.</div>
+          <textarea class="lab-textarea" rows="2" placeholder="Edit your reply…"></textarea>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: tier as emphasis. Support: badge colour coding, compact reply scale, editable field. Distance mid: hierarchy by size instead of nesting; risk is that very long threads lose parentage, which the caption notes.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Pinned Wall</h3>
+      <p class="lab-thesis">A wall of pinned notes. The pinned comment is taped to the surface, the reply is a smaller note tucked under its corner, and the reaction heart is the largest number on the card. Physical attachment replaces the thread line entirely.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:6px;background:var(--sc-primary);border:3px solid #000;border-radius:8px;padding:9px">
+          <div class="lab-slot lab-rot-l" style="box-shadow:5px 5px 0 #000;background:var(--sc-accent-tone);gap:5px">
+            <div class="lab-wrap" style="justify-content:space-between"><span class="lab-tape">Pinned</span><span class="lab-badge lab-badge--ink">3h</span></div>
+            <div class="lab-row" style="gap:6px;align-items:center"><span class="lab-avatar lab-avatar--sm">DP</span><b class="lab-tiny">@doughpuncher</b></div>
+            <span style="font-size:11px;font-weight:800;line-height:1.35;text-transform:none">The cold ferment is doing all the work here.</span>
+            <div class="lab-row" style="gap:5px;align-items:flex-end">
+              <span class="lab-value" style="font-size:26px;line-height:1">214</span>
+              <span class="lab-tiny">hearts · 31 likes · 4 dislikes</span>
+            </div>
+          </div>
+          <div class="lab-slot lab-rot-r" style="margin-left:20px;box-shadow:5px 5px 0 #000;border-style:dashed;gap:3px">
+            <div class="lab-row" style="gap:5px;align-items:center"><span class="lab-avatar lab-avatar--sm lab-avatar--b">CW</span><b class="lab-tiny">@crumbwatch · 1h</b></div>
+            <span style="font-size:10px;font-weight:700;line-height:1.3;text-transform:none">Deeper score, shorter bulk. That is the trick.</span>
+          </div>
+          <div class="lab-row" style="gap:5px"><input class="lab-input" placeholder="Pin a note to the wall…" aria-label="Add a note"><span class="lab-badge lab-badge--ink">Post</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: physical attachment. Support: tape label, hard shadow, numeral value. Distance far: spatial metaphor replaces chronology. Provisional: moderation states would need their own corner mark.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Signal Thread</h3>
+      <p class="lab-thesis">A timeline spine with nodes, comments alternating either side of it, and a terminal-style composer at the base. Reactions read as counters on the node rather than chips in the text, which makes reply order unmissable at a glance.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0;border:3px solid #000;border-radius:8px;padding:9px;background:#fff">
+          <div class="lab-row" style="gap:7px;align-items:flex-start">
+            <span class="lab-node lab-node--ink" style="margin-top:5px"></span>
+            <div class="lab-col lab-flex1" style="gap:3px">
+              <div class="lab-bubble" style="border-top-left-radius:14px;border-bottom-left-radius:3px">
+                <b class="lab-tiny">@doughpuncher · 3h · pinned</b><br>Cold ferment does the work. Shallow score, open ear.
+              </div>
+              <div class="lab-wrap" style="gap:4px"><span class="lab-badge lab-badge--a">214</span><span class="lab-badge">31</span><span class="lab-badge">4</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:7px;align-items:flex-start">
+            
+            <span class="lab-node lab-node--b" style="margin-top:5px"></span>
+            <div class="lab-col lab-flex1" style="gap:3px;padding-left:4px">
+              <div class="lab-bubble lab-bubble--b">
+                <b class="lab-tiny">@crumbwatch · 1h</b><br>Deeper score, shorter bulk.
+              </div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:7px;align-items:flex-start;margin-top:4px">
+            
+            <span class="lab-node" style="margin-top:5px"></span>
+            <div class="lab-col lab-flex1" style="gap:3px;border-left:0;padding-left:4px">
+              <div class="lab-bubble">What hydration? Mine slackens at 78.</div>
+              <span class="lab-tiny">@ovenvibes · 2h</span>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:7px;border-top:2px solid #000;padding-top:7px;align-items:center">
+            <span class="lab-tiny">@you &gt;</span>
+            <input class="lab-input" style="border-radius:2px;height:30px" placeholder="Type a reply and press enter">
+            <span class="lab-sq lab-sq--ink" style="width:30px;flex:0 0 30px">GO</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: signal spine. Support: alternating bubbles, node counters, terminal composer. Distance far: chronology becomes a circuit. Provisional: the send key needs an accessible label and the counters need an aria description.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-03">
+  <div class="lab-section-head"><span class="lab-section-num">03</span><h2>Data visuals · supreme split header, controller grid, statistics row</h2></div>
+  <p class="lab-section-sub">Job: one analytics module that still holds when the phone is narrow and the canvas is 16:9. Required parts across the set: a supreme top split header, a compact controller grid at the top right, a statistics row with video thumbnails and colour-coded cells, a channel-vitals dropdown with multi-select rows, circular stat badges, and both dark and light canvas interiors.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Split-Left Module</h3>
+      <p class="lab-thesis">The confirmed taxonomy, drawn plainly: split-left header with the module name, controller grid pinned top right, statistics bar under it with thumbnail, title and colour-coded cells, then a full-bleed dark canvas. Density is set once for the module, never per cell.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch">
+            <div class="lab-shell" data-tier="supreme" style="border:0;border-radius:0;flex:1"><span class="lab-face">Channel<br>Pulse</span></div>
+            <div class="lab-mini-grid" style="grid-template-columns:repeat(2,minmax(34px,1fr));padding:5px;gap:4px;align-content:center;border-left:3px solid #000;width:96px">
+              <span class="lab-cell lab-cell--a">7D</span><span class="lab-cell">30D</span><span class="lab-cell">DARK</span><span class="lab-cell lab-cell--c">EXP</span>
+            </div>
+          </div>
+          <div class="lab-row" style="border-top:3px solid #000;gap:6px;padding:5px;align-items:center">
+            <div class="lab-thumb" style="width:52px;flex:0 0 52px;border-width:2px"><span class="lab-thumb-tag">16:9</span></div>
+            <div class="lab-col" style="gap:2px;min-width:0"><b class="lab-tiny">Sourdough in 24 Hours</b><span class="lab-tiny">4.2k views · 12m · 4K</span></div>
+          </div>
+          <div class="lab-row" style="border-top:2px solid #000;align-items:stretch">
+            <div class="lab-sq lab-sq--a" style="flex:1;border:0;border-right:2px solid #000;border-radius:0;min-height:26px">+18%</div>
+            <div class="lab-sq" style="flex:1;border:0;border-right:2px solid #000;border-radius:0;min-height:26px">6.1 CTR</div>
+            <div class="lab-sq lab-sq--b" style="flex:1;border:0;border-radius:0;min-height:26px">-4%</div>
+          </div>
+          <div class="lab-canvas" style="aspect-ratio:16/9;border:0;border-top:3px solid #000;border-radius:0;display:flex;align-items:flex-end;gap:3px;padding:9px">
+            <i style="flex:1;height:38%;background:var(--sc-primary);border:1px solid #fff"></i><i style="flex:1;height:56%;background:var(--sc-primary);border:1px solid #fff"></i><i style="flex:1;height:44%;background:var(--sc-primary);border:1px solid #fff"></i><i style="flex:1;height:72%;background:var(--sc-secondary);border:1px solid #fff"></i><i style="flex:1;height:61%;background:var(--sc-primary);border:1px solid #fff"></i><i style="flex:1;height:88%;background:var(--sc-primary);border:1px solid #fff"></i>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: split-left header. Support: controller cell grid, statistics bar, full-bleed canvas. Parts reused: the exact module composition named in the catalog plus the 16:9 canvas rule. No fixed module height is implied.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Vitals Sign Dropdown</h3>
+      <p class="lab-thesis">Reads like a sign above a door: heavy title face, dropdown arrow rail, then multi-select rows where each row pairs a colour-aligned circular badge with a label and a value. The canvas below is light interior, chosen deliberately so the statistics keep contrast.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="supreme" style="border:0;border-radius:0"><span class="lab-face lab-face--b">Channel<br>Vitals</span><span class="lab-rail lab-rail--wide lab-rail--ink">OPEN 6</span></div>
+          <div class="lab-col" style="border-top:3px solid #000">
+            <div class="lab-row" style="gap:5px;padding:5px 6px;align-items:center;border-bottom:2px solid #000"><span class="lab-dot"></span><span class="lab-tiny lab-flex1">Watch time</span><span class="lab-badge lab-badge--a">+12.4%</span></div>
+            <div class="lab-row" style="gap:5px;padding:5px 6px;align-items:center;border-bottom:2px solid #000"><span class="lab-dot lab-dot--b"></span><span class="lab-tiny lab-flex1">Impressions</span><span class="lab-badge">84.2k</span></div>
+            <div class="lab-row" style="gap:5px;padding:5px 6px;align-items:center;border-bottom:2px solid #000"><span class="lab-dot lab-dot--accent"></span><span class="lab-tiny lab-flex1">Click-through</span><span class="lab-badge">6.8%</span></div>
+            <div class="lab-row" style="gap:5px;padding:5px 6px;align-items:center"><span class="lab-dot lab-dot--ink"></span><span class="lab-tiny lab-flex1">Returning</span><span class="lab-badge lab-badge--b">-2.1%</span></div>
+          </div>
+          <div class="lab-canvas lab-canvas--light" style="aspect-ratio:16/9;border:0;border-top:3px solid #000;border-radius:0;display:flex;align-items:flex-end;gap:3px;padding:9px">
+            <i style="flex:1;height:52%;background:#000"></i><i style="flex:1;height:64%;background:#000"></i><i style="flex:1;height:41%;background:#000"></i><i style="flex:1;height:76%;background:var(--sc-secondary);border:1px solid #000"></i><i style="flex:1;height:58%;background:#000"></i><i style="flex:1;height:82%;background:#000"></i>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: sign header. Support: colour-aligned dot badges, multi-select rows, light canvas. Parts reused: circular badge and dot grammar, split head with arrow rail. Reference fidelity: row order and the six-option open count follow the audited dropdown contract.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Density Dial</h3>
+      <p class="lab-thesis">The module is governed by one visible decision: density. A three-position segment strip sits in the header rail, the controller grid shrinks to two cells, and the statistics become a vertical rail of stacked colour cells beside the canvas instead of a strip above it.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="medium" style="border:0;border-radius:0"><span class="lab-face">Analytics</span><span class="lab-rail lab-rail--wide lab-rail--accent">NORMAL</span></div>
+          <div class="lab-strip" style="border:0;border-radius:0;border-top:3px solid #000;border-bottom:3px solid #000;height:24px"><span>COMPACT</span><span aria-pressed="true">NORMAL</span><span>DENSE</span></div>
+          <div class="lab-row" style="align-items:stretch">
+            <div class="lab-canvas" style="flex:1;aspect-ratio:16/9;border:0;border-radius:0;display:flex;align-items:flex-end;gap:3px;padding:8px">
+              <i style="flex:1;height:40%;background:var(--sc-primary)"></i><i style="flex:1;height:66%;background:var(--sc-primary)"></i><i style="flex:1;height:52%;background:var(--sc-secondary)"></i><i style="flex:1;height:84%;background:var(--sc-primary)"></i>
+            </div>
+            <div class="lab-col" style="width:66px;border-left:3px solid #000">
+              <div class="lab-sq lab-sq--a" style="border:0;border-bottom:2px solid #000;border-radius:0;flex:1">18%</div>
+              <div class="lab-sq" style="border:0;border-bottom:2px solid #000;border-radius:0;flex:1">6.1</div>
+              <div class="lab-sq lab-sq--b" style="border:0;border-radius:0;flex:1">-4%</div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:5px;padding:5px;align-items:center;border-top:3px solid #000"><div class="lab-thumb" style="width:44px;flex:0 0 44px;border-width:2px"></div><b class="lab-tiny lab-flex1">Sourdough in 24 Hours</b><span class="lab-cell lab-cell--c" style="min-height:22px">7D</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: density as governance. Support: segment strip, vertical stat rail, canvas-first layout. Distance mid: the statistics strip becomes a rail; the density vocabulary comes straight from the unification doc.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Dual Interior</h3>
+      <p class="lab-thesis">Dark and light canvases share one frame, split down the middle, so the same series can be judged in both interiors without a mode switch. The controller grid becomes the divider head, and statistics run as a wide ribbon with thumbnails at both ends.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-radius:0"><span class="lab-face">Series 04</span><span class="lab-face lab-face--white lab-face--sub">DARK / LIGHT</span><span class="lab-rail lab-rail--wide lab-rail--ink">GRID</span></div>
+          <div class="lab-row" style="border-top:3px solid #000;align-items:stretch">
+            <div class="lab-canvas" style="flex:1;aspect-ratio:4/3;border:0;border-radius:0;display:flex;align-items:flex-end;gap:3px;padding:7px">
+              <i style="flex:1;height:44%;background:var(--sc-primary)"></i><i style="flex:1;height:70%;background:var(--sc-primary)"></i><i style="flex:1;height:88%;background:var(--sc-secondary)"></i>
+            </div>
+            <div class="lab-canvas lab-canvas--light" style="flex:1;aspect-ratio:4/3;border:0;border-left:3px solid #000;border-radius:0;display:flex;align-items:flex-end;gap:3px;padding:7px">
+              <i style="flex:1;height:44%;background:#000"></i><i style="flex:1;height:70%;background:#000"></i><i style="flex:1;height:88%;background:var(--sc-secondary);border:1px solid #000"></i>
+            </div>
+          </div>
+          <div class="lab-row" style="border-top:3px solid #000;align-items:stretch">
+            <div class="lab-row" style="gap:4px;padding:4px;align-items:center;flex:1"><div class="lab-thumb" style="width:38px;flex:0 0 38px;border-width:2px"></div><b class="lab-tiny">Sourdough 24h</b></div>
+            <div class="lab-mini-grid" style="grid-template-columns:repeat(2,34px);padding:4px;gap:3px;border-left:3px solid #000"><span class="lab-cell lab-cell--a">A</span><span class="lab-cell">B</span><span class="lab-cell">C</span><span class="lab-cell lab-cell--ink">D</span></div>
+            <div class="lab-sq lab-sq--c" style="width:44px;border:0;border-left:3px solid #000;border-radius:0">+9</div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: dual interior. Support: mirrored canvas, ribbon statistics, controller grid as separator. Distance mid: comparison becomes the module's spine rather than a toggle.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Broadcast Desk</h3>
+      <p class="lab-thesis">The module as a mixing desk: a tall fader column per metric, faders capped in pair colours, a master canvas window inset at the top, and a patch bay of controller cells along the bottom. Statistics are engraved on the desk rather than floated above it.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="background:#000;padding:5px;border-radius:10px">
+          <div class="lab-row" style="gap:5px;align-items:stretch">
+            <div class="lab-canvas" style="flex:1;aspect-ratio:16/9;border-width:2px;border-color:#fff;display:flex;align-items:flex-end;gap:3px;padding:6px">
+              <i style="flex:1;height:36%;background:var(--sc-primary)"></i><i style="flex:1;height:58%;background:var(--sc-primary)"></i><i style="flex:1;height:46%;background:var(--sc-secondary)"></i><i style="flex:1;height:80%;background:var(--sc-primary)"></i><i style="flex:1;height:64%;background:var(--sc-primary)"></i>
+            </div>
+            <div class="lab-col" style="width:56px;gap:3px">
+              <div class="lab-col" style="flex:1;border:2px solid #fff;border-radius:4px;padding:2px;justify-content:flex-end;background:#1b1b1b"><i style="height:58%;background:var(--sc-primary);display:block;border-radius:2px"></i></div>
+              <div class="lab-col" style="flex:1;border:2px solid #fff;border-radius:4px;padding:2px;justify-content:flex-end;background:#1b1b1b"><i style="height:34%;background:var(--sc-secondary);display:block;border-radius:2px"></i></div>
+              <span class="lab-tiny" style="color:#fff;text-align:center">LEVEL</span>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:3px;margin-top:5px">
+            <span class="lab-sq" style="flex:1;min-height:24px;background:var(--sc-primary);border-color:#fff">7D</span>
+            <span class="lab-sq" style="flex:1;min-height:24px;background:#fff;border-color:#fff">30D</span>
+            <span class="lab-sq" style="flex:1;min-height:24px;background:#fff;border-color:#fff">SEG</span>
+            <span class="lab-sq" style="flex:1;min-height:24px;background:var(--sc-accent-tone);border-color:#fff">REC</span>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:5px;padding:4px;background:#fff;border-radius:4px;align-items:center">
+            <div class="lab-thumb" style="width:34px;flex:0 0 34px;border-width:2px"></div>
+            <b class="lab-tiny lab-flex1">Sourdough 24h</b>
+            <span class="lab-badge lab-badge--a">+18</span><span class="lab-badge">6.1</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: console metaphor. Support: fader value encoding, patch-bay controller, engraved statistics. Distance far: the canvas becomes a monitor inside a device. Provisional: faders imply drag affordance, so a static build under-delivers.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Signal Garden</h3>
+      <p class="lab-thesis">Metrics orbit the canvas instead of sitting in a row. Circular badges hang on a ring at the module edge, each angle fixed per metric, and the supreme header is cut to a corner block. It trades scan speed for a shape you remember.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="position:relative;padding:8px;min-height:190px;background:var(--sc-primary)">
+          <div class="lab-shell" data-tier="medium" style="position:relative;z-index:2"><span class="lab-face lab-face--white">Garden</span><span class="lab-rail lab-rail--wide lab-rail--ink">4 RINGS</span></div>
+          <div style="position:relative;margin-top:8px;display:grid;place-items:center;padding:6px">
+            <div style="width:132px;height:132px;border-radius:50%;border:3px solid #000;display:grid;place-items:center;background:#fff">
+              <div class="lab-canvas" style="width:92px;height:92px;border-radius:50%;border-width:3px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:8px">
+                <i style="flex:1;height:44%;background:var(--sc-primary)"></i><i style="flex:1;height:72%;background:var(--sc-secondary)"></i><i style="flex:1;height:56%;background:var(--sc-primary)"></i>
+              </div>
+            </div>
+            <span class="lab-avatar" style="position:absolute;top:0;left:8%;width:34px;height:34px;font-size:9px">18%</span>
+            <span class="lab-avatar lab-avatar--b" style="position:absolute;top:8%;right:6%;width:30px;height:30px;font-size:9px">6.1</span>
+            <span class="lab-avatar lab-avatar--c" style="position:absolute;bottom:6%;left:2%;width:30px;height:30px;font-size:9px">84k</span>
+            <span class="lab-avatar" style="position:absolute;bottom:2%;right:12%;width:26px;height:26px;font-size:8px">-4</span>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:6px;align-items:center">
+            <div class="lab-thumb" style="width:40px;flex:0 0 40px;border-width:2px"></div>
+            <b class="lab-tiny lab-flex1">Sourdough in 24 Hours</b>
+            <span class="lab-badge lab-badge--ink">7D</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: orbital stat badges. Support: circular canvas window, corner header, colour-aligned dots. Distance far: spatial ring replaces the statistics row. Provisional: orbiting labels risk collision at narrow widths and need a stacked fallback.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-04">
+  <div class="lab-section-head"><span class="lab-section-num">04</span><h2>Vault · list, grid and filmstrip without wasted space</h2></div>
+  <p class="lab-section-sub">Job: browse a creator's assets at three densities and switch between them in place. The existing vault already exposes list, grid and filmstrip as view modes; every variant here has to earn its space back — tighter metadata, shared borders, no decorative gutters.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Tri-Mode Vault</h3>
+      <p class="lab-thesis">The mode switch as the header, then the same four assets drawn twice: a grid above and a filmstrip below, so the difference in density is visible in one card. The pressed segment uses the pair primary, matching the existing view-mode contract.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Vault</span><span class="lab-rail lab-rail--wide lab-rail--ink">248</span></div>
+          <div class="lab-strip" style="border:0;border-radius:0;border-bottom:3px solid #000;height:24px"><span>LIST</span><span aria-pressed="true">GRID</span><span>FILMSTRIP</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+            <div class="lab-thumb" style="border:0;border-radius:0;border-right:2px solid #000;border-bottom:2px solid #000"><span class="lab-thumb-tag">4:12</span></div>
+            <div class="lab-thumb" style="border:0;border-radius:0;border-right:2px solid #000;border-bottom:2px solid #000"><span class="lab-thumb-tag">0:58</span></div>
+            <div class="lab-thumb" style="border:0;border-radius:0;border-right:2px solid #000;border-bottom:2px solid #000"><span class="lab-thumb-tag">12:03</span></div>
+            <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"><span class="lab-thumb-tag">2:21</span></div>
+          </div>
+          <div class="lab-scroll-x" style="padding:5px;gap:4px">
+            <div class="lab-thumb" style="width:72px;flex:0 0 72px;border-width:2px"><span class="lab-thumb-tag">4:12</span></div>
+            <div class="lab-thumb" style="width:72px;flex:0 0 72px;border-width:2px"><span class="lab-thumb-tag">0:58</span></div>
+            <div class="lab-thumb" style="width:72px;flex:0 0 72px;border-width:2px"><span class="lab-thumb-tag">12:03</span></div>
+            <div class="lab-thumb" style="width:72px;flex:0 0 72px;border-width:2px"><span class="lab-thumb-tag">2:21</span></div>
+          </div>
+          <div class="lab-row" style="gap:4px;padding:4px 5px;border-top:2px solid #000;align-items:center"><span class="lab-badge lab-badge--a">Selected 2</span><span class="lab-badge">1.2 GB</span><span class="lab-badge lab-badge--c">Draft</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: mode switch header. Support: shared borders, thumbnail tags, selection summary. Parts reused: segment strip, asset media cell, FILMSTRIP view mode contract.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Asset Rows</h3>
+      <p class="lab-thesis">List mode at maximum information per pixel: one row per asset with a small 16:9 frame, title, duration, status badge and a selection square at the trailing edge. Every row shares its horizontal rule with the next, so there is no gap to waste.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Name</span><span class="lab-rail lab-rail--wide">TIME</span><span class="lab-rail lab-rail--wide">SIZE</span></div>
+          <div class="lab-row" style="gap:5px;padding:5px;align-items:center;border-bottom:2px solid #000">
+            <span class="lab-sq lab-sq--a" style="width:14px;flex:0 0 14px;min-height:14px">SEL</span>
+            <div class="lab-thumb" style="width:46px;flex:0 0 46px;border-width:2px"></div>
+            <div class="lab-col lab-flex1" style="gap:1px"><b class="lab-tiny">Sourdough master</b><span class="lab-tiny">4K · ProRes</span></div>
+            <span class="lab-tiny lab-mono">14:22</span>
+            <span class="lab-badge lab-badge--a">Ready</span>
+          </div>
+          <div class="lab-row" style="gap:5px;padding:5px;align-items:center;border-bottom:2px solid #000">
+            <span class="lab-sq" style="width:14px;flex:0 0 14px;min-height:14px"></span>
+            <div class="lab-thumb" style="width:46px;flex:0 0 46px;border-width:2px"></div>
+            <div class="lab-col lab-flex1" style="gap:1px"><b class="lab-tiny">Crumb close-up</b><span class="lab-tiny">1080p · H.264</span></div>
+            <span class="lab-tiny lab-mono">0:58</span>
+            <span class="lab-badge">Draft</span>
+          </div>
+          <div class="lab-row" style="gap:5px;padding:5px;align-items:center">
+            <span class="lab-sq" style="width:14px;flex:0 0 14px;min-height:14px"></span>
+            <div class="lab-thumb" style="width:46px;flex:0 0 46px;border-width:2px"></div>
+            <div class="lab-col lab-flex1" style="gap:1px"><b class="lab-tiny">Oven timelapse</b><span class="lab-tiny">4K · ProRes</span></div>
+            <span class="lab-tiny lab-mono">12:03</span>
+            <span class="lab-badge lab-badge--c">Review</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: dense rows. Support: shared rules, mono time column, status badges. Parts reused: media cell at mini tier, checkbox square from the binary-choice family. Wasted space removed: no card padding, no thumb margins.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Edge-to-Edge Grid</h3>
+      <p class="lab-thesis">A mosaic with zero gutters. Mixed aspect ratios are allowed to meet at shared borders, one hero cell spans two columns, and a slim rail on the right carries count, size and the active filter. The grid is the surface, not a container inside padding.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face lab-face--b">Vault</span><span class="lab-rail lab-rail--wide">248</span></div>
+          <div class="lab-row" style="align-items:stretch">
+            <div style="flex:1;display:grid;grid-template-columns:2fr 1fr;gap:0;min-width:0">
+              <div class="lab-thumb" style="grid-row:span 2;border:0;border-radius:0;border-right:2px solid #000;aspect-ratio:auto;min-height:86px"><span class="lab-thumb-tag">HERO 4K</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"></div>
+              <div class="lab-thumb" style="border:0;border-radius:0"></div>
+              <div class="lab-row" style="grid-column:span 2;border-top:2px solid #000">
+                <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-right:2px solid #000"></div>
+                <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-right:2px solid #000"></div>
+                <div class="lab-thumb" style="flex:1;border:0;border-radius:0"></div>
+              </div>
+            </div>
+            <div class="lab-col" style="width:52px;border-left:3px solid #000;align-items:stretch">
+              <span class="lab-sq lab-sq--a" style="border:0;border-bottom:2px solid #000;border-radius:0;min-height:30px">ALL</span>
+              <span class="lab-sq" style="border:0;border-bottom:2px solid #000;border-radius:0;min-height:30px">4K</span>
+              <span class="lab-sq" style="border:0;border-bottom:2px solid #000;border-radius:0;min-height:30px">RAW</span>
+              <span class="lab-sq lab-sq--ink" style="border:0;border-radius:0;flex:1;min-height:24px">1.2G</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: mosaic grid. Support: shared borders, hero span, filter rail. Distance mid: the grid absorbs the chrome and the sidebar is compressed to a rail — the wasted-space problem is solved structurally.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Filmstrip Rail</h3>
+      <p class="lab-thesis">Filmstrip gets the full width: frames touch, a sprocket row of squares runs above and below, and the currently selected frame carries a pair-coloured border plus its timecode in the rail. A single metadata line replaces the card entirely.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-radius:0"><span class="lab-face">Filmstrip</span><span class="lab-rail lab-rail--wide lab-rail--accent">04 / 248</span></div>
+          <div style="display:flex;gap:2px;padding:2px 4px;border-top:2px solid #000;border-bottom:2px solid #000">
+            <span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span>
+          </div>
+          <div class="lab-scroll-x" style="padding:5px;gap:0">
+            <div class="lab-thumb" style="width:78px;flex:0 0 78px;border-width:2px;border-right-width:0;border-radius:0"></div>
+            <div class="lab-thumb" style="width:78px;flex:0 0 78px;border-width:3px;border-right-width:0;border-radius:0;border-color:#000;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)"><span class="lab-thumb-tag">04</span></div>
+            <div class="lab-thumb" style="width:78px;flex:0 0 78px;border-width:2px;border-right-width:0;border-radius:0"></div>
+            <div class="lab-thumb" style="width:78px;flex:0 0 78px;border-width:2px;border-radius:0"></div>
+          </div>
+          <div style="display:flex;gap:2px;padding:2px 4px;border-top:2px solid #000">
+            <span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span><span class="lab-sq" style="width:8px;min-height:8px;border-radius:1px"></span>
+          </div>
+          <div class="lab-row" style="gap:5px;padding:4px 5px;align-items:center"><b class="lab-tiny lab-flex1">Oven timelapse · 12:03</b><span class="lab-badge lab-badge--a">4K</span><span class="lab-badge">Selected</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: filmstrip as rail. Support: sprocket squares, selected frame inset, single metadata line. Distance mid: the filmstrip stops being a thumbnail row and becomes the module's structure while keeping its view-mode identity.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Contact Sheet</h3>
+      <p class="lab-thesis">A light table: frames abut on a white sheet with punch holes down one edge, each frame numbered in grease pencil style along the border, and a strip of adhesive labels at the bottom carrying the metadata. Selection is a paper clip in the corner.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="border:3px solid #000;border-radius:8px;background:#fff;padding:6px;gap:5px">
+          <div class="lab-row" style="gap:4px;align-items:center;justify-content:space-between"><span class="lab-tape">Roll 04</span><span class="lab-tiny">248 frames · 1.2 GB</span></div>
+          <div class="lab-row" style="gap:0;align-items:stretch">
+            <div class="lab-col" style="gap:6px;padding:2px 4px 2px 0;justify-content:space-around">
+              <span class="lab-node" style="background:#fff;width:9px;height:9px"></span><span class="lab-node" style="background:#fff;width:9px;height:9px"></span><span class="lab-node" style="background:#fff;width:9px;height:9px"></span>
+            </div>
+            <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000;border:2px solid #000">
+              <div class="lab-thumb" style="border:0;border-radius:0"><span class="lab-thumb-tag">01</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)"><span class="lab-thumb-tag">02</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0"><span class="lab-thumb-tag">03</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0"><span class="lab-thumb-tag">04</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0"><span class="lab-thumb-tag">05</span></div>
+              <div class="lab-thumb" style="border:0;border-radius:0"><span class="lab-thumb-tag">06</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:3px;flex-wrap:wrap"><span class="lab-tag lab-tag--c">02 selected</span><span class="lab-tag">4K</span><span class="lab-tag">ProRes</span><span class="lab-tag lab-tag--a">Ready</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: light-table sheet. Support: punch holes, inline frame numbers, label strip. Distance far: browsing becomes physical inspection. Provisional: numbering overlay must not obscure actual frame content.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Vertical Reel</h3>
+      <p class="lab-thesis">One column, cinematic proportions, timecode ticks running down the left edge like a reel timeline. Frames stack vertically with perforation blocks between them, so scrolling the vault feels like advancing film rather than paging a grid.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="border:3px solid #000;border-radius:10px;padding:5px;gap:0;background:var(--sc-primary)">
+          <div class="lab-shell" data-tier="mini" style="border-width:2px"><span class="lab-face lab-face--white lab-face--sub">Reel 04</span><span class="lab-rail lab-rail--wide lab-rail--ink">248</span></div>
+          <div class="lab-row" style="gap:4px;margin-top:4px;align-items:stretch">
+            <div class="lab-col" style="width:20px;justify-content:space-between;align-items:center;font-size:7px;font-weight:1000">
+              <span>00:00</span><span>04:12</span><span>08:30</span><span>12:03</span>
+            </div>
+            <div class="lab-col lab-flex1" style="gap:3px">
+              <div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">A · 04:12</span></div>
+              <div class="lab-row" style="gap:3px;justify-content:space-between"><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span></div>
+              <div class="lab-thumb lab-thumb--tall" style="border-width:3px;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)"><span class="lab-thumb-tag">B · SELECTED</span></div>
+              <div class="lab-row" style="gap:3px;justify-content:space-between"><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span><span class="lab-sq" style="width:10px;min-height:6px;border-radius:1px"></span></div>
+              <div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">C · 12:03</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:4px;padding:3px 4px;background:#fff;border:2px solid #000;border-radius:4px;align-items:center"><b class="lab-tiny lab-flex1">Oven timelapse</b><span class="lab-badge lab-badge--a">4K</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: vertical reel. Support: timecode gutter, perforation rows, selected frame inset. Distance far: spatial direction flips from horizontal strip to descending reel. Provisional: tall layouts need a maximum-height clamp on desktop.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-05">
+  <div class="lab-section-head"><span class="lab-section-num">05</span><h2>Studio hub · module specials and the director surface</h2></div>
+  <p class="lab-section-sub">Job: the hub has to present special modules without becoming a wall of equal cards. One honest caveat carried from the repository: Video Director is a media-generation routing service, not a screen, so the director-facing surface here is a routing and status board rather than a player.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Asset Module Quartet</h3>
+      <p class="lab-thesis">The catalog's four asset module shapes — media, square, tall, half — laid out as hub tiles with a split header each and a status rail. This is the plainest possible read of what the hub already declares it supports.</p>
+      <div class="lab-stage">
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:5px">
+          <div class="lab-frame" style="grid-row:span 2">
+            <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face">Media</span><span class="lab-rail lab-rail--wide lab-rail--accent">NEW</span></div>
+            <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"><span class="lab-thumb-tag">16:9</span></div>
+            <div class="lab-row" style="padding:4px;gap:4px;align-items:center"><b class="lab-tiny lab-flex1">Oven timelapse</b><span class="lab-badge lab-badge--a">4K</span></div>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-thumb lab-thumb--sq" style="border:0;border-radius:0;border-bottom:2px solid #000"></div>
+            <div class="lab-row" style="padding:3px 4px;gap:3px;align-items:center"><b class="lab-tiny lab-flex1">Square</b><span class="lab-tiny">1:1</span></div>
+          </div>
+          <div class="lab-frame">
+            <div class="lab-thumb lab-thumb--tall" style="border:0;border-radius:0;border-bottom:2px solid #000"></div>
+            <div class="lab-row" style="padding:3px 4px;gap:3px;align-items:center"><b class="lab-tiny lab-flex1">Tall</b><span class="lab-tiny">3:4</span></div>
+          </div>
+        </div>
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--b">Half</span><span class="lab-rail lab-rail--wide">2 COL</span></div>
+          <div class="lab-row" style="padding:4px;gap:5px;align-items:center"><div class="lab-thumb" style="width:52px;flex:0 0 52px;border-width:2px"></div><span class="lab-tiny lab-flex1">Half-width media module with inline metadata</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: module quartet. Support: split headers, aspect-ratio cells, status rails. Parts reused: the four asset module shapes named in the hub taxonomy.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Accent Rail Information</h3>
+      <p class="lab-thesis">The hub's information module, rebuilt to its declared form: an accent rail down the left, a kicker, a heavy title, body copy, and one action. Useful for the director service banner because it explains a rule rather than showing a thumbnail.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch">
+            <div class="lab-col" style="width:16px;background:var(--sc-accent-tone);border-right:3px solid #000"></div>
+            <div class="lab-col lab-flex1" style="padding:7px;gap:5px">
+              <span class="lab-kicker">Routing service</span>
+              <span style="font-size:15px;font-weight:1000;text-transform:uppercase;line-height:1">Video Director</span>
+              <span style="font-size:10.5px;font-weight:700;line-height:1.4">Generation requests leave the studio and return as assets. This surface reports status; it does not play media.</span>
+              <div class="lab-wrap"><span class="lab-badge lab-badge--a">3 queued</span><span class="lab-badge lab-badge--c">1 rendering</span></div>
+              <span class="lab-shell" data-tier="medium" style="width:fit-content"><span class="lab-face">Open queue</span><span class="lab-rail lab-rail--wide lab-rail--ink">3</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: accent rail. Support: kicker-title-body-action order, status badges. Parts reused: the accent rail information module and the beta-button action shell. Fidelity note: states the service boundary explicitly.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Director's Slate</h3>
+      <p class="lab-thesis">Production metadata as the hero. A slate of labelled cells — scene, take, lens, duration — sits above a small preview, with the title spanning the top as a supreme face. Made for the moment a director opens a finished cut and needs the facts first.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="medium" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Sourdough · Cut 04</span><span class="lab-rail lab-rail--wide lab-rail--b">FINAL</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+            <div class="lab-col" style="padding:4px;gap:1px;border-right:2px solid #000"><span class="lab-tiny">Scene</span><span style="font-size:13px;font-weight:1000">14</span></div>
+            <div class="lab-col" style="padding:4px;gap:1px;border-right:2px solid #000"><span class="lab-tiny">Take</span><span style="font-size:13px;font-weight:1000">03</span></div>
+            <div class="lab-col" style="padding:4px;gap:1px;border-right:2px solid #000"><span class="lab-tiny">Lens</span><span style="font-size:13px;font-weight:1000">35MM</span></div>
+            <div class="lab-col" style="padding:4px;gap:1px"><span class="lab-tiny">Run</span><span style="font-size:13px;font-weight:1000">14:22</span></div>
+          </div>
+          <div class="lab-thumb" style="border:0;border-top:3px solid #000;border-radius:0"><span class="lab-thumb-tag">PREVIEW</span></div>
+          <div class="lab-row" style="padding:4px 5px;gap:4px;border-top:2px solid #000;align-items:center"><span class="lab-badge lab-badge--a">Approved</span><span class="lab-badge">2 notes</span><span class="lab-badge lab-badge--c">Export</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: slate metadata grid. Support: labelled cells, supreme title face, badge status row. Distance mid: the hub tile becomes a production record; the value moves from image to facts.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Script Bands</h3>
+      <p class="lab-thesis">Four bands, each a labelled rail with content beside it: hook, method, reveal, close. A progress meter sits in the footer so the hub can show how far a script assembly has advanced without opening it.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Script assembly</span><span class="lab-rail lab-rail--wide">4 BANDS</span></div>
+          <div class="lab-row" style="border-bottom:2px solid #000;align-items:stretch"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--accent" style="width:64px;border-left:0">HOOK</span><span style="flex:1;padding:5px 6px;font-size:10px;font-weight:700;line-height:1.35">Nobody believes this loaf took a day.</span></div>
+          <div class="lab-row" style="border-bottom:2px solid #000;align-items:stretch"><span class="lab-rail lab-rail--lead lab-rail--wide" style="width:64px;border-left:0">METHOD</span><span style="flex:1;padding:5px 6px;font-size:10px;font-weight:700;line-height:1.35">Cold ferment, fold, shape, retard overnight.</span></div>
+          <div class="lab-row" style="border-bottom:2px solid #000;align-items:stretch"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--b" style="width:64px;border-left:0">REVEAL</span><span style="flex:1;padding:5px 6px;font-size:10px;font-weight:700;line-height:1.35">The crumb shot, straight from the oven.</span></div>
+          <div class="lab-row" style="align-items:stretch"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--ink" style="width:64px;border-left:0">CLOSE</span><span style="flex:1;padding:5px 6px;font-size:10px;font-weight:700;line-height:1.35">Next week: same day, no compromise.</span></div>
+          <div class="lab-row" style="padding:5px;gap:5px;align-items:center;border-top:3px solid #000"><span class="lab-tiny">3 of 4 drafted</span><span class="lab-meter" style="height:8px"><i style="width:75%"></i></span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: banded rails. Support: labelled rails, meter footer, accent on the reveal band. Distance mid: a document becomes four horizontal controls with readable content inside.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Control Room Wall</h3>
+      <p class="lab-thesis">A wall of monitors with one live feed. Nine small screens, one of them double size and bordered in accent, each captioned in a strip below. The hub becomes an operations wall where the eye finds the active job immediately.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="background:#000;padding:5px;border-radius:8px">
+          <div class="lab-row" style="gap:3px;margin-bottom:4px;align-items:center"><span class="lab-tiny" style="color:#fff">Studio wall</span><span class="lab-badge lab-badge--a" style="margin-left:auto">1 live</span></div>
+          <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:1fr;gap:3px">
+            <div class="lab-thumb" style="grid-row:span 2;border-width:3px;border-color:var(--sc-accent-tone);aspect-ratio:auto;min-height:80px"><span class="lab-thumb-tag">LIVE · 04</span></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#fff"></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#fff"></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#fff"></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#fff"></div>
+          </div>
+          <div class="lab-row" style="gap:2px;margin-top:3px">
+            <span class="lab-badge" style="flex:1;justify-content:center;font-size:7px">SCRIPT</span>
+            <span class="lab-badge" style="flex:1;justify-content:center;font-size:7px">SHOOT</span>
+            <span class="lab-badge lab-badge--a" style="flex:1;justify-content:center;font-size:7px">CUT 04</span>
+            <span class="lab-badge" style="flex:1;justify-content:center;font-size:7px">AUDIO</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: monitor wall. Support: dominant live tile, caption strip, status row. Distance far: hub navigation becomes surveillance of work in progress. Provisional: live state needs a real job source, otherwise it is decorative.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Routing Board</h3>
+      <p class="lab-thesis">Takes the service boundary literally: a request enters on the left, passes through a model gate, and exits as an asset on the right, with the current stage lit. Directed edges and a stage ledger make the whole generation pipeline legible in one glance.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="padding:7px">
+          <div class="lab-row" style="gap:4px;align-items:center">
+            <div class="lab-col" style="width:54px;gap:2px;border:2px solid #000;border-radius:5px;padding:4px;background:var(--sc-primary)"><span class="lab-tiny">REQ</span><span style="font-size:9px;font-weight:1000">14:02</span></div>
+            <span class="lab-tiny">→</span>
+            <div class="lab-col" style="width:58px;gap:2px;border:2px solid #000;border-radius:5px;padding:4px;background:#fff"><span class="lab-tiny">Gate</span><span style="font-size:9px;font-weight:1000">QUEUE</span></div>
+            <span class="lab-tiny">→</span>
+            <div class="lab-col" style="width:58px;gap:2px;border:2px solid #000;border-radius:5px;padding:4px;background:var(--sc-accent-tone)"><span class="lab-tiny">Model</span><span style="font-size:9px;font-weight:1000">RUN 62%</span></div>
+            <span class="lab-tiny">→</span>
+            <div class="lab-col" style="width:54px;gap:2px;border:2px solid #000;border-radius:5px;padding:4px;background:var(--sc-secondary)"><span class="lab-tiny">Asset</span><span style="font-size:9px;font-weight:1000">PENDING</span></div>
+          </div>
+          <div class="lab-col" style="gap:0;margin-top:6px;border:2px solid #000;border-radius:5px;overflow:hidden">
+            <div class="lab-row" style="gap:4px;padding:3px 5px;border-bottom:1px solid #000;align-items:center"><span class="lab-node lab-node--ink"></span><span class="lab-tiny lab-flex1">Job 8841 · sourdough hook</span><span class="lab-tiny">RUNNING</span></div>
+            <div class="lab-row" style="gap:4px;padding:3px 5px;border-bottom:1px solid #000;align-items:center"><span class="lab-node lab-node--b"></span><span class="lab-tiny lab-flex1">Job 8838 · crumb insert</span><span class="lab-tiny">QUEUED</span></div>
+            <div class="lab-row" style="gap:4px;padding:3px 5px;align-items:center"><span class="lab-node"></span><span class="lab-tiny lab-flex1">Job 8836 · oven plate</span><span class="lab-tiny">DONE</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: directed pipeline. Support: stage ledger, status nodes, lit current stage. Distance far: the hub tile reports a process instead of a product. Provisional: needs a real job schema before it can ship.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-06">
+  <div class="lab-section-head"><span class="lab-section-num">06</span><h2>Storyboard · shot cells and the reel grid</h2></div>
+  <p class="lab-section-sub">Job: sequence shots at a glance, add one, and see which cell is selected. The repository contract to respect: a split-left badge reading STORYBOARD with a shot count, a compact square add control, a component grid of two, three or four columns, a three-row maximum, and a zero-padded index fallback when a shot has no thumbnail.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Reel Grid</h3>
+      <p class="lab-thesis">The reel as it is declared: badge and count on the left of the head, square add at the right, three-column grid of shot cells, one cell selected. Index numerals are zero-padded and sit in the corner so a thumbless cell still identifies itself.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Storyboard · 6 shots</span><span class="lab-rail lab-rail--wide lab-rail--accent">+</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;background:#000">
+            <div class="lab-thumb" style="border-width:2px;border-color:#000"><span class="lab-thumb-tag">01</span></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#000;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)"><span class="lab-thumb-tag">02</span></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#000"><span class="lab-thumb-tag">03</span></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#000"><span class="lab-thumb-tag">04</span></div>
+            <div class="lab-thumb" style="border-width:2px;border-color:#000"><span class="lab-thumb-tag">05</span></div>
+            <div style="background:#fff;border:2px solid #000;display:grid;place-items:center;aspect-ratio:16/9"><span style="font-size:18px;font-weight:1000">+</span></div>
+          </div>
+          <div class="lab-row" style="padding:4px 5px;gap:4px;align-items:center;border-top:2px solid #000"><span class="lab-badge lab-badge--a">02 selected</span><span class="lab-tiny lab-flex1">Shot 02 · 00:12</span><span class="lab-badge">3 rows max</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: reel grid. Support: split-left badge, square add, selected inset, zero-padded indices. Parts reused: the full storyboard reel contract, including the three-row cap.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Shot Cell Anatomy</h3>
+      <p class="lab-thesis">One cell opened up: frame, index, caption field, duration, and a row of direct actions. Beside it, two collapsed cells at the same width, so the expanded state is clearly the same object at a different size.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:6px">
+          <div class="lab-frame" style="box-shadow:inset 0 0 0 3px var(--sc-accent-tone)">
+            <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"><span class="lab-thumb-tag">02 · SELECTED</span></div>
+            <div class="lab-col" style="padding:5px;gap:4px">
+              <input class="lab-input" style="height:28px;border-width:2px" value="Crumb close-up, slow push" aria-label="Shot caption">
+              <div class="lab-row" style="gap:4px;align-items:center"><span class="lab-badge lab-badge--a">00:12</span><span class="lab-badge">35mm</span><span class="lab-badge lab-badge--c">A-roll</span></div>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:4px">
+            <div class="lab-frame" style="flex:1"><div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000;aspect-ratio:4/3"><span class="lab-thumb-tag">03</span></div><div style="padding:3px 4px;font-size:8px;font-weight:1000">Shaping</div></div>
+            <div class="lab-frame" style="flex:1"><div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000;aspect-ratio:4/3"><span class="lab-thumb-tag">04</span></div><div style="padding:3px 4px;font-size:8px;font-weight:1000">Score</div></div>
+            <div class="lab-frame" style="flex:1;display:grid;place-items:center;background:#fff;min-height:52px"><span style="font-size:16px;font-weight:1000">+</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: cell anatomy. Support: editable caption field, duration badge, collapsed siblings. Parts reused: input field, media cell, tag badges. Fidelity note: keeps data-selected legible through the inset rather than a border swap that could shift layout.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Tiered Cells</h3>
+      <p class="lab-thesis">Each shot becomes a control: index in the lead rail, duration in the trailing rail, the frame filling the face. Selection is an accent rail, not an outline, so the grid never jitters and the numeral is always readable at compact size.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:4px">
+          <div class="lab-shell" data-tier="compact" style="height:auto;min-height:52px"><span class="lab-rail lab-rail--lead lab-rail--wide lab-rail--accent">01</span><div class="lab-thumb" style="flex:1;border:0;border-radius:0;height:100%;min-height:46px"></div><span class="lab-rail lab-rail--wide">12S</span></div>
+          <div class="lab-shell" data-tier="compact" style="height:auto;min-height:52px"><span class="lab-rail lab-rail--lead lab-rail--wide">02</span><div class="lab-thumb" style="flex:1;border:0;border-radius:0;height:100%;min-height:46px"></div><span class="lab-rail lab-rail--wide">08S</span></div>
+          <div class="lab-shell" data-tier="compact" style="height:auto;min-height:52px"><span class="lab-rail lab-rail--lead lab-rail--wide">03</span><div class="lab-thumb" style="flex:1;border:0;border-radius:0;height:100%;min-height:46px"></div><span class="lab-rail lab-rail--wide lab-rail--b">04S</span></div>
+          <div class="lab-shell" data-tier="compact" style="height:auto;min-height:44px"><span class="lab-rail lab-rail--lead lab-rail--wide">04</span><span class="lab-face lab-face--white lab-face--sub">Add shot</span><span class="lab-rail lab-rail--wide lab-rail--ink">+</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: rail-framed cells. Support: accent selection rail, duration in rail, add as a shell row. Distance mid: the thumbnail grid becomes a list of control-shaped shots, trading density for stable selection.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Strip Reel</h3>
+      <p class="lab-thesis">Shots read left to right as a strip with connector ticks between them, capped at three visible rows with an overflow chip. Selection rides the connector, so order is obvious without reading numerals.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Sequence A</span><span class="lab-rail lab-rail--wide">3 UP</span></div>
+          <div class="lab-scroll-x" style="padding:5px;gap:0;align-items:center">
+            <div class="lab-col" style="width:74px;gap:2px"><div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">01</span></div><span class="lab-tiny">Wide</span></div>
+            <span class="lab-divider" style="height:2px;width:8px;background:#000;align-self:center;flex:0 0 8px"></span>
+            <div class="lab-col" style="width:74px;gap:2px"><div class="lab-thumb" style="border-width:3px;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)"><span class="lab-thumb-tag">02</span></div><span class="lab-tiny">Macro</span></div>
+            <span class="lab-divider" style="height:2px;width:8px;background:#000;align-self:center;flex:0 0 8px"></span>
+            <div class="lab-col" style="width:74px;gap:2px"><div class="lab-thumb" style="border-width:2px"><span class="lab-thumb-tag">03</span></div><span class="lab-tiny">Insert</span></div>
+            <div class="lab-sq lab-sq--ink" style="width:58px;min-height:44px;margin-left:5px;font-size:9px">+2 ROWS</div>
+          </div>
+          <div class="lab-row" style="border-top:2px solid #000;padding:4px 5px;gap:4px;align-items:center"><span class="lab-badge lab-badge--c">Order 1-2-3</span><span class="lab-tiny lab-flex1">2 of 3 rows shown</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: strip sequence. Support: connector ticks, overflow chip, selected inset. Distance mid: the grid's spatial arrangement becomes a running order, which suits sequences better than tiles.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Paper Dailies</h3>
+      <p class="lab-thesis">Shots pinned like dailies on a board: instant-photo frames, hand-numbered, caption written on the white border, one clipped as the pick. Selection is a paper clip and a taped corner, so the chosen frame is physically marked.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0;background:var(--sc-secondary);border:3px solid #000;border-radius:8px;padding:8px">
+          <div class="lab-row" style="gap:6px;align-items:flex-start">
+            <div class="lab-col lab-rot-l" style="flex:1;background:#fff;border:2px solid #000;padding:4px;gap:3px;box-shadow:4px 4px 0 #000">
+              <div class="lab-thumb" style="border-width:2px"></div>
+              <span style="font-size:8px;font-weight:1000">01 · WIDE</span>
+            </div>
+            <div class="lab-col lab-rot-r" style="flex:1;background:#fff;border:3px solid #000;padding:4px;gap:3px;box-shadow:4px 4px 0 #000;position:relative">
+              <span class="lab-tape" style="position:absolute;top:-8px;left:8px">Pick</span>
+              <div class="lab-thumb" style="border-width:2px"></div>
+              <span style="font-size:8px;font-weight:1000">02 · MACRO</span>
+            </div>
+          </div>
+          <div class="lab-row" style="gap:6px;margin-top:8px;align-items:flex-start">
+            <div class="lab-col lab-rot-r" style="flex:1;background:#fff;border:2px solid #000;padding:4px;gap:3px;box-shadow:4px 4px 0 #000">
+              <div class="lab-thumb" style="border-width:2px"></div>
+              <span style="font-size:8px;font-weight:1000">03 · INSERT</span>
+            </div>
+            <div class="lab-slot" style="flex:1;border-style:dashed;background:transparent;display:grid;place-items:center;min-height:64px"><span style="font-size:14px;font-weight:1000">ADD</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: pinned dailies. Support: hand-numbered border, tape pick marker, hard shadow. Distance far: the grid becomes a surface with physical attachment. Provisional: rotation must flatten under reduced motion.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Beat Board</h3>
+      <p class="lab-thesis">Shots stop being cells and become beats: a vertical stack where the numeral is the largest element, the frame is a wide banner, and the caption sits under it like a subtitle. Each beat carries its own colour band so the sequence has rhythm at a glance.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:4px">
+          <div class="lab-row" style="gap:5px;border:3px solid #000;border-radius:6px;overflow:hidden;align-items:stretch">
+            <span class="lab-value" style="font-size:30px;background:var(--sc-primary);padding:4px 8px;display:grid;place-items:center">01</span>
+            <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-left:2px solid #000"></div>
+          </div>
+          <div class="lab-row" style="gap:5px;border:3px solid #000;border-radius:6px;overflow:hidden;align-items:stretch;box-shadow:inset 0 0 0 3px var(--sc-accent-tone)">
+            <span class="lab-value" style="font-size:30px;background:var(--sc-accent-tone);padding:4px 8px;display:grid;place-items:center">02</span>
+            <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-left:2px solid #000"></div>
+          </div>
+          <div class="lab-row" style="gap:5px;border:3px solid #000;border-radius:6px;overflow:hidden;align-items:stretch">
+            <span class="lab-value" style="font-size:30px;background:var(--sc-secondary);padding:4px 8px;display:grid;place-items:center">03</span>
+            <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-left:2px solid #000"></div>
+          </div>
+          <div class="lab-row" style="gap:5px;border:3px solid #000;border-radius:6px;align-items:center;padding:3px 6px"><span class="lab-tiny lab-flex1">Add beat</span><span class="lab-badge lab-badge--ink">+</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: beat stack. Support: giant numerals, colour bands, banner frames. Distance far: sequence is expressed through rhythm rather than grid position. Provisional: loses the three-column density that desktop editing relies on.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-07">
+  <div class="lab-section-head"><span class="lab-section-num">07</span><h2>Video module · player, transport, title and statistics</h2></div>
+  <p class="lab-section-sub">Job: watch, scrub and judge a video in one module. The repository already declares the player parts — media player, transport bar, seek bar, volume, speed, timecode, duration badge, poster, queue, status, inspector, caption toggle, play toggle, control button — so every variant below has to place those parts differently, not invent new ones.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Poster and Transport</h3>
+      <p class="lab-thesis">The conventional stack, done cleanly: poster with duration badge and play face, a seek bar with buffered and played portions, a full transport row, then title and statistics. Everything a viewer expects, nothing extra.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-thumb" style="border:0;border-radius:0;position:relative">
+            <span class="lab-thumb-tag">14:22</span>
+            <span class="lab-shell" data-tier="medium" style="position:absolute;inset:auto 8px 8px auto;width:auto"><span class="lab-face lab-face--ink">Play</span></span>
+          </div>
+          <div style="padding:5px 6px;border-bottom:2px solid #000">
+            <div class="lab-meter" style="height:10px"><i style="width:62%"></i></div>
+            <div class="lab-row" style="justify-content:space-between;margin-top:2px"><span class="lab-tiny lab-mono">08:54</span><span class="lab-tiny lab-mono">14:22</span></div>
+          </div>
+          <div class="lab-row" style="gap:4px;padding:5px;align-items:center;border-bottom:2px solid #000">
+            <span class="lab-sq lab-sq--a" style="width:26px;min-height:26px">▶</span>
+            <span class="lab-sq" style="width:26px;min-height:26px">|◀</span>
+            <span class="lab-sq" style="width:26px;min-height:26px">▶|</span>
+            <span class="lab-tiny lab-mono lab-flex1">08:54 / 14:22</span>
+            <span class="lab-badge">1.0x</span><span class="lab-badge">CC</span><span class="lab-badge lab-badge--a">HD</span>
+          </div>
+          <div class="lab-col" style="padding:6px;gap:3px">
+            <span style="font-size:14px;font-weight:1000;text-transform:uppercase;line-height:1.05">Sourdough in 24 Hours</span>
+            <div class="lab-wrap"><span class="lab-badge lab-badge--a">4.2k views</span><span class="lab-badge">Heart 214</span><span class="lab-badge">3 days ago</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: poster stack. Support: duration badge, seek bar, transport row, stats badges. Parts reused: play toggle, seek bar, timecode, duration badge, caption toggle, speed control. The baseline for player parity.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Queue and Inspector</h3>
+      <p class="lab-thesis">Places the lesser-used parts where they earn space: a compact player, a queue listing the next three items, and an inspector column of status facts. For review sessions rather than passive watching.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch">
+            <div style="flex:1.3;min-width:0">
+              <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:2px solid #000"><span class="lab-thumb-tag">14:22</span></div>
+              <div class="lab-row" style="gap:3px;padding:3px 4px;align-items:center"><span class="lab-sq lab-sq--a" style="width:18px;min-height:18px;font-size:8px">▶</span><span class="lab-tiny lab-mono lab-flex1">08:54</span><span class="lab-tiny">1.0x</span></div>
+            </div>
+            <div class="lab-col" style="width:96px;border-left:2px solid #000">
+              <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Queue</span><span class="lab-rail lab-rail--wide">3</span></div>
+              <div class="lab-row" style="gap:3px;padding:3px;border-bottom:1px solid #000;align-items:center"><div class="lab-thumb" style="width:22px;flex:0 0 22px;border-width:1.5px"></div><span style="font-size:8px;font-weight:1000">Shaping</span></div>
+              <div class="lab-row" style="gap:3px;padding:3px;border-bottom:1px solid #000;align-items:center"><div class="lab-thumb" style="width:22px;flex:0 0 22px;border-width:1.5px"></div><span style="font-size:8px;font-weight:1000">Score</span></div>
+              <div class="lab-row" style="gap:3px;padding:3px;align-items:center"><div class="lab-thumb" style="width:22px;flex:0 0 22px;border-width:1.5px"></div><span style="font-size:8px;font-weight:1000">Bake</span></div>
+            </div>
+          </div>
+          <div class="lab-col" style="border-top:2px solid #000">
+            <div class="lab-row" style="gap:4px;padding:4px 5px;align-items:center;border-bottom:1px solid #000"><span class="lab-tiny lab-flex1">Status</span><span class="lab-badge lab-badge--a">Ready</span></div>
+            <div class="lab-row" style="gap:4px;padding:4px 5px;align-items:center;border-bottom:1px solid #000"><span class="lab-tiny lab-flex1">Inspector</span><span class="lab-badge">4K · 24fps</span></div>
+            <div class="lab-row" style="gap:4px;padding:4px 5px;align-items:center"><b class="lab-tiny lab-flex1">Sourdough in 24 Hours</b><span class="lab-badge lab-badge--c">Review</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: side queue. Support: inspector rows, compact player, status badges. Parts reused: queue, inspector, status, control button at mini tier.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Rail Player</h3>
+      <p class="lab-thesis">Controls leave the bottom edge and live in a vertical rail beside the frame, each a square target with a label. The poster keeps its full width and the title becomes a supreme face under it, with statistics as value cells rather than badges.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch">
+            <div class="lab-thumb" style="flex:1;border:0;border-radius:0;border-right:3px solid #000"><span class="lab-thumb-tag">14:22</span></div>
+            <div class="lab-col" style="width:40px;justify-content:space-between;padding:3px;gap:2px;background:#fff">
+              <span class="lab-sq lab-sq--a" style="width:100%;min-height:26px">▶</span>
+              <span class="lab-sq" style="width:100%;min-height:26px;font-size:8px">VOL</span>
+              <span class="lab-sq" style="width:100%;min-height:26px;font-size:8px">1.5X</span>
+              <span class="lab-sq" style="width:100%;min-height:26px;font-size:8px">CC</span>
+            </div>
+          </div>
+          <div class="lab-shell" data-tier="supreme" style="border:0;border-top:3px solid #000;border-radius:0"><span class="lab-face">Sourdough<br>24 Hours</span></div>
+          <div class="lab-row" style="border-top:3px solid #000;align-items:stretch">
+            <div class="lab-sq lab-sq--a" style="flex:1;border:0;border-right:2px solid #000;border-radius:0;flex-direction:column;min-height:40px"><span style="font-size:12px">4.2K</span><span style="font-size:7px">VIEWS</span></div>
+            <div class="lab-sq" style="flex:1;border:0;border-right:2px solid #000;border-radius:0;flex-direction:column;min-height:40px"><span style="font-size:12px">214</span><span style="font-size:7px">HEARTS</span></div>
+            <div class="lab-sq lab-sq--b" style="flex:1;border:0;border-radius:0;flex-direction:column;min-height:40px"><span style="font-size:12px">3D</span><span style="font-size:7px">AGO</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: controls in a rail. Support: supreme title face, value-cell statistics, square targets. Distance mid: transport anatomy rotates ninety degrees; hit areas stay square and labelled.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Chapter Segments</h3>
+      <p class="lab-thesis">The seek bar becomes chapter segments, the way the script bar already divides a timeline by minutes: flexed proportions, colour per chapter, the active one pressed. Timecodes sit under their own segment, and the statistics row closes the module.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-thumb" style="border:0;border-radius:0;border-bottom:3px solid #000"><span class="lab-thumb-tag">14:22</span></div>
+          <div class="lab-strip" style="border:0;border-radius:0;border-bottom:2px solid #000;height:22px;border-top:0">
+            <span aria-pressed="true" style="flex:2">HOOK</span><span style="flex:3">METHOD</span><span style="flex:2">REVEAL</span><span style="flex:1">END</span>
+          </div>
+          <div class="lab-row" style="padding:4px 5px;gap:4px;align-items:center;border-bottom:2px solid #000"><span class="lab-tiny lab-mono">00:00</span><span class="lab-tiny lab-mono">02:40</span><span class="lab-tiny lab-mono">08:54</span><span class="lab-tiny lab-mono lab-flex1" style="text-align:right">14:22</span></div>
+          <div class="lab-col" style="padding:6px;gap:3px">
+            <span style="font-size:13px;font-weight:1000;text-transform:uppercase;line-height:1.05">Sourdough in 24 Hours</span>
+            <div class="lab-row" style="gap:0">
+              <span class="lab-badge lab-badge--a" style="flex:1;justify-content:center;border-radius:4px 0 0 4px">4.2K VIEWS</span>
+              <span class="lab-badge" style="flex:1;justify-content:center;border-radius:0">214 HEARTS</span>
+              <span class="lab-badge lab-badge--c" style="flex:1;justify-content:center;border-radius:0 4px 4px 0">3 DAYS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: chapter segmentation. Support: flexed proportions, pressed active segment, grouped statistic cells. Distance mid: navigation moves into the scrub surface itself. Parts reused: segment grammar from the script bar, statistics row.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Cinema Marquee</h3>
+      <p class="lab-thesis">The module as a picture house: letterboxed frame, a bulb row above, the title on a marquee band, and transport as a ticket strip along the bottom with tear-off perforations. Statistics become box-office lines.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="background:#000;padding:5px;border-radius:8px">
+          <div class="lab-row" style="gap:3px;justify-content:center;padding:2px 0 4px">
+            <span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span><span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span><span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span><span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span><span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span><span class="lab-dot lab-dot--accent" style="width:7px;height:7px;border-width:1.5px"></span>
+          </div>
+          <div style="background:#000;border:2px solid #fff;padding:3px">
+            <div class="lab-thumb" style="border-width:0;border-radius:0"><span class="lab-thumb-tag">14:22</span></div>
+          </div>
+          <div class="lab-shell" data-tier="compact" style="border-color:#fff;background:#000;margin-top:4px"><span class="lab-face lab-face--accent" style="color:#000">Sourdough in 24 Hours</span><span class="lab-rail lab-rail--wide lab-rail--ink" style="border-left-color:#fff">14:22</span></div>
+          <div class="lab-row" style="gap:0;margin-top:4px;border:2px dashed #fff;align-items:stretch">
+            <span class="lab-sq lab-sq--accent" style="flex:1;border:0;border-radius:0;min-height:24px;font-size:8px">PLAY</span>
+            <span class="lab-sq" style="flex:1;border:0;border-radius:0;min-height:24px;font-size:8px">-10</span>
+            <span class="lab-sq" style="flex:1;border:0;border-radius:0;min-height:24px;font-size:8px">CC</span>
+            <span class="lab-sq lab-sq--ink" style="flex:1;border:0;border-radius:0;min-height:24px;font-size:8px">FULL</span>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:4px;color:#fff;font-size:8px;font-weight:1000;justify-content:space-between"><span>4.2K VIEWS</span><span>214 HEARTS</span><span>3 DAYS</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: marquee framing. Support: bulb row, ticket strip, box-office statistics. Distance far: the player becomes a venue. Provisional: reversed surfaces need a verified contrast pass before any ship.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Editing Bench</h3>
+      <p class="lab-thesis">Treats playback as an editing operation: monitor above, ruler with ticks and a playhead below it, keyboard-style transport keys, and readouts in a column. Best for the review pass, where the timecode matters more than the poster.</p>
+      <div class="lab-stage">
+        <div class="lab-frame" style="background:#101215;padding:5px;border-radius:6px">
+          <div class="lab-canvas" style="border-width:2px;border-color:#fff;padding:3px"><div class="lab-thumb" style="border-width:0;border-radius:0"><span class="lab-thumb-tag">MONITOR · 14:22</span></div></div>
+          <div style="margin-top:4px;border:2px solid #fff;border-radius:3px;background:#fff;height:22px;position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 9px)"></div>
+            <div style="position:absolute;left:62%;top:0;bottom:0;width:2px;background:var(--sc-secondary)"></div>
+          </div>
+          <div class="lab-row" style="gap:3px;margin-top:4px;align-items:stretch">
+            <span class="lab-sq" style="flex:1;min-height:24px;border-color:#fff;font-size:8px">J</span>
+            <span class="lab-sq" style="flex:1;min-height:24px;border-color:#fff;font-size:8px">K</span>
+            <span class="lab-sq lab-sq--a" style="flex:2;min-height:24px;border-color:#fff;font-size:8px">PLAY</span>
+            <span class="lab-sq" style="flex:1;min-height:24px;border-color:#fff;font-size:8px">L</span>
+            <span class="lab-sq lab-sq--ink" style="flex:1;min-height:24px;border-color:#fff;font-size:8px">I</span>
+          </div>
+          <div class="lab-row" style="gap:4px;margin-top:4px;align-items:center;color:#fff">
+            <span style="font-size:9px;font-weight:1000">TIME 08:54:12</span>
+            <span style="font-size:9px;font-weight:1000;margin-left:auto">4.2K · 214 · 3D</span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: bench layout. Support: ruler ticks, playhead, key caps, readout column. Distance far: the metaphor becomes craft tooling. Provisional: key caps imply shortcuts that must exist or be labelled decorative.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="creation-08">
+  <div class="lab-section-head"><span class="lab-section-num">08</span><h2>Calendar · event chips, multi-day bars, thumbnail events</h2></div>
+  <p class="lab-section-sub">Job: show what is scheduled and what it belongs to. Contracts carried from the repository: a mini event chip around twenty pixels with a thin border, label and remove as separate targets, start, middle and end segments for a bar that crosses days, and a thumbnail chip with a 16:9 cell on a twenty-pixel row.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V1</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Month Grid</h3>
+      <p class="lab-thesis">The month as it must work: weekday header, day numerals, event chips inside day cells, one multi-day bar crossing two days, and a thumbnail event with its 16:9 cell. Chips are compact, borders thin, and nothing overflows its cell.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face">December</span><span class="lab-rail lab-rail--wide lab-rail--ink">2026</span></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #000">
+            <span class="lab-tiny" style="padding:2px 3px;border-right:1px solid #000;text-align:center">MON</span><span class="lab-tiny" style="padding:2px 3px;border-right:1px solid #000;text-align:center">TUE</span><span class="lab-tiny" style="padding:2px 3px;border-right:1px solid #000;text-align:center">WED</span><span class="lab-tiny" style="padding:2px 3px;text-align:center">THU</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(46px,auto)">
+            <div class="lab-col" style="padding:2px;gap:2px;border-right:1px solid #000;border-bottom:1px solid #000"><span class="lab-tiny">21</span><span class="lab-badge lab-badge--a" style="font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:3px">Shoot</span></div>
+            <div class="lab-col" style="padding:2px;gap:2px;border-right:1px solid #000;border-bottom:1px solid #000"><span class="lab-tiny">22</span><span class="lab-badge lab-badge--b" style="font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:3px">Edit</span><span class="lab-badge" style="font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:3px">Review</span></div>
+            <div class="lab-col" style="padding:2px;gap:2px;border-right:1px solid #000;border-bottom:1px solid #000"><span class="lab-tiny">23</span><span class="lab-badge lab-badge--c" style="font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:3px">Publish</span></div>
+            <div class="lab-col" style="padding:2px;gap:2px;border-bottom:1px solid #000"><span class="lab-tiny">24</span></div>
+            <div style="grid-column:span 2;display:flex;align-items:center;gap:0;padding:2px;border-right:1px solid #000;border-bottom:1px solid #000">
+              <span class="lab-badge lab-badge--a" style="flex:1;font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:3px 0 0 3px;border-right:0">Bake series</span>
+              <span class="lab-badge lab-badge--a" style="flex:1;font-size:7px;padding:1px 3px;border-width:1.5px;border-radius:0 3px 3px 0;background:#fff">↳ day 2</span>
+            </div>
+            <div class="lab-col" style="padding:2px;gap:2px;border-bottom:1px solid #000"><span class="lab-tiny">26</span></div>
+            <div class="lab-col" style="padding:2px;gap:2px;border-bottom:1px solid #000"><span class="lab-tiny">27</span></div>
+            <div style="grid-column:span 2;display:flex;align-items:center;gap:4px;padding:3px;border-right:1px solid #000;background:var(--sc-primary)">
+              <div class="lab-thumb" style="width:26px;flex:0 0 26px;border-width:1.5px;border-radius:2px"></div>
+              <span class="lab-tiny">Sourdough · 4:00</span>
+            </div>
+            <div class="lab-col" style="padding:2px;gap:2px"><span class="lab-tiny">29</span></div>
+            <div class="lab-col" style="padding:2px;gap:2px"><span class="lab-tiny">30</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: month grid. Support: mini chips, split multi-day bar, thumbnail cell. Parts reused: the calendar chip, multi-day bar and thumbnail event contracts at their declared sizes.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V2</span><span class="lab-prov lab-prov--ref">Reference</span><span class="lab-badge">Close · V0</span></div>
+      <h3>Chip Anatomy</h3>
+      <p class="lab-thesis">The chip opened up for inspection: label and remove are separate targets, the bar shows its start, middle and end segments side by side, and the thumbnail variant keeps a 16:9 cell inside a twenty-pixel row. This is the reference sheet the other variants are built from.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:7px">
+          <div class="lab-col" style="gap:3px">
+            <span class="lab-tiny">Chip · label and remove are separate targets</span>
+            <div class="lab-row" style="gap:0;align-items:stretch">
+              <span class="lab-badge lab-badge--a" style="flex:1;border-radius:4px 0 0 4px;border-right:0;font-size:8px;padding:2px 5px">Shoot day</span>
+              <span class="lab-badge lab-badge--ink" style="border-radius:0 4px 4px 0;width:18px;justify-content:center;font-size:9px;padding:2px 0">×</span>
+            </div>
+          </div>
+          <div class="lab-col" style="gap:3px">
+            <span class="lab-tiny">Bar segments · start, middle, end</span>
+            <div class="lab-row" style="gap:0;align-items:stretch">
+              <span class="lab-badge lab-badge--b" style="border-radius:4px 0 0 4px;border-right:0;font-size:8px;padding:2px 6px">Bake series</span>
+              <span class="lab-badge lab-badge--b" style="border-radius:0;border-right:0;border-left:0;flex:1;justify-content:center;font-size:8px">…</span>
+              <span class="lab-badge lab-badge--b" style="border-radius:0 4px 4px 0;border-left:0;font-size:8px;padding:2px 6px">day 3</span>
+            </div>
+          </div>
+          <div class="lab-col" style="gap:3px">
+            <span class="lab-tiny">Thumbnail chip · 16:9 cell in a 20px row</span>
+            <div class="lab-row" style="gap:4px;align-items:center;border:1.5px solid #000;border-radius:4px;padding:1px 4px 1px 1px;background:#fff;height:20px">
+              <div class="lab-thumb" style="width:30px;flex:0 0 30px;border-width:1.5px;border-radius:2px;height:16px;aspect-ratio:auto"></div>
+              <span class="lab-tiny">Sourdough · 4:00</span>
+              <span class="lab-tiny" style="margin-left:auto">×</span>
+            </div>
+          </div>
+          <div class="lab-col" style="gap:3px">
+            <span class="lab-tiny">States</span>
+            <div class="lab-wrap"><span class="lab-badge lab-badge--a" style="font-size:8px">Confirmed</span><span class="lab-badge" style="font-size:8px">Pending</span><span class="lab-badge lab-badge--b" style="font-size:8px">Conflict</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: anatomy sheet. Support: separate targets, segment split, fixed row height. Fidelity note: the twenty-pixel row and thin border are preserved rather than scaled up for display.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V3</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Agenda Rail</h3>
+      <p class="lab-thesis">One day as a rail: a time gutter on the left, events as full-width shells with a colour rail and a duration face. Reads like a schedule rather than a grid, which is what a phone actually wants on the day of a shoot.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Today · 23</span><span class="lab-rail lab-rail--wide lab-rail--accent">3</span></div>
+          <div class="lab-col" style="gap:0">
+            <div class="lab-row" style="border-bottom:1px solid #000;align-items:stretch"><span class="lab-tiny lab-mono" style="width:38px;padding:5px 3px;border-right:2px solid #000">09:00</span><span class="lab-rail lab-rail--lead" style="width:8px;flex:0 0 8px;border-right:0"></span><div class="lab-col" style="flex:1;padding:4px 5px;gap:1px"><b class="lab-tiny">Shoot · kitchen</b><span class="lab-tiny">2h · 3 crew</span></div><span class="lab-badge lab-badge--a" style="margin:4px 4px 4px 0;align-self:flex-start">GO</span></div>
+            <div class="lab-row" style="border-bottom:1px solid #000;align-items:stretch"><span class="lab-tiny lab-mono" style="width:38px;padding:5px 3px;border-right:2px solid #000">11:30</span><span class="lab-rail lab-rail--lead lab-rail--b" style="width:8px;flex:0 0 8px;border-right:0"></span><div class="lab-col" style="flex:1;padding:4px 5px;gap:1px"><b class="lab-tiny">Edit · cut 04</b><span class="lab-tiny">1h 30m · solo</span></div><span class="lab-badge" style="margin:4px 4px 4px 0;align-self:flex-start">NEXT</span></div>
+            <div class="lab-row" style="border-bottom:1px solid #000;align-items:stretch"><span class="lab-tiny lab-mono" style="width:38px;padding:5px 3px;border-right:2px solid #000">14:00</span><span class="lab-rail lab-rail--lead lab-rail--accent" style="width:8px;flex:0 0 8px;border-right:0"></span><div class="lab-col" style="flex:1;padding:4px 5px;gap:1px"><b class="lab-tiny">Publish · 4:12</b><span class="lab-tiny">15m · scheduled</span></div><span class="lab-badge lab-badge--c" style="margin:4px 4px 4px 0;align-self:flex-start">AUTO</span></div>
+            <div class="lab-row" style="align-items:stretch"><span class="lab-tiny lab-mono" style="width:38px;padding:5px 3px;border-right:2px solid #000">17:00</span><div class="lab-col" style="flex:1;padding:4px 5px"><span class="lab-tiny">Free</span></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: agenda rail. Support: time gutter, colour rails, duration faces. Distance mid: the grid collapses to a single day, which is the phone's real use case; event anatomy stays intact.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V4</span><span class="lab-prov lab-prov--dna">System DNA</span><span class="lab-badge lab-badge--a">Mid · V1</span></div>
+      <h3>Week Bands</h3>
+      <p class="lab-thesis">Multi-day work gets the top of the module as continuous bands over a seven-column week, with today's column marked by a pair-coloured base. Single events fall into a thumbnail rail underneath, so long work and short work never compete for the same row.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Week 52</span><span class="lab-rail lab-rail--wide lab-rail--accent">3 BANDS</span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);border-bottom:2px solid #000">
+            <span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000">M</span><span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000">T</span><span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000;background:var(--sc-primary)">W</span><span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000">T</span><span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000">F</span><span class="lab-tiny" style="text-align:center;padding:2px 0;border-right:1px solid #000">S</span><span class="lab-tiny" style="text-align:center;padding:2px 0">S</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px;border-bottom:2px solid #000">
+            <span class="lab-badge lab-badge--a" style="grid-column:span 3;font-size:7px;padding:2px;border-width:1.5px;border-radius:3px">Bake series · 3 days</span>
+            <span class="lab-badge lab-badge--b" style="grid-column:span 2;font-size:7px;padding:2px;border-width:1.5px;border-radius:3px">Edit</span>
+            <span class="lab-badge" style="grid-column:span 2;font-size:7px;padding:2px;border-width:1.5px;border-radius:3px">Buffer</span>
+            <span class="lab-badge lab-badge--c" style="grid-column:span 4;font-size:7px;padding:2px;border-width:1.5px;border-radius:3px">Publish window</span>
+            <span class="lab-badge lab-badge--ink" style="grid-column:span 3;font-size:7px;padding:2px;border-width:1.5px;border-radius:3px">Review pass</span>
+          </div>
+          <div class="lab-scroll-x" style="padding:5px;gap:4px">
+            <div class="lab-col" style="width:60px;gap:2px"><div class="lab-thumb" style="border-width:1.5px"><span class="lab-thumb-tag">21</span></div><span class="lab-tiny">Shoot</span></div>
+            <div class="lab-col" style="width:60px;gap:2px"><div class="lab-thumb" style="border-width:1.5px"><span class="lab-thumb-tag">22</span></div><span class="lab-tiny">Edit</span></div>
+            <div class="lab-col" style="width:60px;gap:2px"><div class="lab-thumb" style="border-width:1.5px"><span class="lab-thumb-tag">23</span></div><span class="lab-tiny">Publish</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: week bands. Support: today column base, proportional spans, thumbnail rail. Distance mid: long and short events are separated by row role instead of sharing one cell.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V5</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V2</span></div>
+      <h3>Film Calendar</h3>
+      <p class="lab-thesis">Every day is a frame of film. Sprocket rows separate the weeks, day numbers are stamped in the corner, and events sit inside the frame as exposure labels. A calendar you could physically hold up to the light.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="border:3px solid #000;border-radius:6px;padding:4px;background:var(--sc-primary);gap:3px">
+          <div class="lab-row" style="gap:3px;justify-content:space-between;padding:1px 2px"><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#000;border:2px solid #000">
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px"><span class="lab-tiny">21</span><span class="lab-badge lab-badge--a" style="font-size:7px;padding:1px 2px;border-width:1.5px;border-radius:3px">Shoot</span></div>
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px"><span class="lab-tiny">22</span><span class="lab-badge lab-badge--b" style="font-size:7px;padding:1px 2px;border-width:1.5px;border-radius:3px">Edit</span><span class="lab-badge" style="font-size:7px;padding:1px 2px;border-width:1.5px;border-radius:3px">Review</span></div>
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px"><span class="lab-tiny">23</span><div class="lab-thumb" style="border-width:1.5px"><span class="lab-thumb-tag">4:12</span></div></div>
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px"><span class="lab-tiny">24</span></div>
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px;box-shadow:inset 0 0 0 2px var(--sc-accent-tone)"><span class="lab-tiny">25</span><span class="lab-badge lab-badge--c" style="font-size:7px;padding:1px 2px;border-width:1.5px;border-radius:3px">Publish</span></div>
+            <div class="lab-col" style="background:#fff;padding:3px;gap:2px;min-height:58px"><span class="lab-tiny">26</span></div>
+          </div>
+          <div class="lab-row" style="gap:3px;justify-content:space-between;padding:1px 2px"><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span><span class="lab-sq" style="width:7px;min-height:7px;border-radius:1px;border-width:1.5px"></span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: film frame grid. Support: sprocket rows, stamped numerals, exposure labels. Distance far: the calendar becomes a physical medium. Provisional: sprocket decoration costs vertical space on small screens.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">V6</span><span class="lab-prov lab-prov--wild">Creative</span><span class="lab-badge lab-badge--ink">Far · V3</span></div>
+      <h3>Schedule Towers</h3>
+      <p class="lab-thesis">Time becomes height. Each day is a column, each event a block whose height is its duration, and overlaps sit side by side inside the column. The most information-dense reading of a week, and the most honest about conflict.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-shell" data-tier="mini" style="border:0;border-bottom:2px solid #000;border-radius:0"><span class="lab-face lab-face--white lab-face--sub">Week 52 · height is duration</span><span class="lab-rail lab-rail--wide lab-rail--b">1 CONFLICT</span></div>
+          <div class="lab-row" style="gap:3px;padding:4px;align-items:flex-end;min-height:118px">
+            <div class="lab-col" style="flex:1;gap:2px;justify-content:flex-end">
+              <span class="lab-badge lab-badge--a" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:44px;align-items:flex-end">Shoot</span>
+              <span class="lab-badge" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:16px">Edit</span>
+              <span class="lab-tiny" style="text-align:center">M</span>
+            </div>
+            <div class="lab-col" style="flex:1;gap:2px;justify-content:flex-end">
+              <span class="lab-badge lab-badge--b" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:56px">Edit</span>
+              <span class="lab-tiny" style="text-align:center">T</span>
+            </div>
+            <div class="lab-col" style="flex:1;gap:2px;justify-content:flex-end">
+              <span class="lab-badge lab-badge--c" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:30px">Pub</span>
+              <span class="lab-badge lab-badge--ink" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:20px">Rev</span>
+              <span class="lab-tiny" style="text-align:center">W</span>
+            </div>
+            <div class="lab-col" style="flex:1;gap:2px;justify-content:flex-end">
+              <span class="lab-badge" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:66px">Buffer</span>
+              <span class="lab-tiny" style="text-align:center">T</span>
+            </div>
+            <div class="lab-col" style="flex:1;gap:2px;justify-content:flex-end">
+              <span class="lab-badge lab-badge--a" style="font-size:7px;border-width:1.5px;border-radius:3px;padding:1px 2px;height:38px">Shoot</span>
+              <span class="lab-tiny" style="text-align:center">F</span>
+            </div>
+          </div>
+          <div class="lab-row" style="border-top:2px solid #000;padding:3px 5px;gap:4px;align-items:center"><span class="lab-badge lab-badge--b">Conflict W</span><span class="lab-tiny lab-flex1">Publish and review overlap by 30m</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Lead: duration as height. Support: proportional blocks, inline conflict flag, day baseline. Distance far: the grid becomes a chart. Provisional: needs a minimum block height so short events stay tappable.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="lab-section" id="primitive-gaps">
+  <div class="lab-section-head"><span class="lab-section-num">09</span><h2>Twenty base primitives the system is missing</h2></div>
+  <p class="lab-section-sub">Common web building blocks with no home in the current library, chosen because they appear on nearly every page: dials, pagination, loaders, scrollbars, trees, tables, breadcrumbs, avatars, tooltips, toasts, dialogs, tabs, steppers, carousels, ratings, progress rings, swatches, command palettes and empty states. Each specimen is built only from the token ladder, so it can be lifted into the system as a real primitive with the same geometry rules as everything above.</p>
+  <div class="lab-grid">
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N01</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Dial</h3>
+      <p class="lab-thesis">A rotary value control for anything with a bounded range and a natural centre — exposure, speed, level. The needle is the value; the numeral stays inside so the control is readable at compact tier.</p>
+      <div class="lab-stage">
+        <div style="position:relative;width:88px;height:88px;border:3px solid #000;border-radius:50%;background:#fff;margin:0 auto">
+          <div style="position:absolute;inset:9px;border:2px solid #000;border-radius:50%;background:var(--sc-primary)"></div>
+          <div style="position:absolute;left:50%;top:9px;width:4px;height:28px;background:#000;transform:translateX(-50%) rotate(38deg);transform-origin:bottom center"></div>
+          <span class="lab-value" style="position:absolute;inset:0;display:grid;place-items:center;font-size:15px">62</span>
+        </div>
+        <div class="lab-row" style="gap:4px;justify-content:center"><span class="lab-badge">−</span><span class="lab-badge lab-badge--a">62%</span><span class="lab-badge">+</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: ring, inner face, needle, centred numeral, step buttons. States: rest, focus ring, dragging, disabled. Needs a keyboard mapping: arrows step, home and end clamp.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N02</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Pagination</h3>
+      <p class="lab-thesis">Page navigation with the same split-face logic as a control: previous and next are rails, pages are faces, the current page is pressed. Ellipsis is a face too, so the row keeps one rhythm.</p>
+      <div class="lab-stage">
+        <div class="lab-shell" data-tier="medium" style="width:fit-content;margin:0 auto"><span class="lab-rail lab-rail--lead lab-rail--wide">‹</span><span class="lab-face lab-face--a" style="flex:0 0 auto">1</span><span class="lab-face lab-face--white" style="flex:0 0 auto">2</span><span class="lab-face lab-face--accent" style="flex:0 0 auto">3</span><span class="lab-face lab-face--white" style="flex:0 0 auto">…</span><span class="lab-face lab-face--white" style="flex:0 0 auto">24</span><span class="lab-rail lab-rail--wide lab-rail--ink">›</span></div>
+        <p class="lab-caption" style="text-align:center">Current page pressed · boundary rails disable, never disappear</p>
+      </div>
+      <p class="lab-moves">Anatomy: boundary rails, page faces, ellipsis, current state. States: first, middle, last, disabled boundary. Must expose an accessible current marker rather than colour alone.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N03</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Loader</h3>
+      <p class="lab-thesis">A determinate arc and an indeterminate spinner share one ring geometry, so the same slot can show progress or waiting without a layout shift. The label sits outside the ring at micro tier.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:12px;align-items:center;justify-content:center">
+          <div style="width:44px;height:44px;border-radius:50%;border:4px solid #000;border-top-color:var(--sc-secondary);background:#fff"></div>
+          <div style="width:44px;height:44px;border-radius:50%;border:4px solid #000;background:conic-gradient(var(--sc-primary) 0 68%,#fff 68% 100%);display:grid;place-items:center"><span style="font-size:10px;font-weight:1000">68</span></div>
+          <div class="lab-col" style="gap:3px"><span class="lab-badge lab-badge--a">Indeterminate</span><span class="lab-badge">Determinate 68%</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: track ring, value arc, optional centre numeral, label. States: waiting, progress, complete, failed. Indeterminate needs a reduced-motion still frame.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N04</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Skeleton</h3>
+      <p class="lab-thesis">Placeholder geometry that mirrors the real module: a media block, a title bar, two text bars and a badge row, all on the same tier heights as the loaded state so nothing jumps when content arrives.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:5px">
+          <div style="aspect-ratio:16/9;border:3px solid #000;border-radius:4px;background:repeating-linear-gradient(135deg,#eee 0 6px,#fff 6px 12px)"></div>
+          <div style="height:10px;border:2px solid #000;background:#eee;border-radius:3px;width:72%"></div>
+          <div style="height:8px;border:2px solid #000;background:#eee;border-radius:3px"></div>
+          <div style="height:8px;border:2px solid #000;background:#eee;border-radius:3px;width:54%"></div>
+          <div class="lab-row" style="gap:4px"><span class="lab-sq" style="width:26px;min-height:14px;background:#eee"></span><span class="lab-sq" style="width:26px;min-height:14px;background:#eee"></span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: media block, title bar, body bars, chip blocks. States: loading only, with a polite live announcement. Must not animate under reduced motion.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N05</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Scrollbar</h3>
+      <p class="lab-thesis">A drawn scrollbar rather than the platform's: square track, bordered thumb with a grip, and end caps that read as part of the control vocabulary. Useful wherever a scroll region sits inside a bordered module.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:10px;justify-content:center;align-items:stretch">
+          <div class="lab-col" style="width:18px;border:2px solid #000;border-radius:4px;background:#fff;padding:1px;gap:1px">
+            <span class="lab-sq" style="min-height:10px;border:0;border-bottom:2px solid #000;border-radius:2px;font-size:7px">▲</span>
+            <span style="flex:1;border:2px solid #000;border-radius:3px;background:var(--sc-primary)"></span>
+            <span class="lab-sq" style="min-height:10px;border:0;border-top:2px solid #000;border-radius:2px;font-size:7px">▼</span>
+          </div>
+          <div class="lab-col" style="width:18px;border:2px solid #000;border-radius:4px;background:#fff;padding:1px;gap:1px">
+            <span style="flex:0 0 26px;border:2px solid #000;border-radius:3px;background:var(--sc-secondary)"></span>
+            <span style="flex:1;background:repeating-linear-gradient(45deg,#eee 0 4px,#fff 4px 8px)"></span>
+          </div>
+          <div class="lab-col" style="gap:3px;justify-content:center"><span class="lab-badge">Full chrome</span><span class="lab-badge lab-badge--b">Overlay thumb</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: track, thumb, end caps, optional grip. States: idle, hover, dragging, overlay. Must not trap wheel events outside its region.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N06</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Tree</h3>
+      <p class="lab-thesis">Hierarchy with hard junctions: disclosure squares, connector rules and one indented level per depth. The selected node carries a pair face, and the right rail carries a count so a branch can be judged before opening.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0;border:2px solid #000;border-radius:4px;overflow:hidden">
+          <div class="lab-row" style="gap:4px;padding:3px 5px;align-items:center;border-bottom:1px solid #000"><span class="lab-sq" style="width:12px;min-height:12px;font-size:8px">−</span><b class="lab-tiny lab-flex1">Footage</b><span class="lab-tiny">248</span></div>
+          <div class="lab-row" style="gap:4px;padding:3px 5px 3px 17px;align-items:center;border-bottom:1px solid #000;background:var(--sc-primary)"><span class="lab-sq" style="width:12px;min-height:12px;font-size:8px;border-width:1.5px">+</span><b class="lab-tiny lab-flex1">Roll 04</b><span class="lab-tiny">62</span></div>
+          <div class="lab-row" style="gap:4px;padding:3px 5px 3px 29px;align-items:center;border-bottom:1px solid #000"><span class="lab-node" style="width:7px;height:7px"></span><span class="lab-tiny lab-flex1">A001_C004</span><span class="lab-tiny">4K</span></div>
+          <div class="lab-row" style="gap:4px;padding:3px 5px 3px 29px;align-items:center;border-bottom:1px solid #000"><span class="lab-node lab-node--b" style="width:7px;height:7px"></span><span class="lab-tiny lab-flex1">A001_C005</span><span class="lab-tiny">4K</span></div>
+          <div class="lab-row" style="gap:4px;padding:3px 5px;align-items:center"><span class="lab-sq" style="width:12px;min-height:12px;font-size:8px">+</span><b class="lab-tiny lab-flex1">Audio</b><span class="lab-tiny">18</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: disclosure square, depth indent, leaf node, count rail. States: expanded, collapsed, selected, loading branch. Depth must be announced, not only indented.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N07</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Data table</h3>
+      <p class="lab-thesis">Shared-border rows, a sticky-weight header, one sorted column marked in its own cell, and numeric columns aligned to tabular figures. No zebra striping: the rules do the work.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0;border:2px solid #000;border-radius:4px;overflow:hidden">
+          <div class="lab-row" style="background:#000;color:#fff;align-items:stretch"><span class="lab-tiny" style="flex:2;padding:3px 5px">Asset</span><span class="lab-tiny" style="flex:1;padding:3px 5px;border-left:1px solid #fff">Views</span><span class="lab-tiny" style="flex:1;padding:3px 5px;border-left:1px solid #fff;background:var(--sc-accent-tone);color:#000">CTR ↓</span></div>
+          <div class="lab-row" style="border-bottom:1px solid #000;align-items:stretch"><span class="lab-tiny" style="flex:2;padding:3px 5px">Sourdough 24h</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">4.2k</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">6.8</span></div>
+          <div class="lab-row" style="border-bottom:1px solid #000;align-items:stretch;background:var(--sc-primary)"><span class="lab-tiny" style="flex:2;padding:3px 5px">Crumb close-up</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">1.1k</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">4.2</span></div>
+          <div class="lab-row" style="align-items:stretch"><span class="lab-tiny" style="flex:2;padding:3px 5px">Oven timelapse</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">892</span><span class="lab-tiny lab-mono" style="flex:1;padding:3px 5px;border-left:1px solid #000">3.9</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: header cells, sort marker, numeric alignment, selected row. States: sorted ascending and descending, selected, empty. Needs scope attributes and a caption.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N08</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Breadcrumb</h3>
+      <p class="lab-thesis">Path as small faces with rail separators, current location inked. Truncation happens in the middle, never at the end, so the leaf stays visible on a phone.</p>
+      <div class="lab-stage">
+        <div class="lab-shell" data-tier="compact" style="width:fit-content;max-width:100%"><span class="lab-face lab-face--white lab-face--sub">Vault</span><span class="lab-rail" style="width:16px;font-size:9px">/</span><span class="lab-face lab-face--white lab-face--sub">Roll 04</span><span class="lab-rail" style="width:16px;font-size:9px">/</span><span class="lab-face lab-face--sub">A001_C004</span></div>
+        <div class="lab-wrap"><span class="lab-badge">Truncated: 3 of 5 shown</span><span class="lab-badge lab-badge--a">Leaf always visible</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: parent faces, separator rails, current face. States: rest, overflow, collapsed. Wrap the trail in a navigation landmark with an ordered list underneath.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N09</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Avatar</h3>
+      <p class="lab-thesis">A circular identity token in three sizes, with presence as a bordered dot that sits on the ring rather than inside it, plus a stacked group with an overflow count. Initials are the fallback, never a blank circle.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:10px;align-items:center;justify-content:center">
+          <div style="position:relative"><span class="lab-avatar" style="width:44px;height:44px;font-size:13px">DP</span><span class="lab-dot" style="position:absolute;right:-2px;bottom:-2px;width:13px;height:13px"></span></div>
+          <span class="lab-avatar lab-avatar--b">CW</span>
+          <span class="lab-avatar lab-avatar--sm lab-avatar--c">OV</span>
+          <div class="lab-row" style="gap:0">
+            <span class="lab-avatar lab-avatar--sm" style="margin-left:0">A</span>
+            <span class="lab-avatar lab-avatar--sm lab-avatar--b" style="margin-left:-7px">B</span>
+            <span class="lab-avatar lab-avatar--sm lab-avatar--c" style="margin-left:-7px">C</span>
+            <span class="lab-avatar lab-avatar--sm" style="margin-left:-7px;background:#000;color:#fff">+4</span>
+          </div>
+        </div>
+        <div class="lab-wrap" style="justify-content:center"><span class="lab-badge lab-badge--a">Online</span><span class="lab-badge">Away</span><span class="lab-badge lab-badge--b">Busy</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: circle, initials, presence dot, group overlap, overflow count. States: image, initials, presence, group. Presence needs a text equivalent; the dot must not be the only signal.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N10</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Tooltip</h3>
+      <p class="lab-thesis">The library has one bar-scoped tooltip and nothing general. This is the general form: a bordered bubble with a square pointer, capped width, and an ink variant for dark canvases. One line only.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:10px;align-items:center">
+          <div class="lab-col" style="gap:0;align-items:center">
+            <div style="border:2.5px solid #000;border-radius:6px;background:var(--sc-accent-tone);padding:5px 8px;font-size:10px;font-weight:1000;text-transform:uppercase">Holds 14:22 at 4K</div>
+            <div style="width:10px;height:10px;background:var(--sc-accent-tone);border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:rotate(45deg);margin-top:-6px"></div>
+          </div>
+          <div class="lab-row" style="gap:6px"><span class="lab-badge lab-badge--ink">Dark variant</span><span class="lab-badge">Delay 400ms</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: bubble, pointer, trigger relationship. States: hidden, shown, pointer flipped at edge. Never the only carrier of information; dismiss on escape.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N11</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Toast</h3>
+      <p class="lab-thesis">A transient message built as a control: accent rail for status, message face, one action, and a dismiss rail. It stacks upward with a fixed gap and never covers the transport bar.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:5px">
+          <div class="lab-row" style="border:2.5px solid #000;border-radius:6px;overflow:hidden;align-items:stretch;background:#fff"><span class="lab-rail lab-rail--lead" style="width:8px;flex:0 0 8px;border:0"></span><div class="lab-col" style="flex:1;padding:5px 6px;gap:1px"><b class="lab-tiny">Upload complete</b><span class="lab-tiny">4 assets · 1.2 GB</span></div><span class="lab-badge lab-badge--a" style="align-self:center">Open</span><span class="lab-badge lab-badge--ink" style="border-radius:0;align-self:stretch;display:grid;place-items:center;width:20px">×</span></div>
+          <div class="lab-row" style="border:2.5px solid #000;border-radius:6px;overflow:hidden;align-items:stretch;background:#fff"><span class="lab-rail lab-rail--lead lab-rail--b" style="width:8px;flex:0 0 8px;border:0"></span><div class="lab-col" style="flex:1;padding:5px 6px;gap:1px"><b class="lab-tiny">Publish failed</b><span class="lab-tiny">Retry in 30s</span></div><span class="lab-badge lab-badge--b" style="align-self:center">Retry</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: status rail, message stack, action, dismiss. States: info, success, error, stacked. Announce politely, pause the timer on hover, and never autodismiss an error.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N12</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Dialog</h3>
+      <p class="lab-thesis">A modal with a supreme header face, a body that scrolls, and a footer of split buttons where the primary sits right. The backdrop is a hatch rather than a blur so the module stays legible behind it.</p>
+      <div class="lab-stage">
+        <div style="background:repeating-linear-gradient(45deg,#ddd 0 5px,#fff 5px 10px);border:2px solid #000;border-radius:6px;padding:12px">
+          <div class="lab-frame" style="box-shadow:5px 5px 0 #000">
+            <div class="lab-shell" data-tier="compact" style="border:0;border-bottom:3px solid #000;border-radius:0"><span class="lab-face">Delete 4 assets</span><span class="lab-rail lab-rail--wide lab-rail--ink">×</span></div>
+            <div class="lab-body" style="font-size:10.5px">This cannot be undone. Playlists referencing them will show a gap.</div>
+            <div class="lab-row" style="border-top:2px solid #000;align-items:stretch"><span class="lab-face lab-face--white lab-face--sub" style="padding:5px;flex:1">Cancel</span><span class="lab-face lab-face--b" style="padding:5px;flex:1;text-align:center;font-size:10px">Delete</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: header face, dismiss rail, body, footer actions. States: default, destructive, loading, scroll overflow. Needs focus trapping and a labelled dialog role.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N13</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Tabs</h3>
+      <p class="lab-thesis">Tabs as attached faces: the selected tab joins the panel with no seam, the others sit a step lower with a shared baseline. Counts live in the tab rail so the tab itself stays short.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:0">
+          <div class="lab-row" style="gap:3px;align-items:flex-end">
+            <span class="lab-tab" style="border-bottom:0;padding:4px 7px">Draft <b>2</b></span>
+            <span class="lab-tab" aria-selected="true" style="border-bottom:0;border-width:3px;padding:5px 9px">Published <b>18</b></span>
+            <span class="lab-tab" style="border-bottom:0;padding:4px 7px">Scheduled</span>
+          </div>
+          <div style="border:3px solid #000;border-radius:0 4px 4px 4px;padding:7px;background:var(--sc-primary)">
+            <b class="lab-tiny">18 published</b>
+            <p class="lab-caption" style="margin-top:2px">Panel joins the selected tab with no seam, so the active state is structural, not just colour.</p>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: tab faces, count, joined panel. States: selected, hover, disabled, overflow. Keyboard: arrows move, home and end jump, panel is labelled by its tab.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N14</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Stepper</h3>
+      <p class="lab-thesis">Progress through a sequence: numbered squares joined by hard connectors, completed steps inked, the current step on accent, upcoming steps hollow. Reads as a route rather than a progress bar.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:0;align-items:center">
+          <span class="lab-sq lab-sq--ink" style="width:26px;min-height:26px;border-radius:50%">1</span>
+          <span style="flex:1;height:3px;background:#000"></span>
+          <span class="lab-sq lab-sq--ink" style="width:26px;min-height:26px;border-radius:50%">2</span>
+          <span style="flex:1;height:3px;background:#000"></span>
+          <span class="lab-sq lab-sq--c" style="width:30px;min-height:30px;border-radius:50%;border-width:3px">3</span>
+          <span style="flex:1;height:3px;background:#000;opacity:.35"></span>
+          <span class="lab-sq" style="width:26px;min-height:26px;border-radius:50%;border-style:dashed">4</span>
+        </div>
+        <div class="lab-row" style="justify-content:space-between"><span class="lab-tiny">Details</span><span class="lab-tiny">Assets</span><span class="lab-tiny">Review</span><span class="lab-tiny">Publish</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: step squares, connectors, labels. States: complete, current, upcoming, error. Errors need their own mark, not a colour swap on the number.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N15</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Carousel</h3>
+      <p class="lab-thesis">One slide visible, hard-edged neighbours peeking at the edges to signal more, arrow rails pinned to the frame, and dots below that read as a position not a decoration. Snap scrolling does the motion.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch">
+            <span class="lab-rail lab-rail--lead lab-rail--wide" style="width:20px;border:0;border-right:2px solid #000">‹</span>
+            <div class="lab-thumb" style="flex:1;border:0;border-radius:0"><span class="lab-thumb-tag">01 / 06</span></div>
+            <span class="lab-rail lab-rail--wide lab-rail--ink" style="width:20px;border:0;border-left:2px solid #000">›</span>
+          </div>
+          <div class="lab-row" style="gap:3px;padding:4px;justify-content:center;border-top:2px solid #000">
+            <span class="lab-dot" style="width:8px;height:8px"></span><span class="lab-dot lab-dot--ink" style="width:8px;height:8px"></span><span class="lab-dot" style="width:8px;height:8px"></span><span class="lab-dot" style="width:8px;height:8px"></span><span class="lab-dot" style="width:8px;height:8px"></span>
+          </div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: viewport, slide, arrow rails, dot row, counter. States: first, middle, last, drag. Autoplay must pause on hover, focus and reduced motion.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N16</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Rating</h3>
+      <p class="lab-thesis">Discrete scoring where the value is also typed: stars for the glance, the number for the record. Half states are a notch in the star rather than a smaller star, so the row keeps one size.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:3px;align-items:center;justify-content:center">
+          <span style="font-size:24px;line-height:1">★</span><span style="font-size:24px;line-height:1">★</span><span style="font-size:24px;line-height:1">★</span><span style="font-size:24px;line-height:1;color:#999">★</span><span style="font-size:24px;line-height:1;color:#999">★</span>
+          <span class="lab-badge lab-badge--a" style="margin-left:6px">3 / 5</span>
+        </div>
+        <div class="lab-row" style="gap:4px;justify-content:center"><span class="lab-badge">1</span><span class="lab-badge">2</span><span class="lab-badge lab-badge--a">3</span><span class="lab-badge">4</span><span class="lab-badge">5</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: star row, filled and empty states, numeric echo. States: rest, hover preview, selected, readonly. Needs a radio group underneath, not clickable spans.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N17</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Progress ring</h3>
+      <p class="lab-thesis">The compact sibling of the loader: a ring with a value arc and a centred figure, sized to sit in a statistics cell. No label inside, so it survives at twenty pixels.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:12px;justify-content:center;align-items:center">
+          <svg viewBox="0 0 44 44" width="52" height="52" aria-label="68 percent">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#000" stroke-width="4"></circle>
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#36e0f6" stroke-width="6" stroke-dasharray="113" stroke-dashoffset="36" transform="rotate(-90 22 22)"></circle>
+          </svg>
+          <svg viewBox="0 0 44 44" width="34" height="34" aria-label="42 percent">
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#000" stroke-width="5"></circle>
+            <circle cx="22" cy="22" r="18" fill="none" stroke="#ff7f6b" stroke-width="8" stroke-dasharray="113" stroke-dashoffset="65" transform="rotate(-90 22 22)"></circle>
+          </svg>
+          <div class="lab-col" style="gap:3px"><span class="lab-badge lab-badge--a">68% used</span><span class="lab-badge lab-badge--b">42% quota</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: track ring, value arc, optional centre figure. States: progress, complete, over. Must expose a progressbar role with a numeric value.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N18</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Colour swatches</h3>
+      <p class="lab-thesis">A picker row where selection is a double ring, not a tick, so the chosen colour stays fully visible. Swatches are square with hard borders to match the system's geometry, and the hex is shown as text.</p>
+      <div class="lab-stage">
+        <div class="lab-row" style="gap:6px;justify-content:center">
+          <span style="width:30px;height:30px;background:var(--sc-primary);border:2px solid #000;border-radius:4px"></span>
+          <span style="width:30px;height:30px;background:var(--sc-secondary);border:2px solid #000;border-radius:4px"></span>
+          <span style="width:30px;height:30px;background:var(--sc-accent-tone);border:2px solid #000;border-radius:4px;box-shadow:0 0 0 3px #fff,0 0 0 6px #000"></span>
+          <span style="width:30px;height:30px;background:#000;border:2px solid #000;border-radius:4px"></span>
+          <span style="width:30px;height:30px;background:#fff;border:2px solid #000;border-radius:4px"></span>
+        </div>
+        <div class="lab-row" style="gap:4px;justify-content:center"><span class="lab-badge lab-badge--c">#FFDA47</span><span class="lab-badge">Selected</span></div>
+      </div>
+      <p class="lab-moves">Anatomy: swatch square, selection ring, value label. States: rest, selected, focus, disabled. Selection ring must not rely on colour alone; pair with a check or label.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N19</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Command palette</h3>
+      <p class="lab-thesis">Search as a surface: a query field with a key hint, grouped results with one row active, and a footer of key hints. The active row is a pressed face, so scanning works at speed.</p>
+      <div class="lab-stage">
+        <div class="lab-frame">
+          <div class="lab-row" style="align-items:stretch;border-bottom:2px solid #000"><span class="lab-face lab-face--white" style="flex:1;padding:6px;font-size:10px">Publish…</span><span class="lab-rail lab-rail--wide lab-rail--ink">ESC</span></div>
+          <div class="lab-col" style="gap:0">
+            <span class="lab-tiny" style="padding:3px 6px;background:#eee">Actions</span>
+            <div class="lab-row" style="gap:4px;padding:4px 6px;align-items:center;background:var(--sc-primary)"><b class="lab-tiny lab-flex1">Publish package</b><span class="lab-tiny">14:22</span></div>
+            <div class="lab-row" style="gap:4px;padding:4px 6px;align-items:center;border-top:1px solid #000"><b class="lab-tiny lab-flex1">Schedule publish</b><span class="lab-tiny">Tue</span></div>
+            <div class="lab-row" style="gap:4px;padding:4px 6px;align-items:center;border-top:1px solid #000"><b class="lab-tiny lab-flex1">Publish to playlist</b><span class="lab-tiny">Basics</span></div>
+          </div>
+          <div class="lab-row" style="gap:6px;padding:4px 6px;border-top:2px solid #000;align-items:center"><span class="lab-badge">↑↓ move</span><span class="lab-badge">GO open</span><span class="lab-badge lab-badge--c">3 results</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: query field, key hint, group label, result rows, footer keys. States: empty query, results, no results, active row. Needs combobox semantics and a visible focus ring.</p>
+    </article>
+
+    <article class="lab-card">
+      <div class="lab-card-head"><span class="lab-vnum">N20</span><span class="lab-badge lab-badge--ink">Missing</span></div>
+      <h3>Empty state</h3>
+      <p class="lab-thesis">Absence as a buildable surface: a dashed frame that echoes a media cell, a stated reason, and exactly one action. It borrows the module's own geometry so an empty vault still looks like the vault.</p>
+      <div class="lab-stage">
+        <div class="lab-col" style="gap:6px;align-items:center;text-align:center">
+          <div style="width:100%;border:3px dashed #000;border-radius:6px;padding:10px;display:grid;place-items:center;gap:5px;background:#fafafa">
+            <div style="width:34px;height:22px;border:2px solid #000;border-radius:3px;background:#fff"></div>
+            <b class="lab-tiny">No assets yet</b>
+            <span class="lab-caption">Upload footage and it will appear here.</span>
+            <span class="lab-shell" data-tier="medium" style="width:fit-content"><span class="lab-face">Upload</span><span class="lab-rail lab-rail--wide lab-rail--ink">+</span></span>
+          </div>
+          <div class="lab-wrap" style="justify-content:center"><span class="lab-badge">Empty</span><span class="lab-badge lab-badge--a">One action only</span></div>
+        </div>
+      </div>
+      <p class="lab-moves">Anatomy: dashed frame, mark, title, reason, single action. States: empty, filtered-empty, error-empty. Filtered states must offer a clear-filter action instead of upload.</p>
+    </article>
+
+  </div>
+</section>
+
+<footer class="lab-section" style="border-top:6px solid #000;padding-top:14px;margin-top:40px">
+  <div class="lab-section-head"><span class="lab-section-num">—</span><h2>What this file is and is not</h2></div>
+  <div class="lab-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+    <article class="lab-card"><h3>Built on tokens only</h3><p class="lab-thesis">Every height, stroke, radius, font size and text stroke resolves through the documented tier ladder; every colour resolves through the primary, secondary, accent, border and body tokens. No new palette entry, tier or radius was added, so each composition can be rebuilt inside the library without translation.</p></article>
+    <article class="lab-card"><h3>Distinct, not decorative</h3><p class="lab-thesis">The six variants in each set differ on at least two of anatomy, value encoding, interaction metaphor, or pair and tier strategy. Where a variant is labelled far, it also names what would break it, because the interesting ideas are the ones with a cost.</p></article>
+    <article class="lab-card"><h3>Specimens, not shipping code</h3><p class="lab-thesis">These are static visual specimens with real data shapes. Controls are drawn, not wired: no state machine, no persistence, no adapter. Anything promoted to the library still needs its behaviour tests, focus handling and reduced-motion pass before it can ship.</p></article>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

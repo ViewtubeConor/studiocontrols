@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTube Toolbox Component Library</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@100..1000&display=swap">
+<style>
+/* ===== TOKEN LAYER (single :root). * = DONOR value from ViewTubeBUILD ZIP, unconfirmed against live sites ===== */
+:root{
+--font:"Roboto Flex",var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif);
+--p0:#FA618A;--p1:#FF7F6B;--p2:#FFA85C;--p3:#FFDA47;--p4:#C0F240;--p5:#3FEE56;--p6:#4EE4BE;--p7:#36E0F6;--p8:#528FFA;--p9:#A467F4;--p10:#F55EFC;--p11:#FF7AC8;
+--pair-a:#36E0F6;--pair-b:#FF7F6B;--bg:#f3f2ee;
+--motion-ctl:180ms;--motion-shell:600ms}
+/* COMPONENT_LEVEL_DNA: height / stroke / radius / shadow offset / font */
+.lv0{--vt-component-height:56px;--vt-component-stroke:4px;--vt-component-radius:12px;--vt-component-shadow-offset:6px;--vt-component-font-size:30px}
+.lv1{--vt-component-height:48px;--vt-component-stroke:3px;--vt-component-radius:8px;--vt-component-shadow-offset:5px;--vt-component-font-size:24px}
+.lv2{--vt-component-height:32px;--vt-component-stroke:2px;--vt-component-radius:6px;--vt-component-shadow-offset:4px;--vt-component-font-size:16px}
+.lv{--h:var(--vt-component-height);--s:var(--vt-component-stroke);--r:var(--vt-component-radius);--o:var(--vt-component-shadow-offset);--f:var(--vt-component-font-size);--ic:calc(var(--h)*.5);--sh:color-mix(in srgb,var(--pair-b) 42%,transparent)}
+/* TOOLBOX_LEVEL_DNA (structural ladder, separate from control levels) */
+.tb{--h:80px;--s:5px;--r:16px;--o:10px;--t:30px;--ic:28px}
+.tb[data-vt-toolbox-level=sub]{--h:56px;--s:4px;--r:12px;--o:6px;--t:24px;--ic:22px}
+.tb[data-vt-toolbox-level=mini]{--h:40px;--s:3px;--r:8px;--o:4px;--t:19px;--ic:16px}
+@media(max-width:600px){
+.tb[data-vt-toolbox-level=main]{--h:56px;--r:14px;--o:6px}
+.tb[data-vt-toolbox-level=sub]{--h:44px;--r:10px;--o:4px}
+.tb[data-vt-toolbox-level=mini]{--h:36px;--r:7px;--o:3px;--t:17px}
+}
+*{box-sizing:border-box}button,input,textarea,select{font-family:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit;-webkit-text-stroke:inherit}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#000;font:1000 14px/1.2 var(--font);letter-spacing:-.055em;text-transform:uppercase;-webkit-text-stroke:.03em currentColor}
+.note,.note *{text-transform:none;letter-spacing:0;font-weight:600;-webkit-text-stroke:0}
+.note{font-size:13px;line-height:1.4;max-width:75ch}
+main{max-width:1200px;margin:0 auto;padding:12px 16px 60px}
+h1,h2,h3{margin:0;line-height:.9}h2{font-size:26px;margin:28px 0 8px}h3{font-size:16px}
+.top{max-width:1200px;margin:0 auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.top h1{font-size:20px}.top summary{list-style:none;cursor:pointer;border:2px solid #000;border-radius:8px;background:#fff;padding:5px 9px}.opts[open]{flex-basis:100%}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.bar input[type=search],.bar select{font:inherit;letter-spacing:inherit;text-transform:inherit;border:2px solid #000;border-radius:8px;padding:6px 8px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;letter-spacing:inherit;text-transform:inherit;border:2px solid #000;border-radius:8px;background:#fff;padding:5px 9px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pair-a)}
+.card{background:#fff;border:3px solid #000;border-radius:12px;padding:12px;margin:12px 0}
+.badge{font-size:10px;border:2px solid #000;border-radius:6px;padding:1px 5px;margin-left:4px;background:#fff;vertical-align:middle}
+.b-corr{background:var(--p3)}.b-fix{background:#c1c1c1}.b-flat{background:var(--p6)}.b-ap{background:var(--p2)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.cell{display:flex;flex-direction:column;gap:8px;padding:8px 12px 12px 8px;min-width:0;align-items:flex-start}
+.lbl{font-size:11px;opacity:.7}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:2px solid #000;padding:4px 8px;text-align:left}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sw{font:inherit;letter-spacing:inherit;text-transform:inherit;border:3px solid #000;border-radius:10px;padding:26px 6px 6px;text-align:left;cursor:pointer}
+.sw.on{outline:4px solid #000;outline-offset:2px}
+.demo{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.box{width:130px;height:70px;border:4px solid #000;border-radius:12px;display:grid;place-items:center;background:var(--pair-a)}
+/* ===== CONTROLS (primitive owns geometry; catalog owns placement) ===== */
+.c{height:var(--h);min-width:var(--h);display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:0 calc(var(--h)*.3);font-family:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit;font-size:var(--f);line-height:1;color:#000;background:var(--pair-a);border:var(--s) solid #000;border-radius:var(--r);box-shadow:var(--o) var(--o) 0 var(--sh);cursor:pointer;transition:transform var(--motion-ctl) ease-out,background var(--motion-ctl) ease-out}
+.c:hover{transform:translate(-1px,-1px)}.c:active{transform:translate(2px,2px)}
+.c:focus-visible,.tb button:focus-visible{outline:3px solid var(--pair-b);outline-offset:3px}
+.c svg,.rail svg,.hb svg{width:var(--ic);height:var(--ic);stroke:#000;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sq{width:var(--h);padding:0}
+.sp{display:inline-grid;grid-template-columns:auto auto;justify-content:start;padding:0;overflow:hidden;gap:0}
+.sp>i{box-sizing:content-box;width:calc(var(--h) - 2*var(--s));height:calc(var(--h) - 2*var(--s));display:grid;place-items:center;background:var(--pair-b);border-right:var(--s) solid #000}
+.sp>b{display:grid;place-items:center;padding:0 calc(var(--h)*.3);font-weight:inherit}
+.rev>i{border-right:0;border-left:var(--s) solid #000}
+.ss{background:#fff;cursor:text;grid-template-columns:auto minmax(0,1fr);caret-color:var(--pair-a)}
+.ss.ia{grid-template-columns:minmax(0,1fr) auto}.ss.ia>i{border-right:0;border-left:var(--s) solid #000}
+.ss input{font:inherit;letter-spacing:inherit;text-transform:inherit;width:9em;max-width:100%;border:0;outline:0;background:transparent;padding:0 .6em;height:100%}
+.ss:focus-within,.fld:focus-within{box-shadow:inset 0 0 0 var(--s) var(--pair-a),0 0 0 3px color-mix(in srgb,var(--pair-b) 50%,transparent),var(--o) var(--o) 0 var(--sh)}
+.dd{display:inline-grid;grid-template-columns:minmax(7em,1fr) calc(var(--h)*1.25 - var(--s));padding:0;height:calc(var(--h)*1.25);overflow:hidden;text-align:center}
+.dd>div{display:grid;gap:.15em;place-items:center}.dd small{font-size:.55em;opacity:.65}.dd>i{height:100%;display:grid;place-items:center;border-left:var(--s) solid #000;background:var(--pair-b)}
+.cm{display:inline-grid;grid-template-columns:auto calc(var(--h) - var(--s));height:auto;padding:0;overflow:hidden;background:#fff;align-items:stretch}
+.cm ul{margin:0;padding:0;list-style:none}.cm li{height:calc(var(--h)*.85);display:flex;align-items:center;padding:0 calc(var(--h)*.3)}.cm li+li{border-top:var(--s) solid #000}
+.cm>i{background:var(--pair-b);border-left:var(--s) solid #000;display:grid;align-content:space-around;justify-items:center}
+.ck{display:inline-block;cursor:pointer}.ck input{position:absolute;opacity:0}
+.ck span{display:grid;place-items:center;width:calc(var(--h)*.6);height:calc(var(--h)*.6);background:#fff;border:var(--s) solid #000;border-radius:calc(var(--r)*.6)}
+.ck svg{width:80%;height:80%;stroke:#000;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ck input:checked+span{background:var(--pair-a)}.ck input:checked+span svg{opacity:1}.ck input:focus-visible+span{outline:3px solid var(--pair-b);outline-offset:3px}
+.kn{width:calc(var(--h)*1.3);height:calc(var(--h)*1.3);cursor:pointer;overflow:visible}.hd{transform-box:view-box;transform-origin:50% 50%;transition:transform var(--motion-ctl) ease-out}
+.sk{display:block;height:calc(var(--h)*.4);width:min(220px,60vw);border:var(--s) solid #000;border-radius:var(--r);background:linear-gradient(90deg,color-mix(in srgb,var(--pair-a) 35%,#fff) 25%,color-mix(in srgb,var(--pair-b) 45%,#fff) 50%,color-mix(in srgb,var(--pair-a) 35%,#fff) 75%) 0 0/200% 100%;animation:shim 1.6s linear infinite}
+.ls{transition:transform 900ms ease-out,background 900ms ease-out}.ls:hover{background:var(--pair-b)}
+.spn{width:var(--ic);height:var(--ic);border:var(--s) solid #000;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}@keyframes spin{to{transform:rotate(360deg)}}
+.vault{width:276px;height:189px;border:2px solid #000;border-radius:10px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 color-mix(in srgb,var(--pair-b) 42%,transparent)}
+.vh{height:30px;background:var(--pair-a);border-bottom:2px solid #000;display:flex;align-items:center;padding:0 8px;font-size:13px}
+.vp{width:184px;height:103.5px;margin:8px;background:var(--pair-b);border:2px solid #000;border-radius:6px}.vt{background:#c1c1c1;margin-left:8px;padding:1px 6px;border-radius:4px;font-size:11px}
+/* ===== SHELLS ===== */
+.tb{border:var(--s) solid #000;border-radius:var(--r);overflow:hidden;background:#fff;margin:0 var(--o) var(--o) 0;box-shadow:var(--o) var(--o) 0 color-mix(in srgb,var(--pair-a) 45%,transparent)}
+.th{display:grid;grid-template-columns:calc(var(--h) + var(--s)) minmax(0,1fr) auto auto;align-items:center;column-gap:4px;height:var(--h);background:var(--pair-a);padding-right:6px}
+.tb[data-vt-toolbox-level=sub] .th{column-gap:2px}
+.rail{box-sizing:content-box;width:var(--h);height:var(--h);display:grid;place-items:center;background:var(--pair-b);border-right:var(--s) solid #000}.rail svg{stroke-width:3.1}
+.tt{padding:0 4px 0 8px;font-size:var(--t);line-height:.82;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb{--hi:calc(var(--h)*.34);position:relative;width:calc(var(--h)*.5);height:calc(var(--h)*.5);display:grid;place-items:center;padding:0;cursor:pointer;background:color-mix(in srgb,#fff 40%,var(--pair-a));border:calc(var(--s) - 1px) solid #000;border-radius:calc(var(--r)*.6)}
+.hb svg{width:var(--hi);height:var(--hi);stroke-width:3}.hb::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.rw{position:relative;display:block;width:var(--hi);height:var(--hi)}
+.rw>span{position:absolute;inset:0;transition:opacity var(--motion-shell) ease-out,transform var(--motion-shell) ease-out}
+.col:hover .rw{scale:1.1}.col:active .rw{scale:.95}
+.sr{opacity:1;transform:rotate(0) scale(1)}.ex{opacity:0;transform:rotate(180deg) scale(.6)}
+[data-state=collapsed] .sr{opacity:0;transform:rotate(180deg) scale(.6)}[data-state=collapsed] .ex{opacity:1;transform:rotate(0) scale(1)}
+.cv{display:none}body[data-ci=chev] .sr,body[data-ci=chev] .ex{display:none}body[data-ci=chev] .cv{display:block;transform:rotate(180deg)}body[data-ci=chev] [data-state=collapsed] .cv{transform:rotate(0)}body[data-ci=chev] .rw{transform:none}
+.tbd{display:grid;grid-template-rows:1fr;transition:grid-template-rows var(--motion-shell) ease-out}
+[data-state=collapsed]>.tbd{grid-template-rows:0fr}
+.tin{min-height:0;overflow:hidden}[data-state=collapsed]>.tbd>.tin{visibility:hidden;transition:visibility 0s var(--motion-shell)}
+.tpad{border-top:var(--s) solid #000;padding:6px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:4px 8px 8px 4px}
+body[data-lv="0"] [data-l]:not([data-l="0"]),body[data-lv="1"] [data-l]:not([data-l="1"]),body[data-lv="2"] [data-l]:not([data-l="2"]){display:none}
+.it{display:inline-block;border:2px solid #000;border-radius:8px;padding:3px 7px;margin:3px;background:#fff;font-size:12px}.it em{font-style:normal;opacity:.5;margin-right:4px}
+.c:disabled{opacity:.45;box-shadow:none;pointer-events:none;background:#ddd}.c:disabled>i{background:#bbb}
+.grp{display:inline-flex;border-radius:var(--r);box-shadow:var(--o) var(--o) 0 var(--sh)}.grp>.c{box-shadow:none;border-radius:0}.grp>.c+.c{margin-left:calc(var(--s)*-1)}.grp>:first-child{border-radius:var(--r) 0 0 var(--r)}.grp>:last-child{border-radius:0 var(--r) var(--r) 0}
+.fld{background:#fff;cursor:text;padding:0 calc(var(--h)*.3)}.fld input,.fld textarea{font-size:inherit;color:inherit;border:0;outline:0;background:transparent;width:10em;max-width:100%;caret-color:var(--pair-a);resize:none}
+.seg,.tabs{display:inline-flex}.seg{height:var(--h);border:var(--s) solid #000;border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:var(--o) var(--o) 0 var(--sh)}
+.seg button,.tabs button{font-size:var(--f);color:inherit;background:#fff;border:0;padding:0 calc(var(--h)*.3);cursor:pointer}.seg button+button{border-left:var(--s) solid #000}.seg [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--pair-a)}
+.tabs{gap:calc(var(--s)*1.5)}.tabs button{height:var(--h);border:var(--s) solid #000;border-radius:var(--r) var(--r) 0 0}
+.tg{--k:calc(var(--h)*.7 - var(--s)*4);position:relative;width:calc(var(--h)*1.4);height:calc(var(--h)*.7);padding:0;border:var(--s) solid #000;border-radius:999px;background:#fff;cursor:pointer;transition:background var(--motion-ctl) ease-out}.tg::after{content:"";position:absolute;top:50%;left:var(--s);width:var(--k);height:var(--k);transform:translateY(-50%);border:calc(var(--s) - 1px) solid #000;border-radius:50%;background:#fff;transition:left var(--motion-ctl) ease-out}.tg[aria-checked=true]{background:var(--pair-a)}.tg[aria-checked=true]::after{left:calc(100% - var(--k) - var(--s))}
+.ck.rd span{border-radius:50%}
+.sl{-webkit-appearance:none;appearance:none;width:min(220px,60vw);height:calc(var(--h)*.5);background:#fff;border:var(--s) solid #000;border-radius:999px;margin:0}.sl::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:calc(var(--h)*.5 - var(--s)*2);height:calc(var(--h)*.5 - var(--s)*2);background:var(--pair-a);border:var(--s) solid #000;border-radius:50%}.sl::-moz-range-thumb{box-sizing:border-box;width:calc(var(--h)*.5 - var(--s)*2);height:calc(var(--h)*.5 - var(--s)*2);background:var(--pair-a);border:var(--s) solid #000;border-radius:50%}
+.tag{display:inline-flex;align-items:center;height:calc(var(--h)*.62);padding:0 .6em;font-size:calc(var(--f)*.8);border:var(--s) solid #000;border-radius:var(--r);background:var(--pair-a);white-space:nowrap;color:#000}button.tag{cursor:pointer}.tag[aria-pressed=false]{background:#fff}
+.led{display:inline-block;position:relative;flex:none;width:calc(var(--h)*.28);aspect-ratio:1;border:calc(var(--s) - 1px) solid #000;border-radius:50%}.tag .led{margin-right:.45em}.led.on{margin:0 calc(var(--h)*.5)}.led.on::after{content:"";position:absolute;inset:-2px;border:2px solid var(--pair-a);border-radius:50%;animation:rip 8s ease-out infinite}
+@keyframes rip{0%{transform:scale(1);opacity:.8}37.5%,100%{transform:scale(5);opacity:0}}
+.bc{display:inline-flex;align-items:center;gap:.3em;font-size:var(--f)}.bc svg{width:calc(var(--f)*.7);height:calc(var(--f)*.7);stroke:#000;fill:none;stroke-width:4;transform:rotate(-90deg)}
+.tip{position:relative;display:inline-block;margin-bottom:10px;padding:.45em .8em;font-size:calc(var(--f)*.75);background:#fff;border:var(--s) solid #000;border-radius:var(--r);box-shadow:var(--o) var(--o) 0 var(--sh)}.tip::after{content:"";position:absolute;left:1.2em;bottom:calc(var(--s)*-1 - 6px);width:10px;height:10px;background:inherit;border:var(--s) solid #000;border-top:0;border-left:0;transform:rotate(45deg)}
+.pb{display:block;width:min(240px,60vw);height:calc(var(--h)*.45);border:var(--s) solid #000;border-radius:999px;background:#fff;overflow:hidden}.pb>i{display:block;height:100%;background:var(--pair-a);border-right:var(--s) solid #000}
+.kpi{flex-direction:column;align-items:flex-start;height:auto;min-height:var(--h);padding:calc(var(--h)*.15) calc(var(--h)*.35);gap:.1em;background:#fff;cursor:default}.kpi:hover{transform:none}.kpi small{font-size:.5em;opacity:.7}.nv{display:flex;justify-content:space-between;gap:1em;padding:.25em .6em;font-size:.6em}.nv+.nv{border-top:var(--s) solid #000}
+.cp{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1.2);max-width:min(300px,80vw)}.cp i{width:calc(var(--h)*.5);aspect-ratio:1;border:var(--s) solid #000;border-radius:var(--r)}
+.dv{width:min(240px,60vw);border:0;border-top:var(--s) solid #000;margin:calc(var(--h)*.3) 0}
+.tg.sw,.tg.sw::after{border-radius:calc(var(--r)*.6)}
+.seg svg{display:block;width:var(--ic);height:var(--ic);stroke:#000;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lab{position:relative}.lab span{position:absolute;left:calc(var(--h)*.3);top:50%;transform:translateY(-50%);color:var(--pair-a);opacity:.65;pointer-events:none}.lab input:focus+span,.lab input:not(:placeholder-shown)+span,.lab textarea:focus+span,.lab textarea:not(:placeholder-shown)+span{display:none}
+.stp{display:inline-flex;align-items:center}.stp i{font-style:normal;display:grid;place-items:center;width:calc(var(--h)*.7);aspect-ratio:1;border:var(--s) solid #000;border-radius:50%;background:#fff;font-size:calc(var(--f)*.8)}.stp i.on{background:var(--pair-a)}.stp u{width:calc(var(--h)*.5);border-top:var(--s) solid #000}
+.orb{position:relative;display:block;width:var(--h);height:var(--h);border:var(--s) solid #000;border-radius:50%;animation:spin 1.6s linear infinite}.orb i{position:absolute;top:calc(var(--h)*-.14 - var(--s));left:50%;width:calc(var(--h)*.28);aspect-ratio:1;margin-left:calc(var(--h)*-.14);background:var(--pair-b);border:calc(var(--s) - 1px) solid #000;border-radius:50%}
+.lb{display:inline-flex;gap:calc(var(--s)*1.5);align-items:center;height:var(--h)}.lb i{width:calc(var(--h)*.18);height:calc(var(--h)*.7);background:var(--pair-a);border:calc(var(--s) - 1px) solid #000;border-radius:calc(var(--r)*.5);animation:bar 900ms ease-in-out infinite alternate}.lb i:nth-child(2){animation-delay:150ms}.lb i:nth-child(3){animation-delay:300ms}
+@keyframes bar{to{transform:scaleY(.4)}}@keyframes ind{from{margin-left:0}to{margin-left:65%}}.pb>i.ind{width:35%;animation:ind 1.4s ease-in-out infinite alternate}
+.dis{border:var(--s) solid #000;border-radius:var(--r);background:#fff;box-shadow:var(--o) var(--o) 0 var(--sh);min-width:min(240px,65vw);font-size:var(--f)}.dis summary{cursor:pointer;padding:.4em .7em;background:var(--pair-a);list-style:none;border-radius:calc(var(--r) - var(--s))}.dis[open] summary{border-bottom:var(--s) solid #000;border-radius:calc(var(--r) - var(--s)) calc(var(--r) - var(--s)) 0 0}.dis p{margin:0;padding:.5em .7em;font-size:.6em;text-transform:none}
+.dt{width:auto;border-collapse:separate;border-spacing:0;border:var(--s) solid #000;border-radius:var(--r);overflow:hidden;background:#fff;font-size:calc(var(--f)*.6);box-shadow:var(--o) var(--o) 0 var(--sh)}.dt td,.dt th{border:0;padding:.3em .7em}.dt th{background:var(--pair-a);border-bottom:var(--s) solid #000}.dt tr+tr td{border-top:var(--s) solid #000}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
+</style></head>
+<body data-lv="all" data-ci="ex">
+<header class="top"><h1>ViewTube Toolbox library</h1><details class="opts"><summary>Options</summary><div class="bar">
+<input id="q" type="search" placeholder="Search components…" aria-label="Search components">
+<div class="chips" id="cats"></div>
+<div class="chips" id="lvs"></div>
+<select id="rule" aria-label="Specimen pair rule"><option value="6">Pair: opposite +6 (catalog, Vault)</option><option value="4">Pair: shell +4</option></select>
+<label><input type="checkbox" id="off"> Level offset +0/+2/+4</label>
+<select id="ci" aria-label="Collapse icon"><option value="ex">Collapse icon: four arrows</option><option value="chev">Collapse icon: ChevronDown (audit)</option></select>
+</div></details></header>
+<main>
+<div class="card note"><b>Status: UNVERIFIED.</b> Built only from the four handoff files (ZIP-derived token reference and manifest, plus REPORTED audit notes). No live-site screenshots or production CSS were compared. Items marked * are donor values; anatomy marked APPROX is inferred from names only. See Open items at the end.</div>
+
+<section class="sec" data-cat="Foundations"><h2>Palette (12)</h2>
+<div class="sws" id="sws"></div>
+<p class="note">Click a color to set the base index. Tag colors: first letter A–Z maps to slot round((letter − 65) × 11 / 25). Nav palette is a 10-color subset (skips Teal, Magenta).</p>
+<div class="card" id="pairinfo"></div>
+<div class="demo"><div class="box"><span>Pair A</span></div><div class="box" style="background:var(--pair-b)"><span>Pair B</span></div>
+<div class="box" style="box-shadow:10px 10px 0 color-mix(in srgb,var(--pair-b) 42%,transparent)"><span>Colored shadow</span></div><div class="box" style="background:#fff"><span>Flat</span></div></div>
+<p class="note">Shadows are hard offset, zero blur, <code>color-mix(pair-b 34–48%, transparent)</code>; strokes are black. Flat (no shadow): slider, range, toggle, switch, checkbox, radio, progress, divider.</p>
+</section>
+
+<section class="sec" data-cat="Foundations"><h2>Levels</h2>
+<div class="card"><h3>COMPONENT_LEVEL_DNA (controls: L0 / L1 / L2, one anatomy)</h3>
+<table><tr><th>Level<th>Height<th>Stroke<th>Radius<th>Shadow<th>Font</tr>
+<tr><td>L0<td>56<td>4*<td>12*<td>6*<td>30</tr><tr><td>L1<td>48<td>3<td>8<td>5<td>24</tr><tr><td>L2<td>32<td>2<td>6<td>4<td>16</tr></table>
+<p class="note">* L0 stroke/radius/shadow are ZIP values. The plan derives L0 from L1 by 56/48 (about 3.5 / 9.3 / 5.8) and keeps L0 type at 24px; swap the three .lv0 values in :root to adopt it. Control font sizes are raised to 30 / 24 / 16 and shell titles to 30 / 24 / 19 here by request (donor 24 / 18 / 12 and 26 / 20 / 16); edit --vt-component-font-size and --t in :root to revert. Legacy sizes: micro 26, compact 32, standard 48, action 56.</p></div>
+<div class="card"><h3>TOOLBOX_LEVEL_DNA (structural ladder, never inferred from control size)</h3>
+<table><tr><th>Level<th>Height<th>Stroke<th>Radius<th>Shadow<th>Title</tr>
+<tr><td>Toolbox<td>80<td>5<td>16<td>10<td>30</tr><tr><td>SubToolbox<td>56<td>4<td>12<td>6<td>24</tr><tr><td>Mini<td>40<td>3<td>8<td>4<td>19</tr></table>
+<p class="note">Mobile: Toolbox 56 / r14 / sh6; SubToolbox 44 / r10 / sh4; Mini 36 / 3 / 7 / 3 / 14. Titles keep 26 / 20. Shell gutter 6px desktop, 5px mobile.</p></div>
+</section>
+
+<section class="sec" data-cat="Foundations"><h2>Typography and motion</h2>
+<div class="card"><div style="font-size:30px;line-height:.82">Toolbox title 30</div><div style="font-size:24px;line-height:.82;margin-top:6px">SubToolbox title 24</div><div style="font-size:30px;margin-top:6px">Control L0 30</div><div style="font-size:24px;margin-top:6px">Control L1 24</div><div style="font-size:16px;margin-top:6px">Control L2 16</div>
+<p class="note">Stack: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif). Weight 1000 set in Roboto Flex (has a 1000 axis) plus a thin text stroke; falls back to the repo stack, where 1000 clamps to the heaviest face. letter-spacing −0.055em, uppercase chrome, no custom webfont. Control transitions 180ms ease-out; shell collapse 600ms ease-out; reduced motion respected.</p></div>
+</section>
+
+<section class="sec" data-cat="Shell"><h2>Toolbox and SubToolbox shells</h2>
+<p class="note">Header = pair A, icon rail = pair B (shell pair, +4). Nested shells take the next pair in sequence. Click the collapse button.</p>
+<div id="shells"></div></section>
+
+<section><h2>Primitives, one family at L0 / L1 / L2</h2><div id="specs"></div></section>
+<section><h2>Inventory: 136 production families</h2>
+<p class="note"><span class="badge">●</span> in the frozen 62-family baseline · <span class="badge b-corr">CORR</span> first correction wave · <span class="badge b-fix">FIXED</span> fixed compound · <span class="badge b-flat">FLAT</span> no shadow. Classification (canonical, migrate, exception, legacy) is not yet audited for the rest. Numbers follow the manifest order; the live catalog numbering drifts after #56, so regenerate before cross-referencing.</p>
+<div id="inv"></div></section>
+
+<section><h2>Open items</h2><div class="card note"><ul>
+<li><b>Collapse icon:</b> ZIP uses Expand/Shrink in a rotate-45 wrapper; the audit says ChevronDown + rotation. Toggle at the top; confirm on the live sites.</li>
+<li><b>Font:</b> no named face in the files. Roboto Flex is a stand-in; set --font in :root to the real one.</li><li><b>L0 geometry:</b> donor 4 / 12 / 6 or proportional. Unresolved.</li>
+<li><b>Pair rule:</b> shell +4, catalog and Vault +6, per-level offset in catalog demos. Which applies per family in the 136 track is unverified.</li>
+<li><b>APPROX anatomy:</b> Head Tail Action, Context Menu, Knob Dial, Split Menu and every specimen with an APPROX badge (including the second-pass additions) are inferred from names only.</li>
+<li><b>Not included yet:</b> state matrix, specimens for the remaining families (inventory only), tablet frames, the two-track (hardcoded baseline) view, and the certification matrix and visual audit. SubToolbox states to cover: loading, ready, empty, filtered-empty, disconnected, blocked, stale, permission, error.</li>
+</ul></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=document.documentElement;
+const st={i:7,rule:6,off:false,cat:'All',q:''};
+const NM="Rose|Coral|Orange|Yellow|Lime|Green|Teal|Cyan|Royal|Purple|Magenta|Pink".split('|');
+const pal=k=>getComputedStyle(R).getPropertyValue('--p'+(((k%12)+12)%12)).trim();
+const sv=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const I={chev:sv('<path d="m6 9 6 6 6-6"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'),x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),arrow:sv('<path d="M5 12h14m-6-6 6 6-6 6"/>'),check:sv('<path d="m4 12 5 5L20 6"/>'),
+help:sv('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'),box:sv('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>'),
+expand:sv('<path d="M12 10V3M9 6l3-3 3 3M12 14v7M9 18l3 3 3-3M10 12H3M6 9l-3 3 3 3M14 12h7M18 9l3 3-3 3"/>'),shrink:sv('<path d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3M3 12h6M6 9l3 3-3 3M21 12h-6M18 9l-3 3 3 3"/>'),play:sv('<path d="M7 5v14l12-7z"/>'),prev:sv('<path d="M19 5 9 12l10 7zM5 5v14"/>'),next:sv('<path d="m5 5 10 7-10 7zM19 5v14"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),minus:sv('<path d="M5 12h14"/>'),bang:sv('<path d="M12 5v9M12 19h.01"/>'),up:sv('<path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/>')};
+const LV=[['L0','56/4*/12*/6*/24'],['L1','48/3/8/5/18'],['L2','32/2/6/4/12']];
+/* ---------- shells ---------- */
+const col=`<span class="rw"><span class="sr">${I.shrink}</span><span class="ex">${I.expand}</span><span class="cv">${I.chev}</span></span>`;
+const shell=(k,t,seq,body)=>`<div class="tb" data-vt-toolbox-level="${k}" data-state="expanded" data-seq="${seq}"><div class="th"><div class="rail">${I.box}</div><div class="tt">${t}</div><button class="hb" aria-label="Help">${I.help}</button><button class="hb col" aria-label="Collapse" aria-expanded="true">${col}</button></div><div class="tbd"><div class="tin"><div class="tpad">${body}</div></div></div></div>`;
+const inner=`<div class="lv lv1 stack"><button class="c sp"><i>${I.search}</i><b>Split left</b></button><label class="c sp ss"><i>${I.search}</i><input placeholder="Search"></label></div>`;
+$('#shells').innerHTML=shell('main','Studio Toolbox',0,shell('sub','SubToolbox with split-left',1,inner))+'<br>'+shell('mini','Mini SubToolbox',2,'<span class="note">Mini shell: 40 / 3 / 8 / 4 / 16</span>');
+/* ---------- primitive specimens ---------- */
+const tg=(t,s='')=>`<span class="tag" style="${s}">${t}</span>`,gp=(...a)=>`<span class="grp">${a.join('')}</span>`,sq=(i,s='')=>`<button class="c sq" style="${s}" aria-label="Action">${i}</button>`,kp=(h,s='')=>`<div class="c kpi" style="${s}">${h}</div>`,fld=(h,s='')=>`<label class="c fld" style="${s}">${h}</label>`;
+const APX=new Set(['Head Tail Action','Context Menu','Knob Dial','Split Menu']);
+const S=[
+['Square Icon Button','Actions','corr',()=>`<button class="c sq" aria-label="Search">${I.search}</button>`],
+['Split Left Button','Actions','corr',()=>`<button class="c sp"><i>${I.search}</i><b>Split left</b></button>`],
+['Head Tail Action','Actions','corr',()=>`<button class="c">${I.arrow}<span>Action</span>${I.arrow}</button>`],
+['Split Menu','Actions','corr',()=>`<button class="c sp"><i>${I.chev}</i><b>Menu</b></button>`],
+['Top Title Dropdown','Inputs','corr',()=>`<button class="c dd"><div><small>Channel</small><span>Main</span></div><i>${I.chev}</i></button>`],
+['Context Menu','Inputs','corr',()=>`<div class="c cm"><ul><li>Rename</li><li>Duplicate</li><li>Delete</li></ul><i>${I.chev}${I.chev}${I.chev}</i></div>`],
+['Split Search','Inputs','corr',()=>`<label class="c sp ss"><i>${I.search}</i><input placeholder="Search"></label>`],
+['Input Action','Inputs','corr',()=>`<label class="c sp ss ia"><input placeholder="Add tag"><i>${I.arrow}</i></label>`],
+['Checkbox','Inputs','corr flat',()=>`<label class="ck"><input type="checkbox" checked aria-label="Checkbox"><span>${I.check}</span></label>`],
+['Knob Dial','Inputs','corr',()=>`<svg class="kn" viewBox="0 0 100 100" role="img" aria-label="Knob"><circle cx="50" cy="50" r="44" fill="var(--pair-b)" stroke="#000" stroke-width="7"/><circle cx="50" cy="50" r="28" fill="var(--pair-a)" stroke="#000" stroke-width="7"/><g class="hd"><path d="M50 50V14" stroke="#000" stroke-width="9" stroke-linecap="round"/></g></svg>`],
+['Removable Tag','Tags','corr',()=>`<span class="c sp rev"><b>Tag</b><i>${I.x}</i></span>`],
+['Skeleton','Feedback','corr',()=>`<span class="sk"></span>`],
+['Loader Split','Feedback','corr',()=>`<span class="c sp ls"><i><span class="spn"></span></i><b>Loading</b></span>`]];
+const N=[
+['Primary Button','Actions','<button class="c">Publish</button>'],
+['Secondary Button','Actions','<button class="c" style="background:var(--pair-b)">Preview</button>'],
+['Neutral Button','Actions','<button class="c" style="background:#fff">Cancel</button>'],
+['Destructive Button','Actions','<button class="c" style="background:var(--p0)">Delete</button>'],
+['Disabled Button','Actions','<button class="c" disabled>Disabled</button>'],
+['Disabled Split Button','Actions',`<button class="c sp" disabled><i>${I.search}</i><b>Disabled</b></button>`],
+['Button Group','Actions',gp(...['Day','Week','Month'].map((t,k)=>`<button class="c" style="${k?'background:#fff':''}">${t}</button>`))],
+['Dropdown','Inputs',`<button class="c sp rev" style="background:#fff"><b>Option A</b><i>${I.chev}</i></button>`],
+['Text Input','Inputs',fld('<input placeholder="Title">')],
+['Textarea','Inputs',fld('<textarea rows="2" placeholder="Notes"></textarea>','height:auto;padding-top:calc(var(--h)*.2);padding-bottom:calc(var(--h)*.2)')],
+['Number Field','Inputs',fld('<input type="number" value="12" style="width:4em">')],
+['Segmented Choice','Inputs','<span class="seg" data-pick><button aria-pressed="true">One</button><button aria-pressed="false">Two</button><button aria-pressed="false">Three</button></span>'],
+['Stepper','Inputs',gp(sq(I.minus),'<span class="c" style="background:#fff;cursor:default">3</span>',sq(I.plus))],
+['Toggle','Inputs','<button class="tg" role="switch" aria-checked="true" aria-label="Toggle"></button>','flat'],
+['Radio','Inputs','<label class="ck rd"><input type="radio" checked aria-label="Radio"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#000" stroke="none"/></svg></span></label>','flat'],
+['Slider','Inputs','<input class="sl" type="range" value="60" aria-label="Slider">','flat'],
+['Color Picker','Inputs',`<span class="cp">${NM.map((_,k)=>`<i style="background:var(--p${k})"></i>`).join('')}</span>`],
+['Tag','Tags',tg('Tag')],
+['Selectable Tag','Tags','<span style="display:flex;gap:6px"><button class="tag" aria-pressed="true">Selected</button><button class="tag" aria-pressed="false">Idle</button></span>'],
+['Badge','Tags',tg('New','background:var(--pair-b);height:calc(var(--h)*.5);font-size:calc(var(--f)*.65)')],
+['Status Badge','Tags','<span class="tag"><span class="led" style="background:var(--p5)"></span>Live</span>'],
+['LED Light','Tags','<span class="led on" style="background:var(--p5)"></span>'],
+['LED Dot','Tags','<span class="led" style="background:var(--pair-a)"></span>'],
+['Alphabetical Spectrum Tags','Tags','<span style="display:flex;flex-wrap:wrap;gap:6px;max-width:300px">'+['Archive','Banner','Draft','Export','Hook','Mix','Review','Zoom'].map(w=>tg(w,`background:var(--p${Math.round((w.charCodeAt(0)-65)*11/25)})`)).join('')+'</span>'],
+['Tabs','Navigation','<span class="tabs" data-pick><button aria-pressed="true">Overview</button><button>Assets</button><button>Rights</button></span>'],
+['Pagination','Navigation','<span class="seg" data-pick><button>‹</button><button aria-pressed="true">1</button><button>2</button><button>3</button><button>›</button></span>'],
+['Breadcrumb','Navigation',`<span class="bc">Studio${I.chev}Vault${I.chev}Assets</span>`],
+['Toolbar','Navigation',gp(sq(I.search),sq(I.help,'background:#fff'),sq(I.box,'background:#fff'))],
+['Tooltip','Feedback','<span class="tip">Saved to Vault</span>'],
+['Tooltip Dark','Feedback','<span class="tip" style="background:#000;color:#fff">Dark tooltip</span>'],
+['Alert','Feedback',`<div class="c sp" style="background:#fff;cursor:default"><i style="background:var(--p3)">${I.bang}</i><b>Storage almost full</b></div>`],
+['Toast','Feedback',`<div class="c sp" style="background:#000;color:#fff;cursor:default"><i style="background:var(--p5)">${I.check}</i><b>Published</b></div>`],
+['Progress Bar','Feedback','<span class="pb"><i style="width:62%"></i></span>','flat'],
+['Loader','Feedback','<span class="spn"></span>'],
+['Dialog','Feedback',kp('<div style="background:var(--pair-a);border-bottom:var(--s) solid #000;padding:.25em .6em">Delete asset?</div><div style="padding:.4em .6em;font-size:.55em;text-transform:none">This cannot be undone.</div>','padding:0;overflow:hidden;align-items:stretch;min-width:min(260px,70vw)')],
+['KPI','Data',kp('<small>Views</small><b>128K</b>')],
+['Name Value List','Data',kp('<div class="nv"><span>Views</span><b>1.2M</b></div><div class="nv"><span>Watch time</span><b>84h</b></div><div class="nv"><span>RPM</span><b>$4.2</b></div>','padding:0;align-items:stretch;gap:0;min-width:min(260px,70vw)')],
+['Metric Strip','Data',gp(kp('<small>Views</small><b>128K</b>'),kp('<small>Subs</small><b>3.4K</b>'),kp('<small>RPM</small><b>$4.2</b>'))],
+['Avatar','Media','<span class="c sq" style="border-radius:50%;background:var(--pair-b);cursor:default">AB</span>'],
+['Media Play Toggle','Media',sq(I.play)],
+['Media Transport Bar','Media',gp(sq(I.prev),sq(I.play,'background:var(--pair-b)'),sq(I.next))],
+['Media Timecode','Media',tg('01:24 / 04:10','background:#fff')],
+['Media Duration Badge','Media',tg('4:10','background:#000;color:#fff')],
+['Aspect Ratio Frame','Media','<div style="display:grid;place-items:center;width:min(200px,60vw);aspect-ratio:16/9;border:var(--s) solid #000;border-radius:var(--r);background:var(--pair-b);box-shadow:var(--o) var(--o) 0 var(--sh)">16:9</div>'],
+['Media Card','Media',kp('<div style="aspect-ratio:16/9;background:var(--pair-b);border-bottom:var(--s) solid #000"></div><div style="padding:.3em .6em;font-size:.6em">Episode 12</div>','padding:0;overflow:hidden;align-items:stretch;width:min(220px,60vw)')],
+['Divider','Layout','<hr class="dv">','flat'],
+['Surface','Layout',kp('<b>Surface</b><small>Stroke, radius, colored shadow</small>')],
+['Upload Frame','Layout',kp(I.up+'<small>Drop files</small>','border-style:dashed;align-items:center;text-align:center')],
+['Link Button','Actions','<button class="c" style="background:none;border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:.2em">Learn more</button>'],
+['Select Menu','Inputs',kp('<div class="nv" style="background:var(--pair-a)"><span>Option A</span></div><div class="nv"><span>Option B</span></div><div class="nv"><span>Option C</span></div>','padding:0;align-items:stretch;gap:0;overflow:hidden;min-width:min(200px,60vw)')],
+['Settings Switch','Inputs','<button class="tg sw" role="switch" aria-checked="false" aria-label="Setting"></button>','flat'],
+['Controller Switch','Inputs',`<span class="seg" data-pick><button aria-pressed="true">${I.prev}</button><button aria-pressed="false">${I.play}</button><button aria-pressed="false">${I.next}</button></span>`],
+['Field Label','Inputs','<span style="font-size:calc(var(--f)*.7);color:var(--pair-a);opacity:.65">Channel name</span>'],
+['Labeled Input','Inputs','<label class="c fld lab"><input placeholder=" "><span>Channel name</span></label>'],
+['Labeled Textarea','Inputs','<label class="c fld lab" style="height:auto;padding-top:calc(var(--h)*.2);padding-bottom:calc(var(--h)*.2)"><textarea rows="2" placeholder=" "></textarea><span style="top:calc(var(--h)*.2);transform:none">Notes</span></label>'],
+['Tag Editor','Inputs',`<label class="c fld" style="height:auto;flex-wrap:wrap;gap:6px;padding:calc(var(--h)*.15) calc(var(--h)*.3);max-width:min(300px,80vw)">${tg('Alpha')}${tg('Delta')}<input placeholder="Add tag" style="width:5em"></label>`],
+['Video Selector','Inputs',`<button class="c sp" style="background:#fff"><i>${I.play}</i><b>Episode 12</b></button>`],
+['Dashboard Pill Tags','Tags','<span style="display:flex;flex-wrap:wrap;gap:6px">'+[['Views','128K',0],['Likes','9.2K',8],['RPM','$4.2',4]].map(([a,v,k])=>`<span class="tag" style="border-radius:999px;background:var(--p${k})">${a}&nbsp;<b>${v}</b></span>`).join('')+'</span>'],
+['Step Indicator','Navigation','<span class="stp"><i class="on">1</i><u></u><i class="on">2</i><u></u><i>3</i></span>'],
+['Command Palette','Navigation',kp('<div style="padding:.3em .6em;border-bottom:var(--s) solid #000;background:#fff;opacity:.6">Search commands</div><div class="nv"><span>New asset</span><b>N</b></div><div class="nv" style="background:var(--pair-a)"><span>Open Vault</span><b>V</b></div><div class="nv"><span>Publish</span><b>P</b></div>','padding:0;align-items:stretch;gap:0;overflow:hidden;min-width:min(280px,75vw)')],
+['Carousel','Navigation',gp(sq(I.prev),kp('<b>Slide 2 / 5</b>','align-items:center;min-width:min(160px,45vw)'),sq(I.next))],
+['Tree View','Navigation',kp('<div class="nv" style="background:color-mix(in srgb,var(--pair-b) 50%,#fff)"><span>Studio</span></div><div class="nv" style="padding-left:1.4em;background:color-mix(in srgb,var(--pair-b) 35%,#fff)"><span>Vault</span></div><div class="nv" style="padding-left:2.4em;background:color-mix(in srgb,var(--pair-b) 20%,#fff)"><span>Assets</span></div>','padding:0;align-items:stretch;gap:0;overflow:hidden;min-width:min(240px,65vw)')],
+['Tooltip Color','Feedback','<span class="tip" style="background:var(--pair-a)">Color tooltip</span>'],
+['Tooltip Visual Key','Feedback','<span class="tip" style="display:inline-flex;gap:.5em;align-items:center"><span class="led" style="background:var(--p0)"></span>Views<span class="led" style="background:var(--p8)"></span>Watch</span>'],
+['Hover Card','Feedback','<div class="tip" style="display:flex;gap:.6em;align-items:center"><span class="led" style="background:var(--pair-b);width:calc(var(--h)*.6)"></span><span><b>Ada B.</b><br><small style="font-size:.7em;text-transform:none">Editor, 12 assets</small></span></div>'],
+['Popover','Feedback','<div class="tip" style="padding:0"><div style="background:var(--pair-a);padding:.3em .8em;border-bottom:var(--s) solid #000;border-radius:calc(var(--r) - var(--s)) calc(var(--r) - var(--s)) 0 0">Popover</div><div style="padding:.4em .8em;text-transform:none">Anchored to its trigger</div></div>'],
+['Disclosure','Feedback','<details class="dis" open><summary>Details</summary><p>Hidden content appears here.</p></details>'],
+['State Panel','Feedback',kp('<small>Disconnected</small><b>Connect your channel</b><button class="c" style="margin-top:.3em;font-size:.6em;height:auto;min-width:0;padding:.3em .8em">Connect</button>')],
+['Meter','Feedback','<span class="pb" style="display:flex"><i style="width:40%;background:var(--p5)"></i><i style="width:30%;background:var(--p3)"></i><i style="width:10%;background:var(--p0)"></i></span>','flat'],
+['Progress Value','Feedback',`<span style="display:flex;align-items:center;gap:8px"><span class="pb" style="width:min(160px,40vw)"><i style="width:62%"></i></span>${tg('62%')}</span>`,'flat'],
+['Loader Progress','Feedback','<span style="display:flex;align-items:center;gap:8px"><span class="spn"></span><span class="pb" style="width:min(160px,40vw)"><i class="ind"></i></span></span>'],
+['Loader Orbit','Feedback','<span class="orb"><i></i></span>'],
+['Loader Bars','Feedback','<span class="lb"><i></i><i></i><i></i></span>'],
+['Skeleton Compact','Feedback','<span class="sk" style="height:calc(var(--h)*.22);width:min(140px,40vw)"></span>'],
+['Skeleton Media','Feedback','<span class="sk" style="width:min(200px,60vw);height:auto;aspect-ratio:16/9"></span>'],
+['Stat Card','Data',kp('<small>Revenue</small><b style="font-size:1.3em">$12.4K</b>'+tg('+8%','background:var(--p5);height:auto;font-size:.5em;padding:.1em .5em'))],
+['Data Table','Data','<table class="dt"><tr><th>Title<th>Views<th>RPM</tr><tr><td>Intro<td>128K<td>$4.2</tr><tr><td>Recap<td>94K<td>$3.9</tr></table>']
+];
+S.push(...N.map(([n,c,h,f])=>[n,c,'apx'+(f?' '+f:''),h]));
+const bd=c=>c.split(' ').map(x=>({corr:'<span class="badge b-corr">CORR</span>',flat:'<span class="badge b-flat">FLAT</span>',apx:'<span class="badge b-ap">APPROX</span>'}[x]||'')).join('');
+$('#specs').innerHTML=S.map(([n,c,f,h])=>`<div class="card sc" data-cat="${c}"><h3>${n}${bd(f)}${APX.has(n)?'<span class="badge b-ap">APPROX</span>':''}</h3><div class="row">${LV.map((l,k)=>`<div class="cell lv lv${k}" data-l="${k}"><div class="lbl">${l[0]} · ${l[1]}</div>${typeof h=='function'?h():h}</div>`).join('')}</div></div>`).join('')+
+`<div class="card sc" data-cat="Vault"><h3>Vault Landscape Asset<span class="badge b-fix">FIXED</span></h3><div class="row"><div class="cell lv"><div class="lbl">VAULT_ASSET_MODULE_DNA · 276×189 / 2 / 10 · does not scale with L0–L2</div><div class="vault"><div class="vh">Landscape asset</div><div class="vp"></div><span class="vt">Tag</span></div></div></div></div>`;
+/* ---------- inventory ---------- */
+const INV={Shell:"Toolbox Header Icon Rail|SubToolbox Header Icon Rail|Toolbox Header Title|SubToolbox Header Title|Toolbox Header Help|SubToolbox Header Help|Toolbox Header Collapse|SubToolbox Header Collapse|Toolbox Header Toggle|SubToolbox Header Toggle|Mini SubToolbox|Full-Width Section Band",
+Actions:"Primary Button*|Secondary Button*|Neutral Button*|Destructive Button*|Square Icon Button*|Split Left Button*|Head Tail Action*|Split Menu*|Link Button|Button Group*|Disabled Button*|Disabled Split Button*|Icon Rail Control*",
+Inputs:"Dropdown*|Top Title Dropdown|Select Menu*|Context Menu*|Text Input*|Textarea*|Split Search*|Number Field*|Input Action*|Stepper*|Slider*|Range Slider*|Toggle*|Settings Switch*|Checkbox*|Radio*|Segmented Choice*|Knob Dial*|Controller Switch*|Field Label|Color Picker|Labeled Input|Labeled Textarea|Video Selector|Tag Editor*|Upload Frame*|Calendar",
+Tags:"Tag*|Removable Tag*|Selectable Tag*|Badge*|Status Badge*|Alphabetical Spectrum Tags*|Dashboard Pill Tags*|LED Light*|LED Dot",
+Navigation:"Tabs|Pagination*|Breadcrumb|Command Palette|Step Indicator|Carousel|Toolbar|Tree View",
+Feedback:"Tooltip*|Tooltip Dark*|Tooltip Color*|Tooltip Visual Key|Hover Card|Popover*|Alert|Toast|Dialog|Drawer|Disclosure*|State Panel|Progress Bar*|Progress Value*|Meter|Loader|Loader Progress|Loader Split|Loader Orbit|Loader Bars|Skeleton|Skeleton Compact|Skeleton Media",
+Data:"KPI*|Stat Card*|Metric|Metric Strip*|Data Stats Module*|Two Color Data Stats*|Monochrome Data Stats*|Tiny Data Stats*|Data Table|Name Value List|Text + Badge Data Grid|Production Planner Grid|Interactive Checklist Progress|Output Card",
+Media:"Media Card|Aspect Ratio Frame|Avatar|Media Control Button|Media Play Toggle|Media Seek Bar|Media Volume Control|Media Timecode|Media Duration Badge|Media Caption Toggle|Media Speed Control|Media Poster Frame|Media Status|Media Player|Media Transport Bar|Media Queue|Media Inspector|Media Review Panel",
+Vault:"Vault Landscape Asset*|Vault Landscape Swapped Asset|Vault Portrait Asset*|Vault Portrait Double Asset|Vault Audio Asset*|Vault Document Asset*",
+Layout:"Surface|Divider*|Horizontal Scrollbar*|Vertical Scrollbar*|Selectable List Row|Reorderable Row"};
+const CORR=new Set(S.map(s=>s[0])),FLAT=new Set(['Slider','Range Slider','Toggle','Settings Switch','Checkbox','Radio','Progress Bar','Progress Value','Divider']);
+let n=0;
+$('#inv').innerHTML=Object.entries(INV).map(([c,l])=>{const a=l.split('|');return `<div class="card ic2"><h3>${c} (${a.length})</h3>${a.map(x=>{n++;const b=x.endsWith('*'),nm=b?x.slice(0,-1):x;
+return `<span class="it" data-cat="${c}"><em>${n}</em>${nm}${b?' ●':''}${CORR.has(nm)?'<span class="badge b-corr">CORR</span>':''}${/^(Mini SubToolbox|Calendar|Vault )/.test(nm)?'<span class="badge b-fix">FIXED</span>':''}${FLAT.has(nm)?'<span class="badge b-flat">FLAT</span>':''}</span>`}).join('')}</div>`}).join('');
+/* ---------- palette and pair ---------- */
+$('#sws').innerHTML=NM.map((m,k)=>`<button class="sw" data-k="${k}" style="background:var(--p${k})"><b>${String(k).padStart(2,'0')} ${m}</b><br><span style="font-size:11px">${pal(k)}</span></button>`).join('');
+function apply(){
+ R.style.setProperty('--pair-a',pal(st.i));R.style.setProperty('--pair-b',pal(st.i+st.rule));
+ $$('.lv[data-l]').forEach(e=>{const k=st.i+(st.off?[0,2,4][e.dataset.l]:0);e.style.setProperty('--pair-a',pal(k));e.style.setProperty('--pair-b',pal(k+st.rule))});
+ $$('.tb[data-seq]').forEach(e=>{const k=st.i+ +e.dataset.seq;e.style.setProperty('--pair-a',pal(k));e.style.setProperty('--pair-b',pal(k+4))});
+ $$('.sw').forEach(e=>e.classList.toggle('on',+e.dataset.k===st.i));
+ const i=st.i,f=k=>`${(k+12)%12} ${NM[(k+12)%12]} ${pal(k)}`;
+ $('#pairinfo').innerHTML=`<h3>Pair rules for base ${f(i)}</h3><p class="note">Shell: header ${f(i)}; icon rail ${f(i+4)}.<br>Opposite (catalog, Vault): ${f(i)} with ${f(i+6)}.<br>Controller trio: ${f(i+3)}, ${f(i+4)}, ${f(i+5)}.<br>Allocation: Toolbox takes its pair, the first SubToolbox the next, siblings and nested continue the sequence. Portaled menus copy --pair-a and --pair-b explicitly.</p>`;
+}
+/* ---------- filters ---------- */
+function filt(){const q=st.q.toLowerCase(),ok=e=>(st.cat==='All'||e.dataset.cat===st.cat)&&(!q||e.textContent.toLowerCase().includes(q));
+ $$('.sec,.sc,.it').forEach(e=>e.hidden=!ok(e));$$('.ic2').forEach(e=>e.hidden=!e.querySelector('.it:not([hidden])'));}
+const cats=['All','Foundations',...Object.keys(INV)];
+$('#cats').innerHTML=cats.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c==='All'}">${c}</button>`).join('');
+$('#lvs').innerHTML=['all','0','1','2'].map(l=>`<button class="chip" data-v="${l}" aria-pressed="${l==='all'}">${l==='all'?'All levels':'L'+l}</button>`).join('');
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('.sw')){st.i=+b.dataset.k;apply()}
+ else if(b=t.closest('[data-c]')){st.cat=b.dataset.c;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));filt()}
+ else if(b=t.closest('[data-v]')){document.body.dataset.lv=b.dataset.v;$$('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(b=t.closest('.col')){const s=b.closest('.tb'),x=s.dataset.state==='expanded';s.dataset.state=x?'collapsed':'expanded';b.setAttribute('aria-expanded',!x)}
+ else if(b=t.closest('.kn')){b._a=(b._a??-45)+45;b.querySelector('.hd').style.transform=`rotate(${b._a}deg)`}
+ else if(b=t.closest('[data-pick]>button')){[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(b=t.closest('[role=switch]')){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')}
+ else if(b=t.closest('.tag[aria-pressed]')){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
+$('#q').oninput=e=>{st.q=e.target.value.trim();filt()};
+$('#rule').onchange=e=>{st.rule=+e.target.value;apply()};
+$('#off').onchange=e=>{st.off=e.target.checked;apply()};
+$('#ci').onchange=e=>document.body.dataset.ci=e.target.value;
+apply();
+</script></body></html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ViewTube Design System — Vol. III</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{background:#ececef;color:#000;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:26px 20px 100px}
+.hero{border:3px solid #000;border-radius:14px;overflow:hidden;margin-bottom:26px;box-shadow:5px 5px 0 0 rgba(0,0,0,.15);background:#fff}
+.hero .bar{display:flex;height:12px}.hero .bar span{flex:1}
+.hero .body{padding:18px 20px;border-top:3px solid #000}
+.hero h1{margin:0 0 6px;font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-0.04em}
+.hero p{margin:0;font-size:12px;font-weight:600;opacity:.65;max-width:80ch;line-height:1.5}
+.hero code{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:#eee;padding:0 3px;border-radius:3px}
+.sec{margin-top:40px}
+.sec>h2{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;padding:8px 14px;border-radius:8px;margin:0 0 6px}
+.sec>h2 .idx{background:#fff;color:#000;border-radius:4px;padding:1px 6px;font-size:11px}
+.sec>.note{font-size:12px;font-weight:600;opacity:.7;margin:6px 0 16px;max-width:82ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border:2px solid #000;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.card.s2{grid-column:span 2}.card.s3{grid-column:span 3}
+@media(max-width:980px){.card.s3{grid-column:span 2}}@media(max-width:720px){.card.s2,.card.s3{grid-column:span 1}}
+.card>.h{padding:8px 12px;border-bottom:2px solid #000;background:#f5f5f5;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card>.h b{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.card>.h .t{font-size:9px;font-weight:900;text-transform:uppercase;padding:2px 6px;border-radius:4px;border:1.5px solid #000;white-space:nowrap;background:#A467F4}
+.card>.b{padding:16px 14px;display:flex;flex-direction:column;gap:14px;flex:1}
+.b{--ink:color-mix(in srgb,var(--wc,#528FFA) 60%,black);--sh:color-mix(in srgb,var(--wc,#528FFA) 50%,transparent);--tint:color-mix(in srgb,var(--wc,#528FFA) 30%,white);--soft:color-mix(in srgb,var(--wc,#528FFA) 8%,white)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dn{font-size:9px;font-weight:900;text-transform:uppercase;opacity:.45;letter-spacing:.06em}
+.li{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.li.s10{width:10px;height:10px}.li.s12{width:12px;height:12px}.li.s16{width:16px;height:16px}.li.s18{width:18px;height:18px}.li.s20{width:20px;height:20px}.li.s24{width:24px;height:24px}.li.s28{width:28px;height:28px}
+.core-btn{border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:11px;font-weight:900;text-transform:uppercase;padding:7px 12px;box-shadow:3px 3px 0 0 var(--sh);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,box-shadow .12s}
+.core-btn:hover{transform:translate(1.5px,1.5px);box-shadow:1.5px 1.5px 0 0 var(--sh)}.core-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 0}
+.core-btn.pri{background:var(--wc)}.core-btn.sec{background:var(--tint)}
+.inp{width:100%;border:2px solid var(--ink);border-radius:6px;background:var(--soft);padding:8px 10px;font-size:12px;font-weight:700;font-family:inherit;color:var(--ink);outline:none;transition:box-shadow .25s,background .25s}
+.inp:focus{background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--wc) 35%,transparent),0 0 8px 2px color-mix(in srgb,var(--wc) 55%,transparent)}
+
+/* ===== 1 · TEN BUTTON STYLES ===== */
+.bt{cursor:pointer;font-family:inherit;font-weight:900;text-transform:uppercase;border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:all .12s}
+.bt1{border-radius:999px;background:var(--wc);color:#000;padding:9px 20px;font-size:12px;box-shadow:3px 3px 0 0 var(--sh)}
+.bt1:active{transform:translate(3px,3px);box-shadow:0 0 0 0}
+.bt2{border-radius:6px;background:#fff;color:var(--ink);padding:9px 18px;font-size:12px}
+.bt2:hover{background:var(--soft)}
+.bt3{border-radius:8px;background:var(--wc);color:#000;padding:10px 20px;font-size:13px;border-bottom-width:6px;box-shadow:none}
+.bt3:active{border-bottom-width:2px;transform:translateY(4px)}
+.bt4{border-radius:8px;background:#fff;padding:0;overflow:hidden;font-size:12px;box-shadow:3px 3px 0 0 var(--sh)}
+.bt4 .l,.bt4 .r{padding:9px 10px;display:flex;align-items:center}.bt4 .m{padding:9px 12px;flex:1;color:var(--ink)}
+.bt4 .l{background:var(--tint);border-right:2px solid var(--ink)}.bt4 .r{background:var(--wc);border-left:2px solid var(--ink)}
+.bt5{border-radius:10px;background:var(--wc);color:#000;padding:9px 16px;font-size:12px;position:relative;box-shadow:3px 3px 0 0 var(--sh)}
+.bt5 .corner{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center}
+.bt6{border-radius:8px;color:#fff;padding:10px 22px;font-size:12px;border-color:#000;background:linear-gradient(90deg,var(--wc),color-mix(in srgb,var(--wc) 40%,#F55EFC));box-shadow:3px 3px 0 0 rgba(0,0,0,.3)}
+.bt7{border-radius:8px;background:#fff;color:var(--ink);padding:9px 18px;font-size:12px;box-shadow:3px 3px 0 0 var(--sh);position:relative;overflow:hidden}
+.bt7 .fillbar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--tint);z-index:0;transition:width .1s}
+.bt7 span{position:relative;z-index:1}
+.bt8{border:0;border-radius:0;background:var(--wc);color:#000;padding:9px 18px 9px 26px;font-size:12px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);box-shadow:3px 3px 0 0 var(--sh);outline:2px solid var(--ink);outline-offset:-2px}
+.bt9{border-radius:8px;background:#fff;color:var(--ink);padding:9px 16px;font-size:12px;box-shadow:3px 3px 0 0 var(--sh)}
+.bt9 .cnt{background:var(--wc);border:2px solid var(--ink);border-radius:999px;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+.bt10{width:52px;height:52px;border-radius:999px;background:var(--wc);color:#000;box-shadow:4px 4px 0 0 var(--sh);font-size:20px}
+.bt10:active{transform:translate(4px,4px);box-shadow:0 0 0 0}
+
+/* ===== 2 · SPRING-CENTER SLIDERS ===== */
+.spring{position:relative;height:26px;display:flex;align-items:center;cursor:grab;flex:1}
+.spring .track{height:10px;width:100%;border:2px solid var(--ink);border-radius:999px;background:#fff;position:relative;overflow:hidden}
+.spring .tick{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);transform:translateX(-50%)}
+.spring .fill{position:absolute;top:0;bottom:0;background:var(--wc)}
+.spring .thumb{position:absolute;width:24px;height:24px;border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:2px 2px 0 0 var(--sh);transform:translateX(-50%);left:50%;display:flex;align-items:center;justify-content:center}
+.spring.ret .thumb,.spring.ret .fill{transition:left .3s cubic-bezier(.34,1.56,.64,1),width .3s cubic-bezier(.34,1.56,.64,1)}
+.spring .val{font-size:10px;font-weight:900;width:44px;text-align:right}
+.jog{width:70px;height:70px;border:3px solid var(--ink);border-radius:999px;background:radial-gradient(circle at 50% 35%,#fff,var(--tint));box-shadow:3px 3px 0 0 var(--sh);position:relative;cursor:grab;flex-shrink:0}
+.jog .notch{position:absolute;top:4px;left:50%;width:4px;height:16px;background:var(--ink);border-radius:2px;transform-origin:50% 31px;transform:translateX(-50%)}
+
+/* ===== 3 · ICON PLACEMENT ===== */
+.ip{border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 0 var(--sh);overflow:hidden}
+.ip.left{display:flex;align-items:stretch}
+.ip.left .ic{width:40px;background:var(--tint);border-right:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ip.left .bd{padding:10px 12px;flex:1}
+.ip.tr{position:relative}
+.ip.tr .ic{position:absolute;top:-10px;right:-10px;width:30px;height:30px;border:2px solid var(--ink);border-radius:8px;background:var(--wc);display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 0 var(--sh)}
+.ip.tr .bd{padding:12px}
+.ip .ti{font-size:12px;font-weight:900;text-transform:uppercase}
+.ip .sub{font-size:10px;font-weight:700;opacity:.6}
+
+/* ===== 4 · AI BRAIN MODULES ===== */
+.brain{border:3px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden;box-shadow:5px 5px 0 0 var(--sh)}
+.brain .bh{background:var(--wc);border-bottom:3px solid var(--ink);padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:1000;text-transform:uppercase;letter-spacing:-0.02em}
+.brain .bh .badge{margin-left:auto;font-size:8px;font-weight:900;background:#000;color:#fff;padding:2px 6px;border-radius:5px;display:flex;align-items:center;gap:3px}
+.brain .bb{padding:12px;display:flex;flex-direction:column;gap:10px}
+.score{display:flex;align-items:center;gap:12px}
+.score .big{font-size:36px;font-weight:1000;letter-spacing:-0.04em;line-height:1}
+.score .lab{font-size:9px;font-weight:900;text-transform:uppercase;opacity:.6}
+.ins{border:2px solid var(--ink);border-left-width:6px;border-radius:8px;padding:8px 10px;background:var(--soft);font-size:11px;font-weight:700;line-height:1.4}
+.ins b{display:block;text-transform:uppercase;font-size:10px;letter-spacing:.03em}
+.prio{display:flex;gap:8px;align-items:flex-start;border:2px solid #000;border-radius:8px;overflow:hidden;background:#fff}
+.prio .stripe{width:6px;align-self:stretch;flex-shrink:0}
+.prio .pb{padding:7px 9px;font-size:11px;font-weight:700;flex:1}
+.prio .pb b{display:block;text-transform:uppercase;font-size:9px;opacity:.5}
+.dna{display:flex;flex-wrap:wrap;gap:5px}
+.dna .g{border:2px solid var(--ink);border-radius:999px;background:var(--tint);padding:2px 9px;font-size:9px;font-weight:900;text-transform:uppercase}
+.abar{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;text-transform:uppercase}
+.abar .tk{flex:1;height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.abar .tk i{display:block;height:100%;background:var(--wc)}
+.mkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mkpi .k{border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.mkpi .k .kt{background:var(--wc);border-bottom:2px solid var(--ink);font-size:7px;font-weight:900;text-transform:uppercase;text-align:center;padding:2px}
+.mkpi .k .kv{padding:4px;text-align:center;font-size:15px;font-weight:900}
+
+/* ===== 5 · VIDEO CARDS ===== */
+.vc{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 0 var(--sh)}
+.vc .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--tint),var(--wc));position:relative;border-bottom:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.vc .thumb .dur{position:absolute;bottom:5px;right:5px;background:#000;color:#fff;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px}
+.vc .thumb .live{position:absolute;top:5px;left:5px;background:#FA4D4D;color:#fff;font-size:8px;font-weight:900;padding:2px 6px;border-radius:4px;display:flex;align-items:center;gap:3px;text-transform:uppercase}
+.vc .thumb .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.3)}
+.vc .thumb .prog i{display:block;height:100%;background:#FA4D4D}
+.vc .meta{padding:8px;display:flex;gap:8px}
+.vc .av{width:30px;height:30px;border:2px solid var(--ink);border-radius:999px;background:var(--wc);flex-shrink:0}
+.vc .info{min-width:0}
+.vc .info .ttl{font-size:11px;font-weight:900;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc .info .ch{font-size:9px;font-weight:700;opacity:.6;margin-top:2px}
+.vc.row{display:flex;box-shadow:2px 2px 0 0 var(--sh)}
+.vc.row .thumb{width:120px;aspect-ratio:16/9;border-bottom:0;border-right:2px solid var(--ink);flex-shrink:0}
+.vc.short .thumb{aspect-ratio:9/16}
+
+/* ===== 6 · CREATOR HEADERS ===== */
+.ch2{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 0 var(--sh)}
+.ch2 .banner{height:44px;background:linear-gradient(90deg,var(--wc),var(--tint));border-bottom:2px solid var(--ink)}
+.ch2 .rowb{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.ch2 .pic{width:44px;height:44px;border:2px solid var(--ink);border-radius:999px;background:var(--wc);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.ch2 .nm{font-size:13px;font-weight:1000;display:flex;align-items:center;gap:4px}
+.ch2 .st{font-size:9px;font-weight:700;opacity:.6}
+.verif{color:var(--ink)}
+
+/* ===== 7 · TABS / PILL NAVS ===== */
+.tabU{display:flex;gap:16px;border-bottom:2px solid var(--ink)}
+.tabU button{border:0;background:0;font-family:inherit;font-size:11px;font-weight:900;text-transform:uppercase;padding:8px 2px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--ink);opacity:.5}
+.tabU button.on{opacity:1;border-bottom-color:var(--wc)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{border:2px solid var(--ink);border-radius:999px;background:#fff;font-family:inherit;font-size:10px;font-weight:900;text-transform:uppercase;padding:5px 12px;cursor:pointer;color:var(--ink)}
+.pills button.on{background:var(--wc);color:#000}
+.chipscroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chipscroll button{border:2px solid var(--ink);border-radius:8px;background:#fff;font-family:inherit;font-size:10px;font-weight:900;text-transform:uppercase;padding:5px 12px;cursor:pointer;white-space:nowrap;color:var(--ink);flex-shrink:0}
+.chipscroll button.on{background:#000;color:#fff}
+
+/* ===== 8 · COMMENTS ===== */
+.cm{border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px;box-shadow:2px 2px 0 0 var(--sh)}
+.cm .top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.cm .av{width:26px;height:26px;border:2px solid var(--ink);border-radius:999px;background:var(--wc);flex-shrink:0}
+.cm .who{font-size:10px;font-weight:900}.cm .ago{font-size:8px;font-weight:700;opacity:.5}
+.cm .txt{font-size:11px;font-weight:600;line-height:1.4}
+.cm .acts{display:flex;gap:12px;margin-top:6px;font-size:9px;font-weight:900;opacity:.6;text-transform:uppercase}
+.cm .acts span{display:flex;align-items:center;gap:3px;cursor:pointer}
+.cm.reply{margin-left:22px;border-left-width:5px}
+.cm .pin{margin-left:auto;font-size:8px;font-weight:900;background:var(--wc);border:2px solid var(--ink);padding:1px 5px;border-radius:5px;text-transform:uppercase}
+
+/* ===== 9 · NOTIFICATIONS ===== */
+.nt{display:flex;gap:9px;align-items:flex-start;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:9px;box-shadow:2px 2px 0 0 var(--sh)}
+.nt .ic{width:32px;height:32px;border:2px solid var(--ink);border-radius:8px;background:var(--wc);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nt .body{flex:1;min-width:0}
+.nt .body .t1{font-size:11px;font-weight:800;line-height:1.3}
+.nt .body .t1 b{font-weight:900}
+.nt .body .t2{font-size:8px;font-weight:900;text-transform:uppercase;opacity:.5;margin-top:3px}
+.nt .dot{width:9px;height:9px;border-radius:999px;background:var(--wc);border:2px solid var(--ink);flex-shrink:0;margin-top:4px}
+.nt .thm{width:52px;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:6px;background:linear-gradient(135deg,var(--tint),var(--wc));flex-shrink:0}
+
+/* ===== 10 · VIDEO EDITOR TIMELINE ===== */
+.ed{border:3px solid #000;border-radius:12px;overflow:hidden;background:#f7f7f9;box-shadow:5px 5px 0 0 var(--sh)}
+.ed .transport{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--wc);border-bottom:3px solid #000}
+.ed .tb{width:34px;height:34px;border:2px solid #000;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:2px 2px 0 0 rgba(0,0,0,.3)}
+.ed .tb.main{width:40px;height:40px;background:#000;color:#fff}
+.ed .tb:active{transform:translate(2px,2px);box-shadow:0 0 0 0}
+.ed .tc{margin-left:8px;font-size:12px;font-weight:900;font-family:ui-monospace,Menlo,monospace}
+.ed .tools{margin-left:auto;display:flex;gap:5px}
+.ed .tool{width:30px;height:30px;border:2px solid #000;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ed .tool.on{background:#000;color:#fff}
+.ruler{height:22px;background:#fff;border-bottom:2px solid #000;position:relative;overflow:hidden}
+.ruler .mk{position:absolute;top:0;bottom:0;border-left:1px solid rgba(0,0,0,.25);font-size:7px;font-weight:800;padding-left:3px;color:rgba(0,0,0,.5);font-family:ui-monospace,Menlo,monospace}
+.tlwrap{position:relative}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#FA4D4D;z-index:6;pointer-events:none}
+.playhead::before{content:"";position:absolute;top:-1px;left:-5px;border:6px solid transparent;border-top-color:#FA4D4D;border-bottom:0}
+.track{display:flex;align-items:stretch;border-bottom:2px solid #000;min-height:46px;background:repeating-linear-gradient(90deg,#fff,#fff 39px,#0000000d 39px,#0000000d 40px)}
+.track .thd{width:74px;flex-shrink:0;border-right:2px solid #000;background:#eceaf2;display:flex;align-items:center;gap:5px;padding:0 8px;font-size:9px;font-weight:900;text-transform:uppercase}
+.track .lane{flex:1;position:relative;padding:5px;display:flex;gap:5px;align-items:center}
+.clip{height:34px;border:2px solid #000;border-radius:7px;display:flex;align-items:center;padding:0 8px;font-size:9px;font-weight:900;text-transform:uppercase;color:#000;position:relative;box-shadow:2px 2px 0 0 rgba(0,0,0,.2);cursor:grab;overflow:hidden;flex-shrink:0}
+.clip .trim{position:absolute;top:0;bottom:0;width:6px;background:rgba(0,0,0,.55);cursor:ew-resize}
+.clip .trim.l{left:0;border-radius:5px 0 0 5px}.clip .trim.r{right:0;border-radius:0 5px 5px 0}
+.clip.sel{box-shadow:0 0 0 3px #FA4D4D,2px 2px 0 0 rgba(0,0,0,.2)}
+.clip.wave{background:var(--tint);gap:2px;padding:0 8px}
+.wf{display:flex;align-items:center;gap:1px;height:20px}.wf i{width:2px;background:#000;opacity:.5;border-radius:1px}
+.kf{display:flex;align-items:center;gap:14px;padding:0 8px}
+.kf .d{width:11px;height:11px;background:var(--wc);border:2px solid #000;transform:rotate(45deg)}
+.zoomrow{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border-top:2px solid #000}
+.mini{flex:1;height:22px;border:2px solid #000;border-radius:6px;background:#eceaf2;position:relative;overflow:hidden}
+.mini .seg{position:absolute;top:3px;bottom:3px;border-radius:3px;border:1px solid #000}
+.mini .win{position:absolute;top:0;bottom:0;border:2px solid #FA4D4D;border-radius:4px;background:rgba(250,77,77,.12)}
+</style>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+<symbol id="i-skip-b" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+<symbol id="i-skip-f" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="M12.586 12.586 19 19"/><path d="M3.688 3.037a.497.497 0 0 0-.651.651l6.5 15.999a.501.501 0 0 0 .947-.062l1.569-6.083a2 2 0 0 1 1.448-1.479l6.124-1.579a.5.5 0 0 0 .063-.947z"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+<symbol id="i-thumbsup" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+<symbol id="i-dollar" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2 3.5 6v6c0 5 3.5 8 8.5 10 5-2 8.5-5 8.5-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-more-v" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.49M16.24 7.76a6 6 0 0 1 0 8.49M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C13 3 12 8 12 8"/></symbol>
+</svg>
+
+<div class="wrap">
+<div class="hero">
+  <div class="bar"><span style="background:#FA618A"></span><span style="background:#FF7F6B"></span><span style="background:#FFA85C"></span><span style="background:#FFDA47"></span><span style="background:#C0F240"></span><span style="background:#3FEE56"></span><span style="background:#4EE4BE"></span><span style="background:#36E0F6"></span><span style="background:#528FFA"></span><span style="background:#A467F4"></span><span style="background:#F55EFC"></span><span style="background:#FF7AC8"></span></div>
+  <div class="body"><h1>ViewTube Design System — Vol. III</h1>
+  <p>Intricate additions, same system. Ten button formats, spring-back center sliders that snap home on release, split-left &amp; top-right icon variants, AI-brain analysis/summary modules in varied sizes and datasets, five YouTube/web component families (~10 each), and a full video-editor timeline kit. Everything is live — drag the springs, scrub the timeline, hit play, toggle tools.</p></div>
+</div>
+
+<!-- 1 BUTTONS -->
+<div class="sec"><h2><span class="idx">01</span> Ten Button Formats</h2>
+<p class="note">Ten distinct button designs, all module-colored. Press them.</p>
+<div class="grid">
+  <div class="card"><div class="h"><b>01 Pill · 02 Ghost</b><span class="t">NEW</span></div><div class="b" style="--wc:#FA618A"><div class="row"><button class="bt bt1">Subscribe</button><button class="bt bt2">Following</button></div></div></div>
+  <div class="card"><div class="h"><b>03 Chunky 3D</b><span class="t">NEW</span></div><div class="b" style="--wc:#FFDA47"><div class="row"><button class="bt bt3">Publish Now</button></div></div></div>
+  <div class="card"><div class="h"><b>04 Both-ends split</b><span class="t">NEW</span></div><div class="b" style="--wc:#3FEE56"><div class="row"><button class="bt bt4"><span class="l"><svg class="li s16"><use href="#i-sparkles"/></svg></span><span class="m">Generate</span><span class="r"><svg class="li s16"><use href="#i-chev-r"/></svg></span></button></div></div></div>
+  <div class="card"><div class="h"><b>05 Top-right corner</b><span class="t">NEW</span></div><div class="b" style="--wc:#36E0F6"><div class="row"><button class="bt bt5">Export<span class="corner"><svg class="li s12"><use href="#i-plus"/></svg></span></button></div></div></div>
+  <div class="card"><div class="h"><b>06 Gradient sweep</b><span class="t">NEW</span></div><div class="b" style="--wc:#A467F4"><div class="row"><button class="bt bt6"><svg class="li s16"><use href="#i-sparkles"/></svg>AI Boost</button></div></div></div>
+  <div class="card"><div class="h"><b>07 Hold-to-fill</b><span class="t">NEW</span></div><div class="b" style="--wc:#FF7AC8"><div class="row"><button class="bt bt7" data-hold><span class="fillbar"></span><span>Hold to confirm</span></button></div></div></div>
+  <div class="card"><div class="h"><b>08 Notch tab</b><span class="t">NEW</span></div><div class="b" style="--wc:#FF7F6B"><div class="row"><button class="bt bt8">Live</button></div></div></div>
+  <div class="card"><div class="h"><b>09 Counter</b><span class="t">NEW</span></div><div class="b" style="--wc:#528FFA"><div class="row"><button class="bt bt9"><svg class="li s16"><use href="#i-bell"/></svg>Alerts<span class="cnt">7</span></button></div></div></div>
+  <div class="card"><div class="h"><b>10 FAB</b><span class="t">NEW</span></div><div class="b" style="--wc:#C0F240"><div class="row"><button class="bt bt10"><svg class="li s20"><use href="#i-plus"/></svg></button></div></div></div>
+</div></div>
+
+<!-- 2 SPRING SLIDERS -->
+<div class="sec"><h2><span class="idx">02</span> Spring-Center Sliders &amp; Jog</h2>
+<p class="note">Bipolar controls with a center detent — drag off-center and release; they spring back to zero (like a pan or pitch fader). Live: grab a thumb, let go.</p>
+<div class="grid">
+  <div class="card s2"><div class="h"><b>Spring faders</b><span class="t">NEW</span></div><div class="b" style="--wc:#36E0F6">
+    <div class="row"><span class="dn" style="width:52px">Pan</span><div class="spring" data-spring><div class="track"><span class="tick"></span><div class="fill"></div></div><div class="thumb"></div></div><span class="val" data-val>0</span></div>
+    <div class="row" style="--wc:#FA618A"><span class="dn" style="width:52px">Pitch</span><div class="spring" data-spring><div class="track"><span class="tick"></span><div class="fill"></div></div><div class="thumb"></div></div><span class="val" data-val>0</span></div>
+    <div class="row" style="--wc:#A467F4"><span class="dn" style="width:52px">Balance</span><div class="spring" data-spring><div class="track"><span class="tick"></span><div class="fill"></div></div><div class="thumb"></div></div><span class="val" data-val>0</span></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Jog wheel</b><span class="t">NEW</span></div><div class="b" style="--wc:#FFDA47"><div class="row" style="justify-content:center"><div class="jog" data-jog><div class="notch"></div></div></div><span class="dn" style="text-align:center">drag to shuttle · springs to 12 o'clock</span></div></div>
+</div></div>
+
+<!-- 3 ICON PLACEMENT -->
+<div class="sec"><h2><span class="idx">03</span> Icon Placement — Left vs Top-Right</h2>
+<p class="note">Every card/control gets two icon-section treatments: the split-left cell and a floating top-right badge. Shown across button, input, stat tile, and toggle.</p>
+<div class="grid">
+  <div class="card"><div class="h"><b>Split-left</b><span class="t">LEFT</span></div><div class="b" style="--wc:#528FFA">
+    <div class="ip left"><div class="ic"><svg class="li s18"><use href="#i-video"/></svg></div><div class="bd"><div class="ti">Upload</div><div class="sub">Drag a video file</div></div></div>
+    <div class="ip left"><div class="ic"><svg class="li s18"><use href="#i-trend"/></svg></div><div class="bd"><div class="ti">55.0K views</div><div class="sub">▲ 2.1% this week</div></div></div>
+    <div class="ip left"><div class="ic"><svg class="li s18"><use href="#i-bell"/></svg></div><div class="bd"><div class="ti">Notifications</div><div class="sub">On</div></div></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Top-right badge</b><span class="t">TOP-RIGHT</span></div><div class="b" style="--wc:#3FEE56">
+    <div class="ip tr"><div class="ic"><svg class="li s16"><use href="#i-video"/></svg></div><div class="bd"><div class="ti">Upload</div><div class="sub">Drag a video file</div></div></div>
+    <div class="ip tr"><div class="ic"><svg class="li s16"><use href="#i-trend"/></svg></div><div class="bd"><div class="ti">55.0K views</div><div class="sub">▲ 2.1% this week</div></div></div>
+    <div class="ip tr"><div class="ic"><svg class="li s16"><use href="#i-bell"/></svg></div><div class="bd"><div class="ti">Notifications</div><div class="sub">On</div></div></div>
+  </div></div>
+</div></div>
+
+<!-- 4 AI BRAIN -->
+<div class="sec"><h2><span class="idx">04</span> AI Brain — Analysis &amp; Executive Summaries</h2>
+<p class="note">Modules the AI Brain emits when analyzing a channel: executive summaries, insight cards, strategic priorities, channel DNA, metric breakdowns — in small, medium, and wide sizes with different datasets.</p>
+<div class="grid">
+  <div class="card s2"><div class="h"><b>Executive Summary (wide)</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#528FFA">
+    <div class="brain"><div class="bh"><svg class="li s16"><use href="#i-brain"/></svg>Channel Health<span class="badge"><svg class="li s10"><use href="#i-sparkles"/></svg>AI</span></div>
+      <div class="bb">
+        <div class="score"><div class="big">B+</div><div><div class="lab">Overall grade</div><div style="font-size:11px;font-weight:800;line-height:1.4">Strong retention, inconsistent upload cadence. Two levers could move you to an A this quarter.</div></div></div>
+        <div class="mkpi"><div class="k"><div class="kt">Retention</div><div class="kv">54%</div></div><div class="k"><div class="kt">CTR</div><div class="kv">6.1%</div></div><div class="k"><div class="kt">Cadence</div><div class="kv">2.1/wk</div></div></div>
+        <div class="ins" style="--wc:#3FEE56"><b>What's working</b>Your 8–12 min tutorials over-index on watch time (+38% vs channel avg).</div>
+        <div class="ins" style="--wc:#FA618A"><b>What's dragging</b>Shorts published after 9pm lose 60% of suggested traffic.</div>
+      </div></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Strategic Priorities</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#A467F4">
+    <div class="prio"><div class="stripe" style="background:#FA618A"></div><div class="pb"><b>This week · high</b>Add end screens to your top 5 videos — 0 currently have them.</div></div>
+    <div class="prio"><div class="stripe" style="background:#FFDA47"></div><div class="pb"><b>20 min · medium</b>Rewrite 3 titles with a curiosity gap.</div></div>
+    <div class="prio"><div class="stripe" style="background:#3FEE56"></div><div class="pb"><b>Ongoing · low</b>Reply to 10 comments to prime the algorithm.</div></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Channel DNA</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#FF7AC8">
+    <div class="dna"><span class="g">Tutorials</span><span class="g">Fast-paced</span><span class="g">Tech</span><span class="g">Solo host</span><span class="g">Screencast</span><span class="g">Gen-Z</span><span class="g">Weekly</span></div>
+    <div class="dn">Extracted from 42 uploads · confidence 0.87</div>
+  </div></div>
+  <div class="card"><div class="h"><b>Insight card (small)</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#FFA85C">
+    <div class="brain"><div class="bh" style="font-size:11px"><svg class="li s12"><use href="#i-target"/></svg>Opportunity</div><div class="bb"><div class="score"><div class="big" style="font-size:26px">+2.4K</div><div class="lab">projected subs if you post Tue &amp; Thu</div></div></div></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Traffic breakdown</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#36E0F6">
+    <div class="abar"><span style="width:52px">Search</span><div class="tk"><i style="width:46%"></i></div><span>46%</span></div>
+    <div class="abar"><span style="width:52px">Sugg.</span><div class="tk"><i style="width:31%"></i></div><span>31%</span></div>
+    <div class="abar"><span style="width:52px">Ext.</span><div class="tk"><i style="width:14%"></i></div><span>14%</span></div>
+    <div class="abar"><span style="width:52px">Direct</span><div class="tk"><i style="width:9%"></i></div><span>9%</span></div>
+  </div></div>
+  <div class="card"><div class="h"><b>OODA directive</b><span class="t">BRAIN</span></div><div class="b" style="--wc:#3FEE56">
+    <div class="brain"><div class="bh" style="font-size:11px"><svg class="li s12"><use href="#i-sparkles"/></svg>Directive</div><div class="bb"><div style="font-size:11px;font-weight:800;line-height:1.5">Double down on tutorial format. Cut cold opens under 3s. Test one collab this month with a peer in the 20–50k tier.</div><button class="core-btn pri" style="width:100%"><svg class="li s12"><use href="#i-check"/></svg>Accept &amp; Track</button></div></div>
+  </div></div>
+</div></div>
+
+<!-- 5 VIDEO CARDS -->
+<div class="sec"><h2><span class="idx">05</span> Video Cards <span style="font-size:9px;opacity:.6">(family 1 of 5)</span></h2>
+<p class="note">Ten thumbnail-card layouts — the standard content unit of a video site.</p>
+<div class="grid">
+  <div class="card"><div class="h"><b>Standard</b><span class="t">×10</span></div><div class="b" style="--wc:#FA618A"><div class="vc"><div class="thumb"><svg class="li s28" style="color:#000;opacity:.4"><use href="#i-play"/></svg><span class="dur">12:04</span></div><div class="meta"><div class="av"></div><div class="info"><div class="ttl">How I Edit 10x Faster in DaVinci</div><div class="ch">Creator Brew · 55K views · 2d</div></div></div></div></div></div>
+  <div class="card"><div class="h"><b>Watched progress</b><span class="t">×10</span></div><div class="b" style="--wc:#528FFA"><div class="vc"><div class="thumb"><span class="dur">8:31</span><div class="prog"><i style="width:64%"></i></div></div><div class="meta"><div class="av"></div><div class="info"><div class="ttl">Studio Tour 2026</div><div class="ch">Creator Brew · 120K views</div></div></div></div></div></div>
+  <div class="card"><div class="h"><b>Live</b><span class="t">×10</span></div><div class="b" style="--wc:#FF7F6B"><div class="vc"><div class="thumb"><span class="live"><svg class="li s10"><use href="#i-radio"/></svg>Live</span><span class="dur">2.1K watching</span></div><div class="meta"><div class="av"></div><div class="info"><div class="ttl">Q&amp;A + Editing Live</div><div class="ch">Creator Brew</div></div></div></div></div></div>
+  <div class="card"><div class="h"><b>List row</b><span class="t">×10</span></div><div class="b" style="--wc:#3FEE56"><div class="vc row"><div class="thumb"><span class="dur">4:12</span></div><div class="meta" style="padding:6px"><div class="info"><div class="ttl">Top 5 Plugins</div><div class="ch">33K views · 1w</div></div></div></div></div></div>
+  <div class="card"><div class="h"><b>Short (9:16)</b><span class="t">×10</span></div><div class="b" style="--wc:#F55EFC"><div class="vc short" style="max-width:120px"><div class="thumb"><svg class="li s24" style="color:#000;opacity:.4"><use href="#i-play"/></svg></div><div class="meta" style="padding:6px"><div class="info"><div class="ttl">60s hook trick</div></div></div></div></div></div>
+  <div class="card"><div class="h"><b>Scheduled</b><span class="t">×10</span></div><div class="b" style="--wc:#FFDA47"><div class="vc"><div class="thumb"><span class="dur" style="background:var(--wc);color:#000">Premieres Fri</span></div><div class="meta"><div class="av"></div><div class="info"><div class="ttl">The Big Reveal</div><div class="ch">Scheduled · 7pm</div></div></div></div></div></div>
+</div></div>
+
+<!-- 6 CREATOR HEADERS -->
+<div class="sec"><h2><span class="idx">06</span> Creator Headers <span style="font-size:9px;opacity:.6">(family 2 of 5)</span></h2>
+<div class="grid">
+  <div class="card"><div class="h"><b>Banner header</b><span class="t">×10</span></div><div class="b" style="--wc:#A467F4"><div class="ch2"><div class="banner"></div><div class="rowb"><div class="pic">CB</div><div style="flex:1"><div class="nm">Creator Brew <span class="verif"><svg class="li s12"><use href="#i-verified"/></svg></span></div><div class="st">@creatorbrew · 55K subscribers</div></div><button class="core-btn pri">Subscribe</button></div></div></div></div>
+  <div class="card"><div class="h"><b>Compact bar</b><span class="t">×10</span></div><div class="b" style="--wc:#36E0F6"><div class="ch2"><div class="rowb"><div class="pic" style="width:36px;height:36px">CB</div><div style="flex:1"><div class="nm" style="font-size:12px">Creator Brew</div><div class="st">55K subs</div></div><button class="core-btn sec">Subscribed</button></div></div></div></div>
+  <div class="card"><div class="h"><b>Live now</b><span class="t">×10</span></div><div class="b" style="--wc:#FA618A"><div class="ch2"><div class="rowb"><div class="pic" style="box-shadow:0 0 0 3px #FA4D4D">CB</div><div style="flex:1"><div class="nm" style="font-size:12px">Creator Brew</div><div class="st" style="color:#FA4D4D;font-weight:900">● LIVE NOW</div></div><button class="core-btn pri">Watch</button></div></div></div></div>
+  <div class="card"><div class="h"><b>Stat header</b><span class="t">×10</span></div><div class="b" style="--wc:#3FEE56"><div class="ch2"><div class="rowb"><div class="pic">CB</div><div style="flex:1;display:flex;gap:14px"><div><div class="nm" style="font-size:15px">55K</div><div class="st">Subs</div></div><div><div class="nm" style="font-size:15px">4.2M</div><div class="st">Views</div></div><div><div class="nm" style="font-size:15px">42</div><div class="st">Videos</div></div></div></div></div></div></div>
+</div></div>
+
+<!-- 7 TABS -->
+<div class="sec"><h2><span class="idx">07</span> Tabs &amp; Pill Navs <span style="font-size:9px;opacity:.6">(family 3 of 5)</span></h2>
+<div class="grid">
+  <div class="card"><div class="h"><b>Underline tabs</b><span class="t">×10</span></div><div class="b" style="--wc:#528FFA"><div class="tabU" data-tab><button class="on">Home</button><button>Videos</button><button>Shorts</button><button>About</button></div></div></div>
+  <div class="card"><div class="h"><b>Pill nav</b><span class="t">×10</span></div><div class="b" style="--wc:#F55EFC"><div class="pills" data-pill><button class="on">All</button><button>Tutorials</button><button>Vlogs</button><button>Live</button></div></div></div>
+  <div class="card"><div class="h"><b>Filter chips (scroll)</b><span class="t">×10</span></div><div class="b" style="--wc:#000"><div class="chipscroll" data-pill><button class="on">All</button><button>Editing</button><button>DaVinci</button><button>Premiere</button><button>Music</button><button>Gear</button><button>Q&amp;A</button></div></div></div>
+</div></div>
+
+<!-- 8 COMMENTS -->
+<div class="sec"><h2><span class="idx">08</span> Comments &amp; Replies <span style="font-size:9px;opacity:.6">(family 4 of 5)</span></h2>
+<div class="grid">
+  <div class="card s2"><div class="h"><b>Thread</b><span class="t">×10</span></div><div class="b" style="--wc:#FFDA47">
+    <div class="cm"><div class="top"><div class="av"></div><div><div class="who">@superfan_99</div><div class="ago">2 days ago</div></div><span class="pin">📌 Pinned</span></div><div class="txt">This tutorial genuinely saved my edit workflow. What plugin at 4:32?</div><div class="acts"><span><svg class="li s12"><use href="#i-thumbsup"/></svg>1.2K</span><span><svg class="li s12"><use href="#i-heart"/></svg>♥ by creator</span><span><svg class="li s12"><use href="#i-reply"/></svg>Reply</span></div></div>
+    <div class="cm reply" style="--wc:#3FEE56"><div class="top"><div class="av"></div><div><div class="who">Creator Brew</div><div class="ago">1 day ago</div></div></div><div class="txt">It's the Curves tool + a LUT — dropping a breakdown next week!</div><div class="acts"><span><svg class="li s12"><use href="#i-thumbsup"/></svg>340</span><span><svg class="li s12"><use href="#i-reply"/></svg>Reply</span></div></div>
+  </div></div>
+  <div class="card"><div class="h"><b>Super Thanks</b><span class="t">×10</span></div><div class="b" style="--wc:#FFA85C"><div class="cm"><div class="top"><div class="av"></div><div><div class="who">@bigfan</div><div class="ago">3h</div></div><span class="pin" style="background:#FFA85C"><svg class="li s10"><use href="#i-gift"/></svg> $5</span></div><div class="txt">Worth every second. Keep it up!</div></div></div></div>
+</div></div>
+
+<!-- 9 NOTIFICATIONS -->
+<div class="sec"><h2><span class="idx">09</span> Notification Items <span style="font-size:9px;opacity:.6">(family 5 of 5)</span></h2>
+<div class="grid">
+  <div class="card"><div class="h"><b>New video</b><span class="t">×10</span></div><div class="b" style="--wc:#FA618A"><div class="nt"><span class="dot"></span><div class="thm"></div><div class="body"><div class="t1"><b>Creator Brew</b> uploaded: How I Edit 10x Faster</div><div class="t2">12 min ago</div></div></div></div></div>
+  <div class="card"><div class="h"><b>Milestone</b><span class="t">×10</span></div><div class="b" style="--wc:#FFDA47"><div class="nt"><div class="ic"><svg class="li s16"><use href="#i-flame"/></svg></div><div class="body"><div class="t1">🎉 You passed <b>25,000 subscribers</b>!</div><div class="t2">Today</div></div></div></div></div>
+  <div class="card"><div class="h"><b>Monetization</b><span class="t">×10</span></div><div class="b" style="--wc:#3FEE56"><div class="nt"><div class="ic"><svg class="li s16"><use href="#i-dollar"/></svg></div><div class="body"><div class="t1">Estimated revenue up <b>+18%</b> this week</div><div class="t2">Analytics · 1h</div></div></div></div></div>
+  <div class="card"><div class="h"><b>Reply</b><span class="t">×10</span></div><div class="b" style="--wc:#528FFA"><div class="nt"><div class="ic"><svg class="li s16"><use href="#i-reply"/></svg></div><div class="body"><div class="t1"><b>@superfan_99</b> replied to your comment</div><div class="t2">4h</div></div><span class="dot"></span></div></div></div>
+</div></div>
+
+<!-- 10 TIMELINE EDITOR -->
+<div class="sec"><h2><span class="idx">10</span> Video Editor — Timeline Kit</h2>
+<p class="note">The full editor surface: transport, tool rail, time ruler + draggable playhead, multi-track clips with trim handles, a waveform clip, a keyframe lane, and a zoom minimap. Hit play to run the playhead; drag it to scrub; click a clip to select.</p>
+<div class="grid">
+  <div class="card s3"><div class="h"><b>Timeline</b><span class="t">EDITOR</span></div><div class="b" style="--wc:#A467F4">
+    <div class="ed">
+      <div class="transport">
+        <button class="tb"><svg class="li s16"><use href="#i-skip-b"/></svg></button>
+        <button class="tb main" data-play><svg class="li s18" data-play-i><use href="#i-play"/></svg></button>
+        <button class="tb"><svg class="li s16"><use href="#i-skip-f"/></svg></button>
+        <button class="tb"><svg class="li s16"><use href="#i-repeat"/></svg></button>
+        <span class="tc" data-clock>00:00:04</span>
+        <div class="tools" data-tools>
+          <button class="tool on" title="Select"><svg class="li s16"><use href="#i-pointer"/></svg></button>
+          <button class="tool" title="Razor / split"><svg class="li s16"><use href="#i-scissors"/></svg></button>
+          <button class="tool" title="Hand"><svg class="li s16"><use href="#i-hand"/></svg></button>
+          <button class="tool" title="Zoom"><svg class="li s16"><use href="#i-zoom"/></svg></button>
+        </div>
+      </div>
+      <div class="tlwrap" data-tl>
+        <div class="ruler" data-ruler></div>
+        <div class="playhead" data-ph style="left:74px"></div>
+        <div class="track"><div class="thd"><svg class="li s12"><use href="#i-video"/></svg>V1</div><div class="lane">
+          <div class="clip sel" style="background:#36E0F6;width:150px"><span class="trim l"></span>Intro.mp4<span class="trim r"></span></div>
+          <div class="clip" style="background:#528FFA;width:110px"><span class="trim l"></span>B-roll<span class="trim r"></span></div>
+          <div class="clip" style="background:#A467F4;width:90px"><span class="trim l"></span>Outro<span class="trim r"></span></div>
+        </div></div>
+        <div class="track"><div class="thd"><svg class="li s12"><use href="#i-music"/></svg>A1</div><div class="lane">
+          <div class="clip wave" style="width:280px"><span class="trim l"></span><div class="wf" data-wf></div><span class="trim r"></span></div>
+        </div></div>
+        <div class="track"><div class="thd"><svg class="li s12"><use href="#i-type"/></svg>TXT</div><div class="lane">
+          <div class="clip" style="background:#FFDA47;width:80px">Title</div>
+          <div class="kf"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+        </div></div>
+      </div>
+      <div class="zoomrow">
+        <button class="tool" style="width:26px;height:26px"><svg class="li s12"><use href="#i-minus"/></svg></button>
+        <div class="mini"><div class="seg" style="left:6%;width:34%;background:#36E0F6"></div><div class="seg" style="left:42%;width:24%;background:#528FFA"></div><div class="seg" style="left:68%;width:18%;background:#A467F4"></div><div class="win" data-win style="left:4%;width:40%"></div></div>
+        <button class="tool" style="width:26px;height:26px"><svg class="li s12"><use href="#i-plus"/></svg></button>
+      </div>
+    </div>
+  </div></div>
+</div></div>
+
+</div>
+
+<script>
+const $$=s=>document.querySelectorAll(s);
+// hold-to-fill
+$$('[data-hold]').forEach(b=>{const bar=b.querySelector('.fillbar'),lab=b.querySelector('span:last-child');let t,w=0;const up=()=>{clearInterval(t);if(w<100){w=0;bar.style.width=0;}};b.addEventListener('mousedown',()=>{t=setInterval(()=>{w=Math.min(100,w+6);bar.style.width=w+'%';if(w>=100){clearInterval(t);lab.textContent='Confirmed!';setTimeout(()=>{lab.textContent='Hold to confirm';w=0;bar.style.width=0;},1000);}},30);});b.addEventListener('mouseup',up);b.addEventListener('mouseleave',up);});
+// spring sliders
+$$('[data-spring]').forEach(s=>{const fill=s.querySelector('.fill'),th=s.querySelector('.thumb'),val=s.parentElement.querySelector('[data-val]');let drag=false;const set=(p,anim)=>{p=Math.max(-100,Math.min(100,p));s.classList.toggle('ret',!!anim);const left=50+p/2;th.style.left=left+'%';if(p>=0){fill.style.left='50%';fill.style.width=(p/2)+'%';}else{fill.style.left=(50+p/2)+'%';fill.style.width=(-p/2)+'%';}if(val)val.textContent=Math.round(p);};const from=x=>{const r=s.getBoundingClientRect();return ((x-r.left)/r.width*2-1)*100;};set(0);s.addEventListener('mousedown',e=>{drag=true;set(from(e.clientX),false);});window.addEventListener('mousemove',e=>{if(drag)set(from(e.clientX),false);});window.addEventListener('mouseup',()=>{if(drag){drag=false;set(0,true);}});});
+// jog
+$$('[data-jog]').forEach(j=>{const n=j.querySelector('.notch');let drag=false,ang=0;const set=(a,anim)=>{n.style.transition=anim?'transform .4s cubic-bezier(.34,1.56,.64,1)':'none';n.style.transform=`translateX(-50%) rotate(${a}deg)`;};j.addEventListener('mousedown',()=>drag=true);window.addEventListener('mouseup',()=>{if(drag){drag=false;set(0,true);}});window.addEventListener('mousemove',e=>{if(!drag)return;const r=j.getBoundingClientRect();ang=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI+90;set(ang,false);});});
+// tabs/pills
+$$('[data-tab],[data-pill]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+// tools
+$$('[data-tools]').forEach(g=>g.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{g.querySelectorAll('.tool').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
+// clip select
+$$('.clip').forEach(c=>c.onclick=e=>{if(e.target.classList.contains('trim'))return;document.querySelectorAll('.clip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');});
+// ruler ticks
+$$('[data-ruler]').forEach(r=>{let h='';for(let i=0;i<40;i++){h+=`<span class="mk" style="left:${74+i*40}px">${String(i).padStart(2,'0')}s</span>`;}r.innerHTML=h;});
+// waveform
+$$('[data-wf]').forEach(w=>{let h='';for(let i=0;i<90;i++){h+=`<i style="height:${20+Math.abs(Math.sin(i*.5))*70}%"></i>`;}w.innerHTML=h;});
+// play + scrub
+$$('[data-tl]').forEach(tl=>{const ph=tl.querySelector('[data-ph]'),clock=document.querySelector('[data-clock]'),pI=document.querySelector('[data-play-i] use'),win=document.querySelector('[data-win]');let playing=false,pos=74,raf;const fmt=px=>{const s=(px-74)/40;const t=Math.max(0,s);return '00:00:'+String(Math.floor(t)).padStart(2,'0');};const draw=()=>{ph.style.left=pos+'px';if(clock)clock.textContent=fmt(pos);if(win){const p=((pos-74)/1600)*100;win.style.left=Math.max(0,Math.min(90,p*.9))+'%';}};const loop=()=>{if(!playing)return;pos+=1.2;if(pos>tl.offsetWidth-6)pos=74;draw();raf=requestAnimationFrame(loop);};document.querySelector('[data-play]').onclick=()=>{playing=!playing;pI.setAttribute('href',playing?'#i-pause':'#i-play');if(playing)loop();else cancelAnimationFrame(raf);};let drag=false;tl.addEventListener('mousedown',e=>{if(e.target.closest('.thd'))return;drag=true;pos=Math.max(74,e.clientX-tl.getBoundingClientRect().left);draw();});window.addEventListener('mousemove',e=>{if(drag){pos=Math.max(74,e.clientX-tl.getBoundingClientRect().left);draw();}});window.addEventListener('mouseup',()=>drag=false);draw();});
+</script>
+
+</html>

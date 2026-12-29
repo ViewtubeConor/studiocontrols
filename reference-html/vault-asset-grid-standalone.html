@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Vault Asset Grid (standard composition)</title>
+<style>
+/* ── Tokens (subset) ─────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --pair-a: #36E0F6;
+  --pair-b: #FF7F6B;
+  --sc-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-primary: var(--pair-a);
+  --sc-secondary: var(--pair-b);
+  --sc-border: #000;
+  --sc-weight: 1000;
+  --sc-half: color-mix(in srgb, var(--sc-primary) 50%, #fff);
+  --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
+
+  --sc-standard-height: 44px;
+  --sc-standard-stroke: 3px;
+  --sc-standard-radius: 6px;
+  --sc-standard-font: 38px;
+  --sc-standard-text-stroke: 1px;
+  --sc-standard-icon-stroke: 1.9;
+
+  --sc-supreme-height: 60px;
+  --sc-supreme-stroke: 3px;
+  --sc-supreme-radius: 6px;
+  --sc-supreme-font: 52px;
+  --sc-supreme-text-stroke: 1px;
+  --sc-supreme-icon-stroke: 1.9;
+
+  /* Composition chrome = Standard */
+  --sc-height: var(--sc-standard-height);
+  --sc-stroke: var(--sc-standard-stroke);
+  --sc-radius: var(--sc-standard-radius);
+  --sc-font-size: var(--sc-standard-font);
+  --sc-text-stroke: var(--sc-standard-text-stroke);
+  --sc-icon-stroke: var(--sc-standard-icon-stroke);
+
+  /* Face squares = Supreme (mixed tier) */
+  --vault-face: var(--sc-supreme-height);       /* 60px */
+  --vault-face-stroke: var(--sc-supreme-stroke); /* 3px */
+  --vault-select: var(--vault-face);
+  --vault-icon: var(--vault-face);
+  --vault-preview: var(--vault-face);
+  --vault-tags: 123px;   /* donor tag column width */
+  --vault-source: 148px; /* donor source column width */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f4f4f1;
+  color: #000;
+  font: 1000 24px/1 var(--sc-font);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-synthesis: none;
+  -webkit-text-stroke: 1px currentColor;
+  padding: 16px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+button {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #000;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* No secondary focus outlines inside the composition */
+.vault-grid *:focus,
+.vault-grid *:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
+
+.ic {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ic.sm {
+  width: 38px;
+  height: 38px;
+}
+
+/* ── Legend (documentation) ──────────────────────────────────────────────── */
+.legend {
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 6px;
+  padding: 14px 16px;
+  max-width: 92ch;
+  -webkit-text-stroke: 0;
+  text-transform: none;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #111;
+}
+.legend h1 {
+  font-size: 15px;
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+  -webkit-text-stroke: 0;
+}
+.legend p { margin: 0 0 8px; }
+.legend ul {
+  margin: 0 0 8px 1.1em;
+  padding: 0;
+}
+.legend li { margin: 2px 0; }
+.legend code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: #e8e8e4;
+  padding: 1px 5px;
+}
+.legend strong { font-weight: 900; }
+.legend .tier {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 2px solid #000;
+  border-radius: 4px;
+  font-weight: 900;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-right: 4px;
+}
+.legend .tier.std { background: #36E0F6; }
+.legend .tier.sup { background: #FF7F6B; }
+
+.comp-label {
+  font-size: 14px;
+  font-weight: 900;
+  -webkit-text-stroke: 0;
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+
+/* ── Thumbnail container (flush in grid cells) ───────────────────────────── */
+.sc-thumbnail-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--sc-field-rest);
+  aspect-ratio: var(--sc-thumbnail-container-ratio, 1 / 1);
+}
+.sc-thumbnail-container[data-aspect-ratio="16:9"] { --sc-thumbnail-container-ratio: 16 / 9; }
+.sc-thumbnail-container[data-aspect-ratio="1:1"] { --sc-thumbnail-container-ratio: 1 / 1; }
+.sc-thumbnail-container__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sc-thumbnail-container__placeholder-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sc-thumbnail-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--vault-face-stroke) solid var(--sc-primary);
+  pointer-events: none;
+}
+.vault-grid .sc-thumbnail-container {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.vault-grid .sc-thumbnail-container::after { border-width: 0; }
+
+/* Black index badge (video-catalog option__index) */
+.thumb-index {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  min-width: 14px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 0 0 4px 0;
+  background: #000;
+  color: #fff;
+  font-family: var(--sc-font);
+  font-size: 12px;
+  font-weight: 1000;
+  line-height: 1;
+  -webkit-text-stroke: 0;
+  pointer-events: none;
+}
+
+/* ── Shared faces: X, type, star ─────────────────────────────────────────── */
+.x {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--sc-half);
+}
+.x:not([aria-checked="false"]) { background: var(--sc-primary); }
+.x svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--sc-secondary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.x path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  opacity: 0;
+  transition: stroke-dashoffset .28s cubic-bezier(.2, .8, .2, 1), opacity .2s;
+}
+.x[aria-checked="true"] path:not(.dash) { stroke-dashoffset: 0; opacity: 1; }
+.x[aria-checked="true"] path + path { transition-delay: .28s; }
+.x[aria-checked="mixed"] .dash { stroke-dashoffset: 0; opacity: 1; }
+
+.type {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--sc-primary);
+}
+.type .ic { width: 48px; height: 48px; }
+
+.star {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.star[aria-pressed="true"] { background: var(--sc-secondary); }
+.star[aria-pressed="true"] .ic { fill: #000; }
+.star .ic { width: 48px; height: 48px; }
+
+/* Spectrum tags — donor stack design */
+.tags {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: repeat(3, 1fr);
+}
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  --f: color-mix(in srgb, var(--c) 35%, #fff);
+  background: var(--f);
+  color: var(--c);
+  border: 2px solid color-mix(in srgb, var(--c) 50%, var(--f));
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 900;
+  -webkit-text-stroke: 0;
+}
+
+/* Meta badges (views / length / date) */
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+  padding: 0 4px 0 2px;
+  border: 2px solid color-mix(in srgb, var(--mb) 50%, color-mix(in srgb, var(--mb) 35%, white));
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mb) 35%, white);
+  color: var(--mb);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.meta-badge svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  flex: none;
+}
+.meta-badge.is-primary { --mb: var(--sc-primary); }
+.meta-badge.is-secondary { --mb: var(--sc-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPOSITION — Vault Asset Grid (Standard chrome + Supreme faces)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.vault-grid {
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  min-width: 0;
+  background: #fff;
+  justify-self: start;
+  max-width: 100%;
+}
+.vault-grid__toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+  background: #fff;
+}
+.vault-ratio {
+  display: flex;
+  height: var(--sc-height);
+  width: max-content;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+}
+.vault-ratio button {
+  min-width: 96px;
+  height: 100%;
+  padding: 0 8px;
+  font-size: var(--sc-font-size);
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+  background: var(--sc-primary);
+}
+.vault-ratio button + button { border-left: var(--sc-stroke) solid var(--sc-border); }
+.vault-ratio [aria-pressed="true"] { background: var(--sc-secondary); }
+
+.vault-grid__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.vault-grid__table { width: max-content; min-width: 100%; background: #fff; }
+
+.vault-tr {
+  display: grid;
+  grid-template-columns:
+    var(--vault-select)
+    var(--vault-preview)
+    minmax(220px, 1fr)
+    var(--vault-icon)
+    var(--vault-icon)
+    var(--vault-tags)
+    var(--vault-source);
+  align-items: stretch;
+  min-width: 760px;
+}
+.vault-tr > * { min-width: 0; overflow: hidden; }
+.vault-tr > * + * { border-left: var(--vault-face-stroke) solid var(--sc-border); }
+
+/* Header: Standard height + Standard type */
+.vault-tr.head {
+  height: var(--sc-height);
+}
+.vault-tr.head > * {
+  display: grid;
+  place-items: center;
+  background: var(--sc-primary);
+  font-size: var(--sc-font-size);
+  -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+  white-space: nowrap;
+}
+.vault-tr.head > .rail { background: var(--sc-secondary); }
+.vault-tr.head .x svg { width: 38px; height: 38px; }
+
+/* Data rows: Supreme face height → X / type / star are perfect 60×60 squares */
+.vault-tr[data-row] {
+  height: var(--vault-face);
+  border-top: var(--vault-face-stroke) solid var(--sc-border);
+}
+.vault-tr.sel > .name,
+.vault-tr.sel > .src {
+  background: color-mix(in srgb, var(--sc-primary) 25%, white);
+}
+
+.vault-tr .preview-cell {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+/* Name: non-editable title + meta badges (replaces sc-input) */
+.vault-tr .name {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+}
+.name-title {
+  align-self: end;
+  min-width: 0;
+  padding: 4px 8px 0;
+  overflow: hidden;
+  font-size: calc(var(--sc-font-size) * .42);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: .35px #000;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.name-meta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 8px 5px;
+  overflow: hidden;
+}
+
+.vault-tr .src {
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  -webkit-text-stroke: .5px currentColor;
+}
+
+.vault-grid[data-ratio="16:9"] {
+  --vault-preview: calc(var(--sc-supreme-height) * 16 / 9);
+}
+.vault-grid[data-ratio="1:1"] {
+  --vault-preview: var(--sc-supreme-height);
+}
+</style>
+</head>
+<body>
+
+<section class="legend" aria-label="Composition construction legend">
+  <h1>Vault Asset Grid — Standard composition construction</h1>
+  <p>
+    Mixed-tier composition: <span class="tier std">Standard</span> chrome and header type,
+    <span class="tier sup">Supreme</span> face squares for controls and media cells.
+    No secondary focus outlines. Star toggles pin only (no reorder).
+  </p>
+
+  <p><strong>Composition shell</strong></p>
+  <ul>
+    <li>Outer border / radius — <span class="tier std">Standard</span> <code>3px</code> stroke, <code>6px</code> radius</li>
+    <li>Header row height — <span class="tier std">Standard</span> <code>44px</code></li>
+    <li>Header column titles — <span class="tier std">Standard</span> type <code>38px</code>, weight 1000, text-stroke <code>1px</code></li>
+    <li>Ratio toggle (1:1 / 16:9) — <span class="tier std">Standard</span> height control</li>
+    <li>Data row height — <span class="tier sup">Supreme</span> <code>60px</code> so face cells stay 1:1</li>
+    <li>Internal column dividers — <span class="tier sup">Supreme</span> <code>3px</code> (matches face stroke)</li>
+  </ul>
+
+  <p><strong>Column building blocks (left → right)</strong></p>
+  <ul>
+    <li><strong>Select</strong> — X-checkbox primitive, <span class="tier sup">Supreme</span> <code>60×60</code> square face (binary control)</li>
+    <li><strong>Preview</strong> — <code>StudioThumbnailContainer</code>, <span class="tier sup">Supreme</span> face height; aspect 1:1 or 16:9 via toolbar. Black index badge (catalog <code>option__index</code>) top-left</li>
+    <li><strong>Name</strong> — non-editable title (Standard type × 0.42) + three meta badges (views / length / date), catalog open-menu row pattern. Replaces pure <code>sc-input</code></li>
+    <li><strong>Type</strong> — square icon badge, <span class="tier sup">Supreme</span> <code>60×60</code>, primary fill, type icon</li>
+    <li><strong>Pin</strong> — square icon button (star), <span class="tier sup">Supreme</span> <code>60×60</code>, secondary fill when pressed</li>
+    <li><strong>Tags</strong> — three stacked spectrum tags (radius removed), donor stack cell ~<code>123px</code> wide; tag type <code>16px</code> weight 900</li>
+    <li><strong>Source</strong> — plain label cell ~<code>148px</code>, Standard-derived type</li>
+  </ul>
+
+  <p><strong>Primitives / modules referenced</strong></p>
+  <ul>
+    <li>X-checkbox (binary face) · square icon badge · square icon button · spectrum tag (no radius) · thumbnail container · index badge · meta / split-left spectrum tags (eye, clock, calendar)</li>
+  </ul>
+</section>
+
+<div>
+  <div class="comp-label">Composition · Vault Asset Grid</div>
+  <section
+    class="vault-grid"
+    data-vt-studio-composition="vault-asset-grid"
+    data-ratio="1:1"
+    aria-label="Vault asset grid"
+  >
+    <div class="vault-grid__toolbar">
+      <div class="vault-ratio" role="group" aria-label="Thumbnail ratio">
+        <button type="button" data-grid-r="1:1" aria-pressed="true">1:1</button>
+        <button type="button" data-grid-r="16:9" aria-pressed="false">16:9</button>
+      </div>
+    </div>
+    <div class="vault-grid__scroll">
+      <div class="vault-grid__table" role="table" id="grid-table"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const P = {
+    lib: "M4 4h6v16H4zM14 4h6v16h-6z",
+    image: "M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1",
+    video: "M3 6h13v12H3zM16 10l5-3v10l-5-3",
+    document: "M6 3h9l4 4v14H6zM9 11h7M9 15h7",
+    audio: "M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4",
+    star: "m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
+    eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+    clock: "M12 7v5l3 2 M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z",
+    calendar: "M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"
+  };
+  const I = (n, c = "") =>
+    `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+  const iconPath = (n) =>
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+  const S = [
+    "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56",
+    "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
+  ];
+
+  const spectrum = (label) => {
+    const l = label.toUpperCase().match(/[A-Z]/g) || ["A"];
+    const pos =
+      Math.min(
+        1,
+        (l[0].charCodeAt(0) - 65 +
+          l.slice(1).reduce((p, c, i) => p + (c.charCodeAt(0) - 64) / 27 ** (i + 1), 0)) /
+          26
+      ) * 11;
+    const a = Math.floor(pos);
+    const b = Math.min(a + 1, 11);
+    return `color-mix(in srgb,${S[b]} ${(pos - a) * 100}%,${S[a]})`;
+  };
+
+  const assets = [
+    { id: 0, name: "Napoleonic Military Aesthetics — Full Visual Study", type: "video", tags: ["intro", "set", "broll"], source: "Upload", views: "128K", duration: "12:48", published: "2026-12-18" },
+    { id: 1, name: "Spline · Ambient Geometry Study For Title Sequences", type: "image", tags: ["thumb", "face", "hero"], source: "AI", views: "42.6K", duration: "0:58", published: "2026-12-12" },
+    { id: 2, name: "The Visual History Of The Empire — Episode Twelve Script", type: "document", tags: ["script", "draft", "vlog"], source: "Project", views: "9.4K", duration: "08:16", published: "2026-11-29" },
+    { id: 3, name: "Desk Hum Ambient Loop — Continuous Take For B-Roll Beds", type: "audio", tags: ["amb", "loop", "desk"], source: "Upload", views: "3.2K", duration: "1:24", published: "2026-11-21" },
+    { id: 4, name: "Cavalry Charge Explained With Field Gear B-Roll Package", type: "video", tags: ["gear", "broll", "cam"], source: "Import", views: "21.8K", duration: "14:02", published: "2026-11-15" },
+    { id: 5, name: "Brand Logo Mark Variants — Primary Lockup And Monochrome", type: "image", tags: ["brand", "logo", "mark"], source: "Upload", views: "64.1K", duration: "0:47", published: "2026-11-09" },
+    { id: 6, name: "Sponsorship Deal Brief And Legal Clearance Notes", type: "document", tags: ["deal", "brief", "legal"], source: "Project", views: "5.6K", duration: "22:31", published: "2026-11-02" },
+    { id: 7, name: "Subscribe Sting And Call-To-Action Outro Package", type: "audio", tags: ["sting", "cta", "outro"], source: "AI", views: "88.3K", duration: "0:59", published: "2026-10-27" }
+  ];
+
+  function formatDate(iso) {
+    const d = new Date(iso + "T00:00:00");
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }).toUpperCase();
+  }
+
+  function thumbnail({ aspectRatio = "1:1", tone = 0, alt = "Thumbnail", index } = {}) {
+    const base = S[((Math.trunc(tone) % S.length) + S.length) % S.length];
+    const accent = S[(tone + 4) % S.length];
+    const art =
+      `<svg class="sc-thumbnail-container__placeholder-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">` +
+      `<rect width="160" height="90" fill="${base}"/>` +
+      `<circle cx="124" cy="24" r="10" fill="${accent}"/>` +
+      `<path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="${accent}"/>` +
+      `<circle cx="80" cy="45" r="17" fill="#fff"/>` +
+      `<path d="M75 37 L90 45 L75 53 Z" fill="#000"/>` +
+      `</svg>`;
+    const badge = index != null
+      ? `<span class="thumb-index" aria-hidden="true">${index}</span>`
+      : "";
+    return (
+      `<figure class="sc-thumbnail-container" data-module="thumbnail-container" data-aspect-ratio="${aspectRatio}" aria-label="${alt}">` +
+      `<div class="sc-thumbnail-container__media is-placeholder" role="img" aria-label="${alt}">${art}</div>` +
+      badge +
+      `</figure>`
+    );
+  }
+
+  const X = (key, label) =>
+    `<button type="button" class="x" role="checkbox" aria-checked="false" aria-label="${label}" data-c="${key}">` +
+    `<svg viewBox="0 0 50 50" aria-hidden="true">` +
+    `<path d="M10 10L40 40"/><path d="M40 10L10 40"/><path class="dash" d="M10 25H40"/>` +
+    `</svg></button>`;
+
+  const tagsHtml = (list) =>
+    list.map((t) => `<span class="tag" style="--c:${spectrum(t)}">${t}</span>`).join("");
+
+  const starBtn = (id, name) =>
+    `<button type="button" class="star" aria-pressed="false" aria-label="Pin ${name}" data-p="${id}">${I("star")}</button>`;
+
+  const metaBadges = (a) =>
+    `<span class="meta-badge is-primary" title="${a.views} views">${iconPath("eye")}<span>${a.views}</span></span>` +
+    `<span class="meta-badge is-secondary" title="Length ${a.duration}">${iconPath("clock")}<span>${a.duration}</span></span>` +
+    `<span class="meta-badge is-primary" title="Published ${formatDate(a.published)}">${iconPath("calendar")}<span>${formatDate(a.published)}</span></span>`;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const gridRoot = $('[data-vt-studio-composition="vault-asset-grid"]');
+  const gridTable = $("#grid-table");
+  const gridSel = new Set();
+  const gridPins = new Set();
+  let gridAnchor = null;
+
+  function renderGrid() {
+    const ratio = gridRoot.dataset.ratio || "1:1";
+    gridTable.innerHTML =
+      `<div class="vault-tr head" role="row">` +
+      `<div class="rail" role="columnheader" aria-label="Library">${I("lib", "sm")}</div>` +
+      `<div role="columnheader">${X("all", "Select all")}</div>` +
+      `<div role="columnheader">Name</div>` +
+      `<div role="columnheader" aria-label="Type">${I("document", "sm")}</div>` +
+      `<div role="columnheader" aria-label="Pinned">${I("star", "sm")}</div>` +
+      `<div role="columnheader">Tags</div>` +
+      `<div role="columnheader">Source</div>` +
+      `</div>` +
+      assets.map((a, i) =>
+        `<div class="vault-tr" role="row" data-row="${a.id}">` +
+        `<div role="cell">${X(a.id, "Select " + a.name)}</div>` +
+        `<div class="preview-cell" role="cell">${thumbnail({ aspectRatio: ratio, tone: a.id, alt: a.name, index: i + 1 })}</div>` +
+        `<div class="name" role="cell"><div class="name-title">${a.name}</div><div class="name-meta">${metaBadges(a)}</div></div>` +
+        `<div class="type" role="cell" aria-label="${a.type}">${I(a.type)}</div>` +
+        `<div role="cell">${starBtn(a.id, a.name)}</div>` +
+        `<div role="cell"><div class="tags">${tagsHtml(a.tags)}</div></div>` +
+        `<div class="src" role="cell">${a.source}</div>` +
+        `</div>`
+      ).join("");
+    syncGrid();
+  }
+
+  function syncGrid() {
+    $$("[data-row]", gridTable).forEach((r) =>
+      r.classList.toggle("sel", gridSel.has(+r.dataset.row))
+    );
+    $$(".x", gridRoot).forEach((b) => {
+      const c = b.dataset.c;
+      b.setAttribute(
+        "aria-checked",
+        c === "all"
+          ? gridSel.size === assets.length
+            ? "true"
+            : gridSel.size
+              ? "mixed"
+              : "false"
+          : String(gridSel.has(+c))
+      );
+    });
+    $$("[data-p]", gridRoot).forEach((b) => {
+      b.setAttribute("aria-pressed", String(gridPins.has(+b.dataset.p)));
+    });
+  }
+
+  gridRoot.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || !gridRoot.contains(b)) return;
+    if (b.dataset.gridR) {
+      gridRoot.dataset.ratio = b.dataset.gridR;
+      $$("[data-grid-r]", gridRoot).forEach((x) =>
+        x.setAttribute("aria-pressed", String(x === b))
+      );
+      renderGrid();
+      return;
+    }
+    if (b.dataset.p !== undefined) {
+      const id = +b.dataset.p;
+      gridPins.has(id) ? gridPins.delete(id) : gridPins.add(id);
+      syncGrid();
+      return;
+    }
+    if (b.dataset.c !== undefined) {
+      if (b.dataset.c === "all") {
+        const fill = gridSel.size < assets.length;
+        assets.forEach((a) => (fill ? gridSel.add(a.id) : gridSel.delete(a.id)));
+      } else {
+        const id = +b.dataset.c;
+        const on = !gridSel.has(id);
+        const ids = assets.map((a) => a.id);
+        const to = ids.indexOf(id);
+        const from = e.shiftKey && gridAnchor !== null ? ids.indexOf(gridAnchor) : to;
+        ids.slice(Math.min(from, to), Math.max(from, to) + 1).forEach((k) =>
+          on ? gridSel.add(k) : gridSel.delete(k)
+        );
+        gridAnchor = id;
+      }
+      syncGrid();
+    }
+  });
+
+  renderGrid();
+})();
+</script>
+</body>
+</html>

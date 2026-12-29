@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIEWTUBE ANALYTICS — 10 DATA MODULES</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@700;900&display=swap');
+
+:root {
+  --pink:   #FF83EA;
+  --cyan:   #40C6E9;
+  --yellow: #FFFF61;
+  --green:  #5DFF8A;
+  --purple: #AA7FFF;
+  --orange: #FFB347;
+  --coral:  #FF7497;
+  --blue:   #579AFF;
+  --lime:   #CCFF00;
+  --mint:   #00FFD4;
+  --red:    #FF4444;
+  --ink:    #111111;
+  --soft:   #f4f4f8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:#1a1a28;
+  font-family:'Space Grotesk',sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* NAV */
+.top-bar{
+  position:sticky;top:0;z-index:100;
+  background:var(--ink);
+  border-bottom:3px solid var(--yellow);
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;scrollbar-width:none;
+}
+.top-bar::-webkit-scrollbar{display:none;}
+.top-logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:17px;font-weight:900;letter-spacing:3px;
+  padding:10px 18px;color:var(--yellow);
+  border-right:2px solid #222;flex-shrink:0;white-space:nowrap;
+}
+.top-logo span{color:var(--pink);}
+.nav-pill{
+  font-family:'Space Mono',monospace;font-size:8px;font-weight:700;
+  padding:10px 12px;border:none;border-right:1px solid #222;
+  background:transparent;color:#666;cursor:pointer;
+  white-space:nowrap;transition:all .12s;flex-shrink:0;letter-spacing:.5px;
+}
+.nav-pill:hover{background:#1a1a1a;color:var(--yellow);}
+.nav-pill.act{background:#1a1a1a;color:var(--pink);}
+
+/* PAGE GRID */
+.page{padding:24px 28px 60px;}
+.page-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:48px;font-weight:900;letter-spacing:4px;
+  color:white;line-height:1;margin-bottom:4px;
+}
+.page-sub{
+  font-family:'Space Mono',monospace;font-size:9px;
+  color:rgba(255,255,255,.3);letter-spacing:2px;margin-bottom:28px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:18px;
+}
+
+/* MODULE CARD */
+.mod{
+  background:var(--soft);
+  border-radius:16px;
+  border:2px solid rgba(0,0,0,.08);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.mod.dark{background:#12121e;border-color:rgba(255,255,255,.06);}
+.mod-head{
+  padding:12px 16px 10px;
+  border-bottom:2px solid rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;gap:10px;
+  flex-shrink:0;
+}
+.mod.dark .mod-head{border-color:rgba(255,255,255,.06);}
+.mod-icon{
+  width:32px;height:32px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;border:2px solid var(--ink);
+}
+.mod.dark .mod-icon{border-color:rgba(255,255,255,.15);}
+.mod-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.mod-sub{font-size:8px;font-weight:600;opacity:.45;text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
+.mod.dark .mod-title{color:white;}
+.mod.dark .mod-sub{color:rgba(255,255,255,.3);}
+.mod-badge{
+  margin-left:auto;font-family:'Space Mono',monospace;
+  font-size:9px;font-weight:700;padding:3px 8px;
+  border-radius:20px;flex-shrink:0;
+}
+.mod-body{flex:1;padding:14px 16px 16px;overflow:hidden;}
+
+/* STAT PILL */
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.stat-pill{
+  flex:1;min-width:80px;
+  background:white;border-radius:10px;
+  padding:8px 12px;
+  border:1.5px solid rgba(0,0,0,.08);
+}
+.dark .stat-pill{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.06);}
+.stat-val{font-size:18px;font-weight:800;line-height:1;}
+.stat-lbl{font-size:7px;font-weight:700;opacity:.5;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.stat-delta{font-size:8px;font-weight:700;margin-top:2px;}
+
+/* TOOLTIP */
+.tip{
+  position:fixed;z-index:9999;
+  background:var(--ink);color:white;
+  font-family:'Space Mono',monospace;font-size:9px;font-weight:700;
+  padding:6px 10px;border-radius:8px;
+  pointer-events:none;display:none;
+  border:1.5px solid rgba(255,255,255,.1);
+  white-space:nowrap;
+  box-shadow:0 4px 16px rgba(0,0,0,.3);
+}
+
+/* ── SPAN HELPERS ── */
+.col-4{grid-column:span 4;}
+.col-5{grid-column:span 5;}
+.col-6{grid-column:span 6;}
+.col-7{grid-column:span 7;}
+.col-8{grid-column:span 8;}
+.col-12{grid-column:span 12;}
+@media(max-width:1100px){.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 12;}}
+
+/* ── SVG shared ── */
+svg text{font-family:'Space Mono',monospace;}
+
+/* ── RETENTION SPECIFIC ── */
+.retention-labels{
+  display:flex;justify-content:space-between;
+  font-family:'Space Mono',monospace;font-size:7px;
+  color:rgba(0,0,0,.3);margin-top:6px;
+}
+.dark .retention-labels{color:rgba(255,255,255,.2);}
+.moment-label{
+  position:absolute;font-family:'Space Mono',monospace;
+  font-size:7px;font-weight:700;
+  background:var(--yellow);color:var(--ink);
+  padding:1px 5px;border-radius:4px;
+  border:1.5px solid var(--ink);
+  white-space:nowrap;transform:translateX(-50%);
+  cursor:default;
+}
+
+/* ── TRAFFIC SOURCES ── */
+.src-bar-row{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;
+}
+.src-bar-label{
+  font-size:9px;font-weight:700;width:80px;flex-shrink:0;
+  text-transform:uppercase;letter-spacing:.3px;
+}
+.src-bar-track{flex:1;height:14px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;cursor:pointer;}
+.dark .src-bar-track{background:rgba(255,255,255,.06);}
+.src-bar-fill{height:100%;border-radius:20px;transition:width .6s cubic-bezier(.22,1,.36,1);position:relative;}
+.src-bar-val{
+  font-family:'Space Mono',monospace;font-size:8px;font-weight:700;
+  flex-shrink:0;width:42px;text-align:right;
+}
+
+/* ── BARS ── */
+.bar-chart-wrap{position:relative;overflow:visible;}
+.bar-group{display:flex;align-items:flex-end;gap:2px;}
+.b{
+  flex:1;border-radius:6px 6px 0 0;
+  cursor:pointer;transition:filter .1s,transform .1s;
+  position:relative;
+}
+.b:hover{filter:brightness(1.12);transform:scaleY(1.02);transform-origin:bottom;}
+.bar-x-labels{
+  display:flex;margin-top:4px;
+  font-family:'Space Mono',monospace;font-size:7px;color:rgba(0,0,0,.3);
+}
+.bar-x-labels span{flex:1;text-align:center;}
+
+/* ── RADAR ── */
+.radar-wrap{display:flex;justify-content:center;}
+
+/* ── FUNNEL ── */
+.funnel-step{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:10px;cursor:pointer;
+}
+.funnel-bar-wrap{flex:1;height:36px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden;position:relative;}
+.dark .funnel-bar-wrap{background:rgba(255,255,255,.06);}
+.funnel-fill{height:100%;border-radius:10px;display:flex;align-items:center;padding:0 12px;transition:width .7s cubic-bezier(.22,1,.36,1);}
+.funnel-fill span{font-size:10px;font-weight:800;white-space:nowrap;}
+.funnel-label{width:90px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0;}
+.funnel-val{width:60px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;text-align:right;flex-shrink:0;}
+.funnel-rate{font-size:8px;font-weight:700;opacity:.5;flex-shrink:0;width:36px;text-align:right;}
+.dark .funnel-label{color:rgba(255,255,255,.7);}
+.dark .funnel-val{color:white;}
+
+/* ── DEMO ── */
+.age-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+.age-lbl{font-size:9px;font-weight:700;width:40px;flex-shrink:0;font-family:'Space Mono',monospace;}
+.age-m-wrap,.age-f-wrap{flex:1;height:12px;border-radius:20px;overflow:hidden;background:rgba(0,0,0,.06);}
+.age-m-fill,.age-f-fill{height:100%;border-radius:20px;transition:width .6s;}
+.dark .age-lbl{color:rgba(255,255,255,.5);}
+
+/* ── HEATMAP ── */
+.heatmap-grid{display:grid;gap:2px;}
+.hm-cell{
+  border-radius:4px;cursor:pointer;
+  transition:transform .1s;
+}
+.hm-cell:hover{transform:scale(1.3);z-index:5;position:relative;}
+
+/* ── SCATTER ── */
+.scatter-dot{
+  position:absolute;width:16px;height:16px;
+  border-radius:50%;border:2px solid var(--ink);
+  cursor:pointer;transition:transform .1s;
+  transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:7px;font-weight:800;
+}
+.scatter-dot:hover{transform:translate(-50%,-50%) scale(1.4);z-index:10;}
+
+/* ── WATERFALL ── */
+.wf-col{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  flex:1;cursor:pointer;
+}
+.wf-gained{border-radius:4px 4px 0 0;width:100%;}
+.wf-lost{border-radius:0 0 4px 4px;width:100%;}
+.wf-label{font-family:'Space Mono',monospace;font-size:6px;transform:rotate(-45deg);color:rgba(0,0,0,.3);margin-top:3px;white-space:nowrap;}
+.dark .wf-label{color:rgba(255,255,255,.2);}
+
+/* ── REVENUE ── */
+.rev-ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+.rev-center{position:absolute;text-align:center;}
+.rev-center .big{font-size:22px;font-weight:800;line-height:1;}
+.rev-center .sml{font-size:8px;font-weight:700;opacity:.5;text-transform:uppercase;letter-spacing:.5px;}
+
+/* ANIMATED NUMBER */
+.anim-num{display:inline-block;transition:all .3s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-bar">
+  <div class="top-logo">VIEW<span>TUBE</span> ANALYTICS</div>
+  <button class="nav-pill act" onclick="navTo('mod1',this)">01 RETENTION</button>
+  <button class="nav-pill" onclick="navTo('mod2',this)">02 TRAFFIC</button>
+  <button class="nav-pill" onclick="navTo('mod3',this)">03 VIEWS</button>
+  <button class="nav-pill" onclick="navTo('mod4',this)">04 ENGAGEMENT</button>
+  <button class="nav-pill" onclick="navTo('mod5',this)">05 REVENUE</button>
+  <button class="nav-pill" onclick="navTo('mod6',this)">06 FUNNEL</button>
+  <button class="nav-pill" onclick="navTo('mod7',this)">07 AUDIENCE</button>
+  <button class="nav-pill" onclick="navTo('mod8',this)">08 AVD SCATTER</button>
+  <button class="nav-pill" onclick="navTo('mod9',this)">09 SUBSCRIBERS</button>
+  <button class="nav-pill" onclick="navTo('mod10',this)">10 HEATMAP</button>
+</nav>
+
+<div class="tip" id="tip"></div>
+
+<div class="page">
+  <div class="page-title">ANALYTICS HUB</div>
+  <div class="page-sub">YOUTUBE DATA VISUALIZATIONS — CHANNEL PERFORMANCE SUITE</div>
+
+  <div class="grid">
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 1 — AUDIENCE RETENTION CURVE
+    ═══════════════════════════════════════════════ -->
+    <div class="mod dark col-8" id="mod1">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--coral);">📉</div>
+        <div>
+          <div class="mod-title">Audience Retention Curve</div>
+          <div class="mod-sub">% still watching at each moment of video</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(255,116,151,.15);color:var(--coral);">AVP 54.2%</div>
+      </div>
+      <div class="mod-body">
+        <!-- stat pills -->
+        <div class="stat-row">
+          <div class="stat-pill" style="background:rgba(255,116,151,.12);border-color:rgba(255,116,151,.2);">
+            <div class="stat-val" style="color:var(--coral);">54.2%</div>
+            <div class="stat-lbl" style="color:rgba(255,116,151,.5);">Avg View %</div>
+            <div class="stat-delta" style="color:var(--coral);">↑ 3.1% vs avg</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(64,198,233,.12);border-color:rgba(64,198,233,.2);">
+            <div class="stat-val" style="color:var(--cyan);">8:42</div>
+            <div class="stat-lbl" style="color:rgba(64,198,233,.4);">Avg View Duration</div>
+            <div class="stat-delta" style="color:var(--cyan);">of 16:04 total</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(93,255,138,.12);border-color:rgba(93,255,138,.2);">
+            <div class="stat-val" style="color:var(--green);">82.4%</div>
+            <div class="stat-lbl" style="color:rgba(93,255,138,.4);">Intro Retention</div>
+            <div class="stat-delta" style="color:var(--green);">↑ Strong hook</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(255,255,97,.12);border-color:rgba(255,255,97,.2);">
+            <div class="stat-val" style="color:var(--yellow);">31.7%</div>
+            <div class="stat-lbl" style="color:rgba(255,255,97,.4);">Retained at End</div>
+            <div class="stat-delta" style="color:var(--yellow);">↑ 8% vs channel</div>
+          </div>
+        </div>
+        <!-- SVG Chart -->
+        <div style="position:relative;">
+          <svg id="retentionSVG" width="100%" height="200" viewBox="0 0 680 200" preserveAspectRatio="none" style="display:block;cursor:crosshair;">
+            <!-- grid lines -->
+            <line x1="0" y1="40" x2="680" y2="40" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="0" y1="80" x2="680" y2="80" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="0" y1="120" x2="680" y2="120" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="0" y1="160" x2="680" y2="160" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <!-- Y axis labels -->
+            <text x="4" y="38" fill="rgba(255,255,255,.2)" font-size="9">100%</text>
+            <text x="4" y="78" fill="rgba(255,255,255,.2)" font-size="9">75%</text>
+            <text x="4" y="118" fill="rgba(255,255,255,.2)" font-size="9">50%</text>
+            <text x="4" y="158" fill="rgba(255,255,255,.2)" font-size="9">25%</text>
+            <!-- relative retention shaded area (slightly above/below 1.0) -->
+            <path id="relRetPath" fill="rgba(170,127,255,.08)" stroke="none"/>
+            <!-- main retention fill -->
+            <path id="retFill" fill="url(#retGrad)" stroke="none"/>
+            <!-- main retention line -->
+            <path id="retPath" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- gradient def -->
+            <defs>
+              <linearGradient id="retGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF7497" stop-opacity=".3"/>
+                <stop offset="100%" stop-color="#FF7497" stop-opacity=".02"/>
+              </linearGradient>
+            </defs>
+            <!-- hover cursor line -->
+            <line id="retHover" x1="0" y1="0" x2="0" y2="200" stroke="var(--yellow)" stroke-width="1" stroke-dasharray="3,3" opacity="0"/>
+            <circle id="retHoverDot" cx="0" cy="0" r="5" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2" opacity="0"/>
+          </svg>
+          <!-- moment markers rendered by JS -->
+          <div id="retMoments" style="position:absolute;top:0;left:0;right:0;height:200px;pointer-events:none;"></div>
+        </div>
+        <div class="retention-labels" id="retLabels">
+          <span>0:00</span><span>2:00</span><span>4:00</span><span>6:00</span><span>8:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:04</span>
+        </div>
+        <!-- legend -->
+        <div style="display:flex;gap:16px;margin-top:10px;font-family:'Space Mono',monospace;font-size:8px;">
+          <span style="color:var(--coral);">─── Retention %</span>
+          <span style="color:var(--purple);">░░░ Relative retention</span>
+          <span style="color:var(--yellow);">◆ Key moments</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 2 — TRAFFIC SOURCES
+    ═══════════════════════════════════════════════ -->
+    <div class="mod col-4" id="mod2" style="background:white;">
+      <div class="mod-head" style="border-color:rgba(0,0,0,.08);">
+        <div class="mod-icon" style="background:var(--cyan);">🔀</div>
+        <div>
+          <div class="mod-title">Traffic Sources</div>
+          <div class="mod-sub">How viewers find you</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(64,198,233,.12);color:var(--cyan);">28D</div>
+      </div>
+      <div class="mod-body">
+        <!-- donut + bars -->
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px;">
+          <svg width="90" height="90" viewBox="0 0 90 90" style="flex-shrink:0;" id="trafficDonut">
+            <circle cx="45" cy="45" r="34" fill="none" stroke="#f0f0f0" stroke-width="14"/>
+            <!-- segments drawn by JS -->
+          </svg>
+          <div style="flex:1;">
+            <div style="font-size:22px;font-weight:800;line-height:1;" id="totalViews">284K</div>
+            <div style="font-size:8px;font-weight:700;opacity:.4;text-transform:uppercase;letter-spacing:.5px;">Total Views</div>
+            <div style="font-size:11px;font-weight:700;color:var(--cyan);margin-top:4px;" id="topSource">Top: Suggested</div>
+          </div>
+        </div>
+        <div id="trafficBars"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 3 — VIEWS + WATCH TIME 30-DAY
+    ═══════════════════════════════════════════════ -->
+    <div class="mod col-12" id="mod3" style="background:white;">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--yellow);">👁</div>
+        <div>
+          <div class="mod-title">Views & Watch Time — 30 Days</div>
+          <div class="mod-sub">Daily performance trend</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:6px;align-items:center;">
+          <div class="mod-badge" style="background:rgba(255,255,97,.25);color:#888800;">▮ VIEWS</div>
+          <div class="mod-badge" style="background:rgba(64,198,233,.15);color:var(--cyan);">▮ WATCH MIN</div>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="stat-row" style="margin-bottom:16px;">
+          <div class="stat-pill">
+            <div class="stat-val" style="color:var(--ink);">284,129</div>
+            <div class="stat-lbl">Total Views</div>
+            <div class="stat-delta" style="color:var(--green);">↑ 22.4%</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" style="color:var(--cyan);">2.47M</div>
+            <div class="stat-lbl">Watch Minutes</div>
+            <div class="stat-delta" style="color:var(--green);">↑ 18.2%</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val">9,428</div>
+            <div class="stat-lbl">Peak Day</div>
+            <div class="stat-delta" style="color:rgba(0,0,0,.4);">Apr 14</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val">1,847</div>
+            <div class="stat-lbl">Avg / Day</div>
+            <div class="stat-delta" style="color:var(--green);">↑ vs 1,512</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val" style="color:var(--coral);">8.7min</div>
+            <div class="stat-lbl">Avg Watch Time</div>
+            <div class="stat-delta" style="color:var(--green);">↑ 0.4min</div>
+          </div>
+        </div>
+        <div id="viewsBars" style="display:flex;align-items:flex-end;height:120px;gap:3px;position:relative;"></div>
+        <div id="viewsXLabels" style="display:flex;margin-top:4px;font-family:'Space Mono',monospace;font-size:7px;color:rgba(0,0,0,.3);gap:3px;"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 4 — ENGAGEMENT RADAR
+    ═══════════════════════════════════════════════ -->
+    <div class="mod dark col-4" id="mod4">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--purple);">🕸</div>
+        <div>
+          <div class="mod-title">Engagement Radar</div>
+          <div class="mod-sub">Multi-metric spider chart</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(170,127,255,.15);color:var(--purple);">SCORE 87</div>
+      </div>
+      <div class="mod-body" style="display:flex;flex-direction:column;align-items:center;">
+        <svg id="radarSVG" width="220" height="220" viewBox="0 0 220 220"></svg>
+        <div id="radarLegend" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:8px;font-family:'Space Mono',monospace;font-size:8px;"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 5 — REVENUE DASHBOARD
+    ═══════════════════════════════════════════════ -->
+    <div class="mod col-4" id="mod5" style="background:white;">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--green);">💰</div>
+        <div>
+          <div class="mod-title">Revenue</div>
+          <div class="mod-sub">RPM · CPM · Est. Revenue</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(93,255,138,.15);color:#007a2e;">THIS MONTH</div>
+      </div>
+      <div class="mod-body">
+        <!-- big number -->
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="font-size:42px;font-weight:800;line-height:1;color:var(--ink);">$1,284</div>
+          <div style="font-size:8px;font-weight:700;opacity:.4;text-transform:uppercase;letter-spacing:1px;">Est. Net Revenue</div>
+          <div style="font-size:10px;font-weight:700;color:var(--green);margin-top:4px;">↑ $184 vs last month</div>
+        </div>
+        <!-- RPM / CPM / etc -->
+        <div id="revBars"></div>
+        <!-- donut breakdown -->
+        <div style="display:flex;justify-content:center;margin-top:12px;position:relative;" class="rev-ring-wrap">
+          <svg id="revDonut" width="100" height="100" viewBox="0 0 100 100"></svg>
+          <div class="rev-center">
+            <div class="big" style="color:var(--green);">$4.51</div>
+            <div class="sml">RPM</div>
+          </div>
+        </div>
+        <div id="revLegend" style="display:flex;gap:8px;justify-content:center;margin-top:8px;font-family:'Space Mono',monospace;font-size:7px;"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 6 — IMPRESSIONS FUNNEL
+    ═══════════════════════════════════════════════ -->
+    <div class="mod dark col-4" id="mod6">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--lime);">⬇</div>
+        <div>
+          <div class="mod-title">Impressions Funnel</div>
+          <div class="mod-sub">From impression to subscriber</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(204,255,0,.12);color:var(--lime);">CTR 6.8%</div>
+      </div>
+      <div class="mod-body">
+        <div id="funnelChart"></div>
+        <div style="margin-top:12px;padding:10px;background:rgba(204,255,0,.06);border-radius:10px;border:1.5px solid rgba(204,255,0,.2);">
+          <div style="font-size:8px;font-weight:800;color:var(--lime);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">KEY RATIOS</div>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:16px;font-weight:800;color:white;">6.8%</div>
+              <div style="font-size:7px;color:rgba(255,255,255,.3);text-transform:uppercase;">CTR</div>
+            </div>
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:16px;font-weight:800;color:var(--cyan);">42%</div>
+              <div style="font-size:7px;color:rgba(255,255,255,.3);text-transform:uppercase;">Engaged</div>
+            </div>
+            <div style="flex:1;text-align:center;">
+              <div style="font-size:16px;font-weight:800;color:var(--pink);">3.2%</div>
+              <div style="font-size:7px;color:rgba(255,255,255,.3);text-transform:uppercase;">Sub Rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 7 — AUDIENCE DEMOGRAPHICS
+    ═══════════════════════════════════════════════ -->
+    <div class="mod col-6" id="mod7" style="background:white;">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--purple);">👥</div>
+        <div>
+          <div class="mod-title">Audience Demographics</div>
+          <div class="mod-sub">Age · Gender · Device</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(170,127,255,.12);color:var(--purple);">UNIQUE: 184K</div>
+      </div>
+      <div class="mod-body">
+        <div style="display:flex;gap:20px;">
+          <!-- Age/Gender bars -->
+          <div style="flex:1;">
+            <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:rgba(0,0,0,.4);">AGE × GENDER</div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-bottom:6px;font-family:'Space Mono',monospace;font-size:7px;">
+              <span style="color:var(--blue);">▮ Male</span>
+              <span style="color:var(--pink);">▮ Female</span>
+            </div>
+            <div id="ageBars"></div>
+          </div>
+          <!-- Device donut -->
+          <div style="width:140px;display:flex;flex-direction:column;align-items:center;">
+            <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:rgba(0,0,0,.4);">DEVICE TYPE</div>
+            <svg id="deviceDonut" width="100" height="100" viewBox="0 0 100 100"></svg>
+            <div id="deviceLegend" style="margin-top:6px;font-family:'Space Mono',monospace;font-size:7px;text-align:center;"></div>
+          </div>
+        </div>
+        <!-- geo heat mini -->
+        <div style="margin-top:14px;">
+          <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:rgba(0,0,0,.4);">TOP COUNTRIES</div>
+          <div id="geoList" style="display:flex;flex-direction:column;gap:5px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 8 — AVD vs AVP SCATTER
+    ═══════════════════════════════════════════════ -->
+    <div class="mod col-6" id="mod8" style="background:white;">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--orange);">🎯</div>
+        <div>
+          <div class="mod-title">AVD vs Avg View %</div>
+          <div class="mod-sub">Average View Duration vs Average View Percentage per video</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(255,179,71,.15);color:var(--orange);">LAST 12 VIDEOS</div>
+      </div>
+      <div class="mod-body">
+        <div style="position:relative;height:260px;border:1.5px solid rgba(0,0,0,.08);border-radius:10px;overflow:hidden;background:#fafafa;" id="scatterWrap">
+          <!-- axes drawn by JS -->
+          <div id="scatterDots"></div>
+          <!-- axis labels -->
+          <div style="position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;font-family:'Space Mono',monospace;font-size:7px;color:rgba(0,0,0,.25);">
+            <span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>AVP →</span>
+          </div>
+          <div style="position:absolute;top:0;bottom:20px;left:4px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Space Mono',monospace;font-size:7px;color:rgba(0,0,0,.25);">
+            <span>20m</span><span>15m</span><span>10m</span><span>5m</span><span>AVD↓</span>
+          </div>
+          <!-- quadrant lines -->
+          <div style="position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(0,0,0,.1);"></div>
+          <div style="position:absolute;top:50%;left:0;right:0;border-top:1px dashed rgba(0,0,0,.1);"></div>
+          <!-- quadrant labels -->
+          <div style="position:absolute;top:8px;right:10px;font-size:7px;font-weight:800;color:rgba(93,255,138,.7);text-transform:uppercase;letter-spacing:.5px;">★ BEST</div>
+          <div style="position:absolute;top:8px;left:30px;font-size:7px;font-weight:800;color:rgba(255,116,151,.5);text-transform:uppercase;letter-spacing:.5px;">SHORT</div>
+          <div style="position:absolute;bottom:26px;right:10px;font-size:7px;font-weight:800;color:rgba(255,179,71,.7);text-transform:uppercase;letter-spacing:.5px;">LONG/LOW</div>
+          <div style="position:absolute;bottom:26px;left:30px;font-size:7px;font-weight:800;color:rgba(0,0,0,.2);text-transform:uppercase;letter-spacing:.5px;">WEAK</div>
+        </div>
+        <div style="margin-top:8px;font-family:'Space Mono',monospace;font-size:8px;color:rgba(0,0,0,.4);text-align:center;">Each dot = 1 video. Size = view count. Hover for details.</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 9 — SUBSCRIBER PULSE
+    ═══════════════════════════════════════════════ -->
+    <div class="mod dark col-7" id="mod9">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--mint);">📡</div>
+        <div>
+          <div class="mod-title">Subscriber Pulse</div>
+          <div class="mod-sub">Daily gained vs lost — 28-day waterfall</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(0,255,212,.12);color:var(--mint);">NET +1,847</div>
+      </div>
+      <div class="mod-body">
+        <div class="stat-row">
+          <div class="stat-pill" style="background:rgba(0,255,212,.1);border-color:rgba(0,255,212,.2);">
+            <div class="stat-val" style="color:var(--mint);">+2,419</div>
+            <div class="stat-lbl" style="color:rgba(0,255,212,.4);">Gained</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(255,116,151,.1);border-color:rgba(255,116,151,.2);">
+            <div class="stat-val" style="color:var(--coral);">-572</div>
+            <div class="stat-lbl" style="color:rgba(255,116,151,.4);">Lost</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(255,255,97,.1);border-color:rgba(255,255,97,.2);">
+            <div class="stat-val" style="color:var(--yellow);">+1,847</div>
+            <div class="stat-lbl" style="color:rgba(255,255,97,.4);">Net</div>
+          </div>
+          <div class="stat-pill" style="background:rgba(170,127,255,.1);border-color:rgba(170,127,255,.2);">
+            <div class="stat-val" style="color:var(--purple);">47.2K</div>
+            <div class="stat-lbl" style="color:rgba(170,127,255,.4);">Total Subs</div>
+          </div>
+        </div>
+        <div id="subWaterfall" style="display:flex;align-items:center;height:130px;gap:3px;padding:0 4px;"></div>
+        <div id="subXLabels" style="display:flex;margin-top:3px;gap:3px;padding:0 4px;font-family:'Space Mono',monospace;font-size:6px;color:rgba(255,255,255,.15);"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MODULE 10 — PERFORMANCE HEATMAP (Hour × Day)
+    ═══════════════════════════════════════════════ -->
+    <div class="mod dark col-5" id="mod10">
+      <div class="mod-head">
+        <div class="mod-icon" style="background:var(--yellow);">🔥</div>
+        <div>
+          <div class="mod-title">View Heatmap</div>
+          <div class="mod-sub">Hour × Day-of-week view density</div>
+        </div>
+        <div class="mod-badge" style="background:rgba(255,255,97,.12);color:var(--yellow);">UTC-5</div>
+      </div>
+      <div class="mod-body">
+        <div style="font-size:8px;font-weight:800;color:rgba(255,255,255,.2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">← HOUR OF DAY (0–23) →</div>
+        <!-- day labels + grid -->
+        <div style="display:flex;gap:6px;">
+          <div id="heatDayLabels" style="display:flex;flex-direction:column;gap:2px;width:22px;flex-shrink:0;margin-top:1px;"></div>
+          <div id="heatGrid" style="flex:1;"></div>
+        </div>
+        <!-- color scale -->
+        <div style="display:flex;align-items:center;gap:8px;margin-top:10px;">
+          <span style="font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,.2);">LOW</span>
+          <div style="flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,97,.2),rgba(255,179,71,.5),rgba(255,116,151,.8),#FF0055);"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,.2);">HIGH</span>
+        </div>
+        <div style="margin-top:8px;padding:8px;background:rgba(255,255,97,.06);border-radius:8px;border:1.5px solid rgba(255,255,97,.15);">
+          <div style="font-size:8px;font-weight:800;color:var(--yellow);text-transform:uppercase;letter-spacing:.5px;">BEST TIME TO POST</div>
+          <div style="font-size:11px;font-weight:800;color:white;margin-top:2px;">Saturday 2–4pm & Tuesday 8–10pm</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+</div><!-- /page -->
+
+<script>
+'use strict';
+
+// ── TOOLTIP ──
+var tip = document.getElementById('tip');
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.style.display = 'block';
+  positionTip(e);
+}
+function positionTip(e) {
+  var x = e.clientX + 14, y = e.clientY - 10;
+  if (x + 200 > window.innerWidth) x = e.clientX - 190;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+document.addEventListener('mousemove', function(e) {
+  if (tip.style.display === 'block') positionTip(e);
+});
+
+// ── NAV ──
+function navTo(id, btn) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+}
+
+// ══════════════════════════════════════
+// MODULE 1 — RETENTION CURVE
+// ══════════════════════════════════════
+(function() {
+  // Generate realistic YouTube retention curve
+  // Starts at 100%, quick drop at 0:30, gradual decline, bump at chapters
+  var W = 680, H = 200, margin = { top: 6, right: 20, bottom: 4, left: 24 };
+  var cW = W - margin.left - margin.right;
+  var cH = H - margin.top - margin.bottom;
+  var totalSeconds = 964; // 16:04
+
+  // Realistic retention data points (second, %)
+  function genRetention() {
+    var pts = [];
+    // Natural decay curve with bumps
+    var base = [
+      [0, 100], [8, 97], [15, 91], [30, 84], [45, 82], [60, 80],
+      [90, 78], [120, 76], [150, 73], [180, 70], [210, 69], [240, 68],
+      [270, 65], [300, 64], // 5 min — chapter 2 slight bump
+      [330, 65], [360, 63], [390, 61], [420, 59],
+      [450, 58], [480, 57], // 8 min
+      [510, 55], [540, 54], [570, 52],
+      [600, 51], [630, 50], // 10 min — chapter 3
+      [660, 52], [690, 50], [720, 48], [750, 46],
+      [780, 44], [810, 42],
+      [840, 40], [870, 38], // 14:30 slight drop
+      [900, 36], [930, 34],
+      [950, 33], [964, 31]
+    ];
+    return pts.concat(pts, base);
+    return base;
+  }
+  var pts = [
+    [0, 100], [8, 97], [15, 91], [30, 84], [45, 82], [60, 80],
+    [90, 78], [120, 76], [150, 73], [180, 70], [210, 69], [240, 68],
+    [270, 65], [300, 64],
+    [330, 65.5], [360, 63], [390, 61], [420, 59],
+    [450, 58], [480, 57],
+    [510, 55], [540, 54], [570, 52],
+    [600, 51], [630, 50],
+    [660, 52.5], [690, 50], [720, 48], [750, 46],
+    [780, 44], [810, 42],
+    [840, 40], [870, 38],
+    [900, 36], [930, 34],
+    [950, 33], [964, 31]
+  ];
+
+  function toX(sec) { return margin.left + (sec / totalSeconds) * cW; }
+  function toY(pct) { return margin.top + (1 - pct / 100) * cH; }
+
+  // Build SVG path
+  function buildPath(points) {
+    if (!points.length) return '';
+    var d = 'M ' + toX(points[0][0]) + ' ' + toY(points[0][1]);
+    for (var i = 1; i < points.length; i++) {
+      var x = toX(points[i][0]), y = toY(points[i][1]);
+      var px = toX(points[i-1][0]), py = toY(points[i-1][1]);
+      var cpx = (px + x) / 2;
+      d += ' C ' + cpx + ' ' + py + ' ' + cpx + ' ' + y + ' ' + x + ' ' + y;
+    }
+    return d;
+  }
+
+  var linePath = buildPath(pts);
+  var fillPath = linePath + ' L ' + toX(964) + ' ' + (margin.top + cH) + ' L ' + margin.left + ' ' + (margin.top + cH) + ' Z';
+
+  // Relative retention (slightly wavy band around the line)
+  var relPts = pts.map(function(p, i) {
+    return [p[0], p[1] + (Math.sin(i * 0.8) * 2.5)];
+  });
+  var relPts2 = pts.map(function(p, i) {
+    return [p[0], p[1] - (Math.sin(i * 0.8 + 1) * 2)];
+  });
+  var relPath = buildPath(relPts) +
+    ' L ' + relPts2.slice().reverse().map(function(p) { return toX(p[0]) + ' ' + toY(p[1]); }).join(' L ') + ' Z';
+
+  document.getElementById('retPath').setAttribute('d', linePath);
+  document.getElementById('retFill').setAttribute('d', fillPath);
+  document.getElementById('relRetPath').setAttribute('d', relPath);
+
+  // Key moments
+  var moments = [
+    { sec: 32, label: '⚡ Hook', color: '#FFFF61' },
+    { sec: 298, label: '📌 Ch.2', color: '#40C6E9' },
+    { sec: 635, label: '📌 Ch.3', color: '#40C6E9' },
+    { sec: 452, label: '🔁 Replay spike', color: '#5DFF8A' }
+  ];
+  var container = document.getElementById('retMoments');
+  moments.forEach(function(m) {
+    var x = (m.sec / totalSeconds) * cW + margin.left;
+    // vertical line in SVG-space
+    var el = document.createElement('div');
+    el.style.cssText = 'position:absolute;left:' + x + 'px;top:0;bottom:0;width:1.5px;background:' + m.color + ';opacity:.6;';
+    container.appendChild(el);
+    var lbl = document.createElement('div');
+    lbl.className = 'moment-label';
+    lbl.textContent = m.label;
+    lbl.style.cssText = 'position:absolute;left:' + x + 'px;top:4px;background:' + m.color + ';color:#111;transform:translateX(-50%);font-family:"Space Mono",monospace;font-size:7px;font-weight:700;padding:1px 5px;border-radius:4px;border:1.5px solid rgba(0,0,0,.2);white-space:nowrap;';
+    container.appendChild(lbl);
+  });
+
+  // Hover interaction
+  var svg = document.getElementById('retentionSVG');
+  var hLine = document.getElementById('retHover');
+  var hDot = document.getElementById('retHoverDot');
+  svg.addEventListener('mousemove', function(e) {
+    var rect = svg.getBoundingClientRect();
+    var svgX = (e.clientX - rect.left) * (W / rect.width);
+    var sec = Math.round(((svgX - margin.left) / cW) * totalSeconds);
+    if (sec < 0 || sec > totalSeconds) { hLine.style.opacity = 0; hDot.style.opacity = 0; return; }
+    // interpolate retention
+    var ret = 0;
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i][0] >= sec) {
+        var t = (sec - pts[i-1][0]) / (pts[i][0] - pts[i-1][0]);
+        ret = pts[i-1][1] + t * (pts[i][1] - pts[i-1][1]);
+        break;
+      }
+    }
+    var x = toX(sec), y = toY(ret);
+    hLine.setAttribute('x1', x); hLine.setAttribute('x2', x);
+    hLine.style.opacity = 1;
+    hDot.setAttribute('cx', x); hDot.setAttribute('cy', y);
+    hDot.style.opacity = 1;
+    var m = Math.floor(sec / 60), s = sec % 60;
+    showTip(e, pad2(m) + ':' + pad2(s) + '  <b>' + ret.toFixed(1) + '%</b> still watching');
+  });
+  svg.addEventListener('mouseleave', function() {
+    hLine.style.opacity = 0; hDot.style.opacity = 0; hideTip();
+  });
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+})();
+
+// ══════════════════════════════════════
+// MODULE 2 — TRAFFIC SOURCES
+// ══════════════════════════════════════
+(function() {
+  var sources = [
+    { name: 'Suggested', pct: 38.4, val: '109K', color: '#40C6E9' },
+    { name: 'Search', pct: 27.1, val: '77K', color: '#5DFF8A' },
+    { name: 'Browse', pct: 14.8, val: '42K', color: '#FFFF61' },
+    { name: 'External', pct: 9.6, val: '27K', color: '#FF83EA' },
+    { name: 'Notifs', pct: 6.4, val: '18K', color: '#AA7FFF' },
+    { name: 'Direct', pct: 3.7, val: '11K', color: '#FFB347' }
+  ];
+
+  // Donut
+  var svg = document.getElementById('trafficDonut');
+  var r = 34, cx = 45, cy = 45;
+  var circ = 2 * Math.PI * r;
+  var offset = 0;
+  sources.forEach(function(s) {
+    var len = (s.pct / 100) * circ;
+    var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', cx); circle.setAttribute('cy', cy); circle.setAttribute('r', r);
+    circle.setAttribute('fill', 'none');
+    circle.setAttribute('stroke', s.color);
+    circle.setAttribute('stroke-width', '14');
+    circle.setAttribute('stroke-dasharray', len + ' ' + (circ - len));
+    circle.setAttribute('stroke-dashoffset', circ * 0.25 - offset);
+    circle.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+    circle.style.cursor = 'pointer';
+    circle.addEventListener('mouseenter', function(e) { showTip(e, s.name + ': <b>' + s.pct + '%</b>  ' + s.val); });
+    circle.addEventListener('mouseleave', hideTip);
+    svg.appendChild(circle);
+    offset += len;
+  });
+
+  // Bars
+  var container = document.getElementById('trafficBars');
+  sources.forEach(function(s) {
+    var row = document.createElement('div');
+    row.className = 'src-bar-row';
+    row.innerHTML = '<div class="src-bar-label" style="font-size:9px;font-weight:700;width:70px;flex-shrink:0;text-transform:uppercase;letter-spacing:.3px;">' + s.name + '</div>' +
+      '<div class="src-bar-track" style="flex:1;height:12px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;">' +
+        '<div class="src-bar-fill" style="width:0;height:100%;background:' + s.color + ';border-radius:20px;transition:width .7s cubic-bezier(.22,1,.36,1);" data-w="' + s.pct + '"></div>' +
+      '</div>' +
+      '<div class="src-bar-val" style="font-family:\'Space Mono\',monospace;font-size:8px;font-weight:700;width:36px;text-align:right;">' + s.val + '</div>';
+    row.addEventListener('mouseenter', function(e) { showTip(e, s.name + ': <b>' + s.pct + '%</b>  ' + s.val); });
+    row.addEventListener('mouseleave', hideTip);
+    container.appendChild(row);
+  });
+  // Animate bars on load
+  setTimeout(function() {
+    document.querySelectorAll('#trafficBars .src-bar-fill').forEach(function(el) {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 300);
+})();
+
+// ══════════════════════════════════════
+// MODULE 3 — VIEWS + WATCH TIME BARS
+// ══════════════════════════════════════
+(function() {
+  var days = 30;
+  var viewData = [], watchData = [];
+  // Simulate realistic views data — lower on weekdays, higher on weekends + viral spike
+  for (var i = 0; i < days; i++) {
+    var base = 800 + Math.random() * 600;
+    var weekend = (i % 7 === 5 || i % 7 === 6) ? 1.6 : 1;
+    var viral = (i === 13) ? 4.8 : (i === 14) ? 2.8 : (i === 12) ? 1.4 : 1;
+    viewData.push(Math.round(base * weekend * viral));
+    watchData.push(Math.round(viewData[i] * (7.5 + Math.random() * 2.5)));
+  }
+
+  var maxViews = Math.max.apply(null, viewData);
+  var maxWatch = Math.max.apply(null, watchData);
+  var container = document.getElementById('viewsBars');
+  var xLabels = document.getElementById('viewsXLabels');
+  var dateLabels = ['Apr 1','','','','5','','','','9','','','','13','','','','17','','','','21','','','','25','','','','29','30'];
+
+  viewData.forEach(function(v, i) {
+    var viewH = (v / maxViews) * 110;
+    var watchH = (watchData[i] / maxWatch) * 110;
+    var col = document.createElement('div');
+    col.style.cssText = 'flex:1;display:flex;align-items:flex-end;gap:1px;position:relative;cursor:pointer;';
+    // views bar
+    var vb = document.createElement('div');
+    vb.style.cssText = 'flex:1;background:' + ((i===13)?'#FF7497':'#FFFF61') + ';border-radius:4px 4px 0 0;transition:height .5s ' + (i*0.02) + 's;height:0;';
+    setTimeout(function(h,el){ el.style.height = h + 'px'; }, 400 + i*10, viewH, vb);
+    // watch time bar
+    var wb = document.createElement('div');
+    wb.style.cssText = 'flex:1;background:' + ((i===13)?'rgba(64,198,233,.9)':'rgba(64,198,233,.5)') + ';border-radius:4px 4px 0 0;transition:height .5s ' + (i*0.02) + 's;height:0;';
+    setTimeout(function(h,el){ el.style.height = h + 'px'; }, 400 + i*10, watchH, wb);
+    col.appendChild(vb);
+    col.appendChild(wb);
+    var vCopy = v, wCopy = watchData[i], iCopy = i, lCopy = dateLabels[i];
+    col.addEventListener('mouseenter', function(e) {
+      showTip(e, (lCopy||'') + '<br><b>' + vCopy.toLocaleString() + '</b> views<br>' + Math.round(wCopy/60) + 'K watch mins');
+    });
+    col.addEventListener('mouseleave', hideTip);
+    container.appendChild(col);
+
+    var lbl = document.createElement('span');
+    lbl.style.cssText = 'flex:1;text-align:center;font-family:"Space Mono",monospace;font-size:6px;color:rgba(0,0,0,.25);';
+    lbl.textContent = dateLabels[i];
+    xLabels.appendChild(lbl);
+  });
+})();
+
+// ══════════════════════════════════════
+// MODULE 4 — ENGAGEMENT RADAR
+// ══════════════════════════════════════
+(function() {
+  var svg = document.getElementById('radarSVG');
+  var W = 220, H = 220, cx = 110, cy = 110, r = 82;
+  var metrics = [
+    { name: 'CTR', val: 0.72, score: '6.8%', color: '#FFFF61' },
+    { name: 'Likes', val: 0.84, score: '4.8%', color: '#FF83EA' },
+    { name: 'Comments', val: 0.62, score: '0.8%', color: '#40C6E9' },
+    { name: 'Shares', val: 0.55, score: '0.4%', color: '#5DFF8A' },
+    { name: 'Saves', val: 0.70, score: '1.2%', color: '#AA7FFF' },
+    { name: 'Sub Rate', val: 0.48, score: '3.2%', color: '#FFB347' }
+  ];
+  var n = metrics.length;
+
+  function polar(angle, radius) {
+    return {
+      x: cx + radius * Math.cos(angle - Math.PI / 2),
+      y: cy + radius * Math.sin(angle - Math.PI / 2)
+    };
+  }
+
+  // Background rings
+  [0.25, 0.5, 0.75, 1].forEach(function(frac) {
+    var pts = metrics.map(function(_, i) {
+      return polar((2 * Math.PI * i) / n, r * frac);
+    });
+    var poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', pts.map(function(p) { return p.x + ',' + p.y; }).join(' '));
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', 'rgba(255,255,255,.08)');
+    poly.setAttribute('stroke-width', '1');
+    svg.appendChild(poly);
+  });
+
+  // Axis lines
+  metrics.forEach(function(m, i) {
+    var pt = polar((2 * Math.PI * i) / n, r);
+    var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', pt.x); line.setAttribute('y2', pt.y);
+    line.setAttribute('stroke', 'rgba(255,255,255,.1)');
+    line.setAttribute('stroke-width', '1');
+    svg.appendChild(line);
+  });
+
+  // Channel average (dashed grey)
+  var avgPts = metrics.map(function(m, i) { return polar((2 * Math.PI * i) / n, r * 0.55); });
+  var avgPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  avgPoly.setAttribute('points', avgPts.map(function(p) { return p.x + ',' + p.y; }).join(' '));
+  avgPoly.setAttribute('fill', 'rgba(255,255,255,.04)');
+  avgPoly.setAttribute('stroke', 'rgba(255,255,255,.2)');
+  avgPoly.setAttribute('stroke-width', '1');
+  avgPoly.setAttribute('stroke-dasharray', '4,3');
+  svg.appendChild(avgPoly);
+
+  // Data polygon (filled)
+  var dataPts = metrics.map(function(m, i) { return polar((2 * Math.PI * i) / n, r * m.val); });
+  // gradient fill
+  var defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  var grad = document.createElementNS('http://www.w3.org/2000/svg', 'radialGradient');
+  grad.setAttribute('id', 'radarGrad'); grad.setAttribute('cx', '50%'); grad.setAttribute('cy', '50%');
+  var s1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+  s1.setAttribute('offset', '0%'); s1.setAttribute('stop-color', '#AA7FFF'); s1.setAttribute('stop-opacity', '.5');
+  var s2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+  s2.setAttribute('offset', '100%'); s2.setAttribute('stop-color', '#FF83EA'); s2.setAttribute('stop-opacity', '.15');
+  grad.appendChild(s1); grad.appendChild(s2); defs.appendChild(grad); svg.appendChild(defs);
+
+  var dataPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  dataPoly.setAttribute('points', dataPts.map(function(p) { return p.x + ',' + p.y; }).join(' '));
+  dataPoly.setAttribute('fill', 'url(#radarGrad)');
+  dataPoly.setAttribute('stroke', 'var(--purple)');
+  dataPoly.setAttribute('stroke-width', '2');
+  svg.appendChild(dataPoly);
+
+  // Dots + labels
+  metrics.forEach(function(m, i) {
+    var pt = dataPts[i];
+    var labelPt = polar((2 * Math.PI * i) / n, r + 16);
+    var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.setAttribute('r', 5);
+    dot.setAttribute('fill', m.color); dot.setAttribute('stroke', '#111'); dot.setAttribute('stroke-width', '2');
+    dot.style.cursor = 'pointer';
+    dot.addEventListener('mouseenter', function(e) { showTip(e, m.name + ': <b>' + m.score + '</b>'); });
+    dot.addEventListener('mouseleave', hideTip);
+    svg.appendChild(dot);
+
+    var lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    lbl.setAttribute('x', labelPt.x); lbl.setAttribute('y', labelPt.y + 4);
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('fill', m.color);
+    lbl.setAttribute('font-size', '9');
+    lbl.setAttribute('font-weight', '800');
+    lbl.setAttribute('font-family', 'Space Mono, monospace');
+    lbl.textContent = m.name;
+    svg.appendChild(lbl);
+  });
+
+  // Legend
+  var legend = document.getElementById('radarLegend');
+  metrics.forEach(function(m) {
+    legend.innerHTML += '<span style="color:' + m.color + ';">● ' + m.name + ': <b>' + m.score + '</b></span>';
+  });
+})();
+
+// ══════════════════════════════════════
+// MODULE 5 — REVENUE
+// ══════════════════════════════════════
+(function() {
+  var revItems = [
+    { name: 'Est. Revenue', val: '$1,284', raw: 1284, max: 1400, color: '#5DFF8A' },
+    { name: 'RPM', val: '$4.51', raw: 4.51, max: 8, color: '#40C6E9' },
+    { name: 'CPM', val: '$12.40', raw: 12.40, max: 20, color: '#FFFF61' },
+    { name: 'YT Premium', val: '$94', raw: 94, max: 200, color: '#AA7FFF' }
+  ];
+  var container = document.getElementById('revBars');
+  revItems.forEach(function(item) {
+    var pct = (item.raw / item.max) * 100;
+    var row = document.createElement('div');
+    row.style.marginBottom = '8px';
+    row.style.cursor = 'pointer';
+    row.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:3px;">' +
+      '<span style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;">' + item.name + '</span>' +
+      '<span style="font-family:\'Space Mono\',monospace;font-size:9px;font-weight:700;">' + item.val + '</span>' +
+      '</div>' +
+      '<div style="height:10px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;">' +
+        '<div style="width:0;height:100%;background:' + item.color + ';border-radius:20px;transition:width .8s cubic-bezier(.22,1,.36,1);" data-w="' + pct + '"></div>' +
+      '</div>';
+    row.addEventListener('mouseenter', function(e) { showTip(e, item.name + ': <b>' + item.val + '</b>'); });
+    row.addEventListener('mouseleave', hideTip);
+    container.appendChild(row);
+  });
+  setTimeout(function() {
+    container.querySelectorAll('[data-w]').forEach(function(el) {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 400);
+
+  // Revenue donut (ad types)
+  var revTypes = [
+    { name: 'Skippable', pct: 52, color: '#5DFF8A' },
+    { name: 'Display', pct: 21, color: '#40C6E9' },
+    { name: 'Bumper', pct: 14, color: '#FFFF61' },
+    { name: 'YT Premium', pct: 7, color: '#AA7FFF' },
+    { name: 'Other', pct: 6, color: '#FFB347' }
+  ];
+  var svg = document.getElementById('revDonut');
+  var r = 34, cx = 50, cy = 50, circ = 2 * Math.PI * r;
+  var offset = 0;
+  revTypes.forEach(function(t) {
+    var len = (t.pct / 100) * circ;
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', t.color);
+    c.setAttribute('stroke-width', '12');
+    c.setAttribute('stroke-dasharray', len + ' ' + (circ - len));
+    c.setAttribute('stroke-dashoffset', circ * 0.25 - offset);
+    c.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+    c.style.cursor = 'pointer';
+    c.addEventListener('mouseenter', function(e) { showTip(e, t.name + ': <b>' + t.pct + '%</b>'); });
+    c.addEventListener('mouseleave', hideTip);
+    svg.appendChild(c);
+    offset += len;
+  });
+  var legend = document.getElementById('revLegend');
+  revTypes.forEach(function(t) {
+    legend.innerHTML += '<span style="color:' + t.color + ';font-family:\'Space Mono\',monospace;font-size:7px;">● ' + t.name + '</span>';
+  });
+})();
+
+// ══════════════════════════════════════
+// MODULE 6 — IMPRESSIONS FUNNEL
+// ══════════════════════════════════════
+(function() {
+  var steps = [
+    { name: 'Impressions', val: 4180000, fmt: '4.18M', pct: 100, color: '#FFFF61', rate: '' },
+    { name: 'Clicks', val: 284300, fmt: '284K', pct: 6.8, color: '#40C6E9', rate: 'CTR 6.8%' },
+    { name: 'Views', val: 273800, fmt: '273K', pct: 96.3, color: '#5DFF8A', rate: '96.3% played' },
+    { name: 'Engaged', val: 114996, fmt: '115K', pct: 42.0, color: '#AA7FFF', rate: '42% engaged' },
+    { name: 'Subscribed', val: 8736, fmt: '8.7K', pct: 3.2, color: '#FF83EA', rate: 'Sub rate 3.2%' }
+  ];
+  var container = document.getElementById('funnelChart');
+  steps.forEach(function(s, i) {
+    var row = document.createElement('div');
+    row.className = 'funnel-step';
+    var pctOfTop = (s.val / 4180000) * 100;
+    row.innerHTML =
+      '<div class="funnel-label" style="width:82px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:rgba(255,255,255,.6);">' + s.name + '</div>' +
+      '<div class="funnel-bar-wrap" style="flex:1;height:32px;background:rgba(255,255,255,.05);border-radius:8px;overflow:hidden;position:relative;">' +
+        '<div style="width:0;height:100%;background:' + s.color + ';border-radius:8px;display:flex;align-items:center;padding:0 10px;transition:width .8s ' + (i*0.1) + 's cubic-bezier(.22,1,.36,1);" data-w="' + pctOfTop + '">' +
+          '<span style="font-size:9px;font-weight:800;color:rgba(0,0,0,.7);white-space:nowrap;">' + s.fmt + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div style="width:58px;font-family:\'Space Mono\',monospace;font-size:8px;font-weight:700;text-align:right;color:' + s.color + ';flex-shrink:0;">' + s.rate + '</div>';
+    row.addEventListener('mouseenter', function(e) {
+      showTip(e, s.name + ': <b>' + s.fmt + '</b><br>' + s.rate);
+    });
+    row.addEventListener('mouseleave', hideTip);
+    container.appendChild(row);
+  });
+  setTimeout(function() {
+    container.querySelectorAll('[data-w]').forEach(function(el) {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 350);
+})();
+
+// ══════════════════════════════════════
+// MODULE 7 — DEMOGRAPHICS
+// ══════════════════════════════════════
+(function() {
+  var ageGroups = [
+    { age: '13-17', male: 8, female: 6 },
+    { age: '18-24', male: 28, female: 22 },
+    { age: '25-34', male: 22, female: 18 },
+    { age: '35-44', male: 14, female: 11 },
+    { age: '45-54', male: 8, female: 6 },
+    { age: '55+', male: 5, female: 4 }
+  ];
+  var container = document.getElementById('ageBars');
+  ageGroups.forEach(function(g) {
+    var row = document.createElement('div');
+    row.className = 'age-bar-row';
+    row.innerHTML =
+      '<div class="age-lbl">' + g.age + '</div>' +
+      '<div style="flex:1;height:10px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;margin-right:4px;">' +
+        '<div style="width:0;height:100%;background:#579AFF;border-radius:20px;transition:width .7s;" data-w="' + g.male + '"></div>' +
+      '</div>' +
+      '<div style="flex:1;height:10px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;">' +
+        '<div style="width:0;height:100%;background:#FF83EA;border-radius:20px;transition:width .7s;" data-w="' + g.female + '"></div>' +
+      '</div>' +
+      '<div style="font-family:\'Space Mono\',monospace;font-size:7px;width:36px;text-align:right;flex-shrink:0;">' + (g.male+g.female) + '%</div>';
+    row.addEventListener('mouseenter', function(e) {
+      showTip(e, g.age + ': <b>M ' + g.male + '% F ' + g.female + '%</b>');
+    });
+    row.addEventListener('mouseleave', hideTip);
+    container.appendChild(row);
+  });
+  setTimeout(function() {
+    container.querySelectorAll('[data-w]').forEach(function(el) {
+      el.style.width = (el.dataset.w * 3.2) + '%';
+    });
+  }, 400);
+
+  // Device donut
+  var devices = [
+    { name: 'Mobile', pct: 62, color: '#5DFF8A' },
+    { name: 'Desktop', pct: 23, color: '#40C6E9' },
+    { name: 'Tablet', pct: 9, color: '#FFFF61' },
+    { name: 'TV', pct: 6, color: '#AA7FFF' }
+  ];
+  var svg = document.getElementById('deviceDonut');
+  var r = 34, cx = 50, cy = 50, circ = 2 * Math.PI * r, offset = 0;
+  devices.forEach(function(d) {
+    var len = (d.pct / 100) * circ;
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', d.color);
+    c.setAttribute('stroke-width', '12');
+    c.setAttribute('stroke-dasharray', len + ' ' + (circ - len));
+    c.setAttribute('stroke-dashoffset', circ * 0.25 - offset);
+    c.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+    c.style.cursor = 'pointer';
+    c.addEventListener('mouseenter', function(e) { showTip(e, d.name + ': <b>' + d.pct + '%</b>'); });
+    c.addEventListener('mouseleave', hideTip);
+    svg.appendChild(c);
+    offset += len;
+  });
+  var legend = document.getElementById('deviceLegend');
+  devices.forEach(function(d) {
+    legend.innerHTML += '<div style="color:' + d.color + ';margin-bottom:2px;">● ' + d.name + ' ' + d.pct + '%</div>';
+  });
+
+  // Geo list
+  var countries = [
+    { cc: '🇺🇸', name: 'United States', pct: 44.2, color: '#40C6E9' },
+    { cc: '🇬🇧', name: 'United Kingdom', pct: 12.8, color: '#5DFF8A' },
+    { cc: '🇨🇦', name: 'Canada', pct: 9.4, color: '#FFFF61' },
+    { cc: '🇦🇺', name: 'Australia', pct: 7.1, color: '#AA7FFF' },
+    { cc: '🇩🇪', name: 'Germany', pct: 5.8, color: '#FF83EA' }
+  ];
+  var geoList = document.getElementById('geoList');
+  countries.forEach(function(c) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;';
+    row.innerHTML = '<span style="font-size:14px;flex-shrink:0;">' + c.cc + '</span>' +
+      '<div style="flex:1;height:8px;background:rgba(0,0,0,.06);border-radius:20px;overflow:hidden;">' +
+        '<div style="width:0;height:100%;background:' + c.color + ';border-radius:20px;transition:width .8s;" data-w="' + c.pct + '"></div>' +
+      '</div>' +
+      '<div style="font-family:\'Space Mono\',monospace;font-size:8px;font-weight:700;width:36px;text-align:right;">' + c.pct + '%</div>';
+    row.addEventListener('mouseenter', function(e) { showTip(e, c.cc + ' ' + c.name + ': <b>' + c.pct + '%</b>'); });
+    row.addEventListener('mouseleave', hideTip);
+    geoList.appendChild(row);
+  });
+  setTimeout(function() {
+    geoList.querySelectorAll('[data-w]').forEach(function(el) {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 500);
+})();
+
+// ══════════════════════════════════════
+// MODULE 8 — AVD vs AVP SCATTER
+// ══════════════════════════════════════
+(function() {
+  var videos = [
+    { title: 'Napoleon Cavalry Types', avp: 74, avd: 14.2, views: 63172, color: '#5DFF8A' },
+    { title: 'French Hussar Pt2', avp: 61, avd: 11.8, views: 28400, color: '#40C6E9' },
+    { title: 'Epic Speech Pyramids', avp: 54, avd: 8.7, views: 42000, color: '#FFFF61' },
+    { title: 'Napoleonic Legend', avp: 48, avd: 9.1, views: 18200, color: '#FF83EA' },
+    { title: 'French Hussar Pt1', avp: 42, avd: 7.4, views: 35600, color: '#AA7FFF' },
+    { title: 'Cavalry Legend', avp: 36, avd: 12.2, views: 11800, color: '#FFB347' },
+    { title: 'Battle Strategy', avp: 67, avd: 6.2, views: 22000, color: '#FF7497' },
+    { title: 'Waterloo Analysis', avp: 29, avd: 4.8, views: 9400, color: '#579AFF' },
+    { title: 'Short Tactics', avp: 81, avd: 3.1, views: 48000, color: '#CCFF00' },
+    { title: 'Deep History', avp: 55, avd: 17.4, views: 7200, color: '#00FFD4' },
+    { title: 'Commander Profile', avp: 62, avd: 10.8, views: 31000, color: '#FF83EA' },
+    { title: 'Campaign Map', avp: 44, avd: 6.8, views: 15600, color: '#40C6E9' }
+  ];
+
+  var wrap = document.getElementById('scatterWrap');
+  var wW = wrap.offsetWidth || 400, wH = 260;
+  var pad = { l: 28, r: 14, t: 14, b: 22 };
+  var maxAVP = 90, maxAVD = 20;
+  var maxViews = Math.max.apply(null, videos.map(function(v){return v.views;}));
+
+  // axis grid lines
+  [20,40,60,80].forEach(function(pct) {
+    var x = pad.l + (pct/maxAVP) * (wW - pad.l - pad.r);
+    var line = document.createElement('div');
+    line.style.cssText = 'position:absolute;left:' + x + 'px;top:' + pad.t + 'px;bottom:' + pad.b + 'px;width:1px;background:rgba(0,0,0,.06);';
+    wrap.appendChild(line);
+  });
+  [5,10,15].forEach(function(min) {
+    var y = pad.t + (1 - min/maxAVD) * (wH - pad.t - pad.b);
+    var line = document.createElement('div');
+    line.style.cssText = 'position:absolute;left:' + pad.l + 'px;right:' + pad.r + 'px;top:' + y + 'px;height:1px;background:rgba(0,0,0,.06);';
+    wrap.appendChild(line);
+  });
+
+  var container = document.getElementById('scatterDots');
+  videos.forEach(function(v, i) {
+    var x = pad.l + (v.avp / maxAVP) * (wW - pad.l - pad.r);
+    var y = pad.t + (1 - v.avd / maxAVD) * (wH - pad.t - pad.b);
+    var size = 10 + (v.views / maxViews) * 18;
+    var dot = document.createElement('div');
+    dot.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + v.color + ';border:2px solid rgba(0,0,0,.25);cursor:pointer;transition:transform .1s;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:rgba(0,0,0,.6);';
+    dot.textContent = i + 1;
+    dot.addEventListener('mouseenter', function(e) {
+      dot.style.transform = 'translate(-50%,-50%) scale(1.4)';
+      dot.style.zIndex = '10';
+      showTip(e, '#' + (i+1) + ' ' + v.title + '<br>AVP: <b>' + v.avp + '%</b>  AVD: <b>' + v.avd + 'm</b><br>Views: <b>' + v.views.toLocaleString() + '</b>');
+    });
+    dot.addEventListener('mouseleave', function() {
+      dot.style.transform = 'translate(-50%,-50%) scale(1)';
+      dot.style.zIndex = '1';
+      hideTip();
+    });
+    wrap.appendChild(dot);
+  });
+})();
+
+// ══════════════════════════════════════
+// MODULE 9 — SUBSCRIBER WATERFALL
+// ══════════════════════════════════════
+(function() {
+  var days = 28;
+  var gained = [], lost = [];
+  for (var i = 0; i < days; i++) {
+    var base = 40 + Math.random() * 80;
+    var viral = (i === 12 || i === 13) ? 3.2 : (i === 14) ? 2.0 : 1;
+    gained.push(Math.round(base * viral));
+    lost.push(Math.round(10 + Math.random() * 25));
+  }
+  var maxG = Math.max.apply(null, gained);
+  var maxL = Math.max.apply(null, lost);
+  var maxAll = Math.max(maxG, maxL);
+  var totalH = 130;
+  var gainedH = totalH * 0.7;
+  var lostH = totalH * 0.3;
+
+  var container = document.getElementById('subWaterfall');
+  var xLabels = document.getElementById('subXLabels');
+  var dateStrs = [];
+  for (var d = 0; d < days; d++) {
+    var dayNum = d + 1;
+    dateStrs.push(dayNum === 1 || dayNum % 7 === 0 ? 'D' + dayNum : '');
+  }
+
+  gained.forEach(function(g, i) {
+    var col = document.createElement('div');
+    col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;cursor:pointer;height:' + totalH + 'px;';
+    var gH = (g / maxAll) * gainedH;
+    var lH = (lost[i] / maxAll) * lostH;
+    var isViral = (i === 12 || i === 13);
+    var gBar = document.createElement('div');
+    gBar.style.cssText = 'width:100%;border-radius:3px 3px 0 0;background:' + (isViral ? 'var(--mint)' : 'rgba(0,255,212,.5)') + ';transition:height .5s ' + (i*0.02) + 's;height:0;';
+    var lBar = document.createElement('div');
+    lBar.style.cssText = 'width:100%;border-radius:0 0 3px 3px;background:rgba(255,116,151,.4);transition:height .5s ' + (i*0.02) + 's;height:0;';
+    col.appendChild(gBar);
+    col.appendChild(lBar);
+    var gCopy = g, lCopy = lost[i];
+    col.addEventListener('mouseenter', function(e) {
+      showTip(e, 'Day ' + (i+1) + '<br>+' + gCopy + ' gained<br>−' + lCopy + ' lost<br>Net: <b>' + (gCopy-lCopy) + '</b>');
+    });
+    col.addEventListener('mouseleave', hideTip);
+    container.appendChild(col);
+    setTimeout(function(gh, lh, gb, lb) { gb.style.height = gh + 'px'; lb.style.height = lh + 'px'; }, 400 + i*10, gH, lH, gBar, lBar);
+
+    var lbl = document.createElement('span');
+    lbl.style.cssText = 'flex:1;text-align:center;font-family:"Space Mono",monospace;font-size:6px;';
+    lbl.textContent = dateStrs[i];
+    xLabels.appendChild(lbl);
+  });
+})();
+
+// ══════════════════════════════════════
+// MODULE 10 — HEATMAP
+// ══════════════════════════════════════
+(function() {
+  var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var hours = 24;
+  // Generate realistic heatmap data — peaks evenings + weekends
+  function intensity(day, hour) {
+    var isWeekend = day >= 5;
+    var eveningPeak = hour >= 18 && hour <= 22 ? 1.0 : 0;
+    var afternoonPeak = (isWeekend && hour >= 13 && hour <= 17) ? 0.8 : 0;
+    var morningPeak = hour >= 7 && hour <= 9 ? 0.3 : 0;
+    var nightOwl = hour >= 23 || hour <= 1 ? 0.2 : 0;
+    var base = 0.05 + Math.random() * 0.1;
+    var val = base + eveningPeak + afternoonPeak + morningPeak + nightOwl;
+    // Specific hotspots
+    if (day === 1 && hour >= 20 && hour <= 22) val += 0.4; // Tue evening
+    if (day === 5 && hour >= 14 && hour <= 16) val += 0.5; // Sat afternoon
+    return Math.min(1, val + Math.random() * 0.08);
+  }
+
+  // day labels
+  var dayLabels = document.getElementById('heatDayLabels');
+  days.forEach(function(d) {
+    var el = document.createElement('div');
+    el.style.cssText = 'font-family:"Space Mono",monospace;font-size:8px;font-weight:700;color:rgba(255,255,255,.25);height:14px;display:flex;align-items:center;';
+    el.textContent = d;
+    dayLabels.appendChild(el);
+  });
+
+  // grid
+  var grid = document.getElementById('heatGrid');
+  grid.style.cssText = 'display:grid;grid-template-columns:repeat(' + hours + ',1fr);grid-template-rows:repeat(' + days.length + ',14px);gap:2px;';
+
+  days.forEach(function(day, di) {
+    for (var h = 0; h < hours; h++) {
+      var v = intensity(di, h);
+      var cell = document.createElement('div');
+      // Color: low=transparent, mid=yellow, high=coral/red
+      var r, g, b, a;
+      if (v < 0.3) { r=255;g=255;b=97; a=v*0.8; }
+      else if (v < 0.6) { r=255;g=160;b=60; a=0.3+v*0.5; }
+      else { r=255;g=80;b=100; a=0.4+v*0.6; }
+      cell.style.cssText = 'border-radius:3px;background:rgba('+r+','+g+','+b+','+a.toFixed(2)+');cursor:pointer;height:14px;transition:transform .1s;';
+      var vCopy=v, dCopy=day, hCopy=h;
+      cell.addEventListener('mouseenter', function(e) {
+        cell.style.transform = 'scale(1.4)'; cell.style.zIndex = '5'; cell.style.position = 'relative';
+        var timeStr = (hCopy < 10 ? '0' : '') + hCopy + ':00';
+        showTip(e, dCopy + ' ' + timeStr + '<br>Intensity: <b>' + Math.round(vCopy*100) + '%</b>');
+      });
+      cell.addEventListener('mouseleave', function() {
+        cell.style.transform = 'scale(1)'; cell.style.zIndex = '';
+        hideTip();
+      });
+      grid.appendChild(cell);
+    }
+  });
+})();
+
+// ── SCROLL NAV UPDATE ──
+window.addEventListener('scroll', function() {
+  var pills = document.querySelectorAll('.nav-pill');
+  for (var i = 1; i <= 10; i++) {
+    var el = document.getElementById('mod' + i);
+    if (!el) continue;
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.6 && r.bottom > 80) {
+      pills.forEach(function(p, idx) { p.classList.toggle('act', idx === i - 1); });
+      break;
+    }
+  }
+}, { passive: true });
+</script>
+</body>
+</html>

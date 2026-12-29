@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tank Design Laboratory — 40 Design Explorations (Exploratory)</title>
+<style>
+:root{--bg:#0c1018;--panel:#141a26;--line:#2d3850;--ink:#EAF0FA;--mute:#9BA8C0;--h:44px;--pair-a:#FA618A;--pair-b:#4EE4BE}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header,main,footer{max-width:1280px;margin:0 auto;padding:12px 16px}
+h1{font-size:20px;margin:0;letter-spacing:.08em}
+h2,h3{margin:0 0 6px}
+.note{color:var(--mute);font-size:12px}
+.warn{border:1px dashed var(--pair-a);padding:8px;border-radius:6px;font-size:12px;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--pair-a);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:36px}
+button[aria-pressed=true],button[aria-selected=true],button[aria-checked=true]{background:var(--pair-a);color:#0c1018;font-weight:700}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--pair-b);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.row>strong{min-width:70px;font-size:12px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--ink);vertical-align:-2px;margin-right:4px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.sel{border:2px solid var(--pair-b)}
+.card .stage,.big .stage{min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px;border:1px solid var(--line);border-radius:8px}
+.big .stage{min-height:260px;padding:14px}
+.tag{font-size:11px;letter-spacing:.06em;border:1px solid var(--pair-b);border-radius:4px;padding:1px 6px;color:var(--pair-b)}
+.hd{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.hd b{font-size:13px}
+#detail{background:var(--panel);border:2px solid var(--pair-a);border-radius:12px;padding:14px;margin:12px 0}
+#detail .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){#detail .cols{grid-template-columns:1fr}}
+dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:4px 8px;font-size:12px}
+dt{color:var(--mute)}dd{margin:0}
+a{color:var(--pair-b)}
+.out{border:2px dashed var(--pair-a);padding:10px;color:var(--pair-a);font-size:12px;text-align:center;border-radius:8px}
+/* specimen primitives */
+.sp{width:100%;color:var(--ink);font-size:12px}
+.bar{height:var(--h);border:2px solid var(--pair-a);border-radius:6px;overflow:hidden;background:transparent}
+.bar>i{display:block;height:100%}
+.sc{width:min(100%,calc(var(--h)*5));height:auto}
+.lbl{font-size:11px;color:var(--mute)}
+.num{font-weight:800;color:var(--pair-a);font-variant-numeric:tabular-nums}
+.flex{display:flex;gap:4px;align-items:stretch}
+.cell{border:2px solid var(--pair-a);border-radius:5px;min-height:calc(var(--h)*.5);display:flex;align-items:center;justify-content:center;font-size:11px;padding:2px;text-align:center}
+.on{background:var(--pair-a);color:#0c1018}.onb{background:var(--pair-b);color:#0c1018;border-color:var(--pair-b)}
+.mod{border:2px solid var(--pair-b);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:5px}
+.mod>.mh{font-size:11px;letter-spacing:.06em;color:var(--pair-b);font-weight:700}
+.sq{width:var(--h);height:var(--h);padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:calc(var(--h)*.45)}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pair-a);margin-right:4px}
+.dot{width:calc(var(--h)*.2);height:calc(var(--h)*.2);min-width:5px;min-height:5px;border-radius:50%;border:1px solid var(--pair-a)}
+.dot.l{background:var(--pair-a)}
+.dm{display:grid;gap:2px}
+input[type=range]{width:100%;accent-color:var(--pair-a)}
+details{border:2px solid var(--pair-a);border-radius:6px;padding:4px 8px;margin-bottom:4px}
+summary{cursor:pointer}
+@keyframes pu{50%{opacity:.35}}@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pu 1.6s infinite}.spin{animation:sp 8s linear infinite;transform-origin:50px 50px}
+@media(prefers-reduced-motion:reduce){.pulse,.spin{animation:none}}
+</style></head><body>
+<header>
+<h1>AI TANK / 40 DESIGN EXPLORATIONS</h1>
+<div class="warn"><strong>Exploratory design evidence — not production certification.</strong> All values are demonstration data; nothing here reads or changes real ViewTube AI credits (the server-side ledger stays authoritative). Building-block specimens are visual HTML recreations, not production-backed React components.</div>
+<div class="row" role="tablist" aria-label="Design family" id="tabs"><strong>Family</strong></div>
+<div class="row" id="cats"><strong>Category</strong></div>
+<div class="row" id="pairs" role="radiogroup" aria-label="Color pair"><strong>Pair</strong></div>
+<div class="row" id="tiers" role="radiogroup" aria-label="Size tier"><strong>Tier</strong></div>
+<div class="row"><button id="reset" type="button">Reset specimen and palette</button><span id="status" class="note" role="status" aria-live="polite"></span></div>
+</header>
+<main>
+<section id="detail" aria-label="Selected design detail"></section>
+<h2 id="famTitle"></h2>
+<div id="grid"></div>
+</main>
+<footer>
+<h3>Provenance and sources</h3>
+<p class="note">Palette values are copied from <code>VT_SPECTRUM_PALETTE_06</code> in <a href="https://github.com/ViewtubeConor/Viewtube/blob/agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09/src/styles/toolboxPalette.ts">src/styles/toolboxPalette.ts</a> (read on the working branch, blob SHA 7e977da). Pair resolution follows the pattern used in <code>ToolboxUIReferenceLibrary.tsx</code>: <code>--pair-a = palette[i%12]</code>, <code>--pair-b = palette[(i+6)%12]</code>. Studio exports re-use it via <code>src/studio-ui/palette.ts</code>.</p>
+<p class="note">Visual rule applied: December 9 VT12 contract — palette-driven text, strokes, borders and focus outlines on widgets, no black widget text/strokes/borders. Filled-pair labels use the page background tone for contrast only; that tone is a lab surface color, not a widget stroke. Building-block file names (StudioComponentGrid, StudioInterModule, etc.) are taken from the brief; their props and exports were not audited in this file. Proposed repo location: docs/studio/component-library/experiments/ai-tank-40-variant-specimen.html (not an existing path).</p>
+<p class="note" id="checks"></p>
+</footer>
+<script>
+const PAL=["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+const PNAME=["Rose","Coral","Orange","Yellow","Lime","Green","Teal","Cyan","Royal","Purple","Magenta","Pink"];
+const pair=i=>({a:PAL[i%12],b:PAL[(i+6)%12]});
+const TIERS={Supreme:60,Standard:44,Compact:28,Mini:20,Micro:12};
+const TN=Object.keys(TIERS);
+const D={capacity:10000,available:7200,reserved:500,consumed:2300,pending:120,categories:{image:1200,video:650,script:180,voice:150,research:120}};
+const CATS=Object.keys(D.categories);
+const PCT=Math.round(D.available/D.capacity*100);
+const FAMS={1:"Fuel Tank",3:"Multi-Chamber",4:"Pressure Gauge",6:"Pipeline",10:"AI Reactor"};
+const CK={I:["INDEPENDENT","●"],C:["CREATIVE MOVE","◆"],B:["BUILDING BLOCK","■"]};
+const ALL=TN, MID=["Supreme","Standard","Compact"], BIG=["Supreme","Standard"], SM=["Standard","Compact","Mini"];
+const BB="Visual HTML recreation of existing Studio building blocks; not a production-backed React implementation.";
+const IC="Conceptual specimen; no production primitive exists for this composition.";
+const CM="Conceptual specimen built from the named creative-move vocabulary (VT12 substrate, not the older black-stroke substrate).";
+const S=[
+["1.1","Reservoir Window","I","Long horizontal vessel with a large visible fill window.","—","None; new vessel geometry",ALL.slice(0,4),"Window narrower than ~6 chars of readout; Micro height",IC],
+["1.2","Fuel Ribbon","I","Continuous ribbon whose width and color track available credits.","—","None; new ribbon encoding",MID,"Ribbon thinner than stroke width at Mini/Micro",IC],
+["1.3","Cartridge Stack","I","Ten fixed-allocation cartridges (1,000 credits each).","—","None",ALL.slice(0,4),"More than ~16 cartridges per row",IC],
+["1.4","Reserve Dock","I","Main and reserve tanks with explicit consumption priority.","—","None",MID,"Priority conveyed only by position",IC],
+["1.5","Pair-Duel Tank","C","Two opposing pair faces: consumed vs remaining, 20-segment meter.","P05 Pair Duel · V02 Segmented Meter · A07 Join","StudioBarToggle-like segments (concept)",SM,"Pair a/b too similar; fewer than 10 segments",CM],
+["1.6","Vertical Thermometer","C","Bottom-up tank with scale rail and compact readout.","V05 Thermometer · R02 Rail as Value · T03 Micro Annotation","—",MID,"Rail labels below 9px",CM],
+["1.7","Split-Control Tank","B","Compact tank control with toggle, counter and square icon button.","—","StudioBarToggle · StudioCounter · StudioSquareIconButton",SM,"Counter without bounds; icon button without text label",BB],
+["1.8","Reservoir Module","B","Modular capacity display with nested module, grid and data visual.","—","StudioInterModule · StudioComponentGrid · StudioDataVisualModule",MID,"Grid cells smaller than touch target",BB],
+["3.1","Quadrant Vault","I","Four independent credit chambers in a square.","—","None",MID,"More than four categories",IC],
+["3.2","Cellular Reservoir","I","60 cells; each cell encodes a category or availability.","—","None",ALL.slice(0,4),"Cell count that cannot map to whole credits",IC],
+["3.3","Orbital Chambers","I","Five chambers orbit a central total-credit display.","—","None",BIG,"Chamber labels colliding at small sizes",IC],
+["3.4","Radial Reservoir","I","Donut whose segments are AI usage categories.","—","None",MID,"Segments under 2% share become unreadable",IC],
+["3.5","Ranked Chambers","C","Chambers sorted by rank on a shared comparison axis.","C03 Ranked List · P12 Pair Ladder · X01 Numeral Hero","—",MID,"Ties without secondary sort",CM],
+["3.6","Modular Mosaic","C","Unequal chamber areas on a shared grid.","C14 Mosaic · P04 Pair Zones · T06 Tier as Depth","—",BIG,"Smallest tile too small for its label",CM],
+["3.7","Grid Chamber System","B","Chambers as grid cells under a data visual header.","—","StudioComponentGrid · StudioComponentGridCell · StudioDataVisualModule",MID,"Cell label overflow",BB],
+["3.8","Nested Chamber Modules","B","Inter-module holding multi-section module with spectrum tags.","—","StudioInterModule · StudioMultiSectionModule · StudioSpectrumTag",MID,"Tag text truncation",BB],
+["4.1","Compass Gauge","I","Circular dial with pointer and three pressure zones.","—","None",MID,"Zones without text labels",IC],
+["4.2","Spring Scale","I","Mechanical horizontal scale with movable indicator (slider).","—","None",SM,"Tick spacing under 4px",IC],
+["4.3","Signal Ladder","I","Eight ascending bars show remaining capacity.","—","None",ALL,"Fewer than 4 bars",IC],
+["4.4","Semaphore Gauge","I","Three large status windows, no dial.","—","None",BIG,"Status shown by color only (text label required)",IC],
+["4.5","Needle Track","C","Narrow ruler rail drives a large numeral.","V09 Needle Track · R10 Rail as Ruler · F02 Face as Number","—",MID,"Numeral smaller than rail height",CM],
+["4.6","Word Pressure","C","Gauge cycles descriptive words; state can be frozen.","F04 Face as Word Wheel · V07 Word Scale · M05 State Freeze","—",BIG,"Words longer than 8 chars at Compact",CM],
+["4.7","Counter Gauge","B","Double split slider with counter and square icon button.","—","StudioDoubleSplitSlider · StudioCounter · StudioSquareIconButton",SM,"Thresholds crossing",BB],
+["4.8","Data Instrument","B","Compact instrument panel with metric icons.","—","StudioDataVisualModule · StudioMetricIcon · StudioInterModule",MID,"Icons without labels",BB],
+["6.1","Station Rail","I","Linear generation stations with status and credit use.","—","None",MID,"More than six stations",IC],
+["6.2","Branching Conduit","I","One credit source feeding three generation branches.","—","None",BIG,"Crossing branches",IC],
+["6.3","Generation Train","I","Jobs move through connected stages.","—","None",MID,"Jobs without stage labels",IC],
+["6.4","Pipeline Map","I","Schematic: allocation → generation → output.","—","None",MID,"Node text under 10px",IC],
+["6.5","Pipeline Spine","C","Vertical rail spine tied to stage details.","C08 Two-Column Spine · A11 Spine · R09 Rail Ladder","—",MID,"Detail column under 120px",CM],
+["6.6","Generation Timeline","C","Horizontal strip of stage state transitions.","C11 Timeline Strip · M03 Train Motion · P12 Pair Ladder","—",MID,"State shown by color only",CM],
+["6.7","Accordion Pipeline","B","Stages as accordion sections with LED badges and brain status.","—","StudioSplitAccordion · StudioLedBadgeTab · StudioBrainStatusIndicator",MID,"LED without text status",BB],
+["6.8","Generation Response Dock","B","Chat response with meta row and composer dock.","—","StudioChatResponseShell · StudioChatComposerDock · StudioResponseMetaRow",MID,"Implying a send spends credits",BB],
+["10.1","Containment Core","I","Central energy core inside nested containment frame.","—","None",BIG,"Frame stroke thicker than core",IC],
+["10.2","Turbine Reactor","I","Twelve radial blades: lit = available, hollow = consumed.","—","None",MID,"Fewer than 8 blades",IC],
+["10.3","Reactor Stack","I","Five vertical reactor stages with capacity and activity.","—","None",MID,"Stage labels hidden",IC],
+["10.4","Pulse Matrix","I","8×8 cell matrix; pulse marks activity.","—","None",ALL.slice(0,4),"Animation without reduced-motion fallback",IC],
+["10.5","Orbit Reactor","C","Status satellites around a large capacity indicator.","A08 Orbit · T04 Supreme Hero · P04 Pair Zones","—",BIG,"Satellites overlapping hero",CM],
+["10.6","Reactor Matrix","C","Dot-matrix value with secondary state reading.","V03 Dot Matrix · W08 Dual Reading · W01 One Color","—",MID,"Dots under 5px",CM],
+["10.7","Brain Reactor","B","Brain status badge, spectrum icon and data visual.","—","StudioBrainStatusBadge · StudioSpectrumIcon · StudioDataVisualModule",MID,"Badge without text state",BB],
+["10.8","Reactor Control Grid","B","Grid of square icon buttons in an inter-module.","—","StudioComponentGrid · StudioSquareIconButtonGroup · StudioInterModule",SM,"Icon-only buttons without labels",BB]
+].map(a=>({id:a[0],fam:a[0].split('.')[0],name:a[1],cat:a[2],desc:a[3],moves:a[4],parts:a[5],tiers:a[6],breaks:a[7],prov:a[8]}));
+
+let st,ui;
+const init=()=>{st={fam:"1",cats:{I:1,C:1,B:1},pair:0,tier:"Standard",sel:"1.1"};ui={word:0,frozen:0,count:7200,tog:1,mode:0,lo:30,hi:70,pv:72,open:0}};
+init();
+const A="var(--pair-a)",B="var(--pair-b)";
+const cc=k=>PAL[(st.pair+k*2)%12];
+const bar=(p,c=A)=>`<div class="bar" role="img" aria-label="${p} percent"><i style="width:${p}%;background:${c}"></i></div>`;
+const fmt=n=>n.toLocaleString("en-US");
+const cell=(t,c="")=>`<div class="cell ${c}">${t}</div>`;
+const mod=(h,b)=>`<div class="mod"><div class="mh">${h}</div>${b}</div>`;
+const sqb=(t,act,lab,pr)=>`<button type="button" class="sq" data-act="${act}" aria-label="${lab}" ${pr==null?"":`aria-pressed="${pr}"`}>${t}</button>`;
+const mx=Math.max(...Object.values(D.categories));
+const catsSorted=Object.entries(D.categories).sort((x,y)=>y[1]-x[1]);
+const DIG={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111"};
+const polar=(i,n,r)=>{const t=i/n*2*Math.PI-Math.PI/2;return[50+r*Math.cos(t),50+r*Math.sin(t)]};
+const wordsList=["Brimming","Steady","Low","Dry"];
+const word=p=>p>80?0:p>50?1:p>20?2:3;
+const STG=["queued","running","completed","failed","idle"];
+const R={
+"1.1":()=>`<div class="sp"><div class="bar" style="height:calc(var(--h)*1.6);position:relative" role="img" aria-label="${PCT} percent available"><i style="width:${PCT}%;background:${A}"></i><span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-weight:700;color:#0c1018">${PCT}% available</span></div><div class="lbl">${fmt(D.available)} of ${fmt(D.capacity)} · reserved ${D.reserved}</div></div>`,
+"1.2":()=>{const L=PCT*3,h=Math.max(6,.55*var_h()),y=40;return `<svg class="sc" viewBox="0 0 300 80" role="img" aria-label="Ribbon, ${PCT} percent available"><polygon points="0,${y-26} ${L},${y-5} ${L},${y+5} 0,${y+26}" fill="${B}" stroke="${A}" stroke-width="2"/><text x="0" y="78" fill="${A}" font-size="11">${PCT}% — ribbon narrows as credits fall</text></svg>`},
+"1.3":()=>{let h="";for(let i=0;i<10;i++){const f=i<7?100:i==7?20:0;h+=`<div class="cell" style="flex:1;flex-direction:column-reverse;padding:0;min-height:calc(var(--h)*1.4);justify-content:flex-start"><div style="height:${f}%;width:100%;background:${A}"></div></div>`}return `<div class="sp"><div class="flex">${h}</div><div class="lbl">10 cartridges × 1,000 credits: 7 full, 1 at 20%, 2 empty</div></div>`},
+"1.4":()=>`<div class="sp"><div class="lbl">Priority 1 · Main ${fmt(D.available-D.reserved)}</div>${bar(Math.round((D.available-D.reserved)/95)  ,A)}<div class="lbl" style="margin-top:6px">Priority 2 · Reserve ${D.reserved}</div>${bar(100,B).replace('width:100%','width:100%')}</div>`,
+"1.5":()=>{let h="";for(let i=0;i<20;i++)h+=`<div style="flex:1;height:calc(var(--h)*.9);background:${i<14?A:i<18?"transparent":B};border:1px solid ${i<14?A:B}"></div>`;return `<div class="sp"><div class="flex" role="img" aria-label="14 remaining segments, 6 consumed or pending">${h}</div><div class="flex" style="justify-content:space-between"><span class="lbl" style="color:${A}">▮ remaining ${fmt(D.available)}</span><span class="lbl" style="color:${B}">▮ consumed ${fmt(D.consumed)}</span></div></div>`},
+"1.6":()=>`<div class="sp" style="display:flex;gap:10px;justify-content:center"><div style="display:flex;flex-direction:column-reverse;width:calc(var(--h)*.8);height:150px;border:2px solid ${A};border-radius:20px;overflow:hidden" role="img" aria-label="${PCT} percent"><i style="height:${PCT}%;background:${A}"></i></div><div style="display:flex;flex-direction:column;justify-content:space-between;height:150px" class="lbl"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="num" style="align-self:center;font-size:22px">${PCT}%<div class="lbl">${fmt(D.available)}</div></div></div>`,
+"1.7":()=>{const p=Math.round(ui.count/100);return `<div class="sp"><div class="flex" style="align-items:center"><button type="button" role="switch" aria-checked="${!!ui.tog}" data-act="tog" aria-pressed="${!!ui.tog}">${ui.tog?"ON":"OFF"} demo</button>${sqb("−","dec","Decrease demo credits by 500")}<span class="num" style="min-width:60px;text-align:center">${fmt(ui.count)}</span>${sqb("+","inc","Increase demo credits by 500")}</div><div style="margin-top:6px;opacity:${ui.tog?1:.4}">${bar(p)}</div><div class="lbl">Demo counter only — not real credits</div></div>`},
+"1.8":()=>mod("RESERVOIR MODULE",`<div class="flex">${CATS.map((c,i)=>cell(c.slice(0,3).toUpperCase()+"<br>"+D.categories[c],i<2?"on":"")).join("")}</div>${bar(PCT,B)}<div class="lbl">grid → data visual → ${PCT}% available</div>`),
+"3.1":()=>{const g=[["image",1],["video",1],["script+voice",1],["research",1]];const v=[D.categories.image,D.categories.video,D.categories.script+D.categories.voice,D.categories.research];return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%">${g.map((x,i)=>`<div class="cell" style="flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden;min-height:calc(var(--h)*1.2);position:relative"><i style="position:absolute;bottom:0;left:0;right:0;height:${Math.round(v[i]/mx*100)}%;background:${cc(i)};opacity:.85"></i><span style="position:relative;z-index:1;font-weight:700">${x[0]} ${v[i]}</span></div>`).join("")}</div>`},
+"3.2":()=>{let h="",n=0;const arr=[];CATS.forEach((c,k)=>{const m=Math.max(1,Math.round(D.categories[c]/10000*60));for(let i=0;i<m;i++)arr.push(["c",k])});while(arr.length<17)arr.push(["r",0]);while(arr.length<60)arr.push(["a",0]);arr.sort((x,y)=>(x[0]=="a")-(y[0]=="a"));return `<div><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px" role="img" aria-label="60 cells: consumed by category, reserved, and available">${arr.map(x=>`<div style="height:calc(var(--h)*.4);border:2px solid ${x[0]=="a"?A:x[0]=="r"?B:cc(x[1])};background:${x[0]=="a"?A:x[0]=="r"?"transparent":cc(x[1])};border-radius:3px"></div>`).join("")}</div><div class="lbl">filled = available · colored = consumed category · outline = reserved</div></div>`},
+"3.3":()=>`<div style="position:relative;width:min(100%,calc(var(--h)*5));aspect-ratio:1"><div class="cell on" style="position:absolute;inset:32%;border-radius:50%;flex-direction:column"><b>${fmt(D.available)}</b><span>total</span></div>${CATS.map((c,i)=>{const[x,y]=polar(i,5,40);return `<div class="cell" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);border-radius:50%;width:22%;aspect-ratio:1;font-size:9px;border-color:${cc(i)}">${c.slice(0,3)}<br>${D.categories[c]}</div>`}).join("")}</div>`,
+"3.4":()=>{let o=0;const tot=D.consumed;return `<svg class="sc" viewBox="0 0 42 42" role="img" aria-label="Category share of consumed credits">${CATS.map((c,i)=>{const v=D.categories[c]/tot*100;const s=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${cc(i)}" stroke-width="6" stroke-dasharray="${Math.max(v-1,.5)} ${100-Math.max(v-1,.5)}" stroke-dashoffset="${25-o}"/>`;o+=v;return s}).join("")}<text x="21" y="20" text-anchor="middle" font-size="5" fill="${A}">${fmt(D.consumed)}</text><text x="21" y="26" text-anchor="middle" font-size="3" fill="${B}">consumed</text></svg><div class="lbl" style="margin-left:6px">${CATS.map((c,i)=>`<div style="color:${cc(i)}">■ ${c} ${Math.round(D.categories[c]/D.consumed*100)}%</div>`).join("")}</div>`},
+"3.5":()=>`<div class="sp"><div class="num" style="font-size:30px">#1 image <span class="lbl">${D.categories.image}</span></div>${catsSorted.map(([c,v],i)=>`<div class="flex" style="align-items:center;margin:2px 0"><span style="width:20px">${i+1}.</span><span style="width:60px">${c}</span><div style="flex:1;height:calc(var(--h)*.3);border:2px solid ${cc(i)}"><i style="display:block;height:100%;width:${v/mx*100}%;background:${cc(i)}"></i></div><span style="width:34px;text-align:right">${v}</span></div>`).join("")}<div class="lbl">shared axis 0 – ${mx}</div></div>`,
+"3.6":()=>`<div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:calc(var(--h)*.6);gap:4px;width:100%"><div class="cell on" style="grid-column:span 2;grid-row:span 2">image ${D.categories.image}</div><div class="cell onb" style="grid-column:span 2">video ${D.categories.video}</div><div class="cell">script ${D.categories.script}</div><div class="cell">voice ${D.categories.voice}</div><div class="cell" style="grid-column:span 2">research ${D.categories.research}</div></div>`,
+"3.7":()=>mod("DATA VISUAL · GRID",`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px">${CATS.map((c,i)=>cell(`${c}<br>${Math.round(D.categories[c]/mx*100)}%`,i%2?"":"on")).join("")}${cell("avail<br>"+PCT+"%","onb")}</div>`),
+"3.8":()=>mod("INTER MODULE",`${mod("SECTION · USAGE",CATS.slice(0,3).map((c,i)=>`<span class="tag" style="border-color:${cc(i)};color:${cc(i)}">${c} ${D.categories[c]}</span>`).join(" "))}${mod("SECTION · REMAINING",`<span class="tag">available ${fmt(D.available)}</span> <span class="tag">reserved ${D.reserved}</span>`)}`),
+"4.1":()=>{const ang=-90+ui.pv*1.8;return `<svg class="sc" viewBox="0 0 100 62" role="img" aria-label="Compass gauge at ${ui.pv} percent"><path d="M10 55 A40 40 0 0 1 90 55" pathLength="100" fill="none" stroke="${cc(0)}" stroke-width="8" stroke-dasharray="25 75"/><path d="M10 55 A40 40 0 0 1 90 55" pathLength="100" fill="none" stroke="${cc(1)}" stroke-width="8" stroke-dasharray="35 65" stroke-dashoffset="-25" opacity=".7"/><path d="M10 55 A40 40 0 0 1 90 55" pathLength="100" fill="none" stroke="${A}" stroke-width="8" stroke-dasharray="40 60" stroke-dashoffset="-60"/><line x1="50" y1="55" x2="50" y2="22" stroke="${B}" stroke-width="3" transform="rotate(${ang} 50 55)"/><circle cx="50" cy="55" r="4" fill="${B}"/><text x="12" y="62" font-size="6" fill="${A}">LOW</text><text x="76" y="62" font-size="6" fill="${A}">FULL</text><text x="50" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="${A}">${ui.pv}%</text></svg>`},
+"4.2":()=>{let t="";for(let i=0;i<=20;i++)t+=`<i style="flex:1;border-left:${i%5?1:2}px solid ${A};height:${i%5?6:12}px"></i>`;return `<div class="sp"><div class="flex" style="align-items:flex-end">${t}</div><input type="range" min="0" max="100" value="${ui.pv}" data-k="pv" aria-label="Pressure indicator, demo only" style="height:calc(var(--h)*.6)"><div class="num">${ui.pv}% · spring tension ${ui.pv>80?"high":ui.pv>40?"mid":"low"}</div></div>`},
+"4.3":()=>{let h="";for(let i=1;i<=8;i++)h+=`<div style="flex:1;height:${i*12+8}px;background:${i<=6?A:"transparent"};border:2px solid ${A}"></div>`;return `<div class="sp"><div class="flex" style="align-items:flex-end;height:110px" role="img" aria-label="6 of 8 bars lit">${h}</div><div class="lbl">6 / 8 bars — ${PCT}% capacity</div></div>`},
+"4.4":()=>{const w=word(PCT);const L=["Healthy","Watch","Low"];return `<div class="flex" style="width:100%" role="img" aria-label="Status: ${L[Math.min(w,2)]}">${L.map((x,i)=>`<div class="cell ${i==Math.min(w==0?0:w,2)?"on":""}" style="flex:1;min-height:calc(var(--h)*1.5);flex-direction:column;border-color:${cc(i*2)}"><b>${x}</b><span>${i==Math.min(w==0?0:w,2)?"▶ ACTIVE":"inactive"}</span></div>`).join("")}</div>`},
+"4.5":()=>{let t="";for(let i=0;i<=20;i++)t+=`<i style="position:absolute;left:${i*5}%;bottom:0;width:0;height:${i%5?5:10}px;border-left:1px solid ${A}"></i>`;return `<div class="sp"><div class="num" style="font-size:calc(var(--h)*1.1)">${PCT}<small>%</small></div><div style="position:relative;height:calc(var(--h)*.6);border-top:2px solid ${A}">${t}<i style="position:absolute;left:${PCT}%;top:-8px;height:calc(100% + 8px);border-left:3px solid ${B}"></i></div></div>`},
+"4.6":()=>{const w=ui.frozen?ui.word:word(ui.pv);return `<div class="sp" style="text-align:center"><div class="num" style="font-size:calc(var(--h)*.8)">${wordsList[w].toUpperCase()}</div><div class="lbl">state ${w+1} of 4 ${ui.frozen?"· FROZEN":""}</div><div class="flex" style="justify-content:center;margin-top:6px"><button type="button" data-act="word">Next word</button><button type="button" data-act="freeze" aria-pressed="${!!ui.frozen}">${ui.frozen?"Unfreeze":"Freeze"}</button></div></div>`},
+"4.7":()=>`<div class="sp"><div class="lbl">Warn below ${ui.lo}% · full above ${ui.hi}%</div><input type="range" min="0" max="100" value="${ui.lo}" data-k="lo" aria-label="Low threshold"><input type="range" min="0" max="100" value="${ui.hi}" data-k="hi" aria-label="High threshold"><div class="flex" style="align-items:center"><span class="num">${PCT}%</span><span class="lbl">now ${PCT>=ui.hi?"full":PCT<=ui.lo?"warn":"normal"}</span>${sqb("↻","resetth","Reset thresholds")}</div></div>`,
+"4.8":()=>mod("INSTRUMENT",`<div class="flex">${[["◔","avail",PCT],["▤","image",12],["▶","video",7]].map((x,i)=>`<div class="cell" style="flex:1;flex-direction:column;border-color:${cc(i)}"><b style="color:${cc(i)}">${x[0]}</b>${x[1]}<br>${x[2]}%</div>`).join("")}</div>${bar(PCT)}`),
+"6.1":()=>{const s=[["draft","completed",120],["image","running",300],["video","queued",0],["voice","idle",0],["upload","failed",0]];return `<div class="flex" style="width:100%;flex-wrap:wrap">${s.map((x,i)=>`<div class="cell ${x[1]=="running"?"on":""}" style="flex:1;min-width:56px;flex-direction:column;border-color:${cc(i)}"><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]} cr</span></div>`).join("")}</div>`},
+"6.2":()=>`<svg class="sc" viewBox="0 0 120 70" role="img" aria-label="Credit source branching to image, video and voice"><rect x="2" y="25" width="30" height="20" fill="none" stroke="${A}" stroke-width="2"/><text x="6" y="38" font-size="7" fill="${A}">${fmt(D.available)}</text>${["image","video","voice"].map((c,i)=>`<path d="M32 35 C55 35 55 ${12+i*23} 78 ${12+i*23}" fill="none" stroke="${cc(i)}" stroke-width="${4-i}"/><rect x="78" y="${4+i*23}" width="38" height="16" fill="none" stroke="${cc(i)}" stroke-width="2"/><text x="82" y="${15+i*23}" font-size="7" fill="${cc(i)}">${c} ${D.categories[c]}</text>`).join("")}</svg>`,
+"6.3":()=>`<div class="sp">${["queue","render","review","publish"].map((s,i)=>`<span class="tag" style="margin-right:2px">${i+1} ${s}</span>`).join("→")}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:6px">${[["J1",3],["J2",2],["J3",1],["J4",0]].map(j=>[0,1,2,3].map(c=>`<div class="cell ${c<j[1]?"on":c==j[1]?"onb":""}" style="min-height:calc(var(--h)*.4)">${c==j[1]?j[0]+" ▶":c<j[1]?"✓":""}</div>`).join("")).join("")}</div><div class="lbl">✓ done · ▶ current job position</div></div>`,
+"6.4":()=>`<div class="flex" style="align-items:center;width:100%">${mod("ALLOCATE",`<b class="num">${fmt(D.available)}</b>`)}<span class="num">→</span>${mod("GENERATE",`<b class="num">${D.pending}</b><span class="lbl">pending</span>`)}<span class="num">→</span>${mod("OUTPUT",`<b class="num">${D.consumed}</b><span class="lbl">consumed</span>`)}</div>`,
+"6.5":()=>`<div style="display:grid;grid-template-columns:24px 1fr;gap:6px;width:100%">${[["queued","120 cr held"],["running","image · 300 cr"],["completed","script · 180 cr"],["failed","voice · refunded (demo)"]].map((x,i)=>`<div style="border-left:3px solid ${A};display:flex;align-items:center;justify-content:center"><b style="background:${A};color:#0c1018;border-radius:50%;width:18px;height:18px;text-align:center;font-size:11px">${i+1}</b></div><div class="cell" style="justify-content:flex-start;gap:8px"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div>`,
+"6.6":()=>`<div class="sp"><div class="flex" style="overflow-x:auto">${[["queued","10:00"],["running","10:02"],["running","10:05"],["completed","10:09"],["failed","10:11"]].map((x,i)=>`<div class="cell ${x[0]=="completed"?"on":x[0]=="failed"?"onb":""}" style="min-width:64px;flex-direction:column"><b>${x[0]}</b>${x[1]}</div>`).join("")}</div><div class="lbl">transitions → time; ✓ completed / ✕ failed shown as text</div></div>`,
+"6.8":()=>`<div class="sp"><div class="mod"><div class="mh">RESPONSE · image draft</div>Generated 4 thumbnails.<div class="lbl">Meta: est 300 cr · provider demo · 3.2s</div></div><div class="flex" style="margin-top:6px"><input aria-label="Prompt (demo, sends nothing)" placeholder="Describe a generation…" style="flex:1;background:transparent;color:inherit;border:2px solid ${A};border-radius:6px;padding:6px"><button type="button" data-act="noop">Send (demo)</button></div><div class="lbl">Dock is a visual mock; sending spends no credits</div></div>`,
+"6.7":()=>`<div class="sp">${["image","video","voice"].map((s,i)=>`<details ${ui.open==i?"open":""}><summary><span class="led" style="background:${cc(i)}"></span>${s} · ${["running","queued","idle"][i]}</summary><div class="lbl">Brain: ${["thinking","waiting","standby"][i]} · ${D.categories[s]} cr</div></details>`).join("")}</div>`,
+"10.1":()=>`<svg class="sc" viewBox="0 0 100 100" role="img" aria-label="Containment core, ${PCT} percent"><rect x="4" y="4" width="92" height="92" fill="none" stroke="${B}" stroke-width="3"/><rect x="14" y="14" width="72" height="72" fill="none" stroke="${A}" stroke-width="2" stroke-dasharray="6 3"/><circle class="pulse" cx="50" cy="50" r="${PCT*.3}" fill="${A}"/><text x="50" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#0c1018">${PCT}%</text></svg>`,
+"10.2":()=>`<svg class="sc" viewBox="0 0 100 100" role="img" aria-label="Turbine, 9 of 12 blades lit"><g class="spin">${Array.from({length:12},(_,i)=>{const lit=i<9;return `<rect x="46" y="8" width="8" height="34" rx="3" fill="${lit?A:"none"}" stroke="${lit?A:B}" stroke-width="2" transform="rotate(${i*30} 50 50)"/>`}).join("")}</g><circle cx="50" cy="50" r="10" fill="none" stroke="${B}" stroke-width="3"/><text x="50" y="53" text-anchor="middle" font-size="8" fill="${A}">${PCT}%</text></svg>`,
+"10.3":()=>`<div class="sp">${[["S1 intake",92],["S2 mix",PCT],["S3 render",55],["S4 review",30],["S5 output",12]].map((x,i)=>`<div class="flex" style="align-items:center;margin:2px 0"><span style="width:70px">${x[0]}</span><div style="flex:1;height:calc(var(--h)*.3);border:2px solid ${cc(i)}"><i class="${i==2?"pulse":""}" style="display:block;height:100%;width:${x[1]}%;background:${cc(i)}"></i></div><span style="width:34px;text-align:right">${x[1]}%</span></div>`).join("")}<div class="lbl">pulsing = active stage (S3 render)</div></div>`,
+"10.4":()=>{let h="";for(let i=0;i<64;i++){const lit=i<46;h+=`<i class="${i%9==0&&lit?"pulse":""}" style="aspect-ratio:1;border:2px solid ${A};background:${lit?A:"transparent"};border-radius:2px"></i>`}return `<div><div style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:min(100%,calc(var(--h)*4))" role="img" aria-label="46 of 64 cells lit">${h}</div><div class="lbl">46/64 ≈ ${PCT}% · pulsing cells active</div></div>`},
+"10.5":()=>`<div style="position:relative;width:min(100%,calc(var(--h)*5));aspect-ratio:1"><div class="num" style="position:absolute;inset:25%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--h)*.9);border:3px solid ${A};border-radius:50%">${PCT}</div>${["run","queue","done","fail"].map((s,i)=>{const[x,y]=polar(i,4,42);return `<div class="cell ${i==0?"on":""}" style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);font-size:9px;border-color:${cc(i)}">${s}</div>`}).join("")}</div>`,
+"10.6":()=>{const s=String(PCT);let h="";for(const ch of s){h+=`<div class="dm" style="grid-template-columns:repeat(3,auto)">${[...DIG[ch]].map(b=>`<i class="dot ${b=="1"?"l":""}"></i>`).join("")}</div>`}return `<div class="sp" style="text-align:center"><div class="flex" style="justify-content:center;gap:10px">${h}<span class="num">%</span></div><div class="lbl">Secondary reading: system RUNNING · 1 job</div></div>`},
+"10.7":()=>`<div class="sp"><div class="flex" style="align-items:center"><span class="tag">◉ BRAIN · running</span><svg width="28" height="20" viewBox="0 0 28 20" role="img" aria-label="Spectrum icon">${Array.from({length:6},(_,i)=>`<rect x="${i*5}" y="${20-(4+i*3)}" width="3" height="${4+i*3}" fill="${cc(i)}"/>`).join("")}</svg></div>${bar(PCT)}<div class="lbl">${fmt(D.available)} / ${fmt(D.capacity)} demo credits</div></div>`,
+"10.8":()=>`<div class="mod"><div class="mh">REACTOR CONTROL GRID · mode: ${["idle","run","boost","safe"][ui.mode]}</div><div class="flex" role="group" aria-label="Reactor mode">${["■","▶","▲","✚"].map((g,i)=>sqb(g,"mode"+i,["Idle","Run","Boost","Safe"][i]+" mode (demo)",ui.mode==i)).join("")}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px">${Array.from({length:8},(_,i)=>cell(i<ui.mode*2+2?"on":"·",i<ui.mode*2+2?"on":"")).join("")}</div></div>`
+};
+function var_h(){return TIERS[st.tier]}
+
+const $=id=>document.getElementById(id);
+function mk(tag,props,txt){const e=document.createElement(tag);Object.assign(e,props||{});if(txt!=null)e.textContent=txt;return e}
+function render(spec,pfx){
+  const ok=spec.tiers.includes(st.tier);
+  return ok?`<div class="stage" data-p="${pfx}">${(R[spec.id]||(()=>"<div class='out'>Specimen pending</div>"))()}</div>`:`<div class="stage"><div class="out">Outside declared support: ${spec.name} supports ${spec.tiers.join(", ")}. ${st.tier} (${TIERS[st.tier]}px) is not claimed.</div></div>`;
+}
+function visible(){return S.filter(s=>s.fam==st.fam&&st.cats[s.cat])}
+function paint(){
+  const p=pair(st.pair),root=document.documentElement;
+  root.style.setProperty("--pair-a",p.a);root.style.setProperty("--pair-b",p.b);root.style.setProperty("--h",TIERS[st.tier]+"px");
+  const fk=document.activeElement&&document.activeElement.dataset?{k:document.activeElement.dataset.k,act:document.activeElement.dataset.act,w:document.activeElement.closest("#detail")?"d":"g",id:document.activeElement.id,sel:document.activeElement.dataset.sel}:null;
+  $("famTitle").textContent=`Family ${st.fam} — ${FAMS[st.fam]}`;
+  const g=$("grid");g.innerHTML="";
+  const vis=visible();
+  vis.forEach(s=>{
+    const c=mk("div",{className:"card"+(s.id==st.sel?" sel":"")});
+    c.innerHTML=`<div class="hd"><b>${s.id} ${s.name}</b><span class="tag">${CK[s.cat][1]} ${CK[s.cat][0]}</span></div>${render(s,"g")}<div class="lbl">Tiers: ${s.tiers.join(" · ")}</div>`;
+    const b=mk("button",{type:"button"},s.id==st.sel?"Selected — shown above":"Open detail");b.setAttribute("aria-label",`Open detail for ${s.id} ${s.name}`);b.dataset.sel=s.id;c.append(b);g.append(c);
+  });
+  if(!vis.length)g.append(mk("p",{className:"note"},"No designs match the active category filters."));
+  const s=S.find(x=>x.id==st.sel);
+  $("detail").innerHTML=`<div class="hd"><h2>${s.id} ${s.name}</h2><span class="tag">${CK[s.cat][1]} ${CK[s.cat][0]}</span></div><div class="cols big"><div>${render(s,"d")}<p>${s.desc}</p></div><dl><dt>Pair</dt><dd>${PNAME[st.pair]} (${p.a}) + ${PNAME[(st.pair+6)%12]} (${p.b})</dd><dt>Tier</dt><dd>${st.tier} ${TIERS[st.tier]}px — ${s.tiers.includes(st.tier)?"within declared support":"outside declared support"}</dd><dt>Declared tiers</dt><dd>${s.tiers.join(", ")}</dd><dt>Design moves</dt><dd>${s.moves}</dd><dt>Source parts</dt><dd>${s.parts}</dd><dt>Data contract</dt><dd>demoCreditState: capacity ${fmt(D.capacity)}, available ${fmt(D.available)}, reserved ${D.reserved}, consumed ${fmt(D.consumed)}, pending ${D.pending}, 5 categories</dd><dt>Breaks when</dt><dd>${s.breaks}</dd><dt>Provenance</dt><dd>${s.prov}</dd></dl></div>`;
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.f==st.fam));
+  document.querySelectorAll("#tabs button").forEach(b=>b.tabIndex=b.dataset.f==st.fam?0:-1);
+  document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",!!st.cats[b.dataset.c]));
+  document.querySelectorAll("#pairs button").forEach(b=>b.setAttribute("aria-checked",+b.dataset.i==st.pair));
+  document.querySelectorAll("#tiers button").forEach(b=>b.setAttribute("aria-checked",b.dataset.t==st.tier));
+  if(fk){let q=null;const scope=fk.w=="d"?$("detail"):$("grid");
+    if(fk.k)q=scope.querySelector(`[data-k="${fk.k}"]`);else if(fk.act)q=scope.querySelector(`[data-act="${fk.act}"]`);else if(fk.sel)q=document.querySelector(`[data-sel="${fk.sel}"]`);else if(fk.id)q=$(fk.id);
+    if(q)q.focus()}
+  $("status").textContent=`${s.id} ${s.name} · ${PNAME[st.pair]} pair · ${st.tier} tier`;
+}
+function build(){
+  const t=$("tabs");Object.keys(FAMS).forEach(f=>{const b=mk("button",{type:"button"},`${f.padStart(2,"0")} ${FAMS[f]} (8)`);b.dataset.f=f;b.setAttribute("role","tab");t.append(b)});
+  const c=$("cats");Object.keys(CK).forEach(k=>{const b=mk("button",{type:"button"},`${CK[k][1]} ${CK[k][0]}`);b.dataset.c=k;c.append(b)});
+  const pr=$("pairs");PAL.forEach((col,i)=>{const b=mk("button",{type:"button"});b.dataset.i=i;b.setAttribute("role","radio");b.setAttribute("aria-label",`Pair ${i+1}: ${PNAME[i]} with ${PNAME[(i+6)%12]}`);b.innerHTML=`<span class="sw" style="background:${col}"></span><span class="sw" style="background:${PAL[(i+6)%12]}"></span>${PNAME[i]}`;pr.append(b)});
+  const tr=$("tiers");TN.forEach(n=>{const b=mk("button",{type:"button"},`${n} ${TIERS[n]}px`);b.dataset.t=n;b.setAttribute("role","radio");tr.append(b)});
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f){st.fam=b.dataset.f;const f=visible()[0];if(f&&!visible().some(x=>x.id==st.sel))st.sel=f.id}
+  else if(b.dataset.c){st.cats[b.dataset.c]=st.cats[b.dataset.c]?0:1;if(!Object.values(st.cats).some(Boolean))st.cats[b.dataset.c]=1;const v=visible();if(v.length&&!v.some(x=>x.id==st.sel))st.sel=v[0].id}
+  else if(b.dataset.i!=null)st.pair=+b.dataset.i;
+  else if(b.dataset.t)st.tier=b.dataset.t;
+  else if(b.dataset.sel){st.sel=b.dataset.sel}
+  else if(b.id=="reset"){init()}
+  else if(b.dataset.act){const a=b.dataset.act;
+    if(a=="tog")ui.tog=ui.tog?0:1;else if(a=="inc")ui.count=Math.min(10000,ui.count+500);else if(a=="dec")ui.count=Math.max(0,ui.count-500);
+    else if(a=="word"){ui.word=(ui.word+1)%4}else if(a=="freeze")ui.frozen=ui.frozen?0:1;else if(a=="resetth"){ui.lo=30;ui.hi=70}
+    else if(a.startsWith("mode"))ui.mode=+a.slice(4)}
+  else return;
+  paint();
+});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;ui[k]=+e.target.value;if(k=="lo"&&ui.lo>ui.hi-5)ui.hi=Math.min(100,ui.lo+5);if(k=="hi"&&ui.hi<ui.lo+5)ui.lo=Math.max(0,ui.hi-5);paint()});
+document.addEventListener("toggle",e=>{},true);
+$("tabs").addEventListener("keydown",e=>{const ks=Object.keys(FAMS);let i=ks.indexOf(st.fam);if(e.key=="ArrowRight")i=(i+1)%5;else if(e.key=="ArrowLeft")i=(i+4)%5;else return;e.preventDefault();st.fam=ks[i];const v=visible();if(v.length)st.sel=v[0].id;paint();document.querySelector(`#tabs [data-f="${st.fam}"]`).focus()});
+build();paint();
+(()=>{const ids=new Set(S.map(s=>s.id)),by={};S.forEach(s=>{by[s.fam]=by[s.fam]||{I:0,C:0,B:0};by[s.fam][s.cat]++});
+const okFam=Object.values(by).every(x=>x.I==4&&x.C==2&&x.B==2);const rendered=S.every(s=>typeof R[s.id]=="function");
+$("checks").textContent=`Live self-check: ${ids.size} unique IDs · ${Object.keys(by).length} families · 4/2/2 split per family: ${okFam?"pass":"FAIL"} · renderers present for all: ${rendered?"pass":"FAIL"}.`;})();
+</script></body></html>

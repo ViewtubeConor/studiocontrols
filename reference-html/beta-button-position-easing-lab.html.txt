@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta Button · Position & Easing Lab</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #17191c;
+    --panel: #22262b;
+    --panel-2: #292e34;
+    --ink: #f2f4f6;
+    --muted: #aab2bb;
+    --line: #4a525c;
+    --accent: #d8ff48;
+    --secondary: #a8b4c2;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; color: var(--ink); background: var(--page); }
+  header { max-width: 1120px; margin: 0 auto 26px; }
+  h1 { margin: 0 0 8px; font-size: clamp(25px, 4vw, 38px); letter-spacing: -.035em; }
+  p { color: var(--muted); line-height: 1.55; margin: 7px 0; }
+  .spec { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+  .spec span { border: 1px solid var(--line); border-radius: 5px; padding: 7px 10px; color: var(--ink); font-size: 13px; }
+  main { max-width: 1120px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 16px; }
+  .sample { --hover-ease: cubic-bezier(.2,.8,.2,1); --press-ease: cubic-bezier(.2,.8,.2,1); --return-ease: cubic-bezier(.22,1,.36,1); --hover-time: 180ms; --press-time: 135ms; --return-time: 360ms;
+    padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 0; }
+  .sample-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  h2 { font-size: 17px; margin: 0; }
+  .index { color: var(--accent); font: 700 12px ui-monospace, monospace; }
+  .curve { color: var(--muted); font: 11px ui-monospace, monospace; overflow-wrap: anywhere; margin: 0 0 15px; }
+  .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 9px 0 12px; }
+  .control-group { display: flex; align-items: center; gap: 0; }
+  .btn {
+    --tx: 0px; --ty: 0px;
+    appearance: none; border: 1px solid #0e1114; background: var(--accent); color: #14170c;
+    min-height: 42px; padding: 0 16px; border-radius: 4px; font: 700 13px/1 system-ui, sans-serif;
+    cursor: pointer; white-space: nowrap; position: relative;
+    box-shadow: 0 5px 5px rgb(168 180 194 / 50%);
+    transform: translate(var(--tx), var(--ty));
+    transition-property: transform;
+    transition-duration: var(--return-time);
+    transition-timing-function: var(--return-ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { --tx: -2.5px; --ty: -2.5px; transition-duration: var(--hover-time); transition-timing-function: var(--hover-ease); }
+  .btn:active { --tx: -5px; --ty: -5px; transition-duration: var(--press-time); transition-timing-function: var(--press-ease); }
+  .btn:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  .btn.secondary { background: #e8edf2; color: #171a1e; }
+  .btn.dark { background: #343b44; color: #f5f7f9; border-color: #69737f; }
+  .split { --tx: 0px; --ty: 0px; display: inline-flex; align-items: stretch; gap: 0; transform: translate(var(--tx), var(--ty)); transition-property: transform; transition-duration: var(--return-time); transition-timing-function: var(--return-ease); }
+  .split:hover { --tx: -2.5px; --ty: -2.5px; transition-duration: var(--hover-time); transition-timing-function: var(--hover-ease); }
+  .split:active { --tx: -5px; --ty: -5px; transition-duration: var(--press-time); transition-timing-function: var(--press-ease); }
+  .split .btn { transform: none; transition: none; }
+  .split .btn:first-child { border-radius: 4px 0 0 4px; }
+  .split .btn:last-child { border-radius: 0 4px 4px 0; border-left: 1px solid rgb(14 17 20 / 35%); padding-inline: 12px; }
+  .icon-btn { width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; display: inline-grid; place-items: center; font-size: 18px; }
+  .icon-btn.skin-2 { background: #e8edf2; color: #171a1e; }
+  .icon-btn.skin-3 { background: #343b44; color: #f5f7f9; border-color: #69737f; }
+  .icon-btn.skin-4 { background: transparent; color: var(--ink); border: 1px solid var(--secondary); box-shadow: 0 5px 5px rgb(168 180 194 / 50%); }
+  .circle { border-radius: 50%; }
+  .label { color: var(--muted); font-size: 11px; margin-top: 3px; }
+  .sample-foot { border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .motion-note { color: var(--accent); }
+  footer { max-width: 1120px; margin: 22px auto 0; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 560px) { body { padding: 16px; } .sample { padding: 14px; } .controls { gap: 11px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn:hover, .btn:active { transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Beta Button · Position &amp; Easing Lab</h1>
+  <p>Ten ways to animate the same fixed movement. Every button keeps its exact dimensions, border radius, typography, and silhouette. Only its position changes.</p>
+  <div class="spec">
+    <span>Rest: translate(0, 0)</span>
+    <span>Hover: translate(−2.5px, −2.5px)</span>
+    <span>Pressed: translate(−5px, −5px)</span>
+    <span>Animated property: transform only</span>
+  </div>
+  <p>Hover with a mouse, press and hold, or focus with a keyboard and press Space/Enter. Compare how each curve accelerates, overshoots, settles, and returns.</p>
+</header>
+<main>
+  <section class="sample" style="--hover-ease:cubic-bezier(.2,.8,.2,1);--press-ease:cubic-bezier(.22,.85,.25,1);--return-ease:cubic-bezier(.22,1,.36,1);--hover-time:180ms;--press-time:140ms;--return-time:340ms">
+    <div class="sample-head"><h2>01 · Balanced spring</h2><span class="index">01 / 10</span></div>
+    <p class="curve">hover .2,.8,.2,1 · press .22,.85,.25,1 · return .22,1,.36,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 180ms · Press 140ms · Return 340ms</span><span class="motion-note">No size or shape animation</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.16,1,.3,1);--press-ease:cubic-bezier(.34,1.56,.64,1);--return-ease:cubic-bezier(.16,1,.3,1);--hover-time:240ms;--press-time:180ms;--return-time:420ms">
+    <div class="sample-head"><h2>02 · Gentle overshoot</h2><span class="index">02 / 10</span></div>
+    <p class="curve">hover .16,1,.3,1 · press .34,1.56,.64,1 · return .16,1,.3,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 240ms · Press 180ms · Return 420ms</span><span class="motion-note">Position only</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.3,0,.2,1);--press-ease:cubic-bezier(.2,1.4,.4,1);--return-ease:cubic-bezier(.3,0,.2,1);--hover-time:210ms;--press-time:155ms;--return-time:300ms">
+    <div class="sample-head"><h2>03 · Quick lift, soft settle</h2><span class="index">03 / 10</span></div>
+    <p class="curve">hover .3,0,.2,1 · press .2,1.4,.4,1 · return .3,0,.2,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 210ms · Press 155ms · Return 300ms</span><span class="motion-note">Fixed geometry</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.25,.46,.45,.94);--press-ease:cubic-bezier(.25,1.25,.5,1);--return-ease:cubic-bezier(.2,.9,.25,1);--hover-time:280ms;--press-time:190ms;--return-time:460ms">
+    <div class="sample-head"><h2>04 · Smooth glide</h2><span class="index">04 / 10</span></div>
+    <p class="curve">hover .25,.46,.45,.94 · press .25,1.25,.5,1 · return .2,.9,.25,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 280ms · Press 190ms · Return 460ms</span><span class="motion-note">Transform only</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.12,.8,.18,1);--press-ease:cubic-bezier(.3,1.7,.55,1);--return-ease:cubic-bezier(.12,.8,.18,1);--hover-time:160ms;--press-time:125ms;--return-time:380ms">
+    <div class="sample-head"><h2>05 · Snappy spring</h2><span class="index">05 / 10</span></div>
+    <p class="curve">hover .12,.8,.18,1 · press .3,1.7,.55,1 · return .12,.8,.18,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 160ms · Press 125ms · Return 380ms</span><span class="motion-note">No keyframe animation</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.22,1,.36,1);--press-ease:cubic-bezier(.18,1.35,.32,1);--return-ease:cubic-bezier(.34,1.2,.64,1);--hover-time:220ms;--press-time:165ms;--return-time:390ms">
+    <div class="sample-head"><h2>06 · Cushioned rebound</h2><span class="index">06 / 10</span></div>
+    <p class="curve">hover .22,1,.36,1 · press .18,1.35,.32,1 · return .34,1.2,.64,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 220ms · Press 165ms · Return 390ms</span><span class="motion-note">Same −2.5 / −5 path</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.4,0,.2,1);--press-ease:cubic-bezier(.15,1.5,.3,1);--return-ease:cubic-bezier(.25,.8,.25,1);--hover-time:200ms;--press-time:110ms;--return-time:320ms">
+    <div class="sample-head"><h2>07 · Fast press, relaxed return</h2><span class="index">07 / 10</span></div>
+    <p class="curve">hover .4,0,.2,1 · press .15,1.5,.3,1 · return .25,.8,.25,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 200ms · Press 110ms · Return 320ms</span><span class="motion-note">No scale / rotate / skew</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.16,1,.3,1);--press-ease:cubic-bezier(.22,1.8,.36,1);--return-ease:cubic-bezier(.18,1,.28,1);--hover-time:300ms;--press-time:210ms;--return-time:500ms">
+    <div class="sample-head"><h2>08 · Long elastic settle</h2><span class="index">08 / 10</span></div>
+    <p class="curve">hover .16,1,.3,1 · press .22,1.8,.36,1 · return .18,1,.28,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 300ms · Press 210ms · Return 500ms</span><span class="motion-note">Motion remains planar</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.33,1,.68,1);--press-ease:cubic-bezier(.28,1.25,.42,1);--return-ease:cubic-bezier(.33,1,.68,1);--hover-time:260ms;--press-time:175ms;--return-time:440ms">
+    <div class="sample-head"><h2>09 · Soft deceleration</h2><span class="index">09 / 10</span></div>
+    <p class="curve">hover .33,1,.68,1 · press .28,1.25,.42,1 · return .33,1,.68,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 260ms · Press 175ms · Return 440ms</span><span class="motion-note">Geometry stays fixed</span></div>
+  </section>
+  <section class="sample" style="--hover-ease:cubic-bezier(.2,.7,.25,1);--press-ease:cubic-bezier(.2,1.25,.3,1);--return-ease:cubic-bezier(.2,1.1,.3,1);--hover-time:190ms;--press-time:150ms;--return-time:360ms">
+    <div class="sample-head"><h2>10 · Compact spring</h2><span class="index">10 / 10</span></div>
+    <p class="curve">hover .2,.7,.25,1 · press .2,1.25,.3,1 · return .2,1.1,.3,1</p>
+    <div class="controls"><button class="btn">Regular button</button><span class="split"><button class="btn">Split action</button><button class="btn" aria-label="More options">⌄</button></span><button class="btn icon-btn" aria-label="Square icon">＋</button><button class="btn icon-btn circle" aria-label="Circle icon">＋</button></div>
+    <div class="controls"><button class="btn icon-btn" aria-label="Square skin one">⌕</button><button class="btn icon-btn skin-2" aria-label="Square skin two">⌕</button><button class="btn icon-btn skin-3" aria-label="Square skin three">⌕</button><button class="btn icon-btn skin-4" aria-label="Square skin four">⌕</button></div>
+    <div class="sample-foot"><span>Hover 190ms · Press 150ms · Return 360ms</span><span class="motion-note">Translation only</span></div>
+  </section>
+</main>
+<footer>
+  Geometry contract: each control has fixed width, height, padding, border, and radius. Hover and active states modify only the two-dimensional translate offset. The resting shadow is static; no shadow, color, opacity, size, or shape transition is applied. Reduced-motion preferences remove the transition.
+</footer>
+</body>
+</html>

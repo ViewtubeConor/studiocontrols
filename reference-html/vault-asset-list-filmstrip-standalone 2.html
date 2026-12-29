@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en" data-size="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Vault Asset Grid + Vault Filmstrip (two compositions)</title>
+<style>
+/* ── Tokens (subset of tokens.css) ───────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --pair-a: #36E0F6;
+  --pair-b: #FF7F6B;
+  --sc-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-primary: var(--pair-a);
+  --sc-secondary: var(--pair-b);
+  --sc-border: #000;
+  --sc-body: #fff;
+  --sc-weight: 1000;
+  --sc-tracking: 0;
+  --sc-half: color-mix(in srgb, var(--sc-primary) 50%, #fff);
+  --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
+  --sc-field-focus: color-mix(in srgb, white 70%, var(--sc-primary) 30%);
+  --sc-space: 4px;
+
+  --sc-medium-height: 36px;
+  --sc-medium-stroke: 3px;
+  --sc-medium-radius: 6px;
+  --sc-medium-font: 30px;
+  --sc-medium-text-stroke: .8px;
+  --sc-medium-icon-stroke: 1.9;
+  --sc-medium-focus: 1.95px;
+
+  --sc-standard-height: 44px;
+  --sc-standard-stroke: 3px;
+  --sc-standard-radius: 6px;
+  --sc-standard-font: 38px;
+  --sc-standard-text-stroke: 1px;
+  --sc-standard-icon-stroke: 1.9;
+  --sc-standard-focus: 1.95px;
+
+  --sc-supreme-height: 60px;
+  --sc-supreme-stroke: 3px;
+  --sc-supreme-radius: 6px;
+  --sc-supreme-font: 52px;
+  --sc-supreme-text-stroke: 1px;
+  --sc-supreme-icon-stroke: 1.9;
+  --sc-supreme-focus: 1.95px;
+
+  --sc-height: var(--sc-standard-height);
+  --sc-stroke: var(--sc-standard-stroke);
+  --sc-radius: var(--sc-standard-radius);
+  --sc-font-size: var(--sc-standard-font);
+  --sc-text-stroke: var(--sc-standard-text-stroke);
+  --sc-icon-stroke: var(--sc-standard-icon-stroke);
+  --sc-focus: var(--sc-standard-focus);
+
+  /* Grid composition: supreme row cells */
+  --vault-grid-row: var(--sc-supreme-height);
+  --vault-grid-stroke: var(--sc-supreme-stroke);
+  --vault-select: 60px;
+  --vault-preview-width: var(--sc-supreme-height);
+  --vault-icon: var(--sc-supreme-height);
+  --vault-tags: 123px;
+  --vault-source: 148px;
+
+  /* Filmstrip frame width */
+  --vault-frame-width: 189px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #f4f4f1;
+  color: #000;
+  font: 1000 24px/1 var(--sc-font);
+  text-transform: uppercase;
+  letter-spacing: 0;
+  font-synthesis: none;
+  -webkit-text-stroke: 1px currentColor;
+  padding: 16px;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+button, input {
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: #000;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  min-width: 0;
+}
+button { cursor: pointer; }
+button:focus-visible {
+  outline: 2px solid var(--sc-secondary);
+  outline-offset: -6px;
+}
+
+.ic {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  flex: none;
+}
+.ic.sm { width: 38px; height: 38px; }
+
+.meta {
+  font-size: 13px;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
+  text-transform: none;
+  color: #333;
+  max-width: 84ch;
+  line-height: 1.45;
+}
+.meta code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  background: #e8e8e4;
+  padding: 1px 5px;
+}
+.meta strong { font-weight: 900; }
+
+.comp-label {
+  font-size: 14px;
+  font-weight: 900;
+  -webkit-text-stroke: 0;
+  letter-spacing: .04em;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+/* ── Pure Studio text input ──────────────────────────────────────────────── */
+.sc-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--sc-height);
+  min-height: var(--sc-height);
+  max-height: var(--sc-height);
+  padding: 0 0 0 calc(var(--sc-stroke) * 2);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  outline: 0;
+  background: var(--sc-field-rest);
+  color: var(--sc-primary);
+  caret-color: var(--sc-primary);
+  font-family: var(--sc-font);
+  font-size: var(--sc-font-size);
+  font-weight: var(--sc-weight);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  -webkit-text-stroke: var(--sc-text-stroke) var(--sc-primary);
+  box-shadow: inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+.sc-input:focus,
+.sc-input:focus-visible {
+  outline: var(--sc-focus) solid var(--sc-secondary);
+  outline-offset: 0;
+  background: var(--sc-field-focus);
+  color: #000;
+  -webkit-text-fill-color: #000;
+  -webkit-text-stroke-color: #000;
+  box-shadow: inset 0 0 0 var(--sc-stroke) var(--sc-primary);
+}
+
+.sc-tier-standard {
+  --sc-height: var(--sc-standard-height);
+  --sc-stroke: var(--sc-standard-stroke);
+  --sc-radius: var(--sc-standard-radius);
+  --sc-font-size: var(--sc-standard-font);
+  --sc-text-stroke: var(--sc-standard-text-stroke);
+  --sc-focus: var(--sc-standard-focus);
+  --sc-icon-stroke: var(--sc-standard-icon-stroke);
+}
+.sc-tier-medium {
+  --sc-height: var(--sc-medium-height);
+  --sc-stroke: var(--sc-medium-stroke);
+  --sc-radius: var(--sc-medium-radius);
+  --sc-font-size: var(--sc-medium-font);
+  --sc-text-stroke: var(--sc-medium-text-stroke);
+  --sc-focus: var(--sc-medium-focus);
+  --sc-icon-stroke: var(--sc-medium-icon-stroke);
+}
+.sc-tier-supreme {
+  --sc-height: var(--sc-supreme-height);
+  --sc-stroke: var(--sc-supreme-stroke);
+  --sc-radius: var(--sc-supreme-radius);
+  --sc-font-size: var(--sc-supreme-font);
+  --sc-text-stroke: var(--sc-supreme-text-stroke);
+  --sc-focus: var(--sc-supreme-focus);
+  --sc-icon-stroke: var(--sc-supreme-icon-stroke);
+}
+
+/* ── Thumbnail container (StudioThumbnailContainer stand-in) ─────────────── */
+.sc-thumbnail-container {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  aspect-ratio: var(--sc-thumbnail-container-ratio, 1 / 1);
+  overflow: hidden;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-field-rest);
+  cursor: default;
+  user-select: none;
+}
+.sc-thumbnail-container[data-aspect-ratio="16:9"] { --sc-thumbnail-container-ratio: 16 / 9; }
+.sc-thumbnail-container[data-aspect-ratio="1:1"] { --sc-thumbnail-container-ratio: 1 / 1; }
+.sc-thumbnail-container[data-aspect-ratio="9:16"] { --sc-thumbnail-container-ratio: 9 / 16; }
+.sc-thumbnail-container__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--sc-field-rest);
+}
+.sc-thumbnail-container__placeholder-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.sc-thumbnail-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  border: var(--sc-stroke) solid var(--sc-primary);
+  border-radius: calc(var(--sc-radius) - var(--sc-stroke));
+  pointer-events: none;
+}
+
+/* Grid cells already own dividers — flush thumbnail (no outer shell border) */
+.vault-grid .sc-thumbnail-container {
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.vault-grid .sc-thumbnail-container::after { border-radius: 0; }
+.vault-grid .sc-thumbnail-container__media { border-radius: 0; }
+
+/* ── Shared faces: X, type, star, tags ───────────────────────────────────── */
+.x {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--sc-half);
+  transition: background-color .18s ease-out;
+}
+.x:not([aria-checked="false"]) { background: var(--sc-primary); }
+.x svg {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--sc-secondary);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.x path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  opacity: 0;
+  transition: stroke-dashoffset .33s cubic-bezier(.2, .8, .2, 1), opacity .24s;
+}
+.x[aria-checked="true"] path:not(.dash) { stroke-dashoffset: 0; opacity: 1; }
+.x[aria-checked="true"] path + path { transition-delay: .33s; }
+.x[aria-checked="mixed"] .dash { stroke-dashoffset: 0; opacity: 1; }
+
+.type {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--sc-primary);
+}
+.type .ic { width: 48px; height: 48px; }
+
+.star {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.star[aria-pressed="true"] { background: var(--sc-secondary); }
+.star[aria-pressed="true"] .ic { fill: #000; }
+.star .ic { width: 48px; height: 48px; }
+
+.tags {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  --f: color-mix(in srgb, var(--c) 35%, #fff);
+  background: var(--f);
+  color: var(--c);
+  border: 2px solid color-mix(in srgb, var(--c) 50%, var(--f));
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 900;
+  -webkit-text-stroke: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPOSITION 1 — Vault Asset Grid
+   ═══════════════════════════════════════════════════════════════════════════ */
+.vault-grid {
+  border: var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius: var(--sc-standard-radius);
+  overflow: hidden;
+  min-width: 0;
+  background: #fff;
+  justify-self: start;
+  max-width: 100%;
+}
+.vault-grid__toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+  background: #fff;
+}
+.vault-ratio {
+  display: flex;
+  height: var(--sc-standard-height);
+  width: max-content;
+  border: var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius: var(--sc-standard-radius);
+  overflow: hidden;
+}
+.vault-ratio button {
+  min-width: 96px;
+  height: 100%;
+  padding: 0 8px;
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+  background: var(--sc-primary);
+}
+.vault-ratio button + button {
+  border-left: var(--sc-standard-stroke) solid var(--sc-border);
+}
+.vault-ratio [aria-pressed="true"] { background: var(--sc-secondary); }
+
+.vault-grid__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.vault-grid__table { width: max-content; min-width: 100%; background: #fff; }
+
+.vault-tr {
+  display: grid;
+  grid-template-columns:
+    var(--vault-select)
+    var(--vault-preview-width)
+    minmax(220px, 1fr)
+    var(--vault-icon)
+    var(--vault-icon)
+    var(--vault-tags)
+    var(--vault-source);
+  align-items: stretch;
+  min-width: 760px;
+}
+.vault-tr > * { min-width: 0; overflow: hidden; }
+.vault-tr > * + * { border-left: var(--vault-grid-stroke) solid var(--sc-border); }
+
+.vault-tr.head { height: var(--sc-standard-height); }
+.vault-tr.head > * {
+  display: grid;
+  place-items: center;
+  background: var(--sc-primary);
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+  white-space: nowrap;
+}
+.vault-tr.head > .rail { background: var(--sc-secondary); }
+.vault-tr.head .x svg { width: 38px; height: 38px; }
+
+.vault-tr[data-row] {
+  height: var(--vault-grid-row);
+  border-top: var(--vault-grid-stroke) solid var(--sc-border);
+}
+.vault-tr.sel > .name,
+.vault-tr.sel > .src { background: var(--sc-half); }
+
+/* Name cell: pure standard text input — own height, centered in supreme row */
+.vault-tr .name {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: transparent;
+}
+.vault-tr .name .sc-input { flex: 1 1 auto; }
+
+.vault-tr .src {
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  -webkit-text-stroke: .5px currentColor;
+}
+.vault-tr .tags { grid-template-rows: repeat(3, 1fr); }
+.vault-tr .preview-cell {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0;
+}
+
+.vault-grid[data-ratio="16:9"] {
+  --vault-preview-width: calc(var(--sc-supreme-height) * 16 / 9);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPOSITION 2 — Vault Filmstrip
+   ═══════════════════════════════════════════════════════════════════════════ */
+.vault-film {
+  border: var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius: var(--sc-standard-radius);
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  background: #fff;
+}
+.vault-film__bar {
+  display: flex;
+  height: var(--sc-standard-height);
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+}
+.vault-film__bar button {
+  width: var(--sc-standard-height);
+  display: grid;
+  place-items: center;
+  background: var(--sc-secondary);
+}
+.vault-film__bar button .ic { width: 38px; height: 38px; }
+.vault-film__bar span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: var(--sc-primary);
+  border-inline: var(--sc-standard-stroke) solid var(--sc-border);
+  font-size: var(--sc-standard-font);
+  -webkit-text-stroke: var(--sc-standard-text-stroke) currentColor;
+}
+.vault-film__strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.vault-frame {
+  width: var(--vault-frame-width);
+  flex: none;
+  border-right: var(--sc-standard-stroke) solid var(--sc-border);
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+}
+.vault-frame.sel { outline: 2px solid var(--sc-secondary); outline-offset: -2px; }
+
+/* Title row owns its height = pure text-input tier (standard or medium) */
+.vault-frame__title {
+  padding: 4px;
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+  background: #fff;
+}
+.vault-frame.sel .vault-frame__title { background: var(--sc-half); }
+.vault-frame__title .sc-input { width: 100%; }
+
+/* Thumbnail: full-width StudioThumbnailContainer */
+.vault-frame__pic {
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+  min-width: 0;
+}
+.vault-frame__pic .sc-thumbnail-container {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+}
+.vault-frame__pic .sc-thumbnail-container::after { border-radius: 0; }
+.vault-frame__pic .sc-thumbnail-container__media { border-radius: 0; }
+
+.vault-frame__trio {
+  display: grid;
+  grid-template-columns: var(--vault-select) var(--vault-icon) var(--vault-icon);
+  height: var(--sc-supreme-height);
+  border-bottom: var(--sc-standard-stroke) solid var(--sc-border);
+}
+.vault-frame__trio > * + * {
+  border-left: var(--sc-standard-stroke) solid var(--sc-border);
+}
+
+.vault-frame__tags {
+  height: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.vault-frame__tags .tag { font-size: 12px; }
+
+.vault-film[data-ratio="16:9"] .vault-frame__pic .sc-thumbnail-container {
+  --sc-thumbnail-container-ratio: 16 / 9;
+}
+.vault-film[data-ratio="1:1"] .vault-frame__pic .sc-thumbnail-container {
+  --sc-thumbnail-container-ratio: 1 / 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<p class="meta">
+  <strong>Two separate compositions</strong> — not one combined surface.<br>
+  <code>Vault Asset Grid</code> — list table; name column is a pure <strong>Standard <code>sc-input</code></strong>
+  (own height, centered in supreme row). Preview cells use <strong>Thumbnail Container</strong> (flush in grid).<br>
+  <code>Vault Filmstrip</code> — title row height is owned by a pure <strong>Standard text input</strong>
+  (switchable to Medium via <code>FILM_TITLE_TIER</code>). Pic row uses <strong>Thumbnail Container</strong> at 1:1 / 16:9.<br>
+  Shared demo data is prototype-only; each composition mounts independently in the library.
+</p>
+
+<!-- ═══════════════ COMPOSITION 1: Vault Asset Grid ═══════════════ -->
+<div>
+  <div class="comp-label">Composition · Vault Asset Grid</div>
+  <section
+    class="vault-grid"
+    data-vt-studio-composition="vault-asset-grid"
+    data-ratio="1:1"
+    aria-label="Vault asset grid"
+  >
+    <div class="vault-grid__toolbar">
+      <div class="vault-ratio" role="group" aria-label="Thumbnail ratio">
+        <button type="button" data-grid-r="1:1" aria-pressed="true">1:1</button>
+        <button type="button" data-grid-r="16:9" aria-pressed="false">16:9</button>
+      </div>
+    </div>
+    <div class="vault-grid__scroll">
+      <div class="vault-grid__table" role="table" id="grid-table"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ COMPOSITION 2: Vault Filmstrip ═══════════════ -->
+<div>
+  <div class="comp-label">Composition · Vault Filmstrip</div>
+  <section
+    class="vault-film"
+    data-vt-studio-composition="vault-filmstrip"
+    data-ratio="1:1"
+    aria-label="Vault filmstrip"
+  >
+    <div class="vault-film__bar">
+      <button type="button" data-film-s="-1" aria-label="Glide left"></button>
+      <span>Filmstrip</span>
+      <button type="button" data-film-s="1" aria-label="Glide right"></button>
+    </div>
+    <div class="vault-film__strip" id="film-strip"></div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const P = {
+    lib: "M4 4h6v16H4zM14 4h6v16h-6z",
+    image: "M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1",
+    video: "M3 6h13v12H3zM16 10l5-3v10l-5-3",
+    document: "M6 3h9l4 4v14H6zM9 11h7M9 15h7",
+    audio: "M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4",
+    left: "M15 4 7 12l8 8",
+    right: "m9 4 8 8-8 8",
+    star: "m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"
+  };
+  const I = (n, c = "") =>
+    `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+  const S = [
+    "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56",
+    "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
+  ];
+
+  const spectrum = (label) => {
+    const l = label.toUpperCase().match(/[A-Z]/g) || ["A"];
+    const pos =
+      Math.min(
+        1,
+        (l[0].charCodeAt(0) - 65 +
+          l.slice(1).reduce((p, c, i) => p + (c.charCodeAt(0) - 64) / 27 ** (i + 1), 0)) /
+          26
+      ) * 11;
+    const a = Math.floor(pos);
+    const b = Math.min(a + 1, 11);
+    return `color-mix(in srgb,${S[b]} ${(pos - a) * 100}%,${S[a]})`;
+  };
+
+  const assets = [
+    { id: 0, name: "Tour intro", type: "video", tags: ["intro", "set", "broll"], source: "Upload" },
+    { id: 1, name: "Face shot", type: "image", tags: ["thumb", "face", "hero"], source: "AI" },
+    { id: 2, name: "Ep 12 script", type: "document", tags: ["script", "draft", "vlog"], source: "Project" },
+    { id: 3, name: "Desk hum", type: "audio", tags: ["amb", "loop", "desk"], source: "Upload" },
+    { id: 4, name: "Gear broll", type: "video", tags: ["gear", "broll", "cam"], source: "Import" },
+    { id: 5, name: "Logo mark", type: "image", tags: ["brand", "logo", "mark"], source: "Upload" },
+    { id: 6, name: "Brief", type: "document", tags: ["deal", "brief", "legal"], source: "Project" },
+    { id: 7, name: "Sub sting", type: "audio", tags: ["sting", "cta", "outro"], source: "AI" }
+  ];
+
+  /** Mirrors StudioThumbnailContainer.create — pure module import in the real port */
+  function thumbnailContainer({ aspectRatio = "1:1", tone = 0, alt = "Thumbnail" } = {}) {
+    const base = S[((Math.trunc(tone) % S.length) + S.length) % S.length];
+    const accent = S[(tone + 4) % S.length];
+    const art =
+      `<svg class="sc-thumbnail-container__placeholder-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">` +
+      `<rect width="160" height="90" fill="${base}"/>` +
+      `<circle cx="124" cy="24" r="10" fill="${accent}"/>` +
+      `<path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="${accent}"/>` +
+      `<circle cx="80" cy="45" r="17" fill="#fff"/>` +
+      `<path d="M75 37 L90 45 L75 53 Z" fill="#000"/>` +
+      `</svg>`;
+    return (
+      `<figure class="sc-thumbnail-container sc-tier-supreme" data-module="thumbnail-container" data-aspect-ratio="${aspectRatio}" aria-label="${alt}">` +
+      `<div class="sc-thumbnail-container__media is-placeholder" role="img" aria-label="${alt}">${art}</div>` +
+      `</figure>`
+    );
+  }
+
+  const X = (key, label) =>
+    `<button type="button" class="x" role="checkbox" aria-checked="false" aria-label="${label}" data-c="${key}">` +
+    `<svg viewBox="0 0 50 50" aria-hidden="true">` +
+    `<path d="M10 10L40 40"/><path d="M40 10L10 40"/><path class="dash" d="M10 25H40"/>` +
+    `</svg></button>`;
+
+  const tagsHtml = (list) =>
+    list.map((t) => `<span class="tag" style="--c:${spectrum(t)}">${t}</span>`).join("");
+
+  const starBtn = (id, name) =>
+    `<button type="button" class="star" aria-pressed="false" aria-label="Pin ${name}" data-p="${id}">${I("star")}</button>`;
+
+  /** Pure text-input primitive import — tier is standard or medium */
+  const pureInput = (id, name, tier = "standard") =>
+    `<input class="sc-input sc-tier-${tier}" type="text" data-asset-name="${id}" ` +
+    `value="${name}" aria-label="Asset title" autocomplete="off" spellcheck="false">`;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ── Composition 1: Vault Asset Grid ───────────────────────────────────── */
+  const gridRoot = $('[data-vt-studio-composition="vault-asset-grid"]');
+  const gridTable = $("#grid-table");
+  const gridSel = new Set();
+  const gridPins = new Set();
+  let gridAnchor = null;
+
+  function renderGrid() {
+    const ratio = gridRoot.dataset.ratio || "1:1";
+    gridTable.innerHTML =
+      `<div class="vault-tr head" role="row">` +
+      `<div class="rail" role="columnheader" aria-label="Library">${I("lib", "sm")}</div>` +
+      `<div role="columnheader">${X("all", "Select all")}</div>` +
+      `<div role="columnheader">Name</div>` +
+      `<div role="columnheader" aria-label="Type">${I("document", "sm")}</div>` +
+      `<div role="columnheader" aria-label="Pinned">${I("star", "sm")}</div>` +
+      `<div role="columnheader">Tags</div>` +
+      `<div role="columnheader">Source</div>` +
+      `</div>` +
+      assets
+        .map(
+          (a) =>
+            `<div class="vault-tr" role="row" data-row="${a.id}">` +
+            `<div role="cell">${X(a.id, "Select " + a.name)}</div>` +
+            `<div class="preview-cell" role="cell">${thumbnailContainer({ aspectRatio: ratio, tone: a.id, alt: a.name + " preview" })}</div>` +
+            `<div class="name" role="cell">${pureInput(a.id, a.name, "standard")}</div>` +
+            `<div class="type" role="cell" aria-label="${a.type}">${I(a.type)}</div>` +
+            `<div role="cell">${starBtn(a.id, a.name)}</div>` +
+            `<div role="cell"><div class="tags">${tagsHtml(a.tags)}</div></div>` +
+            `<div class="src" role="cell">${a.source}</div>` +
+            `</div>`
+        )
+        .join("");
+    syncGrid();
+  }
+
+  function syncGrid() {
+    $$("[data-row]", gridTable).forEach((r) =>
+      r.classList.toggle("sel", gridSel.has(+r.dataset.row))
+    );
+    $$(".x", gridRoot).forEach((b) => {
+      const c = b.dataset.c;
+      b.setAttribute(
+        "aria-checked",
+        c === "all"
+          ? gridSel.size === assets.length
+            ? "true"
+            : gridSel.size
+              ? "mixed"
+              : "false"
+          : String(gridSel.has(+c))
+      );
+    });
+    $$("[data-p]", gridRoot).forEach((b) => {
+      b.setAttribute("aria-pressed", String(gridPins.has(+b.dataset.p)));
+    });
+  }
+
+  gridRoot.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || !gridRoot.contains(b)) return;
+    if (b.dataset.gridR) {
+      gridRoot.dataset.ratio = b.dataset.gridR;
+      $$("[data-grid-r]", gridRoot).forEach((x) =>
+        x.setAttribute("aria-pressed", String(x === b))
+      );
+      renderGrid();
+      return;
+    }
+    if (b.dataset.p !== undefined) {
+      const id = +b.dataset.p;
+      gridPins.has(id) ? gridPins.delete(id) : gridPins.add(id);
+      const order = [...assets].sort(
+        (x, y) => gridPins.has(y.id) - gridPins.has(x.id) || x.id - y.id
+      );
+      assets.length = 0;
+      assets.push(...order);
+      renderGrid();
+      return;
+    }
+    if (b.dataset.c !== undefined) {
+      if (b.dataset.c === "all") {
+        const fill = gridSel.size < assets.length;
+        assets.forEach((a) => (fill ? gridSel.add(a.id) : gridSel.delete(a.id)));
+      } else {
+        const id = +b.dataset.c;
+        const on = !gridSel.has(id);
+        const ids = assets.map((a) => a.id);
+        const to = ids.indexOf(id);
+        const from = e.shiftKey && gridAnchor !== null ? ids.indexOf(gridAnchor) : to;
+        ids.slice(Math.min(from, to), Math.max(from, to) + 1).forEach((k) =>
+          on ? gridSel.add(k) : gridSel.delete(k)
+        );
+        gridAnchor = id;
+      }
+      syncGrid();
+    }
+  });
+
+  gridRoot.addEventListener("change", (e) => {
+    const input = e.target.closest("input[data-asset-name]");
+    if (!input || !gridRoot.contains(input)) return;
+    const id = +input.dataset.assetName;
+    const asset = assets.find((a) => a.id === id);
+    if (asset && input.value.trim()) asset.name = input.value.trim();
+  });
+
+  /* ── Composition 2: Vault Filmstrip ────────────────────────────────────── */
+  const filmRoot = $('[data-vt-studio-composition="vault-filmstrip"]');
+  const filmStrip = $("#film-strip");
+  const filmSel = new Set();
+  const filmPins = new Set();
+  let filmAnchor = null;
+  let raf = 0;
+  let glideTarget = 0;
+
+  /** Filmstrip title row: pure text input — "standard" or "medium" */
+  const FILM_TITLE_TIER = "standard";
+
+  function renderFilm() {
+    const ratio = filmRoot.dataset.ratio || "1:1";
+    filmStrip.innerHTML = assets
+      .map(
+        (a) =>
+          `<article class="vault-frame" data-row="${a.id}">` +
+          `<div class="vault-frame__title">${pureInput(a.id, a.name, FILM_TITLE_TIER)}</div>` +
+          `<div class="vault-frame__pic">${thumbnailContainer({ aspectRatio: ratio, tone: a.id, alt: a.name + " preview" })}</div>` +
+          `<div class="vault-frame__trio">` +
+          `<div>${X(a.id, "Select " + a.name)}</div>` +
+          `<div class="type" role="img" aria-label="${a.type}">${I(a.type)}</div>` +
+          `<div>${starBtn(a.id, a.name)}</div>` +
+          `</div>` +
+          `<div class="tags vault-frame__tags">${tagsHtml(a.tags)}</div>` +
+          `</article>`
+      )
+      .join("");
+    $$("[data-film-s]", filmRoot).forEach((b) => {
+      b.innerHTML = I(Number(b.dataset.filmS) < 0 ? "left" : "right", "sm");
+    });
+    syncFilm();
+  }
+
+  function syncFilm() {
+    $$(".vault-frame", filmStrip).forEach((f) =>
+      f.classList.toggle("sel", filmSel.has(+f.dataset.row))
+    );
+    $$(".x", filmRoot).forEach((b) => {
+      const c = b.dataset.c;
+      if (c === "all") return;
+      b.setAttribute("aria-checked", String(filmSel.has(+c)));
+    });
+    $$("[data-p]", filmRoot).forEach((b) => {
+      b.setAttribute("aria-pressed", String(filmPins.has(+b.dataset.p)));
+    });
+  }
+
+  function glide(dir) {
+    const first = filmStrip.firstElementChild;
+    if (!first) return;
+    const step = first.offsetWidth;
+    const max = filmStrip.scrollWidth - filmStrip.clientWidth;
+    glideTarget = Math.max(0, Math.min(max, (raf ? glideTarget : filmStrip.scrollLeft) + dir * step));
+    cancelAnimationFrame(raf);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      filmStrip.scrollLeft = glideTarget;
+      raf = 0;
+      return;
+    }
+    const from = filmStrip.scrollLeft;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.max(0, Math.min(1, (now - t0) / 450));
+      const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+      filmStrip.scrollLeft = from + (glideTarget - from) * e;
+      raf = k < 1 ? requestAnimationFrame(tick) : 0;
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  filmRoot.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || !filmRoot.contains(b)) return;
+    if (b.dataset.filmS) {
+      glide(+b.dataset.filmS);
+      return;
+    }
+    if (b.dataset.p !== undefined) {
+      const id = +b.dataset.p;
+      filmPins.has(id) ? filmPins.delete(id) : filmPins.add(id);
+      const order = [...assets].sort(
+        (x, y) => filmPins.has(y.id) - filmPins.has(x.id) || x.id - y.id
+      );
+      order.forEach((a) => {
+        const frame = filmStrip.querySelector(`[data-row="${a.id}"]`);
+        if (frame) filmStrip.append(frame);
+      });
+      syncFilm();
+      return;
+    }
+    if (b.dataset.c !== undefined && b.dataset.c !== "all") {
+      const id = +b.dataset.c;
+      const on = !filmSel.has(id);
+      const ids = $$(".vault-frame", filmStrip).map((x) => +x.dataset.row);
+      const to = ids.indexOf(id);
+      const from = e.shiftKey && filmAnchor !== null ? ids.indexOf(filmAnchor) : to;
+      ids.slice(Math.min(from, to), Math.max(from, to) + 1).forEach((k) =>
+        on ? filmSel.add(k) : filmSel.delete(k)
+      );
+      filmAnchor = id;
+      syncFilm();
+    }
+  });
+
+  filmRoot.addEventListener("change", (e) => {
+    const input = e.target.closest("input[data-asset-name]");
+    if (!input || !filmRoot.contains(input)) return;
+    const id = +input.dataset.assetName;
+    const asset = assets.find((a) => a.id === id);
+    if (asset && input.value.trim()) asset.name = input.value.trim();
+  });
+
+  /* Prototype convenience: grid ratio also updates filmstrip aspect */
+  gridRoot.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-grid-r]");
+    if (!b) return;
+    filmRoot.dataset.ratio = b.dataset.gridR;
+    renderFilm();
+  });
+
+  renderGrid();
+  renderFilm();
+})();
+</script>
+</body>
+</html>

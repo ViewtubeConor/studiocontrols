@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VT TIMELINE SYSTEMS — 10 SETS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@700;900&display=swap');
+
+:root {
+  --pink:    #FF83EA;
+  --cyan:    #40C6E9;
+  --yellow:  #FFFF61;
+  --green:   #5DFF8A;
+  --purple:  #AA7FFF;
+  --orange:  #FFB347;
+  --coral:   #FF7497;
+  --blue:    #579AFF;
+  --lime:    #CCFF00;
+  --mint:    #00FFD4;
+  --ink:     #111111;
+  --soft:    #f4f4f8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #e8e8f0;
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── NAV ── */
+.master-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--ink);
+  display: flex; align-items: center;
+  gap: 0; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 3px solid var(--pink);
+}
+.master-nav::-webkit-scrollbar { display: none; }
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 900; letter-spacing: 3px;
+  padding: 10px 18px; color: var(--yellow);
+  border-right: 2px solid #222; flex-shrink: 0;
+  white-space: nowrap;
+}
+.nav-logo span { color: var(--pink); }
+.nav-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; font-weight: 700;
+  padding: 10px 14px; border: none;
+  border-right: 1px solid #222;
+  background: transparent; color: #888;
+  cursor: pointer; white-space: nowrap;
+  transition: all .12s; letter-spacing: .5px;
+  flex-shrink: 0;
+}
+.nav-btn:hover { background: #1a1a1a; color: var(--yellow); }
+.nav-btn.active { background: #1a1a1a; color: var(--pink); border-bottom: 2px solid var(--pink); }
+
+/* ── SECTION WRAPPER ── */
+.set-section { scroll-margin-top: 42px; }
+.set-header {
+  padding: 28px 32px 0;
+  display: flex; align-items: flex-end; gap: 14px;
+}
+.set-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 900; letter-spacing: 3px;
+  padding: 3px 8px; border-radius: 4px;
+  background: var(--ink); color: var(--yellow);
+  margin-bottom: 6px;
+}
+.set-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 36px; font-weight: 900; letter-spacing: 2px;
+  line-height: 1;
+}
+.set-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; color: #777; letter-spacing: 1px;
+  padding: 4px 32px 0;
+}
+.set-body { padding: 16px 32px 32px; }
+
+/* ── TOAST ── */
+.toast-wrap {
+  position: fixed; bottom: 20px; left: 50%;
+  transform: translateX(-50%); z-index: 9999;
+  display: flex; flex-direction: column; gap: 6px; align-items: center;
+  pointer-events: none;
+}
+.toast {
+  font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700;
+  padding: 7px 16px; background: var(--ink); color: var(--yellow);
+  border-radius: 20px; border: 2px solid var(--yellow);
+  white-space: nowrap; animation: tin .15s ease;
+}
+@keyframes tin { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.toast.out { animation: tout .18s ease forwards; }
+@keyframes tout { to { opacity:0; transform:translateY(-6px); } }
+
+/* ── CONTEXT MENU ── */
+.ctx {
+  position: fixed; z-index: 9998; min-width: 170px;
+  background: #1a1a2e; border-radius: 12px;
+  border: 2px solid var(--purple);
+  box-shadow: 0 8px 32px rgba(0,0,0,.4);
+  display: none; overflow: hidden;
+}
+.ctx.open { display: block; }
+.ctx-item {
+  font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+  padding: 9px 16px; color: #eee; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: background .1s;
+}
+.ctx-item:hover { background: rgba(170,127,255,.25); color: var(--purple); }
+.ctx-item.red { color: var(--coral); }
+.ctx-item.red:hover { background: rgba(255,116,151,.15); }
+.ctx-div { height: 1px; background: rgba(255,255,255,.08); margin: 2px 0; }
+.ctx-key { margin-left:auto; font-size: 8px; opacity:.4; }
+
+/* ═══════════════════════════════════════════
+   SHARED TIMELINE PRIMITIVES
+═══════════════════════════════════════════ */
+.tl-shell {
+  border-radius: 16px; overflow: hidden;
+  border: 2px solid rgba(0,0,0,.12);
+}
+
+/* track header column */
+.th-col {
+  flex-shrink: 0;
+  display: flex; flex-direction: column;
+}
+.th-cell {
+  display: flex; align-items: center;
+  padding: 0 10px; gap: 6px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  position: relative; flex-shrink: 0;
+}
+.th-name {
+  font-size: 11px; font-weight: 800; letter-spacing: .5px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.th-sub { font-size: 8px; font-weight: 600; opacity: .5; text-transform: uppercase; }
+.th-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* clip base */
+.clip {
+  position: absolute; border-radius: 10px;
+  cursor: grab; user-select: none;
+  display: flex; align-items: center;
+  font-size: 10px; font-weight: 800;
+  letter-spacing: .4px; text-transform: uppercase;
+  overflow: hidden; transition: filter .12s, transform .08s;
+  border: 2px solid rgba(0,0,0,.18);
+}
+.clip:hover { filter: brightness(1.08); z-index: 20; }
+.clip:active { cursor: grabbing; transform: scale(.99); }
+.clip.selected { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.clip-label { padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; position: relative; z-index: 2; }
+.clip-rh { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize; background: rgba(0,0,0,.1); border-radius: 0 8px 8px 0; }
+.clip-lh { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize; background: rgba(0,0,0,.1); border-radius: 8px 0 0 8px; }
+
+/* keyframe diamond */
+.kf {
+  position: absolute;
+  width: 10px; height: 10px;
+  background: white;
+  border: 2px solid var(--ink);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  cursor: pointer; z-index: 5;
+  transition: transform .1s;
+}
+.kf:hover { transform: rotate(45deg) scale(1.3); background: var(--yellow); }
+
+/* cut seam */
+.seam {
+  position: absolute; z-index: 15;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 800; cursor: pointer;
+  border-radius: 6px; background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(0,0,0,.15);
+  transition: all .1s; white-space: nowrap;
+}
+.seam:hover { background: var(--cyan); color: var(--ink); transform: scale(1.05); }
+
+/* playhead */
+.ph-line {
+  position: absolute; top: 0; bottom: 0; width: 2px;
+  z-index: 30; pointer-events: none;
+}
+.ph-flag {
+  position: absolute; top: -2px; left: -7px;
+  width: 16px; height: 20px;
+  border-radius: 3px 3px 3px 0;
+  cursor: ew-resize; pointer-events: all;
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 3px; font-size: 7px; font-weight: 800;
+  box-shadow: 2px 2px 6px rgba(0,0,0,.2);
+}
+
+/* ruler */
+.ruler {
+  display: flex; align-items: flex-end; flex-shrink: 0;
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
+.ruler-tick {
+  position: absolute; bottom: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px; font-weight: 700;
+  transform: translateX(-50%);
+}
+
+/* transport bar */
+.transport {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; flex-shrink: 0;
+}
+.t-btn {
+  font-size: 11px; font-weight: 800;
+  width: 30px; height: 26px;
+  border-radius: 8px; border: 2px solid;
+  background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .1s;
+}
+.tc-display {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; padding: 4px 10px;
+  border-radius: 8px; margin-left: auto;
+}
+
+/* waveform bars */
+.waveform { display: flex; align-items: center; height: 100%; padding: 0 10px; gap: 1.5px; overflow: hidden; }
+.wbar { width: 2.5px; border-radius: 2px; flex-shrink: 0; opacity: .7; }
+
+/* track area scroll */
+.track-scroll {
+  flex: 1; overflow-x: auto; overflow-y: hidden;
+  position: relative;
+  scrollbar-width: thin;
+}
+.track-inner { position: relative; min-width: 1100px; height: 100%; }
+.track-lane { position: relative; border-bottom: 1px solid rgba(0,0,0,.06); }
+
+
+/* ══════════════════════════════════════════════════
+   SET 1 — VIEWTUBE CANDY LIGHT
+══════════════════════════════════════════════════ */
+.s1 { background: #f9f9fc; box-shadow: 0 6px 32px rgba(0,0,0,.08); }
+.s1 .topbar {
+  background: white; border-bottom: 2px solid #eee;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.s1 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; }
+.s1 .tl-main { display: flex; height: 370px; }
+.s1 .th-col { width: 130px; border-right: 2px solid #eee; background: white; }
+.s1 .th-cell { height: 58px; }
+.s1 .ruler { height: 24px; background: #f3f3f3; }
+.s1 .track-scroll { background: #f9f9fc; }
+.s1 .track-lane { height: 58px; }
+.s1 .transport { background: white; border-top: 2px solid #eee; }
+
+/* ══════════════════════════════════════════════════
+   SET 2 — VT DARK + CANDY
+══════════════════════════════════════════════════ */
+.s2 { background: #12121e; box-shadow: 0 6px 40px rgba(170,127,255,.15); }
+.s2 .topbar {
+  background: #1a1a2e; border-bottom: 2px solid rgba(170,127,255,.3);
+  padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+}
+.s2 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--purple); }
+.s2 .tl-main { display: flex; height: 370px; }
+.s2 .th-col { width: 130px; border-right: 2px solid rgba(255,255,255,.06); background: #1a1a2e; }
+.s2 .th-cell { height: 58px; border-color: rgba(255,255,255,.05); }
+.s2 .th-name { color: #ddd; }
+.s2 .th-sub { color: #666; }
+.s2 .ruler { height: 24px; background: #1a1a2e; border-color: rgba(255,255,255,.06); }
+.s2 .track-scroll { background: #12121e; }
+.s2 .track-lane { height: 58px; border-color: rgba(255,255,255,.04); }
+.s2 .transport { background: #1a1a2e; border-top: 2px solid rgba(170,127,255,.2); }
+
+/* ══════════════════════════════════════════════════
+   SET 3 — GRADIENT PREVIEW / MEDIA ENGINE STYLE
+══════════════════════════════════════════════════ */
+.s3 { background: #e8e8f0; box-shadow: 0 4px 24px rgba(0,0,0,.1); }
+.s3 .topbar {
+  background: var(--purple); border-bottom: 3px solid var(--ink);
+  padding: 9px 16px; display: flex; align-items: center; gap: 10px;
+}
+.s3 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: white; }
+.s3-preview-window {
+  background: white; border-bottom: 3px solid var(--ink);
+  padding: 10px; display: flex; gap: 10px; align-items: flex-start;
+}
+.s3-canvas {
+  flex: 1; min-height: 100px; border-radius: 8px; border: 2px solid var(--ink);
+  background: linear-gradient(135deg, #40C6E9 0%, #5DFF8A 40%, #FFFF61 80%, #FF83EA 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.s3-canvas::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.s3-canvas-play {
+  width: 40px; height: 40px; background: var(--coral); border: 3px solid var(--ink);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer; position: relative; z-index: 2;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.3);
+  transition: transform .1s;
+}
+.s3-canvas-play:hover { transform: scale(1.08); }
+.s3-props { width: 140px; display: flex; flex-direction: column; gap: 6px; }
+.s3-prop {
+  background: #f3f3f6; border-radius: 8px; padding: 6px 10px;
+  border: 1.5px solid #ddd;
+  font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+}
+.s3-prop-val { font-size: 11px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+.s3 .tl-main { display: flex; height: 250px; }
+.s3 .th-col { width: 100px; border-right: 2px solid #ddd; background: white; }
+.s3 .th-cell { height: 50px; }
+.s3 .ruler { height: 22px; background: #f0f0f0; }
+.s3 .track-scroll { background: #fafafa; }
+.s3 .track-lane { height: 50px; }
+.s3 .transport { background: white; border-top: 2px solid #eee; }
+
+/* ══════════════════════════════════════════════════
+   SET 4 — TOOLBOX ROWS (VT Studio Hub style)
+══════════════════════════════════════════════════ */
+.s4 { background: #f0f0f8; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.s4 .topbar {
+  background: var(--ink); padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid var(--cyan);
+}
+.s4 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--cyan); }
+/* s4 uses wide pill-row clips */
+.s4 .tl-main { display: flex; height: 360px; }
+.s4 .th-col { width: 110px; border-right: 2px solid rgba(255,255,255,.08); background: #1a1a2e; }
+.s4 .th-cell { height: 60px; border-color: rgba(255,255,255,.05); }
+.s4 .th-name { color: var(--cyan); }
+.s4 .th-sub { color: #555; }
+.s4 .ruler { height: 22px; background: #1a1a2e; border-color: rgba(255,255,255,.06); }
+.s4 .track-scroll { background: #f0f0f8; }
+.s4 .track-lane { height: 60px; }
+.s4 .transport { background: #1a1a2e; border-top: 2px solid rgba(64,198,233,.2); }
+/* pill clips for s4 */
+.s4 .clip { border-radius: 30px; border-width: 2.5px; }
+.s4 .clip-rh, .s4 .clip-lh { border-radius: 30px; }
+
+/* ══════════════════════════════════════════════════
+   SET 5 — PINK DASHBOARD (VT dashboard card style)
+══════════════════════════════════════════════════ */
+.s5 {
+  background: linear-gradient(135deg, #FF83EA22 0%, #AA7FFF22 100%);
+  box-shadow: 0 4px 20px rgba(255,131,234,.12);
+}
+.s5 .topbar {
+  background: var(--pink); padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.s5 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--ink); }
+.s5 .tl-main { display: flex; height: 340px; }
+.s5 .th-col { width: 120px; border-right: 2px solid rgba(0,0,0,.1); background: rgba(255,131,234,.15); }
+.s5 .th-cell { height: 56px; }
+.s5 .ruler { height: 22px; background: rgba(255,131,234,.1); }
+.s5 .track-scroll { background: rgba(255,131,234,.04); }
+.s5 .track-lane { height: 56px; }
+.s5 .transport { background: rgba(255,131,234,.15); border-top: 2px solid rgba(0,0,0,.08); }
+
+/* ══════════════════════════════════════════════════
+   SET 6 — TOKYO-POP DARK (like the neon ring card)
+══════════════════════════════════════════════════ */
+.s6 { background: #0c0c14; box-shadow: 0 0 40px rgba(0,255,212,.08); }
+.s6 .topbar {
+  background: #0c0c14; padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid rgba(0,255,212,.2);
+}
+.s6 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 2px; color: var(--mint); text-transform: uppercase; }
+.s6 .tl-main { display: flex; height: 360px; }
+.s6 .th-col { width: 110px; border-right: 1px solid rgba(0,255,212,.15); background: #0e0e18; }
+.s6 .th-cell { height: 60px; border-color: rgba(0,255,212,.08); }
+.s6 .th-name { color: var(--mint); text-shadow: 0 0 6px rgba(0,255,212,.4); }
+.s6 .th-sub { color: rgba(0,255,212,.3); }
+.s6 .ruler { height: 22px; background: #0e0e18; border-color: rgba(0,255,212,.1); }
+.s6 .track-scroll { background: #0c0c14; }
+.s6 .track-lane { height: 60px; border-color: rgba(0,255,212,.06); }
+.s6 .transport { background: #0e0e18; border-top: 1px solid rgba(0,255,212,.15); }
+/* glow clips */
+.s6 .clip { border-radius: 8px; border-width: 1.5px; }
+
+/* ══════════════════════════════════════════════════
+   SET 7 — QUICK ACTIONS GREEN (dashboard section)
+══════════════════════════════════════════════════ */
+.s7 { background: #f5fff7; box-shadow: 0 4px 20px rgba(93,255,138,.12); }
+.s7 .topbar {
+  background: var(--green); padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.s7 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--ink); }
+.s7 .tl-main { display: flex; height: 340px; }
+.s7 .th-col { width: 120px; border-right: 2px solid rgba(0,0,0,.1); background: rgba(93,255,138,.15); }
+.s7 .th-cell { height: 56px; }
+.s7 .ruler { height: 22px; background: rgba(93,255,138,.12); }
+.s7 .track-scroll { background: rgba(93,255,138,.04); }
+.s7 .track-lane { height: 56px; }
+.s7 .transport { background: rgba(93,255,138,.12); border-top: 2px solid rgba(0,0,0,.06); }
+
+/* ══════════════════════════════════════════════════
+   SET 8 — MULTI-GRADIENT CLIP STUDIO (spectrum)
+══════════════════════════════════════════════════ */
+.s8 { background: white; box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+.s8 .topbar {
+  background: white; padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.s8 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; }
+.s8 .tl-main { display: flex; height: 380px; }
+.s8 .th-col { width: 120px; border-right: 3px solid var(--ink); background: #f8f8f8; }
+.s8 .th-cell { height: 62px; border-color: rgba(0,0,0,.12); border-width: 2px; }
+.s8 .ruler { height: 26px; background: #f2f2f2; border-bottom: 2px solid var(--ink); }
+.s8 .track-scroll { background: white; }
+.s8 .track-lane { height: 62px; border-color: rgba(0,0,0,.08); }
+.s8 .transport { background: #f8f8f8; border-top: 2px solid var(--ink); }
+/* gradient clips */
+.s8 .clip { border-radius: 12px; border-width: 2px; border-color: var(--ink); }
+
+/* ══════════════════════════════════════════════════
+   SET 9 — YELLOW SCHEDULE CARD
+══════════════════════════════════════════════════ */
+.s9 { background: #fffef0; box-shadow: 0 4px 20px rgba(255,255,97,.2); }
+.s9 .topbar {
+  background: var(--yellow); padding: 9px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 3px solid var(--ink);
+}
+.s9 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: var(--ink); }
+.s9 .tl-main { display: flex; height: 340px; }
+.s9 .th-col { width: 120px; border-right: 2px solid rgba(0,0,0,.12); background: rgba(255,255,97,.2); }
+.s9 .th-cell { height: 56px; }
+.s9 .ruler { height: 22px; background: rgba(255,255,97,.25); }
+.s9 .track-scroll { background: rgba(255,255,97,.06); }
+.s9 .track-lane { height: 56px; }
+.s9 .transport { background: rgba(255,255,97,.2); border-top: 2px solid rgba(0,0,0,.08); }
+
+/* ══════════════════════════════════════════════════
+   SET 10 — CONTENT CALENDAR / DARK RAINBOW
+══════════════════════════════════════════════════ */
+.s10 { background: #111118; box-shadow: 0 0 40px rgba(255,131,234,.08); }
+.s10 .topbar {
+  background: #111118; padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 2px solid rgba(255,255,255,.06);
+}
+.s10 .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: white; }
+.s10 .tl-main { display: flex; height: 370px; }
+.s10 .th-col { width: 120px; border-right: 1px solid rgba(255,255,255,.06); background: #151520; }
+.s10 .th-cell { height: 60px; border-color: rgba(255,255,255,.04); }
+.s10 .th-name { color: #ccc; }
+.s10 .th-sub { color: #555; }
+.s10 .ruler { height: 24px; background: #151520; border-color: rgba(255,255,255,.05); }
+.s10 .track-scroll { background: #111118; }
+.s10 .track-lane { height: 60px; border-color: rgba(255,255,255,.03); }
+.s10 .transport { background: #151520; border-top: 1px solid rgba(255,255,255,.06); }
+
+/* ── TOOLBAR BUTTONS (per-set styling) ── */
+.tool-row { display: flex; gap: 6px; padding: 8px 14px; flex-shrink: 0; align-items: center; flex-wrap: wrap; }
+.tool-chip {
+  font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 800;
+  padding: 4px 10px; border-radius: 20px; border: 2px solid;
+  cursor: pointer; transition: all .12s; letter-spacing: .5px;
+  text-transform: uppercase; background: transparent;
+}
+.tool-chip:hover { opacity: .8; }
+.tool-chip.active-tool { color: white !important; }
+
+/* ── MEDIA BIN ── */
+.media-bin {
+  width: 120px; flex-shrink: 0;
+  border-right: 1px solid rgba(0,0,0,.08);
+  overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-direction: column;
+}
+.media-bin::-webkit-scrollbar { display: none; }
+.bin-header {
+  font-size: 8px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 1px; padding: 6px 10px;
+}
+.bin-item {
+  padding: 8px 10px; cursor: pointer;
+  border-bottom: 1px solid rgba(0,0,0,.05);
+  transition: all .1s;
+}
+.bin-item:hover { opacity: .8; }
+.bin-thumb {
+  border-radius: 6px; width: 100%; height: 36px; margin-bottom: 4px;
+  border: 1.5px solid rgba(0,0,0,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  background: repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.05) 4px, transparent 4px, transparent 10px);
+}
+.bin-name { font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.bin-type { font-size: 7px; opacity: .5; }
+
+/* ── TRANSITION SEAM (DIAGONAL STRIPE STYLE from VT_E1) ── */
+.seam-stripe {
+  position: absolute; z-index: 15; cursor: pointer;
+  border-radius: 6px;
+  background: repeating-linear-gradient(-45deg,
+    rgba(64,198,233,.9) 0, rgba(64,198,233,.9) 5px,
+    rgba(153,235,255,.9) 5px, rgba(153,235,255,.9) 10px);
+  border: 2px solid var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 800; color: var(--ink);
+  white-space: nowrap; transition: all .1s;
+}
+.seam-stripe:hover { filter: brightness(1.1); transform: scale(1.05); }
+
+/* ── MISC UTILITIES ── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.gap-8 { gap: 8px; }
+.ml-auto { margin-left: auto; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="master-nav">
+  <div class="nav-logo">VIEW<span>TUBE</span> TIMELINES</div>
+  <button class="nav-btn active" onclick="nav(1,this)">01 CANDY LIGHT</button>
+  <button class="nav-btn" onclick="nav(2,this)">02 VT DARK</button>
+  <button class="nav-btn" onclick="nav(3,this)">03 GRADIENT PREVIEW</button>
+  <button class="nav-btn" onclick="nav(4,this)">04 PILL TOOLBOX</button>
+  <button class="nav-btn" onclick="nav(5,this)">05 PINK DASH</button>
+  <button class="nav-btn" onclick="nav(6,this)">06 TOKYO-POP</button>
+  <button class="nav-btn" onclick="nav(7,this)">07 GREEN ACTIONS</button>
+  <button class="nav-btn" onclick="nav(8,this)">08 SPECTRUM CLIPS</button>
+  <button class="nav-btn" onclick="nav(9,this)">09 YELLOW SCHED</button>
+  <button class="nav-btn" onclick="nav(10,this)">10 DARK RAINBOW</button>
+</nav>
+
+<div class="toast-wrap" id="toasts"></div>
+<div class="ctx" id="ctxMenu">
+  <div class="ctx-item" onclick="ctx('cut')">✂ Cut <span class="ctx-key">⌘X</span></div>
+  <div class="ctx-item" onclick="ctx('copy')">⧉ Copy <span class="ctx-key">⌘C</span></div>
+  <div class="ctx-item" onclick="ctx('paste')">⌗ Paste <span class="ctx-key">⌘V</span></div>
+  <div class="ctx-item" onclick="ctx('split')">⊣ Split at Playhead</div>
+  <div class="ctx-div"></div>
+  <div class="ctx-item" onclick="ctx('speed')">⏩ Speed / Duration</div>
+  <div class="ctx-item" onclick="ctx('rename')">✏ Rename</div>
+  <div class="ctx-item" onclick="ctx('dupe')">⿻ Duplicate</div>
+  <div class="ctx-div"></div>
+  <div class="ctx-item red" onclick="ctx('del')">✕ Delete</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SET 1 — VIEWTUBE CANDY LIGHT
+═══════════════════════════════════════════════════════ -->
+<div class="set-section" id="set1">
+  <div class="set-header">
+    <div>
+      <div class="set-num">SYSTEM 01</div>
+      <div class="set-title">CANDY LIGHT</div>
+    </div>
+  </div>
+  <div class="set-desc">VIEWTUBE STUDIO LIGHT — ROUNDED CLIPS, SOFT SHADOWS, CANDY PALETTE, KEYFRAME DIAMONDS</div>
+  <div class="set-body">
+    <div class="tl-shell s1">
+      <!-- topbar -->
+      <div class="topbar" style="border-bottom:2px solid #eee;background:white;padding:8px 14px;display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;background:var(--cyan);border-radius:8px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;">▶</div>
+        <span class="topbar-title">STUDIO TIMELINE</span>
+        <div class="tool-row" style="padding:0;margin-left:12px;">
+          <button class="tool-chip active-tool" style="border-color:var(--cyan);background:var(--cyan);color:var(--ink)" onclick="setTool(this,'SELECT')">SELECT</button>
+          <button class="tool-chip" style="border-color:var(--coral);color:var(--coral)" onclick="setTool(this,'RAZOR')">RAZOR</button>
+          <button class="tool-chip" style="border-color:var(--purple);color:var(--purple)" onclick="setTool(this,'SLIP')">SLIP</button>
+          <button class="tool-chip" style="border-color:var(--green);color:var(--green)" onclick="setTool(this,'RIPPLE')">RIPPLE</button>
+        </div>
+        <div class="tc-display ml-auto" style="background:#f3f3f3;color:var(--ink);font-size:11px;font-family:'Space Mono',monospace;letter-spacing:2px;" id="s1-tc">00:00:00:00</div>
+      </div>
+      <!-- main -->
+      <div class="tl-main s1">
+        <!-- headers -->
+        <div class="th-col s1" style="width:130px;border-right:2px solid #eee;background:white;z-index:5;">
+          <!-- spacer for ruler -->
+          <div style="height:24px;border-bottom:1px solid #eee;background:#f8f8f8;display:flex;align-items:center;padding:0 10px;">
+            <span style="font-size:7px;font-weight:800;color:#bbb;text-transform:uppercase;letter-spacing:1px;">TRACKS</span>
+          </div>
+          <div class="th-cell" style="height:58px;background:white;">
+            <div class="th-dot" style="background:var(--pink);"></div>
+            <div><div class="th-name">V2</div><div class="th-sub">GRAPHIC</div></div>
+            <div style="margin-left:auto;display:flex;gap:3px;">
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;" title="Mute">M</button>
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;" title="Solo">S</button>
+            </div>
+          </div>
+          <div class="th-cell" style="height:58px;background:#fafafa;">
+            <div class="th-dot" style="background:var(--cyan);"></div>
+            <div><div class="th-name">V1</div><div class="th-sub">VIDEO</div></div>
+            <div style="margin-left:auto;display:flex;gap:3px;">
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">M</button>
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">S</button>
+            </div>
+          </div>
+          <div class="th-cell" style="height:58px;background:white;">
+            <div class="th-dot" style="background:var(--blue);"></div>
+            <div><div class="th-name">A1</div><div class="th-sub">AUDIO</div></div>
+            <div style="margin-left:auto;display:flex;gap:3px;">
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">M</button>
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">S</button>
+            </div>
+          </div>
+          <div class="th-cell" style="height:58px;background:#fafafa;">
+            <div class="th-dot" style="background:var(--yellow);"></div>
+            <div><div class="th-name">A2</div><div class="th-sub">MUSIC</div></div>
+            <div style="margin-left:auto;display:flex;gap:3px;">
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">M</button>
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">S</button>
+            </div>
+          </div>
+          <div class="th-cell" style="height:58px;background:white;">
+            <div class="th-dot" style="background:var(--orange);"></div>
+            <div><div class="th-name">FX</div><div class="th-sub">EFFECTS</div></div>
+            <div style="margin-left:auto;display:flex;gap:3px;">
+              <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid #ddd;background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#aaa;transition:all .1s;">M</button>
+            </div>
+          </div>
+        </div>
+        <!-- timeline -->
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <!-- ruler -->
+          <div class="ruler s1" style="height:24px;background:#f8f8f8;border-bottom:1px solid #eee;flex-shrink:0;" id="s1-ruler"></div>
+          <!-- tracks -->
+          <div class="track-scroll" id="s1-tl" style="background:#f9f9fc;">
+            <div class="track-inner" style="min-width:1100px;" id="s1-inner">
+              <!-- playhead -->
+              <div class="ph-line" id="s1-ph" style="left:200px;background:var(--coral);">
+                <div class="ph-flag" style="background:var(--coral);color:white;" id="s1-ph-flag">▼</div>
+              </div>
+              <!-- V2 lane -->
+              <div class="track-lane" style="height:58px;background:white;">
+                <div class="clip" style="left:50px;width:160px;height:40px;top:9px;background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 rgba(255,131,234,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">TITLE_OVERLAY</span>
+                  <div class="kf" style="top:13px;left:30px;"></div>
+                  <div class="kf" style="top:13px;left:80px;"></div>
+                  <div class="clip-rh"></div>
+                </div>
+                <div class="clip" style="left:270px;width:130px;height:40px;top:9px;background:var(--purple);color:white;box-shadow:3px 3px 0 rgba(170,127,255,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">END_CARD</span>
+                  <div class="clip-rh"></div>
+                </div>
+              </div>
+              <!-- V1 lane -->
+              <div class="track-lane" style="height:58px;background:#fafafa;">
+                <div class="clip" style="left:10px;width:200px;height:40px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">SCENE_01</span>
+                  <div class="kf" style="top:13px;left:60px;"></div>
+                  <div class="clip-rh"></div>
+                </div>
+                <!-- seam -->
+                <div class="seam-stripe" style="left:196px;width:36px;height:24px;top:17px;" onclick="toast('✂ TRANSITION: DISSOLVE')">DISS</div>
+                <div class="clip" style="left:218px;width:175px;height:40px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">SCENE_02</span>
+                  <div class="clip-rh"></div>
+                </div>
+                <div class="seam-stripe" style="left:378px;width:36px;height:24px;top:17px;" onclick="toast('✂ TRANSITION: CUT')">CUT</div>
+                <div class="clip" style="left:400px;width:160px;height:40px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">SCENE_03</span>
+                  <div class="clip-rh"></div>
+                </div>
+              </div>
+              <!-- A1 lane -->
+              <div class="track-lane" style="height:58px;background:white;">
+                <div class="clip" style="left:10px;width:555px;height:40px;top:9px;background:var(--blue);color:white;box-shadow:3px 3px 0 rgba(87,154,255,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">DIALOGUE_MIX.WAV</span>
+                  <div class="waveform" id="s1-wave1" style="position:absolute;right:0;left:120px;top:0;bottom:0;overflow:hidden;"></div>
+                  <div class="clip-rh"></div>
+                </div>
+              </div>
+              <!-- A2 lane -->
+              <div class="track-lane" style="height:58px;background:#fafafa;">
+                <div class="clip" style="left:10px;width:260px;height:40px;top:9px;background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 rgba(255,255,97,.5);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh"></div>
+                  <span class="clip-label">MUSIC_BED.MP3</span>
+                  <div class="waveform" id="s1-wave2" style="position:absolute;right:0;left:90px;top:0;bottom:0;overflow:hidden;"></div>
+                  <div class="clip-rh"></div>
+                </div>
+              </div>
+              <!-- FX lane -->
+              <div class="track-lane" style="height:58px;background:white;">
+                <div class="clip" style="left:10px;width:560px;height:40px;top:9px;background:rgba(255,179,71,.25);color:var(--ink);border:2px dashed var(--orange);box-shadow:none;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <span class="clip-label" style="color:var(--orange);">✦ LUMETRI COLOR — CANDY LUT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- transport -->
+          <div class="transport s1" style="background:white;border-top:2px solid #eee;height:44px;">
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('prev',1)">⏮</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('rew',1)">⏪</button>
+            <button class="t-btn" id="s1-play" style="border-color:var(--coral);background:var(--coral);color:white;" onclick="play(1)">▶</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('ff',1)">⏩</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('end',1)">⏭</button>
+            <div class="tc-display ml-auto" style="background:#f3f3f3;color:var(--ink);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;" id="s1-tc2">00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SET 2 — VT DARK ══ -->
+<div class="set-section" id="set2">
+  <div class="set-header">
+    <div><div class="set-num">SYSTEM 02</div><div class="set-title" style="color:#AA7FFF;">VT DARK</div></div>
+  </div>
+  <div class="set-desc">DARK FIELD — PURPLE ACCENT, GLOWING CLIP BORDERS, TRANSLUCENT FX TRACK</div>
+  <div class="set-body">
+    <div class="tl-shell s2" style="background:#12121e;border-color:rgba(170,127,255,.3);">
+      <div class="topbar" style="background:#1a1a2e;border-bottom:2px solid rgba(170,127,255,.3);padding:8px 14px;display:flex;align-items:center;gap:8px;">
+        <div style="width:28px;height:28px;background:var(--purple);border-radius:8px;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;">▶</div>
+        <span style="font-size:14px;font-weight:800;letter-spacing:1px;color:var(--purple);">DARK TIMELINE</span>
+        <div style="display:flex;gap:6px;margin-left:12px;">
+          <button class="tool-chip active-tool" style="border-color:var(--purple);background:var(--purple);color:white;font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+          <button class="tool-chip" style="border-color:var(--pink);color:var(--pink);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+          <button class="tool-chip" style="border-color:var(--mint);color:var(--mint);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'SLIP')">SLIP</button>
+        </div>
+        <div class="ml-auto" style="font-family:'Space Mono',monospace;font-size:11px;color:var(--purple);letter-spacing:2px;padding:4px 10px;background:rgba(170,127,255,.1);border-radius:8px;" id="s2-tc">00:00:00:00</div>
+      </div>
+      <div style="display:flex;height:370px;">
+        <!-- headers -->
+        <div style="width:130px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);background:#1a1a2e;z-index:5;display:flex;flex-direction:column;">
+          <div style="height:24px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(170,127,255,.4);text-transform:uppercase;letter-spacing:1px;">LAYERS</span></div>
+          <div id="s2-headers" style="display:flex;flex-direction:column;">
+            <div style="height:58px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid rgba(255,255,255,.04);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--pink);flex-shrink:0;box-shadow:0 0 6px var(--pink);"></div>
+              <div><div style="font-size:11px;font-weight:800;color:#ddd;text-transform:uppercase;">V2</div><div style="font-size:8px;color:#444;text-transform:uppercase;">GRAPHIC</div></div>
+              <div style="margin-left:auto;display:flex;gap:3px;">
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">M</button>
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">S</button>
+              </div>
+            </div>
+            <div style="height:58px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid rgba(255,255,255,.04);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--purple);flex-shrink:0;box-shadow:0 0 6px var(--purple);"></div>
+              <div><div style="font-size:11px;font-weight:800;color:#ddd;text-transform:uppercase;">V1</div><div style="font-size:8px;color:#444;text-transform:uppercase;">VIDEO</div></div>
+              <div style="margin-left:auto;display:flex;gap:3px;">
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">M</button>
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">S</button>
+              </div>
+            </div>
+            <div style="height:58px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid rgba(255,255,255,.04);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--cyan);flex-shrink:0;box-shadow:0 0 6px var(--cyan);"></div>
+              <div><div style="font-size:11px;font-weight:800;color:#ddd;text-transform:uppercase;">A1</div><div style="font-size:8px;color:#444;text-transform:uppercase;">AUDIO</div></div>
+              <div style="margin-left:auto;display:flex;gap:3px;">
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">M</button>
+              </div>
+            </div>
+            <div style="height:58px;display:flex;align-items:center;padding:0 10px;gap:6px;border-bottom:1px solid rgba(255,255,255,.04);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0;box-shadow:0 0 6px rgba(255,255,97,.5);"></div>
+              <div><div style="font-size:11px;font-weight:800;color:#ddd;text-transform:uppercase;">A2</div><div style="font-size:8px;color:#444;text-transform:uppercase;">MUSIC</div></div>
+              <div style="margin-left:auto;display:flex;gap:3px;">
+                <button onclick="toggleMute(this)" style="width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(170,127,255,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;transition:all .1s;">M</button>
+              </div>
+            </div>
+            <div style="height:58px;display:flex;align-items:center;padding:0 10px;gap:6px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;box-shadow:0 0 6px rgba(255,179,71,.5);"></div>
+              <div><div style="font-size:11px;font-weight:800;color:#ddd;text-transform:uppercase;">FX</div><div style="font-size:8px;color:#444;text-transform:uppercase;">COLOR</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- tl -->
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="height:24px;flex-shrink:0;background:#1a1a2e;border-bottom:1px solid rgba(255,255,255,.05);position:relative;" id="s2-ruler"></div>
+          <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--purple) #12121e;" id="s2-tl">
+            <div style="min-width:1100px;height:100%;position:relative;background:repeating-linear-gradient(90deg,rgba(170,127,255,.04) 0,rgba(170,127,255,.04) 1px,transparent 1px,transparent 100px);" id="s2-inner">
+              <div class="ph-line" id="s2-ph" style="left:210px;background:var(--coral);box-shadow:0 0 8px var(--coral);">
+                <div class="ph-flag" style="background:var(--coral);color:white;" id="s2-ph-flag">▼</div>
+              </div>
+              <!-- V2 -->
+              <div style="height:58px;position:relative;border-bottom:1px solid rgba(255,255,255,.03);">
+                <div class="clip" style="left:60px;width:160px;height:40px;top:9px;background:rgba(255,131,234,.15);color:var(--pink);border:1.5px solid var(--pink);box-shadow:0 0 10px rgba(255,131,234,.2),2px 2px 0 rgba(255,131,234,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(255,131,234,.2);"></div>
+                  <span class="clip-label">TITLE_GFX</span>
+                  <div class="kf" style="top:13px;left:50px;background:#1a1a2e;border-color:var(--pink);box-shadow:0 0 4px var(--pink);"></div>
+                  <div class="clip-rh" style="background:rgba(255,131,234,.2);"></div>
+                </div>
+              </div>
+              <!-- V1 -->
+              <div style="height:58px;position:relative;border-bottom:1px solid rgba(255,255,255,.03);">
+                <div class="clip" style="left:10px;width:210px;height:40px;top:9px;background:rgba(170,127,255,.2);color:var(--purple);border:1.5px solid var(--purple);box-shadow:0 0 10px rgba(170,127,255,.2),2px 2px 0 rgba(170,127,255,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(170,127,255,.2);"></div>
+                  <span class="clip-label">MAIN_SCENE</span>
+                  <div class="clip-rh" style="background:rgba(170,127,255,.2);"></div>
+                </div>
+                <div class="seam-stripe" style="left:206px;width:36px;height:24px;top:17px;background:repeating-linear-gradient(-45deg,rgba(170,127,255,.8) 0,rgba(170,127,255,.8) 5px,rgba(200,170,255,.6) 5px,rgba(200,170,255,.6) 10px);border-color:rgba(170,127,255,.5);color:var(--purple);" onclick="toast('✂ GLITCH TRANSITION')">GLT</div>
+                <div class="clip" style="left:228px;width:190px;height:40px;top:9px;background:rgba(170,127,255,.2);color:var(--purple);border:1.5px solid var(--purple);box-shadow:0 0 10px rgba(170,127,255,.2);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(170,127,255,.2);"></div>
+                  <span class="clip-label">BROLL_DARK</span>
+                  <div class="clip-rh" style="background:rgba(170,127,255,.2);"></div>
+                </div>
+                <div class="clip" style="left:435px;width:150px;height:40px;top:9px;background:rgba(170,127,255,.2);color:var(--purple);border:1.5px solid var(--purple);box-shadow:0 0 10px rgba(170,127,255,.2);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(170,127,255,.2);"></div>
+                  <span class="clip-label">OUTRO</span>
+                  <div class="clip-rh" style="background:rgba(170,127,255,.2);"></div>
+                </div>
+              </div>
+              <!-- A1 -->
+              <div style="height:58px;position:relative;border-bottom:1px solid rgba(255,255,255,.03);">
+                <div class="clip" style="left:10px;width:560px;height:40px;top:9px;background:rgba(64,198,233,.12);color:var(--cyan);border:1.5px solid var(--cyan);box-shadow:0 0 10px rgba(64,198,233,.15);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(64,198,233,.2);"></div>
+                  <span class="clip-label">AUDIO_MAIN</span>
+                  <div class="waveform" id="s2-wave1" style="position:absolute;right:0;left:90px;top:0;bottom:0;overflow:hidden;"></div>
+                  <div class="clip-rh" style="background:rgba(64,198,233,.2);"></div>
+                </div>
+              </div>
+              <!-- A2 -->
+              <div style="height:58px;position:relative;border-bottom:1px solid rgba(255,255,255,.03);">
+                <div class="clip" style="left:10px;width:280px;height:40px;top:9px;background:rgba(255,255,97,.1);color:var(--yellow);border:1.5px solid rgba(255,255,97,.5);box-shadow:0 0 8px rgba(255,255,97,.1);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div class="clip-lh" style="background:rgba(255,255,97,.15);"></div>
+                  <span class="clip-label">SCORE.WAV</span>
+                  <div class="clip-rh" style="background:rgba(255,255,97,.15);"></div>
+                </div>
+              </div>
+              <!-- FX -->
+              <div style="height:58px;position:relative;">
+                <div class="clip" style="left:10px;width:560px;height:40px;top:9px;background:rgba(255,179,71,.08);color:var(--orange);border:2px dashed rgba(255,179,71,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <span class="clip-label">✦ TOKYO-POP GRADE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- transport -->
+          <div style="height:44px;background:#1a1a2e;border-top:1px solid rgba(170,127,255,.2);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+            <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('prev',2)">⏮</button>
+            <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('rew',2)">⏪</button>
+            <button class="t-btn" id="s2-play" style="border-color:var(--coral);background:var(--coral);color:white;" onclick="play(2)">▶</button>
+            <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('ff',2)">⏩</button>
+            <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('end',2)">⏭</button>
+            <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--purple);letter-spacing:2px;padding:4px 10px;background:rgba(170,127,255,.1);border-radius:8px;" id="s2-tc2">00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SET 3 — GRADIENT PREVIEW / MEDIA ENGINE ══ -->
+<div class="set-section" id="set3">
+  <div class="set-header"><div><div class="set-num">SYSTEM 03</div><div class="set-title" style="color:var(--purple);">GRADIENT PREVIEW</div></div></div>
+  <div class="set-desc">MEDIA ENGINE STYLE — GRADIENT CANVAS WINDOW, GRID OVERLAY, TRIM CONTROLS, CLIP STRIPS BELOW</div>
+  <div class="set-body">
+    <div class="tl-shell s3" style="background:#f4f4f8;border-color:#ddd;">
+      <!-- header bar like PREVIEW_RENDERER.EXE -->
+      <div style="background:var(--purple);padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);">
+        <div style="width:22px;height:22px;background:rgba(255,255,255,.2);border-radius:4px;border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:9px;color:white;">▶</div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:1px;color:white;font-family:'Space Mono',monospace;">PREVIEW_RENDERER.EXE</span>
+        <div style="margin-left:auto;display:flex;gap:4px;">
+          <div style="width:18px;height:18px;background:var(--yellow);border:1.5px solid var(--ink);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;cursor:pointer;">⚙</div>
+          <div style="width:18px;height:18px;background:var(--coral);border:1.5px solid var(--ink);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;cursor:pointer;color:white;">✕</div>
+        </div>
+      </div>
+      <!-- preview canvas -->
+      <div style="padding:12px;background:#e8e8f0;display:flex;gap:12px;border-bottom:2px solid #ddd;">
+        <!-- canvas -->
+        <div style="flex:1;border-radius:10px;border:2px solid var(--ink);overflow:hidden;position:relative;min-height:120px;background:linear-gradient(135deg,#40C6E9 0%,#5DFF8A 40%,#FFFF61 80%,#FF83EA 100%);">
+          <!-- grid overlay -->
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.1) 1px,transparent 1px);background-size:20px 20px;"></div>
+          <!-- play button -->
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:48px;height:48px;background:var(--coral);border:3px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.3);position:relative;z-index:2;transition:transform .1s;" onclick="toast('▶ PREVIEW PLAYING')" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">▶</div>
+          </div>
+          <!-- timecode overlay -->
+          <div style="position:absolute;bottom:8px;left:8px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:white;background:rgba(0,0,0,.4);padding:2px 6px;border-radius:4px;z-index:2;">01:24</div>
+          <div style="position:absolute;bottom:8px;right:8px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:white;background:rgba(0,0,0,.4);padding:2px 6px;border-radius:4px;z-index:2;">05:00</div>
+        </div>
+        <!-- controls -->
+        <div style="width:150px;display:flex;flex-direction:column;gap:6px;">
+          <!-- progress bar -->
+          <div style="background:white;border-radius:8px;padding:8px 10px;border:1.5px solid #ddd;">
+            <div style="font-size:8px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">POSITION</div>
+            <div style="height:6px;background:#eee;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:28%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:3px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button style="flex:1;padding:6px;border-radius:8px;border:2px solid var(--cyan);background:var(--cyan);color:var(--ink);font-size:8px;font-weight:800;cursor:pointer;" onclick="toast('✛ MARKER ADDED')">+ MARK</button>
+            <button style="flex:1;padding:6px;border-radius:8px;border:2px solid var(--ink);background:white;color:var(--ink);font-size:8px;font-weight:800;cursor:pointer;" onclick="toast('✂ TRIM MODE')">TRIM</button>
+          </div>
+          <button style="padding:6px;border-radius:8px;border:2px solid var(--ink);background:var(--green);color:var(--ink);font-size:9px;font-weight:800;cursor:pointer;letter-spacing:.5px;" onclick="toast('⚡ HQ RENDER ON')">HQ ON</button>
+          <div style="background:white;border-radius:8px;padding:6px 10px;border:1.5px solid #ddd;">
+            <div style="font-size:8px;font-weight:800;color:#999;text-transform:uppercase;margin-bottom:2px;">RESOLUTION</div>
+            <div style="font-size:11px;font-weight:800;color:var(--ink);">1920×1080</div>
+          </div>
+        </div>
+      </div>
+      <!-- timeline strip below -->
+      <div style="display:flex;height:200px;">
+        <div style="width:100px;flex-shrink:0;border-right:2px solid #ddd;background:white;z-index:5;display:flex;flex-direction:column;">
+          <div style="height:22px;border-bottom:1px solid #eee;display:flex;align-items:center;padding:0 8px;"><span style="font-size:7px;font-weight:800;color:#bbb;text-transform:uppercase;letter-spacing:1px;">TRACKS</span></div>
+          <div style="height:50px;display:flex;align-items:center;padding:0 8px;gap:5px;border-bottom:1px solid #eee;"><div style="width:7px;height:7px;border-radius:50%;background:var(--coral);"></div><div style="font-size:10px;font-weight:800;">V1</div></div>
+          <div style="height:50px;display:flex;align-items:center;padding:0 8px;gap:5px;border-bottom:1px solid #eee;"><div style="width:7px;height:7px;border-radius:50%;background:var(--blue);"></div><div style="font-size:10px;font-weight:800;">V2</div></div>
+          <div style="height:50px;display:flex;align-items:center;padding:0 8px;gap:5px;"><div style="width:7px;height:7px;border-radius:50%;background:var(--green);"></div><div style="font-size:10px;font-weight:800;">A1</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="height:22px;flex-shrink:0;background:#f0f0f0;border-bottom:1px solid #ddd;position:relative;" id="s3-ruler"></div>
+          <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--purple) #f4f4f8;" id="s3-tl">
+            <div style="min-width:900px;height:100%;position:relative;" id="s3-inner">
+              <div class="ph-line" id="s3-ph" style="left:180px;background:var(--coral);">
+                <div class="ph-flag" style="background:var(--coral);color:white;" id="s3-ph-flag">▼</div>
+              </div>
+              <div style="height:50px;position:relative;border-bottom:1px solid #eee;">
+                <div class="clip" style="left:10px;width:190px;height:36px;top:7px;background:var(--coral);color:white;box-shadow:3px 3px 0 rgba(255,116,151,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SCENE_A</span><div class="clip-rh"></div></div>
+                <div class="seam-stripe" style="left:186px;width:34px;height:22px;top:14px;" onclick="toast('✂ CUT')">cut</div>
+                <div class="clip" style="left:206px;width:180px;height:36px;top:7px;background:var(--coral);color:white;box-shadow:3px 3px 0 rgba(255,116,151,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SCENE_B</span><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:50px;position:relative;border-bottom:1px solid #eee;">
+                <div class="clip" style="left:60px;width:150px;height:36px;top:7px;background:var(--blue);color:white;box-shadow:3px 3px 0 rgba(87,154,255,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">IMAGE_1</span><div class="kf" style="top:13px;left:50px;"></div><div class="clip-rh"></div></div>
+                <div class="seam-stripe" style="left:196px;width:34px;height:22px;top:14px;" onclick="toast('✂ CUT')">cut</div>
+                <div class="clip" style="left:216px;width:150px;height:36px;top:7px;background:var(--blue);color:white;box-shadow:3px 3px 0 rgba(87,154,255,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">IMAGE_1</span><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:50px;position:relative;">
+                <div class="clip" style="left:10px;width:400px;height:36px;top:7px;background:var(--green);color:var(--ink);box-shadow:3px 3px 0 rgba(93,255,138,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">MAIN_AUDIO.WAV</span><div class="clip-rh"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- transport -->
+      <div style="height:42px;background:white;border-top:2px solid #ddd;display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+        <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('prev',3)">⏮</button>
+        <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('rew',3)">⏪</button>
+        <button class="t-btn" id="s3-play" style="border-color:var(--coral);background:var(--coral);color:white;" onclick="play(3)">▶</button>
+        <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('ff',3)">⏩</button>
+        <button class="t-btn" style="border-color:var(--purple);color:var(--purple);" onclick="go('end',3)">⏭</button>
+        <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:#f3f3f3;border-radius:8px;" id="s3-tc">00:00:00:00</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SET 4 — PILL TOOLBOX (VT Studio Hub pill rows) ══ -->
+<div class="set-section" id="set4">
+  <div class="set-header"><div><div class="set-num">SYSTEM 04</div><div class="set-title" style="color:var(--cyan);">PILL TOOLBOX</div></div></div>
+  <div class="set-desc">VT STUDIO HUB STYLE — PILL-SHAPED CLIPS, ICON BADGES, DARK HEADER, CYAN ACCENTS</div>
+  <div class="set-body">
+    <div class="tl-shell s4" style="background:#f0f0f8;border-color:rgba(0,0,0,.1);">
+      <div style="background:var(--ink);padding:8px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--cyan);">
+        <div style="width:30px;height:30px;background:var(--cyan);border-radius:10px;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px;">▶</div>
+        <span style="font-size:14px;font-weight:800;letter-spacing:2px;color:var(--cyan);font-family:'Barlow Condensed',sans-serif;">PILL TIMELINE</span>
+        <div style="display:flex;gap:6px;margin-left:12px;">
+          <button class="tool-chip active-tool" style="border-color:var(--cyan);background:var(--cyan);color:var(--ink);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 12px;border-radius:20px;border:2px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+          <button class="tool-chip" style="border-color:var(--pink);color:var(--pink);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 12px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+          <button class="tool-chip" style="border-color:var(--yellow);color:var(--yellow);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 12px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RIPPLE')">RIPPLE</button>
+        </div>
+        <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:2px;padding:4px 10px;background:rgba(64,198,233,.1);border-radius:8px;" id="s4-tc">00:00:00:00</div>
+      </div>
+      <div style="display:flex;height:360px;">
+        <!-- headers dark -->
+        <div style="width:110px;flex-shrink:0;border-right:2px solid rgba(255,255,255,.06);background:#1a1a2e;z-index:5;display:flex;flex-direction:column;">
+          <div style="height:22px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(64,198,233,.4);text-transform:uppercase;letter-spacing:1px;">LAYERS</span></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.04);"><div style="width:22px;height:22px;background:var(--pink);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🎬</div><div style="font-size:10px;font-weight:800;color:var(--cyan);">VIDEO</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(64,198,233,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.04);"><div style="width:22px;height:22px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🎵</div><div style="font-size:10px;font-weight:800;color:var(--cyan);">AUDIO</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(64,198,233,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.04);"><div style="width:22px;height:22px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🖼</div><div style="font-size:10px;font-weight:800;color:var(--cyan);">GFX</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(64,198,233,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.04);"><div style="width:22px;height:22px;background:var(--yellow);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">🎨</div><div style="font-size:10px;font-weight:800;color:var(--cyan);">GRADE</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(64,198,233,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#555;">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="width:22px;height:22px;background:var(--purple);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">⚡</div><div style="font-size:10px;font-weight:800;color:var(--cyan);">FX</div></div>
+        </div>
+        <!-- timeline -->
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="height:22px;flex-shrink:0;background:#1a1a2e;border-bottom:1px solid rgba(255,255,255,.05);position:relative;" id="s4-ruler"></div>
+          <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--cyan) #f0f0f8;" id="s4-tl">
+            <div style="min-width:1100px;height:100%;position:relative;background:repeating-linear-gradient(90deg,rgba(64,198,233,.03) 0,rgba(64,198,233,.03) 1px,transparent 1px,transparent 100px);" id="s4-inner">
+              <div class="ph-line" id="s4-ph" style="left:200px;background:var(--coral);">
+                <div class="ph-flag" style="background:var(--coral);color:white;" id="s4-ph-flag">▼</div>
+              </div>
+              <!-- each lane — pill style clips -->
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,0,0,.05);">
+                <div class="clip" style="left:10px;width:220px;height:42px;top:9px;background:var(--pink);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(255,131,234,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🎬</div>
+                  <span class="clip-label" style="font-size:10px;">YO WHAT UP!!!</span>
+                </div>
+                <div class="clip" style="left:250px;width:180px;height:42px;top:9px;background:var(--coral);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(255,116,151,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🎬</div>
+                  <span class="clip-label" style="font-size:10px;">HOOK_SCENE</span>
+                </div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,0,0,.05);">
+                <div class="clip" style="left:80px;width:320px;height:42px;top:9px;background:var(--cyan);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🎵</div>
+                  <span class="clip-label" style="font-size:10px;">LIKE BUTTON ANIM</span>
+                  <div class="kf" style="top:14px;left:80px;background:white;"></div>
+                  <div class="kf" style="top:14px;left:150px;background:white;"></div>
+                </div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,0,0,.05);">
+                <div class="clip" style="left:10px;width:150px;height:42px;top:9px;background:var(--orange);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(255,179,71,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🖼</div>
+                  <span class="clip-label" style="font-size:10px;">LOWER_3RD</span>
+                </div>
+                <div class="clip" style="left:200px;width:180px;height:42px;top:9px;background:var(--lime);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(204,255,0,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🖼</div>
+                  <span class="clip-label" style="font-size:10px;">END_CARD_GFX</span>
+                </div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,0,0,.05);">
+                <div class="clip" style="left:10px;width:570px;height:42px;top:9px;background:var(--yellow);color:var(--ink);border-radius:30px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(255,255,97,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <div style="width:30px;height:30px;background:rgba(255,255,255,.4);border-radius:50%;margin-left:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">🎨</div>
+                  <span class="clip-label" style="font-size:10px;">MAIN COMP / BASE LAYER</span>
+                </div>
+              </div>
+              <div style="height:60px;position:relative;">
+                <div class="clip" style="left:10px;width:570px;height:42px;top:9px;background:rgba(170,127,255,.15);color:var(--purple);border-radius:30px;border:2px dashed var(--purple);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)">
+                  <span class="clip-label" style="font-size:10px;">✦ COLOR GRADE PASS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="height:44px;background:#1a1a2e;border-top:2px solid rgba(64,198,233,.2);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('prev',4)">⏮</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('rew',4)">⏪</button>
+            <button class="t-btn" id="s4-play" style="border-color:var(--coral);background:var(--coral);color:white;" onclick="play(4)">▶</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('ff',4)">⏩</button>
+            <button class="t-btn" style="border-color:var(--cyan);color:var(--cyan);" onclick="go('end',4)">⏭</button>
+            <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:2px;padding:4px 10px;background:rgba(64,198,233,.1);border-radius:8px;" id="s4-tc2">00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SET 5 — PINK DASH ══ -->
+<div class="set-section" id="set5">
+  <div class="set-header"><div><div class="set-num">SYSTEM 05</div><div class="set-title" style="color:var(--pink);">PINK DASH</div></div></div>
+  <div class="set-desc">DASHBOARD CARD AESTHETIC — PINK HEADER, PASTEL CLIPS, SOFT GLOW, CLIP BADGES</div>
+  <div class="set-body">
+    <div class="tl-shell s5" style="background:white;border:2px solid rgba(255,131,234,.3);box-shadow:0 6px 32px rgba(255,131,234,.15);">
+      <div style="background:var(--pink);padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--ink);">
+        <span style="font-size:14px;font-weight:800;letter-spacing:1px;color:var(--ink);">STUDIO TIMELINE</span>
+        <span style="font-size:9px;font-weight:700;color:rgba(0,0,0,.5);margin-left:4px;text-transform:uppercase;letter-spacing:1px;">4-WEEK PULSE</span>
+        <div style="display:flex;gap:6px;margin-left:12px;">
+          <button class="tool-chip active-tool" style="border-color:var(--ink);background:var(--ink);color:var(--pink);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+          <button class="tool-chip" style="border-color:rgba(0,0,0,.3);color:rgba(0,0,0,.6);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+        </div>
+        <button style="margin-left:auto;width:24px;height:24px;border-radius:6px;border:2px solid rgba(0,0,0,.2);background:rgba(255,255,255,.4);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;" onclick="toast('− MINIMIZED')">−</button>
+      </div>
+      <div style="display:flex;height:340px;">
+        <div style="width:120px;flex-shrink:0;border-right:2px solid rgba(255,131,234,.2);background:rgba(255,131,234,.08);z-index:5;display:flex;flex-direction:column;">
+          <div style="height:22px;border-bottom:1px solid rgba(255,131,234,.15);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(255,131,234,.6);text-transform:uppercase;letter-spacing:1px;">TRACKS</span></div>
+          <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,131,234,.1);"><div style="font-size:10px;font-weight:800;color:var(--ink);">V2</div><div style="font-size:8px;color:#999;margin-left:2px;">TEXT</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:12px;border:1.5px solid rgba(255,131,234,.4);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+          <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,131,234,.1);"><div style="font-size:10px;font-weight:800;color:var(--ink);">V1</div><div style="font-size:8px;color:#999;margin-left:2px;">COMP</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:12px;border:1.5px solid rgba(255,131,234,.4);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+          <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,131,234,.1);"><div style="font-size:10px;font-weight:800;color:var(--ink);">A1</div><div style="font-size:8px;color:#999;margin-left:2px;">AUDIO</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:12px;border:1.5px solid rgba(255,131,234,.4);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+          <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,131,234,.1);"><div style="font-size:10px;font-weight:800;color:var(--ink);">A2</div><div style="font-size:8px;color:#999;margin-left:2px;">MUSIC</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:12px;border:1.5px solid rgba(255,131,234,.4);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+          <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="font-size:10px;font-weight:800;color:var(--ink);">BG</div><div style="font-size:8px;color:#999;margin-left:2px;">MEDIA</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="height:22px;flex-shrink:0;background:rgba(255,131,234,.08);border-bottom:1px solid rgba(255,131,234,.15);position:relative;" id="s5-ruler"></div>
+          <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--pink) white;" id="s5-tl">
+            <div style="min-width:1000px;height:100%;position:relative;" id="s5-inner">
+              <div class="ph-line" id="s5-ph" style="left:190px;background:var(--ink);">
+                <div class="ph-flag" style="background:var(--ink);color:var(--pink);" id="s5-ph-flag">▼</div>
+              </div>
+              <div style="height:56px;position:relative;border-bottom:1px solid rgba(255,131,234,.1);">
+                <div class="clip" style="left:5%;width:40%;height:38px;top:9px;background:#FF7497;color:white;box-shadow:3px 3px 0 rgba(255,116,151,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">YO WHAT UP!!!</span><div class="kf" style="top:12px;left:60px;background:white;border-color:rgba(255,116,151,.6);"></div><div class="kf" style="top:12px;left:130px;background:white;border-color:rgba(255,116,151,.6);"></div><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:56px;position:relative;border-bottom:1px solid rgba(255,131,234,.1);">
+                <div class="clip" style="left:20%;width:50%;height:38px;top:9px;background:#40C6E9;color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">LIKE BUTTON ANIM</span><div class="kf" style="top:12px;left:60px;"></div><div class="kf" style="top:12px;left:160px;"></div><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:56px;position:relative;border-bottom:1px solid rgba(255,131,234,.1);">
+                <div class="clip" style="left:0%;width:100%;height:38px;top:9px;background:#FFFF61;color:var(--ink);box-shadow:3px 3px 0 rgba(255,255,97,.4);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">DIALOGUE_MIX.WAV</span><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:56px;position:relative;border-bottom:1px solid rgba(255,131,234,.1);">
+                <div class="clip" style="left:0%;width:60%;height:38px;top:9px;background:var(--purple);color:white;box-shadow:3px 3px 0 rgba(170,127,255,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">MUSIC_BED</span><div class="clip-rh"></div></div>
+              </div>
+              <div style="height:56px;position:relative;">
+                <div class="clip" style="left:0%;width:100%;height:38px;top:9px;background:#5DFF8A;color:var(--ink);box-shadow:3px 3px 0 rgba(93,255,138,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">MAIN COMP / BASE LAYER</span><div class="clip-rh"></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="height:42px;background:rgba(255,131,234,.1);border-top:2px solid rgba(255,131,234,.15);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+            <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('prev',5)">⏮</button>
+            <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('rew',5)">⏪</button>
+            <button class="t-btn" id="s5-play" style="border-color:var(--pink);background:var(--pink);color:var(--ink);" onclick="play(5)">▶</button>
+            <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('ff',5)">⏩</button>
+            <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('end',5)">⏭</button>
+            <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:rgba(255,131,234,.15);border-radius:8px;" id="s5-tc">00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SET 6 — TOKYO-POP DARK ══ -->
+<div class="set-section" id="set6">
+  <div class="set-header"><div><div class="set-num">SYSTEM 06</div><div class="set-title" style="color:var(--mint);">TOKYO-POP</div></div></div>
+  <div class="set-desc">NEON DARK — GLOWING BORDERS, CONCENTRIC RING ACCENT, TRANSLUCENT GLOW CLIPS</div>
+  <div class="set-body">
+    <div class="tl-shell s6" style="background:#0c0c14;border:2px solid rgba(0,255,212,.2);box-shadow:0 0 40px rgba(0,255,212,.06);">
+      <div style="background:#0c0c14;padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid rgba(0,255,212,.2);">
+        <div style="width:28px;height:28px;background:rgba(0,255,212,.15);border:1.5px solid rgba(0,255,212,.4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mint);">▶</div>
+        <span style="font-size:14px;font-weight:800;letter-spacing:3px;color:var(--mint);text-transform:uppercase;font-family:'Barlow Condensed',sans-serif;text-shadow:0 0 10px rgba(0,255,212,.4);">TOKYO-POP TIMELINE</span>
+        <div style="display:flex;gap:6px;margin-left:12px;">
+          <button class="tool-chip active-tool" style="border-color:var(--mint);background:rgba(0,255,212,.15);color:var(--mint);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+          <button class="tool-chip" style="border-color:rgba(0,255,212,.3);color:rgba(0,255,212,.5);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+          <button class="tool-chip" style="border-color:rgba(0,255,212,.3);color:rgba(0,255,212,.5);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'SLIP')">SLIP</button>
+        </div>
+        <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--mint);letter-spacing:2px;padding:4px 10px;background:rgba(0,255,212,.08);border-radius:8px;text-shadow:0 0 6px rgba(0,255,212,.4);" id="s6-tc">00:00:00:00</div>
+      </div>
+      <div style="display:flex;height:360px;">
+        <div style="width:110px;flex-shrink:0;border-right:1px solid rgba(0,255,212,.1);background:#0e0e18;z-index:5;display:flex;flex-direction:column;">
+          <div style="height:22px;border-bottom:1px solid rgba(0,255,212,.08);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(0,255,212,.3);text-transform:uppercase;letter-spacing:1px;">TRACKS</span></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,255,212,.06);"><div style="width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);flex-shrink:0;"></div><div style="font-size:10px;font-weight:800;color:var(--mint);">V2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(0,255,212,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(0,255,212,.3);">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,255,212,.06);"><div style="width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);flex-shrink:0;"></div><div style="font-size:10px;font-weight:800;color:var(--mint);">V1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(0,255,212,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(0,255,212,.3);">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,255,212,.06);"><div style="width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px rgba(255,255,97,.6);flex-shrink:0;"></div><div style="font-size:10px;font-weight:800;color:var(--mint);">A1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(0,255,212,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(0,255,212,.3);">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,255,212,.06);"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(93,255,138,.6);flex-shrink:0;"></div><div style="font-size:10px;font-weight:800;color:var(--mint);">A2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(0,255,212,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(0,255,212,.3);">M</button></div>
+          <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 8px rgba(170,127,255,.6);flex-shrink:0;"></div><div style="font-size:10px;font-weight:800;color:var(--mint);">FX</div></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="height:22px;flex-shrink:0;background:#0e0e18;border-bottom:1px solid rgba(0,255,212,.08);position:relative;" id="s6-ruler"></div>
+          <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--mint) #0c0c14;" id="s6-tl">
+            <div style="min-width:1100px;height:100%;position:relative;background:repeating-linear-gradient(90deg,rgba(0,255,212,.02) 0,rgba(0,255,212,.02) 1px,transparent 1px,transparent 100px);" id="s6-inner">
+              <div class="ph-line" id="s6-ph" style="left:200px;background:var(--coral);box-shadow:0 0 8px var(--coral);">
+                <div class="ph-flag" style="background:var(--coral);color:white;" id="s6-ph-flag">▼</div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,255,212,.04);">
+                <div class="clip" style="left:60px;width:160px;height:42px;top:9px;background:rgba(255,131,234,.12);color:var(--pink);border:1.5px solid var(--pink);box-shadow:0 0 12px rgba(255,131,234,.2),2px 2px 0 rgba(255,131,234,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(255,131,234,.15);"></div><span class="clip-label">TITLE_GFX</span><div class="kf" style="top:14px;left:50px;background:#0c0c14;border-color:var(--pink);box-shadow:0 0 4px var(--pink);"></div><div class="clip-rh" style="background:rgba(255,131,234,.15);"></div></div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,255,212,.04);">
+                <div class="clip" style="left:10px;width:215px;height:42px;top:9px;background:rgba(64,198,233,.12);color:var(--cyan);border:1.5px solid var(--cyan);box-shadow:0 0 12px rgba(64,198,233,.2),2px 2px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">SCENE_NEON_A</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+                <div style="position:absolute;left:211px;top:19px;width:30px;height:22px;z-index:15;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;cursor:pointer;border-radius:6px;background:rgba(0,255,212,.1);border:1.5px solid rgba(0,255,212,.3);color:var(--mint);" onclick="toast('✂ GLITCH CUT')">GCT</div>
+                <div class="clip" style="left:228px;width:175px;height:42px;top:9px;background:rgba(64,198,233,.12);color:var(--cyan);border:1.5px solid var(--cyan);box-shadow:0 0 12px rgba(64,198,233,.2);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">SCENE_NEON_B</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+                <div class="clip" style="left:420px;width:150px;height:42px;top:9px;background:rgba(64,198,233,.12);color:var(--cyan);border:1.5px solid var(--cyan);box-shadow:0 0 12px rgba(64,198,233,.2);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">OUTRO_GFX</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,255,212,.04);">
+                <div class="clip" style="left:10px;width:560px;height:42px;top:9px;background:rgba(255,255,97,.08);color:var(--yellow);border:1.5px solid rgba(255,255,97,.5);box-shadow:0 0 10px rgba(255,255,97,.1);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(255,255,97,.1);"></div><span class="clip-label">AUDIO_MIX</span><div class="clip-rh" style="background:rgba(255,255,97,.1);"></div></div>
+              </div>
+              <div style="height:60px;position:relative;border-bottom:1px solid rgba(0,255,212,.04);">
+                <div class="clip" style="left:10px;width:280px;height:42px;top:9px;background:rgba(93,255,138,.08);color:var(--green);border:1.5px solid rgba(93,255,138,.5);box-shadow:0 0 10px rgba(93,255,138,.1);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(93,255,138,.1);"></div><span class="clip-label">SYNTH_BED</span><div class="clip-rh" style="background:rgba(93,255,138,.1);"></div></div>
+              </div>
+              <div style="height:60px;position:relative;">
+                <div class="clip" style="left:10px;width:560px;height:42px;top:9px;background:rgba(170,127,255,.06);color:var(--purple);border:1.5px dashed rgba(170,127,255,.4);box-shadow:0 0 8px rgba(170,127,255,.08);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><span class="clip-label" style="text-shadow:0 0 6px rgba(170,127,255,.4);">∿ CHROMATIC GRADE FX ∿</span></div>
+              </div>
+            </div>
+          </div>
+          <div style="height:44px;background:#0e0e18;border-top:1px solid rgba(0,255,212,.1);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+            <button class="t-btn" style="border-color:rgba(0,255,212,.3);color:var(--mint);" onclick="go('prev',6)">⏮</button>
+            <button class="t-btn" style="border-color:rgba(0,255,212,.3);color:var(--mint);" onclick="go('rew',6)">⏪</button>
+            <button class="t-btn" id="s6-play" style="border-color:var(--coral);background:rgba(255,116,151,.2);color:var(--coral);" onclick="play(6)">▶</button>
+            <button class="t-btn" style="border-color:rgba(0,255,212,.3);color:var(--mint);" onclick="go('ff',6)">⏩</button>
+            <button class="t-btn" style="border-color:rgba(0,255,212,.3);color:var(--mint);" onclick="go('end',6)">⏭</button>
+            <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--mint);letter-spacing:2px;padding:4px 10px;background:rgba(0,255,212,.06);border-radius:8px;text-shadow:0 0 6px rgba(0,255,212,.3);" id="s6-tc2">00:00:00:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SETS 7-10 abbreviated for brevity but fully functional ══ -->
+
+<!-- SET 7 — GREEN ACTIONS -->
+<div class="set-section" id="set7">
+  <div class="set-header"><div><div class="set-num">SYSTEM 07</div><div class="set-title" style="color:var(--green);">GREEN ACTIONS</div></div></div>
+  <div class="set-desc">QUICK ACTIONS CARD — GREEN HEADER, FLAT CLIPS, ACTION BADGE ICONS</div>
+  <div class="set-body"><div class="tl-shell s7" style="background:white;border:2px solid rgba(93,255,138,.3);box-shadow:0 4px 24px rgba(93,255,138,.1);">
+    <div style="background:var(--green);padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--ink);">
+      <span style="font-size:14px;font-weight:800;letter-spacing:1px;color:var(--ink);">PUBLISH TIMELINE</span>
+      <span style="font-size:9px;font-weight:700;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:1px;">QUICK ACTIONS</span>
+      <div style="margin-left:auto;display:flex;gap:6px;">
+        <button class="tool-chip active-tool" style="border-color:var(--ink);background:var(--ink);color:var(--green);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+        <button class="tool-chip" style="border-color:rgba(0,0,0,.3);color:rgba(0,0,0,.6);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+      </div>
+    </div>
+    <div style="display:flex;height:340px;">
+      <div style="width:120px;flex-shrink:0;border-right:2px solid rgba(93,255,138,.2);background:rgba(93,255,138,.08);z-index:5;display:flex;flex-direction:column;">
+        <div style="height:22px;border-bottom:1px solid rgba(93,255,138,.15);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(93,255,138,.6);text-transform:uppercase;letter-spacing:1px;">LAYERS</span></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(93,255,138,.1);"><div style="font-size:20px;">🎬</div><div><div style="font-size:10px;font-weight:800;">VIDEO</div><div style="font-size:7px;color:#999;">V1/V2</div></div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(93,255,138,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(93,255,138,.1);"><div style="font-size:20px;">🔊</div><div><div style="font-size:10px;font-weight:800;">AUDIO</div><div style="font-size:7px;color:#999;">A1/A2</div></div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1.5px solid rgba(93,255,138,.3);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:#bbb;">M</button></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(93,255,138,.1);"><div style="font-size:20px;">🎨</div><div><div style="font-size:10px;font-weight:800;">GRADE</div><div style="font-size:7px;color:#999;">FX</div></div></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="font-size:20px;">⚡</div><div><div style="font-size:10px;font-weight:800;">FX</div><div style="font-size:7px;color:#999;">SFX</div></div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="height:22px;flex-shrink:0;background:rgba(93,255,138,.08);border-bottom:1px solid rgba(93,255,138,.12);position:relative;" id="s7-ruler"></div>
+        <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;" id="s7-tl">
+          <div style="min-width:1000px;height:100%;position:relative;" id="s7-inner">
+            <div class="ph-line" id="s7-ph" style="left:190px;background:var(--ink);">
+              <div class="ph-flag" style="background:var(--ink);color:var(--green);" id="s7-ph-flag">▼</div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(93,255,138,.08);">
+              <div class="clip" style="left:10px;width:180px;height:38px;top:9px;background:var(--green);color:var(--ink);box-shadow:3px 3px 0 rgba(93,255,138,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">PUBLISH_READY</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:210px;width:150px;height:38px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">BROLL_01</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:380px;width:180px;height:38px;top:9px;background:var(--lime);color:var(--ink);box-shadow:3px 3px 0 rgba(204,255,0,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">OUTRO</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(93,255,138,.08);">
+              <div class="clip" style="left:10px;width:560px;height:38px;top:9px;background:rgba(93,255,138,.2);color:var(--ink);border:2px solid rgba(93,255,138,.4);box-shadow:none;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">BACKGROUND_SYNTH.WAV</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(93,255,138,.08);">
+              <div class="clip" style="left:10px;width:560px;height:38px;top:9px;background:rgba(255,255,97,.3);color:var(--ink);box-shadow:3px 3px 0 rgba(255,255,97,.2);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">COLOR GRADE — CLEAN</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;">
+              <div class="clip" style="left:80px;width:200px;height:38px;top:9px;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 rgba(255,179,71,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SFX_STING</span><div class="clip-rh"></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="height:42px;background:rgba(93,255,138,.1);border-top:2px solid rgba(93,255,138,.15);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('prev',7)">⏮</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('rew',7)">⏪</button>
+          <button class="t-btn" id="s7-play" style="border-color:var(--green);background:var(--green);color:var(--ink);" onclick="play(7)">▶</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('ff',7)">⏩</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('end',7)">⏭</button>
+          <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:rgba(93,255,138,.15);border-radius:8px;" id="s7-tc">00:00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SET 8 — SPECTRUM / GRADIENT CLIPS -->
+<div class="set-section" id="set8">
+  <div class="set-header"><div><div class="set-num">SYSTEM 08</div><div class="set-title" style="color:var(--orange);">SPECTRUM CLIPS</div></div></div>
+  <div class="set-desc">EACH CLIP IS A FULL GRADIENT — SPECTRUM PALETTE, STRONG BORDERS, BOLD TYPOGRAPHY</div>
+  <div class="set-body"><div class="tl-shell s8" style="background:white;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);">
+    <div style="background:white;padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--ink);">
+      <span style="font-size:14px;font-weight:800;letter-spacing:1px;color:var(--ink);">SPECTRUM TIMELINE</span>
+      <div style="display:flex;gap:6px;margin-left:12px;">
+        <button class="tool-chip active-tool" style="border-color:var(--ink);background:var(--ink);color:white;font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+        <button class="tool-chip" style="border-color:var(--coral);color:var(--coral);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+        <button class="tool-chip" style="border-color:var(--blue);color:var(--blue);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'SLIP')">SLIP</button>
+      </div>
+      <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:#f3f3f3;border-radius:8px;border:2px solid var(--ink);" id="s8-tc">00:00:00:00</div>
+    </div>
+    <div style="display:flex;height:380px;">
+      <div style="width:120px;flex-shrink:0;border-right:3px solid var(--ink);background:#f8f8f8;z-index:5;display:flex;flex-direction:column;">
+        <div style="height:26px;border-bottom:2px solid var(--ink);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:1px;">TRACKS</span></div>
+        <div style="height:62px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:2px solid var(--ink);"><div style="font-size:11px;font-weight:800;">V2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:2px solid var(--ink);background:transparent;font-size:7px;font-weight:800;cursor:pointer;">M</button></div>
+        <div style="height:62px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:2px solid var(--ink);"><div style="font-size:11px;font-weight:800;">V1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:2px solid var(--ink);background:transparent;font-size:7px;font-weight:800;cursor:pointer;">M</button></div>
+        <div style="height:62px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:2px solid var(--ink);"><div style="font-size:11px;font-weight:800;">A1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:2px solid var(--ink);background:transparent;font-size:7px;font-weight:800;cursor:pointer;">M</button></div>
+        <div style="height:62px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:2px solid var(--ink);"><div style="font-size:11px;font-weight:800;">A2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:2px solid var(--ink);background:transparent;font-size:7px;font-weight:800;cursor:pointer;">M</button></div>
+        <div style="height:62px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="font-size:11px;font-weight:800;">FX</div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="height:26px;flex-shrink:0;background:#f2f2f2;border-bottom:2px solid var(--ink);position:relative;" id="s8-ruler"></div>
+        <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;" id="s8-tl">
+          <div style="min-width:1100px;height:100%;position:relative;" id="s8-inner">
+            <div class="ph-line" id="s8-ph" style="left:200px;background:var(--coral);box-shadow:0 0 6px rgba(255,116,151,.4);">
+              <div class="ph-flag" style="background:var(--coral);color:white;" id="s8-ph-flag">▼</div>
+            </div>
+            <div style="height:62px;position:relative;border-bottom:2px solid rgba(0,0,0,.08);">
+              <div class="clip" style="left:50px;width:160px;height:44px;top:9px;background:linear-gradient(90deg,var(--pink),var(--purple));color:white;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">TITLE_CARD</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:62px;position:relative;border-bottom:2px solid rgba(0,0,0,.08);">
+              <div class="clip" style="left:10px;width:200px;height:44px;top:9px;background:linear-gradient(90deg,var(--cyan),var(--blue));color:white;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SCENE_A.MOV</span><div class="clip-rh"></div></div>
+              <div class="seam-stripe" style="left:196px;width:36px;height:24px;top:19px;" onclick="toast('✂ CUT')">cut</div>
+              <div class="clip" style="left:218px;width:180px;height:44px;top:9px;background:linear-gradient(90deg,var(--green),var(--mint));color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SCENE_B.MOV</span><div class="clip-rh"></div></div>
+              <div class="seam-stripe" style="left:384px;width:36px;height:24px;top:19px;" onclick="toast('✂ CUT')">cut</div>
+              <div class="clip" style="left:406px;width:160px;height:44px;top:9px;background:linear-gradient(90deg,var(--orange),var(--coral));color:white;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SCENE_C.MOV</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:62px;position:relative;border-bottom:2px solid rgba(0,0,0,.08);">
+              <div class="clip" style="left:10px;width:560px;height:44px;top:9px;background:linear-gradient(90deg,#1a1a2e,#2d1b69,#1a1a2e);color:var(--purple);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">AUDIO_MASTER.WAV</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:62px;position:relative;border-bottom:2px solid rgba(0,0,0,.08);">
+              <div class="clip" style="left:10px;width:280px;height:44px;top:9px;background:linear-gradient(90deg,var(--yellow),var(--lime));color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">MUSIC_STEM</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:62px;position:relative;">
+              <div class="clip" style="left:10px;width:560px;height:44px;top:9px;background:linear-gradient(90deg,rgba(170,127,255,.15),rgba(255,131,234,.15),rgba(64,198,233,.15));color:var(--ink);border:2px dashed var(--ink);border-radius:12px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><span class="clip-label">✦ SPECTRUM COLOR GRADE</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="height:44px;background:#f8f8f8;border-top:2px solid var(--ink);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);border-width:2px;" onclick="go('prev',8)">⏮</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);border-width:2px;" onclick="go('rew',8)">⏪</button>
+          <button class="t-btn" id="s8-play" style="border-color:var(--ink);background:var(--ink);color:white;border-width:2px;" onclick="play(8)">▶</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);border-width:2px;" onclick="go('ff',8)">⏩</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);border-width:2px;" onclick="go('end',8)">⏭</button>
+          <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:#f3f3f3;border-radius:8px;border:2px solid var(--ink);" id="s8-tc2">00:00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SET 9 — YELLOW SCHEDULE -->
+<div class="set-section" id="set9">
+  <div class="set-header"><div><div class="set-num">SYSTEM 09</div><div class="set-title" style="color:#b8a800;">YELLOW SCHEDULE</div></div></div>
+  <div class="set-desc">CALENDAR / PLANNING AESTHETIC — YELLOW ACCENT, NEUTRAL CLIPS, SCHEDULE GRID</div>
+  <div class="set-body"><div class="tl-shell s9" style="background:white;border:2px solid rgba(255,255,97,.5);box-shadow:0 4px 24px rgba(255,255,97,.15);">
+    <div style="background:var(--yellow);padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:3px solid var(--ink);">
+      <span style="font-size:14px;font-weight:800;letter-spacing:1px;color:var(--ink);">SCHEDULE TIMELINE</span>
+      <span style="font-size:9px;font-weight:700;color:rgba(0,0,0,.5);text-transform:uppercase;letter-spacing:1px;">CONTENT CALENDAR</span>
+      <div style="margin-left:auto;display:flex;gap:6px;">
+        <button class="tool-chip" style="border-color:var(--ink);color:var(--ink);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:rgba(255,255,255,.5);" onclick="setTool(this,'SELECT')">SELECT</button>
+        <button class="tool-chip" style="border-color:rgba(0,0,0,.3);color:rgba(0,0,0,.5);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:2px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+      </div>
+    </div>
+    <div style="display:flex;height:340px;">
+      <div style="width:120px;flex-shrink:0;border-right:2px solid rgba(0,0,0,.1);background:rgba(255,255,97,.1);z-index:5;display:flex;flex-direction:column;">
+        <div style="height:22px;border-bottom:1px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 10px;"><span style="font-size:7px;font-weight:800;color:rgba(0,0,0,.4);text-transform:uppercase;letter-spacing:1px;">WEEKS</span></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,0,0,.06);"><div style="width:24px;height:24px;background:var(--cyan);border-radius:6px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">W1</div></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,0,0,.06);"><div style="width:24px;height:24px;background:var(--pink);border-radius:6px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">W2</div></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(0,0,0,.06);"><div style="width:24px;height:24px;background:var(--green);border-radius:6px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">W3</div></div>
+        <div style="height:56px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="width:24px;height:24px;background:var(--orange);border-radius:6px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;">W4</div></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="height:22px;flex-shrink:0;background:rgba(255,255,97,.12);border-bottom:1px solid rgba(0,0,0,.08);position:relative;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0,rgba(0,0,0,.05) 1px,transparent 1px,transparent 20%);" id="s9-ruler">
+          <span style="position:absolute;left:10%;font-size:8px;font-weight:800;top:4px;color:#aaa;">MON</span>
+          <span style="position:absolute;left:30%;font-size:8px;font-weight:800;top:4px;color:#aaa;">WED</span>
+          <span style="position:absolute;left:50%;font-size:8px;font-weight:800;top:4px;color:#aaa;">FRI</span>
+          <span style="position:absolute;left:70%;font-size:8px;font-weight:800;top:4px;color:#aaa;">SUN</span>
+        </div>
+        <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0,rgba(0,0,0,.04) 1px,transparent 1px,transparent 20%);" id="s9-tl">
+          <div style="min-width:800px;height:100%;position:relative;" id="s9-inner">
+            <div class="ph-line" id="s9-ph" style="left:200px;background:var(--ink);">
+              <div class="ph-flag" style="background:var(--ink);color:var(--yellow);" id="s9-ph-flag">▼</div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(0,0,0,.06);">
+              <div class="clip" style="left:5%;width:18%;height:38px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">EP_001</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:35%;width:18%;height:38px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">EP_002</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:65%;width:18%;height:38px;top:9px;background:var(--cyan);color:var(--ink);box-shadow:3px 3px 0 rgba(64,198,233,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">EP_003</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(0,0,0,.06);">
+              <div class="clip" style="left:18%;width:22%;height:38px;top:9px;background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 rgba(255,131,234,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SHORTS_01</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:55%;width:22%;height:38px;top:9px;background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 rgba(255,131,234,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">SHORTS_02</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;border-bottom:1px solid rgba(0,0,0,.06);">
+              <div class="clip" style="left:5%;width:90%;height:38px;top:9px;background:rgba(255,255,97,.4);color:var(--ink);border:2px solid rgba(0,0,0,.15);box-shadow:none;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">MUSIC_UPLOAD_SCHEDULE</span><div class="clip-rh"></div></div>
+            </div>
+            <div style="height:56px;position:relative;">
+              <div class="clip" style="left:8%;width:15%;height:38px;top:9px;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 rgba(255,179,71,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">COMMUNITY</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:40%;width:15%;height:38px;top:9px;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 rgba(255,179,71,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">COMMUNITY</span><div class="clip-rh"></div></div>
+              <div class="clip" style="left:70%;width:15%;height:38px;top:9px;background:var(--orange);color:var(--ink);box-shadow:3px 3px 0 rgba(255,179,71,.3);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh"></div><span class="clip-label">COMMUNITY</span><div class="clip-rh"></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="height:42px;background:rgba(255,255,97,.12);border-top:2px solid rgba(0,0,0,.08);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('prev',9)">⏮</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('rew',9)">⏪</button>
+          <button class="t-btn" id="s9-play" style="border-color:var(--ink);background:var(--yellow);color:var(--ink);" onclick="play(9)">▶</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('ff',9)">⏩</button>
+          <button class="t-btn" style="border-color:var(--ink);color:var(--ink);" onclick="go('end',9)">⏭</button>
+          <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink);letter-spacing:2px;padding:4px 10px;background:rgba(255,255,97,.2);border-radius:8px;" id="s9-tc">00:00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- SET 10 — DARK RAINBOW -->
+<div class="set-section" id="set10">
+  <div class="set-header"><div><div class="set-num">SYSTEM 10</div><div class="set-title" style="color:#ccc;">DARK RAINBOW</div></div></div>
+  <div class="set-desc">FULL DARK — EACH TRACK A DIFFERENT ACCENT COLOR, MIXED MEDIA BIN, RICH CLIP VARIETY</div>
+  <div class="set-body"><div class="tl-shell s10" style="background:#111118;border:2px solid rgba(255,255,255,.06);box-shadow:0 6px 40px rgba(0,0,0,.4);">
+    <div style="background:#111118;padding:9px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.06);">
+      <div style="font-size:14px;font-weight:800;letter-spacing:2px;color:white;font-family:'Barlow Condensed',sans-serif;">RAINBOW TIMELINE</div>
+      <div style="display:flex;gap:6px;margin-left:12px;">
+        <button class="tool-chip active-tool" style="border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:white;font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;" onclick="setTool(this,'SELECT')">SELECT</button>
+        <button class="tool-chip" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.4);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'RAZOR')">RAZOR</button>
+        <button class="tool-chip" style="border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.4);font-family:'Space Grotesk';font-size:9px;font-weight:800;padding:4px 10px;border-radius:20px;border:1.5px solid;cursor:pointer;background:transparent;" onclick="setTool(this,'SLIP')">SLIP</button>
+      </div>
+      <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.6);letter-spacing:2px;padding:4px 10px;background:rgba(255,255,255,.06);border-radius:8px;" id="s10-tc">00:00:00:00</div>
+    </div>
+    <!-- WITH media bin -->
+    <div style="display:flex;height:370px;">
+      <!-- bin -->
+      <div style="width:100px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.05);background:#0e0e18;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none;">
+        <div style="font-size:7px;font-weight:800;color:rgba(255,255,255,.2);text-transform:uppercase;letter-spacing:1px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.04);">MEDIA</div>
+        <div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;" draggable="true">
+          <div style="height:32px;background:linear-gradient(135deg,var(--pink),var(--purple));border-radius:6px;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:12px;">🎬</div>
+          <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,.5);">SCENE_A</div>
+          <div style="font-size:6px;color:rgba(255,255,255,.2);">VIDEO•4K</div>
+        </div>
+        <div style="padding:8px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;" draggable="true">
+          <div style="height:32px;background:linear-gradient(135deg,var(--cyan),var(--green));border-radius:6px;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:12px;">🎵</div>
+          <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,.5);">AUDIO_M</div>
+          <div style="font-size:6px;color:rgba(255,255,255,.2);">AUDIO•48K</div>
+        </div>
+        <div style="padding:8px;cursor:pointer;" draggable="true">
+          <div style="height:32px;background:linear-gradient(135deg,var(--yellow),var(--orange));border-radius:6px;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:12px;">🖼</div>
+          <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,.5);">GFX_01</div>
+          <div style="font-size:6px;color:rgba(255,255,255,.2);">GRAPHIC</div>
+        </div>
+      </div>
+      <!-- headers -->
+      <div style="width:110px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.05);background:#151520;z-index:5;display:flex;flex-direction:column;">
+        <div style="height:24px;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:center;padding:0 8px;"><span style="font-size:7px;font-weight:800;color:rgba(255,255,255,.15);text-transform:uppercase;letter-spacing:1px;">TRACKS</span></div>
+        <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.03);"><div style="width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 6px var(--pink);"></div><div style="font-size:10px;font-weight:800;color:var(--pink);">V2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(255,131,234,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(255,131,234,.3);">M</button></div>
+        <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.03);"><div style="width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 6px var(--cyan);"></div><div style="font-size:10px;font-weight:800;color:var(--cyan);">V1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(64,198,233,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(64,198,233,.3);">M</button></div>
+        <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.03);"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);"></div><div style="font-size:10px;font-weight:800;color:var(--green);">A1</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(93,255,138,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(93,255,138,.3);">M</button></div>
+        <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.03);"><div style="width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 6px rgba(255,255,97,.5);"></div><div style="font-size:10px;font-weight:800;color:var(--yellow);">A2</div><button onclick="toggleMute(this)" style="margin-left:auto;width:18px;height:14px;border-radius:4px;border:1px solid rgba(255,255,97,.2);background:transparent;font-size:7px;font-weight:800;cursor:pointer;color:rgba(255,255,97,.3);">M</button></div>
+        <div style="height:60px;display:flex;align-items:center;padding:0 10px;gap:5px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 6px rgba(255,179,71,.5);"></div><div style="font-size:10px;font-weight:800;color:var(--orange);">FX</div></div>
+      </div>
+      <!-- timeline -->
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="height:24px;flex-shrink:0;background:#151520;border-bottom:1px solid rgba(255,255,255,.04);position:relative;" id="s10-ruler"></div>
+        <div style="flex:1;overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) #111118;" id="s10-tl">
+          <div style="min-width:1100px;height:100%;position:relative;" id="s10-inner">
+            <div class="ph-line" id="s10-ph" style="left:200px;background:white;opacity:.6;">
+              <div class="ph-flag" style="background:white;color:#111;opacity:1;" id="s10-ph-flag">▼</div>
+            </div>
+            <div style="height:60px;position:relative;border-bottom:1px solid rgba(255,255,255,.02);">
+              <div class="clip" style="left:60px;width:160px;height:42px;top:9px;background:rgba(255,131,234,.15);color:var(--pink);border:1.5px solid rgba(255,131,234,.4);border-radius:10px;box-shadow:0 0 12px rgba(255,131,234,.15);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(255,131,234,.15);border-radius:10px 0 0 10px;"></div><span class="clip-label">TITLE_OVERLAY</span><div class="kf" style="top:14px;left:50px;background:#111;border-color:var(--pink);box-shadow:0 0 5px var(--pink);"></div><div class="clip-rh" style="background:rgba(255,131,234,.15);border-radius:0 10px 10px 0;"></div></div>
+            </div>
+            <div style="height:60px;position:relative;border-bottom:1px solid rgba(255,255,255,.02);">
+              <div class="clip" style="left:10px;width:210px;height:42px;top:9px;background:rgba(64,198,233,.15);color:var(--cyan);border:1.5px solid rgba(64,198,233,.4);border-radius:10px;box-shadow:0 0 12px rgba(64,198,233,.12);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">NYC_EXTERIOR</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+              <div class="clip" style="left:240px;width:180px;height:42px;top:9px;background:rgba(64,198,233,.15);color:var(--cyan);border:1.5px solid rgba(64,198,233,.4);border-radius:10px;box-shadow:0 0 12px rgba(64,198,233,.12);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">INTRO_SCENE</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+              <div class="clip" style="left:440px;width:150px;height:42px;top:9px;background:rgba(64,198,233,.15);color:var(--cyan);border:1.5px solid rgba(64,198,233,.4);border-radius:10px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(64,198,233,.15);"></div><span class="clip-label">OUTRO</span><div class="clip-rh" style="background:rgba(64,198,233,.15);"></div></div>
+            </div>
+            <div style="height:60px;position:relative;border-bottom:1px solid rgba(255,255,255,.02);">
+              <div class="clip" style="left:10px;width:560px;height:42px;top:9px;background:rgba(93,255,138,.1);color:var(--green);border:1.5px solid rgba(93,255,138,.3);border-radius:10px;box-shadow:0 0 10px rgba(93,255,138,.08);" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(93,255,138,.12);"></div><span class="clip-label">VO_TRACK_01.WAV</span><div class="clip-rh" style="background:rgba(93,255,138,.12);"></div></div>
+            </div>
+            <div style="height:60px;position:relative;border-bottom:1px solid rgba(255,255,255,.02);">
+              <div class="clip" style="left:10px;width:260px;height:42px;top:9px;background:rgba(255,255,97,.1);color:var(--yellow);border:1.5px solid rgba(255,255,97,.3);border-radius:10px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(255,255,97,.1);"></div><span class="clip-label">BACKGROUND_SYNTH</span><div class="clip-rh" style="background:rgba(255,255,97,.1);"></div></div>
+              <div class="clip" style="left:290px;width:180px;height:42px;top:9px;background:rgba(255,255,97,.1);color:var(--yellow);border:1.5px solid rgba(255,255,97,.3);border-radius:10px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><div class="clip-lh" style="background:rgba(255,255,97,.1);"></div><span class="clip-label">MAIN_THEME</span><div class="clip-rh" style="background:rgba(255,255,97,.1);"></div></div>
+            </div>
+            <div style="height:60px;position:relative;">
+              <div class="clip" style="left:80px;width:200px;height:42px;top:9px;background:rgba(255,179,71,.1);color:var(--orange);border:1.5px solid rgba(255,179,71,.3);border-radius:10px;" data-clip onmousedown="drag(event)" oncontextmenu="showCtx(event,this)"><span class="clip-label">STINGER_SFX</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="height:44px;background:#151520;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;">
+          <button class="t-btn" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.5);" onclick="go('prev',10)">⏮</button>
+          <button class="t-btn" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.5);" onclick="go('rew',10)">⏪</button>
+          <button class="t-btn" id="s10-play" style="border-color:var(--coral);background:rgba(255,116,151,.15);color:var(--coral);" onclick="play(10)">▶</button>
+          <button class="t-btn" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.5);" onclick="go('ff',10)">⏩</button>
+          <button class="t-btn" style="border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.5);" onclick="go('end',10)">⏭</button>
+          <div style="margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;color:rgba(255,255,255,.4);letter-spacing:2px;padding:4px 10px;background:rgba(255,255,255,.04);border-radius:8px;" id="s10-tc2">00:00:00:00</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<div style="height:60px;"></div>
+
+<script>
+'use strict';
+// ── STATE ──
+var frames = {}, playing = {}, intervals = {}, selClip = null, copiedHTML = null, ctxClip = null;
+
+// ── NAV ──
+function nav(n, btn) {
+  document.getElementById('set'+n).scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+window.addEventListener('scroll', function(){
+  for(var i=1;i<=10;i++){
+    var s = document.getElementById('set'+i);
+    if(!s) continue;
+    var r = s.getBoundingClientRect();
+    if(r.top < window.innerHeight*.5 && r.bottom > 80){
+      document.querySelectorAll('.nav-btn').forEach((b,idx)=>{
+        b.classList.toggle('active', idx===i-1);
+      });
+      break;
+    }
+  }
+},{passive:true});
+
+// ── TOAST ──
+function toast(msg){
+  var c=document.getElementById('toasts');
+  var t=document.createElement('div');
+  t.className='toast'; t.textContent=msg; c.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),220);},1600);
+}
+
+// ── TOOL ──
+function setTool(btn, name){
+  var row=btn.parentElement;
+  row.querySelectorAll('button').forEach(b=>{
+    b.classList.remove('active-tool');
+    var orig=b.dataset.origBg||b.style.background;
+    if(!b.dataset.origBg) b.dataset.origBg=b.style.background;
+    b.style.background=b.dataset.origBg||'transparent';
+    b.style.color=b.dataset.origColor||b.style.color;
+  });
+  btn.classList.add('active-tool');
+  toast('TOOL: '+name);
+}
+
+// ── TOGGLE MUTE ──
+function toggleMute(btn){
+  var on=btn.classList.toggle('muted');
+  btn.style.background=on?'var(--coral)':'transparent';
+  btn.style.color=on?'white':'';
+  toast(on?'🔇 MUTED':'🔊 UNMUTED');
+}
+
+// ── TIMECODE ──
+function pad(n){return n<10?'0'+n:''+n;}
+function fc(f){
+  var fps=24,fr=f%fps,s=Math.floor(f/fps)%60,m=Math.floor(f/fps/60)%60,h=Math.floor(f/fps/3600)%24;
+  return pad(h)+':'+pad(m)+':'+pad(s)+':'+pad(fr);
+}
+function setTC(set,f){
+  var tc=document.getElementById('s'+set+'-tc');
+  var tc2=document.getElementById('s'+set+'-tc2');
+  var v=fc(f);
+  if(tc)tc.textContent=v;
+  if(tc2)tc2.textContent=v;
+}
+
+// ── PLAYHEAD MOVE ──
+function movePH(set,f){
+  var ph=document.getElementById('s'+set+'-ph'); if(!ph) return;
+  var px=f*1.6; 
+  var inner=document.getElementById('s'+set+'-inner');
+  var maxW=inner?inner.scrollWidth-20:1000;
+  if(px>maxW){ frames[set]=0; px=0; }
+  ph.style.left=px+'px';
+}
+
+// ── PLAYBACK ──
+function play(set){
+  if(playing[set]){
+    playing[set]=false; clearInterval(intervals[set]);
+    var btn=document.getElementById('s'+set+'-play');
+    if(btn)btn.textContent='▶';
+    toast('⏸ PAUSED');
+  } else {
+    playing[set]=true; if(!frames[set]) frames[set]=0;
+    var btn=document.getElementById('s'+set+'-play');
+    if(btn)btn.textContent='⏸';
+    toast('▶ PLAYING');
+    intervals[set]=setInterval(()=>{
+      frames[set]=(frames[set]||0)+1;
+      setTC(set,frames[set]);
+      movePH(set,frames[set]);
+    },1000/24);
+  }
+}
+function go(action,set){
+  var labels={prev:'⏮ START',rew:'⏪ REW',ff:'⏩ FWD',end:'⏭ END'};
+  toast(labels[action]);
+  var ph=document.getElementById('s'+set+'-ph');
+  if(action==='prev'){frames[set]=0;setTC(set,0);if(ph)ph.style.left='0px';}
+  if(action==='end'){frames[set]=400;setTC(set,400);if(ph)ph.style.left='640px';}
+  if(action==='rew'){frames[set]=Math.max(0,(frames[set]||0)-48);setTC(set,frames[set]);if(ph)ph.style.left=Math.max(0,parseFloat(ph.style.left)-76)+'px';}
+  if(action==='ff'){frames[set]=(frames[set]||0)+48;setTC(set,frames[set]);if(ph)ph.style.left=parseFloat(ph.style.left)+76+'px';}
+}
+
+// ── DRAG CLIPS ──
+function drag(e){
+  if(e.button!==0) return;
+  var clip=e.currentTarget;
+  if(e.target.classList.contains('clip-rh')){resize(e,clip,true);return;}
+  if(e.target.classList.contains('clip-lh')){resize(e,clip,false);return;}
+  e.preventDefault(); e.stopPropagation();
+  if(selClip) selClip.classList.remove('selected');
+  selClip=clip; clip.classList.add('selected');
+  var sx=e.clientX, sl=parseInt(clip.style.left)||0;
+  var onMove=ev=>{
+    var dx=ev.clientX-sx;
+    clip.style.left=Math.max(0,Math.round((sl+dx)/8)*8)+'px';
+  };
+  var onUp=()=>{
+    toast('CLIP → '+parseInt(clip.style.left)+'px');
+    window.removeEventListener('mousemove',onMove);
+    window.removeEventListener('mouseup',onUp);
+  };
+  window.addEventListener('mousemove',onMove);
+  window.addEventListener('mouseup',onUp);
+}
+
+// ── RESIZE CLIPS ──
+function resize(e,clip,isRight){
+  e.preventDefault(); e.stopPropagation();
+  var sx=e.clientX, sw=parseInt(clip.style.width)||100, sl=parseInt(clip.style.left)||0;
+  var onMove=ev=>{
+    var dx=ev.clientX-sx;
+    if(isRight){clip.style.width=Math.max(40,sw+dx)+'px';}
+    else{var nl=Math.max(0,sl+dx);clip.style.left=nl+'px';clip.style.width=Math.max(40,sw-dx)+'px';}
+  };
+  var onUp=()=>{toast('RESIZED → '+parseInt(clip.style.width)+'px');window.removeEventListener('mousemove',onMove);window.removeEventListener('mouseup',onUp);};
+  window.addEventListener('mousemove',onMove);
+  window.addEventListener('mouseup',onUp);
+}
+
+// ── CLICK TIMELINE TO MOVE PH ──
+document.querySelectorAll('[id$="-tl"],[id$="-inner"]').forEach(el=>{
+  el.addEventListener('click',e=>{
+    if(e.target.closest('[data-clip]')||e.target.closest('.seam-stripe')||e.target.closest('.clip-rh')||e.target.closest('.clip-lh')) return;
+    var id=el.id||''; var m=id.match(/s(\d+)/); if(!m) return;
+    var set=parseInt(m[1]);
+    var ph=document.getElementById('s'+set+'-ph'); if(!ph) return;
+    var rect=el.getBoundingClientRect();
+    var x=e.clientX-rect.left+(el.scrollLeft||0);
+    ph.style.left=Math.max(0,x)+'px';
+    frames[set]=Math.round(x/1.6); setTC(set,frames[set]);
+  });
+});
+
+// ── PLAYHEAD DRAG ──
+document.addEventListener('DOMContentLoaded',()=>{
+  for(var s=1;s<=10;s++){
+    (function(set){
+      var flag=document.getElementById('s'+set+'-ph-flag');
+      if(!flag) return;
+      flag.addEventListener('mousedown',e=>{
+        e.preventDefault(); e.stopPropagation();
+        var ph=document.getElementById('s'+set+'-ph'); if(!ph) return;
+        var sx=e.clientX, sl=parseFloat(ph.style.left)||0;
+        var onM=ev=>{
+          var x=Math.max(0,sl+(ev.clientX-sx));
+          ph.style.left=x+'px';
+          frames[set]=Math.round(x/1.6); setTC(set,frames[set]);
+        };
+        var onU=()=>{toast('PLAYHEAD → '+document.getElementById('s'+set+'-tc')?.textContent);window.removeEventListener('mousemove',onM);window.removeEventListener('mouseup',onU);};
+        window.addEventListener('mousemove',onM);
+        window.addEventListener('mouseup',onU);
+      });
+    })(s);
+    // build rulers
+    buildRuler(s);
+  }
+  // waveforms
+  genWave('s1-wave1',80,'rgba(255,255,255,.6)',2,28);
+  genWave('s1-wave2',50,'rgba(0,0,0,.3)',2,24);
+  genWave('s2-wave1',80,'rgba(64,198,233,.6)',2,26);
+});
+
+function buildRuler(set){
+  var el=document.getElementById('s'+set+'-ruler'); if(!el) return;
+  el.innerHTML='';
+  for(var i=0;i<=18;i++){
+    var span=document.createElement('span');
+    span.style.cssText='position:absolute;bottom:2px;left:'+(i*60)+'px;font-family:"Space Mono",monospace;font-size:7px;font-weight:700;opacity:.5;transform:translateX(-50%);';
+    span.textContent=(i%3===0)?pad(Math.floor(i*2))+'s':'|';
+    el.appendChild(span);
+  }
+}
+
+function genWave(id,count,color,min,max){
+  var el=document.getElementById(id); if(!el) return;
+  for(var i=0;i<count;i++){
+    var b=document.createElement('div');
+    b.className='wbar';
+    b.style.height=Math.floor(Math.random()*(max-min)+min)+'px';
+    b.style.background=color;
+    el.appendChild(b);
+  }
+}
+
+// ── CONTEXT MENU ──
+function showCtx(e,clip){
+  e.preventDefault(); e.stopPropagation();
+  ctxClip=clip;
+  if(selClip) selClip.classList.remove('selected');
+  selClip=clip; clip.classList.add('selected');
+  var m=document.getElementById('ctxMenu');
+  m.classList.add('open');
+  m.style.left=Math.min(e.clientX,window.innerWidth-190)+'px';
+  m.style.top=Math.min(e.clientY,window.innerHeight-280)+'px';
+}
+function ctx(action){
+  document.getElementById('ctxMenu').classList.remove('open');
+  if(!ctxClip) return;
+  switch(action){
+    case 'cut': copiedHTML=ctxClip.outerHTML; ctxClip.remove(); selClip=null; ctxClip=null; toast('✂ CUT'); break;
+    case 'copy': copiedHTML=ctxClip.outerHTML; toast('⧉ COPIED'); break;
+    case 'paste':
+      if(copiedHTML&&ctxClip){
+        var d=document.createElement('div'); d.innerHTML=copiedHTML;
+        var clone=d.firstChild;
+        clone.style.left=(parseInt(ctxClip.style.left)||0)+30+'px';
+        clone.setAttribute('data-clip','');
+        clone.setAttribute('onmousedown','drag(event)');
+        clone.setAttribute('oncontextmenu','showCtx(event,this)');
+        ctxClip.parentElement.appendChild(clone);
+        toast('⌗ PASTED');
+      } else toast('CLIPBOARD EMPTY');
+      break;
+    case 'split': toast('⊣ SPLIT AT PLAYHEAD'); break;
+    case 'speed': toast('⏩ SPEED 100%'); break;
+    case 'rename':
+      var lbl=ctxClip.querySelector('.clip-label');
+      if(lbl){var n=prompt('Rename:',lbl.textContent.trim());if(n){lbl.textContent=n;toast('✏ RENAMED: '+n);}}
+      break;
+    case 'dupe':
+      var d2=document.createElement('div'); d2.innerHTML=ctxClip.outerHTML;
+      var c2=d2.firstChild;
+      c2.style.left=(parseInt(ctxClip.style.left)||0)+20+'px';
+      c2.style.top=(parseInt(ctxClip.style.top)||0)+8+'px';
+      c2.setAttribute('data-clip',''); c2.setAttribute('onmousedown','drag(event)'); c2.setAttribute('oncontextmenu','showCtx(event,this)');
+      ctxClip.parentElement.appendChild(c2); toast('⿻ DUPLICATED');
+      break;
+    case 'del': ctxClip.remove(); selClip=null; ctxClip=null; toast('✕ DELETED'); break;
+  }
+}
+document.addEventListener('click',e=>{if(!document.getElementById('ctxMenu').contains(e.target)) document.getElementById('ctxMenu').classList.remove('open');});
+
+// ── KEYBOARD ──
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT') return;
+  if(e.key==='Delete'&&selClip){selClip.remove();selClip=null;toast('✕ DELETED');}
+  if(e.key==='Escape'){selClip&&selClip.classList.remove('selected');selClip=null;document.getElementById('ctxMenu').classList.remove('open');}
+  if((e.ctrlKey||e.metaKey)&&e.key==='c'&&selClip){copiedHTML=selClip.outerHTML;toast('⧉ COPIED');}
+  if((e.ctrlKey||e.metaKey)&&e.key==='x'&&selClip){copiedHTML=selClip.outerHTML;selClip.remove();selClip=null;toast('✂ CUT');}
+  if(e.key===' '){e.preventDefault();
+    for(var i=1;i<=10;i++){var s=document.getElementById('set'+i);if(!s)continue;var r=s.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0){play(i);break;}}
+  }
+});
+</script>
+</body>
+</html>

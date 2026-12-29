@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navigation map variants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap">
+<style>
+:root{--pg:#fff;--tx:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--pg:#000;--tx:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:0 max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));background:var(--pg);color:var(--tx);font:500 15px/1.4 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--pg)}
+main{max-width:1000px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;background:var(--pg)}
+@media(max-height:520px){header{position:static}}
+h1{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0}
+h2{font-size:17px;font-weight:900;letter-spacing:-.01em;margin:26px 0 2px}
+p{margin:0 0 8px;opacity:.8;max-width:70ch}
+.tg{all:unset;box-sizing:border-box;height:36px;padding:0 12px;border:3px solid var(--tx);border-radius:6px;font:1000 14px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;cursor:pointer;color:var(--tx);background:var(--pg)}
+/* the shared navigation rail (standard 44px or compact 28px) */
+.cmp{--h:44px;--b:3px;--r:6px;--fs:38px;--is:calc(var(--h) - 2*var(--b));--mf:10px}
+.cmp.c{--h:28px;--b:2px;--r:4px;--fs:24px}
+.cmp svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rl{border:var(--b) solid #000;border-radius:var(--r);overflow:hidden;background:#000}
+.sc{display:flex;gap:var(--b);overflow-x:auto;scrollbar-width:none}
+.n{all:unset;box-sizing:border-box;display:flex;flex:none;height:var(--is);cursor:pointer;font:1000 var(--fs)/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#000}
+.n i{box-sizing:border-box;display:grid;place-items:center;width:var(--is);height:var(--is);flex:none;background:color-mix(in srgb,var(--s) 50%,#fff)}
+.n i svg{width:var(--is);height:var(--is)}
+.n b{display:flex;align-items:center;padding:0 calc(var(--h)*.3);background:color-mix(in srgb,var(--p) 50%,#fff);border-left:var(--b) solid #000;font:inherit;-webkit-text-stroke:calc(var(--b)*.3) currentColor}
+.n.on i{background:var(--s)}.n.on b{background:var(--p)}
+.k-acc .n:not(.on) b,.k-ico .n b{display:none}
+.jn{display:flex;flex-direction:column}
+/* every map cell: one line, clipped never ellipsized */
+.mx{all:unset;box-sizing:border-box;display:flex;align-items:center;flex:none;cursor:pointer;font:1000 var(--mf)/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;color:#000;--w15:color-mix(in srgb,var(--p) 15%,#fff);--w50:color-mix(in srgb,var(--p) 50%,#fff)}
+.mx svg{width:11px;height:11px;flex:none}
+/* 01 tape */
+.a1{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a1 .mx{height:16px;padding:0 6px;background:var(--w15)}.a1 .on{background:var(--p)}
+/* 02 icon strip */
+.a2{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.a2 .mx{height:16px;padding-right:6px;gap:4px;background:var(--w15)}.a2 .mx i{display:grid;place-items:center;width:16px;height:16px;background:var(--s)}
+.a2 .on{background:#000;color:var(--p)}.a2 .on i{background:var(--p);color:#000}
+/* 03 needle */
+.a3{border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r);overflow:hidden;background:#fff}
+.a3 .tr{position:relative;display:flex;gap:1px;padding-bottom:6px;overflow-x:auto;scrollbar-width:none;background:#000}
+.a3 .mx{height:16px;padding:0 8px;background:var(--w15)}.a3 .on{background:var(--p)}
+.a3 u{position:absolute;bottom:0;height:6px;background:#000;border-top:1px solid #fff;transition:left .3s cubic-bezier(.2,.7,.2,1),width .3s cubic-bezier(.2,.7,.2,1)}
+/* 04 progress */
+.a4{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.a4 .mx{height:14px;padding:0 5px;background:#fff}.a4 .dn{background:var(--p)}.a4 .nw{margin-right:3px}
+/* 05 window */
+.a5{position:relative;overflow-x:auto;scrollbar-width:none;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r);background:#000}
+.a5 .tk{display:flex;gap:1px;width:max-content}.a5 .mx{flex:0 0 74px;height:18px;justify-content:center;background:var(--w50)}.a5 .on{background:var(--p)}
+.a5 s{position:absolute;top:0;bottom:0;border:2px solid #000;outline:1px solid #fff;outline-offset:-3px;pointer-events:none}
+/* 06 wave */
+.a6{display:flex;align-items:flex-start;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a6 .mx{padding:0 6px;background:var(--w15)}.a6 .on{background:var(--p)}
+/* 07 duel */
+.a7{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.a7 .mx{height:16px;padding:0 6px}.a7 .l{background:var(--p)}.a7 .r{background:var(--s)}.a7 .x{background:#fff;outline:2px solid #000;outline-offset:-2px}
+/* 08 trail */
+.a8{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.a8 .mx{height:15px;padding:0 5px;background:#fff}.a8 .sn{background:var(--w50)}.a8 .cu{background:var(--p)}.a8 .tl{margin-left:auto;background:#000;color:#fff;padding:0 6px;cursor:default}
+/* 09 numbered */
+.a9{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a9 .mx{height:16px;padding-right:6px;gap:5px;background:var(--w15)}.a9 em{all:unset;display:flex;align-items:center;height:100%;padding:0 4px;background:#000;color:#fff;font:1000 9px/1 Inter,sans-serif}
+.a9 .on{background:var(--p)}.a9 .on em{background:var(--p);color:#000;box-shadow:none;outline:1px solid #000;outline-offset:-1px}
+/* 10 micro replica */
+.a10{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a10 .mx{height:14px}.a10 i{display:grid;place-items:center;width:14px;height:14px;background:var(--w50)}.a10 b{display:flex;align-items:center;height:100%;padding:0 6px;background:var(--w50);border-left:1px solid #000;font:inherit}
+.a10 .on i{background:var(--s)}.a10 .on b{background:var(--p)}.a10 svg{width:10px;height:10px}
+/* 11 icon over title */
+.a11{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a11 .mx{flex-direction:column;justify-content:center;gap:2px;height:30px;padding:0 6px;background:var(--w15);border-top:3px solid #000}.a11 .on{background:var(--p);border-top-color:#000}.a11 svg{width:12px;height:12px}
+/* 12 grid dock */
+.dk{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}.dk .rc{flex:1 1 300px;min-width:0}
+.a12{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:1px;background:#000;border:1px solid #000;border-radius:var(--r);overflow:hidden}
+.a12 .mx{height:16px;justify-content:center;padding:0 8px;background:var(--w50)}.a12 .on{background:#000;color:var(--p)}
+/* 13 stairs */
+.a13{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.a13 .rw{display:flex;gap:1px;background:#000;border:1px solid #000}.a13 .rw:nth-child(2){margin-left:24px}.a13 .rw:nth-child(3){margin-left:48px}
+.a13 .mx{height:15px;padding:0 6px;background:var(--w15)}.a13 .on{background:var(--p)}
+/* 14 vertical words */
+.a14{display:flex;gap:1px;align-self:flex-start;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.a14 .mx{writing-mode:vertical-rl;transform:rotate(180deg);width:16px;height:70px;justify-content:center;background:var(--w15)}.a14 .on{background:var(--p)}
+/* 15 spine */
+.a15{display:grid;grid-template-columns:auto 1fr;gap:4px}.a15 .rc{grid-column:1/-1}
+.a15 .sp{display:flex;flex-direction:column;gap:1px;background:#000;border:1px solid #000}
+.a15 .mx{height:15px;padding-right:8px;gap:6px;background:var(--w15)}.a15 .mx i{width:7px;height:100%;background:#fff;border-right:1px solid #000}.a15 .on{background:var(--p)}.a15 .on i{background:#000;width:12px}
+.a15 .ct{display:flex;align-items:center;justify-content:center;min-height:156px;border:1px solid #000;font:1000 clamp(18px,6vw,34px)/1 Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+/* 16 sandwich */
+.cw{overflow-x:auto;scrollbar-width:none}.a16{position:relative;width:max-content;min-width:100%;padding:26px 0}
+.a16 .sc{overflow:visible}.a16 .lb{position:absolute;display:flex;align-items:center;height:15px;padding:0 5px;transform:translateX(-50%);background:#fff;border:1px solid #000}
+.a16 .lb.up{top:0}.a16 .lb.dn{bottom:0}.a16 .lb::after{content:"";position:absolute;left:50%;width:3px;height:6px;margin-left:-1px;background:#000}
+.a16 .lb.up::after{top:100%}.a16 .lb.dn::after{bottom:100%}.a16 .lb.on{background:#000;color:#fff}
+/* 17 folder tabs */
+.a17{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.a17 .mx{height:13px;padding:0 6px;border:1px solid #000;border-bottom:0;border-radius:3px 3px 0 0;background:var(--w15)}
+.a17 .on{height:18px;margin-bottom:calc(var(--b)*-1);position:relative;z-index:1;background:var(--p)}
+/* 18 heat */
+.a18{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a18 .mx{height:16px;padding:0 7px;background:#fff}.a18 [data-d="0"]{background:var(--p)}.a18 [data-d="1"]{background:var(--w50)}.a18 [data-d="2"]{background:var(--w15)}
+/* 19 scrub */
+.a19{position:relative;display:flex;gap:1px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r)}
+.a19 .mx{height:16px;padding:0 6px;background:#fff}.a19 .on{background:#000;color:#fff;height:22px;margin-top:-3px;outline:2px solid #000}
+/* 20 reticle picker */
+.a20 .sc{overflow:visible}.a20 .n.on{flex:1}.a20 .stp i{background:#000;color:#fff;font:1000 var(--fs)/1 Inter,sans-serif;width:var(--is)}
+.pk{position:relative;overflow:hidden;height:20px;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r);touch-action:pan-y;cursor:grab}
+.pk .tr{display:flex;gap:1px;width:max-content;padding:0 50vw;background:#fff}.pk .mx{height:100%;padding:0 8px;background:var(--w15)}
+.pk .rt{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);border:2px solid #000;outline:2px solid #fff;outline-offset:-4px;pointer-events:none}
+/* 21 loupe */
+.a21{position:relative;height:34px;margin-top:2px}.a21 .lq{position:absolute;top:0;display:flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 5px;border:2px solid #000;background:var(--p);font:1000 14px/1 Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.a21 .lq svg{width:15px;height:15px}.a21 .lq::after{content:"";position:absolute;top:100%;left:var(--nx,50%);width:8px;height:8px;margin:-1px 0 0 -4px;background:#000}
+.a21 .st{position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;overflow:hidden;background:#000;border:1px solid #000;border-radius:0 0 var(--r) var(--r)}
+.a21 .mx{height:12px;padding:0 5px;background:var(--w15)}.a21 .on{background:var(--p)}
+/* 22 readout */
+.a22{display:flex;gap:1px;background:#000;border:1px solid #000;border-top:0;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.a22 .ro{display:flex;align-items:center;flex:none;padding:0 8px;background:#000;color:var(--p);font:1000 15px/1 Inter,sans-serif;letter-spacing:-.02em}.a22 .ro small{font-size:10px;color:#fff;margin-left:2px}
+.a22 .sk{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none}.a22 .mx{height:20px;padding:0 7px;background:#fff;border-bottom:4px solid #fff}.a22 .on{border-bottom-color:#000;background:var(--w50)}
+/* 23 split face */
+.a23{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;background:#000;border:1px solid #000;border-bottom:0;border-radius:var(--r) var(--r) 0 0}
+.a23 .mx{height:15px;padding:0 6px;background:var(--w15)}.a23 .on{background:linear-gradient(90deg,var(--s) 50%,var(--p) 50%)}
+/* 24 tag cloud */
+.a24{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.a24 .mx{height:16px;padding-right:6px;border:1px solid #000;border-radius:3px;background:var(--w15);overflow:hidden}.a24 i{display:grid;place-items:center;width:16px;height:100%;background:var(--s);border-right:1px solid #000;margin-right:5px}
+.a24 .on{background:var(--p);outline:2px solid #000;outline-offset:1px}
+/* 25 column heads */
+.a25{display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;border:3px solid #000;border-radius:6px;background:#000}
+.a25 .mx{flex-direction:column;align-items:stretch;background:var(--w15)}.a25 .th{display:flex;align-items:center;justify-content:center;height:14px;padding:0 7px;border-bottom:1px solid #000}
+.a25 .td{display:grid;place-items:center;height:44px}.a25 i{display:grid;place-items:center;width:38px;height:38px;background:var(--w50)}.a25 i svg{width:38px;height:38px}
+.a25 .on .th{background:#000;color:var(--p)}.a25 .on .td{background:var(--p)}.a25 .on i{background:var(--s)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Navigation map variants</h1><button class="tg" id="tg">Black background</button></header>
+<p>Twenty-five separate ways to tie a small map of every section title to a navigation rail. Each map is only as big as its text, one line, never ellipsized. Tap a map cell or a rail button to move.</p>
+<div id="lib"></div>
+</main>
+<script>
+const D=[["Dashboard","#FF5B85","M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"],["Studio","#FF735C","M4 5h16v14H4zM10 9l5 3-5 3z"],["Projects","#FFA451","M3 6h7l2 2h9v11H3z"],["AI Brain","#FFD541","M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"],["Analytics","#BCE742","M5 20v-8M12 20V4M19 20V9"],["Editor","#3DE364","M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"],["Vault","#33D7FF","M5 11h14v9H5zM8 11V8a4 4 0 018 0v3"],["Resources","#4D8BFF","M12 6v14M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z"],["Settings","#9D5CFF","M4 7h16M4 17h16M9 4v6M15 14v6"],["User Guide","#FF6EC7","M9 9a3 3 0 116 0c0 2-3 2-3 5M12 18v.5"]];
+const sv=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,PL=i=>`--p:${D[i][1]};--s:${D[(i+1)%10][1]}`,
+$=h=>{const t=document.createElement('div');t.innerHTML=h.trim();return t.firstElementChild},
+ctr=(sc,el,smooth=1)=>sc.scrollTo({left:el.offsetLeft-(sc.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'}),
+cell=(i,inner)=>`<button class="mx" data-i="${i}" style="${PL(i)}">${inner}</button>`,
+CB=f=>D.map((d,i)=>cell(i,f(d,i))).join(''),
+tg=(b,i,c='on')=>b.forEach((x,k)=>x.classList.toggle(c,k==i)),
+wire=(m,go)=>{m.onclick=e=>{const x=e.target.closest('[data-i]');if(x)go(+x.dataset.i)}},
+J=(...n)=>{const j=$('<div class="jn"></div>');j.append(...n);return j};
+function R(kind,go){const el=$(`<div class="rl k-${kind}"><div class="sc">${D.map(([n,c,p],i)=>`<button class="n" data-i="${i}" style="${PL(i)}"><i>${sv(p)}</i><b>${n}</b></button>`).join('')}</div></div>`),sc=el.firstChild,ns=[...sc.children];
+el.onclick=e=>{const n=e.target.closest('.n');if(n)go(+n.dataset.i)};
+return{el,sc,ns,set(i,s=1){tg(ns,i);ctr(sc,ns[i],s)}}}
+// [title, description, compact?, builder]
+const V=[
+["Tape","Standard rail, one strip of every title below it. The selected title fills with its color and the strip re-centers on it. No icons.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a1">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(2)}],
+["Icon strip","Compact rail with the map above it. Each cell carries its icon; the selected cell inverts to black with colored text.",1,h=>{
+const r=R('acc',go),m=$(`<div class="a2">${CB(d=>`<i>${sv(d[2])}</i>${d[0]}`)}</div>`),b=[...m.children];h.append(J(m,r.el));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(4)}],
+["Needle","A black needle block slides under the strip to mark the selected title. Standard rail with every label showing.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a3"><div class="tr">${CB(d=>d[0])}<u></u></div></div>`),tr=m.firstChild,u=tr.lastChild,b=[...tr.children].slice(0,10);h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(tr,b[i]);u.style.left=b[i].offsetLeft+'px';u.style.width=b[i].offsetWidth+'px'}setTimeout(()=>go(1),30)}],
+["Progress","Everything up to and including the current section is filled; a thicker divider marks where you are. Icon-only compact rail.",1,h=>{
+const r=R('ico',go),m=$(`<div class="a4">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(m,r.el));wire(m,go);
+function go(i){r.set(i);b.forEach((x,k)=>{x.classList.toggle('dn',k<=i);x.classList.toggle('nw',k==i)});ctr(m,b[i])}go(3)}],
+["Window","The map is a literal minimap: a black frame shows the part of the rail you can see right now and moves as the rail scrolls.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a5"><div class="tk">${CB(d=>d[0])}</div><s></s></div>`),tk=m.firstChild,fr=m.lastChild,b=[...tk.children];h.append(J(r.el,m));wire(m,go);
+const fit=()=>{const k=tk.offsetWidth/r.sc.scrollWidth;fr.style.left=r.sc.scrollLeft*k+'px';fr.style.width=r.sc.clientWidth*k+'px'};r.sc.onscroll=fit;new ResizeObserver(fit).observe(r.sc);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(5)}],
+["Wave","The map hangs from the rail and the cells grow taller and larger toward the selected title, a stepped silhouette of where you are.",1,h=>{
+const r=R('acc',go),m=$(`<div class="a6">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);b.forEach((x,k)=>{const d=Math.min(2,Math.abs(k-i));x.style.height=[20,16,13][d]+'px';x.style.fontSize=[11,10,9.5][d]+'px'});ctr(m,b[i])}go(3)}],
+["Duel","Cells before the selection use its primary color, cells after use its secondary, and the selected title is white. It reads as before and after.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a7">${D.map((d,i)=>`<button class="mx" data-i="${i}">${d[0]}</button>`).join('')}</div>`),b=[...m.children];h.append(J(m,r.el));wire(m,go);
+function go(i){r.set(i);m.style.cssText=PL(i);b.forEach((x,k)=>x.className='mx '+(k<i?'l':k>i?'r':'x'));ctr(m,b[i])}go(6)}],
+["Trail","Titles you have visited stay tinted, the current one is solid and a black counter reports how many you have seen. Compact rail.",1,h=>{
+const seen=new Set(),r=R('acc',go),m=$(`<div class="a8">${CB(d=>d[0])}<span class="mx tl"></span></div>`),b=[...m.children],tl=b.pop();h.append(J(m,r.el));wire(m,go);
+function go(i){seen.add(i);r.set(i);b.forEach((x,k)=>{x.classList.toggle('sn',seen.has(k)&&k!=i);x.classList.toggle('cu',k==i)});tl.textContent=seen.size+'/10';ctr(m,b[i])}go(0);go(1)}],
+["Numbered","A black number block leads each title. The selected number block takes the section color. Standard rail.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a9">${CB((d,i)=>`<em>${String(i+1).padStart(2,'0')}</em>${d[0]}`)}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(7)}],
+["Micro replica","The map is the rail in miniature: a 14px split-left button for every section with its own icon square and title.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a10">${CB(d=>`<i>${sv(d[2])}</i><b>${d[0]}</b>`)}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(8)}],
+["Icon over title","Icon-only standard rail; the map cells stack a tiny icon over each title and the selected one fills while the rest keep a black cap.",0,h=>{
+const r=R('ico',go),m=$(`<div class="a11">${CB(d=>`${sv(d[2])}<span>${d[0]}</span>`)}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(9)}],
+["Grid dock","The titles sit in a 2 by 5 block docked beside the rail (below it on narrow screens). The selected cell goes black with colored text.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a12">${CB(d=>d[0])}</div>`),b=[...m.children],w=$('<div class="dk"><div class="rc"></div></div>');w.firstChild.append(r.el);w.append(m);h.append(w);wire(m,go);
+function go(i){r.set(i);tg(b,i)}go(6)}],
+["Stairs","Titles flow into three rows of 4, 3 and 3, each stepped further in, so the map is a staircase under the compact rail.",1,h=>{
+const r=R('tab',go),m=$('<div class="a13"></div>');[[0,4],[4,7],[7,10]].forEach(([a,z])=>{const rw=$('<div class="rw"></div>');rw.innerHTML=D.slice(a,z).map((d,k)=>cell(a+k,d[0])).join('');m.append(rw)});
+const b=[...m.querySelectorAll('.mx')];h.append(J(r.el,m));wire(m,go);function go(i){r.set(i);tg(b,i)}go(5)}],
+["Vertical words","Each title is turned on its side in a narrow column hanging from the rail's left end, ten columns in about 160px.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a14">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);tg(b,i)}go(2)}],
+["Spine","A vertical contents list hangs under the rail like a spine; a marker widens beside the current title and the panel beside it takes its color.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a15"><div class="rc"></div><div class="sp">${CB(d=>`<i></i>${d[0]}`)}</div><div class="ct"></div></div>`),b=[...m.querySelectorAll('.mx')],ct=m.querySelector('.ct');m.querySelector('.rc').append(r.el);h.append(m);wire(m.querySelector('.sp'),go);
+function go(i){r.set(i);tg(b,i);ct.style.background=D[i][1];ct.textContent=D[i][0]}go(3)}],
+["Sandwich","Icon-only rail with the titles split above and below, even ones up and odd ones down, each tied to its icon by a tick so every title gets double width.",0,h=>{
+const r=R('ico',go),a=$('<div class="a16"></div>'),cw=$('<div class="cw"></div>');a.append(r.el);cw.append(a);const L=D.map((d,i)=>{const l=$(`<button class="mx lb ${i%2?'dn':'up'}" data-i="${i}">${d[0]}</button>`);a.append(l);return l});h.append(cw);wire(a,go);
+const place=()=>{const x0=a.getBoundingClientRect().left;r.ns.forEach((n,i)=>{const q=n.getBoundingClientRect();L[i].style.left=q.left-x0+q.width/2+'px'})};
+function go(i){r.set(i,0);tg(L,i);ctr(cw,L[i])}requestAnimationFrame(()=>{place();go(4)});new ResizeObserver(place).observe(a)}],
+["Folder tabs","Micro tabs sit on the compact rail's top edge. The selected tab is taller, filled and overlaps the rail border.",1,h=>{
+const r=R('tab',go),m=$(`<div class="a17">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(m,r.el));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(1)}],
+["Heat","Distance from the current title is shown in flat steps: full color, 50%, 15%, then white.",0,h=>{
+const r=R('tab',go),m=$(`<div class="a18">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(r.el,m));wire(m,go);
+function go(i){r.set(i);b.forEach((x,k)=>x.dataset.d=Math.min(3,Math.abs(k-i)));ctr(m,b[i])}go(4)}],
+["Scrub","Drag across the map to scrub through the sections; the selected title is a raised black block and the rail follows live.",1,h=>{
+const r=R('ico',go),m=$(`<div class="a19">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(r.el,m));let dr=0;
+const pick=e=>{const q=document.elementFromPoint(e.clientX,m.getBoundingClientRect().top+8)?.closest('[data-i]');if(q&&m.contains(q))go(+q.dataset.i)};
+m.onpointerdown=e=>{dr=1;m.setPointerCapture(e.pointerId);pick(e)};m.onpointermove=e=>{if(dr)pick(e)};m.onpointerup=()=>{dr=0};
+function go(i){r.set(i);tg(b,i);ctr(m,b[i],0)}go(2)}],
+["Reticle picker","A stepper rail (previous, current, next) with a swipeable strip of every title sliding under a fixed black reticle.",0,h=>{
+let c=3;const el=$(`<div class="rl a20"><div class="sc"><button class="n stp" data-d="-1"><i>‹</i></button><button class="n on"><i></i><b></b></button><button class="n stp" data-d="1"><i>›</i></button></div></div>`),mid=el.querySelector('.on'),pk=$(`<div class="pk"><div class="tr">${CB(d=>d[0])}</div><div class="rt"></div></div>`),tr=pk.firstChild,rt=pk.lastChild,b=[...tr.children];h.append(J(el,pk));
+el.onclick=e=>{const s=e.target.closest('.stp');if(s)go((c+ +s.dataset.d+10)%10)};wire(tr,go);
+let sx=0,s0=0,dg=0;pk.onpointerdown=e=>{dg=1;sx=e.clientX;s0=pk.scrollLeft;pk.setPointerCapture(e.pointerId)};pk.onpointermove=e=>{if(dg)pk.scrollLeft=s0-(e.clientX-sx)};
+pk.onpointerup=e=>{if(!dg)return;dg=0;if(Math.abs(e.clientX-sx)<5)return;const mid_=pk.scrollLeft+pk.clientWidth/2;let best=0,bd=1e9;b.forEach((x,k)=>{const d=Math.abs(x.offsetLeft+x.offsetWidth/2-mid_);if(d<bd){bd=d;best=k}});go(best)};
+function go(i){c=i;mid.style.cssText=PL(i);mid.querySelector('i').innerHTML=sv(D[i][2]);mid.querySelector('b').textContent=D[i][0];tg(b,i);rt.style.width=b[i].offsetWidth+'px';ctr(pk,b[i])}go(3);setTimeout(()=>go(3),60)}],
+["Loupe","A magnifier block above the strip shows the selected title at 14px with its icon, pointed at its cell by a black notch.",1,h=>{
+const r=R('ico',go),w=$(`<div class="a21"><div class="lq"></div><div class="st">${CB(d=>d[0])}</div></div>`),lq=w.firstChild,st=w.lastChild,b=[...st.children];h.append(J(r.el,w));wire(st,go);
+function go(i){r.set(i);tg(b,i);ctr(st,b[i],0);lq.style.cssText=PL(i);lq.innerHTML=sv(D[i][2])+D[i][0];const W=w.getBoundingClientRect(),q=b[i].getBoundingClientRect(),cx=q.left-W.left+q.width/2,lw=lq.offsetWidth,x=Math.max(0,Math.min(W.width-lw,cx-lw/2));lq.style.left=x+'px';lq.style.setProperty('--nx',(cx-x)+'px')}go(5)}],
+["Readout","A black counter reads the position, an underline marks the title, and the rest of the strip stays plain white. Standard rail.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a22"><div class="ro"></div><div class="sk">${CB(d=>d[0])}</div></div>`),ro=m.firstChild,sk=m.lastChild,b=[...sk.children];h.append(J(r.el,m));wire(sk,go);
+function go(i){r.set(i);tg(b,i);ro.style.cssText=PL(i);ro.innerHTML=String(i+1).padStart(2,'0')+'<small>/10</small>';ctr(sk,b[i])}go(7)}],
+["Split face","The selected title is cut by a hard line into the icon color and the panel color, a two-tone face among tinted neighbors.",1,h=>{
+const r=R('tab',go),m=$(`<div class="a23">${CB(d=>d[0])}</div>`),b=[...m.children];h.append(J(m,r.el));wire(m,go);
+function go(i){r.set(i);tg(b,i);ctr(m,b[i])}go(8)}],
+["Tag cloud","The titles wrap freely under the rail as separate tags, each with its own icon square. The selected tag fills and gets a black outline.",0,h=>{
+const r=R('acc',go),m=$(`<div class="a24">${CB(d=>`<i>${sv(d[2])}</i>${d[0]}`)}</div>`),b=[...m.children];h.append(r.el,m);wire(m,go);
+function go(i){r.set(i);tg(b,i)}go(0)}],
+["Column heads","No separate rail: each title is the header of its own column and the icon square sits under it, so rail and map are one table.",0,h=>{
+const m=$(`<div class="a25">${CB(d=>`<span class="th">${d[0]}</span>`)}</div>`),b=[...m.children];b.forEach((x,i)=>x.insertAdjacentHTML('beforeend',`<span class="td"><i>${sv(D[i][2])}</i></span>`));h.append(m);wire(m,go);
+function go(i){tg(b,i);ctr(m,b[i])}go(6)}]];
+document.getElementById('lib').innerHTML=V.map(([t,d,c],k)=>`<section><h2>${String(k+1).padStart(2,'0')} ${t}</h2><p>${d}</p><div class="cmp${c?' c':''}"></div></section>`).join('');
+[...document.querySelectorAll('.cmp')].forEach((h,i)=>V[i][3](h));
+const tgl=document.getElementById('tg');tgl.onclick=()=>{const d=document.documentElement,dk=d.dataset.theme=='dark';d.dataset.theme=dk?'':'dark';tgl.textContent=dk?'Black background':'White background'};
+</script>
+</body>
+</html>

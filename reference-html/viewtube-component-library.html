@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ViewTube Component Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   PAGE CHROME — library scaffolding only.
+   Component styles below are traced 1:1 from
+   src/views/dashboard/toolboxWidgetSystem.css and the
+   inline/Tailwind styles inside each widget's TSX.
+═══════════════════════════════════════════════════════════ */
+* { box-sizing: border-box; }
+body { background: #fff; color: #000; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; margin: 0; }
+.lib-wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 80px; }
+.lib-hero { border: 3px solid #000; border-radius: 12px; overflow: hidden; margin-bottom: 28px; box-shadow: 4px 4px 0 0 rgba(0,0,0,0.15); }
+.lib-hero-bar { display: flex; flex-wrap: wrap; }
+.lib-hero-bar span { flex: 1; height: 10px; min-width: 24px; }
+.lib-hero-body { padding: 18px 20px; border-top: 3px solid #000; }
+.lib-hero h1 { margin: 0 0 6px; font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em; line-height: 0.95; }
+.lib-hero p { margin: 0; font-size: 12px; font-weight: 700; opacity: 0.65; max-width: 62ch; line-height: 1.5; }
+.lib-section { margin-top: 40px; }
+.lib-section > h2 { display: inline-flex; align-items: center; gap: 10px; background: #000; color: #fff; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 14px; border-radius: 8px; margin: 0 0 6px; }
+.lib-section > h2 .idx { background: #fff; color: #000; border-radius: 4px; padding: 1px 6px; font-size: 11px; }
+.lib-section > .sec-note { font-size: 12px; font-weight: 600; opacity: 0.7; margin: 6px 0 16px; max-width: 78ch; line-height: 1.5; }
+.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.lib-card { border: 2px solid #000; border-radius: 12px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.lib-card.span2 { grid-column: span 2; }
+@media (max-width: 700px) { .lib-card.span2 { grid-column: span 1; } }
+.lib-card-head { padding: 8px 12px; border-bottom: 2px solid #000; background: #f5f5f5; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lib-card-head b { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; }
+.lib-card-head .tag { font-size: 9px; font-weight: 900; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; border: 1.5px solid #000; white-space: nowrap; }
+.tag.system { background: #C9F830; }
+.tag.hardcoded { background: #FF8AAF; }
+.tag.bug { background: #00CCFF; }
+.lib-card-body { padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.lib-card-spec { border-top: 1.5px dashed rgba(0,0,0,0.25); padding: 8px 12px 10px; font-size: 10px; line-height: 1.55; font-weight: 600; color: #444; background: #fafafa; }
+.lib-card-spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; background: #eee; border-radius: 3px; padding: 0 3px; color: #000; }
+.lib-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.demo-note { font-size: 9px; font-weight: 900; text-transform: uppercase; opacity: 0.4; letter-spacing: 0.06em; }
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.swatch { border: 2px solid #000; border-radius: 8px; overflow: hidden; }
+.swatch .chip { height: 44px; border-bottom: 2px solid #000; }
+.swatch .meta { padding: 5px 7px; font-size: 8.5px; font-weight: 900; text-transform: uppercase; line-height: 1.4; }
+.swatch .meta small { display: block; font-weight: 700; opacity: 0.55; text-transform: none; }
+.derive { display: flex; align-items: stretch; gap: 0; border: 2px solid #000; border-radius: 10px; overflow: hidden; }
+.derive > div { flex: 1; padding: 10px 8px; font-size: 9px; font-weight: 900; text-transform: uppercase; text-align: center; }
+.derive > div small { display: block; font-weight: 700; text-transform: none; opacity: 0.75; margin-top: 3px; }
+.derive > div + div { border-left: 2px solid #000; }
+
+/* ═══════════════════════════════════════════════════════════
+   TOOLBOX UI SYSTEM — verbatim from
+   src/views/dashboard/toolboxWidgetSystem.css
+═══════════════════════════════════════════════════════════ */
+.dashboard-barrier {
+  --gap: 12px; --padding: 12px; --stroke: 4px; --radius: 12px; --base-height: 32px;
+  --header-height: 40px; --shadow-offset: 6px;
+  --transition: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bg-widget: #ffffff; --bg-inner: #f5f5f5; --text-main: #000000;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+.dashboard-barrier .vt-widget {
+  width: 100%; background: var(--bg-widget); overflow: hidden; position: relative;
+  display: flex; flex-direction: column; flex-shrink: 0;
+  border: 3px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: var(--radius); transition: all var(--transition);
+  box-shadow: 3px 3px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent);
+}
+.dashboard-barrier .vt-widget-header {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-height); min-height: var(--header-height);
+  background-color: var(--widget-color, #40C6E9);
+  border-bottom: 3px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  user-select: none; position: relative; z-index: 20;
+}
+.dashboard-barrier .vt-widget-header .left { display: flex; align-items: center; height: 100%; flex: 1; overflow: hidden; }
+.dashboard-barrier .icon-rail {
+  width: var(--header-height); height: 100%; display: flex; align-items: center; justify-content: center;
+  background-color: rgba(255,255,255,0.35);
+  border-right: 3px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  flex-shrink: 0; color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  font-weight: 900; font-size: 16px;
+}
+.dashboard-barrier .vt-widget-header .title {
+  font-weight: 900; text-transform: uppercase; letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  line-height: 0.9; font-size: 17px; padding-left: 10px; user-select: none;
+  display: flex; flex-direction: column; justify-content: center; height: 100%;
+}
+.dashboard-barrier .vt-widget-header .toggle { display: flex; align-items: center; gap: 8px; padding-right: 8px; height: 100%; }
+.dashboard-barrier .vt-widget-body { background: var(--bg-widget); padding: 10px; color: var(--text-main); display: flex; flex-direction: column; flex: 1; }
+.dashboard-barrier .widget-header-btn {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  background-color: rgba(255,255,255,0.35);
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 6px; cursor: pointer; transition: all 0.15s cubic-bezier(0.4,0,0.2,1);
+  color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  box-shadow: none; flex-shrink: 0; padding: 0; font-size: 10px; font-weight: 900;
+}
+.dashboard-barrier .widget-header-btn:hover { background-color: rgba(255,255,255,0.5); }
+.dashboard-barrier .widget-header-btn:active { transform: scale(0.95); }
+.dashboard-barrier .widget-ai-cost-chip {
+  height: 22px; min-width: 34px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 6px; background: rgba(255,255,255,0.7); color: #000;
+  font-size: 10px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase;
+  box-shadow: 2px 2px 0px 0px color-mix(in srgb, var(--widget-color, #000) 40%, black);
+}
+/* shell corner control cluster — WidgetShell.tsx:314 */
+.shell-ctl {
+  width: 22px; height: 22px; border-radius: 5px; border: 2px solid #000; background: #fff; color: #000;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: all 0.15s ease; font-size: 11px; font-weight: 900; line-height: 1; padding: 0;
+}
+.shell-ctl:hover { transform: scale(1.1); }
+.shell-ctl:active { transform: scale(0.95); }
+.shell-ctl.on { background: #000; color: #fff; }
+.ctl-grid { display: grid; grid-template-columns: repeat(2, 22px); grid-template-rows: repeat(2, 22px); gap: 3px; }
+
+/* Inputs — note the FULL-STRENGTH color border and the #00CCFF fallback */
+.dashboard-barrier .vt-input, .dashboard-barrier .vt-textarea {
+  box-sizing: border-box; width: 100%; padding: 10px 14px;
+  border: 2px solid var(--widget-color, #00CCFF);
+  border-radius: 6px; background: #fff; font-size: 12px; font-weight: 700; font-family: inherit;
+  color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dashboard-barrier .vt-textarea { resize: vertical; min-height: 60px; }
+.dashboard-barrier .vt-select {
+  width: 100%; height: 28px; padding: 0 28px 0 10px;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 8px; background: var(--widget-color, #00CCFF); color: #000;
+  font-size: 10px; font-weight: 900; font-family: inherit; text-transform: uppercase; letter-spacing: 0.06em;
+  outline: none; cursor: pointer;
+  box-shadow: 2px 2px 0 0 color-mix(in srgb, var(--widget-color, #000) 40%, transparent);
+  transition: box-shadow 0.15s, transform 0.15s; appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+}
+.dashboard-barrier .vt-select:focus { box-shadow: none; transform: translate(2px, 2px); }
+.dashboard-barrier .vt-dropdown { position: relative; width: 100%; user-select: none; }
+.dashboard-barrier .vt-dropdown-trigger {
+  height: 28px; width: 100%;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 8px; background: var(--widget-color, #00CCFF); color: #000;
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--widget-color, #000) 40%, transparent);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 10px; cursor: pointer;
+  font: 900 10px/1 "Inter", ui-sans-serif, sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
+  position: relative; z-index: 3; transition: transform 90ms linear, box-shadow 90ms linear;
+}
+.dashboard-barrier .vt-dropdown-trigger:active { transform: translate(2px, 2px); box-shadow: none; }
+.dashboard-barrier .vt-dropdown.active .vt-dropdown-trigger { box-shadow: none; border-radius: 8px 8px 0 0; transform: none; }
+.dashboard-barrier .vt-dropdown-menu {
+  position: absolute; top: calc(100% - 2px); left: 0; width: 100%; max-height: 110px; overflow-y: auto;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 0 0 8px 8px; background: #fff;
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--widget-color, #000) 40%, transparent);
+  display: none; z-index: 20;
+}
+.dashboard-barrier .vt-dropdown.active .vt-dropdown-menu { display: block; }
+.dashboard-barrier .vt-dropdown-item {
+  min-height: 30px; border-bottom: 1px solid rgba(0,0,0,0.12); display: flex; align-items: center; padding: 0 10px;
+  font: 900 9px/1 "Inter", ui-sans-serif, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; background: #fff; color: #000;
+}
+.dashboard-barrier .vt-dropdown-item:last-child { border-bottom: 0; }
+.dashboard-barrier .vt-dropdown-item:hover { background: color-mix(in srgb, var(--widget-color, #00CCFF) 35%, #fff 65%); }
+
+/* Buttons */
+.dashboard-barrier .vt-button {
+  padding: 8px 16px; background: #fff;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  border-radius: 6px; font-weight: 900; text-transform: uppercase; font-size: 11px;
+  color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.2s ease; font-family: inherit;
+  box-shadow: 3px 3px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent);
+}
+.dashboard-barrier .vt-button.primary { background: var(--widget-color, #4FFF5B); }
+.dashboard-barrier .vt-button.secondary { background: color-mix(in srgb, var(--widget-color, #000) 30%, white); }
+.dashboard-barrier .vt-button:hover { transform: translate(1.5px, 1.5px); box-shadow: 1.5px 1.5px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent); }
+.dashboard-barrier .vt-button:active { transform: translate(3px, 3px); box-shadow: 0px 0px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent); }
+.dashboard-barrier .vt-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Tab groups (toggles) */
+.dashboard-barrier .vt-tab-group {
+  display: flex; gap: 2px; background: #f5f5f5; padding: 3px; border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+}
+.dashboard-barrier .vt-tab-btn {
+  flex: 1; padding: 4px 8px; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 6px;
+  background: transparent; border: 2px solid transparent; border-radius: 6px; cursor: pointer;
+  font-size: 9px; font-weight: 900; text-transform: uppercase; transition: all 0.15s ease; font-family: inherit;
+  color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+}
+.dashboard-barrier .vt-tab-btn.active {
+  background: var(--widget-color, #FFB570);
+  border-color: color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  box-shadow: 1px 1px 0px 0px color-mix(in srgb, var(--widget-color, #000) 60%, black);
+}
+.dashboard-barrier .mini-module { background: var(--bg-widget); border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.dashboard-barrier .mini-module .mm-header { padding: 6px 10px; font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background-color: rgba(255,255,255,0.35); border-bottom: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black); }
+
+/* ═══ HARDCODED / OFF-SYSTEM STYLES traced from widget TSX ═══ */
+/* CommunityPostWidget.tsx:354 — Archive & Calendar icon buttons */
+.cp-icon-btn {
+  padding: 8px; border: 2px solid #000; border-radius: 8px; background: #fff; cursor: pointer;
+  box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); font-size: 14px; line-height: 1; transition: all 0.1s ease;
+}
+.cp-icon-btn:hover { background: #f3f4f6; }
+.cp-icon-btn:active { box-shadow: none; transform: translate(2px, 2px); }
+/* CommunityPostWidget.tsx:318 — + ADD OPTION (no shadow, no press feedback) */
+.cp-add-option { width: 100%; height: 24px; font-size: 9px; font-weight: 900; text-transform: uppercase; border: 2px solid #000; border-radius: 4px; background: #fff; cursor: pointer; font-family: inherit; }
+.cp-add-option:hover { background: #f3f4f6; }
+/* CommunityPostWidget.tsx:199 — upload tile */
+.cp-upload-tile { padding: 12px; background: #fff; border: 2px solid #000; border-radius: 12px; box-shadow: 4px 4px 0px 0px rgba(0,0,0,1); display: inline-flex; }
+.cp-dropzone { border: 2px dashed #000; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: #f9fafb; }
+/* WidgetRenderer.tsx:996 — Quick Actions launchers */
+.qa-btn { height: 40px; border: 2px solid #000; border-radius: 10px; font-size: 9px; font-weight: 900; text-transform: uppercase; box-shadow: 2px 2px 0 0 #000; cursor: pointer; font-family: inherit; padding: 0 10px; }
+/* AIJournalWidget.tsx:180 — micro-poll YES/NO */
+.pulse-yes, .pulse-no { height: 24px; padding: 0 8px; border: 2px solid #000; border-radius: 6px; font-size: 9px; font-weight: 900; box-shadow: 1px 1px 0px 0px #000; cursor: pointer; font-family: inherit; text-transform: uppercase; transition: all 0.1s; }
+.pulse-yes { background: #4FFF5B; }
+.pulse-no { background: #FF3399; }
+.pulse-yes:hover, .pulse-no:hover { transform: translateY(0.5px); box-shadow: none; }
+.pulse-check { height: 24px; width: 24px; background: #000; color: #fff; border-radius: 6px; border: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 11px; }
+.pulse-card { background: #fff; border: 2px solid #000; border-radius: 12px; padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: all 0.15s; }
+.pulse-card:hover { box-shadow: 2px 2px 0px 0px #000; }
+.pulse-refill { width: 100%; padding: 8px 0; border: 2px dashed #000; border-radius: 12px; font-size: 9px; font-weight: 900; text-transform: uppercase; opacity: 0.4; background: transparent; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.pulse-refill:hover { opacity: 1; }
+/* GoalsTrackerWidget.tsx:81 — metric rail buttons */
+.goal-rail-btn { padding: 4px 3px; border: 2px solid #000; border-radius: 6px; font-size: 11px; font-weight: 1000; text-transform: uppercase; cursor: pointer; box-shadow: 2px 2px 0 0 rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.1; width: 74px; font-family: inherit; }
+.goal-rail-btn small { font-size: 8px; font-weight: 900; }
+/* GoalsTrackerWidget.tsx:189 — badge */
+.goal-badge { height: 32px; border: 2px solid #000; border-radius: 4px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; box-shadow: 2px 2px 0 0 rgba(0,0,0,1); white-space: nowrap; }
+/* DailyOracleWidget.tsx:138 — advice card */
+.oracle-card { display: flex; background: #fff; border: 2px solid #000; border-radius: 12px; overflow: hidden; align-items: center; }
+.oracle-card .stripe { width: 6px; align-self: stretch; flex-shrink: 0; }
+.oracle-card .body { flex: 1; padding: 10px 12px; font-size: 10px; font-weight: 700; line-height: 1.4; display: flex; align-items: center; gap: 10px; }
+/* DashboardHeader.tsx:45 — Layout Options / token buttons */
+.hdr-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #000; border-radius: 6px; padding: 8px 12px; box-shadow: 2px 2px 0 0 #000; cursor: pointer; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; font-family: inherit; transition: all 0.15s ease; }
+.hdr-btn:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 0 #000; }
+.hdr-btn:active { transform: translateY(1px); box-shadow: 1px 1px 0 0 #000; }
+/* DashboardHeader.tsx:52 — dropdown menus */
+.hdr-menu { width: 210px; background: #fff; border: 3px solid #000; box-shadow: 4px 4px 0 0 #000; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
+.hdr-menu .items { display: flex; flex-direction: column; padding: 8px; gap: 4px; background: #fff; }
+.hdr-menu .item { text-align: left; padding: 8px 12px; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; border: 2px solid transparent; border-radius: 4px; background: transparent; cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 8px; transition: all 0.1s; }
+.hdr-menu .item:hover { background: #C9F830; border-color: #000; }
+.hdr-menu .item.pink:hover { background: #FF83EA; }
+.hdr-menu .item.cyan:hover { background: #24D3FF; }
+.hdr-menu .footer { border-top: 2px solid #000; padding: 8px; background: #eee; }
+.hdr-menu .footer button { width: 100%; padding: 8px 12px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; background: #fff; border: 2px solid #000; box-shadow: 2px 2px 0 0 #000; border-radius: 4px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.hdr-menu .footer button:hover { background: #FF1744; color: #fff; }
+/* DashboardHeader.tsx:108 — header KPI card (solid black shadow) */
+.kpi-hdr-card { display: flex; flex-direction: column; background: #fff; border: 2px solid #000; border-radius: 4px; box-shadow: 2px 2px 0px 0px rgba(0,0,0,1); overflow: hidden; width: 110px; height: 64px; flex-shrink: 0; }
+.kpi-hdr-card .strip { border-bottom: 2px solid #000; height: 14px; display: flex; align-items: center; justify-content: center; }
+.kpi-hdr-card .strip span { font-size: 7.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: #000; line-height: 1; }
+.kpi-hdr-card .val { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 2px 4px 0; }
+.kpi-hdr-card .val b { font-size: 14px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+.kpi-hdr-card .val i { font-size: 8.5px; font-weight: 900; font-style: normal; line-height: 1; }
+.kpi-hdr-card .bars { display: flex; align-items: flex-end; gap: 1.5px; padding: 0 4px; height: 14px; margin-top: auto; }
+.kpi-hdr-card .bars i { flex: 1; border: 1px solid rgba(0,0,0,0.15); border-bottom: none; border-radius: 1px 1px 0 0; }
+/* WidgetRenderer.tsx:775 — kpi-cluster cards (COLORED solid shadow) */
+.kpi-cluster-card { background: #fff; border: 2px solid #000; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; width: 128px; }
+.kpi-cluster-card .strip { border-bottom: 2px solid #000; height: 20px; display: flex; justify-content: center; align-items: center; }
+.kpi-cluster-card .strip span { font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; color: #000; }
+.kpi-cluster-card .body { padding: 8px 6px; text-align: center; }
+.kpi-cluster-card .body b { font-size: 18px; font-weight: 900; letter-spacing: -0.04em; }
+.kpi-cluster-card .body small { display: block; font-size: 8px; font-weight: 900; opacity: 0.4; text-transform: uppercase; margin-top: 2px; }
+/* AskMeWidget.tsx:260 — chat bubbles */
+.chat-col { display: flex; flex-direction: column; gap: 8px; }
+.chat-bubble { max-width: 85%; padding: 8px 10px; border: 2px solid #000; border-radius: 10px; font-size: 11px; font-weight: 700; line-height: 1.4; }
+.chat-bubble.user { align-self: flex-end; background: var(--widget-color, #579AFF); color: #fff; box-shadow: 2px 2px 0 0 #000; }
+.chat-bubble.ai { align-self: flex-start; background: #fff; color: #000; box-shadow: 2px 2px 0 0 var(--widget-color, rgba(64,198,233,0.4)); }
+.chat-thinking { align-self: flex-start; padding: 8px 12px; background: #f0f0f0; border: 2px solid #000; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 900; text-transform: uppercase; opacity: 0.7; }
+/* CommentReplyWidget.tsx:332 — comment card */
+.comment-card { border: 3px solid #000; border-radius: 12px; padding: 10px; background: #fff; display: flex; flex-direction: column; gap: 8px; box-shadow: 3px 3px 0 0 rgba(0,0,0,0.05); }
+.comment-thumb { width: 80px; aspect-ratio: 16/9; background: #000; border: 3px solid #000; border-radius: 8px; box-shadow: 2px 2px 0 0 rgba(0,0,0,0.5); flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 8px; font-weight: 900; }
+.comment-check { width: 22px; height: 22px; border: 3px solid #000; border-radius: 6px; background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; font-size: 11px; }
+.comment-check.on { background: #000; }
+/* ThumbnailLabWidget.tsx:133 — inline 3-way tab bar (per-tab hardcoded colors) */
+.thumb-tabbar { display: flex; gap: 0; background: #f5f5f5; padding: 3px; border-radius: 8px; border: 2px solid #000; }
+.thumb-tab { flex: 1; padding: 5px 4px; background: transparent; color: rgba(0,0,0,0.4); border: 2px solid transparent; border-radius: 6px; font-size: 9px; font-weight: 900; text-transform: uppercase; cursor: pointer; font-family: inherit; }
+.thumb-tab.active { color: #000; border-color: #000; box-shadow: 1px 1px 0 0 #000; }
+/* consistency heatmap — WidgetRenderer.tsx:606 */
+.heat-cell { aspect-ratio: 1/1; border: 2px solid #000; border-radius: 8px; min-width: 24px; }
+/* credit meter — DashboardHeader.tsx:140 */
+.meter { width: 132px; height: 7px; border: 1px solid #000; border-radius: 999px; background: #fff; overflow: hidden; }
+.meter i { display: block; height: 100%; }
+/* status badge — WidgetRenderer.tsx:96 */
+.status-badge { height: 28px; padding: 0 8px; border: 3px solid #000; border-radius: 6px; display: inline-flex; align-items: center; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.35); }
+/* ticker — DashboardHeader.tsx:281 */
+.ticker { display: flex; align-items: stretch; border: 3px solid #000; border-radius: 8px; overflow: hidden; height: 40px; background: #fff; }
+.ticker .live { background: #000; color: #C9F830; font-weight: 900; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; padding: 0 12px; display: flex; align-items: center; flex-shrink: 0; }
+.ticker .feed { flex: 1; display: flex; align-items: center; gap: 18px; padding: 0 14px; overflow: hidden; white-space: nowrap; font-size: 11px; font-weight: 900; }
+.ticker .gear { background: #000; color: #fff; border: none; border-left: 3px solid #000; padding: 0 12px; cursor: pointer; }
+.rings-wrap { display: flex; align-items: center; gap: 14px; }
+
+/* ═══════════════════════════════════════════════════════════
+   PROPOSED V2 EXTENSIONS — new tokens to add to
+   toolboxWidgetSystem.css. Everything still derives from
+   --widget-color; data-colored controls just override it.
+═══════════════════════════════════════════════════════════ */
+/* v2 · square icon buttons — vt-button geometry, any of the 3 fills */
+.dashboard-barrier .vt-button.icon { width: 36px; height: 36px; padding: 0; flex-shrink: 0; font-size: 15px; }
+.dashboard-barrier .vt-button.icon.sm { width: 28px; height: 28px; font-size: 12px; }
+
+/* v2 · large size — bigger face, deeper 4px shadow, same press physics */
+.dashboard-barrier .vt-button.lg { padding: 12px 22px; font-size: 13px; border-radius: 8px;
+  box-shadow: 4px 4px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent); }
+.dashboard-barrier .vt-button.lg:hover { transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent); }
+.dashboard-barrier .vt-button.lg:active { transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px color-mix(in srgb, var(--widget-color, #000) 50%, transparent); }
+.dashboard-barrier .vt-button.icon.lg { width: 48px; height: 48px; padding: 0; font-size: 20px; }
+
+/* v2 · split-left — icon cell divided by an ink rule, echoes the header icon-rail */
+.dashboard-barrier .vt-button.split { padding: 0; overflow: hidden; text-align: left; align-items: stretch; gap: 0; }
+.dashboard-barrier .vt-button.split .split-icon {
+  width: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: rgba(255,255,255,0.45);
+  border-right: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+}
+.dashboard-barrier .vt-button.split:not(.primary):not(.secondary) .split-icon {
+  background: color-mix(in srgb, var(--widget-color, #000) 30%, white);
+}
+.dashboard-barrier .vt-button.split .split-label { padding: 9px 14px 9px 10px; flex: 1; display: flex; align-items: center; gap: 6px; }
+.dashboard-barrier .vt-button.split.lg .split-icon { width: 44px; font-size: 18px; }
+.dashboard-barrier .vt-button.split.lg .split-label { padding: 13px 18px 13px 12px; }
+
+/* v2 · inputs — ink stroke + tint fill at rest; white fill + neon glow on focus */
+.dashboard-barrier .vt-input.v2, .dashboard-barrier .vt-textarea.v2 {
+  border: 2px solid color-mix(in srgb, var(--widget-color, #000) 60%, black);
+  background: color-mix(in srgb, var(--widget-color, #fff) 6%, white);
+  transition: border-color 0.15s, box-shadow 0.25s ease, background-color 0.25s;
+  caret-color: var(--widget-color, #000);
+}
+.dashboard-barrier .vt-input.v2:focus, .dashboard-barrier .vt-textarea.v2:focus {
+  border-color: var(--widget-color, #000);
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--widget-color, #0ff) 35%, transparent),
+    0 0 8px 2px color-mix(in srgb, var(--widget-color, #0ff) 55%, transparent);
+}
+
+/* Lucide icons — inline sprite, stroke follows text color */
+.li { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.li.s16 { width: 16px; height: 16px; }
+.li.s20 { width: 20px; height: 20px; }
+.li.s12 { width: 12px; height: 12px; }
+.comment-check:not(.on) .li { display: none; }
+</style>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="lc-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+  <symbol id="lc-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="lc-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="lc-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+  <symbol id="lc-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+  <symbol id="lc-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="lc-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></symbol>
+  <symbol id="lc-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="lc-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="lc-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="lc-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="lc-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+  <symbol id="lc-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="lc-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="lc-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="lc-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.8.8-2.9a2 2 0 0 1 .5-.8z"/></symbol>
+  <symbol id="lc-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="lc-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="lc-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="lc-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="lc-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="lc-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="lc-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="lc-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="lc-check-square" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="lc-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="lc-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="lc-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="lc-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="lc-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="lc-grip" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="lc-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="lc-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="lc-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+</svg>
+
+<div class="dashboard-barrier">
+<div class="lib-wrap">
+
+  <div class="lib-hero">
+    <div class="lib-hero-bar">
+      <span style="background:#FF1744"></span><span style="background:#FF3399"></span><span style="background:#FF83EA"></span><span style="background:#FF8AAF"></span><span style="background:#FFB570"></span><span style="background:#FFE357"></span><span style="background:#C9F830"></span><span style="background:#4FFF5B"></span><span style="background:#00D2FF"></span><span style="background:#40C6E9"></span><span style="background:#579AFF"></span><span style="background:#B191FF"></span>
+    </div>
+    <div class="lib-hero-body">
+      <h1>ViewTube Component Library</h1>
+      <p>Every control traced from the dashboard source (<code>src/views/dashboard/</code>). Tags mark provenance: <b style="background:#C9F830;padding:0 4px;border-radius:3px">SYSTEM</b> = the canonical <code>toolboxWidgetSystem.css</code> classes driven by <code>--widget-color</code> · <b style="background:#FF8AAF;padding:0 4px;border-radius:3px">HARDCODED</b> = inline/Tailwind styles baked into one widget · <b style="background:#00CCFF;padding:0 4px;border-radius:3px">BUG</b> = the blue-input fallback. Everything is live — click the toggles, press the buttons.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ 1. FOUNDATIONS ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">01</span> Foundations — Module Palette &amp; The Color Formula</h2>
+    <p class="sec-note">Each widget declares one <code>headerColor</code> in <code>WidgetRegistry.ts</code>. The shell sets it as <code>--widget-color</code>, and ALL system components derive three values from it: <b>ink</b> = <code>color-mix(color 60%, black)</code> for strokes &amp; text, <b>shadow</b> = <code>color-mix(color 50%, transparent)</code>, and <b>tint</b> = <code>color-mix(color 30%, white)</code> for secondary fills. That single variable is why on-system modules read monochromatic.</p>
+    <div class="lib-grid">
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Derivation — Community Post (#FF1744)</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div class="derive">
+            <div style="background:#FF1744;color:#fff">BASE<small>--widget-color</small></div>
+            <div style="background:color-mix(in srgb, #FF1744 60%, black);color:#fff">INK<small>60% + black → strokes/text</small></div>
+            <div style="background:color-mix(in srgb, #FF1744 50%, white)">SHADOW<small>50% + transparent</small></div>
+            <div style="background:color-mix(in srgb, #FF1744 30%, white)">TINT<small>30% + white → secondary</small></div>
+          </div>
+          <div class="derive">
+            <div style="background:#FF83EA">BASE<small>Comment Responder</small></div>
+            <div style="background:color-mix(in srgb, #FF83EA 60%, black);color:#fff">INK</div>
+            <div style="background:color-mix(in srgb, #FF83EA 50%, white)">SHADOW</div>
+            <div style="background:color-mix(in srgb, #FF83EA 30%, white)">TINT</div>
+          </div>
+          <div class="derive">
+            <div style="background:#C9F830">BASE<small>Goals Tracker</small></div>
+            <div style="background:color-mix(in srgb, #C9F830 60%, black)">INK</div>
+            <div style="background:color-mix(in srgb, #C9F830 50%, white)">SHADOW</div>
+            <div style="background:color-mix(in srgb, #C9F830 30%, white)">TINT</div>
+          </div>
+        </div>
+        <div class="lib-card-spec">Source: <code>toolboxWidgetSystem.css</code> — every stroke is <code>color-mix(in srgb, var(--widget-color) 60%, black)</code>, every system shadow <code>...50%, transparent)</code>.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Widget palette — WidgetRegistry.ts</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div class="swatch-grid">
+            <div class="swatch"><div class="chip" style="background:#FF1744"></div><div class="meta">#FF1744<small>Community Post · Alerts · Burnout</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FF83EA"></div><div class="meta">#FF83EA<small>Comment Responder · Image Gen · Title Rewriter</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FF3399"></div><div class="meta">#FF3399<small>Superfan · Brain Hub · Keyword Overlap</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FF8AAF"></div><div class="meta">#FF8AAF<small>Daily Oracle</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FFB570"></div><div class="meta">#FFB570<small>Calendar · Tasks · Description Editor</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FFE357"></div><div class="meta">#FFE357<small>Upload Scheduler (#FFFF61 Video Mgr)</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#C9F830"></div><div class="meta">#C9F830<small>Channel Overview · Goals · Revenue</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#4FFF5B"></div><div class="meta">#4FFF5B<small>Quick Actions · Cadence · Keyword Engine</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#00D2FF"></div><div class="meta">#00D2FF<small>Realtime · Thumb AI · Tag Gen · Settings</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#40C6E9"></div><div class="meta">#40C6E9<small>Ask Me · AI Prompt · Audience Matrix</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#579AFF"></div><div class="meta">#579AFF<small>Recent Uploads</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#B191FF"></div><div class="meta">#B191FF<small>AI Journal</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#FF00FF"></div><div class="meta">#FF00FF<small>Publish Momentum · Algo Benchmark</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#CC00FF"></div><div class="meta">#CC00FF<small>Hashtag Analyzer</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#00CCFF"></div><div class="meta">#00CCFF<small>Reach Funnel — ALSO the input fallback</small></div></div>
+            <div class="swatch"><div class="chip" style="background:#70FFCB"></div><div class="meta">#70FFCB<small>Journal “Projects” category</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 2. MODULE CHROME ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">02</span> Module Chrome — Widget Shell</h2>
+    <p class="sec-note">The <code>vt-widget</code> shell: 3px ink border, module-color header, 35%-white icon rail, and the 2×2 corner control cluster (<code>?</code> info toggle, close, drag, and collapse) which is <em>off-system</em>: always pure black 2px strokes on white, scale-on-hover, regardless of module color.</p>
+    <div class="lib-grid">
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Shell — Community Post</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF1744">
+          <div class="vt-widget">
+            <div class="vt-widget-header">
+              <div class="left"><div class="icon-rail"><svg class="li s20"><use href="#lc-users"/></svg></div><span class="title">Community<br>Post</span></div>
+              <div style="flex:1;display:flex;justify-content:center">
+                <div class="vt-tab-group" style="width:110px;padding:2px" data-tabs>
+                  <button class="vt-tab-btn active" style="padding:4px;font-size:9px">WRITE</button>
+                  <button class="vt-tab-btn" style="padding:4px;font-size:9px">CREATE</button>
+                </div>
+              </div>
+              <div class="toggle">
+                <span class="widget-ai-cost-chip">8T</span>
+                <div class="ctl-grid">
+                  <button class="shell-ctl" data-info><svg class="li s12"><use href="#lc-help"/></svg></button><button class="shell-ctl"><svg class="li s12"><use href="#lc-x"/></svg></button>
+                  <button class="shell-ctl" style="cursor:grab"><svg class="li s12"><use href="#lc-grip"/></svg></button><button class="shell-ctl"><svg class="li s12"><use href="#lc-minus"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="vt-widget-body"><span class="demo-note">widget body — 10px padding, white ground</span></div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>WidgetShell.tsx</code> + <code>toolboxWidgetSystem.css:36</code>. Border <code>3px ink</code>, shadow <code>3px 3px 0 color-mix(50%, transparent)</code>. Corner cluster (<code>WidgetShell.tsx:314</code>) is hardcoded <code>border-black bg-white</code>.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Shell — Comment Responder</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF83EA">
+          <div class="vt-widget">
+            <div class="vt-widget-header">
+              <div class="left"><div class="icon-rail"><svg class="li s20"><use href="#lc-message"/></svg></div><span class="title">Comment<br>Responder</span></div>
+              <div style="flex:1;display:flex;justify-content:center">
+                <div class="vt-tab-group" style="width:90px;padding:2px" data-tabs>
+                  <button class="vt-tab-btn active" style="padding:4px;font-size:9px">NEW</button>
+                  <button class="vt-tab-btn" style="padding:4px;font-size:9px">OLD</button>
+                </div>
+              </div>
+              <div class="toggle"><div class="ctl-grid">
+                <button class="shell-ctl" data-info><svg class="li s12"><use href="#lc-help"/></svg></button><button class="shell-ctl"><svg class="li s12"><use href="#lc-x"/></svg></button>
+                <button class="shell-ctl" style="cursor:grab"><svg class="li s12"><use href="#lc-grip"/></svg></button><button class="shell-ctl"><svg class="li s12"><use href="#lc-minus"/></svg></button>
+              </div></div>
+            </div>
+            <div class="vt-widget-body"><span class="demo-note">the two pink header toggles live here</span></div>
+          </div>
+        </div>
+        <div class="lib-card-spec">Header toggles are <code>vt-tab-group</code> passed as <code>headerContent</code> (<code>CommentReplyWidget.tsx:270</code>, <code>CommunityPostWidget.tsx:233</code>).</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Header micro-buttons &amp; AI cost chip</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row" style="--widget-color:#C9F830">
+            <button class="widget-header-btn">+W</button><button class="widget-header-btn">-W</button>
+            <button class="widget-header-btn">+H</button><button class="widget-header-btn">-H</button>
+            <span class="widget-ai-cost-chip">12T</span>
+            <span class="demo-note">on lime</span>
+          </div>
+          <div class="lib-row" style="--widget-color:#00D2FF">
+            <button class="widget-header-btn">+W</button><button class="widget-header-btn">-W</button>
+            <span class="widget-ai-cost-chip">5T</span>
+            <span class="demo-note">on cyan — same classes, recolored by the variable</span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>widget-header-btn</code>: 24px, translucent white fill, 2px ink stroke, <b>no shadow</b>, <code>scale(0.95)</code> press — deliberately quieter than body buttons.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 3. TOGGLES ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">03</span> Toggles &amp; Tab Groups</h2>
+    <p class="sec-note">One system component — <code>vt-tab-group</code> / <code>vt-tab-btn</code> — renders 2-way to 8-way. Inactive tabs are strokeless and dim; the active tab fills with the module color, gains an ink stroke and a 1px ink shadow. Thumb AI and Thumbnail Lab rebuilt the same look with inline styles and hardcoded per-tab colors instead of the class.</p>
+    <div class="lib-grid">
+      <div class="lib-card">
+        <div class="lib-card-head"><b>2-way · WRITE / CREATE</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF1744">
+          <div class="vt-tab-group" style="max-width:160px" data-tabs>
+            <button class="vt-tab-btn active">WRITE</button>
+            <button class="vt-tab-btn">CREATE</button>
+          </div>
+        </div>
+        <div class="lib-card-spec">Community Post header (<code>CommunityPostWidget.tsx:233</code>) · module #FF1744.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>2-way · NEW / OLD</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF83EA">
+          <div class="vt-tab-group" style="max-width:160px" data-tabs>
+            <button class="vt-tab-btn active">NEW</button>
+            <button class="vt-tab-btn">OLD</button>
+          </div>
+        </div>
+        <div class="lib-card-spec">Comment Responder header (<code>CommentReplyWidget.tsx:270</code>) · module #FF83EA.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>5-way · Post type selector</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF1744">
+          <div class="vt-tab-group" style="min-height:36px" data-tabs>
+            <button class="vt-tab-btn active"><svg class="li s12"><use href="#lc-file-text"/></svg> Text</button>
+            <button class="vt-tab-btn"><svg class="li s12"><use href="#lc-image"/></svg> Image</button>
+            <button class="vt-tab-btn"><svg class="li s12"><use href="#lc-check-square"/></svg> Poll</button>
+            <button class="vt-tab-btn"><svg class="li s12"><use href="#lc-message"/></svg> Img Poll</button>
+            <button class="vt-tab-btn"><svg class="li s12"><use href="#lc-video"/></svg> Video</button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>CommunityPostWidget.tsx:269</code> — TEXT / IMAGE / POLL / IMG POLL / VIDEO, icons from lucide.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>2-way · THUMBNAIL / END SCREEN</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF83EA">
+          <div class="vt-tab-group" data-tabs>
+            <button class="vt-tab-btn active" style="padding:4px;font-size:9px">THUMBNAIL</button>
+            <button class="vt-tab-btn" style="padding:4px;font-size:9px">END SCREEN</button>
+          </div>
+        </div>
+        <div class="lib-card-spec">Image Generator header (<code>ImageGeneratorWidget.tsx:104</code>). Module is pink #FF83EA in the registry — if it renders orange on your build, its <code>headerColor</code> was changed.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>3-way · GENERATE / ANALYZE / A-B</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="thumb-tabbar" data-tabs-hard>
+            <button class="thumb-tab active" data-c="#FF83EA" style="background:#FF83EA">Generate</button>
+            <button class="thumb-tab" data-c="#00D2FF">Analyze</button>
+            <button class="thumb-tab" data-c="#C9F830">A/B Test</button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>ThumbnailLabWidget.tsx:126</code> — inline clone of the tab group, but each tab carries its own hex (#FF83EA / #00D2FF / #C9F830) and the strokes are pure black, ignoring the module variable.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>8-way · AI Journal categories</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body" style="--widget-color:#B191FF">
+          <div class="vt-tab-group" style="flex-wrap:wrap;padding:0" data-tabs-cat>
+            <button class="vt-tab-btn" data-c="#4FFF5B">Site</button>
+            <button class="vt-tab-btn" data-c="#FF83EA">Self</button>
+            <button class="vt-tab-btn active" data-c="#00D2FF" style="background:#00D2FF">Content</button>
+            <button class="vt-tab-btn" data-c="#FFE357">Style</button>
+            <button class="vt-tab-btn" data-c="#FF3399">Goals</button>
+            <button class="vt-tab-btn" data-c="#FFB570">Community</button>
+            <button class="vt-tab-btn" data-c="#B191FF">Plans</button>
+            <button class="vt-tab-btn" data-c="#70FFCB">Projects</button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>AIJournalWidget.tsx:82</code> — the group IS <code>vt-tab-group</code>, but each active tab overrides the fill with its category color via inline <code>backgroundColor</code>, so the active stroke/shadow (from #B191FF ink) no longer match the fill.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Goals Tracker · goal-setter toggle bank</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <div class="vt-tab-group" style="flex:1.2;min-width:170px;--widget-color:#4FFF5B;border:2px solid black" data-tabs>
+              <button class="vt-tab-btn active" style="font-size:10px">TOTAL</button>
+              <button class="vt-tab-btn" style="font-size:9px">DAILY AVERAGE</button>
+            </div>
+            <div class="vt-tab-group" style="flex:1;min-width:120px;--widget-color:#4FFF5B;border:2px solid black" data-tabs>
+              <button class="vt-tab-btn" style="font-size:12px">1</button>
+              <button class="vt-tab-btn" style="font-size:12px">2</button>
+              <button class="vt-tab-btn active" style="font-size:12px">3</button>
+            </div>
+            <div class="vt-tab-group" style="flex:1;min-width:170px;--widget-color:#4FFF5B;border:2px solid black" data-tabs>
+              <button class="vt-tab-btn">DAYS</button>
+              <button class="vt-tab-btn">WEEKS</button>
+              <button class="vt-tab-btn active">MONTHS</button>
+            </div>
+          </div>
+          <div class="lib-row">
+            <div class="vt-tab-group" style="flex:1.2;min-width:170px;--widget-color:#FFE357;border:2px solid black" data-tabs>
+              <button class="vt-tab-btn active" style="font-size:10px">TOTAL</button>
+              <button class="vt-tab-btn" style="font-size:9px">DAILY AVERAGE</button>
+            </div>
+            <span class="demo-note">same toggles re-tinted per metric — the group's --widget-color is swapped to the metric color (Revenue #FFE357)</span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>GoalsTrackerWidget.tsx:240-270</code> — three <code>vt-tab-group</code>s; the widget injects the <em>metric</em> color as <code>--widget-color</code> and forces <code>border: 2px solid black</code> on the group.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 4. BUTTONS ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">04</span> Buttons</h2>
+    <p class="sec-note">The system gives exactly three variants — <code>vt-button</code> (white), <code>.primary</code> (module fill), <code>.secondary</code> (30% tint) — all with 2px ink stroke, ink text, translucent color shadow, and the translate-into-shadow press. Everything else below is a widget doing its own thing.</p>
+    <div class="lib-grid">
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>System trio under different modules</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row" style="--widget-color:#FF83EA">
+            <button class="vt-button secondary"><svg class="li"><use href="#lc-sparkles"/></svg> DRAFT (2)</button>
+            <button class="vt-button primary"><svg class="li"><use href="#lc-send"/></svg> POST (2)</button>
+            <button class="vt-button">+ VIDEOS</button>
+            <span class="demo-note">Comment Responder footer — light-pink / dark-pink / white, all pink stroke + pink shadow, all depress</span>
+          </div>
+          <div class="lib-row" style="--widget-color:#FF1744">
+            <button class="vt-button secondary"><svg class="li"><use href="#lc-sparkles"/></svg> REFINE DRAFT</button>
+            <button class="vt-button primary"><svg class="li"><use href="#lc-send"/></svg> POST TO CHANNEL</button>
+            <button class="vt-button">BROWSE FILES</button>
+            <span class="demo-note">Community Post — same classes, red module</span>
+          </div>
+          <div class="lib-row" style="--widget-color:#40C6E9">
+            <button class="vt-button secondary">TOPIC</button>
+            <button class="vt-button primary"><svg class="li"><use href="#lc-send"/></svg></button>
+            <button class="vt-button"><svg class="li"><use href="#lc-trash"/></svg></button>
+            <span class="demo-note">Ask Me</span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>toolboxWidgetSystem.css:441-474</code>. Hover: translate 1.5px, shadow shrinks to 1.5px. Active: translate 3px, shadow 0 — the button "lands" in its own shadow.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Square icon buttons — black shadow</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <button class="cp-icon-btn" title="Save to Vault"><svg class="li s16"><use href="#lc-archive"/></svg></button>
+            <button class="cp-icon-btn" title="Schedule Post"><svg class="li s16"><use href="#lc-calendar"/></svg></button>
+            <span class="cp-upload-tile"><svg class="li s20"><use href="#lc-upload"/></svg></span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>CommunityPostWidget.tsx:354,360</code> — Tailwind <code>border-2 border-black shadow-[2px_2px_0_0_rgba(0,0,0,1)]</code>: pure black stroke, <b>solid black</b> shadow, presses into shadow. Upload tile uses a 4px black shadow.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>+ ADD OPTION — the dead button</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <button class="cp-add-option">+ ADD OPTION</button>
+          <span class="demo-note">no shadow · no press transform · hover only tints grey</span>
+        </div>
+        <div class="lib-card-spec"><code>CommunityPostWidget.tsx:316</code> — <code>border-2 border-black rounded bg-white hover:bg-gray-100</code>. It skips both the shadow and the active-translate, so it feels inert next to its siblings.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Quick Actions launchers</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px">
+            <button class="qa-btn" style="background:#4FFF5B">Open Studio</button>
+            <button class="qa-btn" style="background:#579AFF">Analytics</button>
+            <button class="qa-btn" style="background:#4FFF5B">Editor</button>
+            <button class="qa-btn" style="background:#579AFF">Projects</button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>WidgetRenderer.tsx:993-1008</code> — inline styles: alternating <code>#4FFF5B / #579AFF</code> by index, black 2px stroke, <b>solid black</b> 2px shadow, and no hover/active states at all.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Micro-poll YES / NO + check</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body" style="--widget-color:#B191FF">
+          <div class="pulse-card">
+            <span style="font-size:10px;font-weight:900">Would you film a collab this month?</span>
+            <span style="display:flex;gap:4px">
+              <button class="pulse-yes">YES</button>
+              <button class="pulse-no">NO</button>
+            </span>
+          </div>
+          <div class="pulse-card">
+            <span style="font-size:10px;font-weight:900">Ideal upload day?</span>
+            <span style="display:flex;gap:4px;align-items:center">
+              <input class="vt-input" style="width:64px;height:24px;padding:2px 6px;font-size:9px;border:2px solid #000;border-radius:6px" placeholder="...">
+              <button class="pulse-check"><svg class="li s12"><use href="#lc-check"/></svg></button>
+            </span>
+          </div>
+          <button class="pulse-refill">Refill the Pulse</button>
+        </div>
+        <div class="lib-card-spec"><code>AIJournalWidget.tsx:178-206</code> — fixed <code>#4FFF5B</code>/<code>#FF3399</code> fills, black stroke, 1px black shadow; the confirm chip is borderless solid black; the refill is a dashed ghost at 40% opacity.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Daily Oracle — advice cards with tinted shadows</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF8AAF">
+          <div class="oracle-card" style="box-shadow:3px 3px 0 0 rgba(87,154,255,0.5)">
+            <div class="stripe" style="background:#579AFF"></div>
+            <div class="body">Analyze which video type gets the best engagement rate and double down. <span style="opacity:.4;font-size:9px;font-weight:900">THIS WEEK</span>
+              <button class="vt-button" style="background:#579AFF;width:42px;height:42px;padding:0;flex-direction:column;gap:2px;flex-shrink:0"><svg class="li"><use href="#lc-arrow-right"/></svg><span style="font-size:7px">GO</span></button>
+            </div>
+          </div>
+          <div class="oracle-card" style="box-shadow:3px 3px 0 0 rgba(255,255,97,0.5)">
+            <div class="stripe" style="background:#FFFF61"></div>
+            <div class="body">Add end screens to your top 5 videos. <span style="opacity:.4;font-size:9px;font-weight:900">20 MIN</span>
+              <button class="vt-button" style="background:#FFFF61;width:36px;height:36px;padding:0;flex-direction:column;gap:2px;flex-shrink:0"><svg class="li"><use href="#lc-arrow-right"/></svg><span style="font-size:7px">GO</span></button>
+            </div>
+          </div>
+          <div class="oracle-card" style="box-shadow:3px 3px 0 0 rgba(79,255,91,0.5);opacity:.5">
+            <div class="stripe" style="background:#4FFF5B"></div>
+            <div class="body" style="text-decoration:line-through">Reply to 10 comments today.
+              <button class="vt-button" style="background:#4FFF5B;width:36px;height:36px;padding:0;flex-shrink:0"><svg class="li"><use href="#lc-check"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DailyOracleWidget.tsx:135-179</code> — each advice item carries its own <code>color</code> + <code>shadowColor: rgba(color, 0.5)</code> pair; card stroke stays black; the action button is a <code>vt-button</code> with its background overridden per item. This is the "many colors, colored shadows" family.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Goals Tracker metric rail</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <button class="goal-rail-btn" style="background:#4FFF5B">SUBS<small style="opacity:.7">64%</small></button>
+            <button class="goal-rail-btn" style="background:#24D3FF">VIEWS<small style="opacity:.7">31%</small></button>
+            <button class="goal-rail-btn" style="background:#FFE357">$REV<small style="opacity:.7">12%</small></button>
+            <button class="goal-rail-btn" style="background:#fff">OTHER<small style="opacity:.35">SET</small></button>
+          </div>
+          <div class="lib-row">
+            <span class="goal-badge" style="background:#4FFF5B">SUBSCRIBERS</span>
+            <span class="goal-badge" style="background:#f5f5f5">1,204</span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>GoalsTrackerWidget.tsx:81-103,189</code> — fill = metric color when a goal exists, white otherwise; black 2px stroke; faint <code>rgba(0,0,0,0.1)</code> shadow. Badges use a <b>solid black</b> shadow instead.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Header buttons — page level</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <button class="hdr-btn"><svg class="li"><use href="#lc-settings"/></svg> Layout Options <svg class="li s12"><use href="#lc-chevron-down"/></svg></button>
+            <button class="hdr-btn" style="padding:6px 10px"><svg class="li s12"><use href="#lc-sparkles"/></svg> CREATOR PRO | 431 CREDITS <svg class="li s12"><use href="#lc-chevron-down"/></svg></button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DashboardHeader.tsx:45,133</code> — black stroke + solid black shadow, but a <em>lift</em> hover (−1px, bigger shadow) instead of the widgets' sink hover. Page chrome is deliberately black-on-white.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 5. INPUTS ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">05</span> Inputs, Text Areas &amp; Dropdowns</h2>
+    <p class="sec-note">System inputs take a 2px border of the <em>full-strength</em> module color (not the ink mix). The catch: the fallback in the CSS is <code>var(--widget-color, #00CCFF)</code> — so any input rendered outside a shell that sets the variable turns <b>blue</b>. Two widgets also hardcode blue/pink borders directly. This is the "all my inputs went blue" bug, demonstrated below.</p>
+    <div class="lib-grid">
+      <div class="lib-card">
+        <div class="lib-card-head"><b>vt-input / vt-textarea — correct</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div style="--widget-color:#FF1744;display:flex;flex-direction:column;gap:8px">
+            <input class="vt-input" placeholder="Option 1" value="Community Post input">
+            <textarea class="vt-textarea" placeholder="What's on your mind? Draft your text post..."></textarea>
+          </div>
+          <div style="--widget-color:#C9F830"><input class="vt-input" placeholder="Goals Tracker input — lime border"></div>
+        </div>
+        <div class="lib-card-spec"><code>toolboxWidgetSystem.css:260</code> — <code>border: 2px solid var(--widget-color)</code>, ink-colored text, white fill.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>The blue-input failure modes</b><span class="tag bug">BUG</span></div>
+        <div class="lib-card-body">
+          <input class="vt-input" placeholder="No --widget-color in scope → #00CCFF fallback">
+          <textarea class="vt-textarea" style="border:2px solid #00D2FF" placeholder="CommentReplyWidget REPLY... — hardcoded #00D2FF inline"></textarea>
+          <textarea class="vt-textarea" style="--widget-color:#FF1744;border-color:#FF83EA" placeholder="Community CREATE prompt — hardcoded border-[#FF83EA] inside the red module"></textarea>
+        </div>
+        <div class="lib-card-spec">Top: the CSS fallback (<code>toolboxWidgetSystem.css:265</code>). Middle: <code>CommentReplyWidget.tsx:468</code> inline <code>border: 2px solid #00D2FF</code>. Bottom: <code>CommunityPostWidget.tsx:387</code> Tailwind <code>border-[#FF83EA]</code>. Three separate ways inputs stop matching their module.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>vt-select — native dropdown</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body">
+          <div style="--widget-color:#00D2FF"><select class="vt-select"><option>Select a video to analyze...</option><option>How I Edit 10x Faster</option><option>My Studio Tour 2026</option></select></div>
+          <div style="--widget-color:#FF1744"><select class="vt-select"><option>Link a video...</option><option>Community post video pick</option></select></div>
+        </div>
+        <div class="lib-card-spec"><code>toolboxWidgetSystem.css:283</code> — module fill, ink stroke, 40%-mix shadow, focus sinks <code>translate(2px,2px)</code>.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>vt-dropdown — custom menu</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="min-height:170px">
+          <div style="--widget-color:#FFB570">
+            <div class="vt-dropdown" data-dropdown>
+              <div class="vt-dropdown-trigger"><span>SORT: RECENT</span><span>▾</span></div>
+              <div class="vt-dropdown-menu">
+                <div class="vt-dropdown-item">RECENT</div>
+                <div class="vt-dropdown-item">MOST VIEWED</div>
+                <div class="vt-dropdown-item">HIGHEST CTR</div>
+                <div class="vt-dropdown-item">A–Z</div>
+              </div>
+            </div>
+          </div>
+          <span class="demo-note">click to open — hover rows tint 35% module color</span>
+        </div>
+        <div class="lib-card-spec"><code>toolboxWidgetSystem.css:314-405</code> — trigger matches vt-select; menu docks below with squared top corners.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 6. KPI CARDS ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">06</span> KPI Cards, Meters &amp; Stat Displays</h2>
+    <div class="lib-grid">
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Top-bar KPI cards — black shadow</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <div class="kpi-hdr-card"><div class="strip" style="background:#40C6E9"><span>Subscribers</span></div><div class="val"><b>92</b><i style="color:#008B00">+50%</i></div><div class="bars"><i style="height:40%;background:#40C6E9;opacity:.5"></i><i style="height:65%;background:#40C6E9;opacity:.6"></i><i style="height:50%;background:#40C6E9;opacity:.55"></i><i style="height:85%;background:#40C6E9;opacity:.8"></i><i style="height:60%;background:#40C6E9;opacity:.65"></i><i style="height:95%;background:#40C6E9;opacity:.95"></i><i style="height:75%;background:#40C6E9;opacity:.75"></i></div></div>
+            <div class="kpi-hdr-card"><div class="strip" style="background:#579AFF"><span>Views (28d)</span></div><div class="val"><b>55.0<span style="font-size:.65em">K</span></b><i style="color:#008B00">+2.1%</i></div><div class="bars"><i style="height:55%;background:#579AFF;opacity:.6"></i><i style="height:70%;background:#579AFF;opacity:.7"></i><i style="height:45%;background:#579AFF;opacity:.5"></i><i style="height:80%;background:#579AFF;opacity:.8"></i><i style="height:65%;background:#579AFF;opacity:.65"></i><i style="height:90%;background:#579AFF;opacity:.9"></i><i style="height:72%;background:#579AFF;opacity:.75"></i></div></div>
+            <div class="kpi-hdr-card"><div class="strip" style="background:#FFE357"><span>Revenue</span></div><div class="val"><b>$128</b><i style="color:#D32F2F">-4.0%</i></div><div class="bars"><i style="height:70%;background:#FFE357;opacity:.75"></i><i style="height:55%;background:#FFE357;opacity:.6"></i><i style="height:62%;background:#FFE357;opacity:.65"></i><i style="height:48%;background:#FFE357;opacity:.55"></i><i style="height:66%;background:#FFE357;opacity:.7"></i><i style="height:52%;background:#FFE357;opacity:.55"></i><i style="height:44%;background:#FFE357;opacity:.5"></i></div></div>
+            <div class="kpi-hdr-card"><div class="strip" style="background:#FF83EA"><span>Watch Hours</span></div><div class="val"><b>1.2<span style="font-size:.65em">K</span></b><i style="color:#008B00">+11%</i></div><div class="bars"><i style="height:35%;background:#FF83EA;opacity:.45"></i><i style="height:50%;background:#FF83EA;opacity:.55"></i><i style="height:64%;background:#FF83EA;opacity:.65"></i><i style="height:58%;background:#FF83EA;opacity:.6"></i><i style="height:76%;background:#FF83EA;opacity:.8"></i><i style="height:88%;background:#FF83EA;opacity:.9"></i><i style="height:95%;background:#FF83EA;opacity:1"></i></div></div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DashboardHeader.tsx:108-124</code> — 110×64, colored label strip, 7-bar sparkline in the strip color, <b>solid black</b> shadow (page chrome rules).</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Channel Overview cluster — rainbow colored shadows</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row">
+            <div class="kpi-cluster-card" style="box-shadow:2px 2px 0 0 #40C6E9"><div class="strip" style="background:#40C6E9"><span>Subscribers</span></div><div class="body"><b>92</b><small>▲ +50</small></div></div>
+            <div class="kpi-cluster-card" style="box-shadow:2px 2px 0 0 #579AFF"><div class="strip" style="background:#579AFF"><span>Views 28d</span></div><div class="body"><b>55.0K</b><small>▲ +2.1%</small></div></div>
+            <div class="kpi-cluster-card" style="box-shadow:2px 2px 0 0 #7A2BFF"><div class="strip" style="background:#7A2BFF"><span style="color:#fff">Watch hrs</span></div><div class="body"><b>0</b><small>—</small></div></div>
+            <div class="kpi-cluster-card" style="box-shadow:2px 2px 0 0 #FF83EA"><div class="strip" style="background:#FF83EA"><span>Velocity</span></div><div class="body"><b>50</b><small>▲ 50</small></div></div>
+            <div class="kpi-cluster-card" style="box-shadow:2px 2px 0 0 #FF4D4D"><div class="strip" style="background:#FF4D4D"><span>Revenue</span></div><div class="body"><b>$0</b><small>—</small></div></div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>WidgetRenderer.tsx:692-796</code> — a fixed 9-color rainbow cycles by index; each card's shadow is <b>solid</b> in its own strip color: <code>boxShadow: 2px 2px 0 0 ${cardColor}</code>.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Credit meter + status badges</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row"><span class="meter"><i style="width:78%;background:#4FFF5B"></i></span><span class="demo-note">&gt;65%</span></div>
+          <div class="lib-row"><span class="meter"><i style="width:45%;background:#FFE357"></i></span><span class="demo-note">30–65%</span></div>
+          <div class="lib-row"><span class="meter"><i style="width:14%;background:#FF8AAF"></i></span><span class="demo-note">&lt;30%</span></div>
+          <div class="lib-row">
+            <span class="status-badge" style="background:#4FFF5B">SYNCED</span>
+            <span class="status-badge" style="background:#FFE357">PENDING</span>
+            <span class="status-badge" style="background:#FF8AAF">FAILED</span>
+          </div>
+        </div>
+        <div class="lib-card-spec">Meter: <code>DashboardHeader.tsx:140</code> (green/yellow/pink thresholds). Badges: <code>WidgetRenderer.tsx:96</code> — 3px stroke, 35%-black shadow.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Upload cadence heatmap</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:280px">
+            <div class="heat-cell" style="background:#f5f5f5"></div>
+            <div class="heat-cell" style="background:#00D2FF"></div>
+            <div class="heat-cell" style="background:#f5f5f5"></div>
+            <div class="heat-cell" style="background:#FFE32E"></div>
+            <div class="heat-cell" style="background:#4FFF5B"></div>
+            <div class="heat-cell" style="background:#f5f5f5"></div>
+            <div class="heat-cell" style="background:#00D2FF"></div>
+            <div class="heat-cell" style="background:#f5f5f5"></div>
+            <div class="heat-cell" style="background:#FFE32E"></div>
+            <div class="heat-cell" style="background:transparent;border:2.5px solid #FF3399"></div>
+            <div class="heat-cell" style="background:transparent;border-style:dashed;border-width:1.5px"></div>
+            <div class="heat-cell" style="background:transparent;border-style:dashed;border-width:1.5px"></div>
+            <div class="heat-cell" style="background:transparent;border-style:dashed;border-width:1.5px"></div>
+            <div class="heat-cell" style="background:transparent;border-style:dashed;border-width:1.5px"></div>
+          </div>
+          <div class="lib-row">
+            <span class="demo-note">■ #00D2FF long · ■ #FFE32E short · ■ #4FFF5B both · pink ring = today · dashed = future</span>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>WidgetRenderer.tsx:588-629</code> — filled cells keep the 2px black stroke; today swaps to a #FF3399 stroke; future days go dashed 1.5px.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 7. GOALS RINGS ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">07</span> Goal Rings &amp; Circular Displays</h2>
+    <div class="lib-grid">
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Concentric goal rings</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="rings-wrap">
+            <div style="display:flex;flex-direction:column;gap:4px;padding-right:8px;border-right:2px solid #000">
+              <button class="goal-rail-btn" style="background:#4FFF5B;width:64px;font-size:10px">SUBS<small style="opacity:.7">64%</small></button>
+              <button class="goal-rail-btn" style="background:#24D3FF;width:64px;font-size:10px">VIEWS<small style="opacity:.7">31%</small></button>
+              <button class="goal-rail-btn" style="background:#FFE357;width:64px;font-size:10px">$REV<small style="opacity:.7">12%</small></button>
+              <button class="goal-rail-btn" style="background:#fff;width:64px;font-size:10px">OTHER<small style="opacity:.35">SET</small></button>
+            </div>
+            <div style="position:relative;width:200px;height:200px">
+              <svg width="200" height="200" viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="#eee" stroke-width="9" style="opacity:.3"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#eee" stroke-width="9" style="opacity:.3"></circle>
+                <circle cx="80" cy="80" r="40" fill="none" stroke="#eee" stroke-width="9" style="opacity:.3"></circle>
+                <circle cx="80" cy="80" r="26" fill="none" stroke="#eee" stroke-width="9" style="opacity:.3"></circle>
+                <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(0,255,0,0.2)" stroke-width="9"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="rgba(255,0,0,0.2)" stroke-width="9"></circle>
+                <circle cx="80" cy="80" r="68" fill="none" stroke="#4FFF5B" stroke-width="9" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="153.8" transform="rotate(-90 80 80)" style="transition:stroke-dashoffset 1s ease-out"></circle>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="#24D3FF" stroke-width="9" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="234.1" transform="rotate(-90 80 80)"></circle>
+                <circle cx="80" cy="80" r="40" fill="none" stroke="#FFE357" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="221.2" transform="rotate(-90 80 80)"></circle>
+              </svg>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+                <div style="font-size:14px;font-weight:800">36%</div>
+                <div style="font-size:8px;font-weight:800;color:rgba(0,0,0,0.4)">AVG PROGRESS</div>
+              </div>
+            </div>
+            <div style="font-size:10px;font-weight:700;line-height:1.6;max-width:220px">
+              Ring radii 68 / 54 / 40 / 26, stroke 9. Track = #eee at 30%. A second overlay ring encodes pace: <b style="color:#0a0">green 20%</b> = ahead of schedule, <b style="color:#c00">red 20%</b> = behind. Progress arc = metric color, round caps, animated via <code>stroke-dashoffset</code>.
+            </div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>GoalsTrackerWidget.tsx:115-177</code>. Ring colors are the metric colors (#4FFF5B / #24D3FF / #FFE357 / #FF83EA) — independent of the widget's lime module color.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Avatar circles</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row" style="align-items:center">
+            <div style="width:80px;height:80px;border-radius:50%;border:2px solid color-mix(in srgb, #d8d8d8 60%, black);background:#eee;box-shadow:4px 4px 0 0 rgba(0,0,0,0.1);display:flex;align-items:center;justify-content:center;opacity:.4"><svg class="li s20"><use href="#lc-trending"/></svg></div>
+            <div style="width:40px;height:40px;border-radius:50%;border:2.5px solid #000;background:#fff;box-shadow:2px 2px 0 0 rgba(0,0,0,1);display:flex;align-items:center;justify-content:center"><svg class="li s16"><use href="#lc-user"/></svg></div>
+            <div style="width:24px;height:24px;border-radius:50%;border:1.5px solid #000;background:#FFB570"></div>
+          </div>
+        </div>
+        <div class="lib-card-spec">Channel avatar (<code>WidgetRenderer.tsx:720</code>, soft shadow) · header avatar (<code>DashboardHeader.tsx:270</code>, solid black shadow) · commenter dot (<code>CommentReplyWidget.tsx:385</code>).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 8. CHAT ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">08</span> Chat &amp; Comment Surfaces</h2>
+    <div class="lib-grid">
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Ask Me chat bubbles</b><span class="tag system">SYSTEM</span></div>
+        <div class="lib-card-body" style="--widget-color:#40C6E9">
+          <div class="chat-col">
+            <div class="chat-bubble user">Why did my views drop last week?</div>
+            <div class="chat-bubble ai"><span style="font-weight:900;color:var(--widget-color)">Insight:</span> Your upload cadence broke on Tuesday — suggested traffic fell 38% in the 72h after.</div>
+            <div class="chat-thinking"><svg class="li s12"><use href="#lc-sparkles"/></svg> Analyzing...</div>
+          </div>
+          <div style="display:flex;gap:6px;padding-top:4px">
+            <button class="vt-button" style="width:36px;height:36px;padding:0"><svg class="li"><use href="#lc-trash"/></svg></button>
+            <textarea class="vt-textarea" style="flex:1;min-height:44px" placeholder="Ask anything about your channel..."></textarea>
+            <button class="vt-button primary" style="width:36px;height:36px;padding:0"><svg class="li"><use href="#lc-send"/></svg></button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>AskMeWidget.tsx:258-312</code> — user bubble: module fill, white text, <b>black</b> shadow. AI bubble: white, shadow in the <em>module color</em>. Same conversation, two shadow systems.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Comment card</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF83EA">
+          <div class="comment-card">
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <div class="comment-thumb">16:9</div>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:10px;font-weight:1000;color:#FF3399;text-transform:uppercase">@SUPERFAN_99</div>
+                <div style="font-size:8px;font-weight:900;color:#FF1744;text-transform:uppercase">7/2/2026</div>
+                <div style="font-size:9px;font-weight:900;color:#00D2FF;text-transform:uppercase;margin-top:2px">HOW I EDIT 10X FASTER</div>
+              </div>
+              <button class="comment-check on" data-check><svg class="li s12"><use href="#lc-sparkles"/></svg></button>
+            </div>
+            <div style="font-size:10px;font-weight:700;line-height:1.2">This tutorial saved my life! What plugin are you using at 4:32?</div>
+            <textarea class="vt-textarea" style="height:44px;padding:6px;border:2px solid #00D2FF;font-size:10px" placeholder="REPLY..."></textarea>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>CommentReplyWidget.tsx:331-475</code> — 3px black card stroke, 5%-black shadow; author pink #FF3399, date red #FF1744, title cyan #00D2FF (all hardcoded); black 3px checkbox; reply box hardcoded cyan.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 9. MENUS & NAV ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">09</span> Menus, Navigation &amp; Ticker</h2>
+    <div class="lib-grid">
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Layout Options dropdown</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="hdr-menu">
+            <div class="items">
+              <button class="item"><svg class="li"><use href="#lc-pencil"/></svg> Rearrange Widgets</button>
+              <button class="item"><svg class="li"><use href="#lc-lock"/></svg> Lock Layout</button>
+              <button class="item"><svg class="li"><use href="#lc-grid"/></svg> Add Widgets</button>
+              <button class="item"><svg class="li"><use href="#lc-download"/></svg> Export Layout</button>
+              <button class="item"><svg class="li"><use href="#lc-upload"/></svg> Import Layout</button>
+            </div>
+            <div class="footer"><button><svg class="li"><use href="#lc-rotate"/></svg> Reset Layout</button></div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DashboardHeader.tsx:52-75</code> — 3px black frame, 4px solid black shadow, rows gain a #C9F830 fill + black stroke on hover; destructive footer on grey, hover #FF1744.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>Account menu</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="hdr-menu" style="width:230px">
+            <div style="padding:12px;border-bottom:2px solid #000;background:#eee;display:flex;gap:10px;align-items:center">
+              <div style="width:40px;height:40px;border-radius:50%;border:2.5px solid #000;background:#fff;box-shadow:2px 2px 0 0 #000;display:flex;align-items:center;justify-content:center"><svg class="li s16"><use href="#lc-user"/></svg></div>
+              <div>
+                <div style="font-size:12px;font-weight:900;text-transform:uppercase">Your Channel</div>
+                <div style="font-size:9px;font-weight:900;opacity:.6">@handle</div>
+                <span class="meter" style="width:86px;height:6px;margin-top:4px;display:block"><i style="width:78%;background:#4FFF5B"></i></span>
+              </div>
+            </div>
+            <div class="items">
+              <button class="item">Connect Channel</button>
+              <button class="item">Run Sync</button>
+              <button class="item">Account Settings</button>
+              <button class="item pink">Billing &amp; Meter</button>
+              <button class="item cyan">API Keys</button>
+            </div>
+            <div class="footer"><button>Sign Out</button></div>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DashboardHeader.tsx:157-244</code> — same frame; hover fills encode destination (#C9F830 default, #FF83EA billing, #24D3FF API).</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>Live ticker strip</b><span class="tag hardcoded">HARDCODED</span></div>
+        <div class="lib-card-body">
+          <div class="ticker">
+            <div class="live">LIVE</div>
+            <div class="feed">
+              <span style="color:#FFE357">TRENDING</span><span>YouTube rolls out AI-powered auto-dubbing</span>
+              <span style="color:#FF83EA">MILESTONE</span><span>Passed 25,000 subscribers!</span>
+              <span style="color:#C9F830">COMMENT</span><span>"This tutorial saved my life!"</span>
+            </div>
+            <button class="gear"><svg class="li s12"><use href="#lc-settings"/></svg></button>
+          </div>
+        </div>
+        <div class="lib-card-spec"><code>DashboardHeader.tsx:281-298</code> — black LIVE cap in #C9F830 text, categorized items keyed by accent color, black settings cap.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 10. PROPOSED V2 ══════════════ -->
+  <div class="lib-section">
+    <h2><span class="idx">10</span> Proposed — Unified v2 Components</h2>
+    <p class="sec-note">The redesigned set, governed by three global rules: <b>strokes &amp; text</b> are either the module's border color (the ink mix) or pure black — nothing else; <b>shadows</b> are always the module color at 50%, laid down as a translucent overlay so any black stroke passing beneath stays solid black; <b>icons</b> are Lucide, never emoji. New variants: <code>.icon</code> (square, any of the 3 fills), <code>.lg</code> (bigger face, 4px shadow, same press), <code>.split</code> (icon cell divided by an ink rule, echoing the widget header's icon rail). Inputs rest on the ink stroke with the light module tint as their fill, and switch to a white fill with a neon glow of the module color on focus — click one below.</p>
+    <div class="lib-grid">
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>v2 · Square icon buttons — all three fills</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row" style="--widget-color:#FF1744">
+            <button class="vt-button icon" title="Save to Vault"><svg class="li s16"><use href="#lc-archive"/></svg></button>
+            <button class="vt-button icon secondary" title="Schedule"><svg class="li s16"><use href="#lc-calendar"/></svg></button>
+            <button class="vt-button icon primary" title="Send"><svg class="li s16"><use href="#lc-send"/></svg></button>
+            <button class="vt-button icon sm" title="Small"><svg class="li"><use href="#lc-x"/></svg></button>
+            <button class="vt-button icon lg" title="Upload"><svg class="li s20"><use href="#lc-upload"/></svg></button>
+            <span class="demo-note">Community Post toolbar — was black stroke + solid black shadow</span>
+          </div>
+          <div class="lib-row" style="--widget-color:#FF83EA">
+            <button class="vt-button icon"><svg class="li s16"><use href="#lc-trash"/></svg></button>
+            <button class="vt-button icon secondary"><svg class="li s16"><use href="#lc-sparkles"/></svg></button>
+            <button class="vt-button icon primary"><svg class="li s16"><use href="#lc-send"/></svg></button>
+            <span class="demo-note">same classes on the pink module — stroke, text and shadow re-derive automatically</span>
+          </div>
+          <div class="lib-row" style="--widget-color:#40C6E9">
+            <button class="vt-button icon"><svg class="li s16"><use href="#lc-trash"/></svg></button>
+            <button class="vt-button icon primary"><svg class="li s16"><use href="#lc-send"/></svg></button>
+            <span class="demo-note">Ask Me send/clear</span>
+          </div>
+        </div>
+        <div class="lib-card-spec">Replaces <code>CommunityPostWidget.tsx:354,360</code> (archive/calendar), <code>:199</code> (upload tile → <code>.icon.lg</code>), <code>AskMeWidget.tsx:288,301</code>, journal pulse confirm. Geometry is the only new CSS — fills, ink stroke, colored shadow and depress all come free from <code>vt-button</code>.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>v2 · Large buttons</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF1744">
+          <button class="vt-button lg primary"><svg class="li"><use href="#lc-send"/></svg> POST TO CHANNEL</button>
+          <button class="vt-button lg secondary"><svg class="li"><use href="#lc-sparkles"/></svg> REFINE DRAFT</button>
+          <button class="vt-button lg">BROWSE FILES</button>
+        </div>
+        <div class="lib-card-spec"><code>.vt-button.lg</code> — 13px face, 8px radius, 4px colored shadow; hover sinks 2px, press 4px. For hero CTAs and the goal-setter footer.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>v2 · Split-left buttons</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body" style="--widget-color:#FF83EA">
+          <button class="vt-button split primary" style="width:100%"><span class="split-icon"><svg class="li"><use href="#lc-send"/></svg></span><span class="split-label">POST (2)</span></button>
+          <button class="vt-button split secondary" style="width:100%"><span class="split-icon"><svg class="li"><use href="#lc-sparkles"/></svg></span><span class="split-label">DRAFT (2)</span></button>
+          <button class="vt-button split" style="width:100%"><span class="split-icon"><svg class="li"><use href="#lc-plus"/></svg></span><span class="split-label">VIDEOS</span></button>
+          <button class="vt-button split lg primary" style="width:100%"><span class="split-icon"><svg class="li s16"><use href="#lc-upload"/></svg></span><span class="split-label">UPLOAD &amp; SCHEDULE</span></button>
+        </div>
+        <div class="lib-card-spec"><code>.vt-button.split</code> — icon cell on a 45%-white overlay (30% tint on the white variant), divided by the ink rule: the widget header's icon-rail motif at button scale.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>v2 · Inputs — ink stroke, neon focus</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body">
+          <div style="--widget-color:#FF1744;display:flex;flex-direction:column;gap:10px">
+            <input class="vt-input v2" placeholder="Click me — Community Post (red module)">
+            <textarea class="vt-textarea v2" placeholder="Focus me — dark ink stroke at rest, tropical glow when active"></textarea>
+          </div>
+          <div style="--widget-color:#C9F830"><input class="vt-input v2" placeholder="Goals Tracker — lime glow"></div>
+          <div style="--widget-color:#00D2FF"><input class="vt-input v2" placeholder="Thumb AI — cyan glow"></div>
+        </div>
+        <div class="lib-card-spec">Rest: <code>border: 2px ink</code> (kills the blue fallback) on a 6% module-tint fill. Focus: fill snaps to white, border to the full module color, with a two-layer glow — <code>0 0 0 3px @35%</code> ring + <code>0 0 8px @55%</code> bloom (half the previous blur). Replaces <code>vt-input/vt-textarea</code> everywhere, including the hardcoded <code>#00D2FF</code> and <code>border-[#FF83EA]</code> ones.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>v2 · Shadow rule — translucent overlay</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body">
+          <div style="position:relative;padding:18px 8px">
+            <div style="position:absolute;left:0;right:0;top:50%;height:3px;background:#000"></div>
+            <div class="lib-row" style="position:relative;--widget-color:#FF83EA">
+              <button class="vt-button primary">OVER A BLACK RULE</button>
+              <button class="vt-button lg primary" style="--widget-color:#00D2FF"><svg class="li"><use href="#lc-zap"/></svg> STILL BLACK BELOW</button>
+            </div>
+          </div>
+          <span class="demo-note">the 50% shadows fall across the black line — the line stays solid black underneath</span>
+        </div>
+        <div class="lib-card-spec">Every v2 shadow is <code>color-mix(var(--widget-color) 50%, transparent)</code> — a translucent overlay, never an opaque pastel. Black strokes beneath a shadow keep full contrast; only white/tinted grounds pick up the color cast.</div>
+      </div>
+      <div class="lib-card">
+        <div class="lib-card-head"><b>v2 · Quick Actions — rebuilt</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body" style="--widget-color:#4FFF5B">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
+            <button class="vt-button split primary"><span class="split-icon"><svg class="li"><use href="#lc-play"/></svg></span><span class="split-label">Open Studio</span></button>
+            <button class="vt-button split primary" style="--widget-color:#579AFF"><span class="split-icon"><svg class="li"><use href="#lc-chart"/></svg></span><span class="split-label">Analytics</span></button>
+            <button class="vt-button split primary"><span class="split-icon"><svg class="li"><use href="#lc-scissors"/></svg></span><span class="split-label">Editor</span></button>
+            <button class="vt-button split primary" style="--widget-color:#579AFF"><span class="split-icon"><svg class="li"><use href="#lc-grid"/></svg></span><span class="split-label">Projects</span></button>
+          </div>
+        </div>
+        <div class="lib-card-spec">Replaces <code>WidgetRenderer.tsx:993-1008</code>. Same green/blue alternation, but as a <b>color filter</b>: the alternate buttons just override <code>--widget-color:#579AFF</code>, so strokes and shadows re-derive per color and the press physics finally exist. No inline styles left.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>v2 · Goals Tracker — rebuilt rail &amp; footer</b><span class="tag system">NEW</span></div>
+        <div class="lib-card-body">
+          <div class="lib-row" style="align-items:flex-start">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <button class="vt-button primary" style="--widget-color:#4FFF5B;flex-direction:column;gap:1px;width:74px;padding:6px 3px">SUBS<span style="font-size:8px;opacity:.7">64%</span></button>
+              <button class="vt-button primary" style="--widget-color:#24D3FF;flex-direction:column;gap:1px;width:74px;padding:6px 3px">VIEWS<span style="font-size:8px;opacity:.7">31%</span></button>
+              <button class="vt-button primary" style="--widget-color:#FFE357;flex-direction:column;gap:1px;width:74px;padding:6px 3px">$REV<span style="font-size:8px;opacity:.7">12%</span></button>
+              <button class="vt-button" style="--widget-color:#FF83EA;flex-direction:column;gap:1px;width:74px;padding:6px 3px">OTHER<span style="font-size:8px;opacity:.4">SET</span></button>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:230px">
+              <div class="lib-row">
+                <span class="vt-button secondary" style="--widget-color:#4FFF5B;cursor:default">SUBSCRIBERS</span>
+                <span class="vt-button" style="--widget-color:#4FFF5B;cursor:default">1,204</span>
+              </div>
+              <input class="vt-input v2" style="--widget-color:#4FFF5B" placeholder="Goal target — focus for green glow">
+              <div class="lib-row">
+                <button class="vt-button lg primary" style="--widget-color:#4FFF5B;flex:1">SET GOAL</button>
+                <button class="vt-button icon" style="--widget-color:#4FFF5B"><svg class="li"><use href="#lc-x"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lib-card-spec">Replaces <code>GoalsTrackerWidget.tsx:81-103</code> (rail) and <code>:189,276-289</code> (badges + footer). Each metric button overrides <code>--widget-color</code> with its metric color: set = <code>.primary</code> fill, unset = white variant. Stroke becomes the metric's ink, the faint black shadow becomes the metric's colored shadow, badges become non-interactive <code>vt-button</code> faces — one language, still color-keyed to the rings.</div>
+      </div>
+      <div class="lib-card span2">
+        <div class="lib-card-head"><b>v2 · Migration plan — one uniform button system</b><span class="tag system">PLAN</span></div>
+        <div class="lib-card-body" style="overflow-x:auto">
+          <table style="border-collapse:collapse;font-size:10px;font-weight:700;min-width:640px">
+            <thead><tr style="text-transform:uppercase;font-weight:900;background:#000;color:#fff">
+              <th style="padding:6px 10px;text-align:left">#</th><th style="padding:6px 10px;text-align:left">Widget · element</th><th style="padding:6px 10px;text-align:left">Today</th><th style="padding:6px 10px;text-align:left">Becomes</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">0</td><td style="padding:5px 10px;border-bottom:1px solid #ddd"><b>toolboxWidgetSystem.css</b></td><td style="padding:5px 10px;border-bottom:1px solid #ddd">3 variants, blue input fallback</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">add <code>.icon</code> <code>.lg</code> <code>.split</code> + v2 input rules; fallback → ink</td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">1</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">Community Post · archive/calendar, upload tile, + ADD OPTION</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">black-shadow Tailwind / dead button</td><td style="padding:5px 10px;border-bottom:1px solid #ddd"><code>icon</code>, <code>icon lg</code>, full-width <code>vt-button</code></td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">2</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">Quick Actions · 4 launchers</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">inline green/blue, black shadow, no press</td><td style="padding:5px 10px;border-bottom:1px solid #ddd"><code>split primary</code> + <code>--widget-color</code> filter per button</td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">3</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">Goals Tracker · rail, badges, SET GOAL, close</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">inline black strokes, 3 shadow opacities</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">metric-filtered <code>primary</code>/white, <code>lg primary</code>, <code>icon</code></td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">4</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">All inputs incl. Comment reply #00D2FF, CREATE prompt #FF83EA</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">raw-color border, blue fallback, hardcoded hexes</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">v2 ink stroke + neon focus; delete inline borders</td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">5</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">Thumbnail Lab / Thumb AI tab bars</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">inline clones, hardcoded hexes</td><td style="padding:5px 10px;border-bottom:1px solid #ddd"><code>vt-tab-group</code> (+ per-tab color filter if kept)</td></tr>
+              <tr><td style="padding:5px 10px;border-bottom:1px solid #ddd">6</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">AI Journal pulse YES/NO/confirm · Oracle GO buttons</td><td style="padding:5px 10px;border-bottom:1px solid #ddd">fixed hexes, black shadows / data shadowColor</td><td style="padding:5px 10px;border-bottom:1px solid #ddd"><code>icon sm primary</code> with green/pink filter · <code>icon lg primary</code> with advice color; drop <code>shadowColor</code> field</td></tr>
+              <tr><td style="padding:5px 10px">7</td><td style="padding:5px 10px">Guardrail</td><td style="padding:5px 10px">—</td><td style="padding:5px 10px">lint: no <code>#hex</code> borders / <code>rgba(0,0,0,1)</code> shadows in <code>widgets/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="lib-card-spec">Order matters: land step 0 (pure CSS, zero visual change), then 4 (fixes the blue inputs everywhere at once), then 1–3 and 5–6 widget by widget. Full code-level detail lives in the companion audit report.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function () {
+  // System tab groups — one active per group
+  document.querySelectorAll('[data-tabs]').forEach(function (group) {
+    group.querySelectorAll('.vt-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.vt-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  });
+  // Hardcoded thumbnail-lab bar — active tab carries its own color
+  document.querySelectorAll('[data-tabs-hard]').forEach(function (group) {
+    group.querySelectorAll('.thumb-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.thumb-tab').forEach(function (b) { b.classList.remove('active'); b.style.background = 'transparent'; });
+        btn.classList.add('active');
+        btn.style.background = btn.dataset.c;
+      });
+    });
+  });
+  // AI Journal categories — vt-tab-btn with per-category inline fill
+  document.querySelectorAll('[data-tabs-cat]').forEach(function (group) {
+    group.querySelectorAll('.vt-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('.vt-tab-btn').forEach(function (b) { b.classList.remove('active'); b.style.background = ''; });
+        btn.classList.add('active');
+        btn.style.background = btn.dataset.c;
+      });
+    });
+  });
+  // Custom dropdowns
+  document.querySelectorAll('[data-dropdown]').forEach(function (dd) {
+    dd.querySelector('.vt-dropdown-trigger').addEventListener('click', function () {
+      dd.classList.toggle('active');
+    });
+    dd.querySelectorAll('.vt-dropdown-item').forEach(function (item) {
+      item.addEventListener('click', function () {
+        dd.querySelector('.vt-dropdown-trigger span').textContent = 'SORT: ' + item.textContent;
+        dd.classList.remove('active');
+      });
+    });
+  });
+  // Comment checkbox
+  document.querySelectorAll('[data-check]').forEach(function (cb) {
+    cb.addEventListener('click', function () {
+      cb.classList.toggle('on');
+      
+    });
+  });
+  // Shell info buttons
+  document.querySelectorAll('[data-info]').forEach(function (btn) {
+    btn.addEventListener('click', function () { btn.classList.toggle('on'); });
+  });
+})();
+</script>
+
+</html>

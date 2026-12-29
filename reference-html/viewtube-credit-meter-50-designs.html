@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CreditMeter — 50 More Designs (Exploratory)</title>
+<style>
+:root{--ink:#2B3550;--mute:#5A6683;--pair-a:#FA618A;--pair-b:#4EE4BE;--h:28px;--sw:2px;--rad:4px;--fs:24px;--is:24px;--ts:.5px;
+--tint:color-mix(in srgb,var(--pair-a) 12%,#fff);--line:color-mix(in srgb,var(--pair-b) 55%,#fff)}
+body.mb{--st:#000;--tx:#000;--face:var(--pair-a);--rail:var(--pair-b);--rtx:#000;--fill:var(--pair-b);--sel:var(--pair-b)}
+body.mv{--st:var(--pair-a);--tx:var(--pair-a);--face:var(--tint);--rail:var(--pair-b);--rtx:#fff;--fill:var(--pair-a);--sel:var(--pair-b)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1240px;margin:0 auto;padding:12px 16px}
+h1,h2,h3,button,.u{font-family:inherit;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+h1{font-size:22px;margin:0;color:var(--pair-a)}h2{font-size:12px;margin:0;color:var(--pair-a)}h3.sec{font-size:15px;color:var(--pair-b);margin:18px 0 8px;border-bottom:3px solid var(--pair-b);padding-bottom:4px}
+.note{color:var(--mute);font-size:12px}
+.warn{border:3px solid var(--pair-a);background:var(--tint);color:var(--pair-a);padding:8px;border-radius:6px;font-size:12px;font-weight:700;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
+.row>strong{min-width:64px;font-size:11px;color:var(--pair-b);text-transform:uppercase}
+.ctl{font-size:12px;color:var(--pair-a);background:var(--tint);border:3px solid var(--pair-a);border-radius:6px;padding:0 10px;min-height:34px;cursor:pointer;-webkit-text-stroke:.4px var(--pair-a)}
+.ctl[aria-checked=true],.ctl[aria-pressed=true]{background:var(--pair-a);color:#fff;-webkit-text-stroke:.4px #fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--pair-b);outline-offset:0;box-shadow:0 0 8px var(--pair-b)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--pair-a);margin-right:3px;vertical-align:-2px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.card{border:3px solid var(--pair-b);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stage{min-height:110px;display:flex;align-items:center;padding:8px;border:2px solid var(--line);border-radius:6px;overflow-x:auto}
+.stage>*{width:100%}
+.lbl{font-size:11px;color:var(--mute);font-weight:600}
+.out{border:3px solid var(--pair-a);background:var(--tint);color:var(--pair-a);padding:8px;border-radius:6px;font-size:11px;font-weight:1000;text-transform:uppercase}
+.tag{font-size:10px;border:2px solid var(--pair-b);color:var(--pair-b);border-radius:4px;padding:2px 5px;font-weight:1000;text-transform:uppercase;white-space:nowrap}
+.tags{display:flex;gap:3px;flex-wrap:wrap}
+.hd{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+/* Studio-style parts */
+.sh{display:flex;align-items:stretch;width:100%;height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);background:var(--face);color:var(--tx);font-size:var(--fs);font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1;overflow:hidden;white-space:nowrap;-webkit-text-stroke:var(--ts) currentColor;font-family:inherit;padding:0;margin:0;text-align:center}
+button.sh{cursor:pointer}
+.rl{flex:none;aspect-ratio:1;height:100%;background:var(--rail);color:var(--rtx);display:grid;place-items:center;font-size:calc(var(--fs)*.62);overflow:hidden;-webkit-text-stroke:calc(var(--ts)*.5) currentColor}
+.rl.w{aspect-ratio:auto;padding:0 8px}
+.rl.s{border-right:var(--sw) solid var(--st)}.rl.e{border-left:var(--sw) solid var(--st)}
+.lb{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;overflow:hidden;text-overflow:clip}
+.lb.two{flex-direction:column;gap:2px;justify-content:center}.lb.two b{font-size:calc(var(--fs)*.62)}.lb.two small{font-size:calc(var(--fs)*.34);font-weight:1000}
+.tk{flex:1;min-width:40px;position:relative;background:#fff}
+.tk>i{position:absolute;inset:0 auto 0 0;background:var(--fill)}
+.tk>i>u{position:absolute;right:0;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--st) 0 2px,transparent 2px 5px);width:6%}
+.tk.unk{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--tint) 4px 8px)}
+.tk b.tickm{position:absolute;top:0;bottom:0;border-left:var(--sw) solid var(--st)}
+.pips{flex:1;display:flex;gap:2px;padding:0 6px;align-items:center}
+.pips i{flex:1;max-width:calc(var(--h)*.5);height:62%;border:calc(var(--sw)*.6) solid var(--st);border-radius:2px;background:#fff}
+.pips i.l{background:var(--fill)}
+.seg{flex:1;display:flex;min-width:0}
+.seg>i{display:grid;place-items:center;font-style:normal;font-size:calc(var(--fs)*.55);min-width:calc(var(--fs)*.7);border-right:var(--sw) solid var(--st);overflow:hidden;color:var(--rtx)}
+.seg>i:last-child{border-right:0}
+.leg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;font-weight:1000;text-transform:uppercase;color:var(--ink);margin-top:4px}
+.stat{margin-top:4px;font-size:11px;font-weight:1000;text-transform:uppercase;color:var(--pair-b)}
+.mod{border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;background:#fff;color:var(--ink);font-size:12px;font-weight:700}
+.mh{display:flex;align-items:stretch;background:var(--face);color:var(--tx);border-bottom:var(--sw) solid var(--st);font-weight:1000;text-transform:uppercase;font-size:12px;-webkit-text-stroke:.3px currentColor}
+.mh>span{padding:6px 8px;flex:1;display:flex;align-items:center}.mh>.rl{aspect-ratio:auto;width:34px;height:auto;flex:none}
+.mb2{padding:8px;display:flex;flex-direction:column;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:var(--sw) solid var(--st)}
+.stats>div{padding:4px 6px;text-align:center;font-size:11px;font-weight:1000;text-transform:uppercase;border-right:var(--sw) solid var(--st)}.stats>div:last-child{border-right:0}
+.ins{padding:5px 8px;border-top:var(--sw) solid var(--st);background:var(--tint);font-size:11px;font-weight:1000;text-transform:uppercase;color:var(--ink)}
+.sec2{display:flex;border-top:var(--sw) solid var(--st)}.sec2>div{flex:1;padding:6px;border-right:var(--sw) solid var(--st);font-size:11px;font-weight:1000;text-transform:uppercase}.sec2>div:last-child{border-right:0}
+.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cg>div{border:var(--sw) solid var(--st);border-radius:var(--rad);background:var(--face);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:4px;font-size:calc(var(--fs)*.6);font-weight:1000;text-transform:uppercase;min-height:var(--h);text-align:center;overflow:hidden}
+.led{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--rail);border:var(--sw) solid var(--st)}
+.dot{width:calc(var(--h)*.16);height:calc(var(--h)*.16);min-width:4px;min-height:4px;border-radius:50%;border:1px solid var(--st);display:inline-block}.dot.l{background:var(--st)}
+.big{font-weight:1000;color:var(--pair-a);-webkit-text-stroke:.5px var(--pair-a)}
+.grad{background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#3FEE56,#36E0F6,#528FFA,#A467F4);border:var(--sw) solid var(--st);border-radius:var(--rad);padding:8px;color:#fff;font-weight:1000;text-transform:uppercase;-webkit-text-stroke:.6px #000}
+.field{display:flex;height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;background:var(--tint)}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--tx);caret-color:var(--pair-a);font:inherit;font-weight:1000;font-size:var(--fs);text-transform:uppercase;padding:0 8px;letter-spacing:-.02em}
+.field input:focus{background:#fff;outline:none}
+.menu{border:var(--sw) solid var(--st);border-radius:var(--rad);margin-top:3px;background:var(--face);padding:3px;display:flex;flex-direction:column;gap:3px}
+.menu button{height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;color:var(--tx);font-size:calc(var(--fs)*.7);cursor:pointer;text-align:left;padding:0 8px;-webkit-text-stroke:.2px currentColor}
+.menu button[aria-selected=true]{background:var(--sel)}
+.tip{position:relative;margin-top:10px;border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;color:var(--tx);padding:6px 8px;font-size:12px;font-weight:1000;text-transform:uppercase}
+.vtk{width:calc(var(--h)*.9);border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;position:relative;overflow:hidden;flex:none}
+.vtk>i{position:absolute;left:0;right:0;bottom:0;background:var(--fill)}
+.sqg{display:inline-flex;border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden}
+.sqg button{width:calc(var(--h) - 2*var(--sw));height:calc(var(--h) - 2*var(--sw));border:0;border-right:var(--sw) solid var(--st);background:var(--face);color:var(--tx);font:inherit;font-weight:1000;font-size:calc(var(--fs)*.62);cursor:pointer;padding:0}
+.sqg button:last-child{border-right:0}.sqg button[aria-pressed=true]{background:var(--sel)}
+.acc{display:flex;width:100%;border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;height:var(--h)}
+.acc>button{border:0;border-right:var(--sw) solid var(--st);background:var(--rail);color:var(--rtx);font:inherit;font-weight:1000;font-size:calc(var(--fs)*.62);cursor:pointer;padding:0;aspect-ratio:1;flex:none}
+.acc>button.open{aspect-ratio:auto;flex:1;background:var(--face);color:var(--tx);font-size:var(--fs);padding:0 8px}
+.acc>button:last-child{border-right:0}
+.mat{display:grid;gap:3px;grid-template-columns:repeat(var(--cols),auto);justify-content:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="mb"><header><h1>CreditMeter / 50 More Designs</h1>
+<div class="warn">Exploratory design evidence, not production certification. Demo numbers only. A real CreditMeter is a server projection and never computes balance, quote or price. Donor labels name real files in <code>src/studio-ui/primitives/</code>; each specimen here is an HTML recreation, not the production component.</div>
+<div class="row" id="sets" role="group" aria-label="Design set"><strong>Set</strong></div>
+<div class="row" id="modes" role="radiogroup" aria-label="Stroke mode"><strong>Strokes</strong></div>
+<div class="row" id="states" role="radiogroup" aria-label="Data state"><strong>State</strong></div>
+<div class="row" id="pairs" role="radiogroup" aria-label="Color pair"><strong>Pair</strong></div>
+<div class="row" id="tiers" role="radiogroup" aria-label="Size tier"><strong>Tier</strong></div>
+<div class="row"><button class="ctl" id="reset" type="button">Reset</button><span id="status" class="note" role="status" aria-live="polite"></span></div></header>
+<main id="main"></main>
+<footer>
+<p class="note" id="counts"></p>
+<p class="note"><b>Stroke mode.</b> You asked for black component border strokes per the Studio global defaults. Today's <code>studio-control-system.css</code> and <code>tokens.ts</code> render black borders, black active text, black dropdown rail icons and white-mix field fills, so "Black strokes" (default) shows that. The 2026-12-09 override in the Global Defaults doc says no black widget text, strokes or borders and calls existing black a migration gap, so "VT12 palette" shows the newer contract. Switch to compare.</p>
+<p class="note">Global defaults applied: Inter weight 1000, uppercase, -0.02em; tier height/stroke/radius/type/text-stroke (60/3/6/52/1, 44/3/6/38/1, 28/2/4/24/.5, 20/1.5/3/17.5/.4, 12/1/2/10/.4); split rails square at tier height with secondary fill and centered icon; label centered in the flexing region; exactly one shared divider per split rail; zero internal gap; flat, no shadow; row-fill width; 4px external gaps. Palette: <code>VT_SPECTRUM_PALETTE_06</code>, pair = palette[i], palette[(i+6)%12]. Donor tier support is declared conservatively and not verified against each component's props. Foundation designs: M2 split rails, M3 bar chip, M4 pips, M6 stacked balance, from the earlier CreditMeter file. Rules from the AI Primitives and Design Catalog: missing is never zero, status is never color-only, reserved is a muted second value.</p>
+</footer>
+<script>
+const PAL=["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+const PN=["Rose","Coral","Orange","Yellow","Lime","Green","Teal","Cyan","Royal","Purple","Magenta","Pink"];
+const T={Supreme:{h:60,sw:3,rad:6,fs:52,ts:1},Standard:{h:44,sw:3,rad:6,fs:38,ts:1},Compact:{h:28,sw:2,rad:4,fs:24,ts:.5},Mini:{h:20,sw:1.5,rad:3,fs:17.5,ts:.4},Micro:{h:12,sw:1,rad:2,fs:10,ts:.4}};
+const TN=Object.keys(T);
+const STATES={ready:"Ready",low:"Low balance",loading:"Loading",empty:"Empty (real zero)",partial:"Partial",stale:"Stale",error:"Error",unauthorized:"Unauthorized"};
+const D={allowance:940,bonus:100,purchased:200,cap:1500};
+let st,ui;const init=()=>{st={state:"ready",pair:0,tier:"Compact",mode:"mb",sets:{A:1,B:1,C:1}};ui={v:0,acc:2,sel:0,dd:0,tip:0,word:0,frz:0}};init();
+const fmt=n=>n.toLocaleString("en-US");
+function M(){const s=st.state;let a=D.allowance+D.bonus+D.purchased,r=15;
+ if(s=="low")a=180;if(s=="empty")a=0;if(["loading","error","unauthorized"].includes(s)){a=null;r=null}if(s=="partial")r=null;
+ const pct=a==null?null:Math.min(100,Math.round(a/D.cap*100));
+ const at=s=="loading"?"…":s=="error"?"ERR":s=="unauthorized"?"SIGN IN":a==null?"—":fmt(a);
+ const rt=s=="loading"?"…":r==null?"NO DATA":fmt(r);
+ const msg={ready:"Ready · server balance",low:"Low balance · add credits",loading:"Loading balance",empty:"0 credits available · add credits",partial:"Partial · reserved amount unavailable",stale:"Stale · last updated 4 min ago",error:"Error · balance unavailable, retry",unauthorized:"Unauthorized · sign in to view"}[s];
+ const sym={ready:"●",low:"▲",loading:"…",empty:"○",partial:"◐",stale:"◷",error:"✕",unauthorized:"!"}[s];
+ return{a,r,pct,at,rt,msg,s,sym}}
+const word=m=>m.a==null?"UNKNOWN":m.a==0?"EMPTY":m.a<300?"LOW":m.a<800?"OK":"PLENTY";
+const bv=m=>[["Allowance","A",m.a==null?null:D.allowance],["Bonus","B",m.a==null?null:D.bonus],["Purchased","P",m.a==null?null:D.purchased],["Reserved","R",m.r]];
+const vt=(m,v)=>m.s=="loading"?"…":v==null?"NO DATA":fmt(v);
+const sc=i=>i==0?"var(--pair-a)":i==1?"var(--pair-b)":PAL[(st.pair+(i==2?2:4))%12];
+const ico=`<svg width="var(--is)" style="width:var(--is);height:var(--is)" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="currentColor">C</text></svg>`;
+const sh=(c,x="")=>`<div class="sh" ${x}>${c}</div>`;
+const rl=(c,s="s",w="")=>`<span class="rl ${s} ${w}">${c}</span>`;
+const lb=(c,x="")=>`<span class="lb ${x}">${c}</span>`;
+const tk=(m,ex="")=>`<span class="tk${m.pct==null?" unk":""}">${m.pct==null?"":`<i style="width:${m.pct}%"></i>`}${ex}</span>`;
+const stat=m=>`<div class="stat">${m.msg}</div>`;
+const pips=(m,n=10)=>{const l=m.pct==null?0:Math.round(m.pct/100*n);return `<span class="pips" role="img" aria-label="${l} of ${n} pips">${Array.from({length:n},(_,i)=>`<i class="${i<l?"l":""}"></i>`).join("")}</span>`};
+const stk=(m,lab)=>{const b=bv(m);return `<span class="seg" role="img" aria-label="Balance breakdown">${m.a==null?`<i style="flex:1;background:repeating-linear-gradient(45deg,#fff 0 4px,var(--tint) 4px 8px)"></i>`:b.map((x,i)=>x[2]==null?"":`<i style="flex:${Math.max(x[2],40)};background:${sc(i)}">${lab?x[1]:""}</i>`).join("")}</span>`};
+const leg=m=>`<div class="leg">${bv(m).map((x,i)=>`<span>■ ${x[0]} ${vt(m,x[2])}</span>`).join("")}</div>`;
+const mod=(t,body,ic="C",x="")=>`<div class="mod"><div class="mh"><span class="rl" style="aspect-ratio:auto;border-right:var(--sw) solid var(--st);width:34px">${ic}</span><span>${t}</span></div>${x}<div class="mb2">${body}</div></div>`;
+const btn=(c,a,x="",cl="sh")=>`<button type="button" class="${cl}" data-act="${a}" ${x}>${c}</button>`;
+const sel=()=>bv(M())[ui.sel];
+const cyc=["AVAILABLE","RESERVED","ALLOWANCE"];
+const cv=(m,i)=>i==0?m.at:i==1?m.rt:vt(m,m.a==null?null:D.allowance);
+const dm=(txt)=>{const D5={0:"111101101101111",1:"010110010010111",2:"111001111100111",3:"111001111001111",4:"101101111001001",5:"111100111001111",6:"111100111101111",7:"111001001001001",8:"111101111101111",9:"111101111001111","-":"000000111000000"};return String(txt).split("").map(ch=>`<span class="mat" style="--cols:3">${[...(D5[ch]||D5["-"])].map(b=>`<i class="dot ${b=="1"?"l":""}"></i>`).join("")}</span>`).join("")};
+const R={
+A01:m=>sh(rl(ico)+lb(m.at+" CR")+rl("R "+(m.r==null?"?":m.r),"e","w"))+stat(m),
+A02:m=>sh(rl(ico)+lb(`<b>${m.at}</b><small>CREDITS · R ${m.rt}</small>`,"two"))+stat(m),
+A03:m=>sh(rl(m.sym)+lb(word(m)+" "+m.at))+stat(m),
+A04:m=>sh(rl(ico)+lb(m.at+`<span style="opacity:.6;font-size:.6em">/ R ${m.rt}</span>`))+stat(m),
+A05:m=>sh(rl(ico)+tk(m)+rl(m.pct==null?"?":m.pct+"%","e","w"))+stat(m),
+A06:m=>sh(tk(m,`<b class="tickm" style="left:20%"></b><b class="tickm" style="left:50%"></b>`)+rl(m.at,"e","w"))+`<div class="leg"><span>Tick 20% = low</span><span>Tick 50% = half</span></div>`+stat(m),
+A07:m=>sh(tk(m,"")+rl(m.at,"e","w")).replace('<i style="width:'+m.pct+'%"></i>',m.pct==null?"":`<i style="width:${m.pct}%"><u></u></i>`)+`<div class="leg"><span>Hatch = reserved ${m.rt}</span></div>`+stat(m),
+A08:m=>`<div style="display:flex;gap:8px;align-items:flex-end"><span class="vtk" style="height:calc(var(--h)*3)" role="img" aria-label="${m.pct==null?"unknown":m.pct+" percent"}">${m.pct==null?"":`<i style="height:${m.pct}%"></i>`}</span><div class="big" style="font-size:var(--fs)">${m.at}<div class="lbl">R ${m.rt}</div></div></div>`+stat(m),
+A09:m=>{const l=m.pct==null?0:Math.ceil(m.pct/20);return sh(`<span class="pips">${Array.from({length:5},(_,i)=>`<i class="${i<l?"l":""}" style="max-width:none"></i>`).join("")}</span>`+rl(m.at,"e","w"))+`<div class="leg"><span>5 steps · 20% each</span></div>`+stat(m)},
+A10:m=>sh(rl(m.pct==null?"?":m.pct,"s")+tk(m)+rl(ico,"e"))+stat(m),
+A11:m=>sh(rl(ico)+pips(m)+rl(m.at,"e","w"))+stat(m),
+A12:m=>sh(pips(m,20)+rl(m.at,"e","w"))+`<div class="leg"><span>1 pip = 5%</span></div>`+stat(m),
+A13:m=>`<div style="display:flex;flex-direction:column;gap:3px">${sh(rl("AV")+pips(m)+rl(m.at,"e","w"))}${sh(rl("R")+`<span class="pips">${Array.from({length:10},(_,i)=>`<i class="${m.r&&i==0?"l":""}"></i>`).join("")}</span>`+rl(m.rt,"e","w"))}</div><div class="leg"><span>Held row: 1 pip = up to 150 credits</span></div>`+stat(m),
+A14:m=>`<div style="display:flex;align-items:center">${sh(pips(m)+rl(m.at,"e","w"))}<span style="width:calc(var(--sw)*2);height:50%;background:var(--st);border-radius:0 2px 2px 0;flex:none"></span></div>`+stat(m),
+A15:m=>sh(pips(m,8)+lb(word(m)))+stat(m),
+A16:m=>mod("AI CREDITS",stk(m,false).replace('class="seg"','class="seg" style="height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden"')+leg(m),"C",`<div class="stats"><div>AVAIL ${m.at}</div><div>HELD ${m.rt}</div><div>CAP ${fmt(D.cap)}</div></div>`)+stat(m),
+A17:m=>sh(rl(ico)+stk(m,true)+rl(m.at,"e","w"))+leg(m)+stat(m),
+A18:m=>`<div style="display:flex;gap:8px"><div class="vtk" style="height:calc(var(--h)*3);display:flex;flex-direction:column-reverse;width:calc(var(--h)*.9)">${m.a==null?"":bv(m).map((x,i)=>x[2]==null?"":`<i style="position:static;flex:${Math.max(x[2],40)};background:${sc(i)};border-top:var(--sw) solid var(--st);display:block"></i>`).join("")}</div>${leg(m).replace('class="leg"','class="leg" style="flex-direction:column;align-self:flex-end"')}</div>`+stat(m),
+A19:m=>`<div class="mod"><div style="display:flex">${`<div style="flex:3;padding:6px;border-right:var(--sw) solid var(--st)">${stk(m,false).replace('class="seg"','class="seg" style="height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden"')}<div class="lbl">Available buckets</div></div><div style="flex:1;padding:6px;font-weight:1000;text-transform:uppercase;font-size:11px;text-align:center">HELD<div class="big" style="font-size:var(--fs)">${m.rt}</div></div>`}</div></div>`+stat(m),
+A20:m=>{const b=bv(m);const x=b[ui.sel];return `<div class="sqg" role="group" aria-label="Bucket">${b.map((y,i)=>btn(y[1],"sel"+i,`aria-pressed="${ui.sel==i}" aria-label="${y[0]}"`,"")).join("")}${btn("i","selinfo",'aria-label="Info"',"")}</div><div class="big" style="font-size:var(--fs);margin-top:6px">${x[0]} ${vt(m,x[2])}</div>`+stat(m)},
+B01:m=>btn(lb(cyc[ui.v]+" "+cv(m,ui.v))+rl("›","e"),"v",`aria-label="Cycle value, now ${cyc[ui.v]}"`)+stat(m),
+B02:m=>sh(btn("‹","vp",'aria-label="Previous"',"rl s")+lb(`<span style="font-size:.5em">${cyc[ui.v]}</span> ${cv(m,ui.v)}`)+btn("›","v",'aria-label="Next"',"rl e"))+stat(m),
+B03:m=>mod("AI CREDITS",tk(m).replace('class="tk','class="tk" style="height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);display:block;flex:none;width:100%" data-x="').replace('data-x="','data-x="')+"",`$`,`<div class="stats"><div>AVAIL ${m.at}</div><div>HELD ${m.rt}</div><div>CAP ${fmt(D.cap)}</div></div>`).replace(">$<",">C<")+`<div class="ins">Refill Jan 1 (demo)</div>`.replace(/^/,"")+stat(m),
+B04:m=>sh(rl(ico)+lb(`<span style="display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><b style="font-size:.6em">AI CREDITS</b><small style="font-size:.34em">R ${m.rt} held · refill Jan 1</small></span>`,"")+rl(m.at,"e","w"))+stat(m),
+B05:m=>`<div class="mod" style="display:flex;align-items:stretch"><span style="width:12px;background:var(--rail);border-right:var(--sw) solid var(--st)"></span><div style="flex:1;padding:6px 8px"><b class="u" style="font-size:11px;color:var(--pair-a)">AI CREDITS</b><div class="big" style="font-size:var(--fs)">${m.at}</div><div class="lbl">R ${m.rt} held</div></div><button type="button" class="sh" style="width:auto;height:auto;margin:6px;padding:0 10px;font-size:12px" data-act="noop">ADD CREDITS</button></div>`+stat(m),
+B06:m=>`<div class="grad"><div style="font-size:11px">AI CREDITS</div><div style="font-size:var(--fs)">${m.at}</div><div style="height:var(--sw);background:#000;margin-top:4px"></div><div style="font-size:11px">R ${m.rt}</div></div>`+stat(m),
+B07:m=>{const ck=[["Provider key verified",m.s=="error"||m.s=="unauthorized"?"✕":m.s=="loading"?"…":"✓"],["Plan active",m.s=="unauthorized"?"✕":m.s=="loading"?"…":"✓"],["Credits available",m.a==null?"?":m.a>0?"✓":"✕"]];const p=ck.filter(x=>x[1]=="✓").length;return `<div class="mod"><div class="mb2">${ck.map(x=>`<div style="display:flex;gap:8px;font-weight:1000;text-transform:uppercase;font-size:12px"><span class="rl" style="width:24px;height:24px;aspect-ratio:1;border:var(--sw) solid var(--st);border-radius:var(--rad)">${x[1]}</span>${x[0]}</div>`).join("")}<div class="tk" style="height:var(--h);flex:none;border:var(--sw) solid var(--st);border-radius:var(--rad)"><i style="width:${p/3*100}%"></i></div><div class="lbl">AI ready ${p} of 3</div></div></div>`+stat(m)},
+B08:m=>`<div class="cg"><div>${ico}</div><div style="grid-column:span 2">${m.at}</div><div style="grid-column:span 2">R ${m.rt}</div><div style="grid-column:1/-1;padding:0">${sh(tk(m),'style="border:0;height:100%;border-radius:0"')}</div><div style="grid-column:1/-1">Refill Jan 1 (demo)</div></div>`+stat(m),
+B09:m=>mod("AI",`${mod("BALANCE",`<span class="big" style="font-size:var(--fs)">${m.at}</span>`,"B")}${mod("HELD",`<span class="big" style="font-size:var(--fs)">${m.rt}</span>`,"R")}`,"A")+stat(m),
+B10:m=>`<div class="mod"><div class="mh"><span>AI CREDITS</span></div><div class="sec2"><div>BALANCE<div class="big" style="font-size:var(--fs)">${m.at}</div></div><div>HELD<div class="big" style="font-size:var(--fs)">${m.rt}</div></div><div>REFILL<div class="big" style="font-size:var(--fs)">22D</div></div></div></div>`+stat(m),
+B11:m=>`<div class="mod"><div class="mh"><span>CREDIT BALANCE</span><span class="rl w" style="flex:none;aspect-ratio:auto">✕</span></div><div class="mb2">${bv(m).map(x=>`<div style="display:flex;justify-content:space-between;font-weight:1000;text-transform:uppercase;font-size:12px;border-bottom:1px solid var(--line)"><span>${x[0]}</span><span>${vt(m,x[2])}</span></div>`).join("")}</div></div>`+stat(m),
+B12:m=>{const it=[["◔","AVAILABLE",m.at],["R","RESERVED",m.rt],["↻","REFILL","22 DAYS"]];return `<div class="acc" role="group" aria-label="Credit details">${it.map((x,i)=>btn(i==ui.acc?x[1]+" "+x[2]:x[0],"acc"+i,`aria-expanded="${i==ui.acc}"`,i==ui.acc?"open":"")).join("")}</div>`+stat(m)},
+B13:m=>btn(lb("ADD CREDITS")+rl(m.at,"e","w"),"noop",'aria-label="Add credits, demo"')+stat(m),
+B14:m=>`<div style="display:flex;flex-direction:column;gap:4px">${sh(rl(ico)+lb(m.at)+rl("R "+(m.r==null?"?":m.r),"e","w"))}<div class="field">${rl(ico,"s")}<input aria-label="Redeem code (demo, does nothing)" placeholder="REDEEM CODE"></div></div>`+stat(m),
+B15:m=>{const b=bv(m),x=b[ui.sel];return btn(lb(x[0]+" "+vt(m,x[2]))+rl(ui.dd?"▲":"▼","e"),"dd",`aria-expanded="${!!ui.dd}"`)+(ui.dd?`<div class="menu" role="listbox">${b.map((y,i)=>`<button type="button" role="option" data-act="pick${i}" aria-selected="${ui.sel==i}">${y[0]} · ${vt(m,y[2])}</button>`).join("")}</div>`:"")+stat(m)},
+B16:m=>`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><span class="sh" style="width:auto;padding:0 8px;gap:6px;align-items:center;font-size:calc(var(--fs)*.7)"><span class="led"></span>${m.sym} ${m.at}</span><div style="flex:1;min-width:140px"><div style="margin-bottom:-var(--sw);width:max-content;border:var(--sw) solid var(--st);border-bottom:0;border-radius:var(--rad) var(--rad) 0 0;padding:2px 8px;background:var(--face);color:var(--tx);font-weight:1000;font-size:11px;text-transform:uppercase">CREDITS</div><div class="mod" style="border-radius:0 var(--rad) var(--rad) var(--rad);padding:6px;font-weight:1000;text-transform:uppercase">R ${m.rt} held</div></div></div>`+stat(m),
+B17:m=>`<div style="display:flex;gap:6px;align-items:center"><span class="rl" style="width:var(--h);height:var(--h);aspect-ratio:1;background:linear-gradient(135deg,#FA618A,#FFDA47,#36E0F6,#A467F4);border:var(--sw) solid var(--st);border-radius:var(--rad);color:#000">${ico}</span><span class="sh" style="width:auto;padding:0 8px;align-items:center">${m.at}</span><span class="sh" style="width:auto;padding:0 8px;align-items:center;background:#fff;font-size:calc(var(--fs)*.6)">R ${m.rt}</span></div>`+stat(m),
+B18:m=>`<div class="mod"><div class="mb2"><div class="field"><input aria-label="Prompt (demo)" placeholder="ASK THE BRAIN…"><button type="button" class="rl e" data-act="noop" style="border:0;border-left:var(--sw) solid var(--st);cursor:pointer;font:inherit;font-weight:1000">↑</button></div><div class="leg" style="margin:0"><span>Tier Expert</span><span>About 12 (up to 15)</span><span>${ico.replace("var(--is)","12px")} ${m.at}</span><span style="opacity:.6">R ${m.rt}</span></div></div></div>`+stat(m),
+B19:m=>`<div class="sqg" style="width:100%" role="img" aria-label="Seven day strip, refill marked">${["M","T","W","T","F","S","↻"].map((d,i)=>`<button type="button" style="flex:1;width:auto;${i==6?"background:var(--sel)":""}" tabindex="-1">${d}</button>`).join("")}</div><div class="big" style="font-size:var(--fs);margin-top:6px">${m.at} <span style="font-size:.5em" class="lbl">Refill in 22 days (demo)</span></div>`+stat(m),
+B20:m=>btn(lb(ico+m.at+`<span style="opacity:.6;font-size:.6em">R ${m.rt}</span>`),"tip",`aria-expanded="${!!ui.tip}" aria-describedby="tipx"`)+(ui.tip?`<div class="tip" id="tipx" role="tooltip">About 12 credits (up to 15)<div style="font-size:10px;opacity:.7">Quote is a server value. Demo text.</div></div>`:"")+stat(m),
+C01:m=>`<div class="big" style="font-size:calc(var(--h)*1.1)">${m.at}</div><div style="position:relative;height:calc(var(--h)*.8);border-top:var(--sw) solid var(--st)">${Array.from({length:21},(_,i)=>`<i style="position:absolute;left:${i*5}%;top:0;height:${i%5?6:12}px;border-left:1px solid var(--st)"></i>`).join("")}${m.pct==null?"":`<i style="position:absolute;left:${m.pct}%;top:-6px;height:calc(100% + 6px);border-left:4px solid var(--pair-b)"></i>`}</div>`+stat(m),
+C02:m=>`<div class="big" style="font-size:calc(var(--h)*1.5);line-height:1">${m.at}</div><div class="tags" style="margin-top:6px"><span class="tag">R ${m.rt}</span><span class="tag">${word(m)}</span><span class="tag">Cap ${fmt(D.cap)}</span></div>`+stat(m),
+C03:m=>`<div style="display:flex;gap:10px;justify-content:center;align-items:center">${m.a==null?dm("-----"):dm(String(m.a))}</div>`+`<div class="lbl" style="text-align:center">R ${m.rt}</div>`+stat(m),
+C04:m=>`<div style="display:flex;gap:0;height:calc(var(--h)*1.4)"><div class="sh" style="flex:3;height:100%;border-radius:var(--rad) 0 0 var(--rad);flex-direction:column;justify-content:center;background:var(--pair-a)"><span style="font-size:.4em">LEFT</span>${m.at}</div><div class="sh" style="flex:1;height:100%;border-radius:0 var(--rad) var(--rad) 0;border-left:0;flex-direction:column;justify-content:center;background:var(--pair-b)"><span style="font-size:.4em">SPENT</span>${m.a==null?"—":fmt(D.cap-m.a)}</div></div>`+stat(m),
+C05:m=>{const w=ui.frz?["PLENTY","OK","LOW","EMPTY"][ui.word%4]:word(m);return `<div class="big" style="font-size:calc(var(--h)*.9);text-align:center">${w}</div><div style="display:flex;justify-content:center;gap:4px;margin-top:6px"><button class="ctl" type="button" data-act="wn">Next word</button><button class="ctl" type="button" data-act="frz" aria-pressed="${!!ui.frz}">${ui.frz?"Unfreeze":"Freeze"}</button></div><div class="lbl" style="text-align:center">${m.at} credits</div>`+stat(m)},
+C06:m=>{const b=bv(m).filter(x=>x[2]!=null).sort((x,y)=>y[2]-x[2]);return (b.length?b.map((x,i)=>`<div style="display:flex;gap:6px;align-items:center;margin:2px 0;font-weight:1000;font-size:12px;text-transform:uppercase"><span style="width:18px">${i+1}.</span><span style="width:76px">${x[0]}</span><span class="tk" style="height:calc(var(--h)*.5);border:var(--sw) solid var(--st);border-radius:var(--rad)"><i style="width:${x[2]/b[0][2]*100}%;background:${sc(bv(m).findIndex(z=>z[0]==x[0]))}"></i></span><span style="width:40px;text-align:right">${fmt(x[2])}</span></div>`).join(""):`<div class="out">No data</div>`)+stat(m)},
+C07:m=>`<div class="sqg" style="width:100%;overflow-x:auto" role="img" aria-label="Last seven credit changes">${["-4","-12","-30","+200","-12","-4","-12"].map(x=>`<button type="button" style="flex:1;width:auto;min-width:36px;${x[0]=="+"?"background:var(--sel)":""}" tabindex="-1">${x}</button>`).join("")}</div><div class="lbl">Last 7 changes (demo) · + top-up · − spend</div>`+stat(m),
+C08:m=>`<div style="position:relative;width:min(100%,calc(var(--h)*5.5));aspect-ratio:1;margin:auto"><div class="big" style="position:absolute;inset:28%;display:grid;place-items:center;font-size:calc(var(--fs)*.9);border:var(--sw) solid var(--st);border-radius:50%;background:var(--face);color:var(--tx);-webkit-text-stroke:0">${m.at}</div>${bv(m).map((x,i)=>{const t=i/4*2*Math.PI-Math.PI/2;return `<div class="sh" style="position:absolute;left:${50+42*Math.cos(t)}%;top:${50+42*Math.sin(t)}%;transform:translate(-50%,-50%);width:auto;height:auto;padding:3px 6px;font-size:10px;border-radius:50%">${x[1]}</div>`}).join("")}</div>`+stat(m),
+C09:m=>{const b=bv(m);return `<div style="display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:calc(var(--h)*.8);gap:4px"><div class="sh" style="grid-column:span 2;grid-row:span 2;height:auto;flex-direction:column;justify-content:center;background:${sc(0)}">A<br>${vt(m,b[0][2])}</div><div class="sh" style="grid-column:span 2;height:auto;justify-content:center;align-items:center;background:${sc(2)}">P ${vt(m,b[2][2])}</div><div class="sh" style="height:auto;justify-content:center;align-items:center;background:${sc(1)};font-size:calc(var(--fs)*.6)">B ${vt(m,b[1][2])}</div><div class="sh" style="height:auto;justify-content:center;align-items:center;background:#fff;font-size:calc(var(--fs)*.6)">R ${m.rt}</div></div>`+stat(m)},
+C10:m=>{const w=word(m);const L=[["PLENTY","≥ 800"],["OK","≥ 300"],["LOW","< 300"],["EMPTY","0"]];return `<div style="display:flex;flex-direction:column;gap:3px">${L.map(x=>`<div class="sh" style="height:calc(var(--h)*.7);${x[0]==w?"background:var(--sel);":"background:#fff;"}"><span class="lb" style="justify-content:flex-start;font-size:calc(var(--fs)*.6)">${x[0]==w?"▶ ":""}${x[0]}</span><span class="lb" style="flex:none;font-size:calc(var(--fs)*.5)">${x[1]}</span></div>`).join("")}</div><div class="big" style="font-size:var(--fs);margin-top:4px">${m.at}</div>`+stat(m)}
+};
+const AL="Supreme,Standard,Compact,Mini,Micro",MD="Standard,Compact",SC="Supreme,Standard,Compact",SM="Standard,Compact,Mini";
+// id, name, sets, foundation, donors, moves, tiers, idea
+const S=[
+["A01","Double Split Meter","AB","M2","StudioSplitShell (double split)","",AL,"Coin rail, label, held rail with exactly two dividers."],
+["A02","Two-Line Meter","AB","M2","StudioButtonTwoLineVariant (two-line button)","",  "Supreme,Standard","Big number with a CREDITS · R line beneath."],
+["A03","Status Rail","A","M2","","",SM,"Rail carries a text status glyph; label gives word and number."],
+["A04","Held Suffix","A","M2","","",AL,"Left rail only; reserved value is a muted suffix."],
+["A05","Percent Rail Bar","A","M2+M3","","",SM,"Coin rail, bar, percent rail."],
+["A06","Threshold Bar","A","M3","","",SM,"Bar with tick marks at 20% and 50% and a text legend."],
+["A07","Hatched Hold Bar","A","M3","","",SM,"Hatch at the fill end marks reserved credits."],
+["A08","Vertical Meter","A","M3","","",SC,"Vertical track three heights tall, number beside it."],
+["A09","Stepped Bar","A","M3+M4","","",SM,"Five coarse steps with the exact number in a rail."],
+["A10","Percent-First Bar","A","M2+M3","StudioSplitShell","",SM,"Percent in the start rail, bar, coin in the end rail."],
+["A11","Pips Between Rails","A","M2+M4","","",SM,"Coin rail, ten pips, number rail."],
+["A12","Twenty-Pip Dense","A","M4","","","Standard,Compact,Mini,Micro","1 pip = 5% for narrow headers."],
+["A13","Two-Row Pips","A","M4","","",MD,"Available row and held row stacked."],
+["A14","Battery Pips","A","M4","","",SM,"Pips in a battery shell with terminal nub."],
+["A15","Pips + Word","A","M4","","",SM,"Eight pips and the state word."],
+["A16","Stacked Module","AB","M6","StudioDataVisualModule (stats bar)","",SC,"Stats bar over a stacked bar and legend."],
+["A17","Lettered Stack","A","M2+M6","","",SM,"Segments carry A B P R letters inside."],
+["A18","Stacked Column","A","M6","","",SC,"Vertical stack with column legend."],
+["A19","Stack + Hold Sections","AB","M6","StudioMultiSectionModule","",SC,"Stack section beside a held section."],
+["A20","Bucket Faces","AB","M6","StudioSquareIconButtonGroup (five faces)","",AL,"Five square faces choose a bucket; selected uses secondary fill."],
+["B01","Side Toggle Meter","B","","StudioSideToggle","",MD,"Right arrow cycles Available, Reserved, Allowance."],
+["B02","Arrow Toggle Meter","B","","StudioArrowToggle (double arrows)","",MD,"Previous and next arrows around the value."],
+["B03","Data Visual Credits","B","","StudioDataVisualModule","",SC,"Rail icon, stats bar, bar body, refill insight strip."],
+["B04","Icon Title Credits","B","","StudioIconTitleModule","",SC,"Icon, title, subtitle and number rail."],
+["B05","Oracle Action Card","B","","StudioDailyOracleModule","",SC,"Rail color, title, body and an Add credits action."],
+["B06","Spectrum Surface","B","","StudioSpectrumSurface","",SC,"Full-bleed spectrum gradient with divider line."],
+["B07","AI Ready Checklist","B","","StudioInteractiveChecklist","",MD,"Three readiness rows with a progress bar."],
+["B08","Component Grid Meter","B","","StudioComponentGrid / StudioComponentGridCell","",SC,"Five-column grid with spanning cells."],
+["B09","Inter-Module Balance","B","","StudioInterModule","",MD,"Outer module with nested Balance and Held modules."],
+["B10","Multi-Section Strip","B","","StudioMultiSectionModule","",MD,"Balance, held, refill in sections."],
+["B11","Balance Panel","B","","StudioPanelModule","",MD,"Panel with header and bucket rows."],
+["B12","Split Accordion Meter","B","","StudioSplitAccordion","","Standard,Compact,Micro","Single-open; rightmost item open by default."],
+["B13","Resource Split Button","B","","StudioResourceSplitButton","",MD,"Add credits button with a resource rail."],
+["B14","Rail Field + Meter","B","","StudioIconRailTextInput","",MD,"Meter above a redeem-code field (demo)."],
+["B15","Bucket Dropdown","B","","StudioSimpleDropdown / StudioDropdown","",MD,"Value pane and trailing chevron; menu lists buckets."],
+["B16","LED Badge Tab","B","","StudioLedBadgeTab","",MD,"LED badge plus a border-attached tab."],
+["B17","Spectrum Icon Badges","B","","StudioSpectrumIcon + StudioIconBadge","",SM,"Gradient icon face with number and held badges."],
+["B18","Composer Dock Meta","B","","StudioChatComposerDock + StudioResponseMetaRow","",MD,"Meter inside the dock's meta row."],
+["B19","Refill Calendar Strip","B","","StudioCalendarPrimitives","",MD,"Seven-day strip with the refill day marked."],
+["B20","Overlay Cost Tip","B","","StudioOverlays","",MD,"Chip with a quote overlay on activation."],
+["C01","Needle Track","C","","","V09 Needle Track · R10 Rail as Ruler · F02 Face as Number",SC,"Ruler rail and needle under a large number."],
+["C02","Numeral Hero","C","","","X01 Numeral Hero · T04 Supreme Hero",  "Supreme,Standard","Giant number with tag row."],
+["C03","Dot Matrix","C","","","V03 Dot Matrix · W01 One Color",SC,"Number in a dot-matrix face."],
+["C04","Pair Duel","C","","","P05 Pair Duel",SC,"Left vs spent faces in opposing pair colors."],
+["C05","Word Wheel","C","","","F04 Face as Word Wheel · M05 State Freeze",SC,"Word face with next and freeze."],
+["C06","Ranked Buckets","C","","","C03 Ranked List · P12 Pair Ladder",SC,"Buckets ranked on a shared axis."],
+["C07","Change Timeline","C","","","C11 Timeline Strip",MD,"Last seven credit changes as a strip."],
+["C08","Orbit Meter","C","","","A08 Orbit · T04 Supreme Hero",  "Supreme,Standard","Number core with bucket satellites."],
+["C09","Bucket Mosaic","C","","","C14 Mosaic · P04 Pair Zones",SC,"Unequal tiles by bucket size."],
+["C10","State Ladder","C","","","R09 Rail Ladder · V07 Word Scale",MD,"Ladder of states with current rung marked."]
+].map(a=>({id:a[0],n:a[1],sets:a[2],fd:a[3],dn:a[4],mv:a[5],tiers:a[6].split(","),d:a[7]}));
+const $=id=>document.getElementById(id);
+function paint(){
+ const a=PAL[st.pair],b=PAL[(st.pair+6)%12],r=document.documentElement,t=T[st.tier];
+ document.body.className=st.mode;
+ r.style.setProperty("--pair-a",a);r.style.setProperty("--pair-b",b);
+ [["h",t.h+"px"],["sw",t.sw+"px"],["rad",t.rad+"px"],["fs",t.fs+"px"],["is",t.fs+"px"],["ts",t.ts+"px"]].forEach(x=>r.style.setProperty("--"+x[0],x[1]));
+ const fa=document.activeElement,fk=fa&&fa.dataset?fa.dataset.act:null;
+ const m=M();
+ const secs=[["A","Foundations: M2, M3, M4, M6"],["B","Donor primitives (Confirmed Library files)"],["C","Creative-move designs"]];
+ const card=d=>{const ok=d.tiers.includes(st.tier);return `<div class="card"><div class="hd"><h2>${d.id} ${d.n}</h2><span class="tag">${d.tiers.join(" · ")}</span></div><div class="tags">${d.sets.includes("A")?`<span class="tag">◆ Foundation ${d.fd}</span>`:""}${d.sets.includes("B")?`<span class="tag">■ Donor ${d.dn||""}</span>`:""}${d.sets=="C"?`<span class="tag">● ${d.mv}</span>`:""}</div><div class="stage"><div>${ok?R[d.id](m):`<div class="out">Outside declared support: ${d.n} supports ${d.tiers.join(", ")}. ${st.tier} is not claimed.</div>`}</div></div><div class="lbl">${d.d}</div></div>`};
+ let html="";
+ secs.forEach(([k,title])=>{if(!st.sets[k])return;const list=S.filter(d=>k=="A"?d.sets.includes("A"):k=="B"?d.sets=="B":d.sets=="C");html+=`<h3 class="sec">${title} · ${list.length}</h3><div id="grid">${list.map(card).join("")}</div>`});
+ $("main").innerHTML=html.replace(/<div id="grid">/g,'<div class="grid">');
+ document.querySelectorAll(".grid").forEach(g=>g.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px");
+ const A=S.filter(d=>d.sets.includes("A")).length,Bt=S.filter(d=>d.sets.includes("B")).length,both=S.filter(d=>d.sets=="AB").length,C=S.filter(d=>d.sets=="C").length;
+ $("counts").textContent=`Self-check: ${S.length} unique designs · ${A} foundation (M2/M3/M4/M6) · ${Bt} donor-based · ${both} in both sets · ${C} creative-move only.`;
+ document.querySelectorAll("#states [data-s]").forEach(x=>x.setAttribute("aria-checked",x.dataset.s==st.state));
+ document.querySelectorAll("#pairs [data-i]").forEach(x=>x.setAttribute("aria-checked",+x.dataset.i==st.pair));
+ document.querySelectorAll("#tiers [data-t]").forEach(x=>x.setAttribute("aria-checked",x.dataset.t==st.tier));
+ document.querySelectorAll("#modes [data-m]").forEach(x=>x.setAttribute("aria-checked",x.dataset.m==st.mode));
+ document.querySelectorAll("#sets [data-k]").forEach(x=>x.setAttribute("aria-pressed",!!st.sets[x.dataset.k]));
+ if(fk){const q=document.querySelector(`[data-act="${fk}"]`);if(q)q.focus()}
+ $("status").textContent=`${STATES[st.state]} · ${PN[st.pair]} pair · ${st.tier} tier · ${st.mode=="mb"?"black strokes":"VT12 strokes"}`;
+}
+function mk(p,txt,ds,html){const b=document.createElement("button");b.type="button";b.className="ctl";b.setAttribute("role","radio");Object.assign(b.dataset,ds);if(html)b.innerHTML=html;else b.textContent=txt;p.append(b);return b}
+Object.keys(STATES).forEach(s=>mk($("states"),STATES[s],{s}));
+PAL.forEach((c,i)=>{const b=mk($("pairs"),"",{i},`<span class="sw" style="background:${c}"></span><span class="sw" style="background:${PAL[(i+6)%12]}"></span>${PN[i]}`);b.setAttribute("aria-label",`Pair ${PN[i]} with ${PN[(i+6)%12]}`)});
+TN.forEach(n=>mk($("tiers"),`${n} ${T[n].h}px`,{t:n}));
+mk($("modes"),"Black strokes (current CSS)",{m:"mb"});mk($("modes"),"VT12 palette (Dec 9 doc)",{m:"mv"});
+[["A","Foundations"],["B","Donors"],["C","Creative"]].forEach(([k,l])=>{const b=mk($("sets"),l,{k});b.removeAttribute("role")});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.s)st.state=d.s;else if(d.i!=null)st.pair=+d.i;else if(d.t)st.tier=d.t;else if(d.m)st.mode=d.m;else if(d.k)st.sets[d.k]=st.sets[d.k]?0:1;
+ else if(b.id=="reset")init();
+ else if(d.act){const a=d.act;if(a=="v")ui.v=(ui.v+1)%3;else if(a=="vp")ui.v=(ui.v+2)%3;else if(a.startsWith("sel")&&a!="selinfo")ui.sel=+a.slice(3);else if(a.startsWith("acc"))ui.acc=+a.slice(3);else if(a=="dd")ui.dd=ui.dd?0:1;else if(a.startsWith("pick")){ui.sel=+a.slice(4);ui.dd=0}else if(a=="tip")ui.tip=ui.tip?0:1;else if(a=="wn")ui.word++;else if(a=="frz")ui.frz=ui.frz?0:1}
+ else return;paint()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&(ui.dd||ui.tip)){ui.dd=0;ui.tip=0;paint()}});
+paint();
+</script></body></html>

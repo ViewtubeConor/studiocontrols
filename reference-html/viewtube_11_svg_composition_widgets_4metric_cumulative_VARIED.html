@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VIEWTUBE — SVG Composition Widgets</title>
+<style>
+:root{
+  --pink:#FA618A;--coral:#FF7F6B;--orange:#FFA85C;--yellow:#FFDA47;
+  --lime:#C0F240;--green:#3FEE56;--mint:#4EE4BE;--cyan:#36E0F6;
+  --blue:#528FFA;--violet:#A467F4;--magenta:#F55EFC;--rose:#FF7AC8;
+  --ink:#050505;--dark:#0B0B18;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{padding:4px}
+.page{max-width:1280px;margin:auto}
+.hero,.widget-head{background:var(--lime);color:#050505}
+.hero{border-radius:10px;padding:8px 10px;margin-bottom:5px}
+.hero h1{font:1000 22px/1 "Arial Black",Impact;margin:0;letter-spacing:-1px}
+.hero p{margin:3px 0 0;font:900 6px Arial}
+.widget{background:#080812;border-radius:12px;margin-bottom:6px;overflow:hidden}
+.widget-head{height:34px;padding:4px 8px;display:flex;align-items:center;justify-content:space-between}
+.widget-head h2{font:1000 13px/1 "Arial Black",Impact;margin:0}
+.widget-head span{font:900 5.5px Arial;background:var(--yellow);border-radius:99px;padding:4px 6px}
+.canvas{width:100%;display:block;background:#080812}
+.widget.paper{background:#f5f1e8;color:#050505}.widget.paper .widget-head{background:#ff6b5f}.widget.paper .canvas{background:#f5f1e8}.widget.paper .footer{background:#f5f1e8;color:#5b554c}
+.widget.cobalt{background:#071a38}.widget.cobalt .widget-head{background:#38e8ff}.widget.cobalt .canvas{background:#071a38}.widget.cobalt .footer{background:#071a38;color:#8bcde0}
+.widget.sunset{background:#241126}.widget.sunset .widget-head{background:#ffb15b}.widget.sunset .canvas{background:#241126}.widget.sunset .footer{background:#241126;color:#d7a4c4}
+.widget.mono{background:#f7f7f4}.widget.mono .widget-head{background:#050505;color:#fff}.widget.mono .widget-head span{background:#c8ff35;color:#050505}.widget.mono .canvas{background:#f7f7f4}.widget.mono .footer{background:#f7f7f4;color:#555}
+.footer{height:17px;color:#73768b;padding:0 7px;display:flex;align-items:center;justify-content:space-between;font:900 4.5px Arial}
+@media(max-width:600px){body{padding:2px}.hero h1{font-size:18px}.widget-head h2{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <h1>VIEWTUBE · SVG COMPOSITION WIDGET LAB</h1>
+    <p>NO INTERNAL BOXES · NO VISUAL MODULES · NO DIVIDERS · EACH WIDGET IS ONE CONTINUOUS SVG COMPOSITION</p>
+  </div>
+
+  <article class="widget">
+    <div class="widget-head"><h2>01 · CHANNEL INTELLIGENCE COMPOSITION</h2><span>OVERVIEW</span></div>
+    <svg id="svg1" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>FORMAT + AUDIENCE + DISCOVERY + CONVERSION</span><span>DESIGN 01</span></div>
+  </article>
+
+  <article class="widget">
+    <div class="widget-head"><h2>02 · DISCOVERY ENGINE COMPOSITION</h2><span>DISCOVERY</span></div>
+    <svg id="svg2" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>SOURCE FLOW + SEARCH + TRAFFIC DNA + PUBLISHING</span><span>DESIGN 02</span></div>
+  </article>
+
+  <article class="widget">
+    <div class="widget-head"><h2>03 · PERFORMANCE ENGINE COMPOSITION</h2><span>PERFORMANCE</span></div>
+    <svg id="svg3" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>RETENTION + VELOCITY + CONVERSION + OUTLIERS + GENOME</span><span>DESIGN 03</span></div>
+  </article>
+
+  <article class="widget">
+    <div class="widget-head"><h2>04 · CREATOR UNIVERSE COMPOSITION</h2><span>UNIVERSE</span></div>
+    <svg id="svg4" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>NETWORK + TOPICS + LIBRARY + LIFECYCLE + AUDIENCE</span><span>DESIGN 04</span></div>
+  </article>
+
+  <article class="widget">
+    <div class="widget-head"><h2>05 · VALUE + LOYALTY COMPOSITION</h2><span>VALUE</span></div>
+    <svg id="svg5" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>REVENUE + LTV + SESSION DEPTH + RETURN + LOYALTY</span><span>DESIGN 05</span></div>
+  </article>
+
+  <article class="widget paper">
+    <div class="widget-head"><h2>06 · EXPLANATION + OPPORTUNITY COMPOSITION</h2><span>PAPER BRUTALIST</span></div>
+    <svg id="svg6" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>OPPORTUNITY RADAR + WHY THIS VIDEO + PERFORMANCE FINGERPRINT + COMPARE DECK</span><span>DESIGN 06</span></div>
+  </article>
+
+  <article class="widget cobalt">
+    <div class="widget-head"><h2>07 · AUDIENCE BEHAVIOR COMPOSITION</h2><span>COBALT / ACID</span></div>
+    <svg id="svg7" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>AUDIENCE RINGS + VIEWER FLOW + PLAYLIST DEPTH + VIEWER HOURS + LOYALTY LADDER</span><span>DESIGN 07</span></div>
+  </article>
+
+  <article class="widget sunset">
+    <div class="widget-head"><h2>08 · PUBLISHING + VALUE COMPOSITION</h2><span>WARM SIGNAL</span></div>
+    <svg id="svg8" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>PUBLISHING CALENDAR + TOPIC VALUE + GEO VALUE + THUMBNAIL LAB + REVENUE TERRAIN</span><span>DESIGN 08</span></div>
+  </article>
+
+  <article class="widget mono">
+    <div class="widget-head"><h2>09 · INTELLIGENCE CONTROL COMPOSITION</h2><span>MONO / SIGNAL</span></div>
+    <svg id="svg9" class="canvas" viewBox="0 0 1200 430"></svg>
+    <div class="footer"><span>TOPIC INTELLIGENCE + RELATIONSHIP INTELLIGENCE + ANOMALY SCANNER + INTELLIGENCE BRIEF</span><span>DESIGN 09</span></div>
+  </article>
+
+  <article class="widget cobalt">
+    <div class="widget-head"><h2>10 · CUMULATIVE BUILD COMPOSITION</h2><span>BAR + LINE</span></div>
+    <svg id="svg10" class="canvas" viewBox="0 0 1200 430" aria-label="Ten-period totals shown as bars with a cumulative line rising across them"></svg>
+    <div class="footer"><span>10 INDIVIDUAL TOTALS + RUNNING CUMULATIVE TOTAL</span><span>DESIGN 10</span></div>
+  </article>
+
+  <article class="widget sunset">
+    <div class="widget-head"><h2>11 · FOUR-METRIC CUMULATIVE BUILD</h2><span>4 BARS × 10 PERIODS + 4 LINES</span></div>
+    <svg id="svg11" class="canvas" viewBox="0 0 1200 430" aria-label="Four metric bars per period with separate cumulative lines for views, watch time, revenue and subscribers"></svg>
+    <div class="footer"><span>VIEWS · WATCH TIME · REVENUE · SUBSCRIBERS · EACH NORMALIZED TO ITS OWN SCALE</span><span>DESIGN 11</span></div>
+  </article>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C=['#FA618A','#FF7F6B','#FFA85C','#FFDA47','#C0F240','#3FEE56','#4EE4BE','#36E0F6','#528FFA','#A467F4','#F55EFC','#FF7AC8'];
+const E=(n,a={},t)=>{const e=document.createElementNS(NS,n);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(t!==undefined)e.textContent=t;return e}
+const A=(s,n,a={},t)=>{const e=E(n,a,t);s.appendChild(e);return e}
+const T=(s,x,y,t,c='#9ca0b6',z=10,w=900,an='start')=>A(s,'text',{x,y,fill:c,'font-size':z,'font-family':'Arial','font-weight':w,'text-anchor':an},t)
+const L=(s,x1,y1,x2,y2,c,w=2,o=1)=>A(s,'line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,opacity:o,'stroke-linecap':'round'})
+const D=(s,x,y,r,c,sw=1)=>A(s,'circle',{cx:x,cy:y,r,fill:c,stroke:'#050505','stroke-width':sw})
+const PL=(s,pts,c,w=2)=>A(s,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'})
+const tag=(s,x,y,t)=>T(s,x,y,t,'#C0F240',10,1000)
+
+function donut(s,cx,cy,r,shorts,long,icon){
+ const vals=[shorts,long,100-shorts-long],cols=['#FA618A','#528FFA','#3FEE56'];let a0=-Math.PI/2;
+ vals.forEach((v,i)=>{let a1=a0+Math.PI*2*v/100,x1=cx+Math.cos(a0)*r,y1=cy+Math.sin(a0)*r,x2=cx+Math.cos(a1)*r,y2=cy+Math.sin(a1)*r;
+ A(s,'path',{d:`M${cx},${cy}L${x1},${y1}A${r},${r} 0 ${v>50?1:0} 1 ${x2},${y2}Z`,fill:cols[i]});a0=a1});
+ A(s,'circle',{cx,cy,r:r*.36,fill:'#fff'});T(s,cx,cy+5,icon,'#050505',20,1000,'middle');
+}
+function stack(s,x,y,w,h,parts,cols,labs){let xx=x;parts.forEach((p,i)=>{let ww=w*p/100;A(s,'rect',{x:xx,y,width:ww,height:h,rx:3,fill:cols[i]});T(s,xx+ww/2,y+h*.68,labs[i],'#050505',7,1000,'middle');xx+=ww})}
+function bars(s,x,y,w,h,seed=0){for(let i=0;i<14;i++){let v=.2+(((i*17+seed*9)%70)/100),bh=h*v;A(s,'rect',{x:x+i*w/14+2,y:y+h-bh,width:w/14-5,height:bh,rx:3,fill:C[(i+seed)%12]})}}
+function rings(s,cx,cy,seed=0){[.68,.54,.42,.31,.20].forEach((v,i)=>{let r=15+i*11;A(s,'circle',{cx,cy,r,fill:'none',stroke:'#24263b','stroke-width':6});A(s,'circle',{cx,cy,r,fill:'none',stroke:C[(i+seed)%12],'stroke-width':6,'stroke-linecap':'round','stroke-dasharray':`${2*Math.PI*r*v} 999`,transform:`rotate(-90 ${cx} ${cy})`})})}
+function orbits(s,cx,cy,seed=0){[55,42,29,17].forEach((r,i)=>{A(s,'circle',{cx,cy,r,fill:'none',stroke:'#24263b','stroke-width':8});A(s,'circle',{cx,cy,r,fill:'none',stroke:C[(i+seed)%12],'stroke-width':8,'stroke-linecap':'round','stroke-dasharray':`${2*Math.PI*r*(.38+i*.13)} 999`,transform:`rotate(${-90+i*18} ${cx} ${cy})`})})}
+function wave(s,x,y,w,h,seed=0,count=6,thick=4){for(let j=0;j<count;j++){let pts=[];for(let xx=0;xx<=w;xx+=10)pts.push([x+xx,y+10+j*h/(count+1)+5*Math.sin(xx/24+j*.7+seed)]);PL(s,pts,C[(j+seed)%12],thick)}}
+function braid(s,x,y,w,h,seed=0,count=5){for(let j=0;j<count;j++){let pts=[];for(let xx=0;xx<=w;xx+=8)pts.push([x+xx,y+h/2+Math.sin(xx/22+j*.9+seed)*h*.34+j*2]);PL(s,pts,'#050505',8);PL(s,pts,C[(j+seed)%12],3.5)}}
+function quilt(s,x,y,w,h,seed=0,rows=5,cols=12){for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)A(s,'rect',{x:x+c*w/cols+1,y:y+r*h/rows+1,width:w/cols-3,height:h/rows-3,rx:4,fill:C[(r+c+seed)%12],opacity:.25+((r*13+c*17+seed)%60)/100})}
+function lattice(s,x,y,w,h,seed=0){for(let r=0;r<5;r++)for(let c=0;c<8;c++){let xx=x+c*w/7,yy=y+r*h/4;if(c<7)L(s,xx,yy,xx+w/7,yy,'#7655a8',1,.25);if(r<4)L(s,xx,yy,xx,yy+h/4,'#7655a8',1,.25);D(s,xx,yy,2+((r*c+seed)%4),C[(r+c+seed)%12])}}
+function network(s,x,y,w,h,seed=0,n=42){let pts=[];for(let i=0;i<n;i++)pts.push([x+8+((i*53+seed*7)%(w-16)),y+8+((i*79+seed*3)%(h-16))]);for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)if((i*7+j*11+seed)%31<2)L(s,...pts[i],...pts[j],'#7655a8',1,.3);pts.forEach((p,i)=>D(s,p[0],p[1],3+(i%9===0?6:0),C[(i+seed)%12]))}
+function bubbles(s,x,y,w,h,seed=0){[[.18,.54,.19],[.42,.25,.14],[.68,.60,.17],[.86,.28,.10],[.84,.78,.07]].forEach((p,i)=>D(s,x+w*p[0],y+h*p[1],Math.min(w,h)*p[2],C[(i+seed)%12],2))}
+function outliers(s,x,y,w,h,seed=0,n=45){for(let i=0;i<n;i++)D(s,x+6+((i*47+seed*3)%(w-12)),y+6+((i*31+seed*7)%(h-12)),2+((i*5+seed)%6),C[(i+seed)%12])}
+function spokes(s,cx,cy,seed=0,n=26){for(let i=0;i<n;i++){let a=i/n*Math.PI*2-Math.PI/2,r1=17,r2=32+((i*13+seed)%30);L(s,cx+Math.cos(a)*r1,cy+Math.sin(a)*r1,cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,'#050505',8);L(s,cx+Math.cos(a)*r1,cy+Math.sin(a)*r1,cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,C[(i+seed)%12],4)}}
+function cascade(s,x,y,w,h,seed=0,count=9){for(let j=0;j<count;j++){let pts=[];for(let xx=0;xx<=w;xx+=8)pts.push([x+xx,y+6+j*h/(count+1)+(xx/w)*h*.17+3*Math.sin(xx/13+j)]);PL(s,pts,C[(j+seed)%12],4)}}
+function pathGrowth(s,x,y,w,h,seed=0){let pts=[];for(let xx=0;xx<=w;xx+=12)pts.push([x+xx,y+h-(xx/w)*h*.78+7*Math.sin(xx/20+seed)]);PL(s,pts,'#050505',9);PL(s,pts,'#C0F240',4.5);pts.filter((_,i)=>i%3===0).forEach((p,i)=>D(s,p[0],p[1],3,C[(i+seed)%12]))}
+function capsules(s,x,y,w,h,seed=0){for(let i=0;i<8;i++){let xx=x+(i%3)*w*.32,yy=y+Math.floor(i/3)*h*.3,ww=w*.22+((i*11+seed)%20);A(s,'rect',{x:xx,y:yy,width:ww,height:h*.18,rx:h*.09,fill:C[(i+seed)%12]})}}
+function ltv(s,cx,cy,seed=0){[.72,.51,.34].forEach((v,i)=>{let r=48-i*15;A(s,'circle',{cx,cy,r,fill:'none',stroke:'#25263b','stroke-width':10});A(s,'circle',{cx,cy,r,fill:'none',stroke:C[(i+4+seed)%12],'stroke-width':10,'stroke-linecap':'round','stroke-dasharray':`${2*Math.PI*r*v} 999`,transform:`rotate(-90 ${cx} ${cy})`})})}
+function session(s,x,y,w,seed=0){let xs=[x,x+w*.25,x+w*.5,x+w*.75,x+w];xs.forEach((xx,i)=>{if(i<4)L(s,xx+10,y,xs[i+1]-10,y,C[(i+seed)%12],5);D(s,xx,y,9-i,C[(i+2+seed)%12],2)})}
+function discovery(s,x,y,w,h){
+ const layers=[
+  ['#FA618A',0],['#FF7F6B',1],['#FFA85C',2],['#FFDA47',3],['#C0F240',4]
+ ];
+ let prev=Array.from({length:38},()=>h);
+ layers.forEach(([c,j])=>{
+   let top=prev.map((b,i)=>Math.max(4,b-(12+j*4)-(4+j)*Math.sin(i/3+j*.8)-(i%6)*.4));
+   let pts=top.map((v,i)=>[x+i*w/37,y+v]).concat(prev.map((v,i)=>[x+(37-i)*w/37,y+prev[37-i]]));
+   A(s,'polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:c,opacity:.96});
+   prev=top;
+ });
+}
+
+
+function radar(s,cx,cy,r,cols=['#ff6b5f','#2e74ff','#d5ff3f','#111']){
+ [1,.72,.44].forEach((q,i)=>A(s,'circle',{cx,cy,r:r*q,fill:'none',stroke:cols[3],opacity:.22,'stroke-width':2}));
+ L(s,cx-r,cy,cx+r,cy,cols[3],1,.25);L(s,cx,cy-r,cx,cy+r,cols[3],1,.25);
+ let pts=[[.05,-.78],[.72,-.12],[.25,.62],[-.58,.35],[-.42,-.28]].map(p=>[cx+p[0]*r,cy+p[1]*r]);
+ A(s,'polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:cols[0],opacity:.3,stroke:cols[0],'stroke-width':4,'stroke-linejoin':'round'});
+ pts.forEach((p,i)=>D(s,p[0],p[1],5,cols[i%3],2));
+}
+function fingerprint(s,x,y,w,h,cols=['#ff6b5f','#2e74ff','#d5ff3f','#111']){
+ let vals=[.84,.68,.76,.54,.88,.63,.71]; vals.forEach((v,i)=>{let xx=x+i*w/vals.length+w/vals.length*.5;L(s,xx,y+h,xx,y+h-h*v,cols[i%3],12);D(s,xx,y+h-h*v,7,cols[(i+1)%3],2)});
+}
+function funnel(s,x,y,w,h,cols=['#38e8ff','#c8ff35','#8b5cf6','#ff5f91']){
+ [1,.78,.56,.38,.22].forEach((v,i)=>{let ww=w*v,yy=y+i*h/5;A(s,'path',{d:`M${x+(w-ww)/2},${yy} H${x+(w+ww)/2} L${x+(w-ww*.84)/2},${yy+h/5-5} H${x+(w+ww*.84)/2} Z`,fill:cols[i%cols.length]});T(s,x+w/2,yy+h/10+3,['IMPRESSION','VIEW','HOLD','RETURN','SUB'][i],'#050505',8,1000,'middle')});
+}
+function depth(s,x,y,w,h,cols=['#38e8ff','#c8ff35','#8b5cf6','#ff5f91']){
+ [1,.82,.64,.46].forEach((v,i)=>{let yy=y+i*h/4,ww=w*v;A(s,'rect',{x,y:yy+3,width:ww,height:h/4-7,rx:4,fill:cols[i%cols.length]});T(s,x+8,yy+h/8+4,['ENTRY','CONTINUE','DEPTH','EXIT'][i],'#050505',8,1000)});
+}
+function hourgrid(s,x,y,w,h,cols=['#38e8ff','#c8ff35','#8b5cf6','#ff5f91']){
+ for(let r=0;r<7;r++)for(let c=0;c<24;c++){let q=((r*19+c*13)%100)/100;A(s,'rect',{x:x+c*w/24,y:y+r*h/7,width:w/24-1,height:h/7-1,rx:1,fill:cols[(r+c)%cols.length],opacity:.12+.88*q})}
+}
+function ladder(s,x,y,w,h,cols=['#38e8ff','#c8ff35','#8b5cf6','#ff5f91']){
+ [1,.78,.58,.42,.29].forEach((v,i)=>{let yy=y+h-i*h/5-h/5,ww=w*v;A(s,'rect',{x,y:yy+3,width:ww,height:h/5-6,rx:5,fill:cols[i%cols.length]});T(s,x+ww-8,yy+h/10+3,['NEW','RETURN','REGULAR','FAN','CORE'][i],'#050505',7,1000,'end')})
+}
+function calendar(s,x,y,w,h,cols=['#ffb15b','#ff5f91','#ffd447','#5de1c2']){
+ for(let r=0;r<7;r++)for(let c=0;c<18;c++){let q=((r*17+c*29)%100)/100;A(s,'rect',{x:x+c*w/18,y:y+r*h/7,width:w/18-2,height:h/7-2,rx:2,fill:q>.7?cols[(r+c)%cols.length]:'#493147',opacity:q>.7?1:.32})}
+}
+function ranked(s,x,y,w,h,items,cols=['#ffb15b','#ff5f91','#ffd447','#5de1c2'],dark='#fff'){
+ items.forEach((it,i)=>{let yy=y+i*h/items.length;T(s,x,yy+12,String(i+1).padStart(2,'0'),cols[i%cols.length],9,1000);T(s,x+30,yy+12,it,dark,9,1000);A(s,'rect',{x:x+30,y:yy+19,width:w*(.85-i*.13),height:5,rx:3,fill:cols[i%cols.length]})})
+}
+function geo(s,x,y,w,h,cols=['#ffb15b','#ff5f91','#ffd447','#5de1c2']){
+ let pts=[[.12,.35,.16],[.32,.6,.11],[.5,.28,.08],[.68,.52,.14],[.84,.25,.1],[.78,.76,.06]];
+ pts.forEach((p,i)=>{D(s,x+w*p[0],y+h*p[1],Math.min(w,h)*p[2],cols[i%cols.length],2);T(s,x+w*p[0],y+h*p[1]+3,['US','CA','UK','DE','AU','JP'][i],'#050505',7,1000,'middle')})
+}
+function thumbs(s,x,y,w,h,cols=['#ffb15b','#ff5f91','#ffd447','#5de1c2']){
+ for(let i=0;i<5;i++){let xx=x+i*w/5;A(s,'rect',{x:xx+3,y:y+5,width:w/5-7,height:h-10,rx:5,fill:cols[i%cols.length]});A(s,'circle',{cx:xx+w/10,cy:y+h*.42,r:12+i*2,fill:'#241126',opacity:.8});T(s,xx+w/10,y+h*.78,['A','B','C','D','E'][i],'#050505',10,1000,'middle')}
+}
+function topicNet(s,x,y,w,h,cols=['#111','#c8ff35','#ff5f91','#2e74ff']){
+ let pts=[[.5,.5,16,'NAPOLEON'],[.18,.2,10,'CAVALRY'],[.82,.18,9,'TACTICS'],[.2,.8,8,'GUARD'],[.8,.76,11,'WATERLOO'],[.52,.12,7,'ARMY'],[.48,.86,7,'BATTLE']];
+ for(let i=1;i<pts.length;i++)L(s,x+w*pts[0][0],y+h*pts[0][1],x+w*pts[i][0],y+h*pts[i][1],cols[0],2,.35);
+ pts.forEach((p,i)=>{D(s,x+w*p[0],y+h*p[1],p[2],cols[(i%3)+1],2);T(s,x+w*p[0],y+h*p[1]+p[2]+11,p[3],cols[0],7,1000,'middle')})
+}
+function compareDeck(s,x,y,w,h,cols=['#111','#c8ff35','#ff5f91','#2e74ff']){
+ let vals=[[.82,.67],[.58,.91],[.76,.62],[.45,.74]]; vals.forEach((v,i)=>{let yy=y+i*h/4+8;A(s,'rect',{x:x+w/2-w*v[0]/2,y:yy,width:w*v[0]/2,height:10,rx:5,fill:cols[2]});A(s,'rect',{x:x+w/2,y:yy,width:w*v[1]/2,height:10,rx:5,fill:cols[3]})});L(s,x+w/2,y,x+w/2,y+h,cols[0],2,.5)
+}
+function anomaly(s,x,y,w,h,cols=['#111','#c8ff35','#ff5f91','#2e74ff']){
+ for(let i=0;i<46;i++){let xx=x+((i*47)%w),yy=y+((i*31)%h),r=2+(i%4);D(s,xx,yy,r,cols[3],1)}
+ [[.2,.22,12],[.63,.35,15],[.78,.78,11],[.34,.72,13]].forEach((p,i)=>D(s,x+w*p[0],y+h*p[1],p[2],cols[i%3+1],3))
+}
+
+function build1(){
+ const s=document.getElementById('svg1');
+ tag(s,25,22,'FORMAT MIX');[['VIEWS',82,13,'◉'],['SUBS',60,32,'●'],['WATCH',30,60,'◷'],['REVENUE',20,75,'$']].forEach((q,i)=>{let cx=85+i*120;donut(s,cx,82,46,q[1],q[2],q[3]);T(s,cx,140,q[0],'#fff',9,1000,'middle')});
+ stack(s,25,160,470,24,[78,17,5],['#36E0F6','#FF7AC8','#C0F240'],['M','F','O']);
+ stack(s,25,192,470,24,[35,20,20,15,10],['#FA618A','#FFA85C','#FFDA47','#4EE4BE','#C0F240'],['SHORTS','BROWSE','SEARCH','SUBS','EXT']);
+ stack(s,25,224,470,24,[50,30,20],['#528FFA','#FA618A','#C0F240'],['ADS','PREM','MEMBERS']);
+ tag(s,25,280,'VIDEO QUILT');quilt(s,25,290,470,120,1,5,15);
+
+ tag(s,530,22,'DISCOVERY AREA');discovery(s,530,30,640,150);
+ tag(s,530,205,'STANDARD BAR');bars(s,530,218,275,170,2);
+ tag(s,835,205,'CONVERSION ORBITS');orbits(s,925,300,2);
+ tag(s,1030,205,'VELOCITY');rings(s,1100,300,4);
+ tag(s,835,395,'TRAFFIC CAPSULES');capsules(s,835,402,330,22,3);
+}
+function build2(){
+ const s=document.getElementById('svg2');
+ tag(s,25,22,'SOURCE FLOW');wave(s,25,30,470,145,1,8,5);
+ tag(s,25,205,'TRAFFIC DNA');braid(s,25,215,470,165,2,4);
+ tag(s,530,22,'DISCOVERY SHARE');discovery(s,530,30,640,120);
+ tag(s,530,180,'SEARCH LATTICE');lattice(s,530,190,290,190,1);
+ tag(s,850,180,'PUBLISHING WHEEL');spokes(s,965,280,3,30);
+ tag(s,1040,180,'SOURCE CAPS');capsules(s,1040,200,125,150,5);
+ tag(s,530,405,'MOMENTUM');wave(s,625,398,535,20,4,3,3);
+}
+function build3(){
+ const s=document.getElementById('svg3');
+ tag(s,25,22,'RETENTION BRAID');braid(s,25,30,520,145,1,6);
+ tag(s,25,205,'WATCH CASCADE');cascade(s,25,215,520,155,4,10);
+ tag(s,25,405,'SUBSCRIBER PATH');pathGrowth(s,155,385,390,32,2);
+ tag(s,590,22,'VELOCITY RINGS');rings(s,700,95,0);
+ tag(s,805,22,'CONVERSION ORBITS');orbits(s,915,95,5);
+ tag(s,1020,22,'PULSE');rings(s,1090,95,8);
+ tag(s,590,205,'OUTLIER FIELD');outliers(s,590,215,250,175,3,52);
+ tag(s,860,205,'VIDEO GENOME');quilt(s,860,215,310,175,3,7,12);
+}
+function build4(){
+ const s=document.getElementById('svg4');
+ tag(s,25,22,'CREATOR UNIVERSE');network(s,25,30,520,360,1,52);
+ tag(s,590,22,'TITLE / TOPIC BRAID');braid(s,590,30,580,110,4,5);
+ tag(s,590,170,'VIDEO QUILT');quilt(s,590,180,320,135,2,6,12);
+ tag(s,940,170,'AUDIENCE BUBBLES');bubbles(s,940,180,220,135,5);
+ tag(s,590,348,'LIFECYCLE SPOKES');spokes(s,700,370,2,26);
+ tag(s,820,348,'SHARE ORBITS');orbits(s,920,370,7);
+ tag(s,1030,348,'OPPORTUNITY');outliers(s,1030,352,135,58,9,18);
+}
+function build5(){
+ const s=document.getElementById('svg5');
+ tag(s,25,22,'REVENUE BRAID');braid(s,25,30,500,145,6,5);
+ tag(s,25,205,'RETURN WAVE');wave(s,25,215,500,150,3,6,5);
+ tag(s,25,405,'SESSION CHAIN');session(s,165,392,340,2);
+ tag(s,570,22,'VIEWER VALUE LTV');ltv(s,700,105,2);
+ tag(s,820,22,'ENGAGEMENT ORBITS');orbits(s,930,105,8);
+ tag(s,1040,22,'VALUE PULSE');rings(s,1100,105,4);
+ tag(s,570,205,'VALUE CELLS');quilt(s,570,215,300,175,5,7,10);
+ tag(s,900,205,'SUBSCRIBER PATH');pathGrowth(s,900,230,270,120,4);
+ tag(s,900,382,'RETURN CAPSULES');capsules(s,900,390,270,28,7);
+}
+
+
+function cumulativeBarLine(s,x,y,w,h,values,barColor,lineColor){
+  const maxCum = values.reduce((a,b)=>a+b,0);
+  let running = 0;
+  const gap = w / values.length;
+  const barW = gap * .38;
+  const points = [];
+
+  T(s,x,y-18,'INDIVIDUAL TOTALS + CUMULATIVE BUILD',lineColor,11,1000);
+
+  [0,.25,.5,.75,1].forEach(q=>{
+    const yy = y+h-h*q;
+    L(s,x,yy,x+w,yy,'#ffffff',1,.08);
+  });
+
+  values.forEach((v,i)=>{
+    const cx = x + gap*i + gap/2;
+    const barH = (v / Math.max(...values)) * (h*.48);
+    A(s,'rect',{
+      x:cx-barW/2,
+      y:y+h-barH,
+      width:barW,
+      height:barH,
+      rx:5,
+      fill:barColor,
+      opacity:.94
+    });
+
+    running += v;
+    const py = y+h-(running/maxCum)*(h*.90);
+    points.push([cx,py]);
+
+    T(s,cx,y+h+18,String(i+1).padStart(2,'0'),'#8b91aa',8,900,'middle');
+    T(s,cx,y+h-barH-7,String(v),'#dfe8ff',8,1000,'middle');
+  });
+
+  PL(s,points,'#050505',10);
+  PL(s,points,lineColor,5);
+  points.forEach((p,i)=>{
+    D(s,p[0],p[1],6,lineColor,2);
+    if(i===values.length-1){
+      T(s,p[0]-8,p[1]-14,`Σ ${maxCum}`,'#ffffff',13,1000,'end');
+    }
+  });
+
+  T(s,x,y+h+42,'EACH BAR = PERIOD TOTAL','#8b91aa',8,900);
+  T(s,x+w,y+h+42,'LINE = RUNNING TOTAL',lineColor,8,1000,'end');
+}
+
+
+
+function fourMetricCumulative(s,x,y,w,h){
+  const metrics=[
+    {
+      name:'VIEWS', color:'#FA618A',
+      values:[128,236,92,284,164,318,141,267,193,301],
+      unit:'K'
+    },
+    {
+      name:'WATCH', color:'#36E0F6',
+      values:[4.1,10.8,6.2,14.6,7.5,12.1,5.4,15.9,8.7,13.2],
+      unit:'KH'
+    },
+    {
+      name:'REVENUE', color:'#FFA85C',
+      values:[540,1880,820,2470,930,1710,620,2860,1160,2210],
+      unit:'$'
+    },
+    {
+      name:'SUBS', color:'#C0F240',
+      values:[430,1180,560,1640,710,1390,490,1880,820,1510],
+      unit:''
+    }
+  ];
+
+  const n=10;
+  const group=w/n;
+  const barW=group*.13;
+  const baseline=y+h*.82;
+  const plotH=h*.70;
+
+  T(s,x,y-16,'4 METRICS · INDIVIDUAL PERIOD TOTALS + CUMULATIVE TOTALS','#ffd6b0',11,1000);
+
+  // subtle shared guides
+  [0,.25,.5,.75,1].forEach(q=>{
+    const yy=y+plotH*(1-q);
+    L(s,x,yy,x+w,yy,'#ffffff',1,.07);
+  });
+
+  metrics.forEach((m,mi)=>{
+    const maxV=Math.max(...m.values);
+    const total=m.values.reduce((a,b)=>a+b,0);
+    let run=0;
+    const points=[];
+
+    m.values.forEach((v,i)=>{
+      const gx=x+i*group;
+      const bx=gx+group*.17+mi*(barW+group*.026);
+
+      // Each metric gets its own nonlinear visual response so all four bar series
+      // visibly occupy different height patterns while still staying internally scaled.
+      const normalized=v/maxV;
+      const metricShape=[1.00,.86,.72,.92][mi];
+      const shaped=Math.pow(normalized,metricShape);
+      const bh=shaped*(plotH*.46);
+
+      A(s,'rect',{
+        x:bx,
+        y:baseline-bh,
+        width:barW,
+        height:bh,
+        rx:3,
+        fill:m.color,
+        opacity:.92
+      });
+
+      run+=v;
+
+      // Independent cumulative system per metric.
+      // A small vertical lane offset prevents visually coincident cumulative paths.
+      const laneOffset=[0,14,28,42][mi];
+      const py=y+plotH-(run/total)*(plotH*.78)+laneOffset;
+      const px=gx+group*.5;
+      points.push([px,py]);
+    });
+
+    // IMPORTANT: no black stroke beneath the line.
+    // Only the colored cumulative path is drawn.
+    PL(s,points,m.color,4.2);
+
+    // Dots retain their black outline.
+    points.forEach(p=>{
+      A(s,'circle',{
+        cx:p[0], cy:p[1], r:4.8,
+        fill:m.color,
+        stroke:'#050505',
+        'stroke-width':1.8
+      });
+    });
+
+    // metric key + independent scale
+    const lx=x+mi*(w/4);
+    A(s,'circle',{cx:lx+5,cy:y+h-16,r:5,fill:m.color});
+    T(s,lx+15,y+h-12,m.name,m.color,8,1000);
+    T(
+      s,lx+15,y+h,
+      m.name==='VIEWS'?'0–318K':
+      m.name==='WATCH'?'0–15.9KH':
+      m.name==='REVENUE'?'$0–2.86K':'0–1.88K',
+      '#aa9aae',6,900
+    );
+  });
+
+  for(let i=0;i<n;i++){
+    const cx=x+i*group+group*.5;
+    T(s,cx,baseline+18,String(i+1).padStart(2,'0'),'#a89aaa',7,900,'middle');
+  }
+
+  T(s,x,baseline+35,'BARS = EACH PERIOD','#a89aaa',7,900);
+  T(s,x+w,baseline+35,'LINES = CUMULATIVE TOTALS','#C0F240',7,1000,'end');
+}
+
+
+function build11(){
+  const s=document.getElementById('svg11');
+
+  fourMetricCumulative(s,28,54,790,320);
+
+  // compact scale keys show the deliberately different systems
+  T(s,855,42,'INDEPENDENT SCALES','#ffd6b0',10,1000);
+
+  const keys=[
+    ['VIEWS','#FA618A','246K','COUNT'],
+    ['WATCH','#36E0F6','14.4KH','HOURS'],
+    ['REVENUE','#FFA85C','$1.69K','USD'],
+    ['SUBS','#C0F240','1.39K','COUNT']
+  ];
+  keys.forEach((k,i)=>{
+    const yy=65+i*54;
+    D(s,865,yy+8,6,k[1],0);
+    T(s,880,yy+7,k[0],k[1],9,1000);
+    T(s,880,yy+22,k[2],'#ffffff',16,1000);
+    T(s,970,yy+22,k[3],'#a89aaa',7,900);
+  });
+
+  T(s,855,300,'CUMULATIVE SHAPE','#ffd6b0',10,1000);
+  // four tiny cumulative signatures
+  const sigs=[
+    ['#FA618A',[.08,.17,.25,.35,.44,.56,.67,.79,.89,1]],
+    ['#36E0F6',[.07,.16,.24,.35,.45,.57,.68,.81,.90,1]],
+    ['#FFA85C',[.06,.14,.22,.32,.41,.53,.64,.77,.88,1]],
+    ['#C0F240',[.07,.15,.23,.33,.42,.54,.65,.78,.89,1]]
+  ];
+  sigs.forEach((q,j)=>{
+    let pts=q[1].map((v,i)=>[855+i*31,405-v*80-j*2]);
+    PL(s,pts,'#241126',6);PL(s,pts,q[0],3);
+  });
+}
+
+function build10(){
+  const s=document.getElementById('svg10');
+  const vals=[42,58,35,71,49,66,54,82,61,76];
+
+  cumulativeBarLine(s,35,55,725,285,vals,'#38e8ff','#c8ff35');
+
+  T(s,810,38,'CUMULATIVE VELOCITY','#38e8ff',10,1000);
+  rings(s,900,125,4);
+
+  T(s,1010,38,'PERIOD MIX','#38e8ff',10,1000);
+  bars(s,1010,58,155,125,4);
+
+  T(s,810,235,'RUNNING CONTRIBUTION','#38e8ff',10,1000);
+  let running=0,total=vals.reduce((a,b)=>a+b,0);
+  vals.forEach((v,i)=>{
+    running+=v;
+    const yy=255+i*13;
+    A(s,'rect',{x:810,y:yy,width:330*(running/total),height:8,rx:4,fill:C[(i+7)%12],opacity:.9});
+  });
+
+  T(s,810,402,'10 PERIODS · 594 TOTAL','#c8ff35',11,1000);
+}
+
+function build6(){
+ const s=document.getElementById('svg6'), ink='#111', p=['#ff6b5f','#2e74ff','#d5ff3f','#111'];
+ T(s,25,22,'OPPORTUNITY RADAR',ink,10,1000);radar(s,150,125,92,p);
+ T(s,290,22,'WHY THIS VIDEO?',ink,10,1000);ranked(s,290,38,250,150,['TOPIC +31','CTR +24','BROWSE +18','AVD +12'],p,ink);
+ T(s,25,250,'PERFORMANCE FINGERPRINT',ink,10,1000);fingerprint(s,25,265,515,140,p);
+ T(s,590,22,'COMPARE DECK',ink,10,1000);compareDeck(s,590,40,270,150,p);
+ T(s,900,22,'RESONANCE ENGINE',ink,10,1000);fingerprint(s,900,40,270,150,['#2e74ff','#ff6b5f','#d5ff3f',ink]);
+ T(s,590,250,'EXPLANATION SIGNALS',ink,10,1000);wave(s,590,265,580,120,1,7,4);
+}
+function build7(){
+ const s=document.getElementById('svg7'), p=['#38e8ff','#c8ff35','#8b5cf6','#ff5f91'];
+ T(s,25,22,'AUDIENCE RINGS','#38e8ff',10,1000);orbits(s,125,115,7);
+ T(s,240,22,'VIEWER FLOW','#38e8ff',10,1000);funnel(s,240,35,300,160,p);
+ T(s,25,235,'PLAYLIST DEPTH','#38e8ff',10,1000);depth(s,25,248,515,145,p);
+ T(s,590,22,'VIEWER HOURS','#38e8ff',10,1000);hourgrid(s,590,35,580,160,p);
+ T(s,590,235,'LOYALTY LADDER','#38e8ff',10,1000);ladder(s,590,248,300,145,p);
+ T(s,930,235,'AUDIENCE BUBBLES','#38e8ff',10,1000);bubbles(s,930,248,230,145,6);
+}
+function build8(){
+ const s=document.getElementById('svg8'), p=['#ffb15b','#ff5f91','#ffd447','#5de1c2'];
+ T(s,25,22,'PUBLISHING CALENDAR','#ffd6b0',10,1000);calendar(s,25,35,500,150,p);
+ T(s,25,225,'TOPIC VALUE','#ffd6b0',10,1000);ranked(s,25,240,240,155,['CAVALRY 92','TACTICS 84','UNIFORMS 71','BATTLES 66'],p,'#fff');
+ T(s,300,225,'GEO VALUE','#ffd6b0',10,1000);geo(s,300,240,225,155,p);
+ T(s,570,22,'THUMBNAIL LAB','#ffd6b0',10,1000);thumbs(s,570,35,600,150,p);
+ T(s,570,225,'REVENUE TERRAIN','#ffd6b0',10,1000);discovery(s,570,240,600,155);
+}
+function build9(){
+ const s=document.getElementById('svg9'), p=['#111','#c8ff35','#ff5f91','#2e74ff'];
+ T(s,25,22,'TOPIC INTELLIGENCE','#111',10,1000);topicNet(s,25,35,500,180,p);
+ T(s,25,250,'RELATIONSHIP INTELLIGENCE','#111',10,1000);compareDeck(s,25,265,500,120,p);
+ T(s,570,22,'ANOMALY SCANNER','#111',10,1000);anomaly(s,570,35,300,180,p);
+ T(s,910,22,'INTELLIGENCE BRIEF','#111',10,1000);ranked(s,910,40,250,165,['WHAT CHANGED','WHY IT CHANGED','NEXT INVESTIGATION'],p,'#111');
+ T(s,570,250,'DISCOVERY RIVER','#111',10,1000);wave(s,570,265,590,120,2,8,5);
+}
+
+build1();build2();build3();build4();build5();build6();build7();build8();build9();build10();build11();
+</script>
+</body>
+</html>

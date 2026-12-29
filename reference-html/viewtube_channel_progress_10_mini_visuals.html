@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ViewTube · 10 Mini Analytics Instruments</title>
+<style>
+:root{
+  --pink:#FA618A;--coral:#FF7F6B;--orange:#FFA85C;--yellow:#FFDA47;
+  --lime:#C0F240;--green:#3FEE56;--mint:#4EE4BE;--cyan:#36E0F6;
+  --blue:#528FFA;--violet:#A467F4;--magenta:#F55EFC;--rose:#FF7AC8;
+  --ink:#050505;--bg:#080812;--muted:#777B91;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#050505;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{padding:4px}
+.shell{max-width:1420px;margin:auto;background:var(--bg);border-radius:18px;overflow:hidden}
+.header{
+  min-height:58px;background:var(--lime);color:#050505;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px
+}
+.brand h1{font:1000 28px/.9 Impact,"Arial Black",sans-serif;margin:0}
+.brand p{font:900 6px/1.2 Arial;margin:5px 0 0;text-transform:uppercase}
+.controls{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.controls button,.controls select{
+  border:2px solid #050505;background:#fff;color:#050505;border-radius:8px;
+  height:30px;padding:0 9px;font:900 8px Arial;text-transform:uppercase
+}
+.controls button.active{background:var(--yellow)}
+.canvas-wrap{overflow:auto;-webkit-overflow-scrolling:touch}
+svg{display:block;width:100%;height:auto;min-width:1120px;background:#080812}
+.footer{
+  height:26px;color:#777b91;display:flex;align-items:center;justify-content:space-between;
+  padding:0 10px;font:900 6px Arial;text-transform:uppercase
+}
+@media(max-width:650px){
+  body{padding:2px}.shell{border-radius:12px}
+  .header{padding:6px 8px;align-items:flex-start}
+  .brand h1{font-size:21px}.brand p{font-size:5px}
+  .controls select{display:none}.controls button{height:27px;font-size:6px;padding:0 7px}
+  svg{min-width:1180px}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <div class="brand">
+      <h1>VIEWTUBE · CHANNEL DIAGNOSTIC CONSOLE</h1>
+      <p>10 MINI ANALYTICS INSTRUMENTS · ONE CONNECTED SVG COMPOSITION</p>
+    </div>
+    <div class="controls">
+      <button class="active" data-mode="channel">CHANNEL</button>
+      <button data-mode="video">VIDEO</button>
+      <select id="metric">
+        <option value="views">Views</option>
+        <option value="watch">Watch time</option>
+        <option value="ctr">CTR</option>
+        <option value="revenue">Revenue</option>
+      </select>
+      <select id="range">
+        <option>28D</option><option>90D</option><option selected>6M</option><option>1Y</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="canvas-wrap">
+    <svg id="viz" viewBox="0 0 1380 820" aria-label="ViewTube channel diagnostic console with 10 mini analytics visuals"></svg>
+  </div>
+
+  <footer class="footer">
+    <span>Channel Progress · Signal Matrix · Publish Optimal Clock · Channel Vital Signs · Retention Curve Atlas · Traffic Source Mix · Video Value Matrix · Barcode Fingerprint · Content DNA Gel · Title Word Network</span>
+    <span id="status">Channel · Views · 6M</span>
+  </footer>
+</main>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C={
+ pink:"#FA618A",coral:"#FF7F6B",orange:"#FFA85C",yellow:"#FFDA47",
+ lime:"#C0F240",green:"#3FEE56",mint:"#4EE4BE",cyan:"#36E0F6",
+ blue:"#528FFA",violet:"#A467F4",magenta:"#F55EFC",rose:"#FF7AC8",
+ ink:"#050505",bg:"#080812",muted:"#777B91"
+};
+const palette=[C.pink,C.coral,C.orange,C.yellow,C.lime,C.green,C.mint,C.cyan,C.blue,C.violet,C.magenta,C.rose];
+const svg=document.getElementById("viz");
+const state={mode:"channel",metric:"views",range:"6M",selectedVideo:7,selectedSource:1};
+
+function E(n,a={},t){const e=document.createElementNS(NS,n);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(t!==undefined)e.textContent=t;return e}
+function A(n,a={},t){const e=E(n,a,t);svg.appendChild(e);return e}
+function txt(x,y,t,c="#9fa4b8",z=9,w=900,anchor="start"){return A("text",{x,y,fill:c,"font-size":z,"font-family":"Arial","font-weight":w,"text-anchor":anchor},t)}
+function line(x1,y1,x2,y2,c,w=2,o=1,cls=""){return A("line",{x1,y1,x2,y2,stroke:c,"stroke-width":w,opacity:o,"stroke-linecap":"round",class:cls})}
+function dot(x,y,r,c,sw=1,cls=""){return A("circle",{cx:x,cy:y,r,fill:c,stroke:C.ink,"stroke-width":sw,class:cls})}
+function poly(points,c,w=2,o=1,fill="none",cls=""){return A("polyline",{points:points.map(p=>p.join(",")).join(" "),stroke:c,"stroke-width":w,opacity:o,fill,"stroke-linecap":"round","stroke-linejoin":"round",class:cls})}
+function tag(x,y,t){txt(x,y,t,C.lime,10,1000)}
+function sub(x,y,t){txt(x,y,t,"#74798f",6,900)}
+function arc(cx,cy,r,p,color,track="#25283B",sw=7,start=-90){
+  A("circle",{cx,cy,r,fill:"none",stroke:track,"stroke-width":sw});
+  A("circle",{cx,cy,r,fill:"none",stroke:color,"stroke-width":sw,"stroke-linecap":"round",
+    "stroke-dasharray":`${2*Math.PI*r*p} 999`,transform:`rotate(${start} ${cx} ${cy})`});
+}
+
+// subtle shared guide system, no visual boxes
+for(let y=155;y<=760;y+=120) line(18,y,1362,y,"#fff",1,.03);
+
+// 01 CHANNEL PROGRESS
+tag(28,26,"01 · CHANNEL PROGRESS");
+sub(28,40,"CURRENT PACE VS GOAL · VIEWS / WATCH / SUBS / REVENUE");
+const prog=[
+  ["VIEWS",.82,C.pink,"4.2M"],
+  ["WATCH",.67,C.cyan,"241K H"],
+  ["SUBS",.74,C.lime,"84.1K"],
+  ["REV",.59,C.orange,"$18.4K"]
+];
+prog.forEach((p,i)=>{
+  const cx=70+i*100,cy=100;
+  arc(cx,cy,32,p[1],p[2],"#202235",7,-90+i*8);
+  txt(cx,cy+4,Math.round(p[1]*100)+"%",p[2],10,1000,"middle");
+  txt(cx,145,p[0],"#fff",7,1000,"middle");
+  txt(cx,157,p[3],"#6e7489",6,900,"middle");
+});
+let trajectory=[[28,187],[80,178],[132,173],[184,160],[236,154],[288,139],[340,127],[392,111]];
+poly(trajectory,C.lime,3,.9);
+trajectory.forEach(p=>dot(p[0],p[1],3.5,C.lime,1.2));
+
+// 02 SIGNAL MATRIX
+tag(430,26,"02 · SIGNAL MATRIX");
+sub(430,40,"TOP VIDEOS × VIEWS / WATCH / CTR / SUBS / RPM");
+const metricCols=[C.pink,C.cyan,C.yellow,C.lime,C.violet];
+["VIEWS","WATCH","CTR","SUBS","RPM"].forEach((m,i)=>txt(520+i*69,55,m,"#8a8fa4",6,1000,"middle"));
+for(let r=0;r<8;r++){
+  txt(433,77+r*23,"V"+String(r+1).padStart(2,"0"),r===state.selectedVideo?C.lime:"#686d83",6,1000);
+  for(let c=0;c<5;c++){
+    const q=(r*31+c*19+13)%100;
+    const rect=A("rect",{x:484+c*69,y:65+r*23,width:59,height:18,rx:4,fill:metricCols[c],opacity:.15+q/120,class:"matrix-video","data-video":r});
+    rect.style.cursor="pointer";
+    rect.addEventListener("click",()=>{state.selectedVideo=r;refresh()});
+  }
+}
+
+// 03 PUBLISH TIME CLOCK
+tag(855,26,"03 · PUBLISH OPTIMAL CLOCK");
+sub(855,40,"24-HOUR PUBLISH PERFORMANCE · HIGHLIGHTED BEST WINDOWS");
+for(let i=0;i<24;i++){
+  const a=i/24*Math.PI*2-Math.PI/2;
+  const len=12+((i*17+5)%46),strong=[9,13,18].includes(i);
+  line(945+Math.cos(a)*28,103+Math.sin(a)*28,945+Math.cos(a)*(28+len),103+Math.sin(a)*(28+len),strong?C.lime:"#47506e",strong?5:2.2,strong?1:.72);
+  if(i%6===0) txt(945+Math.cos(a)*74,106+Math.sin(a)*74,String(i).padStart(2,"0"),"#70768c",6,900,"middle");
+}
+dot(945,103,13,C.bg,1);
+txt(945,107,"24H",C.lime,8,1000,"middle");
+
+// 04 CHANNEL VITAL SIGNS
+tag(1080,26,"04 · CHANNEL VITAL SIGNS");
+sub(1080,40,"MULTI-SIGNAL LIVE MONITOR");
+const vitalCols=[C.pink,C.cyan,C.yellow,C.lime,C.orange];
+for(let j=0;j<5;j++){
+  let pts=[];
+  for(let i=0;i<20;i++) pts.push([1084+i*14,65+j*23+Math.sin(i*.84+j)*7+Math.sin(i*.28+j)*4]);
+  poly(pts,vitalCols[j],2.4,.95);
+  txt(1366,68+j*23,["V","W","CTR","S","$"][j],vitalCols[j],6,1000,"end");
+}
+
+// 05 RETENTION CURVE ATLAS
+tag(28,250,"05 · RETENTION CURVE ATLAS");
+sub(28,264,"SELECTED VIDEO VS CHANNEL RETENTION ENVELOPE");
+for(let j=0;j<7;j++){
+  let pts=[];
+  for(let i=0;i<=25;i++){
+    let x=30+i*14.3,base=292+Math.log(1+i)*28+(i/25)*55;
+    let y=base+Math.sin(i*.55+j)*5+j*1.7;
+    pts.push([x,y]);
+  }
+  poly(pts,j===3?C.lime:["#31364e","#353a54","#3b405a","#3d425c","#353a52","#30354b"][j%6],j===3?4:1.7,j===3?1:.72);
+}
+line(30,420,388,420,"#596077",1,.35);
+["0","25","50","75","100"].forEach((n,i)=>txt(30+i*89.5,435,n+"%","#62677c",6,900,"middle"));
+
+// 06 TRAFFIC SOURCE MIX / DISCOVERY RIVER
+tag(430,250,"06 · TRAFFIC SOURCE MIX");
+sub(430,264,"DISCOVERY RIVER · CLICK SOURCE TO ISOLATE");
+function river(x,y,w,h){
+  const src=[
+    [27,29,26,32,28,34,31,36,33,35],
+    [20,18,22,21,24,20,23,21,25,22],
+    [17,19,16,18,15,17,16,19,17,18],
+    [10,9,11,8,9,10,8,9,10,8],
+    [7,8,6,7,6,7,6,6,7,6]
+  ];
+  const cols=[C.pink,C.cyan,C.orange,C.lime,C.mint];
+  let prev=new Array(10).fill(0),max=82;
+  src.forEach((arr,si)=>{
+    const top=prev.map((v,i)=>v+arr[i]);
+    const pTop=top.map((v,i)=>[x+i*w/9,y+h-v/max*h]);
+    const pBot=prev.map((v,i)=>[x+i*w/9,y+h-v/max*h]).reverse();
+    let d=`M${pTop[0][0]},${pTop[0][1]}`;
+    for(let i=1;i<pTop.length;i++){let[x0,y0]=pTop[i-1],[x1,y1]=pTop[i],dx=(x1-x0)*.42;d+=` C${x0+dx},${y0} ${x1-dx},${y1} ${x1},${y1}`}
+    d+=` L${pBot[0][0]},${pBot[0][1]}`;
+    for(let i=1;i<pBot.length;i++){let[x0,y0]=pBot[i-1],[x1,y1]=pBot[i],dx=(x0-x1)*.42;d+=` C${x0-dx},${y0} ${x1+dx},${y1} ${x1},${y1}`}
+    d+=" Z";
+    const p=A("path",{d,fill:cols[si],opacity:.88,class:"source-band","data-source":si});
+    p.style.cursor="pointer";p.addEventListener("click",()=>{state.selectedSource=si;refresh()});
+    prev=top;
+  });
+}
+river(430,282,430,138);
+["SHORTS","BROWSE","SEARCH","EXT","OTHER"].forEach((n,i)=>{
+  dot(438+i*79,437,4,[C.pink,C.cyan,C.orange,C.lime,C.mint][i],0);
+  txt(447+i*79,440,n,"#7f8499",6,900);
+});
+
+// 07 VIDEO VALUE MATRIX
+tag(900,250,"07 · VIDEO VALUE MATRIX");
+sub(900,264,"AUDIENCE VALUE × PERFORMANCE VALUE · SIZE = VALUE");
+line(900,414,1360,414,"#687087",1,.3);
+line(900,282,900,414,"#687087",1,.3);
+txt(1130,438,"PERFORMANCE VALUE","#6d7288",6,900,"middle");
+txt(907,279,"AUDIENCE VALUE","#6d7288",6,900);
+for(let i=0;i<34;i++){
+  const x=915+((i*67)%425),y=294+((i*41)%105),r=3+((i*11)%8);
+  const d=dot(x,y,r,palette[i%12],1.2,"value-video");
+  d.setAttribute("data-video",i%8);d.style.cursor="pointer";
+  d.addEventListener("click",()=>{state.selectedVideo=i%8;refresh()});
+}
+
+// 08 BARCODE FINGERPRINT
+tag(28,500,"08 · BARCODE FINGERPRINT");
+sub(28,514,"ONE MARK PER VIDEO · ACTIVE METRIC HEIGHT + INTENSITY");
+for(let i=0;i<78;i++){
+  const score=(i*23+11)%100,h=18+score*.72,x=29+i*5.15;
+  const el=line(x,635-h,x,635,score>80?C.lime:score>55?C.cyan:score>30?C.blue:"#343a55",score>80?4:2.5,.9,"barcode-video");
+  el.setAttribute("data-video",i%8);el.style.cursor="pointer";
+  el.addEventListener("click",()=>{state.selectedVideo=i%8;refresh()});
+}
+
+// 09 CONTENT DNA GEL
+tag(455,500,"09 · CONTENT DNA GEL");
+sub(455,514,"VIDEO LANES · TOPIC / FORMAT / TRAFFIC / RETENTION / VALUE TRAITS");
+for(let r=0;r<8;r++){
+  const yy=532+r*19;
+  txt(458,yy+8,"V"+String(r+1).padStart(2,"0"),r===state.selectedVideo?C.lime:"#666b80",5.5,1000);
+  line(490,yy+5,800,yy+5,"#22263b",9,.8);
+  for(let k=0;k<6;k++){
+    const x=496+((r*41+k*53)%270),w=10+((r*17+k*13)%38);
+    A("rect",{x,y:yy,width:w,height:10,rx:5,fill:palette[(r+k*2)%12],class:"dna-band","data-video":r,opacity:r===state.selectedVideo?1:.45});
+  }
+}
+
+// 10 TITLE WORD NETWORK
+tag(850,500,"10 · TITLE WORD NETWORK");
+sub(850,514,"TOP TITLE TERMS + STRONGEST CO-OCCURRENCE LINKS");
+const nodes=[
+  [1045,588,19,"NAPOLEON",C.lime],
+  [950,545,12,"CAVALRY",C.pink],
+  [1145,548,11,"TACTICS",C.cyan],
+  [946,630,10,"GUARD",C.orange],
+  [1150,635,13,"BATTLE",C.violet],
+  [1040,530,8,"ARMY",C.yellow],
+  [1065,650,8,"HISTORY",C.mint],
+  [1235,590,8,"WATERLOO",C.rose]
+];
+for(let i=1;i<nodes.length;i++) line(nodes[0][0],nodes[0][1],nodes[i][0],nodes[i][1],"#6c5889",1.4,.5);
+nodes.forEach((n,i)=>{dot(n[0],n[1],n[2],n[4],2);txt(n[0],n[1]+n[2]+12,n[3],"#fff",6.5,1000,"middle")});
+
+// shared diagnostic strip
+tag(28,714,"CONNECTED SELECTION");
+txt(28,742,"VIDEO "+String(state.selectedVideo+1).padStart(2,"0"),C.lime,17,1000);
+sub(28,758,"THERMAL / VALUE MATRIX / BARCODE / DNA SHARE VIDEO SELECTION");
+
+tag(370,714,"ACTIVE SOURCE");
+txt(370,742,"BROWSE",C.cyan,17,1000);
+sub(370,758,"DISCOVERY RIVER SOURCE ISOLATION");
+
+tag(650,714,"ACTIVE METRIC");
+txt(650,742,"VIEWS",C.pink,17,1000);
+sub(650,758,"GLOBAL METRIC CONTROL");
+
+tag(920,714,"DATE RANGE");
+txt(920,742,"6M",C.yellow,17,1000);
+sub(920,758,"GLOBAL TIME WINDOW");
+
+tag(1100,714,"MODE");
+txt(1100,742,"CHANNEL",C.mint,17,1000);
+sub(1100,758,"CHANNEL / VIDEO CONTEXT");
+
+function refresh(){
+  document.querySelectorAll(".matrix-video").forEach(el=>{
+    const on=+el.getAttribute("data-video")===state.selectedVideo;
+    el.setAttribute("stroke",on?"#fff":"none");el.setAttribute("stroke-width",on?2:0);
+  });
+  document.querySelectorAll(".value-video").forEach(el=>{
+    const on=+el.getAttribute("data-video")===state.selectedVideo;
+    el.setAttribute("stroke",on?"#fff":C.ink);el.setAttribute("stroke-width",on?3:1.2);
+    el.setAttribute("opacity",on?1:.55);
+  });
+  document.querySelectorAll(".barcode-video").forEach(el=>{
+    const on=+el.getAttribute("data-video")===state.selectedVideo;
+    el.setAttribute("opacity",on?1:.32);
+  });
+  document.querySelectorAll(".dna-band").forEach(el=>{
+    const on=+el.getAttribute("data-video")===state.selectedVideo;
+    el.setAttribute("opacity",on?1:.25);
+  });
+  document.querySelectorAll(".source-band").forEach(el=>{
+    const on=+el.getAttribute("data-source")===state.selectedSource;
+    el.setAttribute("opacity",on?1:.28);
+  });
+
+  const all=[...svg.querySelectorAll("text")];
+  const videoText=all.find(t=>/^VIDEO \d+$/.test(t.textContent));
+  if(videoText) videoText.textContent="VIDEO "+String(state.selectedVideo+1).padStart(2,"0");
+
+  const sourceNames=["SHORTS","BROWSE","SEARCH","EXTERNAL","OTHER"];
+  const sourceText=all.find(t=>["SHORTS","BROWSE","SEARCH","EXTERNAL","OTHER"].includes(t.textContent) && +t.getAttribute("y")===742);
+  if(sourceText) sourceText.textContent=sourceNames[state.selectedSource];
+
+  const metricText=all.find(t=>["VIEWS","WATCH","CTR","REVENUE"].includes(t.textContent) && +t.getAttribute("y")===742);
+  if(metricText) metricText.textContent=state.metric.toUpperCase();
+
+  const rangeText=all.find(t=>["28D","90D","6M","1Y"].includes(t.textContent) && +t.getAttribute("y")===742);
+  if(rangeText) rangeText.textContent=state.range;
+
+  const modeText=all.find(t=>["CHANNEL","VIDEO"].includes(t.textContent) && +t.getAttribute("y")===742);
+  if(modeText) modeText.textContent=state.mode.toUpperCase();
+
+  document.getElementById("status").textContent=
+    state.mode[0].toUpperCase()+state.mode.slice(1)+" · "+
+    state.metric[0].toUpperCase()+state.metric.slice(1)+" · "+state.range;
+}
+
+document.querySelectorAll(".controls button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".controls button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");state.mode=b.dataset.mode;refresh();
+}));
+document.getElementById("metric").addEventListener("change",e=>{state.metric=e.target.value;refresh()});
+document.getElementById("range").addEventListener("change",e=>{state.range=e.target.value;refresh()});
+refresh();
+</script>
+</body>
+</html>

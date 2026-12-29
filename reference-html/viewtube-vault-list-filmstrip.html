@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTube Vault: list and filmstrip</title>
+<style>
+:root{--a:#36E0F6;--b:#FF7F6B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:1000 14px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:0;font-synthesis:none;padding:16px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+button{font:inherit;text-transform:uppercase;color:#000;background:#fff;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--b);outline-offset:-5px}
+svg{display:block}
+.ic{width:28px;height:28px;fill:none;stroke:#000;stroke-width:2.4}
+.split,.seg{display:flex;height:44px;border:3px solid;border-radius:6px;overflow:hidden;width:max-content;max-width:100%}
+.rail{width:38px;flex:none;display:grid;place-items:center;background:var(--b);border-right:3px solid}
+.face{display:flex;align-items:center;justify-content:center;padding:0 8px;background:var(--a);white-space:nowrap;overflow:hidden;min-width:0}
+.seg button{min-width:72px;font-size:22px}.seg button+button{border-left:3px solid}
+.seg [aria-pressed=true]{background:var(--b)}
+.top{display:flex;flex-wrap:wrap;gap:8px}
+.mod{border:3px solid;border-radius:6px;overflow:hidden;min-width:0}
+.scroll{overflow-x:auto}
+.table{--tw:84px;min-width:max-content}
+.tr{display:grid;grid-template-columns:88px var(--tw) minmax(176px,1fr) 148px 124px 140px}
+.tr>*{min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tr>*+*{border-left:3px solid}
+.tr+.tr{border-top:3px solid}
+.th{height:44px;background:var(--a);font-size:18px;white-space:nowrap}
+.tr.body{height:87px}.tr.body+.tr.body{height:87px}
+.tr.sel>.name,.tr.sel>.src,.tr.sel>.chk{background:color-mix(in srgb,#fff 50%,var(--a) 50%)}
+.corner{justify-content:stretch!important;align-items:stretch!important}
+.corner>.rail{width:44px}
+.corner>button{flex:1;display:grid;place-items:center;background:var(--a)}
+.box{width:28px;height:28px;border:3px solid;border-radius:4px;background:#fff;display:grid;place-items:center}
+[aria-checked=true] .box,[aria-checked=mixed] .box{background:var(--b)}
+.box svg{width:20px;height:20px;stroke:#000;stroke-width:4;fill:none}
+.chk>button{width:100%;height:100%;display:grid;place-items:center;background:none}
+.thumb{width:100%;height:100%}
+.name{padding:0 8px;font-size:18px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.type{width:136px}.type .face{flex:1;font-size:18px}
+.tags{flex-direction:column;align-items:stretch!important;width:100%}
+.tags span{flex:1;display:flex;align-items:center;justify-content:center;background:var(--h);white-space:nowrap;overflow:hidden;min-height:27px}
+.tags span+span{border-top:2px solid}
+.bar{display:flex;height:44px;border-top:3px solid}
+.bar>button{width:44px;flex:none;background:var(--b);display:grid;place-items:center}
+.bar>.face{flex:1;border-inline:3px solid;font-size:22px}
+.strip{display:flex;overflow-x:auto;border-top:3px solid;scroll-snap-type:x proximity}
+.frame{--fw:176px;width:var(--fw);flex:none;border-right:3px solid;scroll-snap-align:start;display:flex;flex-direction:column}
+.frame .pic{height:var(--fw);border-bottom:3px solid}
+.wide .frame{--fw:256px}.wide .frame .pic{height:147px}
+.fn{display:flex;height:44px;border-bottom:3px solid}
+.fn button{width:44px;flex:none;display:grid;place-items:center;border-right:3px solid;background:var(--a)}
+.fn span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 4px}
+.fn+.split{border:0;border-radius:0;width:100%;border-bottom:3px solid;height:41px}
+.fn+.split .face{flex:1}
+.frame .tags{height:84px}
+.frame.sel .fn span{background:var(--b)}
+</style>
+</head>
+<body>
+<div class="top">
+ <div class="split"><span class="rail" id="hi"></span><span class="face" style="font-size:22px">Vault assets</span></div>
+ <div class="seg" role="group" aria-label="Thumbnail ratio"><button data-r="1" aria-pressed="true">1:1</button><button data-r="0" aria-pressed="false">16:9</button></div>
+ <div class="split"><span class="face" id="count" role="status"></span></div>
+</div>
+<section class="mod" aria-label="List view"><div class="scroll"><div class="table" id="table" role="table"></div></div></section>
+<section class="mod" aria-label="Filmstrip"><div class="bar" style="border:0"><button data-s="-1" aria-label="Scroll left"></button><span class="face">Filmstrip</span><button data-s="1" aria-label="Scroll right"></button></div><div class="strip" id="strip"></div></section>
+<script>
+const P={lib:'M4 4h6v16H4zM14 4h6v16h-6z',image:'M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1',video:'M3 6h13v12H3zM16 10l5-3v10l-5-3',document:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',audio:'M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4',left:'M15 4 7 12l8 8',right:'m9 4 8 8-8 8',x:'M5 5l14 14M19 5 5 19',dash:'M5 12h14'};
+const I=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const HUES=['#FA618A','#FF7F6B','#FFA85C','#FFDA47','#C0F240','#3FEE56','#4EE4BE','#36E0F6','#528FFA','#A467F4','#F55EFC','#FF7AC8'];
+const hue=t=>HUES[[...t].reduce((n,c)=>n*31+c.charCodeAt(0)>>>0,7)%12];
+/* sample data */
+const A=[['Studio tour intro','video','Upload',['intro','studio','b-roll']],['Thumbnail face close up','image','Generated',['thumbnail','face','hero']],['Episode 12 script','document','Project',['script','draft','vlog']],['Desk ambience','audio','Upload',['ambience','loop','desk']],['Gear review b-roll','video','Import',['gear','b-roll','review']],['Channel logo mark','image','Upload',['brand','logo','overlay']],['Sponsor brief','document','Import',['sponsor','brief','legal']],['Subscribe sting','audio','Generated',['sting','cta','outro']]];
+const sel=new Set();let square=true,anchor=null;
+/* flat placeholder art that always fills its cell */
+const art=(a,i)=>`<svg class="thumb" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${a[0]} preview"><rect width="160" height="90" fill="${HUES[(i*5+7)%12]}"/>${a[1]=='image'||a[1]=='video'?`<path d="M0 90 55 38l30 28 22-18 53 42z" fill="${HUES[(i*5+10)%12]}"/><circle cx="102" cy="24" r="12" fill="#000"/>`:`<g transform="translate(56 21) scale(2)" fill="none" stroke="#000" stroke-width="2"><path d="${P[a[1]]}"/></g>`}</svg>`;
+const type=a=>`<div class="split type"><span class="rail">${I(a[1])}</span><span class="face">${a[1]=='document'?'Doc':a[1]}</span></div>`;
+const tags=a=>`<div class="tags">${a[3].slice(0,3).map(t=>`<span style="--h:${hue(t)}">${t}</span>`).join('')}</div>`;
+const check=(on,i,label)=>`<button role="checkbox" aria-checked="${on}" aria-label="${label}" data-c="${i}"><span class="box">${on===true?I('x',''):on=='mixed'?I('dash',''):''}</span></button>`;
+function draw(){
+ const all=sel.size==A.length?true:sel.size?'mixed':false;
+ const table=document.getElementById('table'),strip=document.getElementById('strip'),x=strip.scrollLeft;
+ table.style.setProperty('--tw',square?'84px':'150px');
+ table.innerHTML=`<div class="tr" role="row"><div class="th corner" role="columnheader"><span class="rail">${I('lib')}</span>${check(all,'all','Select all')}</div>${['Preview','Name','Type','Tags','Source'].map(h=>`<div class="th" role="columnheader">${h}</div>`).join('')}</div>`+A.map((a,i)=>`<div class="tr body ${sel.has(i)?'sel':''}" role="row"><div class="chk" role="cell">${check(sel.has(i),i,'Select '+a[0])}</div><div role="cell">${art(a,i)}</div><div class="name" role="cell">${a[0]}</div><div role="cell">${type(a)}</div><div role="cell">${tags(a)}</div><div class="src" role="cell">${a[2]}</div></div>`).join('');
+ strip.className='strip'+(square?'':' wide');
+ strip.innerHTML=A.map((a,i)=>`<article class="frame ${sel.has(i)?'sel':''}"><div class="pic">${art(a,i)}</div><div class="fn">${check(sel.has(i),i,'Select '+a[0])}<span title="${a[0]}">${a[0]}</span></div>${type(a)}${tags(a)}</article>`).join('');
+ strip.scrollLeft=x;
+ document.getElementById('count').textContent=sel.size+' of '+A.length+' selected';
+}
+document.getElementById('hi').innerHTML=I('lib');
+const arrows=document.querySelectorAll('[data-s]');arrows[0].innerHTML=I('left');arrows[1].innerHTML=I('right');
+document.body.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s){document.getElementById('strip').scrollBy({left:b.dataset.s*(square?176:256)});return}
+ if(b.dataset.r){square=b.dataset.r=='1';document.querySelectorAll('[data-r]').forEach(r=>r.setAttribute('aria-pressed',(r.dataset.r=='1')==square));draw();return}
+ const c=b.dataset.c,where=b.closest('#strip')?'#strip':'#table';
+ if(c=='all'){const fill=sel.size<A.length;A.forEach((_,i)=>fill?sel.add(i):sel.delete(i))}
+ else{const i=+c,on=!sel.has(i),from=e.shiftKey&&anchor!==null?anchor:i;
+  for(let k=Math.min(i,from);k<=Math.max(i,from);k++)on?sel.add(k):sel.delete(k);anchor=i}
+ draw();document.querySelector(`${where} [data-c="${c}"]`).focus({preventScroll:true});
+});
+draw();
+</script>
+</body>
+</html>

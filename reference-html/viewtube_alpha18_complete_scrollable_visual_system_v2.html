@@ -1,0 +1,194 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIEWTUBE — COMPLETE SCROLLABLE VISUAL SYSTEM</title>
+<style>
+:root{--pink:#FA618A;--coral:#FF7F6B;--orange:#FFA85C;--yellow:#FFDA47;--lime:#C0F240;--green:#3FEE56;--mint:#4EE4BE;--cyan:#36E0F6;--blue:#528FFA;--violet:#A467F4;--magenta:#F55EFC;--rose:#FF7AC8;--ink:#050505;--dark:#0B0B18}
+*{box-sizing:border-box} html{background:#050505;scroll-behavior:smooth} body{margin:0;background:#050505;color:white;font-family:Arial,Helvetica,sans-serif;overflow-y:auto;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;margin:8px;background:var(--lime);color:#050505;border:3px solid #050505;border-radius:15px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 0 #222}
+h1{font:900 30px/1 Arial Black,Arial;margin:0;letter-spacing:-1px} .sub{font-size:9px;font-weight:900;margin-top:4px}
+.controls{display:flex;gap:7px;align-items:center} button{border:2px solid #050505;border-radius:999px;background:white;padding:7px 12px;font-weight:900;font-size:9px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:0 8px 8px} .stat{color:#050505;border:2px solid #050505;border-radius:9px;padding:8px;font-weight:900;min-height:50px} .stat b{font-size:20px;display:block} .stat small{font-size:7px}
+.canvas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:245px;gap:5px;padding:0 8px 72px} .viz{position:relative;min-width:0;overflow:hidden;background:var(--dark);border:2px solid #202038;border-radius:12px} .viz.wide{grid-column:span 2}
+.tag{position:absolute;z-index:3;top:6px;left:6px;background:var(--lime);color:#050505;border:1px solid #050505;border-radius:999px;padding:3px 7px;font:900 8px Arial}
+.chart{position:absolute;inset:30px 8px 8px} svg{width:100%;height:100%;display:block} .footer{position:fixed;z-index:60;left:8px;right:8px;bottom:7px;background:#070710;border:2px solid #222;border-radius:999px;padding:7px 12px;font-size:8px;font-weight:900;display:flex;gap:12px;align-items:center}
+.key{display:flex;align-items:center;gap:4px} .sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+@media(max-width:1000px){.canvas{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(4,1fr)}} 
+.dense{min-height:220px}.dense svg text{display:none}.dense path{stroke-linejoin:round;stroke-linecap:round}</style></head><body>
+<header><div><h1>VIEWTUBE VISUAL UNIVERSE</h1><div class="sub">ALPHA 18 COMPLETE VISUAL SYSTEM · 145 MODULES · FULL VERTICAL SCROLL</div></div><div class="controls"><button onclick="window.scrollTo(0,0)">TOP</button><button onclick="document.querySelector('.canvas').scrollIntoView()">VISUALS</button></div></header>
+<div class="stats">
+<div class="stat" style="background:var(--pink)"><b>1.24M</b><small>VIEWS</small></div>
+<div class="stat" style="background:var(--cyan)"><b>68.7K</b><small>WATCH HRS</small></div>
+<div class="stat" style="background:var(--lime)"><b>+12.6K</b><small>SUBS</small></div>
+<div class="stat" style="background:var(--orange)"><b>$7,812</b><small>REVENUE</small></div>
+<div class="stat" style="background:var(--violet)"><b>8.7M</b><small>IMPRESSIONS</small></div>
+<div class="stat" style="background:var(--yellow)"><b>6.8%</b><small>CTR</small></div>
+<div class="stat" style="background:var(--mint)"><b>7:42</b><small>AVD</small></div>
+<div class="stat" style="background:var(--blue)"><b>P94</b><small>CHANNEL RANK</small></div></div>
+<main class="canvas"><section id="performance" class="viz wide"><div class="tag">PERFORMANCE CONTINUUM</div><div class="chart" data-seed="0"></div></section>
+<section id="audience" class="viz "><div class="tag">AUDIENCE BURST</div><div class="chart" data-seed="1"></div></section>
+<section id="format" class="viz "><div class="tag">FORMAT DOMINANCE</div><div class="chart" data-seed="2"></div></section>
+<section id="matrix" class="viz wide"><div class="tag">VIDEO METRIC HEAT WALL</div><div class="chart" data-seed="3"></div></section>
+<section id="network" class="viz "><div class="tag">TOPIC NETWORK</div><div class="chart" data-seed="4"></div></section>
+<section id="funnel" class="viz "><div class="tag">OUTCOME FUNNEL</div><div class="chart" data-seed="5"></div></section>
+<section id="calendar" class="viz wide"><div class="tag">DAILY CALENDAR HEAT</div><div class="chart" data-seed="6"></div></section>
+<section id="traffic" class="viz "><div class="tag">TRAFFIC QUALITY</div><div class="chart" data-seed="7"></div></section>
+<section id="revenue" class="viz "><div class="tag">REVENUE COMPOSITION</div><div class="chart" data-seed="8"></div></section>
+<section id="genome" class="viz wide"><div class="tag">VIDEO GENOME</div><div class="chart" data-seed="9"></div></section>
+<section id="hours" class="viz "><div class="tag">PUBLISHING HOURS</div><div class="chart" data-seed="10"></div></section>
+<section id="device" class="viz "><div class="tag">DEVICE QUALITY</div><div class="chart" data-seed="11"></div></section>
+<section id="thumbs" class="viz "><div class="tag">THUMBNAIL DNA</div><div class="chart" data-seed="12"></div></section>
+<section id="geo" class="viz "><div class="tag">GEOGRAPHY VALUE</div><div class="chart" data-seed="13"></div></section>
+<section id="loyalty" class="viz "><div class="tag">LOYALTY LADDER</div><div class="chart" data-seed="14"></div></section>
+<section id="bubbles" class="viz "><div class="tag">ENGAGEMENT BUBBLES</div><div class="chart" data-seed="15"></div></section>
+<section id="dotshare" class="viz "><div class="tag">SHARE DOTS</div><div class="chart" data-seed="16"></div></section>
+<section id="waves" class="viz "><div class="tag">TRAFFIC RIVER</div><div class="chart" data-seed="17"></div></section>
+<section id="journey" class="viz "><div class="tag">VIEWER JOURNEY</div><div class="chart" data-seed="18"></div></section>
+<section id="capsules" class="viz "><div class="tag">METRIC CAPSULES</div><div class="chart" data-seed="19"></div></section>
+<section id="sourceDNA" class="viz "><div class="tag">SOURCE DNA</div><div class="chart" data-seed="20"></div></section>
+<section id="retention" class="viz wide"><div class="tag">RETENTION ANATOMY</div><div class="chart" data-seed="21"></div></section>
+<section id="velocity" class="viz wide"><div class="tag">VELOCITY</div><div class="chart" data-seed="22"></div></section>
+<section id="commentDNA" class="viz "><div class="tag">COMMENT DNA</div><div class="chart" data-seed="23"></div></section>
+<section id="conversion" class="viz "><div class="tag">CONVERSION PATH</div><div class="chart" data-seed="24"></div></section>
+<section id="formatDNA" class="viz "><div class="tag">FORMAT DNA</div><div class="chart" data-seed="25"></div></section>
+<section id="uploadPulse" class="viz "><div class="tag">UPLOAD PULSE</div><div class="chart" data-seed="26"></div></section>
+<section id="rankladder" class="viz "><div class="tag">RANK LADDER</div><div class="chart" data-seed="27"></div></section>
+<section id="metricmesh" class="viz wide"><div class="tag">METRIC MESH</div><div class="chart" data-seed="28"></div></section>
+<section id="sparkfield" class="viz wide"><div class="tag">SPARK FIELD</div><div class="chart" data-seed="29"></div></section>
+<section id="radialstack" class="viz "><div class="tag">RADIAL STACK</div><div class="chart" data-seed="30"></div></section>
+<section id="sourceflow" class="viz wide"><div class="tag">SOURCE FLOW</div><div class="chart" data-seed="31"></div></section>
+<section id="commentpulse" class="viz "><div class="tag">COMMENT PULSE</div><div class="chart" data-seed="32"></div></section>
+<section id="durationmap" class="viz "><div class="tag">DURATION MAP</div><div class="chart" data-seed="33"></div></section>
+<section id="retentionladder" class="viz "><div class="tag">RETENTION LADDER</div><div class="chart" data-seed="34"></div></section>
+<section id="topiccloud" class="viz "><div class="tag">TOPIC CLOUD</div><div class="chart" data-seed="35"></div></section>
+<section id="conversiongrid" class="viz wide"><div class="tag">CONVERSION GRID</div><div class="chart" data-seed="36"></div></section>
+<section id="uploadbands" class="viz "><div class="tag">UPLOAD BANDS</div><div class="chart" data-seed="37"></div></section>
+<section id="audienceblocks" class="viz "><div class="tag">AUDIENCE BLOCKS</div><div class="chart" data-seed="38"></div></section>
+<section id="velocityrings" class="viz "><div class="tag">VELOCITY RINGS</div><div class="chart" data-seed="39"></div></section>
+<section id="titlepairs" class="viz wide"><div class="tag">TITLE PAIRS</div><div class="chart" data-seed="40"></div></section>
+<section id="first24" class="viz "><div class="tag">FIRST 24 HOURS</div><div class="chart" data-seed="41"></div></section>
+<section id="revenuecells" class="viz "><div class="tag">REVENUE CELLS</div><div class="chart" data-seed="42"></div></section>
+<section id="engagementmix" class="viz "><div class="tag">ENGAGEMENT MIX</div><div class="chart" data-seed="43"></div></section>
+<section id="weekdayclock" class="viz "><div class="tag">WEEKDAY CLOCK</div><div class="chart" data-seed="44"></div></section>
+<section id="viewervalue" class="viz "><div class="tag">VIEWER VALUE</div><div class="chart" data-seed="45"></div></section>
+<section id="sessionchain" class="viz wide"><div class="tag">SESSION CHAIN</div><div class="chart" data-seed="46"></div></section>
+<section id="outlierfield" class="viz "><div class="tag">OUTLIER FIELD</div><div class="chart" data-seed="47"></div></section>
+<section id="momentum" class="viz wide"><div class="tag">CHANNEL MOMENTUM</div><div class="chart" data-seed="48"></div></section>
+<section id="retentionmap" class="viz wide"><div class="tag">RETENTION MAP</div><div class="chart" data-seed="49"></div></section>
+<section id="searchlattice" class="viz "><div class="tag">SEARCH LATTICE</div><div class="chart" data-seed="50"></div></section>
+<section id="thumbnaildna" class="viz "><div class="tag">THUMBNAIL DNA 2</div><div class="chart" data-seed="51"></div></section>
+<section id="uploadmatrix" class="viz "><div class="tag">UPLOAD MATRIX</div><div class="chart" data-seed="52"></div></section>
+<section id="audienceflow" class="viz "><div class="tag">AUDIENCE FLOW</div><div class="chart" data-seed="53"></div></section>
+<section id="revenueladder" class="viz "><div class="tag">REVENUE LADDER</div><div class="chart" data-seed="54"></div></section>
+<section id="burstmap" class="viz "><div class="tag">BURST MAP</div><div class="chart" data-seed="55"></div></section>
+<section id="shareorbit" class="viz "><div class="tag">SHARE ORBITS</div><div class="chart" data-seed="56"></div></section>
+<section id="topicribbons" class="viz wide"><div class="tag">TOPIC RIBBONS</div><div class="chart" data-seed="57"></div></section>
+<section id="qualitygrid" class="viz wide"><div class="tag">QUALITY GRID</div><div class="chart" data-seed="58"></div></section>
+<section id="retentionbraid" class="viz wide"><div class="tag">RETENTION BRAID</div><div class="chart" data-seed="59"></div></section>
+<section id="impressiontiles" class="viz "><div class="tag">IMPRESSION TILES</div><div class="chart" data-seed="60"></div></section>
+<section id="watchrings" class="viz "><div class="tag">WATCH RINGS</div><div class="chart" data-seed="61"></div></section>
+<section id="commentcloud" class="viz "><div class="tag">COMMENT CLOUD</div><div class="chart" data-seed="62"></div></section>
+<section id="countrybands" class="viz wide"><div class="tag">COUNTRY BANDS</div><div class="chart" data-seed="63"></div></section>
+<section id="velocitydots" class="viz "><div class="tag">VELOCITY DOTS</div><div class="chart" data-seed="64"></div></section>
+<section id="sessionmatrix" class="viz "><div class="tag">SESSION MATRIX</div><div class="chart" data-seed="65"></div></section>
+<section id="titlelength" class="viz "><div class="tag">TITLE LENGTH</div><div class="chart" data-seed="66"></div></section>
+<section id="engagementladder" class="viz "><div class="tag">ENGAGEMENT LADDER</div><div class="chart" data-seed="67"></div></section>
+<section id="revenuetrails" class="viz wide"><div class="tag">REVENUE TRAILS</div><div class="chart" data-seed="68"></div></section>
+<section id="ctrterrain" class="viz wide"><div class="tag">CTR TERRAIN</div><div class="chart" data-seed="69"></div></section>
+<section id="subpath" class="viz "><div class="tag">SUBSCRIBER PATH</div><div class="chart" data-seed="70"></div></section>
+<section id="topicmatrix2" class="viz "><div class="tag">TOPIC MATRIX</div><div class="chart" data-seed="71"></div></section>
+<section id="viewerstreaks" class="viz "><div class="tag">VIEWER STREAKS</div><div class="chart" data-seed="72"></div></section>
+<section id="publishwheel" class="viz "><div class="tag">PUBLISH WHEEL</div><div class="chart" data-seed="73"></div></section>
+<section id="sourcebeads" class="viz "><div class="tag">SOURCE BEADS</div><div class="chart" data-seed="74"></div></section>
+<section id="rpmfield" class="viz "><div class="tag">RPM FIELD</div><div class="chart" data-seed="75"></div></section>
+<section id="commentrings" class="viz "><div class="tag">COMMENT RINGS</div><div class="chart" data-seed="76"></div></section>
+<section id="watchcascade" class="viz wide"><div class="tag">WATCH CASCADE</div><div class="chart" data-seed="77"></div></section>
+<section id="videoquilt" class="viz wide"><div class="tag">VIDEO QUILT</div><div class="chart" data-seed="78"></div></section>
+<section id="roundedarea" class="viz wide"><div class="tag">ROUNDED AREA</div><div class="chart" data-seed="79"></div></section>
+<section id="radialpetals" class="viz "><div class="tag">RADIAL PETALS</div><div class="chart" data-seed="80"></div></section>
+<section id="barcode" class="viz "><div class="tag">PERFORMANCE BARCODE</div><div class="chart" data-seed="81"></div></section>
+<section id="bubblechain" class="viz "><div class="tag">BUBBLE CHAIN</div><div class="chart" data-seed="82"></div></section>
+<section id="arcstack" class="viz "><div class="tag">ARC STACK</div><div class="chart" data-seed="83"></div></section>
+<section id="signalbands" class="viz wide"><div class="tag">SIGNAL BANDS</div><div class="chart" data-seed="84"></div></section>
+<section id="densitycloud" class="viz "><div class="tag">DENSITY CLOUD</div><div class="chart" data-seed="85"></div></section>
+<section id="metriccaps" class="viz "><div class="tag">METRIC CAPS</div><div class="chart" data-seed="86"></div></section>
+<section id="fanfold" class="viz "><div class="tag">FAN FOLD</div><div class="chart" data-seed="87"></div></section>
+<section id="streamtiles" class="viz wide"><div class="tag">STREAM TILES</div><div class="chart" data-seed="88"></div></section>
+<section id="retentionstairs" class="viz wide"><div class="tag">RETENTION STAIRS</div><div class="chart" data-seed="89"></div></section>
+<section id="topicbraid" class="viz wide"><div class="tag">TOPIC BRAID</div><div class="chart" data-seed="90"></div></section>
+<section id="hourrings" class="viz "><div class="tag">HOUR RINGS</div><div class="chart" data-seed="91"></div></section>
+<section id="revenuetiles2" class="viz "><div class="tag">REVENUE TILES</div><div class="chart" data-seed="92"></div></section>
+<section id="growthpetals" class="viz "><div class="tag">GROWTH PETALS</div><div class="chart" data-seed="93"></div></section>
+<section id="sessionribbons" class="viz wide"><div class="tag">SESSION RIBBONS</div><div class="chart" data-seed="94"></div></section>
+<section id="watchbeads" class="viz "><div class="tag">WATCH BEADS</div><div class="chart" data-seed="95"></div></section>
+<section id="formatbands2" class="viz "><div class="tag">FORMAT BANDS</div><div class="chart" data-seed="96"></div></section>
+<section id="keywordburst" class="viz "><div class="tag">KEYWORD BURST</div><div class="chart" data-seed="97"></div></section>
+<section id="audiencecaps" class="viz "><div class="tag">AUDIENCE CAPS</div><div class="chart" data-seed="98"></div></section>
+<section id="hookfield" class="viz wide"><div class="tag">HOOK FIELD</div><div class="chart" data-seed="99"></div></section>
+<section id="loyaltyspiral" class="viz "><div class="tag">LOYALTY SPIRAL</div><div class="chart" data-seed="100"></div></section>
+<section id="searchrungs" class="viz "><div class="tag">SEARCH RUNGS</div><div class="chart" data-seed="101"></div></section>
+<section id="commentmatrix2" class="viz "><div class="tag">COMMENT MATRIX</div><div class="chart" data-seed="102"></div></section>
+<section id="viewratio" class="viz "><div class="tag">VIEW RATIO</div><div class="chart" data-seed="103"></div></section>
+<section id="seasonwheel" class="viz "><div class="tag">SEASON WHEEL</div><div class="chart" data-seed="104"></div></section>
+<section id="thumbscores" class="viz "><div class="tag">THUMB SCORES</div><div class="chart" data-seed="105"></div></section>
+<section id="revenuespokes" class="viz "><div class="tag">REVENUE SPOKES</div><div class="chart" data-seed="106"></div></section>
+<section id="retentioncaps" class="viz "><div class="tag">RETENTION CAPS</div><div class="chart" data-seed="107"></div></section>
+<section id="pathweave" class="viz wide"><div class="tag">PATH WEAVE</div><div class="chart" data-seed="108"></div></section>
+<section id="retentionfan" class="viz "><div class="tag">RETENTION FAN</div><div class="chart" data-seed="109"></div></section>
+<section id="subscriberconstellation" class="viz "><div class="tag">SUBSCRIBER CONSTELLATION</div><div class="chart" data-seed="110"></div></section>
+<section id="devicebraid" class="viz wide"><div class="tag">DEVICE BRAID</div><div class="chart" data-seed="111"></div></section>
+<section id="revenueradar" class="viz "><div class="tag">REVENUE RADAR</div><div class="chart" data-seed="112"></div></section>
+<section id="keywordcapsules" class="viz "><div class="tag">KEYWORD CAPSULES</div><div class="chart" data-seed="113"></div></section>
+<section id="viewvelocity" class="viz wide"><div class="tag">VIEW VELOCITY</div><div class="chart" data-seed="114"></div></section>
+<section id="engagementorbit" class="viz "><div class="tag">ENGAGEMENT ORBIT</div><div class="chart" data-seed="115"></div></section>
+<section id="uploadconstellation" class="viz "><div class="tag">UPLOAD CONSTELLATION</div><div class="chart" data-seed="116"></div></section>
+<section id="audiencequilt" class="viz wide"><div class="tag">AUDIENCE QUILT</div><div class="chart" data-seed="117"></div></section>
+<section id="trafficcapsules" class="viz "><div class="tag">TRAFFIC CAPSULES</div><div class="chart" data-seed="118"></div></section>
+<section id="returnwave" class="viz wide"><div class="tag">RETURN WAVE</div><div class="chart" data-seed="119"></div></section>
+<section id="thumborbit" class="viz "><div class="tag">THUMB ORBIT</div><div class="chart" data-seed="120"></div></section>
+<section id="searchcaps" class="viz "><div class="tag">SEARCH CAPS</div><div class="chart" data-seed="121"></div></section>
+<section id="revenuebraid2" class="viz wide"><div class="tag">REVENUE BRAID</div><div class="chart" data-seed="122"></div></section>
+<section id="viewersteps" class="viz "><div class="tag">VIEWER STEPS</div><div class="chart" data-seed="123"></div></section>
+<section id="commentspokes" class="viz "><div class="tag">COMMENT SPOKES</div><div class="chart" data-seed="124"></div></section>
+<section id="watchtiles" class="viz "><div class="tag">WATCH TILES</div><div class="chart" data-seed="125"></div></section>
+<section id="publishribbons" class="viz wide"><div class="tag">PUBLISH RIBBONS</div><div class="chart" data-seed="126"></div></section>
+<section id="audienceburst" class="viz "><div class="tag">AUDIENCE BURST 2</div><div class="chart" data-seed="127"></div></section>
+<section id="metricrings2" class="viz "><div class="tag">METRIC RINGS 2</div><div class="chart" data-seed="128"></div></section>
+<section id="fingerprint" class="viz wide"><div class="tag">PERFORMANCE FINGERPRINT</div><div class="chart" data-seed="129"></div></section>
+<section id="metricflow" class="viz wide"><div class="tag">METRIC FLOW</div><div class="chart" data-seed="130"></div></section>
+<section id="anomalywall" class="viz "><div class="tag">ANOMALY WALL</div><div class="chart" data-seed="131"></div></section>
+<section id="comparisonDNA" class="viz wide"><div class="tag">COMPARISON DNA</div><div class="chart" data-seed="132"></div></section>
+<section id="lifecycle" class="viz "><div class="tag">VIDEO LIFECYCLE</div><div class="chart" data-seed="133"></div></section>
+<section id="topicgravity" class="viz "><div class="tag">TOPIC GRAVITY</div><div class="chart" data-seed="134"></div></section>
+<section id="channelDNA" class="viz wide"><div class="tag">CHANNEL DNA</div><div class="chart" data-seed="135"></div></section>
+<section id="retentionanatomy" class="viz wide"><div class="tag">RETENTION ANATOMY 2</div><div class="chart" data-seed="136"></div></section>
+<section id="thumbchain" class="viz wide"><div class="tag">THUMB → OUTCOME</div><div class="chart" data-seed="137"></div></section>
+<section id="trafficmutation" class="viz "><div class="tag">TRAFFIC MUTATION</div><div class="chart" data-seed="138"></div></section>
+<section id="audiencemigration" class="viz wide"><div class="tag">AUDIENCE MIGRATION</div><div class="chart" data-seed="139"></div></section>
+<section id="revenueefficiency" class="viz "><div class="tag">REVENUE EFFICIENCY</div><div class="chart" data-seed="140"></div></section>
+<section id="uploadrhythm" class="viz "><div class="tag">UPLOAD RHYTHM</div><div class="chart" data-seed="141"></div></section>
+<section id="subscriberpath2" class="viz wide"><div class="tag">SUBSCRIBER PATH 2</div><div class="chart" data-seed="142"></div></section>
+<section id="percentilewall" class="viz "><div class="tag">PERCENTILE WALL</div><div class="chart" data-seed="143"></div></section>
+<section id="videofingerprint" class="viz "><div class="tag">VIDEO FINGERPRINT</div><div class="chart" data-seed="144"></div></section><section class="viz dense" style="background:#000"><div class="tag">AUDIENCE SUNBURST</div><div class="chart" data-seed="143"></div></section>
+<section class="viz wide dense"><div class="tag">6 MONTH · VIEWS / WATCH / REVENUE / SUBS</div><div class="chart" data-seed="140"></div></section>
+<section class="viz dense" style="background:#000"><div class="tag">OS X DEVICE SUNBURST</div><div class="chart" data-seed="143"></div></section>
+<section class="viz wide dense"><div class="tag">TRAFFIC SOURCES AREA</div><div class="chart" data-seed="146"></div></section>
+<section class="viz dense"><div class="tag">VELOCITY RINGS · AVG / CURRENT</div><div class="chart" data-seed="143"></div></section>
+<section class="viz dense"><div class="tag">VIEWTUBE DESKTOP MINI MODULE</div><div class="chart" data-seed="141"></div></section></main>
+<div class="footer"><span>METRIC</span><span class="key"><i class="sw" style="background:var(--pink)"></i>VIEWS</span><span class="key"><i class="sw" style="background:var(--cyan)"></i>WATCH</span><span class="key"><i class="sw" style="background:var(--lime)"></i>SUBS</span><span class="key"><i class="sw" style="background:var(--orange)"></i>REVENUE</span><span class="key"><i class="sw" style="background:var(--yellow)"></i>CTR</span><span>145 VISUALS · SCROLL ENABLED</span></div>
+<script>
+const C=['#FA618A','#36E0F6','#C0F240','#FFA85C','#FFDA47','#4EE4BE','#A467F4','#528FFA','#F55EFC','#FF7AC8'];
+function svgEl(n,a={}){let e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);return e}
+function render(host,seed){
+ let svg=svgEl('svg',{viewBox:'0 0 400 190',preserveAspectRatio:'none'}); host.appendChild(svg); let type=seed%10;
+ if(type===0){for(let j=0;j<5;j++){let d='';for(let x=0;x<=400;x+=20){let y=40+j*28+Math.sin(x/35+j+seed)*10;d+=(x?'L':'M')+x+' '+y}let p=svgEl('path',{d,fill:'none',stroke:C[j], 'stroke-width':7,'stroke-linecap':'round'});svg.appendChild(p)}}
+ else if(type===1){for(let i=0;i<48;i++){let x=8+(i%12)*32,y=8+Math.floor(i/12)*43;svg.appendChild(svgEl('rect',{x,y,width:27,height:35,rx:7,fill:C[(i+seed)%C.length],opacity:.45+((i*7)%10)/20}))}}
+ else if(type===2){for(let i=0;i<8;i++){let v=35+((i*17+seed*9)%60);svg.appendChild(svgEl('rect',{x:65,y:10+i*22,width:v*3,height:14,rx:7,fill:C[i%C.length]}));let t=svgEl('text',{x:4,y:21+i*22,fill:'#fff','font-size':9,'font-weight':900});t.textContent=['VIEWS','WATCH','SUBS','RPM','CTR','AVP','SHARES','RETURN'][i];svg.appendChild(t)}}
+ else if(type===3){for(let i=0;i<6;i++){let r=20+i*13,c=2*Math.PI*r,v=.3+((i*13+seed)%60)/100;svg.appendChild(svgEl('circle',{cx:200,cy:95,r,fill:'none',stroke:C[i], 'stroke-width':9,'stroke-linecap':'round','stroke-dasharray':(c*v)+' '+c,transform:'rotate(-90 200 95)'}))}}
+ else if(type===4){for(let i=0;i<55;i++){let x=18+((i*47+seed*11)%365),y=18+((i*29+seed*7)%150),r=3+((i*13)%12);svg.appendChild(svgEl('circle',{cx:x,cy:y,r,fill:C[(i+seed)%10],opacity:.8}))}}
+ else if(type===5){for(let i=0;i<18;i++){let h=25+((i*23+seed)%145);svg.appendChild(svgEl('rect',{x:8+i*21,y:180-h,width:15,height:h,rx:7,fill:C[(i+seed)%10]}))}}
+ else if(type===6){for(let j=0;j<5;j++){let d='M 0 190 ';for(let x=0;x<=400;x+=20){let y=150-j*20-Math.abs(Math.sin((x+seed*7)/55+j))*35;d+='L '+x+' '+y+' '}d+='L 400 190 Z';svg.appendChild(svgEl('path',{d,fill:C[j],stroke:'#080812','stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round'}))}}
+ else if(type===7){for(let i=0;i<7;i++){let a=i/7*Math.PI*2-Math.PI/2,r=25+((i*19+seed)%65),x=200+Math.cos(a)*r,y=95+Math.sin(a)*r;svg.appendChild(svgEl('line',{x1:200,y1:95,x2:x,y2:y,stroke:C[i],'stroke-width':8,'stroke-linecap':'round'}));svg.appendChild(svgEl('circle',{cx:x,cy:y,r:10+((i*7)%12),fill:C[i],stroke:'#111','stroke-width':3}))}}
+ else if(type===8){for(let i=0;i<70;i++){let x=5+(i%14)*28,y=6+Math.floor(i/14)*36;svg.appendChild(svgEl('rect',{x,y,width:24,height:29,rx:12,fill:C[(i*3+seed)%10],opacity:.35+((i*11)%10)/15}))}}
+ else{let pts=[];for(let i=0;i<7;i++){let a=i/7*Math.PI*2-Math.PI/2,r=35+((i*17+seed)%55);pts.push((200+Math.cos(a)*r)+','+(95+Math.sin(a)*r))}svg.appendChild(svgEl('polygon',{points:pts.join(' '),fill:C[seed%10]+'55',stroke:C[seed%10],'stroke-width':5}))}
+}
+document.querySelectorAll('.chart').forEach((h,i)=>render(h,i));
+</script></body></html>

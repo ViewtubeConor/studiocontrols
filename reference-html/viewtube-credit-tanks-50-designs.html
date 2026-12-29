@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Credit Tanks — 50 Category Designs (Exploratory)</title>
+<style>
+:root{--ink:#2B3550;--mute:#5A6683;--pair-a:#FA618A;--pair-b:#4EE4BE;--h:28px;--sw:2px;--rad:4px;--fs:24px;--is:24px;--ts:.5px;
+--tint:color-mix(in srgb,var(--pair-a) 12%,#fff);--line:color-mix(in srgb,var(--pair-b) 55%,#fff)}
+body.mb{--st:#000;--tx:#000;--face:var(--pair-a);--rail:var(--pair-b);--rtx:#000;--fill:var(--pair-b);--sel:var(--pair-b)}
+body.mv{--st:var(--pair-a);--tx:var(--pair-a);--face:var(--tint);--rail:var(--pair-b);--rtx:#fff;--fill:var(--pair-a);--sel:var(--pair-b)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1280px;margin:0 auto;padding:12px 16px}
+h1,h2,h3,button,.u{font-family:inherit;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+h1{font-size:22px;margin:0;color:var(--pair-a)}h2{font-size:12px;margin:0;color:var(--pair-a)}h3.sec{font-size:15px;color:var(--pair-b);margin:18px 0 8px;border-bottom:3px solid var(--pair-b);padding-bottom:4px}
+.note{color:var(--mute);font-size:12px}
+.warn{border:3px solid var(--pair-a);background:var(--tint);color:var(--pair-a);padding:8px;border-radius:6px;font-size:12px;font-weight:700;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0}
+.row>strong{min-width:64px;font-size:11px;color:var(--pair-b);text-transform:uppercase}
+.ctl{font-size:12px;color:var(--pair-a);background:var(--tint);border:3px solid var(--pair-a);border-radius:6px;padding:0 10px;min-height:34px;cursor:pointer;-webkit-text-stroke:.4px var(--pair-a)}
+.ctl[aria-checked=true],.ctl[aria-pressed=true]{background:var(--pair-a);color:#fff;-webkit-text-stroke:.4px #fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--pair-b);outline-offset:0;box-shadow:0 0 8px var(--pair-b)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #000;margin-right:3px;vertical-align:-2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;font-weight:1000;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.card{border:3px solid var(--pair-b);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stage{padding:8px;border:2px solid var(--line);border-radius:6px;overflow-x:auto;min-height:60px}
+.stage>div{min-width:0}
+.vl{font-size:10px;font-weight:1000;text-transform:uppercase;color:var(--pair-b);display:flex;justify-content:space-between;gap:6px;margin-bottom:2px}
+.lbl{font-size:11px;color:var(--mute);font-weight:600}
+.out{border:3px solid var(--pair-a);background:var(--tint);color:var(--pair-a);padding:8px;border-radius:6px;font-size:11px;font-weight:1000;text-transform:uppercase}
+.tag{font-size:10px;border:2px solid var(--pair-b);color:var(--pair-b);border-radius:4px;padding:2px 5px;font-weight:1000;text-transform:uppercase}
+.tags{display:flex;gap:3px;flex-wrap:wrap}
+.hd{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+.sh{display:flex;align-items:stretch;width:100%;height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);background:var(--face);color:var(--tx);font-size:var(--fs);font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1;overflow:hidden;white-space:nowrap;-webkit-text-stroke:var(--ts) currentColor;font-family:inherit;padding:0;margin:0;text-align:center}
+button.sh{cursor:pointer}
+.rl{flex:none;aspect-ratio:1;height:100%;background:var(--rail);color:var(--rtx);display:grid;place-items:center;font-size:calc(var(--fs)*.62);overflow:hidden;-webkit-text-stroke:calc(var(--ts)*.5) currentColor}
+.rl.w{aspect-ratio:auto;padding:0 8px}.rl.s{border-right:var(--sw) solid var(--st)}.rl.e{border-left:var(--sw) solid var(--st)}
+.lb{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;overflow:hidden}
+.stk{display:flex;width:100%;border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;background:#fff;position:relative}
+.stk.flat{border:0;border-radius:0;flex:1}
+.stk>i{display:grid;place-items:center;min-width:2px;border-right:1px solid var(--st);font-style:normal;overflow:hidden}
+.stk>i.rem{background:var(--tint);color:var(--tx);font-size:calc(var(--fs)*.5);font-weight:1000;border-right:0;white-space:nowrap;-webkit-text-stroke:.3px currentColor}
+.stk>i.hold{background:repeating-linear-gradient(45deg,var(--st) 0 2px,#fff 2px 5px);min-width:6px;flex:none}
+.stk>i.unk{background:repeating-linear-gradient(45deg,#fff 0 4px,var(--tint) 4px 8px)}
+.stk>i.dim{background:repeating-linear-gradient(45deg,#fff 0 3px,#e6e9f0 3px 6px)}
+.stk>button{border:0;border-right:1px solid var(--st);padding:0;cursor:pointer;min-width:3px}
+.lt{background:#fff;color:var(--tx);font-size:calc(var(--fs)*.42);padding:0 2px;border-radius:2px;-webkit-text-stroke:0;line-height:1.2}
+.tickm{position:absolute;top:0;bottom:0;border-left:var(--sw) solid var(--st);z-index:2}
+.lgd{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:2px 8px;font-size:11px;font-weight:1000;text-transform:uppercase;margin-top:4px}
+.lgd s{display:inline-block;width:10px;height:10px;border:1px solid #000;margin-right:4px;vertical-align:-1px}
+.stat{margin-top:4px;font-size:11px;font-weight:1000;text-transform:uppercase;color:var(--pair-b)}
+.mod{border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;background:#fff;color:var(--ink);font-size:12px;font-weight:700}
+.mh{display:flex;align-items:stretch;background:var(--face);color:var(--tx);border-bottom:var(--sw) solid var(--st);font-weight:1000;text-transform:uppercase;font-size:12px;-webkit-text-stroke:.3px currentColor}
+.mh>span{padding:6px 8px;flex:1;display:flex;align-items:center}.mh>.rl{aspect-ratio:auto;width:34px;height:auto;flex:none;border-right:var(--sw) solid var(--st)}
+.mb2{padding:8px;display:flex;flex-direction:column;gap:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:var(--sw) solid var(--st)}
+.stats>div{padding:4px 6px;text-align:center;font-size:11px;font-weight:1000;text-transform:uppercase;border-right:var(--sw) solid var(--st)}.stats>div:last-child{border-right:0}
+.ins{padding:5px 8px;border-top:var(--sw) solid var(--st);background:var(--tint);font-size:11px;font-weight:1000;text-transform:uppercase;color:var(--ink)}
+.sec2{display:flex}.sec2>div{flex:1;padding:6px;border-right:var(--sw) solid var(--st);font-size:11px;font-weight:1000;text-transform:uppercase;min-width:0}.sec2>div:last-child{border-right:0}
+.big{font-weight:1000;color:var(--pair-a);-webkit-text-stroke:.5px var(--pair-a)}
+.cg{display:grid;gap:4px}.cg>div{border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;color:var(--tx);padding:3px;font-size:10px;font-weight:1000;text-transform:uppercase;text-align:center;overflow:hidden;min-width:0}
+.bt{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:2px;cursor:pointer;color:var(--tx);font:inherit;font-weight:1000;font-size:10px;text-transform:uppercase}
+.btb{width:calc(var(--h)*1.5);height:calc(var(--h)*.6);border:var(--sw) solid var(--st);border-radius:2px;background:color-mix(in srgb,#fff 50%,transparent);position:relative;overflow:hidden;flex:none;display:block}
+.btb>i{position:absolute;inset:0;display:none}.bt[aria-pressed=true] .btb>i{display:block}
+.cells{display:grid;gap:2px}.cells>i{aspect-ratio:1;border:1px solid var(--st);border-radius:1px}
+.pips{display:flex;gap:2px;flex:1;padding:0 6px;align-items:center}.pips>i{flex:1;height:62%;border:1px solid var(--st);border-radius:2px}
+.vtank{display:flex;align-items:flex-end;gap:3px}.vtank>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;overflow:hidden}
+.pulse{animation:pu 1.6s infinite}@keyframes pu{50%{opacity:.35}}
+.menu{border:var(--sw) solid var(--st);border-radius:var(--rad);margin-top:3px;background:var(--face);padding:3px;display:flex;flex-direction:column;gap:3px;max-height:150px;overflow:auto}
+.menu button{height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;color:var(--tx);font-size:calc(var(--fs)*.6);cursor:pointer;text-align:left;padding:0 8px;min-height:20px}
+.menu button[aria-selected=true]{background:var(--sel)}
+.tip{border:var(--sw) solid var(--st);border-radius:var(--rad);background:#fff;color:var(--tx);padding:6px 8px;font-size:12px;font-weight:1000;text-transform:uppercase;margin-top:4px}
+.sqg{display:inline-flex;border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden}
+.sqg button{width:calc(var(--h) - 2*var(--sw));height:calc(var(--h) - 2*var(--sw));min-height:0;border:0;border-right:var(--sw) solid var(--st);background:var(--face);color:var(--tx);font:inherit;font-weight:1000;font-size:calc(var(--fs)*.55);cursor:pointer;padding:0}
+.sqg button:last-child{border-right:0}.sqg button[aria-pressed=true]{background:var(--sel)}
+.acc{display:flex;width:100%;border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;height:var(--h)}
+.acc>button{border:0;border-right:var(--sw) solid var(--st);background:var(--rail);color:var(--rtx);font:inherit;font-weight:1000;font-size:calc(var(--fs)*.55);cursor:pointer;padding:0;aspect-ratio:1;flex:none;min-height:0}
+.acc>button.open{aspect-ratio:auto;flex:1;background:var(--face);color:var(--tx);padding:0 8px}.acc>button:last-child{border-right:0}
+.led{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--rail);border:var(--sw) solid var(--st)}
+.grad{background:linear-gradient(90deg,#FA618A,#FF7F6B,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC,#FF7AC8);border:var(--sw) solid var(--st);border-radius:var(--rad);padding:8px}
+.field{display:flex;height:var(--h);border:var(--sw) solid var(--st);border-radius:var(--rad);overflow:hidden;background:var(--tint)}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--tx);font:inherit;font-weight:1000;font-size:calc(var(--fs)*.6);text-transform:uppercase;padding:0 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="mb"><header><h1>Credit Tanks / 50 Category Designs</h1>
+<div class="warn">Exploratory design evidence, not production certification. Demo numbers only: a real tank is a server projection and never computes balance, quote or price. Building-block names are real files in <code>src/studio-ui/primitives/</code>; every specimen here is an HTML recreation, not the production component.</div>
+<div class="row"><strong>Categories</strong><div class="key" id="key"></div></div>
+<div class="row" id="views" role="radiogroup" aria-label="Version"><strong>Version</strong></div>
+<div class="row" id="sets" role="group" aria-label="Design set"><strong>Set</strong></div>
+<div class="row" id="modes" role="radiogroup" aria-label="Stroke mode"><strong>Strokes</strong></div>
+<div class="row" id="states" role="radiogroup" aria-label="Data state"><strong>State</strong></div>
+<div class="row" id="pairs" role="radiogroup" aria-label="Chrome color pair"><strong>Chrome</strong></div>
+<div class="row" id="tiers" role="radiogroup" aria-label="Size tier"><strong>Tier</strong></div>
+<div class="row"><button class="ctl" id="reset" type="button">Reset</button><span id="status" class="note" role="status" aria-live="polite"></span></div></header>
+<main id="main"></main>
+<footer><p class="note" id="counts"></p>
+<p class="note"><b>Categories and colors.</b> The 12 categories each keep one fixed palette color from <code>VT_SPECTRUM_PALETTE_06</code> in palette order (Video Rose through Other Pink). Names: Video, Image &amp; Audio, Projects, Metadata, Chat, Strategy, Analytics (was Analysis), Research, Audience, Planning, Assistance (was Help), Other. The Chrome pair only recolors frames, rails and text. Category segments always carry a text label, letter or legend, so color is never the only signal.</p>
+<p class="note"><b>Influences.</b> From the CreditMeter 50 file: A06, A07, A09, A10, A11, A12, A13, A14, A17, A19. From the AI Tank 40 file: 3.2, 3.5, 10.4, 1.1, 1.3 and 1.5 (your "1.51" read as 1.5 Pair-Duel Tank). Bar toggles follow the token geometry in tokens.ts (2.5:1 width to height, 2px radius, empty = 50% white mix), scaled to 0.6 of the tier height here and filled with the category color.</p>
+<p class="note"><b>Strokes.</b> Black strokes (default) match current <code>studio-control-system.css</code> and tokens; "VT12 palette" follows the Dec 9 doc, which calls black a migration gap. Tier tokens drive height, stroke, radius, type and text stroke. Donor tier support is declared conservatively: the accordion is limited to Standard, Compact and Micro, and the stepper to Standard and Compact. Held credits are included in available credits in the demo model.</p></footer>
+<script>
+const PAL=["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+const PN=["Rose","Coral","Orange","Yellow","Lime","Green","Teal","Cyan","Royal","Purple","Magenta","Pink"];
+const CAT=[["Video","V",310],["Image & Audio","I",220],["Projects","P",180],["Metadata","M",90],["Chat","C",260],["Strategy","S",140],["Analytics","A",110],["Research","R",80],["Audience","U",60],["Planning","L",40],["Assistance","H",30],["Other","O",20]];
+const GR=[["Create",[0,1,2,3]],["Think",[4,5,6,7]],["Run",[8,9,10,11]]];
+const BUD=[400,300,250,150,300,200,150,120,100,80,60,40];
+const T={Supreme:{h:60,sw:3,rad:6,fs:52,ts:1},Standard:{h:44,sw:3,rad:6,fs:38,ts:1},Compact:{h:28,sw:2,rad:4,fs:24,ts:.5},Mini:{h:20,sw:1.5,rad:3,fs:17.5,ts:.4},Micro:{h:12,sw:1,rad:2,fs:10,ts:.4}};
+const TN=Object.keys(T);
+const STATES={ready:"Ready",low:"Low balance",loading:"Loading",empty:"Empty (real zero)",partial:"Partial",stale:"Stale",error:"Error",unauthorized:"Unauthorized"};
+let st,ui;const init=()=>{st={state:"ready",pair:0,tier:"Compact",mode:"mb",view:"both",sets:{I:1,F:1}};ui={hide:[],cat:0,g:0,acc:0,dd:0,tip:-1,thr:200}};init();
+const fmt=n=>n.toLocaleString("en-US");
+function M(){const s=st.state,cap=2780;let avail=1240,res=15;
+ if(s=="low")avail=180;if(s=="empty")avail=0;
+ const unk=["loading","error","unauthorized"].includes(s);if(unk){avail=null;res=null}if(s=="partial")res=null;
+ const spent=avail==null?null:cap-avail;
+ const cats=CAT.map((c,i)=>({n:c[0],l:c[1],v:spent==null?null:Math.round(c[2]*spent/1540)}));
+ const ok=avail!=null;
+ const at=s=="loading"?"…":s=="error"?"ERR":s=="unauthorized"?"SIGN IN":ok?fmt(avail):"—";
+ const rt=s=="loading"?"…":res==null?"NO DATA":fmt(res);
+ const msg={ready:"Ready · server balance (demo)",low:"Low balance · add credits",loading:"Loading balance",empty:"0 credits available · add credits",partial:"Partial · held amount unavailable",stale:"Stale · last updated 4 min ago",error:"Error · balance unavailable, retry",unauthorized:"Unauthorized · sign in to view"}[s];
+ return{s,cap,avail,res,spent,cats,ok,at,rt,msg,pct:ok?Math.round(avail/cap*100):null}}
+const vt=(m,v)=>m.s=="loading"?"…":v==null?"NO DATA":fmt(v);
+const hid=i=>ui.hide.includes(i);
+const cl=(k,only)=>k==-1?"var(--tint)":(hid(k)||(only&&!only.includes(k)))?"#fff":PAL[k];
+function edges(m){let a=0;const E=[];m.cats.forEach((c,i)=>{if(c.v!=null){E.push([i,a,a+c.v]);a+=c.v}});E.push([-1,a,m.cap]);return E}
+function slice(m,u0,u1){const lo=u0*m.cap,hi=u1*m.cap;return edges(m).map(([k,a,b])=>[k,Math.max(0,Math.min(b,hi)-Math.max(a,lo))]).filter(x=>x[1]>0)}
+function dom(m,u0,u1){if(!m.ok)return -2;const s=slice(m,u0,u1);return s.sort((x,y)=>y[1]-x[1])[0][0]}
+const cu=(m,k)=>k==-2?"repeating-linear-gradient(45deg,#fff 0 3px,var(--tint) 3px 6px)":cl(k);
+const ico=`<svg style="width:var(--is);height:var(--is)" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="900" fill="currentColor">C</text></svg>`;
+const sh=(c,x="")=>`<div class="sh" ${x}>${c}</div>`;
+const rl=(c,s="s",w="")=>`<span class="rl ${s} ${w}">${c}</span>`;
+const lb=c=>`<span class="lb">${c}</span>`;
+const stat=m=>`<div class="stat">${m.msg}</div>`;
+function stack(m,o={}){const h=o.h||"var(--h)";const fl=o.flat?" flat":"";
+ if(!m.ok)return `<div class="stk${fl}" style="height:${h}" role="img" aria-label="Unknown balance"><i class="unk" style="flex:1"></i></div>`;
+ const segs=m.cats.map((c,i)=>{const dim=hid(i)||(o.only&&!o.only.includes(i));return o.btn?`<button type="button" data-act="tip${i}" style="flex:${Math.max(c.v,1)} 1 0;background:${dim?"#fff":PAL[i]}" aria-label="${c.n} ${fmt(c.v)}"></button>`:`<i class="${dim?"dim":""}" style="flex:${Math.max(c.v,1)} 1 0;${dim?"":"background:"+PAL[i]}" title="${c.n} ${fmt(c.v)}">${o.lab&&!dim?`<b class="lt">${c.l}</b>`:""}</i>`}).join("");
+ const hold=o.hold&&m.res?`<i class="hold" title="held"></i>`:"";
+ const rem=`<i class="rem" style="flex:${Math.max(m.avail,1)} 1 0">${o.rt===false?"":(o.rt||m.at)}</i>`;
+ const tk=(o.ticks||[]).map(p=>`<b class="tickm" style="left:${p}%"></b>`).join("");
+ return `<div class="stk${fl}" style="height:${h}" role="img" aria-label="Credit tank: ${m.at} available, spent by category">${segs}${hold}${rem}${tk}</div>`}
+const legend=(m,o={})=>`<div class="lgd">${m.cats.map((c,i)=>`<span style="${hid(i)?"opacity:.4":""}"><s style="background:${PAL[i]}"></s>${c.n} ${vt(m,c.v)}</span>`).join("")}</div>`;
+const bt=(i,lab)=>`<button type="button" class="bt" data-act="hide${i}" aria-pressed="${!hid(i)}" aria-label="${CAT[i][0]} ${hid(i)?"hidden":"shown"}"><span class="btb"><i style="background:${PAL[i]}"></i></span>${lab?CAT[i][0]:CAT[i][1]}</button>`;
+const mod=(t,body,ic="C",x="")=>`<div class="mod"><div class="mh"><span class="rl">${ic}</span><span>${t}</span></div>${x}<div class="mb2">${body}</div></div>`;
+const btn=(c,a,x="",cl2="sh")=>`<button type="button" class="${cl2}" data-act="${a}" ${x}>${c}</button>`;
+const E=(x,h)=>x?h:"";
+const cells=(m,cols,rows)=>{const n=cols*rows;return `<div class="cells" style="grid-template-columns:repeat(${cols},1fr)" role="img" aria-label="${n} cells, each a share of capacity">${Array.from({length:n},(_,i)=>`<i style="background:${cu(m,dom(m,i/n,(i+1)/n))}"></i>`).join("")}</div>`};
+const pips=(m,n,hh="62%")=>`<span class="pips" role="img" aria-label="${n} pips">${Array.from({length:n},(_,i)=>`<i style="height:${hh};background:${cu(m,dom(m,i/n,(i+1)/n))}"></i>`).join("")}</span>`;
+const gsum=(m,g)=>m.ok?g[1].reduce((s,i)=>s+m.cats[i].v,0):null;
+const ranked=(m)=>m.cats.map((c,i)=>({...c,i})).filter(c=>c.v!=null&&!hid(c.i)).sort((a,b)=>b.v-a.v);
+const rrow=(m,c,mx,sc)=>`<div style="display:flex;gap:6px;align-items:center;margin:2px 0;font-weight:1000;font-size:11px;text-transform:uppercase"><span style="width:${sc}px;white-space:nowrap">${c.n}</span><span class="stk" style="flex:1;height:calc(var(--h)*.5)"><i style="flex:${c.v} 1 0;background:${PAL[c.i]}"></i><i style="flex:${Math.max(mx-c.v,0)} 1 0;background:#fff;border:0"></i></span><span style="width:38px;text-align:right">${fmt(c.v)}</span></div>`;
+const ring=(m,r=15.9)=>{if(!m.ok)return `<svg class="sc" viewBox="0 0 42 42"><circle cx="21" cy="21" r="${r}" fill="none" stroke="#999" stroke-width="5" stroke-dasharray="2 3"/></svg>`;let o=25;return `<svg viewBox="0 0 42 42" style="width:min(100%,calc(var(--h)*4.2))" role="img" aria-label="Spend by category">${m.cats.map((c,i)=>{const v=c.v/m.cap*100;const s=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="${hid(i)?"#fff":PAL[i]}" stroke-width="5" stroke-dasharray="${Math.max(v-.3,.2)} ${100-Math.max(v-.3,.2)}" stroke-dashoffset="${o}"/>`;o-=v;return s}).join("")}<text x="21" y="22" text-anchor="middle" font-size="6" font-weight="900" fill="var(--pair-a)">${m.at}</text></svg>`};
+const R={
+T01:(m,x)=>stack(m,{ticks:[90,50],lab:x,h:x?"calc(var(--h)*1.6)":""})+E(x,`<div class="lbl">Ticks: 50% mark and 90% mark of capacity</div>${legend(m)}`),
+T02:(m,x)=>stack(m,{hold:1,h:x?"calc(var(--h)*1.8)":""})+E(x,`<div class="lbl">Hatch = held ${m.rt}</div><div class="stats" style="margin-top:6px;border:var(--sw) solid var(--st)"><div>SPENT ${vt(m,m.spent)}</div><div>HELD ${m.rt}</div><div>LEFT ${m.at}</div></div>`),
+T03:(m,x)=>{const n=5;return `<div class="flex" style="display:flex;gap:3px">${Array.from({length:n},(_,i)=>`<i style="flex:1;height:calc(var(--h)*${x?1.4:.9});border:var(--sw) solid var(--st);border-radius:var(--rad);background:${cu(m,dom(m,i/n,(i+1)/n))}"></i>`).join("")}</div>`+E(x,legend(m))},
+T04:(m,x)=>sh(rl(m.pct==null?"?":m.pct+"%","s","w")+stack(m,{flat:1,rt:false,lab:x})+rl(ico,"e"))+E(x,legend(m)),
+T05:(m,x)=>sh(rl(ico)+pips(m,x?30:20)+rl(m.at,"e","w"))+E(x,legend(m)),
+T06:(m,x)=>sh(pips(m,x?60:40,"70%"))+E(x,`<div style="height:6px"></div>${legend(m)}`),
+T07:(m,x)=>`<div style="display:flex;flex-direction:column;gap:3px"><div class="stk" style="height:var(--h)">${m.ok?m.cats.map((c,i)=>`<i style="flex:${Math.max(c.v,1)} 1 0;background:${cl(i)}"></i>`).join(""):`<i class="unk" style="flex:1"></i>`}</div><div class="stk" style="height:calc(var(--h)*.6)"><i style="flex:${m.ok?m.avail+1:1} 1 0;background:${m.ok?"var(--fill)":"#fff"}"></i></div></div><div class="lbl">Top row: spent by category · bottom row: ${m.at} available</div>`+E(x,legend(m)),
+T08:(m,x)=>`<div style="display:flex;align-items:center">${stack(m,{lab:x,rt:false,h:x?"calc(var(--h)*1.8)":""})}<span style="width:calc(var(--sw)*3);height:40%;background:var(--st);border-radius:0 2px 2px 0;flex:none"></span></div><div class="lbl">${m.at} left of ${fmt(m.cap)}</div>`+E(x,legend(m)),
+T09:(m,x)=>mod("CREDIT TANK",stack(m,{lab:1})+(x?`<div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:2px 8px;font-size:11px;font-weight:1000;text-transform:uppercase">${m.cats.map((c,i)=>`<b style="color:${PAL[i]};-webkit-text-stroke:.4px #000">${c.l}</b><span>${c.n}</span><span>${vt(m,c.v)}</span><span>${m.ok&&m.spent?Math.round(c.v/m.spent*100)+"%":"—"}</span>`).join("")}</div>`:""),"T"),
+T10:(m,x)=>`<div class="mod"><div class="sec2"><div style="flex:4">${stack(m,{flat:0,rt:false,h:x?"calc(var(--h)*1.4)":""})}<div class="lbl">Spent ${vt(m,m.spent)}</div></div><div style="flex:1;text-align:center">HELD<div class="big" style="font-size:var(--fs)">${m.rt}</div></div><div style="flex:2;text-align:center">LEFT<div class="big" style="font-size:var(--fs)">${m.at}</div></div></div></div>`+E(x,legend(m)),
+T11:(m,x)=>cells(m,x?20:12,x?6:5)+E(x,legend(m)),
+T12:(m,x)=>{const mx=Math.max(...m.cats.map(c=>c.v||0),1),rows=x?8:5;return `<div class="vtank" style="height:calc(var(--h)*${x?3:1.8})" role="img" aria-label="Category columns">${m.cats.map((c,i)=>`<div><i style="display:block;height:${m.ok?Math.round(c.v/mx*100):0}%;background:${cl(i)};min-height:${m.ok?1:0}px"></i></div>`).join("")}<div style="background:var(--tint)"><i style="display:block;height:${m.ok?Math.round(m.avail/m.cap*100):0}%;background:var(--fill)"></i></div></div>`+E(x,`<div style="display:flex;gap:3px;font-size:10px;font-weight:1000">${m.cats.map((c,i)=>`<span style="flex:1;text-align:center">${c.l}</span>`).join("")}<span style="flex:1;text-align:center">AV</span></div>${legend(m)}`)},
+T13:(m,x)=>{if(!m.ok)return stack(m,{});const r=ranked(m),mx=r[0]?r[0].v:1;return r.slice(0,x?12:4).map(c=>rrow(m,c,mx,x?90:70)).join("")+(x?"":`<div class="lbl">+${Math.max(r.length-4,0)} more</div>`)},
+T14:(m,x)=>{if(!m.ok)return stack(m,{});const r=ranked(m),a=r[0],b=r[1];if(!a||!b)return stack(m,{});return `<div style="display:flex;height:calc(var(--h)*${x?1.6:1.2})"><div class="sh" style="flex:${a.v} 1 0;height:100%;border-radius:var(--rad) 0 0 var(--rad);background:${PAL[a.i]};color:var(--tx);justify-content:center;align-items:center;font-size:calc(var(--fs)*.5)">${a.n} ${fmt(a.v)}</div><div class="sh" style="flex:${b.v} 1 0;height:100%;border-left:0;border-radius:0 var(--rad) var(--rad) 0;background:${PAL[b.i]};color:var(--tx);justify-content:center;align-items:center;font-size:calc(var(--fs)*.5)">${b.n}</div></div>`+E(x,r.slice(2).map(c=>rrow(m,c,a.v,90)).join(""))},
+T15:(m,x)=>{const c=x?12:8,r=x?8:8;const top=m.ok?ranked(m)[0]:null;const n=c*r;return `<div class="cells" style="grid-template-columns:repeat(${c},1fr)" role="img" aria-label="Pulse matrix">${Array.from({length:n},(_,i)=>{const k=dom(m,i/n,(i+1)/n);return `<i class="${top&&k==top.i?"pulse":""}" style="background:${cu(m,k)}"></i>`}).join("")}</div>`+E(x,legend(m))},
+T16:(m,x)=>{const mx=Math.max(...m.cats.map(c=>c.v||0),1);return `<svg viewBox="0 0 100 100" style="width:min(100%,calc(var(--h)*${x?6:4.5}))" role="img" aria-label="Pulse ring: 12 spokes by category">${m.cats.map((c,i)=>{const t=i/12*2*Math.PI-Math.PI/2;const n=m.ok?Math.max(1,Math.round(c.v/mx*6)):0;return Array.from({length:n},(_,j)=>{const r=18+j*5.2;return `<circle class="${j==n-1?"pulse":""}" cx="${50+r*Math.cos(t)}" cy="${50+r*Math.sin(t)}" r="2.2" fill="${cl(i)}" stroke="#000" stroke-width=".5"/>`}).join("")+(x?`<text x="${50+47*Math.cos(t)}" y="${52+47*Math.sin(t)}" font-size="5" text-anchor="middle" font-weight="900" fill="var(--pair-a)">${c.l}</text>`:"")}).join("")}<text x="50" y="52" text-anchor="middle" font-size="9" font-weight="900" fill="var(--pair-a)">${m.at}</text></svg>`},
+T17:(m,x)=>`<div style="border:var(--sw) solid var(--st);border-radius:calc(var(--h)*.5);padding:calc(var(--h)*.2);background:var(--tint)">${stack(m,{h:`calc(var(--h)*${x?2.2:1.2})`,lab:x})}</div>`+E(x,`<div style="display:flex;justify-content:space-between;font-size:10px;font-weight:1000"><span>0</span><span>${fmt(Math.round(m.cap/2))}</span><span>${fmt(m.cap)}</span></div>${legend(m)}`),
+T18:(m,x)=>`<div style="display:grid;grid-template-columns:${m.ok&&m.spent?Math.max(m.spent,1):1}fr ${m.ok?Math.max(m.avail,1):1}fr;gap:4px"><div>${stack(m,{rt:false,h:`calc(var(--h)*${x?1.6:1})`})}<div class="lbl">Consumed ${vt(m,m.spent)}</div></div><div>${(()=>`<div class="stk" style="height:calc(var(--h)*${x?1.6:1})"><i class="hold" style="flex:${m.res?m.res:0.01} 1 0;min-width:${m.res?6:0}px"></i><i class="rem" style="flex:1">${m.at}</i></div>`)()}<div class="lbl">Available · hatch held ${m.rt}</div></div></div>`+E(x,legend(m)),
+T19:(m,x)=>{const n=12;return `<div style="display:flex;gap:3px">${Array.from({length:n},(_,i)=>`<div style="flex:1;border:var(--sw) solid var(--st);border-radius:var(--rad);height:calc(var(--h)*${x?2:1.2});display:flex;flex-direction:column-reverse;overflow:hidden;background:#fff">${m.ok?slice(m,i/n,(i+1)/n).map(([k,w])=>`<i style="display:block;flex:${w} 1 0;background:${cu(m,k)}"></i>`).join(""):""}</div>`).join("")}</div><div class="lbl">12 cartridges · ${fmt(Math.round(m.cap/12))} credits each</div>`+E(x,legend(m))},
+T20:(m,x)=>{const n=12;return `<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">${Array.from({length:n},(_,i)=>`<div style="border:var(--sw) solid var(--st);border-radius:var(--rad);height:calc(var(--h)*${x?1.8:1});display:flex;overflow:hidden;background:#fff;position:relative">${m.ok?slice(m,i/n,(i+1)/n).map(([k,w])=>`<i style="display:block;flex:${w} 1 0;background:${cu(m,k)}"></i>`).join(""):""}${x?`<b class="lt" style="position:absolute;left:2px;top:2px">${i+1}</b>`:""}</div>`).join("")}</div>`+E(x,legend(m))},
+T21:(m,x)=>`<div style="display:flex;height:calc(var(--h)*${x?1.8:1.2})"><div class="sh" style="flex:${m.ok?m.avail:1} 1 0;height:100%;border-radius:var(--rad) 0 0 var(--rad);flex-direction:column;justify-content:center;background:var(--face)"><span style="font-size:.4em">LEFT</span>${m.at}</div><div class="sh" style="flex:${m.ok?Math.max(m.spent,1):1} 1 0;height:100%;border-left:0;border-radius:0 var(--rad) var(--rad) 0;flex-direction:column;justify-content:center;background:var(--rail)"><span style="font-size:.4em">SPENT</span>${vt(m,m.spent)}</div></div>`+E(x,`<div style="margin-top:4px">${stack(m,{rt:false,h:"calc(var(--h)*.5)"})}</div>${legend(m)}`),
+T22:(m,x)=>sh(rl("AV")+lb(m.at)+rl("▸","e")+lb(vt(m,m.spent))+rl("SP","e"))+E(x,`<div style="margin-top:4px">${stack(m,{lab:1})}</div>${legend(m)}`),
+T23:(m,x)=>{const c=x?20:12,r=x?6:5,n=c*r;return `<div class="cells" style="grid-template-columns:repeat(${c},1fr)">${Array.from({length:n},(_,i)=>`<i style="background:${cu(m,dom(m,i/n,(i+1)/n))};${i>=Math.floor(n*.9)?"outline:2px solid var(--st);outline-offset:-2px":""}"></i>`).join("")}</div><div class="lbl">Outlined cells = last 10% of capacity (low zone)</div>`+E(x,legend(m))},
+T24:(m,x)=>{const c=x?10:8,r=x?6:6,n=c*r;return `<div class="cells" style="grid-template-columns:repeat(${c},1fr)">${Array.from({length:n},(_,i)=>{const k=dom(m,i/n,(i+1)/n);return `<i style="background:${cu(m,k)};display:grid;place-items:center;aspect-ratio:auto;height:calc(var(--h)*.6);font-size:calc(var(--fs)*.4);font-style:normal;color:var(--tx)">${k>=0?CAT[k][1]:""}</i>`}).join("")}</div>`+E(x,legend(m))},
+T25:(m,x)=>{if(!m.ok)return stack(m,{});const r=ranked(m),mx=r[0]?r[0].v:1;return `<div class="mod"><div class="mb2">${r.slice(0,x?12:3).map(c=>rrow(m,c,mx,80)).join("")}<div class="stk" style="height:calc(var(--h)*.5)"><i class="hold" style="flex:none;min-width:30px"></i><i class="rem" style="flex:1">HELD ${m.rt} · LEFT ${m.at}</i></div></div></div>`},
+T26:(m,x)=>mod("BAR TOGGLE PANEL",stack(m,{lab:x})+`<div style="display:flex;flex-wrap:wrap;gap:4px 8px">${CAT.map((c,i)=>bt(i,x)).join("")}</div>`+E(x,`<div class="lbl">Bar toggles show or hide a category in every tank on this page.</div>`),"B"),
+T27:(m,x)=>mod("CREDIT LEDGER",(m.ok?ranked(m).slice(0,x?12:5).map(c=>`<div style="display:flex;gap:6px;align-items:center;font-weight:1000;font-size:11px;text-transform:uppercase"><s style="width:10px;height:10px;background:${PAL[c.i]};border:1px solid #000"></s><span style="flex:1">${c.n}</span><span>${fmt(c.v)}</span><span style="width:34px;text-align:right">${Math.round(c.v/m.spent*100)}%</span></div>`).join(""):`<div class="out">No data</div>`)+(x?`<div class="stats" style="border:var(--sw) solid var(--st)"><div>SPENT ${vt(m,m.spent)}</div><div>HELD ${m.rt}</div><div>LEFT ${m.at}</div></div>`:""),"L"),
+T28:(m,x)=>mod("AI CREDITS",stack(m,{lab:x,h:x?"calc(var(--h)*1.6)":""})+E(x,legend(m)),"C",`<div class="stats"><div>SPENT ${vt(m,m.spent)}</div><div>HELD ${m.rt}</div><div>CAP ${fmt(m.cap)}</div></div>`)+E(x,`<div class="ins">Refill Jan 1 (demo)</div>`),
+T29:(m,x)=>mod("CREDIT TANK",GR.map(g=>mod(g[0].toUpperCase()+" "+vt(m,gsum(m,g)),x?stack(m,{only:g[1],rt:false,h:"calc(var(--h)*.8)"}):"",g[0][0])).join(""),"T"),
+T30:(m,x)=>`<div class="mod"><div class="sec2">${GR.map(g=>`<div>${g[0]}<div class="big" style="font-size:var(--fs)">${vt(m,gsum(m,g))}</div>${E(x,stack(m,{only:g[1],rt:false,h:"calc(var(--h)*.6)"}))}</div>`).join("")}</div></div>`+E(x,legend(m)),
+T31:(m,x)=>`<div class="cg" style="grid-template-columns:repeat(${x?4:6},1fr)">${m.cats.map((c,i)=>`<div style="border-color:var(--st);background:#fff"><i style="display:block;height:calc(var(--h)*.2);background:${cl(i)};margin-bottom:2px"></i>${x?c.n:c.l}<br>${vt(m,c.v)}</div>`).join("")}</div>`,
+T32:(m,x)=>{const it=[...GR.map(g=>[g[0][0],g[0],g[1]]),["◔","ALL",null]];return `<div class="acc" role="group" aria-label="Credit groups">${it.map((g,i)=>btn(i==ui.acc?g[1]+" "+vt(m,g[2]?gsum(m,[0,g[2]]):m.spent):g[0],"acc"+i,`aria-expanded="${i==ui.acc}"`,i==ui.acc?"open":"")).join("")}</div>`+stack(m,{only:it[ui.acc][2]||undefined,h:x?"calc(var(--h)*1.4)":""})+E(x,legend(m))},
+T33:(m,x)=>{const o=["ALL",...GR.map(g=>g[0])];const g=ui.g;return sh(lb(`${o[g]} ${vt(m,g==0?m.spent:gsum(m,GR[g-1]))}`)+btn("›","g",'aria-label="Next group"',"rl e"))+`<div style="margin-top:4px">${stack(m,{only:g?GR[g-1][1]:undefined,h:x?"calc(var(--h)*1.4)":""})}</div>`+E(x,legend(m))},
+T34:(m,x)=>{const i=ui.cat,c=m.cats[i];return sh(btn("‹","cp",'aria-label="Previous category"',"rl s")+lb(`<span style="font-size:.5em">${c.n}</span> ${vt(m,c.v)}`)+btn("›","cn",'aria-label="Next category"',"rl e"))+`<div class="stk" style="height:calc(var(--h)*.6);margin-top:4px"><i style="flex:${c.v||0} 1 0;background:${PAL[i]}"></i><i style="flex:${m.ok?Math.max(m.cap-c.v,1):1} 1 0;background:#fff;border:0"></i></div><div class="lbl">${m.ok?Math.round(c.v/m.cap*100):"—"}% of capacity</div>`+E(x,stack(m,{only:[i],rt:false,h:"calc(var(--h)*.9)"})+legend(m))},
+T35:(m,x)=>`<div style="display:flex;gap:3px;flex-wrap:wrap">${GR.map((g,i)=>btn(`<span class="led" style="background:${PAL[g[1][0]]}"></span>${g[0]} ${hid(g[1][0])?"OFF":"ON"}`,"gt"+i,`aria-pressed="${!hid(g[1][0])}"`,"sh").replace('class="sh"','class="sh" style="width:auto;padding:0 8px;align-items:center;gap:6px;font-size:calc(var(--fs)*.55)"')).join("")}</div><div style="margin-top:4px">${stack(m,{h:x?"calc(var(--h)*1.4)":"",lab:x})}</div>`+E(x,legend(m)),
+T36:(m,x)=>`<div class="grad"><div style="background:#fff;border-radius:var(--rad)">${stack(m,{lab:x,h:x?"calc(var(--h)*1.6)":""})}</div><div style="height:var(--sw);background:var(--st);margin-top:6px"></div></div>`+E(x,legend(m)),
+T37:(m,x)=>(m.ok?ranked(m).slice(0,x?12:4):[]).map(c=>sh(rl(CAT[c.i][1])+lb(`<span style="font-size:.6em">${c.n}</span>`)+rl(fmt(c.v),"e","w"),`style="margin:2px 0;height:calc(var(--h)*${x?.9:.8});--rail:${PAL[c.i]}"`)).join("")||sh(lb("NO DATA")),
+T38:(m,x)=>`<div style="display:grid;grid-template-columns:repeat(${x?6:12},1fr);gap:3px">${m.cats.map((c,i)=>`<div style="text-align:center"><div style="border:var(--sw) solid var(--st);border-radius:var(--rad);aspect-ratio:1;background:#fff;display:flex;flex-direction:column-reverse"><i style="display:block;height:${m.ok?Math.max(8,Math.round(c.v/310*100)):0}%;background:${cl(i)}"></i></div><div style="font-size:9px;font-weight:1000">${x?c.n:c.l}</div></div>`).join("")}</div>`,
+T39:(m,x)=>{const ok=m.cats.map((c,i)=>c.v==null?null:c.v<=BUD[i]);const p=ok.filter(v=>v).length;return stack(m,{})+`<div style="margin-top:4px">${m.cats.map((c,i)=>(x||i<4)?`<div style="display:flex;gap:6px;font-weight:1000;font-size:11px;text-transform:uppercase;align-items:center"><span class="rl" style="width:22px;height:22px;aspect-ratio:1;border:var(--sw) solid var(--st);border-radius:var(--rad)">${ok[i]==null?"?":ok[i]?"✓":"✕"}</span>${c.n} ${vt(m,c.v)} / ${BUD[i]}</div>`:"").join("")}</div><div class="stk" style="height:calc(var(--h)*.5);margin-top:4px"><i style="flex:${p||.01} 1 0;background:var(--fill)"></i><i style="flex:${12-p} 1 0;background:#fff;border:0"></i></div><div class="lbl">Within demo budget: ${p} of 12</div>`},
+T40:(m,x)=>stack(m,{})+`<div style="display:flex;flex-direction:column;gap:3px;margin-top:4px">${(m.ok?ranked(m).slice(0,x?4:2):[]).map(c=>btn(lb(c.n.toUpperCase())+rl(fmt(c.v),"e","w"),"noop",`aria-label="${c.n} details, demo"`,"sh").replace('class="sh"',`class="sh" style="--rail:${PAL[c.i]}"`)).join("")}</div>`,
+T41:(m,x)=>{const f=[["C","Create"],["T","Think"],["R","Run"],["A","All"],["H","Held"]];return `<div class="sqg" role="group" aria-label="Tank view">${f.map((y,i)=>btn(y[0],"sq"+i,`aria-pressed="${ui.g==i}" aria-label="${y[1]}"`,"")).join("")}</div><div style="margin-top:4px">${stack(m,{only:ui.g<3?GR[ui.g][1]:undefined,hold:ui.g==4,h:x?"calc(var(--h)*1.4)":""})}</div><div class="lbl">View: ${f[ui.g][1]}</div>`+E(x,legend(m))},
+T42:(m,x)=>{const c=m.cats[ui.cat];return btn(lb(`${c.n} ${vt(m,c.v)}`)+rl(ui.dd?"▲":"▼","e"),"dd",`aria-expanded="${!!ui.dd}"`)+(ui.dd?`<div class="menu" role="listbox">${m.cats.map((y,i)=>`<button type="button" role="option" data-act="pick${i}" aria-selected="${ui.cat==i}">${y.n} · ${vt(m,y.v)}</button>`).join("")}</div>`:"")+`<div style="margin-top:4px">${stack(m,{only:[ui.cat],h:x?"calc(var(--h)*1.4)":""})}</div>`+E(x,legend(m))},
+T43:(m,x)=>{const days=["M","T","W","T","F","S","S"],d=[[0,4],[1,0],[4,5],[2,0],[0,1],[5,4],[3,8]];return `<div class="vtank" style="height:calc(var(--h)*${x?2.6:1.6})">${days.map((_,j)=>`<div><i style="display:block;flex:${m.ok?2+j%3:0} 1 0;background:${m.ok?PAL[d[j][0]]:"#fff"}"></i><i style="display:block;flex:${m.ok?1+j%2:0} 1 0;background:${m.ok?PAL[d[j][1]]:"#fff"}"></i></div>`).join("")}<div style="background:var(--sel);display:grid;place-items:center;font-size:10px;font-weight:1000">↻</div></div><div style="display:flex;gap:3px;font-size:10px;font-weight:1000">${days.map(y=>`<span style="flex:1;text-align:center">${y}</span>`).join("")}<span style="flex:1;text-align:center">JAN1</span></div><div class="lbl">Demo daily split · refill marked ↻</div>`+E(x,legend(m))},
+T44:(m,x)=>{const i=ui.tip,c=m.cats[i];return stack(m,{btn:1,h:x?"calc(var(--h)*1.4)":""})+(i>=0&&c?`<div class="tip" role="status">${c.n}: ${vt(m,c.v)} credits${m.ok?` · ${Math.round(c.v/m.spent*100)}% of spend`:""}<div class="lbl">Demo values from the server projection</div></div>`:`<div class="lbl">Activate a segment for details</div>`)+E(x,legend(m))},
+T45:(m,x)=>{const i=ui.cat;return `<div class="mod"><div class="mb2"><div class="field"><input aria-label="Prompt (demo)" placeholder="${CAT[i][0].toUpperCase()}…"><button type="button" class="rl e" data-act="noop" style="border:0;border-left:var(--sw) solid var(--st);cursor:pointer;font:inherit;font-weight:1000;min-height:0">↑</button></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:1000;text-transform:uppercase"><button type="button" class="sh" data-act="cn" style="width:auto;padding:0 8px;align-items:center;--face:${PAL[i]}">${CAT[i][0]} ▸</button><span>About 12 (up to 15)</span><span style="opacity:.6">R ${m.rt}</span></div>${stack(m,{only:[i],rt:false,h:x?"calc(var(--h)*.9)":"calc(var(--h)*.5)"})}${E(x,legend(m))}</div></div>`},
+T46:(m,x)=>{const t=m.ok?ranked(m)[0]:null;return `<div class="mod" style="display:flex"><span style="width:12px;background:${t?PAL[t.i]:"var(--rail)"};border-right:var(--sw) solid var(--st)"></span><div style="flex:1;padding:6px 8px"><b class="u" style="font-size:11px;color:var(--pair-a)">TOP SPEND: ${t?t.n:"NO DATA"}</b>${stack(m,{h:x?"calc(var(--h)*1.2)":"calc(var(--h)*.7)"})}${E(x,legend(m))}</div><button type="button" class="sh" style="width:auto;height:auto;margin:6px;padding:0 10px;font-size:12px" data-act="noop">LEDGER</button></div>`},
+T47:(m,x)=>`<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">${m.cats.map((c,i)=>c.v==null?"":`<span class="sh" style="width:auto;height:auto;padding:2px 8px;border-color:var(--st);background:${cl(i)};font-size:${Math.round(10+Math.min(c.v/310,1)*(x?20:12))}px;opacity:${hid(i)?.35:1}">${c.n}${x?" "+fmt(c.v):""}</span>`).join("")||`<span class="out">No data</span>`}</div>`+E(x,stack(m,{h:"calc(var(--h)*.7)"})),
+T48:(m,x)=>`<div style="display:${x?"grid":"block"};grid-template-columns:${x?"1.2fr 1fr":"1fr"};gap:8px;align-items:center;${x?"aspect-ratio:16/9;border:var(--sw) solid var(--st);border-radius:var(--rad);padding:8px;background:var(--tint)":""}">${ring(m)}${E(x,legend(m))}</div>`,
+T49:(m,x)=>`<div style="display:grid;grid-template-columns:${x?"1.4fr 1fr 1fr":"1fr 1fr"};gap:4px">${mod("TANK",stack(m,{h:"calc(var(--h)*.9)",rt:false}),"T")}${mod("TOP",(m.ok?ranked(m).slice(0,3):[]).map(c=>`<div style="font-weight:1000;font-size:11px;text-transform:uppercase">${c.n} ${fmt(c.v)}</div>`).join("")||"NO DATA","1")}${x?mod("LEFT",`<div class="big" style="font-size:var(--fs)">${m.at}</div><div class="lbl">R ${m.rt}</div>`,"L"):""}</div>`+E(x,legend(m)),
+T50:(m,x)=>{const p=m.ok?Math.max(0,Math.min(100,100-ui.thr/m.cap*100)):null;return `<div class="stk" style="height:var(--h)">${stack(m,{flat:1,rt:false}).replace(/^<div class="stk flat"/,'<div class="stk flat"')}${m.ok?`<b class="tickm" style="left:${p}%"></b>`:""}</div><div style="display:flex;gap:4px;align-items:center;margin-top:4px;flex-wrap:wrap"><span class="u" style="font-size:11px">ALERT BELOW</span>${btn("−","thm",'aria-label="Lower alert by 50"',"sh").replace('class="sh"','class="sh" style="width:var(--h);justify-content:center;align-items:center"')}<b class="big" style="font-size:var(--fs);min-width:50px;text-align:center">${ui.thr}</b>${btn("+","thp",'aria-label="Raise alert by 50"',"sh").replace('class="sh"','class="sh" style="width:var(--h);justify-content:center;align-items:center"')}<span class="lbl">${m.ok&&m.avail<ui.thr?"BELOW ALERT":"above alert"} (demo)</span></div>`+E(x,legend(m))}
+};
+const CT="Standard,Compact,Mini,Micro",ET="Supreme,Standard,Compact";
+const IN={T01:["A06 Threshold Bar"],T02:["A07 Hatched Hold Bar"],T03:["A09 Stepped Bar"],T04:["A10 Percent-First Bar"],T05:["A11 Pips Between Rails"],T06:["A12 Twenty-Pip Dense"],T07:["A13 Two-Row Pips"],T08:["A14 Battery Pips"],T09:["A17 Lettered Stack"],T10:["A19 Stack + Hold Sections"],T11:["3.2 Cellular Reservoir"],T12:["3.2 Cellular Reservoir","A06"],T13:["3.5 Ranked Chambers"],T14:["3.5 Ranked Chambers","1.5 Pair-Duel Tank"],T15:["10.4 Pulse Matrix"],T16:["10.4 Pulse Matrix","A12"],T17:["1.1 Reservoir Window"],T18:["1.1 Reservoir Window","A07"],T19:["1.3 Cartridge Stack"],T20:["1.3 Cartridge Stack","A09"],T21:["1.5 Pair-Duel Tank"],T22:["1.5 Pair-Duel Tank","A10"],T23:["A06","3.2"],T24:["A17","10.4"],T25:["A19","3.5"]};
+const S=[
+["T01","Threshold Stack","SplitShell tick overlay",CT,ET,"Category-colored consumption with tick marks."],
+["T02","Hold Hatch Tank","Stats bar from StudioDataVisualModule",CT,ET,"Hatch marks held credits before the available zone."],
+["T03","Stepped Category Tank","Component grid cells",CT,ET,"Five steps; each shows the dominant category."],
+["T04","Percent Rail Stack","StudioSplitShell rails",CT,ET,"Percent rail, stacked tank, coin rail."],
+["T05","Colored Rail Pips","StudioSplitShell rails",CT,ET,"Pips colored by category with number rail."],
+["T06","Dense Colored Pips","Shell",CT,ET,"40 to 60 pips for fine category reading."],
+["T07","Two-Row Tank","Bar toggle track geometry",CT,ET,"Spent row by category above an available row."],
+["T08","Battery Tank","Shell",CT,ET,"Stacked fill inside a battery shell."],
+["T09","Lettered Module Tank","StudioPanelModule",CT,ET,"Lettered stack with a table in the expanded view."],
+["T10","Hold Section Tank","StudioMultiSectionModule",CT,ET,"Consumed, held and left in three sections."],
+["T11","Cellular Tank","StudioComponentGrid",CT,ET,"Cell field colored by category."],
+["T12","Category Columns","Component grid columns",CT,ET,"One column per category plus an available column."],
+["T13","Ranked Tank","Panel rows",CT,ET,"Categories ranked on one axis."],
+["T14","Ranked Duel","StudioSplitShell faces",CT,ET,"Top two categories face off, others ranked below."],
+["T15","Pulse Matrix Tank","StudioComponentGrid",CT,ET,"Matrix where the largest category pulses."],
+["T16","Pulse Ring","StudioSpectrumIcon style ring",CT,ET,"Twelve spokes, one per category."],
+["T17","Reservoir Window","Shell",CT,ET,"Long vessel with a large window."],
+["T18","Twin Window","StudioMultiSectionModule",CT,ET,"Consumed window and available window."],
+["T19","Cartridge Tank","StudioComponentGrid",CT,ET,"Twelve cartridges filled by category."],
+["T20","Cartridge Rack","StudioComponentGrid",CT,ET,"Two rows of numbered cartridges."],
+["T21","Duel Tank","StudioSplitShell faces",CT,ET,"Left vs spent faces, category strip below."],
+["T22","Duel Rails","StudioSplitShell rails",CT,ET,"AV and SP rails facing each other."],
+["T23","Threshold Cells","StudioComponentGrid",CT,ET,"Cells with the low zone outlined."],
+["T24","Lettered Matrix","StudioComponentGrid",CT,ET,"Cell matrix with category letters."],
+["T25","Hold Ranked Panel","StudioPanelModule + StudioMultiSectionModule",CT,ET,"Ranked rows over a held and left strip."],
+["T26","Bar Toggle Panel Tank","StudioBarToggle + StudioPanelModule",CT,ET,"Bar toggles filter every tank on the page."],
+["T27","Credit Ledger Panel","StudioPanelModule",CT,ET,"Ledger rows with share of spend."],
+["T28","Data Visual Tank","StudioDataVisualModule",CT,ET,"Stats bar, tank body and insight strip."],
+["T29","Inter-Module Groups","StudioInterModule",CT,ET,"Create, Think and Run nested modules."],
+["T30","Group Sections","StudioMultiSectionModule",CT,ET,"Three group sections with mini tanks."],
+["T31","Category Grid","StudioComponentGrid",CT,ET,"Twelve cells with share bars."],
+["T32","Accordion Tank","StudioSplitAccordion","Standard,Compact,Micro","Standard,Compact","Single-open group accordion."],
+["T33","Side Toggle Tank","StudioSideToggle",CT,ET,"Arrow cycles group views."],
+["T34","Category Carousel","StudioArrowToggle",CT,ET,"Previous and next arrows step through categories."],
+["T35","LED Tab Tank","StudioLedBadgeTab",CT,ET,"LED badge tabs toggle each group."],
+["T36","Spectrum Surface Tank","StudioSpectrumSurface",CT,ET,"Tank on a full-palette gradient surface."],
+["T37","Icon Title Rows","StudioIconTitleModule",CT,ET,"Icon, title and value per category."],
+["T38","Spectrum Icon Squares","StudioSpectrumIcon",CT,ET,"Twelve squares filled by share."],
+["T39","Budget Checklist Tank","StudioInteractiveChecklist",CT,ET,"Demo budgets with pass and fail marks."],
+["T40","Resource Split Buttons","StudioResourceSplitButton",CT,ET,"Top categories as split action rows."],
+["T41","Group Face Tank","StudioSquareIconButtonGroup (five faces)",CT,ET,"Five square faces choose the view."],
+["T42","Category Dropdown Tank","StudioSimpleDropdown",CT,ET,"Dropdown isolates one category."],
+["T43","Calendar Burn Tank","StudioCalendarPrimitives",CT,ET,"Seven-day burn with refill marker."],
+["T44","Overlay Segment Tank","StudioOverlays",CT,ET,"Activate a segment for a tooltip."],
+["T45","Composer Dock Tank","StudioChatComposerDock + StudioResponseMetaRow",CT,ET,"Dock with category chip and quote line."],
+["T46","Oracle Tank","StudioDailyOracleModule",CT,ET,"Top-spend card with a mini tank."],
+["T47","Tag Cloud Tank","StudioSpectrumTag",CT,ET,"Spectrum tags sized by spend."],
+["T48","Canvas Ring Tank","StudioUploadFrame canvas style",CT,ET,"Donut tank on a 16:9 canvas."],
+["T49","Layout Tank","StudioLayoutBuilder",CT,ET,"Tank, top spend and balance in a layout."],
+["T50","Alert Counter Tank","StudioInlineStepper","Standard,Compact","Standard,Compact","Stepper sets a low-credit alert line."]
+].map(a=>({id:a[0],n:a[1],pr:a[2],ct:a[3].split(","),et:a[4].split(","),d:a[5],inf:IN[a[0]]||null}));
+const $=id=>document.getElementById(id);
+function paint(){
+ const a=PAL[st.pair],b=PAL[(st.pair+6)%12],r=document.documentElement,t=T[st.tier];
+ document.body.className=st.mode;
+ r.style.setProperty("--pair-a",a);r.style.setProperty("--pair-b",b);
+ [["h",t.h+"px"],["sw",t.sw+"px"],["rad",t.rad+"px"],["fs",t.fs+"px"],["is",t.fs+"px"],["ts",t.ts+"px"]].forEach(x=>r.style.setProperty("--"+x[0],x[1]));
+ const fa=document.activeElement,fk=fa&&fa.dataset?fa.dataset.act:null;
+ const m=M();
+ const ver=(d,x)=>{const tiers=x?d.et:d.ct,ok=tiers.includes(st.tier);return `<div><div class="vl"><span>${x?"Expanded · detailed":"Compact · condensed"}</span><span>${tiers.join(" · ")}</span></div><div class="stage">${ok?`<div>${R[d.id](m,x)}${stat(m)}</div>`:`<div class="out">Outside declared support: ${d.n} ${x?"expanded":"compact"} supports ${tiers.join(", ")}. ${st.tier} is not claimed.</div>`}</div></div>`};
+ const card=d=>`<div class="card"><div class="hd"><h2>${d.id} ${d.n}</h2></div><div class="tags">${d.inf?`<span class="tag">◆ Influence ${d.inf.join(" + ")}</span>`:`<span class="tag">● Fresh</span>`}<span class="tag">■ ${d.pr}</span></div>${st.view!="e"?ver(d,0):""}${st.view!="c"?ver(d,1):""}<div class="lbl">${d.d}</div></div>`;
+ const list=S.filter(d=>d.inf?st.sets.I:st.sets.F);
+ const infl=list.filter(d=>d.inf),fresh=list.filter(d=>!d.inf);
+ $("main").innerHTML=(infl.length?`<h3 class="sec">Influenced by earlier files · ${infl.length}</h3><div class="grid">${infl.map(card).join("")}</div>`:"")+(fresh.length?`<h3 class="sec">Fresh Studio primitive compositions · ${fresh.length}</h3><div class="grid">${fresh.map(card).join("")}</div>`:"");
+ $("counts").textContent=`Self-check: ${S.length} unique designs · ${S.filter(d=>d.inf).length} influenced · ${S.filter(d=>!d.inf).length} fresh · every design renders a compact and an expanded version.`;
+ document.querySelectorAll("#states [data-s]").forEach(x=>x.setAttribute("aria-checked",x.dataset.s==st.state));
+ document.querySelectorAll("#pairs [data-i]").forEach(x=>x.setAttribute("aria-checked",+x.dataset.i==st.pair));
+ document.querySelectorAll("#tiers [data-t]").forEach(x=>x.setAttribute("aria-checked",x.dataset.t==st.tier));
+ document.querySelectorAll("#modes [data-m]").forEach(x=>x.setAttribute("aria-checked",x.dataset.m==st.mode));
+ document.querySelectorAll("#views [data-v]").forEach(x=>x.setAttribute("aria-checked",x.dataset.v==st.view));
+ document.querySelectorAll("#sets [data-k]").forEach(x=>x.setAttribute("aria-pressed",!!st.sets[x.dataset.k]));
+ if(fk){const q=document.querySelector(`[data-act="${fk}"]`);if(q)q.focus()}
+ $("status").textContent=`${STATES[st.state]} · ${st.tier} tier · ${st.mode=="mb"?"black strokes":"VT12 strokes"} · ${ui.hide.length} categories hidden`;
+}
+function mk(p,txt,ds,html){const b=document.createElement("button");b.type="button";b.className="ctl";b.setAttribute("role","radio");Object.assign(b.dataset,ds);if(html)b.innerHTML=html;else b.textContent=txt;p.append(b);return b}
+Object.keys(STATES).forEach(s=>mk($("states"),STATES[s],{s}));
+PAL.forEach((c,i)=>{const b=mk($("pairs"),"",{i},`<span class="sw" style="background:${c}"></span><span class="sw" style="background:${PAL[(i+6)%12]}"></span>${PN[i]}`);b.setAttribute("aria-label",`Chrome pair ${PN[i]} with ${PN[(i+6)%12]}`)});
+TN.forEach(n=>mk($("tiers"),`${n} ${T[n].h}px`,{t:n}));
+mk($("modes"),"Black strokes (current CSS)",{m:"mb"});mk($("modes"),"VT12 palette (Dec 9 doc)",{m:"mv"});
+[["both","Compact + Expanded"],["c","Compact only"],["e","Expanded only"]].forEach(([v,l])=>mk($("views"),l,{v}));
+[["I","Influenced (25)"],["F","Fresh (25)"]].forEach(([k,l])=>{const b=mk($("sets"),l,{k});b.removeAttribute("role")});
+$("key").innerHTML=CAT.map((c,i)=>`<span><span class="sw" style="background:${PAL[i]}"></span>${c[0]} ${PAL[i]}</span>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.s)st.state=d.s;else if(d.i!=null)st.pair=+d.i;else if(d.t)st.tier=d.t;else if(d.m)st.mode=d.m;else if(d.v)st.view=d.v;else if(d.k)st.sets[d.k]=st.sets[d.k]?0:1;
+ else if(b.id=="reset")init();
+ else if(d.act){const a=d.act;
+  if(a.startsWith("hide")){const i=+a.slice(4);ui.hide=hid(i)?ui.hide.filter(x=>x!=i):[...ui.hide,i]}
+  else if(a.startsWith("gt")){const g=GR[+a.slice(2)][1];const off=g.every(hid);ui.hide=off?ui.hide.filter(x=>!g.includes(x)):[...new Set([...ui.hide,...g])]}
+  else if(a.startsWith("acc"))ui.acc=+a.slice(3);else if(a=="g")ui.g=(ui.g+1)%4;else if(a.startsWith("sq"))ui.g=+a.slice(2);
+  else if(a=="cn")ui.cat=(ui.cat+1)%12;else if(a=="cp")ui.cat=(ui.cat+11)%12;else if(a=="dd")ui.dd=ui.dd?0:1;else if(a.startsWith("pick")){ui.cat=+a.slice(4);ui.dd=0}
+  else if(a.startsWith("tip"))ui.tip=ui.tip==+a.slice(3)?-1:+a.slice(3);else if(a=="thp")ui.thr=Math.min(1000,ui.thr+50);else if(a=="thm")ui.thr=Math.max(0,ui.thr-50)}
+ else return;paint()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&(ui.dd||ui.tip>=0)){ui.dd=0;ui.tip=-1;paint()}});
+paint();
+</script></body></html>
