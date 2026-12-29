@@ -382,7 +382,8 @@
   }
 
   globalThis.StudioRailElements = Object.freeze({
-    chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton, createToolboxTransformButton, createAmPmToggleRail
+    chevronSvg, doubleChevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
+    createDisclosureButton, createResetButton, createIconButton, createDoubleChevronButton,
+    createToolboxTransformButton, createAmPmToggleRail
   });
 })();
