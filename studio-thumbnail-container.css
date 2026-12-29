@@ -83,3 +83,83 @@
     justify-self:center;
   }
 }
+
+/* Thumbnail Container side-label treatments reuse the canonical vertical
+   side-label element and keep the Container's primary inset stroke above media. */
+.sc-thumbnail-container-side-label {
+  display:flex;
+  align-items:stretch;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-container-side-label > .sc-side-label-tag {
+  flex:0 0 auto;
+}
+.sc-thumbnail-container-side-label > .sc-thumbnail-container {
+  flex:1 1 0;
+  width:auto;
+  min-width:0;
+  height:auto;
+  aspect-ratio:16 / 9;
+  border:0;
+  border-radius:0;
+}
+.sc-thumbnail-container-side-label > .sc-thumbnail-container::after {
+  border-radius:0;
+}
+
+/* Reusable Thumbnail Container compositions: side-label examples plus the
+   canonical top-split and collapsing top-split module factories. */
+.sc-thumbnail-container-module__variant-groups {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:calc(var(--sc-space)*4);
+  width:100%;
+  min-width:0;
+  margin-top:calc(var(--sc-space)*4);
+}
+.sc-thumbnail-container-module__variant-group {
+  display:grid;
+  gap:calc(var(--sc-space)*2);
+  min-width:0;
+}
+.sc-thumbnail-container-module__variant-heading {
+  margin:0;
+  color:#000;
+  font:1000 max(10px,calc(var(--sc-font-size)*.34))/1 var(--sc-font);
+  text-transform:uppercase;
+}
+.sc-thumbnail-container-module__side-labels,
+.sc-thumbnail-container-module__module-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:calc(var(--sc-space)*3);
+  min-width:0;
+}
+.sc-thumbnail-container-module-variant {
+  display:grid;
+  align-content:start;
+  gap:var(--sc-space);
+  min-width:0;
+}
+.sc-thumbnail-container-module-variant > .sc-module {
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
+  margin:0 0 calc(var(--sc-height)*.181818);
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview:last-child {
+  margin-bottom:0;
+}
+.sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview > .sc-thumbnail-container {
+  flex:1 1 0;
+}
+@media(max-width:520px) {
+  .sc-thumbnail-container-module__side-labels,
+  .sc-thumbnail-container-module__module-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
