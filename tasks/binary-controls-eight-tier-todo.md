@@ -3,7 +3,7 @@
 **Plan:** [binary-controls-eight-tier-plan.md](./binary-controls-eight-tier-plan.md)  
 **Repository:** `ViewtubeConor/studiocontrols`  
 **Target:** `feat/binary-controls-eight-tier-integration-2026-12-29` (branched from `main`)  
-**Status:** Plan approved; implementation not started
+**Status:** Implementation in progress; tests and visual QA pending
 
 ## Phase 1 — Global integration
 
@@ -57,6 +57,9 @@
 ## Phase 4 — Test and release readiness
 
 - [ ] **Task 7 — Update automated tests first**
+  - [x] Replace stale five-tier and fixed four-column assumptions with eight-tier and 4/2/1 contract assertions.
+  - [x] Add assertions for proportional mark/radio stroke geometry and specimen count.
+  - [ ] Run focused tests and full `npm test` in a Node-enabled checkout.
   - Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
   - Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
   - Add all-eight-tier propagation and geometry tests.
