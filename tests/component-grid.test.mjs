@@ -82,9 +82,9 @@ test("word toggle, counter and slider factories are exported for the grid", asyn
   assert.ok(numbers.indexOf("window.StudioNumberControls") < numbers.indexOf('document.querySelector("#direct-primitives")'), "export must run before the specimen early return");
 });
 
-test("component grid script supports keyboard selection and parses", async () => {
+test("component grid script uses shared outside dismissal, supports keyboard selection and parses", async () => {
   const js = await read("../component-grid.js");
-  for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected"]) {
+  for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "StudioDropdownLayer", "studio-dropdown-dismiss", "aria-expanded", "aria-selected"]) {
     assert.ok(js.includes(key), `missing dropdown behavior ${key}`);
   }
   const path = fileURLToPath(new URL("../component-grid.js", import.meta.url));

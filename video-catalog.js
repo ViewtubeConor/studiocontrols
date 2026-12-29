@@ -275,6 +275,9 @@
         if (restoreFocus) trigger.focus({ preventScroll: true });
       }
     };
+    menu.addEventListener("studio-dropdown-dismiss", () => {
+      if (state.open) setOpen(false, false);
+    });
     const choose = (id) => { state.selected = id; renderTrigger(); renderAll(false); setOpen(false, true); };
     const togglePin = (id) => {
       const at = state.pins.indexOf(id);
@@ -320,7 +323,7 @@
       if (event.key === "ArrowDown") rows[Math.min(rows.length - 1, index + 1)]?.focus({ preventScroll: true });
       else if (index > 0) rows[index - 1]?.focus({ preventScroll: true });
     });
-    document.addEventListener("pointerdown", (event) => { if (state.open && !root.contains(event.target)) setOpen(false, false); });
+
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => { measureTitle(); updateBar(); }).observe(root);
     renderAll(true);
     renderTrigger();

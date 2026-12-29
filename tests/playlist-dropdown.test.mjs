@@ -54,7 +54,7 @@ test("menu supports filtering, clear selection, select all filtered, and empty s
 test("dropdown supports keyboard operation, outside dismissal, and synchronized ARIA state", async () => {
   const js = await read("../playlist-dropdown.js");
   const runtime = await read("../legend-multi.js");
-  for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "pointerdown", "aria-expanded", "aria-selected", "aria-multiselectable"]) {
+  for (const token of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Enter", "StudioDropdownLayer", "studio-dropdown-dismiss", "aria-expanded", "aria-selected", "aria-multiselectable"]) {
     assert.ok(runtime.includes(token), token);
   }
   assert.match(js, /StudioLegendMulti\.create\(/);

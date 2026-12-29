@@ -803,6 +803,13 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const open = catalog.dataset.open !== "true";
     const videoMenu = catalog.querySelector(".sc-video-menu");
     globalThis.StudioDropdownLayer?.attach(videoTrigger, videoMenu);
+    if (videoMenu && videoMenu.dataset.scDismissSync !== "true") {
+      videoMenu.dataset.scDismissSync = "true";
+      videoMenu.addEventListener("studio-dropdown-dismiss", () => {
+        catalog.dataset.open = "false";
+        videoTrigger.setAttribute("aria-expanded", "false");
+      });
+    }
     catalog.dataset.open = String(open);
     videoTrigger.setAttribute("aria-expanded", String(open));
     if (open) globalThis.StudioDropdownLayer?.open(videoMenu);
@@ -897,6 +904,14 @@ const openDropdown = (dropdown) => {
   const trigger = dropdown.querySelector("[data-dropdown-trigger]");
   const menu = dropdown.querySelector(".sc-menu");
   globalThis.StudioDropdownLayer?.attach(trigger, menu);
+  if (menu && menu.dataset.scDismissSync !== "true") {
+    menu.dataset.scDismissSync = "true";
+    menu.addEventListener("studio-dropdown-dismiss", () => {
+      dropdown.dataset.open = "false";
+      trigger?.setAttribute("aria-expanded", "false");
+      dropdown.querySelectorAll('[role="option"]').forEach((option) => { option.dataset.active = "false"; });
+    });
+  }
   dropdown.dataset.open = "true";
   globalThis.StudioDropdownLayer?.open(menu);
   trigger?.setAttribute("aria-expanded", "true");
@@ -911,11 +926,6 @@ const setActiveOption = (dropdown, index) => {
   options.forEach((option, i) => option.dataset.active = String(i === next));
   dropdown.dataset.activeIndex = String(next);
 };
-document.addEventListener("pointerdown", (event) => {
-  document.querySelectorAll(".sc-dropdown[data-open='true']").forEach((dropdown) => {
-    if (!dropdown.contains(event.target)) closeDropdown(dropdown);
-  });
-});
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
   const trigger = event.target.closest("[data-dropdown-trigger]");
   if (trigger) {
@@ -1100,16 +1110,6 @@ document.querySelector("#direct-primitives").addEventListener("change", (event) 
   const catalog = event.target.closest(".sc-video-catalog");
   if (catalog && (event.target.matches("[data-video-format]") || event.target.matches("[data-video-sort]"))) updateVideoCatalog(catalog);
 });
-document.addEventListener("pointerdown", (event) => {
-  document.querySelectorAll(".sc-video-catalog[data-open='true']").forEach((catalog) => {
-    if (!catalog.contains(event.target)) {
-      catalog.dataset.open = "false";
-      catalog.querySelector("[data-video-trigger]")?.setAttribute("aria-expanded","false");
-      globalThis.StudioDropdownLayer?.close(catalog.querySelector(".sc-video-menu"));
-    }
-  });
-});
-
 randomizePalette();
 buildGlobalSettingsBar();
 render();

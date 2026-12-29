@@ -145,12 +145,16 @@
         value: state.cells[row][slot],
       })).join("")}</div>`);
     }
-    host.querySelector("[data-grid-pickers]").innerHTML = rows.join("");
+    const pickerHost = host.querySelector("[data-grid-pickers]");
+    pickerHost.querySelectorAll(".sc-menu").forEach((menu) => globalThis.StudioDropdownLayer?.detach(menu));
+    pickerHost.innerHTML = rows.join("");
     syncGlobals();
   };
 
   const renderLayoutControls = () => {
-    host.querySelector("[data-grid-layout]").innerHTML =
+    const layoutHost = host.querySelector("[data-grid-layout]");
+    layoutHost.querySelectorAll(".sc-menu").forEach((menu) => globalThis.StudioDropdownLayer?.detach(menu));
+    layoutHost.innerHTML =
       selectMarkup({ key: "rows", label: "GRID ROWS", options: ROW_OPTIONS, value: String(state.rows) }) +
       Array.from({ length: MAX_ROWS }, (_, row) => selectMarkup({ key: "layout:" + row, label: "ROW " + (row + 1) + " CELLS", options: LAYOUT_OPTIONS, value: state.layouts[row], hidden: row >= state.rows })).join("");
   };
@@ -201,13 +205,26 @@
   const closeMenu = (dropdown, restoreFocus = false) => {
     dropdown.dataset.open = "false";
     const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+    globalThis.StudioDropdownLayer?.close(dropdown.querySelector(".sc-menu"));
     trigger?.setAttribute("aria-expanded", "false");
     optionsOf(dropdown).forEach((option) => { option.dataset.active = "false"; });
     if (restoreFocus) trigger?.focus();
   };
   const openMenu = (dropdown) => {
+    const trigger = dropdown.querySelector("[data-dropdown-trigger]");
+    const menu = dropdown.querySelector(".sc-menu");
+    globalThis.StudioDropdownLayer?.attach(trigger, menu);
+    if (menu && menu.dataset.scDismissSync !== "true") {
+      menu.dataset.scDismissSync = "true";
+      menu.addEventListener("studio-dropdown-dismiss", () => {
+        dropdown.dataset.open = "false";
+        trigger?.setAttribute("aria-expanded", "false");
+        optionsOf(dropdown).forEach((option) => { option.dataset.active = "false"; });
+      });
+    }
     dropdown.dataset.open = "true";
-    dropdown.querySelector("[data-dropdown-trigger]")?.setAttribute("aria-expanded", "true");
+    globalThis.StudioDropdownLayer?.open(menu);
+    trigger?.setAttribute("aria-expanded", "true");
     const selected = optionsOf(dropdown).findIndex((option) => option.getAttribute("aria-selected") === "true");
     setActive(dropdown, selected >= 0 ? selected : 0);
   };
@@ -282,12 +299,6 @@
       event.preventDefault();
       closeMenu(dropdown, true);
     }
-  });
-
-  document.addEventListener("pointerdown", (event) => {
-    host.querySelectorAll('.sc-dropdown[data-open="true"]').forEach((dropdown) => {
-      if (!dropdown.contains(event.target)) closeMenu(dropdown);
-    });
   });
 
   render();

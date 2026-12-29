@@ -70,7 +70,7 @@ test("dropdown exposes the production menu spacing, selection and keyboard contr
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
   const tokens = await read("../tokens.css");
-  for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "pointerdown", "aria-expanded", "aria-selected"]) {
+  for (const key of ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "StudioDropdownLayer", "studio-dropdown-dismiss", "aria-expanded", "aria-selected"]) {
     assert.ok(app.includes(key), `missing dropdown behavior ${key}`);
   }
   assert.ok(css.includes("top:calc(100% + var(--sc-dropdown-menu-gap))"));

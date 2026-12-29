@@ -187,6 +187,7 @@
     const sideStyle = state.design === "side"
       ? pickerMarkup("side-style", "SIDE LABEL STYLE", window.StudioSideLabels?.treatments || SIDE_LABEL_OPTIONS, state.sideVariant)
       : "";
+    section.querySelectorAll(".sc-menu").forEach((menu) => globalThis.StudioDropdownLayer?.detach(menu));
     section.querySelector("[data-fl-settings]").innerHTML = componentPicker + labelRow + sideStyle;
     if (componentToggle) mountDoubleSideToggle(section, "sc-fl-single-control", componentToggle);
     mountDoubleSideToggle(section, "sc-fl-label-design", labelConfig);
@@ -196,12 +197,25 @@
 
   const closeDropdown = (dropdown, restoreFocus = false) => {
     dropdown.dataset.open = "false";
-    dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "false");
-    if (restoreFocus) dropdown.querySelector("[data-fl-trigger]")?.focus();
+    const trigger = dropdown.querySelector("[data-fl-trigger]");
+    globalThis.StudioDropdownLayer?.close(dropdown.querySelector(".sc-menu"));
+    trigger?.setAttribute("aria-expanded", "false");
+    if (restoreFocus) trigger?.focus();
   };
   const openDropdown = (dropdown) => {
+    const trigger = dropdown.querySelector("[data-fl-trigger]");
+    const menu = dropdown.querySelector(".sc-menu");
+    globalThis.StudioDropdownLayer?.attach(trigger, menu);
+    if (menu && menu.dataset.scDismissSync !== "true") {
+      menu.dataset.scDismissSync = "true";
+      menu.addEventListener("studio-dropdown-dismiss", () => {
+        dropdown.dataset.open = "false";
+        trigger?.setAttribute("aria-expanded", "false");
+      });
+    }
     dropdown.dataset.open = "true";
-    dropdown.querySelector("[data-fl-trigger]")?.setAttribute("aria-expanded", "true");
+    globalThis.StudioDropdownLayer?.open(menu);
+    trigger?.setAttribute("aria-expanded", "true");
   };
   const applyChoice = (picker, option) => {
     const section = picker.closest(".sc-fl-section");
@@ -293,7 +307,7 @@
           options[next]?.focus();
         }
       });
-      document.addEventListener("pointerdown", (event) => { section.querySelectorAll(".sc-dropdown[data-open=true]").forEach((dropdown) => { if (!dropdown.contains(event.target)) closeDropdown(dropdown); }); });
+
     });
 
     host.append(root);
