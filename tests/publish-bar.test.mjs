@@ -278,3 +278,24 @@ test("calendar controller keeps month navigation chronological across year bound
   assert.match(js, /canStep:[^\n]*calendarMonths\[0\]\.label[^\n]*calendarMonths\[calendarMonths\.length - 1\]\.label/);
   assert.match(js, /addMonths\(firstMonth,\s*index\)/);
 });
+
+
+test("weekday headings are larger and lighter than calendar date numerals", () => {
+  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-size:min\\(/s);
+  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-weight:\\s*700/s);
+});
+
+test("quick-date labels are larger but use a reduced text weight", () => {
+  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \.42\\)/s);
+  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-weight:\\s*750/s);
+});
+
+test("hour and minute fixed labels use compact same-tier geometry without floating margins", () => {
+  assert.match(css, /\.pb-heads\\s*\\{[^}]*height:var\\(--sc-fl-height\\)/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\\s*\\{[^}]*margin:\\s*0[^}]*padding:\\s*0/s);
+  assert.match(css, /\.pb-heads \.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-fl-height\\) \\* \.68\\)/s);
+});
+
+test("Schedule Now footer only reserves vertical spacing, not unused left or right space", () => {
+  assert.match(css, /\.pb-foot\\s*\\{[^}]*padding:[^;]*0\\s*0\\s*0/s);
+});
