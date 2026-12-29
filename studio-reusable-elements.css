@@ -55,6 +55,23 @@
   min-width:0;
   max-width:100%;
 }
+.sc-reusable-elements__toolbox-rail-preview {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track);
+  align-items:stretch;
+  width:100%;
+  min-height:var(--sc-height);
+  border:var(--sc-stroke) solid var(--sc-border);
+  background:var(--sc-primary);
+}
+.sc-reusable-elements__toolbox-rail-center {
+  display:block;
+  min-width:0;
+}
+.sc-reusable-elements__toolbox-rail-preview > .sc-rail-element--toolbox-transform {
+  grid-column:2;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}
 .sc-reusable-elements__double-rail {
   display:grid;
   grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
