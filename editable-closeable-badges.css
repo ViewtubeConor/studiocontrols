@@ -1,4 +1,5 @@
 /* Canonical circle buttons retain their original class and geometry. */
+.sc-closeable-badge-slot[data-variant="editable"]{position:relative}
 .sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge{--cb-gap:calc(var(--cb-rail)*.08)}
 .sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
 .sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
