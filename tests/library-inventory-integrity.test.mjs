@@ -33,7 +33,7 @@ test("fixed field-label factory is represented as an individual reusable Element
 
 test("library registry diagnostics identify empty specimens and report the current group count", async () => {
   const registry = await read("library-groups.js");
-  assert.match(registry, /eleven primary groups|12 groups/i);
+  assert.match(registry, /twelve primary groups|12 groups/i);
   assert.match(registry, /querySelector\("\.sc-section-head h2"\)|querySelector\('\.sc-section-head h2'\)/);
   assert.match(registry, /empty specimen|empty-specimen/i);
 });
