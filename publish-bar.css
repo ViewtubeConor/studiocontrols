@@ -87,9 +87,6 @@
 @container (max-width:260px) { :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part { height:var(--sc-rail-size); } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
 
 
-/* One horizontal left/right arrow-toggle primitive controls the visible month and year. */
-.pb-calendar-controller .pb-arrow-toggle { align-self:stretch; }
-.pb-arrow-toggle .sc-rail-chevron__glyph { width:var(--sc-rail-glyph-size); height:var(--sc-rail-glyph-size); }
 .pb-heads .sc-fl.pb-fixed-label {
   --sc-fl-height:var(--sc-pb-next-label-height);
   --sc-fl-font:calc(var(--sc-fl-height) * .7);
