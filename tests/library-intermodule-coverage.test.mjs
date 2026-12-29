@@ -6,7 +6,10 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("every additional library section is assigned to an intermodule group", async () => {
   const groups = await read("../library-groups.js");
-  assert.match(groups, /\.sc-word-toggle-library/);
+  const wordToggles = await read("../word-toggle-controls.js");
+  assert.match(wordToggles, /sc-word-toggle-library/);
+  assert.match(groups, /\[data-primitive-family="word-toggle-controls"\]/);
+  assert.doesNotMatch(groups, /\.sc-word-toggle-library/);
   assert.match(groups, /data-primitive-family=["']publish-bar["']/);
   assert.match(groups, /data-primitive-family=["']vault-asset-list-filmstrip["']/);
   assert.match(groups, /function classifyUnassignedSection/);
@@ -14,14 +17,14 @@ test("every additional library section is assigned to an intermodule group", asy
   assert.doesNotMatch(groups, /if \(unassigned\.length \|\| resolved\.some/);
 });
 
-test("the eight-group organizer remains loaded after all specimen modules", async () => {
+test("the twelve-group organizer remains loaded after all specimen modules", async () => {
   const html = await read("../index.html");
   assert.match(html, /<script defer src="\.\/library-groups\.js"><\/script>/);
   assert.ok(html.indexOf('src="./library-groups.js"') > html.indexOf('src="./publish-bar.js"'));
 });
 
 
-test("a missing or newly added specimen cannot abort the eight intermodule groups", async () => {
+test("a missing or newly added specimen cannot abort the twelve intermodule groups", async () => {
   const groups = await read("../library-groups.js");
   assert.match(groups, /function classifyUnassignedSection/);
   assert.match(groups, /resolved\[targetIndex\]\.nodes\.push\(section\)/);
