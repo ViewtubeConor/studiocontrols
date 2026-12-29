@@ -154,3 +154,8 @@ Run:
 - tests/rail-element-buttons-combined.test.mjs
 
 These source tests verify the single factory, canonical token ratios, 1:1 square faces, divider/track relationships, disabled color, consumer delegation and script load order. Browser verification is still required for visual parity, focus, touch targets, pointer interaction, animation and responsive behavior.
+
+
+### Rail Elements library registration
+
+The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.

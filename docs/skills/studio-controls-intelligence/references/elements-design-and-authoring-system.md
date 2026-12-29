@@ -308,3 +308,8 @@ A change to a shared element requires:
 - Explicit status for unresolved drift or unsupported behavior.
 
 The Global Source of Truth remains the only normative global-defaults authority. This document is normative only for element-specific contracts and authoring.
+
+
+### Rail Elements library registration
+
+The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.

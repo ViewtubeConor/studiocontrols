@@ -112,3 +112,8 @@ Before modifying an element:
 8. Report exactly what was inspected and verified.
 
 Do not add a parallel source, duplicate registry, wrapper, or compatibility alias without a concrete need and documented migration plan.
+
+
+### Rail Elements library registration
+
+The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.
