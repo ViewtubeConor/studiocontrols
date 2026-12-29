@@ -147,13 +147,12 @@ test("binary-control skin density follows the global tier contract", async () =>
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-binary-matrix-viewport\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /\.sc-binary-skin-headings\s*,\s*\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s);
-  assert.match(css, /:root\[data-size="supreme"\]\s+\.sc-binary-skin-headings\s*,\s*:root\[data-size="supreme"\]\s+\.sc-binary-matrix-row\s*\{[^}]*repeat\(2,/s);
+  assert.ok(css.includes(':root[data-size="supreme"] .sc-binary-skin-headings,:root[data-size="supreme"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
   for (const tier of ["macro", "titanic"]) {
-    assert.match(css, new RegExp(':root\\\\[data-size="' + tier + '"\\\\]\\\\s+\\\\.sc-binary-skin-headings\\\\s*,\\\\s*:root\\\\[data-size="' + tier + '"\\\\]\\\\s+\\\\.sc-binary-matrix-row\\\\s*\\\\{[^}]*repeat\\\\(1,', "s"));
+    assert.ok(css.includes(':root[data-size="' + tier + '"] .sc-binary-skin-headings,:root[data-size="' + tier + '"] .sc-binary-matrix-row { grid-template-columns:repeat(1,minmax(0,1fr)); }'), "missing one-column density for " + tier);
   }
   assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*min-height:\s*var\(--sc-height\)/s);
 });
-
 test("binary controls use one compact matrix with five component headings and four skin headings", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
