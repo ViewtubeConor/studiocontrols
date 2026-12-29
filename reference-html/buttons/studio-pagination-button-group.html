@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Pagination Button Group</title>
+<!-- Purpose: standalone Pagination Button Group design and interaction reference. Source: Studio Controls feature plan, 2026-12-28. Status: exploratory implementation reference; production parity is verified separately. -->
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#111;background:#fff;--primary:#36e0f6;--secondary:#ff7f6b;--border:#111;--stroke:3px;--height:44px;--face:38px;--font:16px;--radius:0px;--focus:#111}
+*{box-sizing:border-box}body{margin:0;padding:32px;max-width:1080px;margin-inline:auto}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em}h1{font-size:28px;margin:8px 0}p{line-height:1.5;color:#444}.demo{padding:22px 0;border-top:2px solid #111;display:grid;gap:12px}.demo h2{font-size:16px;margin:0}.pagination-scroll{max-width:100%;overflow-x:auto}.pagination{display:inline-flex;width:max-content;height:var(--height);border:var(--stroke) solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--primary)}button{appearance:none;display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--height);min-width:var(--height);height:var(--face);padding:0;border:0;border-right:var(--stroke) solid var(--border);background:var(--primary);font:700 var(--font)/1 inherit;cursor:pointer;color:#111}button:last-child{border-right:0}button:hover:not(:disabled){filter:brightness(.94)}button:focus-visible{outline:var(--stroke) solid var(--focus);outline-offset:calc(var(--stroke)*-1);z-index:1}button:disabled{opacity:.35;cursor:not-allowed}.number[aria-current=page]{background:var(--secondary);box-shadow:inset 0 0 0 var(--stroke) var(--border)}.ellipsis{width:calc(var(--height)*1.12);min-width:calc(var(--height)*1.12);height:var(--face);display:flex;align-items:center;justify-content:center;border-right:var(--stroke) solid var(--border);font-size:var(--font);font-weight:800;pointer-events:none;user-select:none}.icon{width:20px;height:20px}.status{font-size:12px;font-weight:800;letter-spacing:.08em;color:#444}.tiers{display:flex;gap:8px;flex-wrap:wrap}.tiers button{width:auto;min-width:0;padding:0 12px;border:2px solid #111;height:32px;background:#fff;font-size:11px}.tiers button[aria-pressed=true]{background:#111;color:#fff}@media(max-width:600px){body{padding:20px 14px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="eyebrow">STUDIO CONTROLS / BUTTONS</div>
+<h1>Pagination Button Group</h1>
+<p>A reusable segmented button composition. Navigation controls stay square; page numbers are selectable; ellipses are informational and never interactive. The visible page window adapts to the current page and total count.</p>
+<div class="tiers" aria-label="Reference size tiers">
+<button type="button" data-tier="micro">MICRO</button><button type="button" data-tier="mini">MINI</button><button type="button" data-tier="compact">COMPACT</button><button type="button" data-tier="standard" aria-pressed="true">STANDARD</button><button type="button" data-tier="supreme">SUPREME</button>
+</div>
+<div id="examples"></div>
+<script>
+const iconPaths={first:'<path d="M18 6 12 12l6 6M11 6 5 12l6 6"/>',previous:'<path d="m15 18-6-6 6-6"/>',next:'<path d="m9 18 6-6-6-6"/>',last:'<path d="m6 6 6 6-6 6m7-12 6 6-6 6"/>'};
+const icon=k=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+iconPaths[k]+'</svg>';
+function pageItems(current,total){if(total<=7)return Array.from({length:total},(_,i)=>i+1);if(current<=3)return[1,2,3,4,'ellipsis',total];if(current>=total-2)return[1,'ellipsis',total-3,total-2,total-1,total];return[1,'ellipsis',current-1,current,current+1,'ellipsis',total]}
+function markup(current,total,id){const nav=(action,label,glyph,off)=>'<button type="button" data-action="'+action+'" aria-label="'+label+'" title="'+label+'"'+(off?' disabled':'')+'>'+glyph+'</button>';const pages=pageItems(current,total).map(n=>n==='ellipsis'?'<span class="ellipsis" aria-hidden="true">…</span>':'<button class="number" type="button" data-page="'+n+'" aria-label="Page '+n+'" aria-pressed="'+(n===current)+'"'+(n===current?' aria-current="page"':'')+'>'+n+'</button>').join('');return '<div class="pagination-scroll"><nav class="pagination" id="'+id+'" data-current="'+current+'" data-total="'+total+'" aria-label="Pagination">'+nav('first','First page',icon('first'),current===1)+nav('previous','Previous page',icon('previous'),current===1)+pages+nav('next','Next page',icon('next'),current===total)+nav('last','Last page',icon('last'),current===total)+'</nav></div><div class="status" aria-live="polite">PAGE '+current+' OF '+total+'</div>'}
+const examples=[{title:'Middle of a large range · Page 50 of 99',current:50,total:99},{title:'Beginning · Page 1 of 99',current:1,total:99},{title:'End · Page 98 of 99',current:98,total:99},{title:'Compact range · Page 4 of 5',current:4,total:5}];
+const host=document.querySelector('#examples');
+examples.forEach((ex,i)=>{const section=document.createElement('section');section.className='demo';section.innerHTML='<h2>'+ex.title+'</h2><div data-example="'+i+'">'+markup(ex.current,ex.total,'pagination-'+i)+'</div>';host.append(section)});
+host.addEventListener('click',e=>{const b=e.target.closest('button[data-action],button[data-page]');if(!b||b.disabled)return;const wrap=b.closest('[data-example]'),nav=wrap.querySelector('.pagination'),current=+nav.dataset.current,total=+nav.dataset.total;const next=b.dataset.page?+b.dataset.page:b.dataset.action==='first'?1:b.dataset.action==='previous'?current-1:b.dataset.action==='next'?current+1:total;wrap.innerHTML=markup(next,total,nav.id)});
+const tierValues={micro:[12,10,1,11],mini:[20,17,1.5,18.5],compact:[28,24,2,26],standard:[44,38,3,41],supreme:[60,54,3,57]};
+document.querySelector('.tiers').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;const [h,face,stroke,font]=tierValues[b.dataset.tier];document.documentElement.style.setProperty('--height',h+'px');document.documentElement.style.setProperty('--face',face+'px');document.documentElement.style.setProperty('--stroke',stroke+'px');document.documentElement.style.setProperty('--font',Math.max(10,Math.round(h*.36))+'px');document.querySelectorAll('[data-tier]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+</script>
+</body>
+</html>
