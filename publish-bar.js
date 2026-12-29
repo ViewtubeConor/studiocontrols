@@ -51,7 +51,7 @@
         <div class="pb-part">${rail(CAL)}${face()}<span class="sc-word-rail sc-split-rail pb-stack pb-date-stack" data-rail="end"></span></div>
         <div class="pb-part">${rail(CLK, "inner")}${face()}
           <span class="sc-word-rail sc-split-rail pb-stack pb-time-stack" data-rail="inner" data-time-stepper></span>
-          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-half="AM">AM</button><button type="button" class="sc-side-action" data-half="PM">PM</button></span></div>
+          <span class="pb-stack" data-half-toggle></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
         <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
@@ -62,6 +62,13 @@
       </div>`;
     const q = (sel) => root.querySelector(sel);
     const [dateFace, timeFace] = root.querySelectorAll(".pb-face");
+    const ampmRail = globalThis.StudioRailElements.createAmPmToggleRail({
+      value: half(s.t),
+      side: "end",
+      railClass: "sc-ampm-toggle-rail sc-word-rail sc-split-rail pb-stack",
+      railLabel: "Select publish time AM or PM"
+    });
+    q("[data-half-toggle]").replaceWith(ampmRail);
     root.querySelectorAll("[data-pb-label]").forEach((host) => host.replaceChildren(globalThis.StudioFieldLabels.createFixedLabel(host.dataset.pbLabel)));
     const emit = (name) => root.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: { date: s.date, minutes: s.t } }));
 
@@ -69,7 +76,7 @@
     const paintTime = () => {
       timeFace.textContent = clock(s.t);
       timeFace.setAttribute("aria-label", `Publish time ${clock(s.t)} ${half(s.t)}`);
-      root.querySelectorAll("[data-half]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.half === half(s.t))));
+      ampmRail.setValue(half(s.t));
       root.querySelectorAll("[data-h]").forEach((b) => { const on = String(Number(b.dataset.h) % 12 === Math.floor(s.t / 60) % 12); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       root.querySelectorAll("[data-m]").forEach((b) => { const on = String(Number(b.dataset.m) === s.t % 60); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();

@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const railJs = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
+const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
+const specimenJs = readFileSync(new URL("../studio-rail-elements-specimen.js", import.meta.url), "utf8");
+const publishJs = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
+const publishCss = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8");
+const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+test("AM/PM toggle is a canonical rail element with exclusive, accessible options", () => {
+  assert.match(railJs, /function createAmPmToggleRail\(/);
+  assert.match(railJs, /rail\.dataset\.railElement = "ampm-toggle"/);
+  assert.match(railJs, /dataset\.half = option/);
+  assert.match(railJs, /aria-pressed/);
+  assert.match(railJs, /createAmPmToggleRail/);
+});
+
+test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
+  assert.match(railCss, /\.sc-ampm-toggle-rail/);
+  assert.match(railCss, /var\(--sc-stroke\)/);
+  assert.match(railCss, /var\(--sc-font-size\)/);
+  assert.match(railCss, /aria-pressed=["']true["']/);
+  assert.doesNotMatch(railCss, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
+});
+
+test("Rail Elements inventory includes a standalone AM/PM element specimen", () => {
+  assert.match(specimenJs, /section\.dataset\.primitive = "StudioRailElements"/);
+  assert.match(specimenJs, /createAmPmToggleRail/);
+  assert.match(specimenJs, /AM\/PM TOGGLE RAIL/);
+  assert.match(index, /studio-rail-elements-specimen\.js/);
+});
+
+test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
+  assert.ok(publishJs.includes("ampmRail.setValue(half(s.t))"));
+  assert.match(publishJs, /ampmRail\\.setValue\\(half\\(s\\.t\\)\\)/);
+  assert.doesNotMatch(publishJs, /<button[^>]+data-half=["']AM["'][^>]*>AM<\/button>/);
+  assert.doesNotMatch(publishCss, /\.pb-stack \[data-half\]\[aria-pressed=["']true["']\]/);
+});
+
+test("AM/PM rail changes exactly one selected value and respects disabled state", async () => {
+  const { runInNewContext } = await import("node:vm");
+  class FakeElement {
+    constructor(tag) { this.tagName = tag; this.dataset = {}; this.attributes = {}; this.listeners = {}; this.children = []; this.disabled = false; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    getAttribute(name) { return this.attributes[name] ?? null; }
+    addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); }
+    append(child) { this.children.push(child); }
+    dispatchEvent(event) { (this.listeners[event.type] || []).forEach(listener => listener(event)); return true; }
+    click() { if (!this.disabled) this.dispatchEvent({ type: "click", target: this }); }
+  }
+  class FakeCustomEvent {
+    constructor(type, options = {}) { this.type = type; this.detail = options.detail; this.bubbles = options.bubbles; }
+  }
+  const sandbox = {
+    document: { createElement: tag => new FakeElement(tag) },
+    CustomEvent: FakeCustomEvent
+  };
+  runInNewContext(railJs, sandbox);
+  const changes = [];
+  const rail = sandbox.StudioRailElements.createAmPmToggleRail({
+    value: "AM", onChange: value => changes.push(value)
+  });
+  const [am, pm] = rail.children;
+  assert.equal(rail.getValue(), "AM");
+  assert.equal(am.getAttribute("aria-pressed"), "true");
+  assert.equal(pm.getAttribute("aria-pressed"), "false");
+  pm.click();
+  assert.equal(rail.getValue(), "PM");
+  assert.equal(am.getAttribute("aria-pressed"), "false");
+  assert.equal(pm.getAttribute("aria-pressed"), "true");
+  am.click();
+  assert.equal(rail.getValue(), "AM");
+  assert.deepEqual(changes, ["PM", "AM"]);
+  rail.setDisabled(true);
+  pm.click();
+  assert.equal(rail.getValue(), "AM");
+  assert.equal(pm.disabled, true);
+});

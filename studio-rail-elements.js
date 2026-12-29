@@ -133,8 +133,70 @@
     return button;
   }
 
+  // Canonical two-section AM/PM split rail. It owns exclusive selection and
+  // exposes native buttons so pointer, touch and keyboard activation share one path.
+  function createAmPmToggleRail({
+    value="AM", disabled=false, onChange=()=>{},
+    railClass="sc-ampm-toggle-rail sc-word-rail sc-split-rail",
+    railLabel="Select AM or PM", side="end", size
+  }={}) {
+    let current = value === "PM" ? "PM" : "AM";
+    const rail = document.createElement("span");
+    rail.className = railClass;
+    rail.dataset.rail = side;
+    rail.dataset.railElement = "ampm-toggle";
+    if (size) rail.dataset.size = size;
+    rail.setAttribute("role", "group");
+    rail.setAttribute("aria-label", railLabel);
+
+    const buttons = ["AM", "PM"].map(option => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sc-side-action sc-ampm-toggle__option";
+      button.dataset.half = option;
+      button.dataset.railElement = "ampm-option";
+      button.textContent = option;
+      button.setAttribute("aria-label", option);
+      button.addEventListener("click", event => {
+        if (button.disabled || current === option) return;
+        current = option;
+        sync();
+        onChange(current, event, button);
+        rail.dispatchEvent(new CustomEvent("ampmchange", {
+          bubbles: true, detail: { value: current }
+        }));
+      });
+      rail.append(button);
+      return button;
+    });
+
+    const sync = () => {
+      buttons.forEach(button => {
+        const selected = button.dataset.half === current;
+        button.setAttribute("aria-pressed", String(selected));
+        button.dataset.selected = String(selected);
+        button.disabled = typeof disabled === "function"
+          ? Boolean(disabled(button.dataset.half))
+          : Boolean(disabled);
+      });
+      rail.dataset.value = current;
+    };
+    rail.getValue = () => current;
+    rail.setValue = next => {
+      if (next !== "AM" && next !== "PM") throw new TypeError("AM/PM value must be AM or PM");
+      current = next;
+      sync();
+    };
+    rail.setDisabled = next => {
+      disabled = next;
+      sync();
+    };
+    sync();
+    return rail;
+  }
+
   globalThis.StudioRailElements = Object.freeze({
     chevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton
+    createDisclosureButton, createResetButton, createIconButton, createAmPmToggleRail
   });
 })();
