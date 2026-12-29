@@ -114,7 +114,10 @@ This gallery is exclusively for module compositions. Its examples do not use or 
 
 Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.
 
+### Thumbnail-only module specimen contract
 
-### Module preview restriction
-
-Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.
+- The Top Split and Collapsing Top Split specimens contain no text content in their module header or body. Preserve the header row and its split rails as structural controls, but remove the split-label text face.
+- The module body contains exactly one child: the plain Thumbnail Container. Remove the stock title/subtitle body content rather than hiding it with CSS.
+- The Thumbnail Container touches the module body's left, right, and bottom edges. Its margin and padding are zero; the module body has zero padding and no additional inset.
+- The secondary outline, black perimeter border, and primary inset stroke all use square top-left and top-right corners at the header/body seam. Their lower corners retain the module's canonical radius, with the primary inset stroke using the corresponding inner radius.
+- Keep the thumbnail at 16:9 and preserve its image/placeholder behavior. The outer specimen caption is gallery metadata and is not module content.
