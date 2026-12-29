@@ -44,11 +44,11 @@ npm test
 - `index.html` — Direct Primitives library
 - `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
+- `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action
+- `editable-closeable-badges.js` / `editable-closeable-badges.css` — clones the canonical Tags subgroup 2 badge and inserts a pencil button using the exact same circular close-button class and geometry
+- `docs/editable-closeable-badge.md` — editable tag anatomy, source reuse, API and verification contract
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
-- `editable-closeable-badges.js` / `editable-closeable-badges.css` — editable two-action and ranked three-circle closeable badge variants
-- `tag-rank-colors.js` — standalone adapter synchronized with ViewTube's current tag-rank color bands
-- `docs/editable-ranked-closeable-badges.md` — anatomy, API, rank-color ownership and verification contract
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
 - `docs/source-research-and-implementation-blueprint.md` — source audit and implementation blueprint
 - `docs/confirmed-primitive-library-rebuild.md` — project plan and acceptance criteria
@@ -60,7 +60,7 @@ npm test
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow
 - `docs/skills/studio-controls-intelligence/SKILL.md` — master adaptive engineering and creative skill for repository maintenance, architecture, prototypes, and extensions
 - `docs/skills/studio-controls-stabilization/SKILL.md` — specialist skill for behavior-preserving cleanup and maintenance work
-- `tests/studio-image-display.test.mjs` — image display ratio, frame, registration and documentation contracts
+- `tests/editable-closeable-badge.test.mjs` — source contract for subgroup placement, canonical clone reuse, identical action-circle styling and inline editing
 - `tests/` — dependency-free source-contract tests
 
 The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
@@ -78,7 +78,7 @@ The library inventory is organized by primary interaction family rather than by 
 7. **Switches and toggles** — binary controls and RectSwitch.
 8. **Word controls and toggles** — word toggles and their source-faithful variants.
 9. **Dropdowns** — dropdowns, selectors, multi-dropdowns and Publisher Bar.
-10. **Tags** — spectrum tags, editable tags and closeable tags.
+10. **Tags** — spectrum tags, editable tags and closeable tags. The closeable badge is subgroup 2; its editable clone is displayed within that same subgroup.
 11. **Badges** — square icon badges, split badges and the badge-switch composition.
 12. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
 
