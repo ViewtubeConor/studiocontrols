@@ -88,7 +88,7 @@ This map is a navigation aid. Inspect the current tests and package scripts befo
 
 For elements that affect layout or geometry, inspect:
 - Correct tier-derived face and track dimensions.
-- Image display: 16:9, 1:1 and 9:16 frame ratios; black perimeter; visible secondary outside stroke; rounded clipping; object-fit crop; empty-state behavior.
+- Image display: 16:9, 1:1 and 9:16 frame ratios; secondary outside outline; uninterrupted black perimeter; primary inset stroke layered above image pixels; inner rounded-corner alignment; object-fit crop; empty-state behavior.
 - 1:1 square faces where required.
 - Divider position and ownership.
 - No doubled borders.
