@@ -30,10 +30,11 @@ test("toggle specimens mount individual cells rather than their parent compositi
   assert.match(source, /label\.removeAttribute\("aria-hidden"\)/);
 });
 
-test("standalone element geometry is owned by the element preview layer without changing canonical source CSS", () => {
-  assert.match(styles, /sc-reusable-element__standalone-readout/);
-  assert.match(styles, /sc-reusable-element__standalone-bar-cell/);
-  assert.match(styles, /sc-reusable-element__standalone-word-label/);
+test("standalone element geometry is owned by canonical family styles, not gallery overrides", () => {
+  assert.doesNotMatch(styles, /standalone-readout|standalone-bar-cell|standalone-word-label/);
+  assert.match(canonicalStyles, /\.sc-bar-cell\[data-standalone-element="true"\]/);
+  assert.match(canonicalStyles, /\.sc-number-face\[data-standalone-element="true"\]/);
+  assert.match(canonicalStyles, /\.sc-face\[data-standalone-element="true"\]/);
 });
 
 test("bar-toggle cells retain canonical tier geometry when rendered without a track", () => {
