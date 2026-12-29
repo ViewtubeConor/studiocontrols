@@ -20,6 +20,7 @@ StudioRailElements owns:
 - Disclosure rail markup and disclosure button creation.
 - Reset button creation.
 - Icon button creation.
+- Toolbox Transform Rail Button creation, including paired outward/inward four-arrow glyphs and disclosure state.
 
 StudioChevronButtons is intentionally a thin adapter that delegates to StudioRailElements.createChevronRail. Do not add a second rail builder to it.
 
@@ -85,6 +86,7 @@ The current source exposes:
 - createDisclosureButton(options)
 - createResetButton(options)
 - createIconButton(options)
+- createToolboxTransformButton(options)
 
 The directional rail factory accepts options for side, directions, step callback, disabled state/predicate, labels, button hook, rail class, group label, size and slider-rail context. Verify the current source signature before changing or documenting a new option.
 
@@ -93,6 +95,16 @@ The rail wrapper is a labeled group. Each directional action is a native button 
 For a disclosure action, use the disclosure button/rail factory and expose the actual expanded state through the consumer's state. The glyph alone is not the state owner.
 
 Decorative icon rail markup is aria-hidden; do not use it as the only accessible name for a button.
+
+### Toolbox Transform Rail Button
+
+`StudioRailElements.createToolboxTransformButton(options)` returns one native square rail-section disclosure button. It owns the four-arrow outward/inward glyph states and exposes `aria-expanded`, `getExpanded()`, `setExpanded(value)`, `setDisabled(value)`, and `onChange(expanded, event, button)`.
+
+- The button face inherits canonical square rail geometry, icon size, icon stroke, focus and disabled behavior.
+- The icon group uses the Toolbox reference's 45-degree orientation and 600ms ease-out spin/scale/opacity cross-fade.
+- The motion never changes the button's geometry.
+- Reduced-motion preferences remove transitions without changing the disclosure state.
+- The Elements gallery displays the button alone; the gallery does not create a mock split-rail composition or duplicate its styling.
 
 ## 7. State and motion
 
