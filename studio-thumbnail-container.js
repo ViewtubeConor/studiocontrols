@@ -104,19 +104,27 @@
     return stage;
   }
 
-  function appendCompositionVariants(section) {
-    const api = window.StudioModuleCompositions;
-    if (!api?.topSplit || !api?.collapsingTopSplit) return;
-    const groups = document.createElement("div");
-    groups.className = "sc-thumbnail-container-module__variant-groups";
+  function makeVariantSection(title, key) {
+    const section = document.createElement("section");
+    section.className = "sc-section sc-thumbnail-container-module";
+    section.dataset.primitive = key;
+    const head = document.createElement("div");
+    head.className = "sc-section-head";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const description = document.createElement("p");
+    description.textContent = "THUMBNAIL CONTAINER · REUSABLE VARIANTS";
+    head.append(heading, description);
+    section.append(head);
+    return section;
+  }
 
-    const sideGroup = document.createElement("section");
-    sideGroup.className = "sc-thumbnail-container-module__variant-group";
-    const sideHeading = document.createElement("h3");
-    sideHeading.className = "sc-thumbnail-container-module__variant-heading";
-    sideHeading.textContent = "SIDE LABEL TREATMENTS";
-    const sideGrid = document.createElement("div");
-    sideGrid.className = "sc-thumbnail-container-module__side-labels";
+  function appendSideLabelVariants(host) {
+    const section = makeVariantSection("THUMBNAIL SIDE LABELS", "StudioThumbnailSideLabelVariants");
+    const group = document.createElement("div");
+    group.className = "sc-thumbnail-container-module__variant-groups";
+    const grid = document.createElement("div");
+    grid.className = "sc-thumbnail-container-module__side-labels";
     [
       { kind: "colored", label: "COLORED SIDE LABEL", tone: 0 },
       { kind: "black", label: "BLACK SIDE LABEL", tone: 5 }
@@ -127,11 +135,19 @@
       caption.className = "sc-thumbnail-container-module__label";
       caption.textContent = label;
       item.append(createSideLabelVariant({ kind, label, placeholderTone: tone }), caption);
-      sideGrid.append(item);
+      grid.append(item);
     });
-    sideGroup.append(sideHeading, sideGrid);
-    groups.append(sideGroup);
+    group.append(grid);
+    section.append(group);
+    host.append(section);
+  }
 
+  function appendThumbnailModuleVariants(host) {
+    const api = window.StudioModuleCompositions;
+    if (!api?.topSplit || !api?.collapsingTopSplit) return;
+    const section = makeVariantSection("THUMBNAIL MODULE VARIANTS", "StudioThumbnailModuleVariants");
+    const groups = document.createElement("div");
+    groups.className = "sc-thumbnail-container-module__variant-groups";
     const splitOptions = ["none", "left", "right", "double"];
     [
       { factory: api.topSplit, kind: "colored", label: "TOP SPLIT MODULE", tone: 2, attribute: "thumbnailTopSplit" },
@@ -149,6 +165,7 @@
       groups.append(group);
     });
     section.append(groups);
+    host.append(section);
   }
 
   const host = document.querySelector("#direct-primitives");
@@ -174,6 +191,7 @@
     item.append(preview, label);
     specimens.append(item);
   }
-  appendCompositionVariants(section);
   host.append(section);
+  appendSideLabelVariants(host);
+  appendThumbnailModuleVariants(host);
 })();
