@@ -8,8 +8,8 @@ const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const libraryGroups = await readFile(new URL("../library-groups.js", import.meta.url), "utf8");
 
 test("Rail Elements gallery exposes standalone left and right double-chevron actions", () => {
-  assert.match(railSource, /"double-chevron-left-rail-action"/);
-  assert.match(railSource, /"double-chevron-right-rail-action"/);
+  assert.match(railSource, /\["left",\s*"right"\]\.forEach\(direction => \{/);
+  assert.match(railSource, /"double-chevron-" \+ direction \+ "-rail-action"/);
   assert.match(railSource, /createDoubleChevronRail\(\{\s*direction,/);
   assert.match(railSource, /createDoubleChevronButton\(\{/);
   assert.match(railSource, /label: firstLast \+ " page"/);
