@@ -71,11 +71,7 @@
       min: 0, max: 100, step: 1, precision: 0, layout: "left"
     });
     const valueRail = slider.querySelector(".sc-slider-readout");
-    valueRail.classList.add("sc-reusable-element__standalone-readout");
-    valueRail.style.width = "calc(var(--sc-height)*1.75)";
-    valueRail.style.minWidth = "calc(var(--sc-height)*1.75)";
-    valueRail.style.maxWidth = "calc(var(--sc-height)*1.75)";
-    valueRail.style.height = "var(--sc-height)";
+    valueRail.dataset.standaloneElement = "true";
     slider.destroy?.();
     elementRow(
       "slider-value-rail",
@@ -94,11 +90,7 @@
       min: 0, max: 100, step: 1, resetValue: 50
     });
     const valueField = input.querySelector(".sc-slider-input__field");
-    valueField.classList.add("sc-reusable-element__standalone-readout");
-    valueField.style.width = "calc(var(--sc-height)*1.75)";
-    valueField.style.minWidth = "calc(var(--sc-height)*1.75)";
-    valueField.style.maxWidth = "calc(var(--sc-height)*1.75)";
-    valueField.style.height = "var(--sc-height)";
+    valueField.dataset.standaloneElement = "true";
     const inputRow = elementRow(
       "slider-value-input-rail",
       "Slider Input Value Readout",
@@ -140,8 +132,7 @@
     });
     const label = toggle.querySelector(".sc-labeled-double-side-toggle__label");
     label.removeAttribute("aria-hidden");
-    label.classList.add("sc-reusable-element__standalone-word-label");
-    label.style.height = "var(--sc-height)";
+    label.dataset.standaloneElement = "true";
     elementRow(
       "word-toggle-label-cell",
       "Word Toggle Label Cell",
@@ -156,14 +147,7 @@
       min: 0, max: 99, layout: "side", arrowSide: "left"
     });
     const face = counter.querySelector(".sc-number-face");
-    face.classList.add("sc-reusable-element__standalone-counter-face");
-    face.style.position = "relative";
-    face.style.inset = "auto";
-    face.style.height = "var(--sc-height)";
-    face.style.minHeight = "var(--sc-height)";
-    face.style.border = "var(--sc-stroke) solid #000";
-    face.style.background = "var(--sc-primary)";
-    face.style.color = "#000";
+    face.dataset.standaloneElement = "true";
     elementRow(
       "counter-value-cell",
       "Counter Value Cell",
@@ -182,9 +166,7 @@
     const face = button.querySelector(".sc-face");
     if (face) {
       face.dataset.elementId = "button-text-body";
-      face.classList.add("sc-reusable-element__standalone-button-face");
-      face.style.height = "var(--sc-height)";
-      face.style.border = "var(--sc-stroke) solid #000";
+      face.dataset.standaloneElement = "true";
     }
     elementRow(
       "button-text-body",
