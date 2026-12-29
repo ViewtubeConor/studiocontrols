@@ -167,7 +167,7 @@
     button.setAttribute("data-vt-studio-counter-reset", "true");
     button.disabled = Boolean(disabled);
     button.innerHTML = '<span class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon" aria-hidden="true">' +
-      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.65))" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
+      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.3))" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
       RESET_PATHS.map(path => '<path d="' + path + '"/>').join("") + '</svg></span>';
     if (onActivate) button.addEventListener("click", event => onActivate(event, button));
     return button;
