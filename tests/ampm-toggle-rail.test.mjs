@@ -34,9 +34,26 @@ test("Rail Elements inventory includes a standalone AM/PM element specimen", () 
 
 test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
   assert.match(publishJs, /createAmPmToggleRail/);
-  assert.ok(publishJs.includes("ampmRail.setValue(half(s.t))"));
   assert.doesNotMatch(publishJs, /<button[^>]+data-half=["']AM["'][^>]*>AM<\/button>/);
   assert.doesNotMatch(publishCss, /\.pb-stack \[data-half\]\[aria-pressed=["']true["']\]/);
+});
+
+test("Publisher Bar synchronization maps minute-of-day boundaries to the correct AM/PM state", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const browserWindow = {};
+  runInNewContext(publishJs, { window: browserWindow, document: undefined });
+  const syncAmPmRail = browserWindow.StudioPublishBar.syncAmPmRail;
+  assert.equal(typeof syncAmPmRail, "function");
+
+  const rail = { value: null, setValue(value) { this.value = value; } };
+  syncAmPmRail(11 * 60 + 59, rail);
+  assert.equal(rail.value, "AM");
+  syncAmPmRail(12 * 60, rail);
+  assert.equal(rail.value, "PM");
+  syncAmPmRail(23 * 60 + 59, rail);
+  assert.equal(rail.value, "PM");
+  syncAmPmRail(0, rail);
+  assert.equal(rail.value, "AM");
 });
 
 test("AM/PM rail changes exactly one selected value and respects disabled state", async () => {
