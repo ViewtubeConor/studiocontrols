@@ -82,7 +82,7 @@ test("Thumbnail Container exposes colored and black side-label variants using th
 });
 
 test("Thumbnail Container renders four top-split and four collapsing top-split module compositions", async () => {
-  const source = await read("../studio-thumbnail-container.js");
+  const source = await read("studio-thumbnail-container.js");
   const app = await read("app.js");
   assert.match(app, /window\.StudioModuleCompositions/);
   assert.match(source, /api\?\.topSplit/);
