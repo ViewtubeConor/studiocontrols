@@ -6,6 +6,7 @@ const css = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8")
 const js = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
 const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 const shell = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const fieldLabelCss = readFileSync(new URL("../field-labels.css", import.meta.url), "utf8");
 
 test("publish bar adds no tier values: geometry comes from tokens.css", () => {
   assert.doesNotMatch(css, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
@@ -110,13 +111,18 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
-test("month and year selectors use the canonical tier-scaled disclosure control", () => {
-  assert.match(css, /\.pb-picker-toggle[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)/s);
+test("calendar period navigation is one canonical horizontal arrow-toggle primitive", () => {
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
+  assert.match(js, /onStep:\s*\(delta\)\s*=>/);
 });
 
-test("trigger uses natural content widths and stacked rows keep a square face", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
-  assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+test("trigger fills its available width in both natural and stacked layouts", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
+  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
 
@@ -148,11 +154,11 @@ test("numeric time buttons and calendar day cells are reduced by thirty percent"
   assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.84\)/s);
 });
 
-test("month and year are selectable from arrow-toggle controls in the calendar menu", () => {
-  assert.match(js, /\["month", "year"\]\.forEach/);
-  assert.match(js, /disclosure\.dataset\.calendarPicker = kind/);
-  assert.match(js, /data-calendar-option/);
-  assert.match(js, /createDisclosureButton/);
+test("calendar month/year navigation uses the library arrow-toggle primitive", () => {
+  assert.match(js, /StudioChevronButtons\.createRail/);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
 });
 
 test("hour and minute labels are created through the canonical fixed-label Element source", () => {
@@ -170,4 +176,48 @@ test("field label source exposes the reusable fixed-label Element factory", () =
   assert.match(labels, /StudioFieldLabels/);
   assert.match(labels, /fieldLabel = "fixed"/);
   assert.match(labels, /labelKind = "fixed"/);
+});
+
+
+test("calendar header contains one left/right arrow-toggle and no independent month/year menus", () => {
+  assert.match(js, /StudioChevronButtons\.createRail/);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu|data-month=/);
+  assert.match(js, /addMonths\(s\.view,\s*delta\)/);
+});
+
+test("publisher trigger remains full width when its two sections wrap", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
+  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
+});
+
+test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
+  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:\s*0/s);
+  assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
+  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-(mini|compact|medium|standard|supreme|macro|titanic)-height\)/);
+  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
+  assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
+  assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
+});
+
+
+test("date trigger has a canonical up/down day stepper beside the month/day value", () => {
+  assert.match(js, /pb-date-stack/);
+  assert.match(js, /data-date-step/);
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["up",\s*"down"\]/);
+  assert.match(js, /addDays\(s\.date,\s*delta\)/);
+});
+
+test("Schedule Now row is first in the open menu and successful activation closes it", () => {
+  assert.match(js, /<div class="pb-foot"[\s\S]*?<div class="pb-sides">/);
+  assert.match(js, /if \(d\.go !== undefined\)[\s\S]*?setOpen\(false\)[\s\S]*?publishschedule/);
+});
+
+test("quick-date shortcuts close the menu after selecting their date", () => {
+  assert.match(js, /data-quick-date/);
+  assert.match(js, /if \(d\.quickDate\) setOpen\(false\)/);
 });
