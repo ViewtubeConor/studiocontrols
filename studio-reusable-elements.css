@@ -128,6 +128,8 @@
   max-width:calc(var(--sc-height)*1.75);
   height:var(--sc-height);
   min-height:var(--sc-height);
+  border:var(--sc-stroke) solid #000;
+  border-radius:var(--sc-radius);
 }
 .sc-reusable-element__stage > .sc-reusable-element__standalone-bar-cell {
   flex:0 0 var(--sc-bar-width);
