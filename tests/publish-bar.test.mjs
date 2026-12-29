@@ -30,6 +30,9 @@ test("time and date steppers both use the canonical Chevron Buttons rail factory
   assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["up",\s*"down"\]/);
   assert.match(js, /railClass:\s*"sc-word-rail sc-split-rail pb-stack/);
   assert.match(js, /labels:\s*\{\s*up:/);
+  assert.ok((js.match(/StudioChevronButtons\.createRail\(/g) || []).length >= 2, "time and date must both use the canonical rail factory");
+  assert.match(js, /data-time-stepper/);
+  assert.match(js, /data-date-stepper/);
   assert.doesNotMatch(js, /StudioRailElements\.chevronSvg/);
 });
 
@@ -149,9 +152,9 @@ test("hour and minute option grids use three columns", () => {
   assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
 });
 
-test("numeric time buttons and calendar day cells are reduced by thirty percent", () => {
-  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.7\)/s);
-  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.84\)/s);
+test("time and day numerals scale up by tier but cap to the available cell width", () => {
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.78\),calc\(100cqi \/ 6 \* \.54\)\)/s);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
 });
 
 test("calendar month/year navigation uses the library arrow-toggle primitive", () => {
@@ -245,7 +248,7 @@ test("Schedule Now is left-aligned without an empty leading spacer and the menu 
 });
 
 test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
-  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)/s);
+  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)[^}]*translate:0 0/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
