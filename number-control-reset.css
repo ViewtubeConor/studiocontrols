@@ -1,0 +1,137 @@
+/* Number-control reset layouts — cascade fix.
+   Beats :is(.sc-word-control,.sc-number-control)[data-layout]… grid rules
+   so the six X/L/R/T/U compositions keep discrete square cells. */
+.sc-number-control.sc-number-reset-control {
+  display: grid !important;
+  align-items: stretch;
+  overflow: hidden !important;
+  position: relative;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout^="double-"],
+.sc-number-control.sc-number-reset-control[data-layout="arrow"][data-arrow-side="double"][data-reset-layout^="double-"] {
+  grid-template-columns: var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0, 1fr) var(--sc-split-rail-track) !important;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-left-rail-first"],
+.sc-number-control.sc-number-reset-control[data-layout="side"][data-arrow-side="left"][data-reset-layout="side-reset-left-rail-first"] {
+  grid-template-columns: var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0, 1fr) !important;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"],
+.sc-number-control.sc-number-reset-control[data-layout="side"][data-arrow-side="left"][data-reset-layout="side-reset-left-value-first"] {
+  grid-template-columns: var(--sc-split-rail-track) minmax(0, 1fr) var(--sc-split-rail-track) !important;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"],
+.sc-number-control.sc-number-reset-control[data-layout="side"][data-arrow-side="left"][data-reset-layout="side-reset-right-rail-first"] {
+  grid-template-columns: var(--sc-split-rail-track) minmax(0, 1fr) var(--sc-split-rail-track) !important;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"],
+.sc-number-control.sc-number-reset-control[data-layout="side"][data-arrow-side="left"][data-reset-layout="side-reset-right-value-first"] {
+  grid-template-columns: minmax(0, 1fr) var(--sc-split-rail-track) var(--sc-split-rail-track) !important;
+}
+
+.sc-number-control.sc-number-reset-control > .sc-number-face {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 0;
+  grid-column: auto !important;
+  grid-row: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sc-number-control.sc-number-reset-control > .sc-number-rail,
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-rail="start"],
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-rail="end"] {
+  position: relative;
+  z-index: 1;
+  grid-column: auto !important;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  width: var(--sc-split-rail-track);
+  min-width: var(--sc-split-rail-track);
+  max-width: var(--sc-split-rail-track);
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--sc-secondary);
+  color: #000;
+}
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-orientation="vertical"] {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 1fr;
+}
+.sc-number-control.sc-number-reset-control > .sc-number-rail > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-orientation="vertical"] > button + button {
+  border-top: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell {
+  position: relative;
+  z-index: 1;
+  grid-column: auto !important;
+  grid-row: 1;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: var(--sc-split-rail-track);
+  min-width: var(--sc-split-rail-track);
+  max-width: var(--sc-split-rail-track);
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  border-right: var(--sc-stroke) solid var(--sc-border);
+  background: transparent;
+  color: #000;
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout="double-reset-right"] > .sc-number-reset-cell,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-reset-cell,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-reset-cell {
+  border-right: 0;
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell .sc-rail-element__reset-icon,
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell .vt-studio-side-counter__reset-icon {
+  display: grid;
+  place-items: center;
+  width: min(var(--sc-icon-size, var(--sc-font-size)), 90%);
+  height: min(var(--sc-icon-size, var(--sc-font-size)), 90%);
+}
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sc-number-control.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="start"],
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-left-rail-first"] > .sc-number-rail,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-rail {
+  border-right: var(--sc-stroke) solid var(--sc-border);
+}
+.sc-number-control.sc-number-reset-control[data-reset-layout^="double-"] > .sc-number-rail[data-rail="end"],
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-left-value-first"] > .sc-number-rail,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-rail {
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-number-control.sc-number-reset-control > .sc-number-reset-cell { transition: none; }
+}
