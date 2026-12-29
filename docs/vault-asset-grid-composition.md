@@ -9,7 +9,7 @@
 Vault Asset Grid is the sole active Vault asset-grid composition. It replaces the former List + Filmstrip runtime rather than appearing beside it. The layout is a dense, horizontally scrollable seven-column asset table: selection, preview, name and metadata, type, pin, tags, and source.
 
 ## Ownership
-The composition owns column allocation, header and row arrangement, internal dividers, preview ratio allocation, name/metadata layout, horizontal overflow, row selection orchestration, pin orchestration, and state synchronization. It does not redefine child control geometry. X checkboxes, thumbnail containers, icon rails, and spectrum tags are created through canonical factories. Keyboard focus remains visible.
+The composition owns column allocation, header and row arrangement, internal dividers, preview ratio allocation, name/metadata layout, horizontal overflow, row selection orchestration, pin orchestration, and state synchronization. It does not redefine child control geometry. X checkboxes, thumbnail containers, icon rails, square star pin buttons, and spectrum tags are created through canonical factories. Keyboard focus remains visible.
 
 ## Sizing blueprint
 - Composition reference tier: Standard.
