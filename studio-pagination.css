@@ -22,7 +22,7 @@
 .sc-pagination__button + .sc-pagination__ellipsis,
 .sc-pagination__button + .sc-pagination__button { border-left:var(--sc-stroke) solid var(--sc-border); }
 .sc-pagination__button[aria-current="page"] { background:var(--sc-secondary); }
-.sc-pagination__button:disabled:not([aria-current="page"]) { color:var(--sc-rail-disabled-foreground); cursor:not-allowed; }
+.sc-pagination__button:disabled:not([aria-current="page"]) { color:var(--sc-rail-disabled-foreground); cursor:not-allowed; opacity:1; }
 .sc-pagination__button[data-held="true"]:not(:disabled) { background:var(--sc-secondary); }
 .sc-pagination__button:active:not(:disabled) { background:var(--sc-secondary); }
 .sc-pagination__button:focus-visible { position:relative; z-index:2; outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus) * -1); }
