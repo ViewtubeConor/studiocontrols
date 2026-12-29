@@ -14,6 +14,9 @@ test("reusable Elements gallery is registered in the existing Elements intermodu
   assert.ok(index.includes('src="./studio-reusable-elements.js"'));
   assert.ok(index.indexOf("studio-reusable-elements.js") < index.indexOf("library-groups.js"));
   assert.ok(source.includes('section.dataset.primitive = "StudioReusableElements"'));
+  assert.ok(source.includes('valueRail.dataset.studioElement = "slider-value-readout"'));
+  assert.ok(source.includes('valueField.dataset.studioElement = "slider-value-input-readout"'));
+  assert.ok(source.includes('row.dataset.elementId = id'));
 });
 
 test("new Elements reuse the canonical production factories", async () => {
