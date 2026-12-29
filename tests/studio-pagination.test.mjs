@@ -18,7 +18,8 @@ function api() {
 
 test("page window normalizes zero, invalid and out-of-range inputs", () => {
   const p = api();
-  assert.deepEqual(Array.from(p.pageItems(0, 1)), []);
+  assert.deepEqual(Array.from(p.pageItems(0, 0)), []);
+  assert.deepEqual(Array.from(p.pageItems(0, 1)), [1]);
   assert.deepEqual(Array.from(p.pageItems(5, 0)), []);
   assert.deepEqual(Array.from(p.pageItems(-3, 9)), [1, 2, 3, 4, "…", 9]);
   assert.deepEqual(Array.from(p.pageItems(99, 5)), [1, 2, 3, 4, 5]);
@@ -80,5 +81,5 @@ test("Pagination CSS inherits global typography and tier geometry without local 
 });
 
 test("standalone Pagination reference is indexed under Buttons", () => {
-  assert.match(referenceIndex, /buttons\/studio-pagination-control-v2\.html/);
+  assert.match(referenceIndex, /`buttons\/`[^\n]*studio-pagination-control-v2\.html/);
 });
