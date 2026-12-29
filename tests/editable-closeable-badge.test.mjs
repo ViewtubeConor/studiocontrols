@@ -37,6 +37,29 @@ test("pencil uses the existing close button icon box and global icon stroke toke
   assert.match(editableCss, /stroke-width:\s*var\(--sc-icon-stroke\)/);
 });
 
+test("edit action opens the Tag Editor split-right field in place of the badge", () => {
+  assert.match(editableJs, /sc-te-item/);
+  assert.match(editableJs, /sc-te-shell/);
+  assert.match(editableJs, /sc-te-input/);
+  assert.match(editableJs, /sc-te-apply/);
+  assert.match(editableJs, /data-editing/);
+  assert.match(editableCss, /\.sc-te-item/);
+  assert.match(editableCss, /\.sc-te-apply/);
+});
+
+test("the split-right apply action commits; Escape cancels without blur auto-save", () => {
+  assert.match(editableJs, /event\.key === "Enter"/);
+  assert.match(editableJs, /event\.key === "Escape"/);
+  assert.match(editableJs, /sc-te-apply/);
+  assert.match(editableJs, /finishEditing\(true\)/);
+  assert.match(editableJs, /finishEditing\(false\)/);
+  assert.doesNotMatch(editableJs, /addEventListener\("blur",\s*\(\) => finishEditing\(true\)/);
+});
+
+test("edit and X circles have reduced inter-button spacing", () => {
+  assert.match(editableCss, /\.sc-closeable-badge-slot\[data-variant="editable"\] \.sc-closeable-badge\s*\{[^}]*--cb-gap:\s*calc\(var\(--cb-rail\)\s*\*\s*\.08\)/s);
+});
+
 test("inline editing commits on Enter or blur, cancels on Escape, and rejects blank labels", () => {
   assert.match(editableJs, /event\.key === "Enter"/);
   assert.match(editableJs, /event\.key === "Escape"/);
