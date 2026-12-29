@@ -74,7 +74,6 @@ test("hour and minute labels are centered above their own grids using fixed Elem
   assert.match(js, /data-pb-label="MIN"/);
   assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);
   assert.match(js, /StudioFieldLabels\.createFixedLabel/);
-  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
 });
 
 test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
@@ -150,8 +149,8 @@ test("numeric time buttons and calendar day cells are reduced by thirty percent"
 });
 
 test("month and year are selectable from arrow-toggle controls in the calendar menu", () => {
-  assert.match(js, /data-calendar-picker="month"/);
-  assert.match(js, /data-calendar-picker="year"/);
+  assert.match(js, /\["month", "year"\]\.forEach/);
+  assert.match(js, /disclosure\.dataset\.calendarPicker = kind/);
   assert.match(js, /data-calendar-option/);
   assert.match(js, /createDisclosureButton/);
 });
