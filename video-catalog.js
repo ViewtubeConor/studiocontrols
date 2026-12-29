@@ -17,7 +17,7 @@
     { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
   const MAX_PINS = 5;
-  const VISIBLE_PIN_SLOTS = 3;
+  const VISIBLE_PIN_SLOTS = 5;
   const PINS_KEY = "sc-video-catalog-pins";
   if (typeof ICONS === "object") {
     Object.assign(ICONS, {
