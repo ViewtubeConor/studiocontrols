@@ -56,16 +56,6 @@
   background:var(--sc-secondary);
   color:#000;
 }
-.sc-ms-rail svg {
-  display:block;
-  width:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
-  height:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--sc-icon-stroke);
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
 .sc-ms-label {
   display:flex;
   align-items:center;
@@ -158,18 +148,6 @@
   z-index:1;
   outline:var(--sc-focus) solid var(--sc-secondary);
   outline-offset:calc(var(--sc-stroke) * -1);
-}
-.sc-panel-icon,.sc-panel-icon svg {
-  display:block;
-  width:min(62%,var(--sc-font-size));
-  height:min(62%,var(--sc-font-size));
-}
-.sc-panel-icon svg {
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--sc-icon-stroke);
-  stroke-linecap:round;
-  stroke-linejoin:round;
 }
 .sc-panel-tooltip {
   position:absolute;

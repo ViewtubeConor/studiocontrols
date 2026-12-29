@@ -28,6 +28,9 @@ test("panel module uses square global-tier rails and the read-only StudioTextBox
   assert.match(app, /contenteditable="false"/);
   assert.match(css, /grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\)/);
   assert.match(css, /height:var\(--sc-split-rail-track\)/);
+  assert.match(css, /\.sc-panel-rail:last-child\s*\{[^}]*height:var\(--sc-rail-size\)/s);
+  assert.doesNotMatch(css, /\.sc-panel-icon/);
+  assert.doesNotMatch(css, /\.sc-ms-rail svg/);
   assert.match(css, /var\(--sc-focus-ratio\)/);
   assert.ok(html.includes('href="./module-controls.css"'));
 });
