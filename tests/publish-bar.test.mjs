@@ -198,7 +198,7 @@ test("time row removes excess vertical spacing and uses next-tier fixed label si
   assert.match(css, /\.pb-time\s*\{[^}]*padding-block:\s*0/s);
   assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-(mini|compact|medium|standard|supreme|macro|titanic)-height\)/);
+  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-height-(mini|compact|medium|standard|supreme|macro|titanic)\)/);
   assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
   assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
   assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
