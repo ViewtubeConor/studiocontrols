@@ -10,7 +10,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 
 - `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
-- `buttons/` — segmented button and navigation-control reference specimens.
+- `buttons/` — segmented button and navigation-control reference specimens, including `studio-pagination-control-v2.html` for the interactive Pagination composition.
 - `compositions/` — interactive checklist composition reference and task-priority authoring behavior.
 - `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
 - Add a domain folder when another product area accumulates reference HTML.
