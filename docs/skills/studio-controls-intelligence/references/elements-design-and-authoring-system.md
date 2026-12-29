@@ -114,6 +114,7 @@ Do not invent a field value to make the record appear complete. Mark unknowns as
 - StudioChevronButtons in chevron-buttons.js is a compatibility/consumer adapter to StudioRailElements.createChevronRail; it is not a second chevron implementation.
 - StudioSideLabels in side-labels.js exposes the selectable side-label treatment registry. The Field Labels specimen owns its settings and live preview.
 - StudioReusableElements is a gallery/specimen registry; it reuses existing factories and does not own their internal behavior.
+- Slider Value Readout (`slider-value-readout`) and Slider Input Value Readout (`slider-value-input-readout`) are paired informational / interaction-bearing Elements. Their canonical geometry is a 7:4 footprint: width `calc(var(--sc-height) * 1.75)`, height `var(--sc-height)`. The width is a property-scoped exception to square rail geometry; all typography, stroke, fill, focus and tier values remain sourced from the global defaults and slider family owner. The read-only output is created by StudioSlider; the editable input is created by StudioSliderInput. Both are registered in the Elements gallery and share the same width contract.
 - StudioImageDisplay in studio-image-display.js owns the reusable black image/thumbnail frame and its validated 16:9, 1:1 and 9:16 aspect-ratio variants; studio-image-display.css owns only that element's frame/media treatment.
 
 ## 6. Inheritance and size tiers
@@ -151,6 +152,17 @@ Use canonical tokens and family metrics. Do not calculate and hardcode a second 
 - Chevron glyph size and stroke use the canonical rail-chevron tokens, not generic icon stroke guesses.
 - A component's internal dimensions remain component-owned even when the element is used inside it.
 - Responsive layout is separate from global tier selection.
+
+### 6.2 Property-scoped geometry exceptions
+
+An Element may explicitly break a general geometry default when its reusable purpose requires a different shape. The exception must be narrow and measurable, and must not create a parallel typography or visual-default system.
+
+**Slider numeric readouts** are the canonical wide-value example:
+- Height remains the selected global tier height.
+- Width is exactly 1.75 times that height (7:4 width-to-height ratio).
+- The geometry exception applies only to the readout's footprint; text size, weight, family, line height, tracking, case, text stroke, colors, radius and focus continue to use their global tier tokens and slider family defaults.
+- The same dimensions apply to the read-only output and editable input variants.
+- Do not reduce the text size to preserve a square. Do not let the exception leak to adjacent action rails, which remain canonical square split tracks.
 
 ### 6.2 Tier support
 
