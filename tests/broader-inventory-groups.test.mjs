@@ -39,7 +39,7 @@ test("Publisher Bar is primarily a Dropdowns specimen and is not duplicated in C
 });
 test("fallback classification routes segmented controls, numeric controls, and dropdown compositions to their primary families", async () => {
   const groups = await read("../library-groups.js");
-  assert.match(groups, /if \(\/segmented\/\.test\(identity\)\) return 0/);
+  assert.match(groups, /if \(\/button\|segmented\/\.test\(identity\)\) return 0/);
   assert.match(groups, /if \(\/number|slider\/\.test\(identity\)\) return 5/);
   assert.match(groups, /if \(\/dropdown|catalog|publish\/\.test\(identity\)\) return 8/);
 });

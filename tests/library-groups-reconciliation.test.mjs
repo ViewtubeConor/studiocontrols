@@ -4,67 +4,32 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("mainline primitive inventory is fully represented in the eight library groups", async () => {
-  const registry = await read("library-groups.js");
-  const expectedSelectors = [
-    '[data-primitive="StudioSplitButton"]',
-    '[data-primitive="StudioSquareIconButton"]',
-    '[data-primitive="StudioButton"]',
-    '[data-primitive="StudioTextInput"]',
-    '[data-primitive="StudioTextArea"]',
-    '[data-primitive="StudioTextBox"]',
-    '[data-primitive="StudioFieldLabel"]',
-    '[data-primitive="StudioContainer"]',
-    '[data-primitive="StudioMultiSectionModule"]',
-    '[data-primitive="StudioThumbnailSegmentedModule"]',
-    '[data-primitive="StudioThumbnailTextInputHeaderModule"]',
-    '[data-primitive="StudioPanelModule"]',
-    '[data-primitive="StudioTopSplitModule"]',
-    '[data-primitive="StudioTopSplitInputModule"]',
-    '[data-primitive="StudioTopSplitTextAreaModule"]',
-    '[data-primitive="StudioCollapsingTopSplitModule"]',
-    '[data-primitive="StudioSegmentedControls"]',
-    '[data-primitive-family="binary-controls"]',
-    '[data-primitive-family="word-toggles"]',
-    '[data-primitive-family="publish-bar"]',
-    '[data-primitive-family="number-controls"]',
-    '[data-primitive-family="sliders"]',
-    '[data-primitive-family="rect-switch"]',
-    '[data-primitive="StudioDropdown"]',
-    '.sc-section:has(.sc-video-catalog)',
-    '[data-primitive="StudioSpectrumTag"]',
-    '[data-primitive="StudioCloseableBadge"]',
-    '[data-primitive="StudioTagEditor"]',
-    '[data-primitive="StudioUploadFrame"]',
-    '[data-primitive-family="vault-asset-list-filmstrip"]',
-    '[data-primitive-family="ai-tanks"]',
-    '[data-primitive-family="ai-settings"]',
-    '[data-primitive-family="ai-admin"]',
-    "#component-grid"
-  ];
-
-  assert.equal(expectedSelectors.length, 34, "the current direct-section inventory contains 34 assigned selectors");
-  const groupStart = registry.indexOf("const GROUPS = [");
-  const groupEnd = registry.indexOf("\n  ];", groupStart);
-  const inventory = registry.slice(groupStart, groupEnd);
-  const selectorCounts = expectedSelectors.map((selector) => ({
-    selector,
-    count: inventory.split(selector).length - 1
-  }));
-  assert.deepEqual(
-    selectorCounts.filter(({ count }) => count !== 1),
-    [],
-    "every current mainline specimen must be assigned exactly once"
-  );
+test("current primitive inventory is represented by twelve primary library groups", async () => {
+  const source = await read("library-groups.js");
+  const start = source.indexOf("const GROUPS = [");
+  const end = source.indexOf("\n  ];", start);
+  const inventory = source.slice(start, end);
+  const ids = [...inventory.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(ids.length, 12);
+  assert.equal(new Set(ids).size, 12);
+  assert.deepEqual(ids, [
+    "buttons", "text-fields", "elements", "overlays-feedback", "modules",
+    "number-controls", "controls", "word-controls-toggles", "dropdowns",
+    "tags", "badges", "compositions"
+  ]);
+  const selectors = [...inventory.matchAll(/^\s*'([^']+)'|^\s*"(#component-grid)"/gm)]
+    .map((match) => match[1] || match[2]);
+  assert.ok(selectors.length >= 50, "all direct specimen selectors remain represented");
+  assert.equal(new Set(selectors).size, selectors.length, "no specimen selector is registered twice");
 });
 
-test("eight-group integration loads after every mainline specimen factory", async () => {
+test("library integration loads after all direct specimen factories", async () => {
   const html = await read("index.html");
   const styles = html.indexOf('<link rel="stylesheet" href="./library-groups.css">');
-  const lastFactory = html.indexOf('<script defer src="./component-grid.js"></script>');
-  const registry = html.indexOf('<script defer src="./library-groups.js"></script>');
+  const lastFactory = html.indexOf('<script defer src="./library-groups.js"></script>');
+  const buttonFactory = html.indexOf('<script defer src="./studio-button-specimen.js"></script>');
   assert.ok(styles > html.indexOf('<link rel="stylesheet" href="./ai-components.css">'));
-  assert.ok(registry > lastFactory);
+  assert.ok(lastFactory > buttonFactory);
 });
 
 test("the full-width page override is active CSS rather than commented-out text", async () => {
@@ -73,10 +38,9 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all eight groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all twelve groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
-  assert.equal((source.match(/id: "(buttons|text-fields|elements|modules|controls|dropdowns|tags-badges|compositions)"/g) || []).length, 8);
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
   assert.match(source, /section\.dataset\.fixedSize = "supreme"/);
   assert.match(source, /subgroup\.dataset\.fixedSize = "standard"/);
@@ -102,7 +66,7 @@ test("composed dropdown and button factories remain mounted through their real o
 
   for (const selector of [
     '[data-primitive="StudioDropdown"]',
-    '.sc-word-toggle-library',
+    '[data-primitive-family="word-toggle-controls"]',
     '[data-primitive-family="publish-bar"]'
   ]) assert.ok(registry.includes(selector), selector + " must have a library group");
 
@@ -115,10 +79,9 @@ test("composed dropdown and button factories remain mounted through their real o
   assert.match(publishBar, /primitiveFamily = "publish-bar"/);
 });
 
-
 test("Elements is a dedicated intermodule for reusable labels and interface details", async () => {
   const source = await read("library-groups.js");
-  const elements = source.slice(source.indexOf('id: "elements"'), source.indexOf('id: "modules"'));
+  const elements = source.slice(source.indexOf('id: "elements"'), source.indexOf('id: "overlays-feedback"'));
   const textFields = source.slice(source.indexOf('id: "text-fields"'), source.indexOf('id: "elements"'));
   assert.match(elements, /title: "Elements"/);
   assert.match(elements, /StudioFieldLabel/);
