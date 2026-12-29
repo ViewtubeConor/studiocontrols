@@ -25,6 +25,7 @@ function loadApi() {
     }
   };
   sandbox.globalThis = sandbox;
+  sandbox.window = sandbox;
   vm.runInNewContext(source, sandbox);
   return sandbox.StudioRailElements;
 }
