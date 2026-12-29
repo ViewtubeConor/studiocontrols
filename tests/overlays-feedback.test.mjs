@@ -32,7 +32,7 @@ test("overlay specimen includes all six designs and uses the canonical shared st
   for (const phrase of ["STUDIO OVERLAYS &amp; FEEDBACK", "HOVER ME", "FILTERS", "API QUOTA 90% USED", "CHANNEL AUTH EXPIRED", "SCHEDULED", "OPEN MODAL", "OPEN DRAWER", "PUSH TOAST"]) {
     assert.ok(html.includes(phrase), `missing specimen content: ${phrase}`);
   }
-  for (const asset of ["../../studio-controls.css", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
+  for (const asset of ["../../studio-controls.css", "../../studio-button.js", "../../overlays-feedback.css", "../../overlays-feedback.js"]) {
     assert.ok(html.includes(asset), `specimen must load shared asset: ${asset}`);
   }
   for (const api of ["createTooltip", "createPopover", "createAlert", "createModal", "createDrawer", "createToastManager", "mountToastStack"]) {
