@@ -76,6 +76,7 @@ A square icon button is a complete interactive control, not merely an icon eleme
 | Element area | Canonical source / owner | Current evidence |
 |---|---|---|
 | Directional chevrons, disclosure/reset/icon rail factories | studio-rail-elements.js → StudioRailElements | Implemented; shared-source and geometry tests exist |
+| Toolbox Transform Rail Button | studio-rail-elements.js → StudioRailElements.createToolboxTransformButton; studio-rail-elements.css | Implemented; native square split-rail button, paired four-arrow SVG states, 600ms rotate/cross-fade, reduced-motion support; gallery specimen in studio-reusable-elements.js |
 | Chevron consumer adapter | chevron-buttons.js → StudioChevronButtons | Thin adapter to StudioRailElements.createChevronRail; not a second implementation |
 | Field Labels settings and live preview | field-labels.js, field-labels.css | Implemented; two independently configured families |
 | Side-label treatments | side-labels.js, side-labels.css | Implemented; L7 SPINE and L24 EDGE TAPE |
