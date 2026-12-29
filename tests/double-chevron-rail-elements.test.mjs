@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const source = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
+const styles = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
+const reusable = readFileSync(new URL("../studio-reusable-elements.js", import.meta.url), "utf8");
+
+function loadApi() {
+  const sandbox = {
+    document: {
+      createElement(tag) {
+        return {
+          tagName: tag.toUpperCase(),
+          dataset: {},
+          attributes: {},
+          listeners: {},
+          setAttribute(name, value) { this.attributes[name] = String(value); },
+          addEventListener(name, callback) { this.listeners[name] = callback; },
+          click() { this.listeners.click?.({ type: "click" }); }
+        };
+      }
+    }
+  };
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(source, sandbox);
+  return sandbox.StudioRailElements;
+}
+
+test("double-chevron SVGs expose two vector paths in the requested direction", () => {
+  const api = loadApi();
+  const left = api.doubleChevronSvg("left");
+  const right = api.doubleChevronSvg("right");
+  assert.equal((left.match(/<path /g) || []).length, 2);
+  assert.equal((right.match(/<path /g) || []).length, 2);
+  assert.match(left, /data-double-chevron-direction="left"/);
+  assert.match(right, /data-double-chevron-direction="right"/);
+  assert.match(left, /var\(--sc-rail-chevron-stroke\)/);
+  assert.throws(() => api.doubleChevronSvg("up"), TypeError);
+});
+
+test("left and right factories create accessible native rail buttons", () => {
+  const api = loadApi();
+  const left = api.createDoubleChevronButton({ direction: "left" });
+  const right = api.createDoubleChevronButton({ direction: "right" });
+  assert.equal(left.tagName, "BUTTON");
+  assert.equal(left.type, "button");
+  assert.equal(left.dataset.railElement, "double-chevron");
+  assert.equal(left.dataset.direction, "left");
+  assert.equal(left.attributes["aria-label"], "First page");
+  assert.equal(right.attributes["aria-label"], "Last page");
+  assert.match(left.innerHTML, /data-double-chevron-direction="left"/);
+  assert.match(right.innerHTML, /data-double-chevron-direction="right"/);
+});
+
+test("factory supports custom labels, disabled state and activation callback", () => {
+  const api = loadApi();
+  let activated = 0;
+  const button = api.createDoubleChevronButton({
+    direction: "right",
+    label: "Jump to end",
+    onActivate: (event, target, direction) => {
+      assert.equal(event.type, "click");
+      assert.equal(target, button);
+      assert.equal(direction, "right");
+      activated += 1;
+    }
+  });
+  assert.equal(button.attributes["aria-label"], "Jump to end");
+  button.click();
+  assert.equal(activated, 1);
+  button.disabled = true;
+  button.click();
+  assert.equal(activated, 1);
+  assert.throws(() => api.createDoubleChevronButton({ direction: "up" }), TypeError);
+});
+
+test("double-chevron buttons inherit canonical rail tokens and preserve a square minimum", () => {
+  assert.match(styles, /\.sc-rail-element--double-chevron[\s\S]*?min-width:var\(--sc-rail-size\)/);
+  assert.match(styles, /height:var\(--sc-rail-size\)/);
+  assert.match(styles, /aspect-ratio:1\s*\/\s*1/);
+  assert.match(styles, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
+  assert.match(styles, /background:var\(--sc-secondary\)/);
+  assert.match(styles, /outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
+});
+
+test("expandable rail cells retain square minimum width and grow for intrinsic content", () => {
+  const rule = styles.match(/\.sc-expandable-rail-cell\s*\{[^}]+\}/)?.[0] || "";
+  assert.match(rule, /width:max-content/);
+  assert.match(rule, /min-width:var\(--sc-rail-size\)/);
+  assert.match(rule, /height:var\(--sc-rail-size\)/);
+  assert.match(rule, /aspect-ratio:1\s*\/\s*1/);
+  assert.match(rule, /white-space:nowrap/);
+});
+
+test("both directions are catalogued as standalone Rail Elements", () => {
+  assert.match(reusable, /double-chevron-left-rail-button/);
+  assert.match(reusable, /double-chevron-right-rail-button/);
+  assert.match(reusable, /createDoubleChevronButton/);
+});
