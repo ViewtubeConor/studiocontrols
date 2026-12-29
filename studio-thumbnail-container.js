@@ -62,11 +62,13 @@
   window.StudioThumbnailContainer = Object.freeze({
     create,
     createPlaceholder,
+    createWithSideLabel: createSideLabelVariant,
     aspectRatios: Object.freeze(Object.keys(RATIOS))
   });
 
 
-  function createSideLabelVariant(kind, label, tone) {
+  function createSideLabelVariant({ kind = "colored", label = "THUMBNAIL", src = "", alt = "", aspectRatio = "16:9", placeholderTone = 0 } = {}) {
+    if (kind !== "colored" && kind !== "black") throw new TypeError("Unsupported Thumbnail Container side label: " + kind);
     const surface = document.createElement("div");
     surface.className = "sc-side-label-surface sc-thumbnail-container-side-label";
     surface.dataset.sideLabel = kind;
@@ -76,7 +78,7 @@
     const word = document.createElement("span");
     word.textContent = label;
     tag.append(word);
-    const frame = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
+    const frame = create({ src, alt: alt || label + " thumbnail", aspectRatio, placeholderTone });
     surface.append(tag, frame);
     return surface;
   }
@@ -89,7 +91,7 @@
     const body = module.querySelector(".sc-module-body");
     if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
     module.dataset[attribute] = split;
-    const preview = createSideLabelVariant(kind, label, tone);
+    const preview = createSideLabelVariant({ kind, label, placeholderTone: tone });
     preview.classList.add("sc-thumbnail-container-module-preview");
     body.prepend(preview);
     const stage = document.createElement("article");
@@ -123,7 +125,7 @@
       const caption = document.createElement("p");
       caption.className = "sc-thumbnail-container-module__label";
       caption.textContent = label;
-      item.append(createSideLabelVariant(kind, label, tone), caption);
+      item.append(createSideLabelVariant({ kind, label, placeholderTone: tone }), caption);
       sideGrid.append(item);
     });
     sideGroup.append(sideHeading, sideGrid);
