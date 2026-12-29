@@ -77,7 +77,6 @@
     word.textContent = label;
     tag.append(word);
     const frame = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
-    frame.classList.add("sc-side-label-field");
     surface.append(tag, frame);
     return surface;
   }
