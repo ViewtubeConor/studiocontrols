@@ -83,3 +83,12 @@ test("all word-toggle and split-rail chevrons use the canonical black arrow-butt
   const css = await read("../studio-controls.css");
   assert.ok(css.includes(".sc-value-arrow,.sc-side-action {") && css.includes("color:#000"));
 });
+
+
+test("word-control arrow layout supports directional step guards without changing its canonical default", async () => {
+  const js = await readFile(new URL("../word-toggles.js", import.meta.url), "utf8");
+  assert.match(js, /function createWordControl\([\s\S]*?canStep/);
+  assert.match(js, /if\s*\(canStep\s*&&\s*!canStep\(/);
+  assert.match(js, /layout:\s*"arrow"/);
+  assert.match(js, /arrowSide:\s*"double"/);
+});
