@@ -238,6 +238,8 @@ const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",
     ${tooltip ? `<span class="sc-square-tooltip" data-vt-square-tooltip role="tooltip">${tooltip}</span>` : ""}
     ${effect==="download-success" ? `<span class="sc-square-success-label" data-vt-square-success-label role="status" aria-live="polite">DOWNLOADED</span>` : ""}
   </button>`;
+
+globalThis.StudioSquareIconButton = StudioSquareIconButton;
 const StudioSquareIconButtons = () => {
   const skins = [{variant:"v1",icon:"search"},{variant:"v2",icon:"list-filter"},{variant:"v3",icon:"layers"},{variant:"v4",icon:"settings"}];
   return `<div class="sc-square-icon-family" role="group" aria-label="Square icon button variants and effects"><div class="sc-square-icon-family-title">STUDIO UI</div>
