@@ -23,6 +23,7 @@
 .sc-rail-element--icon-button,
 .sc-rail-element--disclosure-button,
 .sc-rail-element--reset,
+.sc-rail-element--double-chevron,
 .sc-rail-chevron {
   display:grid;
   place-items:center;
@@ -39,7 +40,8 @@
 
 .sc-rail-element--icon-button,
 .sc-rail-element--disclosure-button,
-.sc-rail-element--reset {
+.sc-rail-element--reset,
+.sc-rail-element--double-chevron {
   flex:0 0 var(--sc-rail-size);
   width:var(--sc-rail-size);
   min-width:var(--sc-rail-size);
@@ -72,6 +74,7 @@
 }
 
 .sc-rail-chevron__glyph,
+.sc-double-chevron__glyph,
 .sc-rail-chevron--full > svg,
 .sc-rail-element--disclosure .sc-chevron,
 .sc-rail-element--disclosure-button .sc-chevron,
@@ -220,6 +223,7 @@
 .sc-dropdown-trigger:active .sc-chevron,
 .sc-collapsing > summary:active .sc-chevron,
 .sc-rail-chevron:active:not(:disabled) > svg,
+.sc-rail-element--double-chevron:active:not(:disabled) > svg,
 .sc-rail-chevron[data-chevron-pop="true"] > svg {
   animation:sc-rail-chevron-pop 180ms cubic-bezier(.2,.8,.2,1);
 }
@@ -398,49 +402,7 @@
 }
 
 
-/* Double-chevron Rail Elements: square by default, content-safe when expanded. */
-.sc-rail-element--double-chevron {
-  box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  flex:0 0 auto;
-  width:var(--sc-rail-size);
-  min-width:var(--sc-rail-size);
-  max-width:none;
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
-  max-height:var(--sc-rail-size);
-  aspect-ratio:1 / 1;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:var(--sc-rail-bg);
-  color:var(--sc-rail-icon-color);
-  cursor:pointer;
-  overflow:visible;
-  -webkit-tap-highlight-color:transparent;
-}
-.sc-double-chevron__glyph {
-  display:block;
-  width:var(--sc-rail-glyph-size);
-  height:var(--sc-rail-glyph-size);
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--sc-rail-chevron-stroke);
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.sc-rail-element--double-chevron:active:not(:disabled) { background:var(--sc-secondary); }
-.sc-rail-element--double-chevron:disabled {
-  opacity:1;
-  color:var(--sc-rail-disabled-foreground);
-  cursor:not-allowed;
-}
-.sc-rail-element--double-chevron:focus-visible {
-  outline:var(--sc-focus) solid var(--sc-secondary);
-  outline-offset:calc(var(--sc-stroke) * -1);
-  z-index:2;
-}
+/* Double-chevron glyph shares the single-chevron rail action treatment. */
 
 /* Variable-width content sections: square minimum, intrinsic width thereafter. */
 .sc-expandable-rail-cell {
