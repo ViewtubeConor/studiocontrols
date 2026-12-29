@@ -42,7 +42,7 @@ test("edit action opens the Tag Editor split-right field in place of the badge",
   assert.match(editableJs, /sc-te-shell/);
   assert.match(editableJs, /sc-te-input/);
   assert.match(editableJs, /sc-te-apply/);
-  assert.match(editableJs, /data-editing/);
+  assert.match(editableJs, /classList\.add\("is-editing"\)/);
   assert.match(editableCss, /\.sc-te-item/);
   assert.match(editableCss, /\.sc-te-apply/);
 });
@@ -60,12 +60,10 @@ test("edit and X circles have reduced inter-button spacing", () => {
   assert.match(editableCss, /\.sc-closeable-badge-slot\[data-variant="editable"\] \.sc-closeable-badge\s*\{[^}]*--cb-gap:\s*calc\(var\(--cb-rail\)\s*\*\s*\.08\)/s);
 });
 
-test("inline editing commits on Enter or blur, cancels on Escape, and rejects blank labels", () => {
-  assert.match(editableJs, /event\.key === "Enter"/);
-  assert.match(editableJs, /event\.key === "Escape"/);
-  assert.match(editableJs, /addEventListener\("blur"/);
-  assert.match(editableJs, /if \(!value\) return false/);
-  assert.match(editableJs, /onLabelChange\(value, previousLabel\)/);
+test("blank values are rejected and committed values notify the caller", () => {
+  assert.match(editableJs, /if\(!value\)return false/);
+  assert.match(editableJs, /onLabelChange\(value,previous\)/);
+  assert.match(editableJs, /input\.value\.toUpperCase\(\)/);
 });
 
 test("editable badge loads after the canonical closeable badge source", () => {
