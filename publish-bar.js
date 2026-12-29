@@ -37,12 +37,11 @@
   const face = () => `<button type="button" class="sc-split-label sc-face pb-face" data-toggle aria-expanded="false"></button>`;
   const CAL = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/>';
   const CLK = '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
-  const LEFT = '<path d="m15 18-6-6 6-6"/>';
   const slash = (iso) => faceText(iso);
   const btn = (attrs, text, on, cls = "") => `<button type="button" class="sc-option ${cls}" ${attrs} aria-pressed="${Boolean(on)}" aria-selected="${Boolean(on)}">${text}</button>`;
 
   function create({ date, minutes = 18 * 60, open = false } = {}) {
-    const s = { date: date || addDays(todayIso(), 1), t: wrap(minutes), open: Boolean(open), picker: null };
+    const s = { date: date || addDays(todayIso(), 1), t: wrap(minutes), open: Boolean(open) };
     s.view = s.date.slice(0, 8) + "01";
     const root = document.createElement("div");
     root.className = "pb";
@@ -85,40 +84,27 @@
       const quick = [["TODAY", today], ["TOMORROW", addDays(today, 1)], ["NEXT DAY", addDays(today, 2)]];
       const quickFace = (name, iso) => `<span class="pb-q-label">${name}</span><span class="pb-q-date">${slash(iso)}</span>`;
       const year = view.getUTCFullYear();
-      const monthChoices = MON.map((name, index) => {
-        const disabled = year === utc(today).getUTCFullYear() && index < utc(today).getUTCMonth();
-        return btn(`data-calendar-option="month" data-value="${index}" aria-label="Choose ${name}"${disabled ? " disabled" : ""}`, name, index === month, "pb-picker-option");
-      }).join("");
-      const firstYear = utc(today).getUTCFullYear();
-      const yearChoices = Array.from({ length: 12 }, (_, index) => firstYear + index).map((choice) =>
-        btn(`data-calendar-option="year" data-value="${choice}" aria-label="Choose ${choice}"`, choice, choice === year, "pb-picker-option")
-      ).join("");
-      const pickerChoices = s.picker === "month" ? `<div class="pb-picker-menu pb-month-options" role="group" aria-label="Choose month">${monthChoices}</div>`
-        : s.picker === "year" ? `<div class="pb-picker-menu pb-year-options" role="group" aria-label="Choose year">${yearChoices}</div>` : "";
       q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
-        <div class="pb-head">${btn('data-month="-1" data-key="prev" aria-label="Previous month"' + (s.view <= today ? " disabled" : ""), svg(LEFT, "sc-icon"), false, "pb-nav")}
-          <div class="pb-calendar-selectors"><span data-picker-mount="month"></span><span data-picker-mount="year"></span></div>
-          ${btn('data-month="1" data-key="next" aria-label="Next month"', svg('<path d="m9 18 6-6-6-6"/>', "sc-icon"), false, "pb-nav")}</div>
-        ${pickerChoices}
+        <div class="pb-head"><div class="pb-calendar-controller" role="group" aria-label="Calendar month navigation">
+          <span class="pb-calendar-period" data-calendar-period></span>
+        </div></div>
         <div class="pb-week">${DOW.map((d) => `<span>${d.slice(0, 2)}</span>`).join("")}</div>
         <div class="pb-g7">${monthGrid(year, month).map((iso) => btn(`data-date="${iso}" data-key="d${iso}" aria-label="${dateText(iso)}"${iso < today ? " disabled" : ""}${iso === today ? ' aria-current="date"' : ""}`, utc(iso).getUTCDate(), iso === s.date, utc(iso).getUTCMonth() === month ? "" : "pb-out")).join("")}</div>`;
-      ["month", "year"].forEach((kind) => {
-        const mount = q('[data-picker-mount="' + kind + '"]');
-        const expanded = s.picker === kind;
-        const disclosure = globalThis.StudioRailElements.createDisclosureButton({
-          label: "Choose " + kind,
-          expanded,
-          className: "sc-option pb-picker-toggle"
-        });
-        disclosure.dataset.calendarPicker = kind;
-        disclosure.setAttribute("aria-haspopup", "true");
-        disclosure.setAttribute("aria-expanded", String(expanded));
-        const label = document.createElement("span");
-        label.className = "pb-picker-label";
-        label.textContent = kind === "month" ? MON[month] : String(year);
-        disclosure.append(label);
-        mount.replaceWith(disclosure);
+      q("[data-calendar-period]").textContent = `${MON[month]} ${year}`;
+      const arrowToggle = globalThis.StudioChevronButtons.createRail({
+        directions: ["left", "right"],
+        labels: { left: "Previous month", right: "Next month" },
+        disabled: (direction) => direction === "left" && s.view <= today,
+        railLabel: "Change calendar month",
+        railClass: "sc-word-rail sc-split-rail pb-arrow-toggle",
+        onStep: (delta) => {
+          s.view = addMonths(s.view, delta);
+          paintDate();
+          emit("publishchange");
+        }
       });
+      arrowToggle.dataset.calendarArrowToggle = "true";
+      q(".pb-calendar-controller").append(arrowToggle);
     };
     q("[data-hours]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-h="${i + 1}"`, i + 1)).join("");
     q("[data-mins]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-m="${i * 5}"`, ":" + pad(i * 5))).join("");
@@ -157,24 +143,9 @@
     };
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button");
-      if (!b || b.disabled || b.dataset.step) return;
+      if (!b || b.disabled || b.dataset.step || b.dataset.chevronButton) return;
       const d = b.dataset;
       if (d.toggle !== undefined) return setOpen(!s.open);
-      if (d.calendarPicker) { s.picker = s.picker === d.calendarPicker ? null : d.calendarPicker; paintDate(); return; }
-      if (d.calendarOption) {
-        const chosen = Number(d.value);
-        const current = utc(s.view);
-        let nextYear = current.getUTCFullYear(), nextMonth = current.getUTCMonth();
-        if (d.calendarOption === "month") nextMonth = chosen;
-        if (d.calendarOption === "year") nextYear = chosen;
-        const todayDate = utc(todayIso());
-        if (nextYear === todayDate.getUTCFullYear() && nextMonth < todayDate.getUTCMonth()) nextMonth = todayDate.getUTCMonth();
-        s.view = toIso(new Date(Date.UTC(nextYear, nextMonth, 1)));
-        s.picker = null;
-        paintDate();
-        emit("publishchange");
-        return;
-      }
       if (d.go !== undefined) {
         const selected = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`);
         if (selected <= new Date()) { paintTime(); return; }
@@ -183,14 +154,13 @@
         return;
       }
       if (d.date) { s.date = d.date; s.view = d.date.slice(0, 8) + "01"; }
-      else if (d.month) s.view = addMonths(s.view, Number(d.month));
       else if (d.half) s.t = (s.t % 720) + (d.half === "PM" ? 720 : 0);
       else if (d.h !== undefined) s.t = ((Number(d.h) % 12) + (s.t >= 720 ? 12 : 0)) * 60 + (s.t % 60);
       else if (d.m !== undefined) s.t = s.t - (s.t % 60) + Number(d.m);
-      if (d.date || d.month) paintDate();
+      if (d.date) paintDate();
       paintTime();
       if (d.key) root.querySelector(`[data-key="${d.key}"]:not(:disabled)`)?.focus({ preventScroll: true });
-      if (!d.month) emit("publishchange");
+      emit("publishchange");
     });
     root.addEventListener("keydown", (e) => { if (e.key === "Escape" && s.open) { setOpen(false); dateFace.focus(); } });
 
