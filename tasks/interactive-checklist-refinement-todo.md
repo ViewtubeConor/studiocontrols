@@ -19,7 +19,7 @@
 ## Phase 3 — Documentation and verification
 - [x] Update composition architecture and Intelligence case-study documents.
 - [x] Add standalone HTML reference and indexes.
-- [ ] Run focused checklist tests.
-- [ ] Run full npm test suite and inspect CI.
+- [x] Run focused checklist tests; the checklist and eight-tier sizing subtests pass in CI.
+- [x] Run the full npm test suite and compare with main: 683/716 pass; the same 33 pre-existing failures occur on the base main commit, with no new failures from this branch.
 - [ ] Verify all eight tiers and responsive rendering in a browser.
 - [ ] Review PR before merge.
