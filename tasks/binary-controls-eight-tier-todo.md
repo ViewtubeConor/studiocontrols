@@ -56,14 +56,15 @@
 
 ## Phase 4 — Test and release readiness
 
-**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. GitHub Actions did not report a workflow run for the push or pull-request event, and a local checkout could not be obtained because GitHub DNS resolution was unavailable. Focused test callbacks were executed against the rebased branch files with an in-memory harness: 20/20 binary-control assertions and 27/27 related global-tier/composition assertions passed. This is useful assertion coverage, but it is not a substitute for the native Node runner or full suite.
+**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. GitHub Actions did not report a workflow run for the push or pull-request event, and a local checkout could not be obtained because GitHub DNS resolution was unavailable. GitHub Actions executed the native Node test runner. All 20 Binary Controls tests passed (tests 24–43 in the run). The complete repository suite ran 734 tests: 700 passed and 34 failed in other existing component families (rail elements, dropdowns, segmented controls, text inputs, thumbnails, word toggles, and related primitive contracts). None of the 20 Binary Controls tests failed. The same 34 failures appeared in both repository workflows. Focused in-memory checks also passed: 20/20 binary-control assertions and 27/27 related global-tier/composition assertions. Visual browser QA remains pending.
 
 - [ ] **Task 7 — Update automated tests first**
   - [x] Replace stale five-tier and fixed four-column assumptions with eight-tier and 4/2/1 contract assertions.
   - [x] Add assertions for proportional mark/radio stroke geometry and specimen count.
-  - [x] Focused binary-controls assertions: 20/20 passed in an in-memory harness.
+  - [x] Native CI binary-controls tests: 20/20 passed.
   - [x] Related global tier/composition assertions: 27/27 passed in an in-memory harness.
-  - [ ] Run the repository's Node test runner and full `npm test` in a Node-enabled checkout.
+  - [x] Run native `npm test` through both GitHub Actions workflows; all 20 binary tests passed.
+  - [ ] Triage the 34 failing tests in unrelated component families before merge.
   - [x] Rebase safely onto current `main`; branch is one commit ahead and zero commits behind.
   - [x] Open draft PR #402; GitHub reports it mergeable.
   - [x] Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
@@ -71,11 +72,11 @@
   - [x] Add all-eight-tier propagation and geometry tests.
   - [ ] Add browser/runtime coverage for dynamic insertion and state preservation if runtime evidence identifies a need; CSS inheritance currently avoids a JS tier adapter.
   - [x] Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
-  - **Verify:** assertion logic passes in the in-memory harness; native Node execution remains pending.
+  - **Verify:** binary tests pass natively; full-suite status remains blocked by 34 failures outside the Binary Controls tests.
 
 - [ ] **Task 8 — Regression and visual verification**
   - Run `node --test tests/binary-controls.test.mjs tests/eight-tier-global-sizing.test.mjs tests/size-tier-contract.test.mjs tests/size-tier-ladder.test.mjs tests/composition-tier-coverage.test.mjs`.
-  - Run full `npm test`.
+  - Run full `npm test`; current CI result is 700 passed / 34 failed out of 734.
   - Inspect all eight tiers and the 4/2/1 layout at desktop and narrow mobile widths.
   - Verify the reference in a browser at Micro, Standard, Supreme, Macro and Titanic.
   - Confirm radio animations, X-check draw behavior, focus, disabled, and selected states.
