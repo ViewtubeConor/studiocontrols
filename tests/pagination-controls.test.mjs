@@ -49,6 +49,9 @@ test("component markup exposes semantic page selection and disabled boundary nav
   assert.match(markup, /data-page-action="first"[^>]*disabled/);
   assert.match(markup, /data-page-action="previous"[^>]*disabled/);
   assert.match(markup, /data-page-action="next"/);
+  const finalMarkup = pagination.createPaginationMarkup({ currentPage: 99, totalPages: 99, id: "final-pagination" });
+  assert.match(finalMarkup, /data-page-action="next"[^>]*disabled/);
+  assert.match(finalMarkup, /data-page-action="last"[^>]*disabled/);
   assert.match(markup, /data-page-action="last"/);
   assert.match(markup, /data-pagination-ellipsis/);
 });
@@ -65,4 +68,6 @@ test("pagination styling inherits canonical tier geometry and palette tokens", (
   }
   assert.ok(css.includes("data-current=\"true\""));
   assert.ok(css.includes("data-page-action"));
+  assert.ok(css.includes("width:var(--sc-split-rail-track)"));
+  assert.ok(css.includes("outline:var(--sc-focus) solid var(--sc-secondary)"));
 });
