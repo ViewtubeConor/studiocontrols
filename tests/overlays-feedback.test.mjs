@@ -7,9 +7,9 @@ import vm from "node:vm";
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
-test("overlay runtime exposes exactly the five supported Studio tiers", () => {
+test("overlay runtime exposes exactly the eight supported Studio tiers", () => {
   const runtime = read("overlays-feedback.js");
-  assert.match(runtime, /OVERLAY_TIERS\s*=\s*\["supreme",\s*"standard",\s*"compact",\s*"mini",\s*"micro"\]/);
+  assert.match(runtime, /OVERLAY_TIERS\\s*=\\s*\\["titanic",\\s*"macro",\\s*"supreme",\\s*"standard",\\s*"medium",\\s*"compact",\\s*"mini",\\s*"micro"\\]/);
   assert.match(runtime, /dataset\.size/);
   assert.match(runtime, /sizeVariant/);
   assert.doesNotThrow(() => new vm.Script(runtime), "overlay runtime must parse as browser JavaScript");
