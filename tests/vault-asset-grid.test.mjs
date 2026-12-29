@@ -57,13 +57,13 @@ test("row faces use the video-catalog title and metadata row treatment",async()=
 test("asset cells have no nested square border and retain one outer divider",async()=>{
  const css=await read("vault-asset-grid.css");
  assert.match(css,/\.vault-assets__type\s*\{[^}]*border:\s*0/s);
- assert.match(css,/\.vault-assets__pin\s*\{[^}]*border:\s*0/s);
+ assert.match(css,/\.sc-square-icon-button\.vault-assets__pin\s*\{[^}]*border:\s*0/s);
  assert.match(css,/\.vault-assets__cell\s*\{[^}]*border-left:/s);
 });
 test("X checkboxes fill their cells with square corners and row dividers paint above cells",async()=>{
  const css=await read("vault-asset-grid.css");
- assert.match(css,/\.vault-assets \.sc-binary-choice\.is-x-checkbox\s*\{[^}]*border-radius:\s*0/s);
- assert.match(css,/\.vault-assets \.sc-binary-choice\.is-x-checkbox\s*\{[^}]*background:/s);
+ assert.match(css,/\.vault-assets__checkbox\.sc-binary-choice\.is-x-checkbox\s*\{[^}]*border-radius:\s*0/s);
+ assert.match(css,/\.vault-assets__checkbox\.sc-binary-choice\.is-x-checkbox\s*\{[^}]*background:/s);
  assert.match(css,/\.vault-assets__row::after/);
 });
 test("spectrum tags are vertically stacked with non-overlapping fixed rows",async()=>{
