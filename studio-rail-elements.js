@@ -234,6 +234,7 @@
   // composed from the canonical factories above; every stage contains one
   // standalone rail Element, never a fabricated split-rail composition.
   function mountRailElementsGallery() {
+    if (typeof document.querySelector !== "function") return;
     const host = document.querySelector("#direct-primitives");
     if (!host || host.querySelector('[data-primitive="StudioRailElements"]')) return;
 
