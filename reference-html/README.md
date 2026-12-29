@@ -12,6 +12,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - `buttons/` — segmented button and navigation-control reference specimens.
 - `compositions/` — interactive checklist composition reference and task-priority authoring behavior.
+- `binary-controls/` — five binary control designs, four skin treatments, and the eight-tier global sizing reference.
 - `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
 - Add a domain folder when another product area accumulates reference HTML.
 
@@ -110,3 +111,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 - Production implementation: `number-controls.js` and the shared geometry additions in `studio-controls.css`.
 - Canonical reset action: `StudioRailElements.createResetButton()`. Horizontal and vertical chevrons remain sourced from `StudioChevronButtons.createRail()`; numeric text remains the `.sc-number-face` value element.
 - Status: standalone reference and production specimens added on the reset-variants feature branch; automated regression coverage is in `tests/number-control-reset-variants.test.mjs`.
+
+
+## Binary Controls reference
+
+- [Eight-tier Binary Controls](./binary-controls/eight-tier-binary-controls.html) — interactive standalone comparison of round/rectangular switches, radio, checkbox and X checkbox across Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The specimen keeps all 20 controls while changing density from four to two to one skin variants per row. Reference-only tier selector; production remains governed by GLOBAL SIZE and `tokens.css`.

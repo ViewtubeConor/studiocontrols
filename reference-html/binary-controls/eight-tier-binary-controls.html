@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Binary Controls / Eight-Tier Reference</title>
+<style>
+:root{color-scheme:light;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#fff;color:#000}
+*{box-sizing:border-box}
+body{margin:0;padding:28px;--h:44px;--stroke:3px;--radius:6px;--primary:#36e0f6;--secondary:#ff7f6b}
+main{max-width:1120px;margin:0 auto}
+header{display:flex;align-items:end;justify-content:space-between;gap:24px;border-bottom:3px solid #000;padding-bottom:18px}
+.eyebrow{font-size:10px;font-weight:1000;letter-spacing:.12em}
+h1{font-size:clamp(22px,4vw,38px);line-height:1;margin:8px 0}
+p{margin:0;color:#444;font-size:13px;line-height:1.5}
+.tier-picker{display:grid;gap:6px;min-width:190px}
+label{font-size:10px;font-weight:1000;letter-spacing:.08em}
+select{height:42px;border:3px solid #000;border-radius:6px;background:#fff;padding:0 10px;font-weight:900}
+.tier-readout{margin:20px 0 28px;padding:12px 14px;background:#f3f3f3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;font-weight:900}
+.component-headings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;margin:0 0 12px}
+.component-headings span{font-size:10px;font-weight:1000;letter-spacing:.04em}
+.matrix{display:grid;gap:18px}
+.skin-headings,.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:calc(var(--h)*.18)}
+.skin-headings{margin-bottom:calc(var(--h)*.12);text-align:center}
+.skin-headings span{font-size:10px;font-weight:1000;letter-spacing:.04em}
+.row{min-height:var(--h);border-bottom:1px solid #ddd;padding-bottom:12px}
+.control{position:relative;display:grid;place-items:center;justify-self:center;width:var(--h);height:var(--h);min-width:var(--h);padding:0;border:0;border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 38%,white);cursor:pointer;transition:background-color .3s}
+.control:focus-visible{outline:calc(var(--h)*.0443) solid var(--secondary);outline-offset:2px}
+.control:disabled{opacity:.45;cursor:not-allowed}
+.switch{--switch-width:calc(var(--h)*1.72);--handle:calc(var(--h)*.833333);--inset:calc(var(--h)*.083333);--travel:calc(var(--h)*.72);width:var(--switch-width);height:var(--h);border-radius:999px}
+.switch.rect{border-radius:var(--radius)}
+.handle{position:absolute;left:var(--inset);top:var(--inset);width:var(--handle);height:var(--handle);border-radius:50%;background:var(--secondary);transition:transform .42s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.switch.rect .handle{border-radius:calc(var(--radius)*.61)}
+.switch.on .handle{transform:translateX(var(--travel))}
+.solid.on{background:var(--primary)}
+.color-swap.on{background:var(--secondary)}
+.color-swap.on .handle{background:var(--primary)}
+.black.on,.white.on,.choice.on{background:var(--secondary)}
+.black .handle,.black svg{color:#000}
+.white .handle,.white svg{color:#fff}
+svg{width:96%;height:96%;overflow:visible;pointer-events:none}
+svg path,svg circle{fill:none;stroke:currentColor;stroke-width:calc(var(--h)*.181818);stroke-linecap:round;stroke-linejoin:round}
+.choice{overflow:hidden}
+.choice.solid,.choice.color-swap{--indicator:var(--secondary);color:var(--indicator)}
+.choice.black{--indicator:#000;color:var(--indicator)}
+.choice.white{--indicator:#fff;color:var(--indicator)}
+.choice.color-swap.on{color:var(--primary)}
+.choice svg path{stroke:currentColor;stroke-dasharray:100 100;stroke-dashoffset:100;opacity:0;transition:stroke-dashoffset .36s cubic-bezier(.2,.8,.2,1),opacity .08s}
+.choice.on svg path{stroke-dashoffset:0;opacity:1}
+.skin-solid{ }
+.note{margin-top:24px;font-size:11px;color:#555}
+body[data-tier="supreme"] .skin-headings,body[data-tier="supreme"] .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-tier="macro"] .skin-headings,body[data-tier="macro"] .row,body[data-tier="titanic"] .skin-headings,body[data-tier="titanic"] .row{grid-template-columns:repeat(1,minmax(0,1fr))}
+@media(max-width:600px){body{padding:18px}.component-headings span{font-size:8px}header{align-items:stretch;flex-direction:column}.tier-picker{max-width:100%}}
+@media(max-width:360px){body[data-tier="standard"] .skin-headings,body[data-tier="standard"] .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-tier="standard">
+<main>
+<header>
+  <div><div class="eyebrow">STUDIO CONTROLS / PRIMITIVE FAMILY</div><h1>BINARY CONTROLS</h1><p>Five control designs · Four skin treatments · Twenty specimens · Eight global size tiers</p></div>
+  <div class="tier-picker"><label for="tier">REFERENCE TIER SELECTOR</label><select id="tier">
+    <option value="titanic">TITANIC · 92</option><option value="macro">MACRO · 76</option><option value="supreme">SUPREME · 60</option><option value="standard" selected>STANDARD · 44</option><option value="medium">MEDIUM · 36</option><option value="compact">COMPACT · 28</option><option value="mini">MINI · 20</option><option value="micro">MICRO · 12</option>
+  </select></div>
+</header>
+<div class="tier-readout"><span id="tier-name">STANDARD · 44PX</span><span id="density">4 SKINS PER ROW</span><span>20 / 20 SPECIMENS</span></div>
+<div class="component-headings"><span>ROUND</span><span>RECTANGLE</span><span>RADIO</span><span>CHECKBOX</span><span>X CHECKBOX</span></div>
+<div class="skin-headings"><span>SOLID</span><span>COLOR SWAP</span><span>BLACK</span><span>WHITE</span></div>
+<div class="matrix" id="matrix"></div>
+<p class="note">Standalone design reference only. The selector demonstrates the global tier contract; production sizing is owned by the Studio Controls GLOBAL SIZE setting and tokens.css.</p>
+</main>
+<script>
+(() => {
+  const tiers={titanic:92,macro:76,supreme:60,standard:44,medium:36,compact:28,mini:20,micro:12};
+  const skins=["solid","color-swap","black","white"];
+  const designs=[["round","switch","round"],["rect","switch","rect"],["radio","choice","radio"],["checkbox","choice","checkbox"],["x-checkbox","choice","x-checkbox"]];
+  const matrix=document.querySelector("#matrix");
+  const selector=document.querySelector("#tier");
+  function controlMarkup(kind,shape,skin){
+    const sw=kind==="switch";
+    const cls=["control",sw?"switch":"choice",sw?shape:"",skin].filter(Boolean).join(" ");
+    const body=sw?'<span class="handle" aria-hidden="true"></span>':kind==="radio"?'<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="15"/></svg>':kind==="checkbox"?'<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M 7 26 L 19 39 L 43 11"/></svg>':'<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M 10 10 L 40 40"/><path d="M 40 10 L 10 40"/></svg>';
+    const label=(sw?(shape==="round"?"Round":"Rectangular")+" switch":kind==="x-checkbox"?"X checkbox":kind)+" "+skin;
+    return '<button class="'+cls+'" type="button" role="'+(sw?"switch":kind==="radio"?"radio":"checkbox")+'" aria-label="'+label+'" aria-checked="false">'+body+'</button>';
+  }
+  designs.forEach(([id,kind,shape])=>{
+    const row=document.createElement("div");row.className="row";row.dataset.design=id;row.setAttribute("role","group");row.setAttribute("aria-label",id.replaceAll("-"," "));
+    row.innerHTML=skins.map(skin=>controlMarkup(kind,shape,skin)).join("");
+    row.addEventListener("click",event=>{
+      const button=event.target.closest("button");if(!button)return;
+      const on=button.getAttribute("aria-checked")!=="true";
+      button.setAttribute("aria-checked",String(on));button.setAttribute("aria-pressed",String(on));button.classList.toggle("on",on);
+    });
+    matrix.append(row);
+  });
+  function applyTier(tier){
+    const height=tiers[tier]||44;
+    document.body.dataset.tier=tier;
+    document.body.style.setProperty("--h",height+"px");
+    document.body.style.setProperty("--radius",({titanic:12,macro:8,supreme:6,standard:6,medium:6,compact:4,mini:3,micro:2})[tier]+"px");
+    document.querySelector("#tier-name").textContent=tier.toUpperCase()+" · "+height+"PX";
+    document.querySelector("#density").textContent=(height>=76?"1":height>44?"2":"4")+" SKINS PER ROW";
+  }
+  selector.addEventListener("change",()=>applyTier(selector.value));
+  applyTier(selector.value);
+})();
+</script>
+</body>
+</html>
