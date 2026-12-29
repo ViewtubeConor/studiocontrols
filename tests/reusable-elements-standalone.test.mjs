@@ -56,3 +56,9 @@ test("detached number and button faces retain source-owned visual contracts", ()
   assert.match(canonicalStyles, /\.sc-face\[data-standalone-element="true"\]/);
   assert.match(canonicalStyles, /\.sc-labeled-double-side-toggle__label\[data-standalone-element="true"\]/);
 });
+
+test("standalone slider value input displays the canonical input shell, not a detached input node", () => {
+  assert.match(source, /input\.querySelector\("\.sc-slider-input__field-shell"\)/);
+  assert.match(source, /valueField\.dataset\.standaloneElement = "true"/);
+  assert.match(source, /"Slider Value Input"/);
+});
