@@ -195,7 +195,7 @@ test("binary matrix preserves all twenty specimens while global tier density cha
   const css = await read("../studio-controls.css");
   assert.match(app, /SKINS\.map/);
   assert.match(app, /addRow\(matrix/);
-  assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns/s);
+  assert.match(css, /\.sc-binary-skin-headings\s*,\s*\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns/s);
   assert.match(css, /\.sc-binary-control\s*\{[^}]*width:var\(--sc-height\)/s);
   assert.match(css, /\.sc-binary-switch\s*\{[^}]*width:var\(--sc-binary-switch-width\)/s);
 });
