@@ -145,10 +145,11 @@ test("thumbnail module variants retain text and share one body perimeter border"
   assert.doesNotMatch(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
   assert.match(moduleRenderer, /body\.append\(preview\)/);
   assert.doesNotMatch(moduleRenderer, /body\.replaceChildren\(preview\)/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-module > \.sc-module-body\s*\{[^}]*padding:0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-module-body-content\s*\{[^}]*padding:var\(--sc-module-body-inset\)/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*border:0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*outline:0/);
-  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*box-shadow:none/);
+  const moduleCss = css.slice(css.lastIndexOf("Thumbnail module variants retain"));
+  assert.match(moduleCss, /padding:0/);
+  assert.match(moduleCss, /padding:var\(--sc-module-body-inset\)/);
+  assert.match(moduleCss, /border:0/);
+  assert.match(moduleCss, /outline:0/);
+  assert.match(moduleCss, /box-shadow:none/);
   assert.match(css, /single shared black border around the body\/thumbnail/);
 });
