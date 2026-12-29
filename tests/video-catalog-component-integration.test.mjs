@@ -51,8 +51,9 @@ test("Video Catalog trigger separates the thumbnail and fits complete titles in 
   const css = await read("video-catalog-dropdown.css");
   assert.match(css, /sc-video-thumb-rail[\s\S]*?border-right:\s*var\(--sc-vc-divider-width\)/);
   assert.match(css, /\.sc-video-trigger-title[\s\S]*?white-space:\s*normal/);
-  assert.match(css, /-webkit-line-clamp:\s*4/);
+  assert.match(css, /max-height:\s*100%/);
   assert.match(css, /text-overflow:\s*clip/);
+  assert.doesNotMatch(css, /\.sc-video-trigger-title[^}]*text-overflow:\s*ellipsis/);
   assert.match(source, /function measureTitle\(\)[\s\S]*?--sc-vc-title-scale/);
   assert.match(source, /measureTitle\(\)[\s\S]*?clientHeight/);
 });
