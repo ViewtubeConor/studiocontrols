@@ -37,6 +37,8 @@ test("the Toolbox Transform Rail Button is cataloged in Elements using the canon
   const architecture = await read("../docs/skills/studio-controls-intelligence/references/element-architecture.md");
   const contract = await read("../docs/skills/studio-controls-intelligence/references/elements-design-and-authoring-system.md");
   const railContract = await read("../docs/skills/studio-controls-intelligence/references/element-chevron-rail-system.md");
+  const groups = await read("../library-groups.js");
+  assert.match(groups, /id: "elements"[\s\S]*?StudioReusableElements/);
   assert.match(gallery, /createToolboxTransformButton/);
   assert.match(gallery, /toolbox-transform-rail-button/);
   assert.match(gallery, /Toolbox Transform Rail Button/);
