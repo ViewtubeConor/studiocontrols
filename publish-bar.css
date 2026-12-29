@@ -103,7 +103,7 @@
   margin:0;
   padding:0;
 }
-.pb-heads .sc-fl-tag { top:0; translate:0 0; font-size:calc(var(--sc-pb-next-label-height) * .8); }
+.pb-heads .sc-fl-tag { top:0; font-size:calc(var(--sc-pb-next-label-height) * .8); translate:0 0; }
 
 /* Fixed labels step up exactly one canonical Field Label tier with the composition. */
 :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-heads { --sc-pb-next-label-height:var(--sc-fl-height-mini); }
