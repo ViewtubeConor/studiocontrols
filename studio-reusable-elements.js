@@ -17,10 +17,13 @@
   const list = section.querySelector("[data-reusable-elements-list]");
   const fragment = document.createDocumentFragment();
 
-  function elementRow(id, title, description, preview) {
+  function elementRow(id, title, description, preview, metadata = {}) {
     const row = document.createElement("article");
     row.className = "sc-reusable-element";
     row.dataset.elementId = id;
+    if (metadata.category) row.dataset.elementCategory = metadata.category;
+    if (metadata.geometryException) row.dataset.geometryException = metadata.geometryException;
+    if (metadata.tierSupport) row.dataset.tierSupport = metadata.tierSupport;
     const copy = document.createElement("div");
     copy.className = "sc-reusable-element__copy";
     const heading = document.createElement("h3");
@@ -81,9 +84,10 @@
     valueRail.style.gridColumn = "1";
     elementRow(
       "slider-value-rail",
-      "Slider Value Rail",
-      "The numeric output cell from the canonical slider, retaining its production typography, fill and focus styling.",
-      slider
+      "Slider Value Readout",
+      "Read-only numeric output Element. Its 7:4 footprint fits three-digit values while retaining the complete global typography for the active size tier.",
+      slider,
+      { category: "informational", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
 
     const trackSlider = window.StudioSlider.create({
@@ -121,9 +125,10 @@
     }
     elementRow(
       "slider-value-input-rail",
-      "Slider Value Input Rail",
-      "Editable numeric rail from StudioSliderInput. Typed values continue to use the canonical slider's bounds, step snapping and shared value.",
-      input
+      "Slider Input Value Readout",
+      "Editable numeric value Element sharing the readout's 7:4 footprint and full global tier typography; typed values retain canonical bounds and step snapping.",
+      input,
+      { category: "interaction-bearing", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
   }
 
