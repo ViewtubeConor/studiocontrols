@@ -12,7 +12,11 @@
         '[data-primitive="StudioSquareIconButtonEffects"]',
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioSegmentedControls"]',
-      ]
+        '[data-primitive="StudioPagination"]',
+      ],
+      specimenTitles: {
+        StudioPagination: "Pagination"
+      }
     },
     {
       id: "text-fields",

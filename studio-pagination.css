@@ -1,0 +1,43 @@
+/* Pagination is a single-row segmented composition. Global tokens own tier geometry and typography. */
+.sc-pagination { display:block; width:100%; min-width:0; }
+.sc-pagination__group {
+  display:inline-flex; align-items:stretch; flex-wrap:nowrap; gap:0;
+  max-width:100%; min-width:0; overflow-x:auto; overflow-y:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius); background:var(--sc-primary);
+  scrollbar-width:thin; overscroll-behavior-x:contain;
+}
+.sc-pagination__button {
+  box-sizing:border-box; display:grid; place-items:center; flex:0 0 auto;
+  width:var(--sc-rail-size); min-width:var(--sc-rail-size); height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size); margin:0; padding:0;
+  border:0; border-radius:0; background:var(--sc-primary); color:#000;
+  font-family:var(--sc-font); font-size:var(--sc-font-size); font-weight:var(--sc-weight);
+  line-height:var(--sc-line); letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case); -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.sc-pagination__button + .sc-pagination__button,
+.sc-pagination__ellipsis + .sc-pagination__button,
+.sc-pagination__button + .sc-pagination__ellipsis,
+.sc-pagination__button + .sc-pagination__button { border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-pagination__button[aria-current="page"] { background:var(--sc-secondary); }
+.sc-pagination__button:disabled:not([aria-current="page"]) { color:var(--sc-rail-disabled-foreground); cursor:not-allowed; opacity:1; }
+.sc-pagination__button[data-held="true"]:not(:disabled) { background:var(--sc-secondary); }
+.sc-pagination__button:active:not(:disabled) { background:var(--sc-secondary); }
+.sc-pagination__button:focus-visible { position:relative; z-index:2; outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus) * -1); }
+.sc-pagination__glyph { display:block; width:var(--sc-rail-glyph-size); height:var(--sc-rail-glyph-size); }
+.sc-pagination__ellipsis {
+  box-sizing:border-box; display:grid; place-items:center; flex:0 0 auto;
+  min-width:var(--sc-rail-size); height:var(--sc-rail-size); padding:0 .25em;
+  border-left:var(--sc-stroke) solid var(--sc-border); background:var(--sc-primary);
+  color:#000; font-family:var(--sc-font); font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight); line-height:var(--sc-line); white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-pagination-gallery { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.sc-pagination-specimen__row { min-width:0; padding:12px; border:1px solid #c7c7c2; background:#f8f8f5; }
+.sc-pagination-specimen__label { margin:0 0 10px; color:#444; font-size:11px; font-weight:900; }
+.sc-pagination-specimen__stage { min-width:0; overflow:hidden; }
+.sc-pagination-specimen__stage .sc-pagination { width:max-content; min-width:100%; }
+@media (prefers-reduced-motion:reduce) { .sc-pagination__button { transition:none; } }
