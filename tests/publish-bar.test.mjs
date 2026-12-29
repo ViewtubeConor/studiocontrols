@@ -73,23 +73,24 @@ test("hours and minutes are adjacent sections with three-column option grids", (
   assert.doesNotMatch(css + js, /pb-g3|pb-scroll/);
 });
 
-test("hour and minute labels are centered above their own grids using fixed Elements", () => {
-  assert.match(js, /data-pb-label="HOUR"/);
-  assert.match(js, /data-pb-label="MIN"/);
-  assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);
-  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
+test("hour and minute headings are simple semantic composition labels, not fixed-label Elements", () => {
+  assert.ok(js.includes('class="pb-time-heading" data-pb-heading role="heading" aria-level="3">HOUR'));
+  assert.ok(js.includes('class="pb-time-heading" data-pb-heading role="heading" aria-level="3">MIN'));
+  assert.doesNotMatch(js, /data-pb-label|StudioFieldLabels\.createFixedLabel/);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*display:flex[^}]*align-items:center[^}]*justify-content:center/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-weight:\s*800/s);
 });
 
-test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
-  assert.match(js, /data-go>SCHEDULE NOW<\/button>/);
-  assert.match(js, /q\("\[data-go\]"\)\.textContent = "SCHEDULE NOW"/);
-  assert.match(js, /pb-foot span.*THAT TIME HAS PASSED/);
-  assert.doesNotMatch(js, /dateText\(s\.date\).*pb-foot/);
+test("publisher menu has a Schedule Now action row with no passed-time status section", () => {
+  assert.match(js, /<div class="pb-action-row"><button[^>]*data-go>SCHEDULE NOW<\/button><\/div>/);
+  assert.doesNotMatch(js, /THAT TIME HAS PASSED|aria-live="polite"|\.pb-foot/);
+  assert.match(js, /q\("\[data-go\]"\)\.disabled = !selectedAvailable/);
 });
 
-test("publisher sections size naturally without fixed date/time or footer ratios", () => {
+test("publisher sections size naturally without fixed date/time or status footer", () => {
   assert.match(css, /\.pb-sides\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/s);
-  assert.match(css, /\.pb-foot\s*\{[^}]*display:\s*flex/);
+  assert.match(css, /\.pb-action-row\s*\{[^}]*display:flex/s);
+  assert.doesNotMatch(js + css, /THAT TIME HAS PASSED|aria-live="polite"|\.pb-foot/);
   assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(0,2fr\) minmax\(0,1fr\)/);
 });
 
@@ -165,8 +166,9 @@ test("calendar month/year navigation uses the canonical Word Controls Arrow Togg
   assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle|createDisclosureButton|data-picker-mount/);
 });
 
-test("hour and minute labels are created through the canonical fixed-label Element source", () => {
-  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
+test("hour and minute headings do not depend on the corrupted fixed-label Element design", () => {
+  assert.match(js, /data-pb-heading/);
+  assert.doesNotMatch(js, /StudioFieldLabels\.createFixedLabel|data-pb-label/);
 });
 
 test("trigger date and time sections share the available row width equally", () => {
@@ -200,14 +202,10 @@ test("publisher trigger remains full width when its two equal sections wrap", ()
   assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
-test("time row removes excess vertical spacing and uses compact same-tier fixed labels", () => {
-  assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\) var\(--sc-dropdown-menu-padding\) var\(--sc-dropdown-menu-padding\)/s);
-  assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
-  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /--sc-pb-label-height:\s*var\(--sc-fl-height\)/);
-  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.68\)/);
-  assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
-  assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
+test("hour and minute headings use simple spacing and no fixed-label tier overrides", () => {
+  assert.match(css, /\.pb-time-group\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* \.55\)/s);
+  assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
 
@@ -218,8 +216,8 @@ test("date trigger has a canonical up/down day stepper beside the month/day valu
   assert.match(js, /addDays\(s\.date,\s*delta\)/);
 });
 
-test("Schedule Now row is first in the open menu and successful activation closes it", () => {
-  assert.match(js, /<div class="pb-foot"[\s\S]*?<div class="pb-sides">/);
+test("Schedule Now action row is first in the open menu and successful activation closes it", () => {
+  assert.match(js, /<div class="pb-action-row"><button[^>]*data-go>SCHEDULE NOW<\/button><\/div>[\s\S]*?<div class="pb-sides">/);
   assert.match(js, /if \(d\.go !== undefined\)[\s\S]*?setOpen\(false\)[\s\S]*?publishschedule/);
 });
 
@@ -247,18 +245,18 @@ test("calendar controller inherits canonical word-control geometry and typograph
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
-test("Schedule Now has no unused horizontal panel inset and the menu uses compact section spacing", () => {
-  assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
-  assert.match(css, /\.pb-foot\s*\{[^}]*padding:[^;]*0\s*0\s*0/s);
-  assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
+test("Schedule Now action row has no status slot or horizontal inset", () => {
+  assert.match(css, /\.pb-action-row\s*\{[^}]*justify-content:flex-start[^}]*padding:var\(--sc-dropdown-menu-padding\) 0 0/s);
+  assert.doesNotMatch(js, /THAT TIME HAS PASSED|aria-live="polite"|\.pb-foot/);
   assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
 });
 
-test("hour and minute fixed labels and option text use compact tier-scaled sizing", () => {
-  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-fl-height\) \* \.68\)[^}]*translate:0 0/s);
+test("hour and minute heading and option text use clean tier-scaled sizing", () => {
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-weight:\s*800/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
-  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
+  assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
 
@@ -290,12 +288,24 @@ test("quick-date labels are larger but use a reduced text weight", () => {
   assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-weight:\\s*750/s);
 });
 
-test("hour and minute fixed labels use compact same-tier geometry without floating margins", () => {
-  assert.match(css, /\.pb-heads\\s*\\{[^}]*height:var\\(--sc-fl-height\\)/s);
-  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\\s*\\{[^}]*margin:\\s*0[^}]*padding:\\s*0/s);
-  assert.match(css, /\.pb-heads \.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-fl-height\\) \\* \.68\\)/s);
+test("hour and minute headings use simple semantic composition styling", () => {
+  assert.match(js, /data-pb-heading/);
+  assert.doesNotMatch(js, /data-pb-label|StudioFieldLabels\.createFixedLabel/);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* \.55\)/s);
+  assert.match(css, /\.pb-time-heading\s*\{[^}]*font-weight:\s*800/s);
+  assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
 test("Schedule Now footer only reserves vertical spacing, not unused left or right space", () => {
   assert.match(css, /\.pb-foot\\s*\\{[^}]*padding:[^;]*0\\s*0\\s*0/s);
+});
+
+
+test("past time options are disabled individually and refresh as time advances", () => {
+  assert.match(js, /const isTimeAvailable = \(dateIso, minutes, now = new Date\(\)\)/);
+  assert.match(js, /isTimeAvailable\(s\.date, hour \* 60 \+ 55, now\)/);
+  assert.match(js, /isTimeAvailable\(s\.date, hourMinutes \+ Number\(b\.dataset\.m\), now\)/);
+  assert.match(js, /setInterval\(paintTime, 30000\)/);
+  assert.match(js, /clearInterval\(timeAvailabilityTimer\)/);
+  assert.match(js, /selectedAvailable/);
 });
