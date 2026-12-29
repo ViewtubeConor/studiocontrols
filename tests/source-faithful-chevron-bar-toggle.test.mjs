@@ -34,6 +34,8 @@ test("bar toggle cells are directly selectable, keyboard reachable buttons", asy
   assert.match(js, /cell\.addEventListener\(["']click["']/);
   assert.match(js, /selectCell\(index\)/);
   assert.match(js, /aria-pressed/);
+  assert.match(js, /meter\.setAttribute\(["']role["'],["']meter["']\)/);
+  assert.match(js, /meter\.setAttribute\(["']aria-valuenow["']/);
   assert.match(js, /cell\.dataset\.active\s*=\s*String\(index\s*<\s*filled\)/);
 });
 

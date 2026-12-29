@@ -207,6 +207,12 @@
     const tooltip = document.createElement("span");
     tooltip.className = "sc-bar-tooltip";
     tooltip.setAttribute("aria-hidden","true");
+    const meter = document.createElement("span");
+    meter.className = "sc-bar-meter-sr-only";
+    meter.setAttribute("role","meter");
+    meter.setAttribute("aria-label",label+" level");
+    meter.setAttribute("aria-valuemin","0");
+    meter.setAttribute("aria-valuemax","100");
     const filledCount = () => Math.max(0,Math.min(count,Math.round(percent/100*count)));
     const clearCellAnimation = () => {
       animationGeneration++;
@@ -275,6 +281,7 @@
         bars.append(tooltip);
       }
       bars.setAttribute("aria-label",label+" level "+Math.round(percent)+" percent");
+      meter.setAttribute("aria-valuenow",String(Math.round(percent)));
       bars.dataset.barCount=String(count);
       root.dataset.value=String(Math.round(percent));
       if(left) left.disabled=disabled || percent<=0;
@@ -304,8 +311,9 @@
       if(disabled) return;
       const previousFilled=filledCount();
       const at=Math.round(percent/stepSize())*stepSize();
-      percent=Math.max(0,Math.min(100,at+direction*stepSize()));
-      if(percent===root.dataset.value*1) return;
+      const nextPercent=Math.max(0,Math.min(100,at+direction*stepSize()));
+      if(nextPercent===percent) return;
+      percent=nextPercent;
       paint(previousFilled,true);
       flashTooltip();
       root.dispatchEvent(new CustomEvent("barchange",{bubbles:true,detail:{value:percent}}));
@@ -322,7 +330,7 @@
     left.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(-1);}});
     right.addEventListener("keydown",(event)=>{if(event.key===" "||event.key==="Enter"){event.preventDefault();step(1);}});
     const focus=focusContract(root);
-    root.append(leftRail,bars,rightRail);
+    root.append(leftRail,bars,rightRail,meter);
     const measure=()=>{
       if(barCount) return;
       const metric=metrics[activeSize]||metrics.standard;
