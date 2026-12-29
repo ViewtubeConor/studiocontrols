@@ -3,13 +3,6 @@
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector('[data-primitive="StudioToolboxModule"]')) return;
 
-  const expandIcon = (size, kind) => `
-    <svg class="sc-vt-disclosure-icon sc-vt-disclosure-icon--${kind}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-      ${kind === "expand"
-        ? '<path d="M15 15 21 21M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M9 9 3 3"/>'
-        : '<path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8M9 19.8V15H4.2M9 15l-6 6M15 4.2V9h4.8M15 9l6-6M9 4.2V9H4.2M9 9 3 3"/>'}
-    </svg>`;
-
   const icon = (kind, size) => {
     const paths = {
       layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
@@ -25,10 +18,8 @@
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${paths[kind]}</svg>`;
   };
 
-  const disclosure = (id, label, size, open = true) => `
-    <button class="sc-vt-module-toggle" type="button" data-vt-demo-toggle aria-expanded="${open}" aria-controls="${id}" aria-label="${open ? "Collapse" : "Expand"} ${label}">
-      <span class="sc-vt-disclosure-stack">${expandIcon(size, "expand")}${expandIcon(size, "shrink")}</span>
-    </button>`;
+  const disclosure = (id, label, open = true) => `
+    <span data-vt-demo-toggle-mount data-controls="${id}" data-label="${label}" data-expanded="${open}"></span>`;
 
   const levelTwo = ({ title, iconName, id, value, option, tierOffset = -2 }) => `
     <section class="sc-vt-level-2 sc-tier-scope sc-vt-reference-scope" data-vt-demo-level="2" data-size-tier-scope="composition" data-size-tier-base="supreme" data-size-tier-base-desktop="supreme" data-size-tier-base-mobile="standard" data-size-tier-offset="${tierOffset}" data-size-tier-policy="largest" aria-label="${title}">
@@ -48,7 +39,7 @@
       <header class="sc-vt-subtoolbox-header">
         <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon(glyph, 28)}</span>
         <h4 class="sc-vt-subtoolbox-title">${title}</h4>
-        ${disclosure(id, title, 30, open)}
+        ${disclosure(id, title, open)}
       </header>
       <div class="sc-vt-module-content" id="${id}" aria-hidden="${!open}" ${open ? "" : "inert"}>
         <div class="sc-vt-subtoolbox-body">${body}</div>
@@ -109,7 +100,7 @@
         <header class="sc-vt-toolbox-header">
           <span class="sc-vt-toolbox-rail" aria-hidden="true">${icon("layers", 34)}</span>
           <h3 class="sc-vt-toolbox-title">STUDIO SYSTEMS TOOLBOX</h3>
-          ${disclosure("vt-demo-main-body", "Studio Systems Toolbox", 34)}
+          ${disclosure("vt-demo-main-body", "Studio Systems Toolbox")}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-main-body"><div class="sc-vt-toolbox-body">${mainBody}</div></div>
       </section>
@@ -133,7 +124,7 @@
         <header class="sc-vt-subtoolbox-header">
           <span class="sc-vt-subtoolbox-rail" aria-hidden="true">${icon("sliders", 28)}</span>
           <h4 class="sc-vt-subtoolbox-title">SUB-TOOLBOX MODULE</h4>
-          ${disclosure("vt-demo-sub-body", "SubToolbox Module", 30)}
+          ${disclosure("vt-demo-sub-body", "SubToolbox Module")}
         </header>
         <div class="sc-vt-module-content" id="vt-demo-sub-body">
           <div class="sc-vt-subtoolbox-body">
@@ -153,6 +144,21 @@
 
   host.append(main, sub);
 
+  // Replace disclosure placeholders with the shared rail Element factory.
+  host.querySelectorAll("[data-vt-demo-toggle-mount]").forEach(mount => {
+    const expanded = mount.dataset.expanded === "true";
+    const label = mount.dataset.label || "Toolbox section";
+    const toggle = window.StudioRailElements.createToolboxTransformButton({
+      expanded,
+      label: (expanded ? "Collapse " : "Expand ") + label,
+      className: "sc-vt-module-toggle sc-rail-element sc-rail-element--toolbox-transform"
+    });
+    toggle.dataset.vtDemoToggle = "";
+    toggle.dataset.vtLabel = label;
+    toggle.setAttribute("aria-controls", mount.dataset.controls);
+    mount.replaceWith(toggle);
+  });
+
   // app.js rendered the base specimens before this file mounted; re-apply the
   // selected tier so these late-mounted compositions start at the active size.
   document.querySelector('#size-tier')?.dispatchEvent(new Event('change', { bubbles: true }));
@@ -160,12 +166,10 @@
   host.addEventListener("click", (event) => {
     const toggle = event.target.closest("[data-vt-demo-toggle]");
     if (!toggle || !host.contains(toggle)) return;
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    const next = !expanded;
+    const next = toggle.getAttribute("aria-expanded") === "true";
     const panel = document.getElementById(toggle.getAttribute("aria-controls"));
     const shell = toggle.closest("[data-vt-demo-shell]");
-    toggle.setAttribute("aria-expanded", String(next));
-    toggle.setAttribute("aria-label", (next ? "Collapse " : "Expand ") + toggle.getAttribute("aria-label").replace(/^(Collapse|Expand) /, ""));
+    toggle.setAttribute("aria-label", (next ? "Collapse " : "Expand ") + (toggle.dataset.vtLabel || "Toolbox section"));
     shell.dataset.open = String(next);
     panel?.setAttribute("aria-hidden", String(!next));
     panel?.toggleAttribute("inert", !next);
