@@ -73,97 +73,6 @@
   const standIn = (tone) => window.StudioThumbnailContainer.createPlaceholder(tone);
   const tag = (iconKind, label, ariaLabel) => '<span class="vt-studio-split-left-spectrum-tag" role="img" aria-label="' + ariaLabel + '"><span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">' + icon(iconKind) + '</span><span class="vt-studio-split-left-spectrum-tag__text" aria-hidden="true">' + label + '</span></span>';
 
-  // Holds the shared interaction-focus state for the same 1500ms as the other value toggles.
-  const holdFocus = (node) => {
-    let timer = null;
-    const pulse = () => {
-      node.dataset.vtInteractionFocus = "true";
-      if (timer !== null) window.clearTimeout(timer);
-      timer = window.setTimeout(() => { delete node.dataset.vtInteractionFocus; timer = null; }, 1500);
-    };
-    node.addEventListener("pointerdown", pulse, true);
-    node.addEventListener("click", pulse, true);
-    node.addEventListener("focusin", pulse);
-  };
-
-  // Side toggle with the same DOM contract as createWordControl({ layout: "side" }) in word-toggles.js.
-  const glyph = (direction) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + (direction === "up" ? "m18 15-6-6-6 6" : "m6 9 6 6 6-6") + '"/></svg>';
-  const sideToggle = ({ id, label, options, value, arrowSide, onChange }) => {
-    let current = Math.max(0, options.indexOf(value));
-    const root = document.createElement("div");
-    root.className = "sc-word-control";
-    root.dataset.layout = "side";
-    root.dataset.arrowSide = arrowSide;
-    root.dataset.controlId = id;
-    root.setAttribute("role", "group");
-    root.setAttribute("aria-label", label);
-    const face = document.createElement("span");
-    face.className = "sc-word-face";
-    face.setAttribute("aria-live", "polite");
-    face.setAttribute("aria-atomic", "true");
-    const paint = (direction) => {
-      const text = document.createElement("span");
-      text.textContent = options[current];
-      face.replaceChildren(text);
-      face.title = options[current];
-      root.dataset.value = options[current];
-      face.dataset.motion = direction > 0 ? "next" : direction < 0 ? "previous" : "rest";
-    };
-    const step = (direction) => {
-      current = (current + direction + options.length) % options.length;
-      paint(direction);
-      onChange(options[current]);
-    };
-    const rail = document.createElement("span");
-    rail.className = "sc-word-rail sc-split-rail";
-    rail.dataset.rail = arrowSide === "left" ? "start" : "end";
-    ["up", "down"].forEach((direction) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "sc-side-action";
-      button.setAttribute("aria-label", direction === "up" ? "Previous option" : "Next option");
-      button.innerHTML = glyph(direction);
-      button.addEventListener("click", () => step(direction === "up" ? -1 : 1));
-      rail.append(button);
-    });
-    paint(0);
-    if (arrowSide === "left") root.append(rail, face); else root.append(face, rail);
-    root.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowUp") { event.preventDefault(); step(-1); }
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") { event.preventDefault(); step(1); }
-    });
-    holdFocus(root);
-    return root;
-  };
-
-  // [left word toggle] | SORT BY: / :VIDEOS | [right word toggle], at the compact tier.
-  const labeledFilterToggle = ({ id, onFormat, onSort }) => {
-    const root = document.createElement("div");
-    root.className = "sc-double-side-toggle sc-labeled-double-side-toggle sc-video-catalog-filter-toggle sc-scope";
-    root.dataset.controlId = id;
-    root.dataset.size = "compact";
-    root.dataset.fixedSize = "compact";
-    root.dataset.vtStudioControl = "true";
-    root.dataset.vtStudioValueToggle = "double";
-    root.dataset.variant = "v1";
-    root.dataset.rightAppearance = "primary";
-    root.setAttribute("role", "group");
-    root.setAttribute("aria-label", "Filter and sort videos");
-    const left = document.createElement("div");
-    left.className = "sc-double-side";
-    left.append(sideToggle({ id: id + "-left", label: "Filter videos by format", options: FORMATS, value: FORMATS[0], arrowSide: "left", onChange: onFormat }));
-    const label = document.createElement("span");
-    label.className = "sc-labeled-double-side-toggle__label";
-    label.setAttribute("aria-hidden", "true");
-    label.innerHTML = '<span class="sc-labeled-double-side-toggle__label-line">SORT BY:</span><span class="sc-labeled-double-side-toggle__label-line">:VIDEOS</span>';
-    const right = document.createElement("div");
-    right.className = "sc-double-side";
-    right.append(sideToggle({ id: id + "-right", label: "Sort videos", options: SORTS, value: SORTS[0], arrowSide: "right", onChange: onSort }));
-    root.append(left, label, right);
-    holdFocus(root);
-    return root;
-  };
-
   // Fixed double-split search input: X (clear) on the left rail, magnifier on the right rail.
   const searchField = (id) => inputField(id, "simple", "double")
     .replace(rail("search", "start"), '<button class="sc-rail sc-split-rail" type="button" data-rail="start" data-vc-clear aria-label="Clear search">' + icon("x") + '</button>')
@@ -186,7 +95,7 @@
     root.dataset.open = "false";
     root.innerHTML =
       '<button class="sc-control sc-split-shell sc-split-control sc-video-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-end-rail="true" data-vc-trigger aria-label="Video catalog" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + uid + '-list">' +
-        '<span class="sc-rail sc-split-rail sc-video-thumb-rail" data-rail="start" aria-hidden="true" data-vc-trigger-thumb></span>' +
+        '<span class="sc-video-thumb-rail" aria-hidden="true" data-vc-trigger-thumb></span>' +
         '<span class="sc-split-label sc-face"><span class="sc-video-trigger-title" data-vc-title></span></span>' +
         rail("chevron", "end", 'data-chevron-rail="true"') +
       '</button>' +
@@ -247,11 +156,27 @@
     const footer = $("[data-vc-footer]");
     const title = $("[data-vc-title]");
     const input = $(".sc-input");
-    $("[data-vc-filters]").append(labeledFilterToggle({
+    const filterToggle = window.StudioWordToggles.labeledDoubleSideToggle({
       id: uid + "-filter",
-      onFormat: (value) => { state.format = value; renderAll(true); },
-      onSort: (value) => { state.sort = value; renderAll(true); },
-    }));
+      centerLabel: "SORT BY:",
+      centerSecondaryLabel: ":VIDEOS",
+      left: { label: "Filter videos by format", options: FORMATS, value: FORMATS[0] },
+      right: { label: "Sort videos", options: SORTS, value: SORTS[0] },
+    });
+    filterToggle.classList.add("sc-video-catalog-filter-toggle", "sc-scope");
+    filterToggle.dataset.size = "compact";
+    filterToggle.dataset.fixedSize = "compact";
+    filterToggle.addEventListener("wordchange", (event) => {
+      const controlId = event.target?.dataset?.controlId || "";
+      if (controlId === uid + "-filter-left") {
+        state.format = event.detail.value;
+        renderAll(true);
+      } else if (controlId === uid + "-filter-right") {
+        state.sort = event.detail.value;
+        renderAll(true);
+      }
+    });
+    $("[data-vc-filters]").append(filterToggle);
 
     const visible = () => {
       const needle = state.query.trim().toLocaleLowerCase();
