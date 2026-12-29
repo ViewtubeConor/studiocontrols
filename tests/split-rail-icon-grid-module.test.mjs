@@ -33,7 +33,7 @@ test("grid sizing and typography resolve from the selected global Studio tier", 
   assert.match(css, /height:\s*var\(--sc-rail-size\)/);
   assert.match(css, /font-size:\s*var\(--sc-font-size\)/);
   assert.match(css, /font-weight:\s*var\(--sc-weight\)/);
-  assert.match(css, /border-width:\s*var\(--sc-stroke\)/);
+  assert.match(css, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
 });
 
 test("grid cells are empty and row and column boundaries follow shared split geometry", async () => {
