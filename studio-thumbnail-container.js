@@ -90,6 +90,7 @@
     if (!module) throw new Error("Unable to create Thumbnail Container module variant");
     const body = module.querySelector(".sc-module-body");
     if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
+    if (module.matches("details.sc-collapsing")) module.open = true;
     module.dataset[attribute] = split;
     const preview = createSideLabelVariant({ kind, label, placeholderTone: tone });
     preview.classList.add("sc-thumbnail-container-module-preview");
