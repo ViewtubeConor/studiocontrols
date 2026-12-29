@@ -1,10 +1,13 @@
 # Closeable badges
 
-One closeable badge design in each of the five size tiers.
+The Closeable Badges family includes the original closeable badge and two additive variants:
 
-- Borderless pill, height = tier height - 2 x stroke, centered in the full tier slot (one stroke above and below).
-- Primary fill, label in 50% primary mixed with white, label typography from the same global tokens as a button.
-- Close circle: secondary fill, primary X, 0.8 x badge height; X is 60% of the circle (12-unit grid, 2.5 to 9.5, stroke 2.5); gap 0.3 x and end inset 0.1 x badge height.
-- Click: the circle swaps primary and secondary three times (180ms each), then the badge fades out over 1s and is removed. Reduced motion skips the swap and the fade.
+- **Original closeable badge:** label plus one trailing X action circle.
+- **Editable closeable badge:** label plus pencil and X action circles.
+- **Ranked editable closeable badge:** label plus pencil, X and a non-interactive rank circle.
 
-The earlier four-layout `closable-badges.js` family (note the spelling) is a separate, older specimen.
+The original implementation remains in `closeable-badges.js` / `closeable-badges.css`. The editable extensions live in `editable-closeable-badges.js` / `editable-closeable-badges.css` and reuse the original badge's global tier geometry and action-circle proportions.
+
+The ranked variant accepts the real integer tag rank (1–100) and its resolved color. ViewTube owns ranking analysis and color resolution; Studio Controls owns presentation. The standalone library includes `tag-rank-colors.js` as a parity adapter for ViewTube's current five-band palette. It does not introduce a runtime dependency on ViewTube.
+
+See [Editable and Ranked Closeable Badges](./editable-ranked-closeable-badges.md) for the component API, interaction contract, rank-color source, ownership boundaries and verification requirements.
