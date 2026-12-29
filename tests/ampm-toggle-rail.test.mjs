@@ -96,3 +96,11 @@ test("AM/PM rail changes exactly one selected value and respects disabled state"
   assert.equal(rail.getValue(), "AM");
   assert.equal(pm.disabled, true);
 });
+
+test("AM/PM toggle owns only its outer perimeter and never adds a second side-action edge", () => {
+  assert.match(railJs, /railClass\s*=\s*"sc-ampm-toggle-rail"/);
+  assert.match(railJs, /button\.className\s*=\s*"sc-ampm-toggle__option"/);
+  assert.doesNotMatch(railJs, /sc-side-action sc-ampm-toggle__option/);
+  assert.match(railCss, /\.sc-ampm-toggle-rail\s*\{[^}]*border-inline:\s*0/s);
+  assert.match(railCss, /\.sc-ampm-toggle-rail\s*>\s*\.sc-ampm-toggle__option\s*\{[^}]*border-inline:\s*0/s);
+});
