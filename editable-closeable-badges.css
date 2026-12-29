@@ -1,6 +1,6 @@
 /* Canonical circle buttons retain their original class and geometry. */
 .sc-closeable-badge-slot[data-variant="editable"]{position:relative}
-.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge{--cb-gap:calc(var(--cb-rail)*.08)}
+.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close{margin-left:calc(var(--cb-rail)*-.22)}
 .sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
 .sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
 .sc-closeable-badge__editor.sc-te-item{position:absolute;z-index:3;left:0;top:50%;height:var(--cb-height);width:max-content;max-width:min(100vw,calc(100vw - 24px));transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity var(--sc-focus-fade) ease-out}
