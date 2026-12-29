@@ -119,7 +119,7 @@
           emit("publishchange");
         }
       });
-      dateStepper.dataset.dateStepper = "true";
+      dateStepper.setAttribute("data-date-stepper", "true");
       q(".pb-date-stack").replaceWith(dateStepper);
     };
     q("[data-hours]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-h="${i + 1}"`, i + 1)).join("");
