@@ -111,7 +111,7 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(js.includes('class="pb-q-date"'));
   assert.ok(css.includes(".pb-quick { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));"));
   assert.ok(css.includes("min-height:calc(var(--sc-height) * 1.2)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .42)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
 test("calendar period navigation is the canonical Word Controls double-sided Arrow Toggle", () => {
@@ -122,11 +122,10 @@ test("calendar period navigation is the canonical Word Controls double-sided Arr
   assert.doesNotMatch(js, /data-calendar-period|pb-arrow-toggle/);
 });
 
-test("trigger fills its available width in both natural and stacked layouts", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
-  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
-  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
+test("trigger fills its available width with equal date and time columns", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*flex:\s*1 1 0/s);
+  assert.match(css, /\.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 0/s);
 });
 
 
@@ -144,7 +143,7 @@ test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three
   assert.ok(!js.includes("+1 WEEK") && !js.includes('"SATURDAY"'));
   assert.ok(css.includes("grid-template-columns:repeat(3,minmax(0,1fr))"));
   assert.ok(css.includes("min-height:calc(var(--sc-height) * 1.2)"));
-  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
+  assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .42)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
 
@@ -170,9 +169,10 @@ test("hour and minute labels are created through the canonical fixed-label Eleme
   assert.match(js, /StudioFieldLabels\.createFixedLabel/);
 });
 
-test("trigger date and time sections use natural content widths, not a fractional split", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
-  assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(max-content,1fr\) max-content/);
+test("trigger date and time sections share the available row width equally", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*flex:\s*1 1 0/s);
+  assert.match(css, /\.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 0/s);
 });
 
 test("field label source exposes the reusable fixed-label Element factory", () => {
@@ -194,19 +194,18 @@ test("calendar header is rebuilt from the shared Word Controls Arrow Toggle sour
   assert.doesNotMatch(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["left",\s*"right"\]/);
 });
 
-test("publisher trigger remains full width when its two sections wrap", () => {
+test("publisher trigger remains full width when its two equal sections wrap", () => {
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
   assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
   assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
-test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
+test("time row removes excess vertical spacing and uses compact same-tier fixed labels", () => {
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\) var\(--sc-dropdown-menu-padding\) var\(--sc-dropdown-menu-padding\)/s);
   assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
-  assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-height-(mini|compact|medium|standard|supreme|macro|titanic)\)/);
-  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.7\)/);
+  assert.match(css, /--sc-pb-label-height:\s*var\(--sc-fl-height\)/);
+  assert.match(css, /--sc-fl-font:\s*calc\(var\(--sc-fl-height\) \* \.68\)/);
   assert.match(fieldLabelCss, /--sc-fl-height-supreme:\s*28px/);
   assert.match(fieldLabelCss, /--sc-fl-height-titanic:\s*42px/);
 });
@@ -248,15 +247,16 @@ test("calendar controller inherits canonical word-control geometry and typograph
   assert.match(controls, /data-layout="arrow"\]\[data-arrow-side="double"\][\s\S]*?grid-template-columns:var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/);
 });
 
-test("Schedule Now is left-aligned without an empty leading spacer and the menu uses compact section spacing", () => {
+test("Schedule Now has no unused horizontal panel inset and the menu uses compact section spacing", () => {
   assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
+  assert.match(css, /\.pb-foot\s*\{[^}]*padding:[^;]*0\s*0\s*0/s);
   assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
   assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
   assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
 });
 
-test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
-  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)[^}]*translate:0 0/s);
+test("hour and minute fixed labels and option text use compact tier-scaled sizing", () => {
+  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-fl-height\) \* \.68\)[^}]*translate:0 0/s);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
@@ -277,4 +277,25 @@ test("calendar controller keeps month navigation chronological across year bound
   assert.match(js, /monthByLabel/);
   assert.match(js, /canStep:[^\n]*calendarMonths\[0\]\.label[^\n]*calendarMonths\[calendarMonths\.length - 1\]\.label/);
   assert.match(js, /addMonths\(firstMonth,\s*index\)/);
+});
+
+
+test("weekday headings are larger and lighter than calendar date numerals", () => {
+  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-size:min\\(/s);
+  assert.match(css, /\.pb-week span\\s*\\{[^}]*font-weight:\\s*700/s);
+});
+
+test("quick-date labels are larger but use a reduced text weight", () => {
+  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-size:calc\\(var\\(--sc-font-size\\) \\* \.42\\)/s);
+  assert.match(css, /\.pb-q-label\\s*\\{[^}]*font-weight:\\s*750/s);
+});
+
+test("hour and minute fixed labels use compact same-tier geometry without floating margins", () => {
+  assert.match(css, /\.pb-heads\\s*\\{[^}]*height:var\\(--sc-fl-height\\)/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\\s*\\{[^}]*margin:\\s*0[^}]*padding:\\s*0/s);
+  assert.match(css, /\.pb-heads \.sc-fl-tag\\s*\\{[^}]*font-size:calc\\(var\\(--sc-fl-height\\) \\* \.68\\)/s);
+});
+
+test("Schedule Now footer only reserves vertical spacing, not unused left or right space", () => {
+  assert.match(css, /\.pb-foot\\s*\\{[^}]*padding:[^;]*0\\s*0\\s*0/s);
 });
