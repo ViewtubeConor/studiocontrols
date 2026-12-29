@@ -75,8 +75,8 @@
   // existing StudioSlider / StudioSliderInput factories and their shared CSS.
   if (window.StudioSlider?.create) {
     const slider = window.StudioSlider.create({
-      id: "element-slider-value-rail", label: "Slider value", value: 65,
-      min: 0, max: 99, step: 1, precision: 0, layout: "left"
+      id: "element-slider-value-rail", label: "Slider value", value: 100,
+      min: 0, max: 100, step: 1, precision: 0, layout: "left"
     });
     const valueRail = slider.querySelector(".sc-slider-readout");
     hideSiblings(slider, valueRail);
@@ -113,8 +113,8 @@
 
   if (window.StudioSliderInput?.create) {
     const input = window.StudioSliderInput.create({
-      id: "element-slider-value-input", label: "Slider value", value: 65,
-      min: 0, max: 99, step: 1, resetValue: 50
+      id: "element-slider-value-input", label: "Slider value", value: 100,
+      min: 0, max: 100, step: 1, resetValue: 50
     });
     const inputSlider = input.querySelector(".sc-slider-control");
     const valueField = input.querySelector(".sc-slider-input__field");
