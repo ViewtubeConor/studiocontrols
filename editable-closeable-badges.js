@@ -1,62 +1,49 @@
 /**
- * Editable closeable badge variants.
- * Extends the canonical StudioCloseableBadges API without changing its original specimen.
- * The ranked variant accepts ViewTube's resolved rankColor, or uses the synchronized
- * standalone palette adapter when running inside the Studio Controls reference library.
+ * Editable closeable tag.
+ * The existing Tags subgroup 2 closeable badge is the literal DOM/CSS template.
+ * The pencil is inserted immediately before its existing X button and uses the
+ * exact same .sc-closeable-badge__close class; no second circle style is defined.
  */
 (() => {
   "use strict";
   if (typeof document === "undefined") return;
-  const base = globalThis.StudioCloseableBadges;
-  if (!base) return;
 
-  const X_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>';
-  const PENCIL_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 8.9 8.55 2.35a1.05 1.05 0 0 1 1.48 0l.22.22a1.05 1.05 0 0 1 0 1.48L3.7 10.6 1.7 11z"/><path d="m7.8 3.1 1.1 1.1M2 8.9l1.1 1.1"/></svg>';
+  const SOURCE_SELECTOR = '#direct-primitives [data-primitive="StudioCloseableBadge"] .sc-closeable-badge-slot:not([data-variant="editable"])';
+  const PENCIL_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 10 1.1-3.1L8.7 1.3a1.1 1.1 0 0 1 1.6 0l.1.1a1.1 1.1 0 0 1 0 1.6L4.8 9.6 2 10Z"/><path d="m7.8 2.2 2 2"/></svg>';
 
-  const makeAction = (action, label, markup) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = action === "edit"
-      ? "sc-closeable-badge__close sc-closeable-badge__edit"
-      : "sc-closeable-badge__close sc-closeable-badge__remove";
-    button.setAttribute("aria-label", `${action === "edit" ? "Edit" : "Remove"} ${label}`);
-    button.innerHTML = markup;
-    return button;
-  };
+  const createEditableBadge = ({
+    label = "EDITABLE TAG",
+    onLabelChange = () => {},
+    onRemove = () => {},
+    className = ""
+  } = {}) => {
+    const sourceSlot = document.querySelector(SOURCE_SELECTOR);
+    if (!sourceSlot) return null;
 
-  const createBadge = ({ label, rank, rankColor, onLabelChange, onRemove, onRankChange, className, disabled }) => {
-    const initialLabel = String(label ?? "");
-    const slot = document.createElement("span");
-    slot.className = `sc-closeable-badge-slot sc-closeable-badge-slot--editable ${className || ""}`.trim();
-    slot.dataset.variant = rank === undefined ? "editable" : "ranked-editable";
+    // Clone subgroup 2's existing closeable badge. Its pill, label and X remain
+    // the original production markup and inherit the original source stylesheet.
+    const slot = sourceSlot.cloneNode(true);
+    slot.dataset.variant = "editable";
+    if (className) slot.classList.add(...String(className).split(/\s+/).filter(Boolean));
 
-    const badge = document.createElement("span");
-    badge.className = "sc-closeable-badge sc-closeable-badge--editable";
+    const badge = slot.querySelector(".sc-closeable-badge");
+    const labelNode = slot.querySelector(".sc-closeable-badge__label");
+    const close = slot.querySelector(".sc-closeable-badge__close");
+    if (!badge || !labelNode || !close) return null;
+
+    const initialLabel = String(label ?? "").trim();
     badge.dataset.badge = initialLabel;
-    if (disabled) badge.dataset.disabled = "true";
-
-    const labelNode = document.createElement("span");
-    labelNode.className = "sc-closeable-badge__label";
     labelNode.textContent = initialLabel;
-    badge.append(labelNode);
+    close.dataset.action = "remove";
+    close.setAttribute("aria-label", `Remove ${initialLabel}`);
 
-    const edit = makeAction("edit", initialLabel, PENCIL_ICON);
-    const close = makeAction("remove", initialLabel, X_ICON);
-    edit.disabled = close.disabled = Boolean(disabled);
-    badge.append(edit, close);
-
-    let rankNode = null;
-    if (rank !== undefined) {
-      rankNode = document.createElement("span");
-      rankNode.className = "sc-closeable-badge__rank";
-      rankNode.textContent = String(rank);
-      rankNode.style.setProperty("--cb-rank-color", rankColor);
-      rankNode.setAttribute("role", "img");
-      rankNode.setAttribute("aria-label", `Tag rank ${rank}`);
-      rankNode.title = `Tag rank #${rank}`;
-      badge.append(rankNode);
-    }
-    slot.append(badge);
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = close.className;
+    edit.dataset.action = "edit";
+    edit.setAttribute("aria-label", `Edit ${initialLabel}`);
+    edit.innerHTML = PENCIL_ICON;
+    close.before(edit);
 
     const setLabel = (nextLabel) => {
       const value = String(nextLabel ?? "").trim();
@@ -68,7 +55,8 @@
       edit.setAttribute("aria-label", `Edit ${value}`);
       close.setAttribute("aria-label", `Remove ${value}`);
       badge.dispatchEvent(new CustomEvent("sc-badge-edit", {
-        bubbles: true, detail: { previousLabel, label: value }
+        bubbles: true,
+        detail: { previousLabel, label: value }
       }));
       onLabelChange(value, previousLabel);
       return true;
@@ -83,114 +71,63 @@
       labelNode.hidden = false;
       current.remove();
     };
+
     const startEditing = () => {
-      if (disabled || input) return;
+      if (input || badge.dataset.fading === "true") return;
       input = document.createElement("input");
       input.type = "text";
       input.className = "sc-closeable-badge__input";
       input.value = badge.dataset.badge;
-      input.setAttribute("aria-label", `Edit badge label: ${badge.dataset.badge}`);
+      input.setAttribute("aria-label", `Edit tag text: ${badge.dataset.badge}`);
       labelNode.hidden = true;
       labelNode.after(input);
       input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") { event.preventDefault(); finishEditing(true); }
-        if (event.key === "Escape") { event.preventDefault(); finishEditing(false); }
+        if (event.key === "Enter") {
+          event.preventDefault();
+          finishEditing(true);
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          finishEditing(false);
+        }
       });
       input.addEventListener("blur", () => finishEditing(true), { once: true });
       input.focus();
       input.select();
     };
 
-    const remove = () => {
-      if (disabled || badge.dataset.swapping === "true" || badge.dataset.fading === "true") return;
-      const reduced = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      const finish = () => {
-        badge.dataset.fading = "true";
-        let removed = false;
-        const detach = () => {
-          if (removed) return;
-          removed = true;
-          badge.dispatchEvent(new CustomEvent("sc-badge-remove", {
-            bubbles: true, detail: { label: badge.dataset.badge }
-          }));
-          try { onRemove(badge.dataset.badge); } finally { slot.remove(); }
-        };
-        if (reduced) { detach(); return; }
-        badge.addEventListener("transitionend", (event) => {
-          if (event.target === badge && event.propertyName === "opacity") detach();
-        }, { once: true });
-        setTimeout(detach, 1100);
-      };
-      if (reduced) { finish(); return; }
-      badge.dataset.swapping = "true";
-      close.dataset.swapping = "true";
-      close.addEventListener("animationend", finish, { once: true });
-    };
-
-    edit.addEventListener("click", startEditing);
-    close.addEventListener("click", remove);
-
-    const setRank = (nextRank, nextColor) => {
-      if (!rankNode) return false;
-      const color = nextColor || globalThis.StudioTagRankColors?.getTagRankColor(nextRank);
-      if (!Number.isInteger(nextRank) || nextRank < 1 || nextRank > 100 || !color) return false;
-      rankNode.textContent = String(nextRank);
-      rankNode.style.setProperty("--cb-rank-color", color);
-      rankNode.setAttribute("aria-label", `Tag rank ${nextRank}`);
-      rankNode.title = `Tag rank #${nextRank}`;
-      onRankChange(nextRank, color);
-      return true;
-    };
+    // The base specimen delegates clicks from this section to its original X
+    // class. Stop only the pencil click so the shared class cannot trigger removal.
+    edit.addEventListener("click", (event) => {
+      event.stopPropagation();
+      startEditing();
+    });
+    close.addEventListener("click", () => onRemove(badge.dataset.badge));
 
     return {
       element: slot,
       setLabel,
-      setRank,
       edit: startEditing,
-      remove,
-      get label() { return badge.dataset.badge; },
-      get rank() { return rankNode ? Number(rankNode.textContent) : undefined; }
+      get label() { return badge.dataset.badge; }
     };
   };
 
-  const createEditableBadge = ({
-    label = "", onLabelChange = () => {}, onRemove = () => {},
-    className = "", disabled = false
-  } = {}) => createBadge({ label, onLabelChange, onRemove, className, disabled });
-
-  const createRankedEditableBadge = ({
-    label = "", rank, rankColor, onLabelChange = () => {}, onRemove = () => {},
-    onRankChange = () => {}, className = "", disabled = false
-  } = {}) => {
-    const color = rankColor || globalThis.StudioTagRankColors?.getTagRankColor(rank);
-    if (!Number.isInteger(rank) || rank < 1 || rank > 100 || !color) {
-      throw new RangeError("Ranked closeable badges require an integer rank from 1 to 100 and a valid rank color.");
-    }
-    return createBadge({ label, rank, rankColor: color, onLabelChange, onRemove, onRankChange, className, disabled });
-  };
-
-  const mountEditableBadgeShowcase = (host = document.querySelector("#direct-primitives")) => {
-    if (!host || host.querySelector('[data-primitive="StudioEditableCloseableBadges"]')) return null;
-    const section = document.createElement("section");
-    section.className = "sc-section sc-closeable-badge-variants";
-    section.dataset.primitive = "StudioEditableCloseableBadges";
-    section.dataset.size = "standard";
-    section.innerHTML = '<div class="sc-section-head"><h2>Editable Closeable Badges</h2><p>EDIT / REMOVE · OPTIONAL TAG RANK INDICATOR</p></div><div class="sc-closeable-badge-variants__body"><div class="sc-closeable-badge-variant"><span class="sc-badge-caption">EDITABLE · TWO ACTION CIRCLES</span><div class="sc-closeable-badge-variant__stage" data-example="editable"></div></div><div class="sc-closeable-badge-variant"><span class="sc-badge-caption">RANKED · THREE CIRCLES</span><div class="sc-closeable-badge-variant__stage" data-example="ranked"></div></div></div>';
-    const editable = createEditableBadge({ label: "NAPOLEONIC HISTORY" });
-    const ranked = createRankedEditableBadge({ label: "MILITARY STRATEGY", rank: 8 });
-    section.querySelector('[data-example="editable"]').append(editable.element);
-    section.querySelector('[data-example="ranked"]').append(ranked.element);
-    host.append(section);
-    return section;
+  const mountEditableBadge = () => {
+    const section = document.querySelector('#direct-primitives [data-primitive="StudioCloseableBadge"]');
+    const row = section?.querySelector(".sc-closeable-badge-row");
+    if (!row || row.querySelector('[data-variant="editable"]')) return null;
+    const editable = createEditableBadge({ label: "EDITABLE TAG" });
+    if (!editable) return null;
+    row.append(editable.element);
+    return editable;
   };
 
   globalThis.StudioCloseableBadges = Object.freeze({
-    ...base,
+    ...(globalThis.StudioCloseableBadges || {}),
     createEditableBadge,
-    createRankedEditableBadge,
-    mountEditableBadgeShowcase
+    mountEditableBadge
   });
-  const mount = () => mountEditableBadgeShowcase();
+
+  const mount = () => mountEditableBadge();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
 })();
