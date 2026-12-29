@@ -160,12 +160,15 @@
       resetButton.dataset.resetSection = "X";
       const sections = {
         reset: resetButton,
-        "chevron-left": leftRail(),
-        "chevron-right": rightRail(),
-        "chevron-up-down": verticalRail(),
+        "chevron-left": leftRail,
+        "chevron-right": rightRail,
+        "chevron-up-down": verticalRail,
         value: face
       };
-      order.forEach((section) => root.append(sections[section]));
+      order.forEach((section) => {
+        const create = sections[section];
+        root.append(typeof create === "function" ? create() : create);
+      });
     } else if (layout === "side") {
       const rail = side(arrowSide === "left" ? "start" : "end");
       upperButton = rail.querySelectorAll("button")[0];
