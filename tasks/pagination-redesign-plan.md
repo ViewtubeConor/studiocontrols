@@ -1,8 +1,8 @@
 # Studio Pagination — New Design Plan
 
-**Status:** Planning only — no component code or visual specimen has been created.  
+**Status:** Implementation created on `feat/studio-pagination-composition-mainline-2026-12-29`; automated and browser verification pending.  
 **Date:** 2026-12-29  
-**Implementation dependency:** The Pagination removal in PR #387 must be merged before the replacement implementation begins.  
+**Implementation baseline:** The old Pagination implementation has been removed from `main`; the new implementation is built on current `main`.  
 **Scope:** A new, source-led Pagination composition built from the canonical Studio rail elements and segmented-button design language.
 
 ## 1. Design intent
@@ -72,7 +72,7 @@ Design rules:
 - Add these as additive variants to the canonical Rail Elements API/catalog. Do not change existing left, right, up or down chevron geometry or behavior.
 - The new variants must use the same Primary-rest / Secondary-pressed interaction contract as the single chevrons.
 
-The implementation should expose a small canonical double-chevron renderer/button factory through `StudioRailElements`, with direction validation, accessible labels, disabled support and no duplicated local rail geometry in Pagination.
+The implementation exposes a canonical double-chevron renderer/button factory through `StudioRailElements`, with direction validation, accessible labels, disabled support and no duplicated local rail geometry in Pagination.
 
 ## 4. Dynamic page-number window
 
