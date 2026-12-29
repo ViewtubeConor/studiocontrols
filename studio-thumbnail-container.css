@@ -169,7 +169,7 @@
    The module header remains as the structural top section, with split rails
    preserved but its text face removed by the specimen factory. */
 .sc-thumbnail-container-module-variant > .sc-module > .sc-module-body,
-.sc-thumbnail-container-module-variant > details.sc-module > .sc-module-body {
+.sc-thumbnail-container-module-variant > .sc-collapsing > .sc-module-body {
   display:block;
   box-sizing:border-box;
   width:100%;
@@ -177,7 +177,7 @@
   min-height:0;
   margin:0;
   padding:0;
-  overflow:hidden;
+  overflow:visible;
   border-radius:0 0 var(--sc-radius) var(--sc-radius);
 }
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview {
@@ -197,7 +197,7 @@
   margin:0;
   padding:0;
   border-radius:0 0 var(--sc-radius) var(--sc-radius);
-  outline-offset:0;
+  outline-offset:calc(var(--sc-focus) * -1);
 }
 /* Match all three frame strokes to the module-body seam: square at the top,
    rounded only at the bottom. The primary inset follows the inner radius. */
