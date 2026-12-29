@@ -169,5 +169,5 @@ test("trigger date and time sections use natural content widths, not a fractiona
 test("field label source exposes the reusable fixed-label Element factory", () => {
   const labels = readFileSync(new URL("../field-labels.js", import.meta.url), "utf8");
   assert.match(labels, /createFixedLabel/);
-  assert.match(labels, /StudioFieldLabels/);
+  assert.match(labels, /StudioFieldLabels/);\n  assert.match(labels, /fieldLabel = "fixed"/);\n  assert.match(labels, /labelKind = "fixed"/);
 });
