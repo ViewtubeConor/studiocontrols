@@ -99,13 +99,15 @@
     valueField.style.minWidth = "calc(var(--sc-height)*1.75)";
     valueField.style.maxWidth = "calc(var(--sc-height)*1.75)";
     valueField.style.height = "var(--sc-height)";
-    elementRow(
+    const inputRow = elementRow(
       "slider-value-input-rail",
       "Slider Input Value Readout",
       "Editable numeric value Element sharing the readout's 7:4 footprint and full global tier typography; typed values retain canonical bounds and step snapping.",
       valueField,
       { category: "interaction-bearing", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
+    const inputDescription = input.querySelector(".sc-visually-hidden");
+    if (inputDescription && inputRow) inputRow.append(inputDescription);
   }
 
   if (window.StudioWordToggles?.barToggle) {
@@ -141,6 +143,7 @@
       right: { label: "Sort", options: ["DATE", "VIEWS"], value: "DATE" }
     });
     const label = toggle.querySelector(".sc-labeled-double-side-toggle__label");
+    label.removeAttribute("aria-hidden");
     label.classList.add("sc-reusable-element__standalone-word-label");
     label.style.height = "var(--sc-height)";
     elementRow(
