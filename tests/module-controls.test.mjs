@@ -56,3 +56,18 @@ test("collapsing top-split modules preserve all four split layouts alongside a s
   assert.match(css, /data-vt-split-right/);
   assert.match(css, /data-chevron-rail/);
 });
+
+
+test("panel and multi-section icon rails use global icon sizing without optical offset hacks", async () => {
+  const css = await read("../module-body-typography.css");
+  assert.match(css, /\.sc-panel-icon svg\s*\{[^}]*width:min\(var\(--sc-icon-size/);
+  assert.match(css, /\.sc-ms-rail svg\s*\{[^}]*width:min\(var\(--sc-icon-size/);
+  assert.doesNotMatch(css, /\.sc-panel-icon svg\s*\{[^}]*transform:/s);
+  assert.doesNotMatch(css, /\.sc-ms-rail svg\s*\{[^}]*transform:/s);
+});
+
+test("panel module rails follow the canonical global split-track geometry", async () => {
+  const css = await read("../module-controls.css");
+  assert.match(css, /\.sc-panel-module\s*\{[^}]*grid-template-columns:var\(--sc-split-rail-track\)/s);
+  assert.match(css, /\.sc-panel-rail\s*\{[^}]*height:var\(--sc-split-rail-track\)/s);
+});
