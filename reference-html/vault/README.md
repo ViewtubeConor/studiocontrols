@@ -11,6 +11,14 @@ When an agent redesigns any Vault surface in the Studio Controls style, it must:
 4. Include the committed path in its task/PR handoff.
 5. State whether the HTML is exploratory, approved, superseded, or a source donor; do not imply production parity from a prototype alone.
 
+## Canonical approved reference
+
+- `vault-asset-grid-standard.html` — approved standalone Standard composition reference for the replacement Vault Asset Grid, based on the user-provided design dated 2026-12-29. This is the active composition reference; the previously imported donor files below remain historical and are preserved byte-for-byte.
+
+## Superseded runtime
+
+The former List + Filmstrip runtime has been superseded by the canonical Vault Asset Grid. Its active JS/CSS imports, library selector and runtime test are removed. Historical donor HTML is not deleted or overwritten.
+
 ## Imported originals
 
 Thirteen original HTML files are committed in this directory:

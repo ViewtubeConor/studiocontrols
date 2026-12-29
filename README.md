@@ -46,6 +46,9 @@ npm test
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
 - `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
+- `vault-asset-grid.js` / `vault-asset-grid.css` — canonical seven-column Vault Asset Grid composition, replacing the former List + Filmstrip runtime
+- `docs/vault-asset-grid-composition.md` — Vault Asset Grid ownership, Standard reference tier, Supreme child origins and interaction contract
+- `reference-html/vault/vault-asset-grid-standard.html` — approved standalone Standard composition reference
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
 - `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action
 - `editable-closeable-badges.js` / `editable-closeable-badges.css` — clones the canonical Tags subgroup 2 badge and inserts a pencil button using the exact same circular close-button class and geometry
@@ -67,6 +70,10 @@ npm test
 - `tests/` — dependency-free source-contract tests
 
 The library keeps direct primitives and related control families in one catalog. Segmented Controls are inventoried with Buttons; numeric counters, sliders and slider-input combinations are inventoried with Number Controls; binary controls and word toggles are inventoried with Switches and Toggles. These families consume the same eight global size tiers and shared geometry tokens.
+
+## Vault Asset Grid replacement
+
+Vault Asset Grid is the sole active Vault asset-grid composition. The former List + Filmstrip runtime is removed from active imports and the Compositions selector. Historical Vault HTML donor files remain preserved and indexed under `reference-html/vault/`; the approved new Standard reference is `reference-html/vault/vault-asset-grid-standard.html`.
 
 ## Inventory groups and cross-classification
 

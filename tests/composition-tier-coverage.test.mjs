@@ -4,19 +4,21 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("Vault asset list and filmstrip inherit the active global composition tier", async () => {
-  const js = await read("../vault-asset-composition.js");
-  const css = await read("../vault-asset-composition.css");
-  assert.match(js, /root\.dataset\.sizeTierScope\s*=\s*"composition"/);
-  assert.match(js, /root\.dataset\.sizeTierBase\s*=\s*"standard"/);
-  assert.match(js, /root\.dataset\.sizeTierPolicy\s*=\s*"dominant"/);
-  assert.match(css, /--vault-row-height:var\(--sc-height\)/);
-  assert.match(css, /--vault-preview-width:var\(--sc-height\)/);
-  assert.match(css, /var\(--sc-composition-space/);
+test("Vault Asset Grid declares a Standard reference and Supreme-origin scalable row faces", async () => {
+  const js = await read("../vault-asset-grid.js");
+  const css = await read("../vault-asset-grid.css");
+  assert.match(js, /sizeTierScope:"composition"/);
+  assert.match(js, /sizeTierBase:"standard"/);
+  assert.match(js, /sizeTierReference:"standard"/);
+  assert.match(js, /sizeTierPolicy:"preserve-ratios"/);
+  assert.match(js, /sizeTierOrigin=size/);
+  assert.match(js, /sizeTierScaling="preserve-ratio"/);
+  assert.match(css, /--vault-face:/);
+  assert.match(css, /--vault-preview-width:var\(--vault-face\)/);
+  assert.match(css, /var\(--sc-standard-height/);
   assert.doesNotMatch(css, /min-width:\s*760px/);
   assert.doesNotMatch(css, /--sc-height:var\(--sc-supreme-height\)/);
 });
-
 test("Publisher preserves its compact three-day row and two-column time controls", async () => {
   const js = await read("../publish-bar.js");
   const css = await read("../publish-bar.css");
@@ -30,7 +32,7 @@ test("Publisher preserves its compact three-day row and two-column time controls
 
 test("all five canonical tier token sets reach nested composition scopes", async () => {
   const tokens = await read("../tokens.css");
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
     assert.ok(tokens.includes(':root[data-size="' + tier + '"]'));
     assert.ok(tokens.includes(':is(.sc-tier-scope,.sc-scope)[data-size="' + tier + '"]'));
     assert.ok(tokens.includes('[data-size="' + tier + '"] {'));
