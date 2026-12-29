@@ -63,6 +63,7 @@ test("pagination composition exposes a native accessible single-row segmented co
 
 test("Pagination is registered once in Buttons and loaded after its rail donors", () => {
   assert.match(groups, /id: "buttons"[\s\S]*?StudioPagination/);
+  assert.match(groups, /specimenTitles:\s*{\s*StudioPagination:\s*"Pagination"\s*}/);
   assert.ok(index.indexOf("./studio-rail-elements.js") < index.indexOf("./studio-pagination.js"));
   assert.ok(index.indexOf("./segmented-controls.js") < index.indexOf("./studio-pagination.js"));
   assert.ok(index.includes("./studio-pagination.css"));
