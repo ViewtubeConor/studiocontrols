@@ -33,8 +33,11 @@ Every public component accepts `sizeVariant` (default `standard`); the standalon
 
 | Tier | Canonical height |
 |---|---:|
+| Titanic | 92px |
+| Macro | 76px |
 | Supreme | 60px |
 | Standard | 44px |
+| Medium | 36px |
 | Compact | 28px |
 | Mini | 20px |
 | Micro | 12px |
