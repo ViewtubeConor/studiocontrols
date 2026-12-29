@@ -93,8 +93,7 @@
       icon: "sliders-horizontal",
       specimens: [
         '[data-primitive-family="word-toggles"]',
-        '[data-primitive-family="word-toggle-controls"]',
-        '.sc-word-toggle-library'
+        '[data-primitive-family="word-toggle-controls"]'
       ]
     },
     {
@@ -177,7 +176,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the eleven primary groups. A
+  // Classify newly added direct sections into the twelve primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function classifyUnassignedSection(section) {
     const identity = [
@@ -270,6 +269,9 @@
         .trim() || node.dataset.primitive || node.dataset.primitiveFamily || "Specimen";
       const specimenDescription = specimenHeading?.querySelector("p")?.textContent.trim() || "";
       specimenHeading?.remove();
+      if (!node.childElementCount && !node.textContent.trim()) {
+        console.warn("[library-groups] Empty specimen has no mounted preview content:", specimenTitle, node);
+      }
 
       const subgroup = document.createElement("details");
       subgroup.className = "sc-library-subgroup sc-inner-section";
