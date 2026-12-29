@@ -26,11 +26,14 @@ test("trigger text inherits the library face and weight", () => {
   assert.doesNotMatch(css, /\.pb-face\s*\{[^}]*font-weight/s);
 });
 
-test("chevron steppers are library side-actions with up and down paths", () => {
-  assert.match(js, /sc-rail-chevron--stacked sc-side-action" data-direction="up" data-step="1"/);
-  assert.match(js, /sc-rail-chevron--stacked sc-side-action" data-direction="down" data-step="-1"/);
-  assert.match(js, /StudioRailElements\.chevronSvg\("up"/);
-  assert.match(js, /StudioRailElements\.chevronSvg\("down"/);
+test("time and date steppers both use the canonical Chevron Buttons rail factory", () => {
+  assert.match(js, /StudioChevronButtons\.createRail\(\{[\s\S]*?directions:\s*\["up",\s*"down"\]/);
+  assert.match(js, /railClass:\s*"sc-word-rail sc-split-rail pb-stack/);
+  assert.match(js, /labels:\s*\{\s*up:/);
+  assert.ok((js.match(/StudioChevronButtons\.createRail\(/g) || []).length >= 2, "time and date must both use the canonical rail factory");
+  assert.match(js, /data-time-stepper/);
+  assert.match(js, /data-date-stepper/);
+  assert.doesNotMatch(js, /StudioRailElements\.chevronSvg/);
 });
 
 test("press and hold matches the number-controls delay and repeat", () => {
@@ -126,12 +129,12 @@ test("trigger fills its available width in both natural and stacked layouts", ()
 });
 
 
-test("calendar day cells use half spacing and 30-percent-smaller tier-scaled numerals without changing cell height", () => {
+test("calendar day cells use half spacing and shorter tier-scaled numerals", () => {
   assert.match(css, /\.pb-g7\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
-  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.84\)/s);
-  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:var\(--sc-height\)[^}]*min-height:var\(--sc-height\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*min-height:calc\(var\(--sc-height\) \* \.82\)/s);
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
-  assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:calc\(var\(--sc-height\) \* \.82\)/s);
 });
 
 
@@ -149,9 +152,9 @@ test("hour and minute option grids use three columns", () => {
   assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
 });
 
-test("numeric time buttons and calendar day cells are reduced by thirty percent", () => {
-  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.7\)/s);
-  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.84\)/s);
+test("time and day numerals scale up by tier but cap to the available cell width", () => {
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.78\),calc\(100cqi \/ 6 \* \.54\)\)/s);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:min\(calc\(var\(--sc-font-size\) \* \.9\),calc\(100cqi \/ 7 \* \.62\)\)/s);
 });
 
 test("calendar month/year navigation uses the library arrow-toggle primitive", () => {
@@ -195,7 +198,7 @@ test("publisher trigger remains full width when its two sections wrap", () => {
 });
 
 test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
-  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:\s*0/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\) var\(--sc-dropdown-menu-padding\) var\(--sc-dropdown-menu-padding\)/s);
   assert.match(css, /\.pb-time-group\s*\{[^}]*gap:\s*0/s);
   assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:\s*0/s);
   assert.match(css, /--sc-pb-next-label-height:\s*var\(--sc-fl-height-(mini|compact|medium|standard|supreme|macro|titanic)\)/);
@@ -220,4 +223,32 @@ test("Schedule Now row is first in the open menu and successful activation close
 test("quick-date shortcuts close the menu after selecting their date", () => {
   assert.match(js, /data-quick-date/);
   assert.match(js, /if \(d\.quickDate\) setOpen\(false\)/);
+});
+
+
+test("day, hour and minute choices are shorter than square and keep their longest values readable", () => {
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*aspect-ratio:\s*auto/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*height:calc\(var\(--sc-height\) \* \.82\)[^}]*aspect-ratio:\s*auto/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(js, /":" \+ pad\(i \* 5\)/);
+});
+
+test("month navigation keeps its canonical left and right buttons side by side", () => {
+  assert.match(css, /\.pb \.pb-arrow-toggle\s*\{[^}]*display:flex[^}]*flex-direction:row/s);
+  assert.match(css, /\.pb \.pb-arrow-toggle\[data-orientation="horizontal"\] > button\s*\{[^}]*width:50%[^}]*max-width:50%/s);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+});
+
+test("Schedule Now is left-aligned without an empty leading spacer and the menu uses compact section spacing", () => {
+  assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
+  assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
+  assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
+});
+
+test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
+  assert.match(css, /\.pb-heads \.sc-fl-tag\s*\{[^}]*font-size:calc\(var\(--sc-pb-next-label-height\) \* \.8\)[^}]*translate:0 0/s);
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:min\(/s);
+  assert.match(css, /\.pb-heads \.sc-fl\.pb-fixed-label\s*\{[^}]*margin:0[^}]*padding:0/s);
 });
