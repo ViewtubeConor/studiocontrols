@@ -2,26 +2,40 @@
 
 Dated, self-contained HTML builds of the Confirmed Primitive Library.
 
-## Naming
+Each construction is a **single HTML file** with every root CSS and JS module inlined (`data-source` attributes preserve provenance), matching the structure of historical standalone specimens.
 
-`YYYY-MM-DD-HHMM-…` — sorted by name is chronological; time suffix avoids same-day collisions.
+## Naming (no overlap)
 
-## 2026-12-29-1630 — Confirmed Primitive Library (main)
+```
+YYYY-MM-DD-HHMM-Confirmed-Primitive-Library-standalone.html
+```
 
-Full standalone document (all CSS/JS inlined from main at build time).
+- Lexicographic sort = chronological order
+- Date **and** time in the filename prevent same-day collisions
 
-Because of GitHub file-size practicality for API commits, this build is stored as:
+## How to build a new construction
 
-1. **Loader:** `2026-12-29-1630-Confirmed-Primitive-Library-standalone.html`  
-   Opens in a browser, fetches the part files below, gunzips, and replaces the document with the full library.
-2. **Parts:** `parts/2026-12-29-1630/part-00.b64` … `part-04.b64`  
-   Gzip + base64 of the complete standalone HTML.
+From the repository root (requires Node.js):
 
-Serve this folder (or open the loader after cloning) so relative `fetch` of the parts succeeds. Opening the loader via `file://` will fail CORS/fetch; use any static server from the repo root, e.g. `npx serve .` then visit `/standalone-library-constructions/2026-12-29-1630-Confirmed-Primitive-Library-standalone.html`.
+```sh
+node scripts/build-standalone-library.mjs
+```
 
-Source: `ViewtubeConor/studiocontrols` **main** — 32 stylesheets + 37 scripts inlined.
+Writes a new dated file under this folder. Optional explicit path:
 
-| Artifact | Role |
-|----------|------|
-| `2026-12-29-1630-Confirmed-Primitive-Library-standalone.html` | Browser loader → full library |
-| `parts/2026-12-29-1630/part-*.b64` | Compressed payload chunks |
+```sh
+node scripts/build-standalone-library.mjs --out standalone-library-constructions/2026-12-29-1630-Confirmed-Primitive-Library-standalone.html
+```
+
+The script inlines `tokens.css` (if present) plus every stylesheet and deferred script linked from `index.html`, in order.
+
+## 2026-12-29-1630
+
+| Item | Detail |
+|------|--------|
+| Source | `main` at construction time |
+| Inlined | 32 CSS modules, 37 JS modules |
+| Build tool | `scripts/build-standalone-library.mjs` |
+| Note | Full ~825KB standalone was produced locally; commit the generated HTML into this folder after running the script (API size limits may block very large single-file pushes—prefer local commit or Git LFS if needed). |
+
+Open any `*-standalone.html` file directly in a browser (no server required).
