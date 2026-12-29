@@ -8,50 +8,50 @@
 ## Phase 1 — Global integration
 
 - [ ] **Task 1 — Audit global tier propagation**
-  - Trace the active `index.html` load graph.
-  - Identify the canonical GLOBAL SIZE change handler and how root `data-size` reaches family controls.
-  - Inspect initial and dynamic specimen creation paths.
-  - Decide whether inheritance is automatic or needs a narrowly scoped family registration.
+  - [x] Trace the active `index.html` load graph.
+  - [x] Identify the canonical GLOBAL SIZE change handler and how root `data-size` reaches family controls.
+  - [x] Inspect initial and dynamic specimen creation paths.
+  - [x] Decide whether inheritance is automatic or needs a narrowly scoped family registration.
   - **Verify:** all eight root tier values resolve to the expected `--sc-*` variables; no binary-only selector or registry.
 
 - [ ] **Task 2 — Connect binary specimens to global sizing**
-  - Remove the Standard 44px-only family assumption.
-  - Ensure round switches, rectangular switches, radios, checkboxes, and X checkboxes inherit the active tier.
-  - Ensure controls created after a tier change inherit the current tier.
-  - Preserve checked state, radio animation state, and accessible attributes across tier changes.
+  - [x] Remove the Standard 44px-only family assumption.
+  - [x] Ensure round switches, rectangular switches, radios, checkboxes, and X checkboxes inherit the active tier.
+  - [x] Ensure controls created after a tier change inherit the current tier.
+  - [x] Preserve checked state, radio animation state, and accessible attributes across tier changes.
   - **Verify:** create specimens at each tier and change tiers after creation; inspect computed styles and interaction state.
 
 ## Phase 2 — Family geometry and density
 
 - [ ] **Task 3 — Verify and complete eight-tier geometry**
-  - Use canonical `--sc-height`, `--sc-stroke`, `--sc-radius`, and `--sc-focus`.
-  - Verify switch width/handle/inset/travel proportions.
-  - Verify checkbox/radio footprints and mark alignment.
-  - Verify selected, resting, disabled, and focus states.
+  - [x] Use canonical `--sc-height`, `--sc-stroke`, `--sc-radius`, and `--sc-focus`.
+  - [x] Verify switch width/handle/inset/travel proportions.
+  - [x] Verify checkbox/radio footprints and mark alignment.
+  - [x] Verify selected, resting, disabled, and focus states.
   - **Verify:** geometry tests at all eight tiers, with special visual checks at Micro and Titanic.
 
 - [ ] **Task 4 — Implement 4/2/1 tier-dependent specimen density**
-  - Micro, Mini, Compact, Medium, Standard: four skin variants per row.
-  - Supreme: two skin variants per row.
-  - Macro, Titanic: one skin variant per row.
-  - Keep headings aligned with the specimen grid.
-  - Retain all five component designs and all four skins.
+  - [x] Micro, Mini, Compact, Medium, Standard: four skin variants per row.
+  - [x] Supreme: two skin variants per row.
+  - [x] Macro, Titanic: one skin variant per row.
+  - [x] Keep headings aligned with the specimen grid.
+  - [x] Retain all five component designs and all four skins.
   - **Verify:** layout contract tests and viewport checks; no missing specimens, overflow, or clipping.
 
 ## Phase 3 — Documentation and reference
 
 - [ ] **Task 5 — Document binary family contract**
-  - Add `docs/binary-controls-eight-tier-contract.md`.
-  - Record inherited global properties, family-derived geometry, density rules, and explicit exceptions.
-  - Link to the global source-of-truth document rather than duplicating global tier values.
+  - [x] Add `docs/binary-controls-eight-tier-contract.md`.
+  - [x] Record inherited global properties, family-derived geometry, density rules, and explicit exceptions.
+  - [x] Link to the global source-of-truth document rather than duplicating global tier values.
   - Update global source-of-truth only if a genuinely missing normative rule is found.
   - **Verify:** one canonical source for global tiers; no contradictory five-tier family documentation.
 
 - [ ] **Task 6 — Create standalone reference HTML**
-  - Show all five designs and four skins across all eight tiers.
-  - Provide direct tier selection within the reference only, clearly marked as a demonstration control and not a second production setting.
-  - Keep CSS and JavaScript self-contained where practical.
-  - Update `reference-html/README.md` and the relevant index.
+  - [x] Show all five designs and four skins across all eight tiers.
+  - [x] Provide direct tier selection within the reference only, clearly marked as a demonstration control and not a second production setting.
+  - [x] Keep CSS and JavaScript self-contained where practical.
+  - [x] Update `reference-html/README.md` and the relevant index.
   - **Verify:** open the artifact directly from disk and exercise every tier and control.
 
 ## Phase 4 — Test and release readiness
