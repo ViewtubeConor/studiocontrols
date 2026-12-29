@@ -97,3 +97,18 @@ test("Thumbnail Container renders four top-split and four collapsing top-split m
   assert.match(source, /\.sc-module-body/);
   assert.match(source, /create\(\{ aspectRatio: "16:9"/);
 });
+
+
+test("side-label variants and thumbnail module variants render as independent gallery sections", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  assert.match(source, /appendSideLabelVariants\(host\)/);
+  assert.match(source, /appendThumbnailModuleVariants\(host\)/);
+  assert.match(source, /StudioThumbnailSideLabelVariants/);
+  assert.match(source, /StudioThumbnailModuleVariants/);
+  assert.ok(source.indexOf("appendSideLabelVariants(host)") < source.indexOf("appendThumbnailModuleVariants(host)"));
+  assert.doesNotMatch(source, /appendCompositionVariants/);
+  const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
+  const moduleRenderer = source.slice(source.indexOf("function appendThumbnailModuleVariants"), source.indexOf("const host"));
+  assert.doesNotMatch(sideRenderer, /topSplit|collapsingTopSplit|makeModuleSpecimen/);
+  assert.doesNotMatch(moduleRenderer, /createSideLabelVariant\(\{ kind, label, placeholderTone: tone \}\), caption/);
+});
