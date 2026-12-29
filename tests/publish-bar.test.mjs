@@ -244,7 +244,7 @@ test("Schedule Now is left-aligned without an empty leading spacer and the menu 
   assert.match(css, /\.pb-foot\s*\{[^}]*justify-content:flex-start/s);
   assert.doesNotMatch(css, /\.pb-foot > span\s*\{[^}]*margin-right:auto/s);
   assert.match(css, /\.pb-cal\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.65\)/s);
-  assert.match(css, /\.pb-time\s*\{[^}]*padding-block:0/s);
+  assert.match(css, /\.pb-time\s*\{[^}]*padding:calc\(var\(--sc-dropdown-menu-padding\) \* \.65\)/s);
 });
 
 test("hour and minute fixed labels and option text use the corrected larger tier-scaled type", () => {
