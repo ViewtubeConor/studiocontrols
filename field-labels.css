@@ -2,20 +2,28 @@
    One tag element, one placement attribute, one transition. Sizes come from the global tier
    tokens (tokens.css); only the tag height needs its own per-tier value. */
 :root {
-  --sc-fl-height: 20px;
+  --sc-fl-height-micro: 10px;
+  --sc-fl-height-mini: 12px;
+  --sc-fl-height-compact: 14px;
+  --sc-fl-height-medium: 17px;
+  --sc-fl-height-standard: 20px;
+  --sc-fl-height-supreme: 28px;
+  --sc-fl-height-macro: 35px;
+  --sc-fl-height-titanic: 42px;
+  --sc-fl-height: var(--sc-fl-height-standard);
   --sc-fl-inset: calc(var(--sc-radius) * 2);
   --sc-fl-pad: calc(var(--sc-fl-height) * .5);
   --sc-fl-font: calc(var(--sc-fl-height) * .7);
   --sc-fl-ease: cubic-bezier(.2, .8, .2, 1);
 }
-:root[data-size="titanic"] { --sc-fl-height: 42px; }
-:root[data-size="macro"] { --sc-fl-height: 35px; }
-:root[data-size="supreme"] { --sc-fl-height: 28px; }
-:root[data-size="standard"] { --sc-fl-height: 20px; }
-:root[data-size="medium"] { --sc-fl-height: 17px; }
-:root[data-size="compact"] { --sc-fl-height: 14px; }
-:root[data-size="mini"] { --sc-fl-height: 12px; }
-:root[data-size="micro"] { --sc-fl-height: 10px; }
+:root[data-size="titanic"] { --sc-fl-height: var(--sc-fl-height-titanic); }
+:root[data-size="macro"] { --sc-fl-height: var(--sc-fl-height-macro); }
+:root[data-size="supreme"] { --sc-fl-height: var(--sc-fl-height-supreme); }
+:root[data-size="standard"] { --sc-fl-height: var(--sc-fl-height-standard); }
+:root[data-size="medium"] { --sc-fl-height: var(--sc-fl-height-medium); }
+:root[data-size="compact"] { --sc-fl-height: var(--sc-fl-height-compact); }
+:root[data-size="mini"] { --sc-fl-height: var(--sc-fl-height-mini); }
+:root[data-size="micro"] { --sc-fl-height: var(--sc-fl-height-micro); }
 
 /* Host: wraps one control. The tag is positioned against the control's own edges. */
 .sc-fl {
