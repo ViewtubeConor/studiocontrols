@@ -30,8 +30,6 @@
 
 /* Up/down chevron stepper and AM/PM stack: two library side-actions per split-rail track. */
 .pb-bar .pb-stack { border-left:var(--sc-stroke) solid var(--sc-border); }
-.pb-stack .sc-side-action { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; font:var(--sc-weight) calc(var(--sc-font-size) * .45)/1 var(--sc-font); }
-.pb-stack [data-half][aria-pressed="true"] { background:#000; color:#fff; }
 .pb button:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus) * -1); }
 
 /* Panel: content-sized, anchored to the complete trigger and promoted to the shared native top layer. */
