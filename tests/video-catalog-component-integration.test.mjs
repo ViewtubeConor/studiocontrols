@@ -55,5 +55,7 @@ test("Video Catalog trigger separates the thumbnail and fits complete titles in 
   assert.match(css, /text-overflow:\s*clip/);
   assert.doesNotMatch(css, /\.sc-video-trigger-title[^}]*text-overflow:\s*ellipsis/);
   assert.match(source, /function measureTitle\(\)[\s\S]*?--sc-vc-title-scale/);
+  assert.match(source, /range\.getClientRects\(\)\.length/);
+  assert.match(source, /lineCount\(\) > 4/);
   assert.match(source, /measureTitle\(\)[\s\S]*?clientHeight/);
 });
