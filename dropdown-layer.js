@@ -91,9 +91,7 @@
     const target = event.target;
     attachedMenus.forEach(menu => {
       const trigger = menuTriggers.get(menu);
-      const isOpen = menu.dataset.scNativeTopLayer === "true"
-        ? menu.matches(":popover-open")
-        : !menu.hidden;
+      const isOpen = menu.dataset.scLayerOpen === "true";
       if (!isOpen) return;
       if (path.includes(menu) || path.includes(trigger) || menu.contains(target) || trigger?.contains(target)) return;
       close(menu);
@@ -152,6 +150,7 @@
 
   function open(menu) {
     if (!menu) return;
+    menu.dataset.scLayerOpen = "true";
     menu.hidden = false;
     syncExpanded(menuTriggers.get(menu), true);
     if (menu.dataset.scNativeTopLayer === "true" && !menu.matches(":popover-open")) {
@@ -166,6 +165,7 @@
 
   function close(menu) {
     if (!menu) return;
+    menu.dataset.scLayerOpen = "false";
     syncExpanded(menuTriggers.get(menu), false);
     fallbackMenus.delete(menu);
     if (menu.dataset.scNativeTopLayer === "true" && menu.matches(":popover-open")) menu.hidePopover();
