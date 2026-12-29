@@ -86,7 +86,7 @@
       const hourMinutes = Math.floor(s.t / 60) * 60;
       root.querySelectorAll("[data-h]").forEach((b) => {
         const hour = Number(b.dataset.h) % 12 + (s.t >= 720 ? 12 : 0);
-        const on = String(hour === Math.floor(s.t / 60) % 12 + (s.t >= 720 ? 12 : 0));
+        const on = String(hour === Math.floor(s.t / 60));
         const available = isTimeAvailable(s.date, hour * 60 + 55, now);
         b.disabled = !available;
         b.setAttribute("aria-pressed", on);
