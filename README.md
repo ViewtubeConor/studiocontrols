@@ -13,7 +13,6 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
 - `StudioSegmentedButton` — exclusive ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
 - `StudioSegmentedMultiSelect` — independent ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
-- `StudioPagination` — first/previous/next/last navigation with a dynamic numbered-page window and non-interactive ellipses.
 - `StudioSpectrumTag` — donor-backed 16px/20px metadata tag with continuous alphabetical spectrum color identity; intentionally separate from `StudioCloseableBadge`.
 
 The eight global tiers, smallest to largest, are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. Each family exposes only its source-supported variants; the project does not force every primitive into a generic split enum. StudioSpectrumTag is a documented Vault-specific geometry exception, not a sixth global size tier.
@@ -44,7 +43,6 @@ npm test
 - `app.js` — six direct primitive specimens and interactions
 - `binary-controls.js` — 20 Standard binary-control specimens with four skins and interaction animations
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
-- `pagination-controls.js` / `pagination-controls.css` — reusable dynamic pagination composition using canonical global size, color, border, focus and typography tokens
 - `index.html` — Direct Primitives library
 - `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
