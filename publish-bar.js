@@ -48,17 +48,17 @@
     root.dataset.vtLibraryComponent = "StudioPublishBar";
     root.innerHTML = `
       <div class="sc-control sc-split-shell sc-split-control pb-bar" data-geometry="shared-split">
-        <div class="pb-part">${rail(CAL)}${face()}</div>
+        <div class="pb-part">${rail(CAL)}${face()}<span class="sc-word-rail sc-split-rail pb-stack pb-date-stack" data-rail="end"></span></div>
         <div class="pb-part">${rail(CLK, "inner")}${face()}
           <span class="sc-word-rail sc-split-rail pb-stack" data-rail="inner"><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="up" data-step="1" aria-label="One minute later">${globalThis.StudioRailElements.chevronSvg("up", "sc-rail-chevron__glyph", { stacked:true })}</button><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="down" data-step="-1" aria-label="One minute earlier">${globalThis.StudioRailElements.chevronSvg("down", "sc-rail-chevron__glyph", { stacked:true })}</button></span>
           <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-half="AM">AM</button><button type="button" class="sc-side-action" data-half="PM">PM</button></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
+        <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
         <div class="pb-sides"><section class="pb-cal"></section><section class="pb-time">
           <div class="pb-time-group pb-hours"><div class="pb-heads" data-pb-label="HOUR"></div><div class="pb-time-options" data-hours></div></div>
           <div class="pb-time-group pb-minutes"><div class="pb-heads" data-pb-label="MIN"></div><div class="pb-time-options" data-mins></div></div>
         </section></div>
-        <div class="pb-foot"><span aria-live="polite"></span><button type="button" class="sc-control sc-button pb-go" data-go>SCHEDULE NOW</button></div>
       </div>`;
     const q = (sel) => root.querySelector(sel);
     const [dateFace, timeFace] = root.querySelectorAll(".pb-face");
@@ -84,7 +84,7 @@
       const quick = [["TODAY", today], ["TOMORROW", addDays(today, 1)], ["NEXT DAY", addDays(today, 2)]];
       const quickFace = (name, iso) => `<span class="pb-q-label">${name}</span><span class="pb-q-date">${slash(iso)}</span>`;
       const year = view.getUTCFullYear();
-      q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
+      q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-quick-date="true" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
         <div class="pb-head"><div class="pb-calendar-controller" role="group" aria-label="Calendar month navigation">
           <span class="pb-calendar-period" data-calendar-period></span>
         </div></div>
@@ -105,6 +105,22 @@
       });
       arrowToggle.dataset.calendarArrowToggle = "true";
       q(".pb-calendar-controller").append(arrowToggle);
+      const dateStepper = globalThis.StudioChevronButtons.createRail({
+        directions: ["up", "down"],
+        labels: { up: "Next day", down: "Previous day" },
+        disabled: (direction) => direction === "down" && s.date <= today,
+        railLabel: "Change publish date",
+        railClass: "sc-word-rail sc-split-rail pb-stack pb-date-stack",
+        onStep: (delta) => {
+          s.date = addDays(s.date, delta);
+          s.view = s.date.slice(0, 8) + "01";
+          paintDate();
+          paintTime();
+          emit("publishchange");
+        }
+      });
+      dateStepper.dataset.dateStepper = "true";
+      q(".pb-date-stack").replaceWith(dateStepper);
     };
     q("[data-hours]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-h="${i + 1}"`, i + 1)).join("");
     q("[data-mins]").innerHTML = Array.from({ length: 12 }, (_, i) => btn(`data-m="${i * 5}"`, ":" + pad(i * 5))).join("");
@@ -150,6 +166,7 @@
         const selected = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`);
         if (selected <= new Date()) { paintTime(); return; }
         b.textContent = "SCHEDULED";
+        setOpen(false);
         emit("publishschedule");
         return;
       }
@@ -159,9 +176,11 @@
       else if (d.m !== undefined) s.t = s.t - (s.t % 60) + Number(d.m);
       if (d.date) paintDate();
       paintTime();
-      if (d.key) root.querySelector(`[data-key="${d.key}"]:not(:disabled)`)?.focus({ preventScroll: true });
+      if (d.quickDate) setOpen(false);
+      if (d.key && !d.quickDate) root.querySelector(`[data-key="${d.key}"]:not(:disabled)`)?.focus({ preventScroll: true });
       emit("publishchange");
     });
+    q(".pb-panel").addEventListener("studio-dropdown-dismiss", () => { s.open = false; });
     root.addEventListener("keydown", (e) => { if (e.key === "Escape" && s.open) { setOpen(false); dateFace.focus(); } });
 
     root.getValue = () => ({ date: s.date, minutes: s.t });
