@@ -173,14 +173,12 @@
       if (actions.length) {
         const foot = make("footer", "sc-module-foot sc-overlay-dialog__foot");
         actions.forEach((item) => {
-          const actionButton = globalThis.StudioButton?.create
-            ? globalThis.StudioButton.create({
-                label: item.label,
-                size: item.size || actionSize,
-                className: "sc-overlay-dialog__action",
-                ariaLabel: item.label
-              })
-            : button(item.label, "sc-control sc-split-shell sc-split-control sc-button sc-studio-button sc-overlay-dialog__action", item.label);
+          const actionButton = globalThis.StudioButton.create({
+            label: item.label,
+            size: item.size || actionSize,
+            className: "sc-overlay-dialog__action",
+            ariaLabel: item.label
+          });
           if (item.variant) actionButton.dataset.variant = item.variant;
           actionButton.addEventListener("click", () => { item.onClick?.(); if (item.close !== false) close(); });
           foot.append(actionButton);
