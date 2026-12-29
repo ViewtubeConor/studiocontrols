@@ -30,13 +30,13 @@ test("library defines radio, check and X checkbox variants in all four skins", a
   assert.ok(app.includes("kind: choice.id"));
 });
 
-test("all binary controls inherit the active global five-tier geometry", async () => {
+test("all binary controls inherit the active global eight-tier geometry", async () => {
   const app = await read("../binary-controls.js");
   const css = await read("../studio-controls.css");
   const tokens = await read("../tokens.css");
   assert.ok(!app.includes('setAttribute("data-size", "standard")'));
   assert.ok(!app.includes('button.dataset.size = "standard"'));
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
     assert.ok(tokens.includes(`:root[data-size="${tier}"]`), "missing global tier " + tier);
   }
   assert.ok(css.includes("height:var(--sc-height)"));
@@ -143,10 +143,14 @@ test("four binary skins use the exact library x2 resting and selected fill pairi
 });
 
 
-test("each binary-control skin set stays in one four-column row at mobile widths", async () => {
+test("binary-control skin density follows the global tier contract", async () => {
   const css = await read("../studio-controls.css");
-  assert.match(css, /\.sc-binary-matrix-viewport\s*\{[^}]*overflow-x:\s*auto/s);
+  assert.match(css, /\.sc-binary-matrix-viewport\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /\.sc-binary-skin-headings\s*,\s*\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s);
+  assert.match(css, /:root\[data-size="supreme"\]\s+\.sc-binary-skin-headings\s*,\s*:root\[data-size="supreme"\]\s+\.sc-binary-matrix-row\s*\{[^}]*repeat\(2,/s);
+  for (const tier of ["macro", "titanic"]) {
+    assert.match(css, new RegExp(':root\\\\[data-size="' + tier + '"\\\\]\\\\s+\\\\.sc-binary-skin-headings\\\\s*,\\\\s*:root\\\\[data-size="' + tier + '"\\\\]\\\\s+\\\\.sc-binary-matrix-row\\\\s*\\\\{[^}]*repeat\\\\(1,', "s"));
+  }
   assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*min-height:\s*var\(--sc-height\)/s);
 });
 
@@ -184,4 +188,21 @@ test("radio animation modes visibly distinguish build rings, counter-orbit arcs 
   assert.ok(css.includes('.sc-binary-radio-motion[data-motion="build"]'));
   assert.ok(css.includes('.sc-binary-radio-motion[data-motion="orbit"]'));
   assert.ok(css.includes('.sc-binary-radio-motion[data-motion="spiral"]'));
+});
+
+
+test("binary matrix preserves all twenty specimens while global tier density changes only columns", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /SKINS\.map/);
+  assert.match(app, /addRow\(matrix/);
+  assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns/s);
+  assert.match(css, /\.sc-binary-control\s*\{[^}]*width:var\(--sc-height\)/s);
+  assert.match(css, /\.sc-binary-switch\s*\{[^}]*width:var\(--sc-binary-switch-width\)/s);
+});
+
+test("binary specimen description reflects global tier inheritance instead of fixed Standard sizing", async () => {
+  const app = await read("../binary-controls.js");
+  assert.doesNotMatch(app, /Twenty Standard 44px specimens/i);
+  assert.match(app, /eight global size tiers/i);
 });
