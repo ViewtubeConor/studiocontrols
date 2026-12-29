@@ -129,7 +129,9 @@ test("slider remains keyboard-accessible, disabled-safe and reduced-motion aware
   assert.ok(css.includes(".sc-slider-range:focus-visible"));
   assert.ok(css.includes(".sc-slider-range:disabled"));
   assert.ok(css.includes("prefers-reduced-motion"));
-  assert.ok(tokens.includes("--sc-supreme-height") && tokens.includes("--sc-standard-height"));
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(tokens.includes("--sc-" + tier + "-height"), "missing global tier height: " + tier);
+  }
 });
 
 test("slider script is loaded after the base application script", () => {
