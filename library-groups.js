@@ -296,7 +296,7 @@
       subgroupLabel.className = "sc-inner-section-title";
       const subgroupNumber = document.createElement("span");
       subgroupNumber.className = "sc-library-subgroup-number";
-      subgroupNumber.textContent = String(specimenIndex + 1).padStart(2, "0");
+      subgroupNumber.textContent = node.dataset.subgroup || String(specimenIndex + 1).padStart(2, "0");
       const subgroupName = document.createElement("span");
       subgroupName.className = "sc-library-subgroup-title";
       subgroupName.textContent = specimenTitle;
