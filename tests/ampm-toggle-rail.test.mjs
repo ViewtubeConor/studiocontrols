@@ -37,3 +37,43 @@ test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate
   assert.doesNotMatch(publishJs, /<button[^>]+data-half=["']AM["'][^>]*>AM<\/button>/);
   assert.doesNotMatch(publishCss, /\.pb-stack \[data-half\]\[aria-pressed=["']true["']\]/);
 });
+
+test("AM/PM rail changes exactly one selected value and respects disabled state", async () => {
+  const { runInNewContext } = await import("node:vm");
+  class FakeElement {
+    constructor(tag) { this.tagName = tag; this.dataset = {}; this.attributes = {}; this.listeners = {}; this.children = []; this.disabled = false; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    getAttribute(name) { return this.attributes[name] ?? null; }
+    addEventListener(type, listener) { (this.listeners[type] ||= []).push(listener); }
+    append(child) { this.children.push(child); }
+    dispatchEvent(event) { (this.listeners[event.type] || []).forEach(listener => listener(event)); return true; }
+    click() { if (!this.disabled) this.dispatchEvent({ type: "click", target: this }); }
+  }
+  class FakeCustomEvent {
+    constructor(type, options = {}) { this.type = type; this.detail = options.detail; this.bubbles = options.bubbles; }
+  }
+  const sandbox = {
+    document: { createElement: tag => new FakeElement(tag) },
+    CustomEvent: FakeCustomEvent
+  };
+  runInNewContext(railJs, sandbox);
+  const changes = [];
+  const rail = sandbox.StudioRailElements.createAmPmToggleRail({
+    value: "AM", onChange: value => changes.push(value)
+  });
+  const [am, pm] = rail.children;
+  assert.equal(rail.getValue(), "AM");
+  assert.equal(am.getAttribute("aria-pressed"), "true");
+  assert.equal(pm.getAttribute("aria-pressed"), "false");
+  pm.click();
+  assert.equal(rail.getValue(), "PM");
+  assert.equal(am.getAttribute("aria-pressed"), "false");
+  assert.equal(pm.getAttribute("aria-pressed"), "true");
+  am.click();
+  assert.equal(rail.getValue(), "AM");
+  assert.deepEqual(changes, ["PM", "AM"]);
+  rail.setDisabled(true);
+  pm.click();
+  assert.equal(rail.getValue(), "AM");
+  assert.equal(pm.disabled, true);
+});
