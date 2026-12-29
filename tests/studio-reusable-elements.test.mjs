@@ -30,7 +30,6 @@ test("reusable Elements gallery is registered in the existing Elements intermodu
 test("new Elements reuse canonical production factories and exclude complete compositions", async () => {
   const source = await read("studio-reusable-elements.js");
   for (const id of [
-    "split-icon-rail-cell",
     "slider-value-rail",
     "slider-value-input-rail",
     "bar-toggle-cell",
@@ -40,7 +39,6 @@ test("new Elements reuse canonical production factories and exclude complete com
     "badge-element"
   ]) assert.ok(source.includes(id), "missing standalone element: " + id);
   for (const api of [
-    "StudioIcon.rail",
     "StudioSlider.create",
     "StudioSliderInput.create",
     "StudioWordToggles.barToggle",
@@ -58,6 +56,29 @@ test("new Elements reuse canonical production factories and exclude complete com
   ]) assert.ok(!source.includes(composition), "composition must not appear as an individual Element: " + composition);
   assert.ok(!source.includes("function createStudioSlider"));
   assert.ok(!source.includes("function createChevronRail"));
+});
+
+test("canonical rail primitives are catalogued in the dedicated Rail Elements subgroup", async () => {
+  const source = await read("studio-rail-elements.js");
+  assert.ok(source.includes('section.dataset.primitive = "StudioRailElements"'));
+  for (const id of [
+    "icon-rail-cell",
+    "disclosure-rail-cell",
+    "chevron-",
+    "disclosure-rail-button",
+    "reset-rail-button",
+    "icon-rail-button",
+    "toolbox-transform-rail-button"
+  ]) assert.ok(source.includes(id), "missing Rail Elements specimen: " + id);
+  for (const factory of [
+    "iconRailMarkup",
+    "disclosureRailMarkup",
+    "createChevronRail",
+    "createDisclosureButton",
+    "createResetButton",
+    "createIconButton",
+    "createToolboxTransformButton"
+  ]) assert.ok(source.includes(factory), "rail specimen must use canonical factory: " + factory);
 });
 
 test("complete slider track composition is excluded from the standalone Elements gallery", async () => {
