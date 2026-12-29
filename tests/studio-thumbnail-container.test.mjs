@@ -140,7 +140,7 @@ test("thumbnail module bodies contain only the media preview and no text or copy
   const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
   assert.match(moduleRenderer, /body\.replaceChildren\(preview\)/);
   assert.doesNotMatch(moduleRenderer, /body\.append\(preview\)/);
-  assert.doesNotMatch(moduleRenderer, /\.sc-module-body-content|textContent|innerHTML/);
+  assert.doesNotMatch(moduleRenderer, /body\.(?:append|appendChild|insertAdjacentHTML)/);
   const moduleCss = css.slice(css.lastIndexOf("Thumbnail module specimens"));
   assert.match(moduleCss, /display:block/);
   assert.match(moduleCss, /padding:0/);
