@@ -45,3 +45,31 @@
   max-height:var(--sc-rail-size);
   align-self:center;
 }
+
+/* Standalone numeric output retains the same family typography and pair surface
+   while restoring the perimeter normally supplied by the slider shell. */
+.sc-slider-readout[data-standalone-element="true"] {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:calc(var(--sc-height)*1.75);
+  min-width:calc(var(--sc-height)*1.75);
+  max-width:calc(var(--sc-height)*1.75);
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  padding:0;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-secondary);
+  color:color-mix(in srgb,#fff var(--sc-number-default-white-mix),var(--sc-secondary));
+  -webkit-text-fill-color:currentColor;
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  text-transform:var(--sc-case);
+  letter-spacing:var(--sc-tracking);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
