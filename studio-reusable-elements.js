@@ -45,9 +45,6 @@
     return template.content.firstElementChild;
   }
 
-  function hideSiblings(root, keep) {
-    [...root.children].forEach(child => { if (child !== keep) child.hidden = true; });
-  }
 
   // Split icon cells use the same markup factory consumed by StudioSplitButton,
   // StudioTextInput and StudioDropdown. They are not a parallel rail implementation.
@@ -60,15 +57,7 @@
       splitRail
     );
 
-    const doubleRail = document.createElement("div");
-    doubleRail.className = "sc-reusable-elements__double-rail";
-    doubleRail.innerHTML = window.StudioIcon.rail("search", "start") + window.StudioIcon.rail("panel-top", "end");
-    elementRow(
-      "double-split-icon-rail",
-      "Double Split Icon Rail",
-      "Paired start/end icon rails using the same face geometry and divider ownership as split controls.",
-      doubleRail
-    );
+
   }
 
   // Slider readout, editable value rail and complete track all come from the
@@ -79,9 +68,12 @@
       min: 0, max: 100, step: 1, precision: 0, layout: "left"
     });
     const valueRail = slider.querySelector(".sc-slider-readout");
-    hideSiblings(slider, valueRail);
-    slider.style.gridTemplateColumns = "minmax(0,1fr)";
-    valueRail.style.gridColumn = "1";
+    valueRail.classList.add("sc-reusable-element__standalone-readout");
+    valueRail.style.width = "calc(var(--sc-height)*1.75)";
+    valueRail.style.minWidth = "calc(var(--sc-height)*1.75)";
+    valueRail.style.maxWidth = "calc(var(--sc-height)*1.75)";
+    valueRail.style.height = "var(--sc-height)";
+    slider.destroy?.();
     elementRow(
       "slider-value-rail",
       "Slider Value Readout",
@@ -90,25 +82,7 @@
       { category: "informational", geometryException: "wide-readout-1-75", tierSupport: "all-eight" }
     );
 
-    const trackSlider = window.StudioSlider.create({
-      id: "element-slider-track", label: "Slider track preview", value: 65,
-      min: 0, max: 100, step: 1, precision: 0, layout: "left"
-    });
-    const track = trackSlider.querySelector(".sc-slider-track");
-    const range = trackSlider.querySelector(".sc-slider-range");
-    hideSiblings(trackSlider, track);
-    trackSlider.style.gridTemplateColumns = "minmax(0,1fr)";
-    track.style.gridColumn = "1";
-    track.dataset.sliderTrackPart = "primary-background";
-    range.dataset.sliderTrackPart = "secondary-progress-and-white-handle";
-    range.style.setProperty("--sc-slider-pct", "65%");
-    trackSlider.dataset.sliderTrackPart = "outer-border";
-    elementRow(
-      "slider-track-section",
-      "Complete Slider Track Section",
-      "One complete track composition: black outer perimeter, primary track background, secondary progress fill, inset border and white rectangular handle. The original range input remains interactive.",
-      trackSlider
-    );
+
   }
 
   if (window.StudioSliderInput?.create) {
@@ -116,13 +90,12 @@
       id: "element-slider-value-input", label: "Slider value", value: 100,
       min: 0, max: 100, step: 1, resetValue: 50
     });
-    const inputSlider = input.querySelector(".sc-slider-control");
     const valueField = input.querySelector(".sc-slider-input__field");
-    if (inputSlider && valueField) {
-      hideSiblings(inputSlider, valueField);
-      inputSlider.style.gridTemplateColumns = "minmax(0,1fr)";
-      valueField.style.gridColumn = "1";
-    }
+    valueField.classList.add("sc-reusable-element__standalone-readout");
+    valueField.style.width = "calc(var(--sc-height)*1.75)";
+    valueField.style.minWidth = "calc(var(--sc-height)*1.75)";
+    valueField.style.maxWidth = "calc(var(--sc-height)*1.75)";
+    valueField.style.height = "var(--sc-height)";
     elementRow(
       "slider-value-input-rail",
       "Slider Input Value Readout",
@@ -139,12 +112,20 @@
     });
     const track = bar.querySelector(".sc-bar-track");
     const firstCell = track?.querySelector(".sc-bar-cell");
-    if (firstCell) firstCell.dataset.elementFocus = "true";
+    if (firstCell) {
+      firstCell.classList.add("sc-reusable-element__standalone-bar-cell");
+      const barStyle = getComputedStyle(bar);
+      ["--sc-bar-width", "--sc-bar-height", "--sc-bar-radius"].forEach(property => {
+        const value = barStyle.getPropertyValue(property);
+        if (value) firstCell.style.setProperty(property, value);
+      });
+      firstCell.setAttribute("aria-label", "Standalone bar-toggle cell");
+    }
     elementRow(
       "bar-toggle-cell",
       "Bar Toggle Cell",
       "A real cell from the canonical bar-toggle renderer, shown in its production track and interaction context.",
-      bar
+      firstCell
     );
   }
 
@@ -157,14 +138,13 @@
       right: { label: "Sort", options: ["DATE", "VIEWS"], value: "DATE" }
     });
     const label = toggle.querySelector(".sc-labeled-double-side-toggle__label");
-    hideSiblings(toggle, label);
-    toggle.style.gridTemplateColumns = "minmax(0,1fr)";
-    label.style.gridColumn = "1";
+    label.classList.add("sc-reusable-element__standalone-word-label");
+    label.style.height = "var(--sc-height)";
     elementRow(
       "word-toggle-label-cell",
       "Word Toggle Label Cell",
       "The center label cell extracted from the production labeled double-side word toggle; typography remains source-owned.",
-      toggle
+      label
     );
   }
 
@@ -174,14 +154,19 @@
       min: 0, max: 99, layout: "side", arrowSide: "left"
     });
     const face = counter.querySelector(".sc-number-face");
-    hideSiblings(counter, face);
-    counter.style.gridTemplateColumns = "minmax(0,1fr)";
-    face.style.gridColumn = "1";
+    face.classList.add("sc-reusable-element__standalone-counter-face");
+    face.style.position = "relative";
+    face.style.inset = "auto";
+    face.style.height = "var(--sc-height)";
+    face.style.minHeight = "var(--sc-height)";
+    face.style.border = "var(--sc-stroke) solid #000";
+    face.style.background = "var(--sc-primary)";
+    face.style.color = "#000";
     elementRow(
       "counter-value-cell",
       "Counter Value Cell",
       "The numeric face from the canonical number-control factory, retaining the counter's output semantics and typography.",
-      counter
+      face
     );
   }
 
@@ -193,12 +178,17 @@
       disabled: true
     });
     const face = button.querySelector(".sc-face");
-    if (face) face.dataset.elementId = "button-text-body";
+    if (face) {
+      face.dataset.elementId = "button-text-body";
+      face.classList.add("sc-reusable-element__standalone-button-face");
+      face.style.height = "var(--sc-height)";
+      face.style.border = "var(--sc-stroke) solid #000";
+    }
     elementRow(
       "button-text-body",
       "Button Text Body",
       "One-line and title/subtitle button-face content comes from the canonical StudioButton markup factory.",
-      button
+      face
     );
   }
 
@@ -257,12 +247,13 @@
     const popover = window.StudioOverlays.createPopover({
       trigger, content, label: "Overlay surface element", sizeVariant: "standard"
     });
-    popover.dataset.elementId = "overlay-surface-element";
+    const panel = popover.querySelector(".sc-overlay-popover__panel");
+    if (panel) panel.dataset.elementId = "overlay-surface-element";
     elementRow(
       "overlay-surface-element",
       "Overlay Surface Element",
       "An interactive surface from the canonical StudioOverlays popover factory, not a second overlay implementation.",
-      popover
+      panel
     );
   }
 
