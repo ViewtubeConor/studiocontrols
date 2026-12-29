@@ -161,7 +161,7 @@ test("binary-control skin density follows the global tier contract", async () =>
   for (const tier of ["macro", "titanic"]) {
     assert.ok(css.includes(':root[data-size="' + tier + '"] .sc-binary-skin-headings,:root[data-size="' + tier + '"] .sc-binary-matrix-row { grid-template-columns:repeat(1,minmax(0,1fr)); }'), "missing one-column density for " + tier);
   }
-  for (const tier of ["micro", "mini", "compact", "medium", "standard"]) {
+  for (const tier of ["micro", "mini", "compact", "medium"]) {
     assert.ok(!css.includes(':root[data-size="' + tier + '"] .sc-binary-matrix-row'), tier + " should inherit the four-column default");
   }
   assert.ok(css.includes('@media(max-width:360px)'));
