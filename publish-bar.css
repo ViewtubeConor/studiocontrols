@@ -58,7 +58,6 @@
 .pb-g7 { gap:calc(var(--sc-dropdown-row-gap) * .5); }
 .pb-g7 .sc-option { box-sizing:border-box; width:100%; height:calc(var(--sc-height) * .82); min-height:calc(var(--sc-height) * .82); aspect-ratio:auto; font-size:min(calc(var(--sc-font-size) * .9),calc(100cqi / 7 * .62)); line-height:1; padding:0; }
 .pb-week span { display:flex; align-items:center; justify-content:center; min-width:0; padding-block:calc(var(--sc-stroke) * .35); text-align:center; font-size:min(calc(var(--sc-font-size) * .42),calc(100cqi / 7 * .3)); font-weight:700; line-height:1; letter-spacing:.015em; }
-.pb-heads { display:flex; align-items:center; justify-content:center; }
 
 /* Time lists: compact, balanced hour/minute groups with plain typographic headings. */
 .pb-time-group { display:flex; flex-direction:column; gap:calc(var(--sc-dropdown-row-gap) * .5); min-width:0; }
@@ -83,21 +82,7 @@
 @container (max-width:260px) { :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb .pb-bar { grid-template-columns:minmax(0,1fr); height:auto; max-height:none; } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part { height:var(--sc-rail-size); } :is(.sc-tier-scope,.sc-scope)[data-size="micro"] .pb-part + .pb-part { height:calc(var(--sc-rail-size) + var(--sc-stroke)); border-left:0; border-top:var(--sc-stroke) solid var(--sc-border); } }
 
 
-.pb-heads .sc-fl.pb-fixed-label {
-  --sc-fl-height:var(--sc-pb-label-height);
-  --sc-fl-font:calc(var(--sc-fl-height) * .68);
-  box-sizing:border-box;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:max-content;
-  max-width:100%;
-  height:var(--sc-fl-height);
-  min-height:0;
-  margin:0;
-  padding:0;
-}
-.pb-heads .sc-fl-tag { position:static; max-width:100%; height:var(--sc-fl-height); padding:0 calc(var(--sc-fl-height) * .45); font-size:calc(var(--sc-fl-height) * .68); line-height:1; translate:0 0; }
+
 
 /* Fixed labels retain the composition's own canonical Field Label tier. */
 /* When the composition wraps, each trigger section occupies the complete row width. */
