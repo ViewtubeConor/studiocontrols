@@ -1,0 +1,81 @@
+# Binary Controls — Eight-Tier Integration Task List
+
+**Plan:** [binary-controls-eight-tier-plan.md](./binary-controls-eight-tier-plan.md)  
+**Repository:** `ViewtubeConor/studiocontrols`  
+**Target:** `feat/binary-controls-eight-tier-integration-2026-12-29` (branched from `main`)  
+**Status:** Plan approved; implementation not started
+
+## Phase 1 — Global integration
+
+- [ ] **Task 1 — Audit global tier propagation**
+  - Trace the active `index.html` load graph.
+  - Identify the canonical GLOBAL SIZE change handler and how root `data-size` reaches family controls.
+  - Inspect initial and dynamic specimen creation paths.
+  - Decide whether inheritance is automatic or needs a narrowly scoped family registration.
+  - **Verify:** all eight root tier values resolve to the expected `--sc-*` variables; no binary-only selector or registry.
+
+- [ ] **Task 2 — Connect binary specimens to global sizing**
+  - Remove the Standard 44px-only family assumption.
+  - Ensure round switches, rectangular switches, radios, checkboxes, and X checkboxes inherit the active tier.
+  - Ensure controls created after a tier change inherit the current tier.
+  - Preserve checked state, radio animation state, and accessible attributes across tier changes.
+  - **Verify:** create specimens at each tier and change tiers after creation; inspect computed styles and interaction state.
+
+## Phase 2 — Family geometry and density
+
+- [ ] **Task 3 — Verify and complete eight-tier geometry**
+  - Use canonical `--sc-height`, `--sc-stroke`, `--sc-radius`, and `--sc-focus`.
+  - Verify switch width/handle/inset/travel proportions.
+  - Verify checkbox/radio footprints and mark alignment.
+  - Verify selected, resting, disabled, and focus states.
+  - **Verify:** geometry tests at all eight tiers, with special visual checks at Micro and Titanic.
+
+- [ ] **Task 4 — Implement 4/2/1 tier-dependent specimen density**
+  - Micro, Mini, Compact, Medium, Standard: four skin variants per row.
+  - Supreme: two skin variants per row.
+  - Macro, Titanic: one skin variant per row.
+  - Keep headings aligned with the specimen grid.
+  - Retain all five component designs and all four skins.
+  - **Verify:** layout contract tests and viewport checks; no missing specimens, overflow, or clipping.
+
+## Phase 3 — Documentation and reference
+
+- [ ] **Task 5 — Document binary family contract**
+  - Add `docs/binary-controls-eight-tier-contract.md`.
+  - Record inherited global properties, family-derived geometry, density rules, and explicit exceptions.
+  - Link to the global source-of-truth document rather than duplicating global tier values.
+  - Update global source-of-truth only if a genuinely missing normative rule is found.
+  - **Verify:** one canonical source for global tiers; no contradictory five-tier family documentation.
+
+- [ ] **Task 6 — Create standalone reference HTML**
+  - Show all five designs and four skins across all eight tiers.
+  - Provide direct tier selection within the reference only, clearly marked as a demonstration control and not a second production setting.
+  - Keep CSS and JavaScript self-contained where practical.
+  - Update `reference-html/README.md` and the relevant index.
+  - **Verify:** open the artifact directly from disk and exercise every tier and control.
+
+## Phase 4 — Test and release readiness
+
+- [ ] **Task 7 — Update automated tests first**
+  - Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
+  - Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
+  - Add all-eight-tier propagation and geometry tests.
+  - Add dynamic insertion and state-preservation tests.
+  - Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
+  - **Verify:** targeted binary and global sizing tests pass.
+
+- [ ] **Task 8 — Regression and visual verification**
+  - Run `node --test tests/binary-controls.test.mjs tests/eight-tier-global-sizing.test.mjs tests/size-tier-contract.test.mjs tests/size-tier-ladder.test.mjs tests/composition-tier-coverage.test.mjs`.
+  - Run full `npm test`.
+  - Inspect all eight tiers and the 4/2/1 layout at desktop and narrow mobile widths.
+  - Confirm radio animations, X-check draw behavior, focus, disabled, and selected states.
+  - Confirm unrelated families are unchanged.
+  - **Verify:** record test results and visual evidence in the implementation report before requesting review.
+
+## Completion gate
+
+- [ ] All acceptance criteria in the plan are met.
+- [ ] All targeted and full tests pass.
+- [ ] Reference artifact and indexes are complete.
+- [ ] No unrelated files or existing task plans were overwritten.
+- [ ] Changes are committed on this feature branch and ready for a PR; do not merge to `main` without explicit approval.
