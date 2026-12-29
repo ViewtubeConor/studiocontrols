@@ -30,6 +30,7 @@
   const dateText = (iso) => `${DOW[utc(iso).getUTCDay()]} ${MON[utc(iso).getUTCMonth()]} ${utc(iso).getUTCDate()}`;
   const clock = (t) => `${Math.floor(t / 60) % 12 || 12}:${pad(t % 60)}`;
   const half = (t) => (t < 720 ? "AM" : "PM");
+  const syncAmPmRail = (minutes, targetRail) => targetRail.setValue(half(minutes));
   const wrap = (t) => ((t % 1440) + 1440) % 1440;
 
   const svg = (p, cls = "sc-icon") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
@@ -76,7 +77,7 @@
     const paintTime = () => {
       timeFace.textContent = clock(s.t);
       timeFace.setAttribute("aria-label", `Publish time ${clock(s.t)} ${half(s.t)}`);
-      ampmRail.setValue(half(s.t));
+      syncAmPmRail(s.t, ampmRail);
       root.querySelectorAll("[data-h]").forEach((b) => { const on = String(Number(b.dataset.h) % 12 === Math.floor(s.t / 60) % 12); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       root.querySelectorAll("[data-m]").forEach((b) => { const on = String(Number(b.dataset.m) === s.t % 60); b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
       const past = new Date(`${s.date}T${pad(Math.floor(s.t / 60))}:${pad(s.t % 60)}:00`) <= new Date();
@@ -232,7 +233,7 @@
     setOpen(s.open);
     return root;
   }
-  window.StudioPublishBar = Object.freeze({ create, dateText });
+  window.StudioPublishBar = Object.freeze({ create, dateText, syncAmPmRail });
 
   if (typeof document === "undefined") return;
   const host = document.querySelector("#direct-primitives");
