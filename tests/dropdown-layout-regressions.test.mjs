@@ -22,7 +22,7 @@ test("publisher panel is trigger-width and stacks calendar above the two time co
 test("publisher time option columns remain constrained to the trigger-width panel", async () => {
   const css = await read("../publish-bar.css");
   const options = css.match(/\.pb-time-options\s*\{([^}]*)\}/s)?.[1] ?? "";
-  assert.match(options, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(options, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*width:100%[^}]*min-width:0/s);
 });
 
