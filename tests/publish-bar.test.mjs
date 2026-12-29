@@ -153,11 +153,11 @@ test("numeric time buttons and calendar day cells are reduced by thirty percent"
   assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.84\)/s);
 });
 
-test("month and year are selectable from arrow-toggle controls in the calendar menu", () => {
-  assert.match(js, /\["month", "year"\]\.forEach/);
-  assert.match(js, /disclosure\.dataset\.calendarPicker = kind/);
-  assert.match(js, /data-calendar-option/);
-  assert.match(js, /createDisclosureButton/);
+test("calendar month/year navigation uses the library arrow-toggle primitive", () => {
+  assert.match(js, /StudioChevronButtons\.createRail/);
+  assert.match(js, /directions:\s*\["left",\s*"right"\]/);
+  assert.match(js, /data-calendar-period/);
+  assert.doesNotMatch(js, /createDisclosureButton|data-calendar-option|data-picker-mount|pb-picker-menu/);
 });
 
 test("hour and minute labels are created through the canonical fixed-label Element source", () => {
@@ -188,8 +188,9 @@ test("calendar header contains one left/right arrow-toggle and no independent mo
 
 test("publisher trigger remains full width when its two sections wrap", () => {
   assert.match(css, /\.pb \.pb-bar\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-stacked \.pb-part\s*\{[^}]*width:\s*100%/s);
-  assert.match(css, /\.pb-stacked \.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
+  assert.match(css, /\.pb-part\s*\{[^}]*width:\s*max-content/s);
+  assert.match(css, /@container \(max-width:880px\)[\s\S]*?\[data-size="titanic"\] \.pb-part\s*\{[^}]*width:\s*100%/);
+  assert.match(css, /\[data-size="standard"\] \.pb \.pb-bar button\.pb-face\s*\{[^}]*flex:\s*1 1 auto/s);
 });
 
 test("time row removes excess vertical spacing and uses next-tier fixed label sizing", () => {
