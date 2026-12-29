@@ -63,5 +63,5 @@ test("Overlays & Feedback owns the six overlay designs as one primary specimen",
 
 test("Elements subgroup numbering honors the explicit Rail Elements subgroup number", async () => {
   const groups = await read("../library-groups.js");
-  assert.match(groups, /subgroupNumber\\.textContent = node\\.dataset\\.subgroup \\|\\| String\\(specimenIndex \\+ 1\\)\\.padStart\\(2, "0"\\)/);
+  assert.ok(groups.includes('subgroupNumber.textContent = node.dataset.subgroup || String(specimenIndex + 1).padStart(2, "0");'));
 });
