@@ -32,30 +32,33 @@ test("Toolbox transform button keeps square rail geometry and 600ms spin-fade mo
   assert.match(css, /var\(--sc-icon-stroke\)/);
 });
 
-test("Elements catalog displays the pure standalone transform button from the shared factory", async () => {
-  const gallery = await read("../studio-reusable-elements.js");
+
+test("Toolbox transform is catalogued only in the dedicated Rail Elements subgroup", async () => {
+  const reusable = await read("../studio-reusable-elements.js");
+  const rail = await read("../studio-rail-elements.js");
   const architecture = await read("../docs/skills/studio-controls-intelligence/references/element-architecture.md");
   const authoring = await read("../docs/skills/studio-controls-intelligence/references/elements-design-and-authoring-system.md");
   const railContract = await read("../docs/skills/studio-controls-intelligence/references/element-chevron-rail-system.md");
   const groups = await read("../library-groups.js");
-  assert.match(groups, /id: "elements"[\s\S]*?StudioReusableElements/);
-  assert.match(gallery, /createToolboxTransformButton/);
-  assert.match(gallery, /toolbox-transform-rail-button/);
-  assert.match(gallery, /Toolbox Transform Rail Button/);
-  assert.match(gallery, /motion: "toolbox-spin-fade-600ms"/);
+  assert.match(groups, /id: "elements"[\\s\\S]*?StudioRailElements/);
+  assert.match(rail, /createToolboxTransformButton/);
+  assert.match(rail, /toolbox-transform-rail-button/);
+  assert.match(rail, /Toolbox Transform Rail Button/);
+  assert.match(rail, /motion: "toolbox-spin-fade-600ms"/);
+  assert.doesNotMatch(reusable, /toolbox-transform-rail-button/);
+  assert.doesNotMatch(reusable, /split-icon-rail-cell/);
   assert.match(architecture, /Toolbox Transform Rail Button/);
   assert.match(authoring, /toolbox-transform-rail-button/);
   assert.match(railContract, /createToolboxTransformButton/);
-  assert.doesNotMatch(gallery, /sc-reusable-elements__toolbox-rail-preview/);
 });
 
 test("Elements group receives a dedicated Rail Elements subgroup with the standalone transform specimen", async () => {
   const source = await read("../studio-rail-elements.js");
   const groups = await read("../library-groups.js");
-  assert.match(groups, /\[data-primitive="StudioRailElements"\]/);
-  assert.match(source, /data-primitive=["']StudioRailElements["']/);
-  assert.match(source, /<h2>Rail Elements<\/h2>/);
+  assert.match(groups, /\\[data-primitive="StudioRailElements"\\]/);
+  assert.match(source, /section\\.dataset\\.primitive = "StudioRailElements"/);
+  assert.match(source, /<h2>Rail Elements<\\/h2>/);
   assert.match(source, /createToolboxTransformButton/);
   assert.match(source, /toolbox-transform-rail-button/);
-  assert.match(source, /data-element-preview/);
+  assert.match(source, /preview\\.dataset\\.elementPreview = id/);
 });
