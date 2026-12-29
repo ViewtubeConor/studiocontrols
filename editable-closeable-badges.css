@@ -1,8 +1,13 @@
 /* Canonical circle buttons retain their original class and geometry. */
-.sc-closeable-badge-slot[data-variant="editable"]{position:relative}
-.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close{margin-left:calc(var(--cb-rail)*-.22)}
-.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
-.sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
+.sc-closeable-badge-slot[data-variant="editable"],
+.sc-closeable-badge-slot[data-variant="ranked-editable"]{position:relative}
+.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close,
+.sc-closeable-badge-slot[data-variant="ranked-editable"] .sc-closeable-badge__close{margin-left:calc(var(--cb-rail)*-.22)}
+.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path,
+.sc-closeable-badge-slot[data-variant="ranked-editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge,
+.sc-closeable-badge-slot[data-variant="ranked-editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
+.sc-closeable-badge__rank{box-sizing:border-box;display:grid;place-items:center;flex:0 0 var(--cb-close);width:var(--cb-close);min-width:var(--cb-close);height:var(--cb-close);margin:0;padding:0;border:0;border-radius:50%;background:var(--cb-rank-color,#36E0F6);color:#000;font-family:var(--sc-font);font-size:calc(var(--cb-font)*.78);font-weight:1000;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;-webkit-text-stroke:0;user-select:none;pointer-events:none}
 .sc-closeable-badge__editor.sc-te-item{position:absolute;z-index:3;left:0;top:50%;height:var(--cb-height);width:max-content;max-width:min(100vw,calc(100vw - 24px));transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity var(--sc-focus-fade) ease-out}
 .sc-closeable-badge__editor.sc-te-item.is-open{opacity:1;pointer-events:auto}
 .sc-closeable-badge__editor .sc-te-shell{display:flex;align-items:stretch;height:var(--cb-height);width:100%;overflow:hidden;border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:var(--sc-field-rest);transition:background-color var(--sc-focus-fade) ease-out}
@@ -13,4 +18,4 @@
 .sc-closeable-badge__editor .sc-te-apply svg{display:block;width:min(var(--sc-icon-size),90%);height:min(var(--sc-icon-size),90%);fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
 .sc-closeable-badge__editor .sc-te-apply:focus-visible{outline:var(--sc-focus) solid #000;outline-offset:calc(var(--sc-stroke)*-1)}
 .sc-closeable-badge__editor.is-closing{opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge,.sc-closeable-badge__editor.sc-te-item,.sc-closeable-badge__editor .sc-te-shell{transition:none}}
+@media(prefers-reduced-motion:reduce){.sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge,.sc-closeable-badge-slot[data-variant="ranked-editable"] .sc-closeable-badge,.sc-closeable-badge__editor.sc-te-item,.sc-closeable-badge__editor .sc-te-shell{transition:none}}

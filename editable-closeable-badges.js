@@ -1,13 +1,13 @@
 (() => {
 "use strict";
 if(typeof document==="undefined") return;
-const SOURCE_SELECTOR='#direct-primitives [data-primitive="StudioCloseableBadge"] .sc-closeable-badge-slot:not([data-variant="editable"])';
+const SOURCE_SELECTOR='#direct-primitives [data-primitive="StudioCloseableBadge"] .sc-closeable-badge-slot:not([data-variant="editable"]):not([data-variant="ranked-editable"])';
 const PENCIL_ICON='<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 10 1.1-3.1L8.7 1.3a1.1 1.1 0 0 1 1.6 0l.1.1a1.1 1.1 0 0 1 0 1.6L4.8 9.6 2 10Z"/><path d="m7.8 2.2 2 2"/></svg>';
 const APPLY_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg>';
 const measure=(value,input)=>{const s=getComputedStyle(input),p=document.createElement("span");p.style.cssText=`position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;font-family:${s.fontFamily};font-size:${s.fontSize};font-weight:${s.fontWeight};letter-spacing:${s.letterSpacing};text-transform:uppercase`;p.textContent=value||" ";document.body.append(p);const w=p.getBoundingClientRect().width;p.remove();return w;};
 const createEditableBadge=({label="EDITABLE TAG",onLabelChange=()=>{},onRemove=()=>{},className=""}={})=>{
  const source=document.querySelector(SOURCE_SELECTOR);if(!source)return null;
- const slot=source.cloneNode(true);slot.dataset.variant="editable";if(className)slot.classList.add(...String(className).split(/\s+/).filter(Boolean));
+ const slot=source.cloneNode(true);slot.dataset.variant="editable";if(className)slot.classList.add(...String(className).split(/\\s+/).filter(Boolean));
  const badge=slot.querySelector(".sc-closeable-badge"),labelNode=slot.querySelector(".sc-closeable-badge__label"),close=slot.querySelector(".sc-closeable-badge__close");if(!badge||!labelNode||!close)return null;
  const initial=String(label??"").trim().toUpperCase();badge.dataset.badge=initial;labelNode.textContent=initial;close.dataset.action="remove";close.setAttribute("aria-label",`Remove ${initial}`);
  const edit=document.createElement("button");edit.type="button";edit.className=close.className;edit.dataset.action="edit";edit.setAttribute("aria-label",`Edit ${initial}`);edit.innerHTML=PENCIL_ICON;close.before(edit);
@@ -27,7 +27,19 @@ const createEditableBadge=({label="EDITABLE TAG",onLabelChange=()=>{},onRemove=(
  edit.addEventListener("click",e=>{e.stopPropagation();start();});close.addEventListener("click",()=>onRemove(badge.dataset.badge));
  return {element:slot,setLabel,edit:start,get label(){return badge.dataset.badge;}};
 };
+const createRankedEditableBadge=({label="RANKED TAG",rank,rankColor,onLabelChange=()=>{},onRemove=()=>{},onRankChange=()=>{},className=""}={})=>{
+ const resolve=globalThis.StudioTagRankColors?.getTagRankColor;
+ const color=rankColor||resolve?.(rank);
+ if(!Number.isInteger(rank)||rank<1||rank>100||!color)throw new RangeError("Ranked closeable badges require an integer rank from 1 to 100 and a valid rank color.");
+ const item=createEditableBadge({label,onLabelChange,onRemove,className});if(!item)return null;
+ item.element.dataset.variant="ranked-editable";
+ const badge=item.element.querySelector(".sc-closeable-badge"),close=badge?.querySelector(".sc-closeable-badge__close");if(!badge||!close)return null;
+ const rankNode=document.createElement("span");rankNode.className="sc-closeable-badge__rank";rankNode.textContent=String(rank);rankNode.style.setProperty("--cb-rank-color",color);rankNode.setAttribute("role","img");rankNode.setAttribute("aria-label",`Tag rank ${rank}`);rankNode.title=`Tag rank #${rank}`;rankNode.setAttribute("aria-live","polite");close.after(rankNode);
+ const setRank=(nextRank,nextColor)=>{const next=nextColor||resolve?.(nextRank);if(!Number.isInteger(nextRank)||nextRank<1||nextRank>100||!next)return false;rankNode.textContent=String(nextRank);rankNode.style.setProperty("--cb-rank-color",next);rankNode.setAttribute("aria-label",`Tag rank ${nextRank}`);rankNode.title=`Tag rank #${nextRank}`;onRankChange(nextRank,next);return true;};
+ return {...item,setRank,get rank(){return Number(rankNode.textContent);}};
+};
 const mountEditableBadge=()=>{const section=document.querySelector('#direct-primitives [data-primitive="StudioCloseableBadge"]'),row=section?.querySelector(".sc-closeable-badge-row");if(!row||row.querySelector('[data-variant="editable"]'))return null;const item=createEditableBadge({label:"EDITABLE TAG"});if(!item)return null;row.append(item.element);return item;};
-globalThis.StudioCloseableBadges=Object.freeze({...globalThis.StudioCloseableBadges,createEditableBadge,mountEditableBadge});
-const mount=()=>mountEditableBadge();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+const mountRankedEditableBadge=()=>{const section=document.querySelector('#direct-primitives [data-primitive="StudioCloseableBadge"]'),row=section?.querySelector(".sc-closeable-badge-row");if(!row||row.querySelector('[data-variant="ranked-editable"]'))return null;const item=createRankedEditableBadge({label:"RANKED EDITABLE TAG",rank:8});if(!item)return null;row.append(item.element);return item;};
+globalThis.StudioCloseableBadges=Object.freeze({...globalThis.StudioCloseableBadges,createEditableBadge,createRankedEditableBadge,mountEditableBadge,mountRankedEditableBadge});
+const mount=()=>{mountEditableBadge();mountRankedEditableBadge();};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 })();
