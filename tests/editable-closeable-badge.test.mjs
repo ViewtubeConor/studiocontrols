@@ -48,11 +48,11 @@ test("edit action opens the Tag Editor split-right field in place of the badge",
 });
 
 test("the split-right apply action commits; Escape cancels without blur auto-save", () => {
-  assert.match(editableJs, /event\.key === "Enter"/);
-  assert.match(editableJs, /event\.key === "Escape"/);
+  assert.match(editableJs, /e\.key==="Enter"/);
+  assert.match(editableJs, /e\.key==="Escape"/);
   assert.match(editableJs, /sc-te-apply/);
-  assert.match(editableJs, /finishEditing\(true\)/);
-  assert.match(editableJs, /finishEditing\(false\)/);
+  assert.match(editableJs, /finish\(true\)/);
+  assert.match(editableJs, /finish\(false\)/);
   assert.doesNotMatch(editableJs, /addEventListener\("blur",\s*\(\) => finishEditing\(true\)/);
 });
 
