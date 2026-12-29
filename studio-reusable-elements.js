@@ -10,7 +10,7 @@
   section.innerHTML = `
     <div class="sc-section-head">
       <h2>Reusable Elements</h2>
-      <p>CANONICAL BUILDING BLOCKS · SHARED SOURCE DEMONSTRATIONS</p>
+      <p>CANONICAL BUILDING BLOCKS · INDIVIDUAL STANDALONE ELEMENTS</p>
     </div>
     <div class="sc-reusable-elements__list" data-reusable-elements-list></div>`;
 
@@ -18,6 +18,8 @@
   const fragment = document.createDocumentFragment();
 
   function elementRow(id, title, description, preview, metadata = {}) {
+    if (!preview) return null;
+    preview.dataset.elementPreview = id;
     const row = document.createElement("article");
     row.className = "sc-reusable-element";
     row.dataset.elementId = id;
@@ -33,6 +35,7 @@
     copy.append(heading, detail);
     const stage = document.createElement("div");
     stage.className = "sc-reusable-element__stage";
+    stage.dataset.previewId = id;
     stage.append(preview);
     row.append(copy, stage);
     fragment.append(row);
@@ -60,8 +63,8 @@
 
   }
 
-  // Slider readout, editable value rail and complete track all come from the
-  // existing StudioSlider / StudioSliderInput factories and their shared CSS.
+  // Readout elements are extracted from their canonical production factories.
+  // Only the individual output/input node is mounted in the gallery.
   if (window.StudioSlider?.create) {
     const slider = window.StudioSlider.create({
       id: "element-slider-value-rail", label: "Slider value", value: 100,
@@ -192,32 +195,7 @@
     );
   }
 
-  const moduleBody = document.createElement("div");
-  moduleBody.className = "sc-module-body";
-  const moduleContent = document.createElement("div");
-  moduleContent.className = "sc-module-body-content";
-  const moduleTitle = document.createElement("strong");
-  moduleTitle.className = "sc-module-body-title";
-  const moduleIcon = parseMarkup(window.StudioIcon?.markup?.("chart"));
-  if (moduleIcon) {
-    moduleIcon.classList.add("sc-reusable-element__module-icon");
-    moduleTitle.append(moduleIcon);
-  }
-  moduleTitle.append(document.createTextNode("MODULE TITLE"));
-  const moduleSubtitle = document.createElement("p");
-  moduleSubtitle.className = "sc-module-body-subtitle";
-  moduleSubtitle.textContent = "Supporting module description and content.";
-  moduleContent.append(moduleTitle, moduleSubtitle);
-  moduleBody.append(moduleContent);
-  moduleBody.dataset.elementId = "icon-title-module-body";
-  elementRow(
-    "icon-title-module-body",
-    "Icon Title Module Body",
-    "Shared module body typography and content structure used by title/subtitle module compositions.",
-    moduleBody
-  );
-
-  // The badge face is produced by the existing informational split-badge factory.
+  // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
     split: "left",
