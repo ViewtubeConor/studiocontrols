@@ -56,16 +56,20 @@
 
 ## Phase 4 — Test and release readiness
 
+**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. A local checkout could not be obtained in this environment, so the focused test callbacks were executed against the fetched branch files with an in-memory harness instead. This is useful assertion coverage, but it is not a substitute for the native Node runner or full suite.
+
 - [ ] **Task 7 — Update automated tests first**
   - [x] Replace stale five-tier and fixed four-column assumptions with eight-tier and 4/2/1 contract assertions.
   - [x] Add assertions for proportional mark/radio stroke geometry and specimen count.
-  - [ ] Run focused tests and full `npm test` in a Node-enabled checkout.
-  - Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
-  - Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
-  - Add all-eight-tier propagation and geometry tests.
-  - Add dynamic insertion and state-preservation tests.
-  - Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
-  - **Verify:** targeted binary and global sizing tests pass.
+  - [x] Focused binary-controls assertions: 20/20 passed in an in-memory harness.
+  - [x] Related global tier/composition assertions: 27/27 passed in an in-memory harness.
+  - [ ] Run the repository's Node test runner and full `npm test` in a Node-enabled checkout.
+  - [x] Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
+  - [x] Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
+  - [x] Add all-eight-tier propagation and geometry tests.
+  - [x] Add dynamic insertion and state-preservation tests.
+  - [x] Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
+  - **Verify:** assertion logic passes in the in-memory harness; native Node execution remains pending.
 
 - [ ] **Task 8 — Regression and visual verification**
   - Run `node --test tests/binary-controls.test.mjs tests/eight-tier-global-sizing.test.mjs tests/size-tier-contract.test.mjs tests/size-tier-ladder.test.mjs tests/composition-tier-coverage.test.mjs`.
