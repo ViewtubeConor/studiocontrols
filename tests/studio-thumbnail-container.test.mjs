@@ -75,6 +75,7 @@ test("Thumbnail Container exposes colored and black side-label variants using th
   const source = await read("studio-thumbnail-container.js");
   const css = await read("studio-thumbnail-container.css");
   assert.match(source, /dataset\.sideLabel/);
+  assert.match(source, /createWithSideLabel:\s*createSideLabelVariant/);
   assert.match(source, /sc-side-label-tag/);
   assert.match(source, /colored/);
   assert.match(source, /black/);
