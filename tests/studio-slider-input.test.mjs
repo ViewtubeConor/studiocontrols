@@ -37,7 +37,7 @@ test("StudioSliderInput follows the global tier and shared slider value-cell typ
   const tokens = await read("../tokens.css");
   const css = await read("../studio-slider-input.css");
   const geometry = await read("../slider-geometry.css");
-  for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) assert.ok(tokens.includes("--sc-" + tier + "-height"));
   assert.ok(geometry.includes("var(--sc-slider-readout-width)"));
   assert.ok(css.includes("width:100%"));
   assert.ok(css.includes("font-size:var(--sc-font-size)"));
