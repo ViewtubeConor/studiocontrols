@@ -1,5 +1,5 @@
 /* StudioMultiSectionModule + StudioPanelModule
-   Composition geometry is driven by the shared five-tier Studio tokens. */
+   Composition geometry inherits the canonical eight-tier Studio tokens. */
 .sc-multi-section {
   --sc-ms-stroke:var(--sc-stroke);
   --sc-ms-height:var(--sc-height);
@@ -58,8 +58,8 @@
 }
 .sc-ms-rail svg {
   display:block;
-  width:min(var(--sc-ms-icon),90%);
-  height:min(var(--sc-ms-icon),90%);
+  width:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
+  height:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
   fill:none;
   stroke:currentColor;
   stroke-width:var(--sc-icon-stroke);
@@ -111,7 +111,7 @@
 
 .sc-panel-module {
   display:grid;
-  grid-template-columns:var(--sc-height) minmax(0,1fr);
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
   align-items:stretch;
   width:100%;
   min-width:0;
@@ -124,7 +124,10 @@
 .sc-panel-rails {
   display:flex;
   flex-direction:column;
-  min-width:0;
+  box-sizing:border-box;
+  flex:0 0 var(--sc-split-rail-track);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
   border-right:var(--sc-stroke) solid var(--sc-border);
   border-top-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
   border-bottom-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke)));
@@ -135,11 +138,11 @@
   display:grid;
   place-items:center;
   box-sizing:border-box;
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
-  aspect-ratio:1/1;
+  width:100%;
+  min-width:0;
+  height:var(--sc-split-rail-track);
+  min-height:var(--sc-split-rail-track);
+  aspect-ratio:auto;
   padding:0;
   border:0;
   border-bottom:var(--sc-stroke) solid var(--sc-border);

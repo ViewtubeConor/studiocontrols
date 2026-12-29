@@ -18,8 +18,11 @@
 /* Multi-section module: each header face is the inner rail size and its icon rail spans the full
    header height (square face plus one divider), so the divider and fill reach the section seams. */
 :root .sc-multi-section .sc-ms-header {
-  align-items: stretch;
-  height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+  display:flex;
+  flex:0 0 calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
+  box-sizing:border-box;
+  align-items:stretch;
+  height:calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
   min-height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
   max-height: calc(var(--sc-ms-height) - 2 * var(--sc-ms-stroke));
 }

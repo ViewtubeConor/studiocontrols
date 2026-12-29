@@ -29,6 +29,8 @@ The upstream checklist's original header uses `split="left"` with a ListChecks i
 
 The progress bar is a distinct element in the Elements group and is reused by the composition. It is not the existing `StudioProgressBar` number-control family member: the checklist bar has a full-width secondary-color completion fill and a centered `COMPLETION N%` label. Its background is secondary mixed at 16% with white; the fill is full secondary; the fill transition is 180ms ease-out.
 
+The first checklist row has an additional 8px top inset at the Standard reference size, scaled by the composition ratio; this separates it from the header's bottom divider without changing header or row geometry.
+
 The composition's checkbox state drives both the visible fill and the accessible progressbar value. The add-task action creates a new row with a Supreme-origin checkbox and accepts an optional Medium-origin subtitle. Spectrum badge vocabulary is limited to HIGH, MEDIUM, TODAY, URGENT and NEUTRAL when used as task-priority tones.
 
 ## Eight-tier composition sizing

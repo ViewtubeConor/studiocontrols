@@ -26,12 +26,14 @@ Bar Toggle is a 0–100 meter, not a five-step counter. It:
 - Uses tier-specific bar width/gap/padding and a 75%-font-height cell.
 - Fills active cells black; inactive cells use a 50% white / primary mix.
 - Steps by 100 divided by the current bar count.
-- Repeats after 350ms and every 100ms while held.
+- Every center cell is a directly selectable button; selecting a cell sets the value to that cell's upper boundary.
+- Fills or empties the changed cells sequentially from the previous value toward the selected value. Rapid retargeting cancels stale animation cleanup and transitions from the current rendered state.
+- Arrow controls retain their 350ms initial hold delay and 100ms repeat interval.
 - Shows the 48×20 secondary-fill percentage tooltip on hover/focus and briefly after adjustment (1400ms).
 - Exposes meter semantics and disables actions at 0 and 100.
 
 ## Shared visual and focus contract
-- Five global size tiers are inherited from tokens.css.
+- All eight global size tiers are inherited from tokens.css.
 - Active --pair-a / --pair-b roles remain authoritative.
 - Horizontal chevrons are 82% of control height with stroke 2.5. Stacked up/down chevrons are 41% of control height with stroke 5, preserving rendered line weight.
 - Arrow and Side Toggle rails consume the single global `--sc-split-rail-track` token from `tokens.css`; the rail track includes the divider while the visible face remains square at `--sc-rail-size`. Do not substitute `--sc-rail-size` for the grid track.
@@ -45,7 +47,7 @@ Bar Toggle is a 0–100 meter, not a five-step counter. It:
 2. Left Side Toggle has a left stacked up/down rail; Right Side Toggle has a right stacked up/down rail.
 3. Arrow Toggle supports left, right and double horizontal chevron rails.
 4. Double Side Toggle has independent left/right values, V1/V2 divider behavior and right appearance variants.
-5. Bar Toggle adapts its bar count to available center width, uses a 0–100 value, and supports timed hold-repeat and tooltip.
+5. Bar Toggle adapts its bar count to available center width, uses a 0–100 value, supports direct cell selection, sequential fill/empty animation, timed hold-repeat and tooltip.
 6. All five tiers, color pairs, focus and motion states are inherited from the shared Studio contract.
 7. Existing Direct Primitive specimens and interactions remain unchanged.
 8. The new tests and existing test suite pass.

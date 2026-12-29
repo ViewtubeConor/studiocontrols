@@ -55,8 +55,8 @@
 }
 .sc-panel-icon svg {
   display:block;
-  width:min(var(--sc-icon-size, var(--sc-font-size)),90%);
-  height:min(var(--sc-icon-size, var(--sc-font-size)),90%);
+  width:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
+  height:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
   max-width:100%;
   max-height:100%;
   overflow:visible;
@@ -65,7 +65,6 @@
   stroke-width:var(--sc-icon-stroke);
   stroke-linecap:round;
   stroke-linejoin:round;
-  transform:translateY(calc(var(--sc-height)*-.068182));
 }
 
 /* Multi-section icon rails expose a square face; the divider is additional width. */
@@ -82,7 +81,8 @@
   padding:0;
 }
 .sc-ms-rail svg {
-  width:min(var(--sc-font-size),90%);
-  height:min(var(--sc-font-size),90%);
-  transform:translateY(-3px);
+  display:block;
+  width:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
+  height:min(var(--sc-icon-size,var(--sc-font-size)),calc(var(--sc-rail-size)*.9));
+  transform:none;
 }
