@@ -7,15 +7,16 @@
 
 ## 1. Purpose and classification
 
-Thumbnail Container is a standalone, reusable module for presenting an image or a thumbnail placeholder. It is not an Element and does not depend on the Elements gallery. It can be used independently by a consumer or embedded in a larger composition. The module owns the frame, aspect-ratio variants, image fitting and default placeholder artwork; the consumer owns upload, asset selection, replacement, playback, navigation and surrounding task semantics.
+Thumbnail Container is a standalone, reusable module for presenting an image or a thumbnail placeholder. It is not an Element and does not depend on the Elements gallery. It can be used independently by a consumer or embedded in a larger composition. The module reuses the existing Container module's exact `sc-text-box sc-container` shell and replaces only its pale primary-tinted inner field surface with an image viewport. It owns the aspect-ratio variants, image fitting and default placeholder artwork; the consumer owns upload, asset selection, replacement, playback, navigation and surrounding task semantics.
 
 The Modules inventory is its single primary placement. The module's gallery specimen demonstrates the canonical factory rather than implementing a parallel frame.
 
 ## 2. Visual contract
 
-- The actual perimeter remains the black border, using the canonical global stroke and radius tokens.
-- The secondary-color outline remains outside the black perimeter.
-- The primary-color inset stroke is a non-interactive overlay above the image and inside the black perimeter. It follows the inner rounded corners without changing image dimensions or aspect ratio.
+- Reuse the Container module's `sc-text-box sc-container` shell rather than drawing a visually similar, independent frame.
+- The black perimeter border, secondary outside outline, corner radius and primary inset-stroke dimensions are inherited from the Container's canonical text-box styling and global tokens.
+- Replace the Container's pale `--sc-field-rest` fill with the thumbnail media. The image occupies that entire inner surface; it is not reduced to make room for an additional frame.
+- Keep the primary-color inset stroke as a non-interactive overlay above the image and immediately inside the black perimeter. It follows the same inner rounded corners as the Container shell.
 - Layer order: secondary outside outline → black perimeter border → primary inset overlay → thumbnail media.
 - Loaded images fill the viewport using `object-fit: cover`, centered and cropped as necessary without stretching.
 - Empty states use the same mountain-and-sun SVG artwork used by the Video Catalog dropdown's thumbnail stand-ins. The artwork varies through the existing 12-color catalog palette; there is no flat black placeholder or generic IMAGE label.
@@ -52,7 +53,8 @@ The factory returns a semantic `figure` containing one media viewport and either
 | Concern | Owner |
 |---|---|
 | Global stroke, radius, typography and pair colors | Canonical tokens/global settings |
-| Frame, image fitting, clipping and inset overlay | `studio-thumbnail-container.css` |
+| Black border, secondary outline, radius and base primary inset geometry | `text-box-controls.css` via `sc-text-box sc-container` |
+| Image viewport, image fitting, clipping and overlay-above-image behavior | `studio-thumbnail-container.css` |
 | Factory, ratios, placeholder artwork and validation | `studio-thumbnail-container.js` |
 | Video Catalog placeholder use | `video-catalog.js` consumes the module API |
 | Placement and surrounding layout | Consumer/module/composition |
@@ -64,7 +66,7 @@ The module inherits the active Studio tier and global primary/secondary pair. It
 
 - Meaningful images require descriptive alternative text.
 - Empty placeholders expose a concise accessible image label; decorative SVG artwork is hidden from assistive technology.
-- The frame is not independently interactive and receives no button semantics or tab stop.
+- The frame is not independently interactive and receives no button semantics or tab stop. Its outer frame styling is inherited from the canonical Container module shell; thumbnail-specific CSS changes only the inner fill into media and ensures the primary inset stroke remains above that media.
 - The image scales to available width while preserving the selected ratio.
 - Consumers own responsive placement and width; do not distort the intrinsic ratio to satisfy a fixed-height layout.
 
