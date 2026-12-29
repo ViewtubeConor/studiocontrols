@@ -32,9 +32,9 @@
 .vault-assets__thumbnail.sc-thumbnail-container::after{border:0;border-radius:0}
 .vault-assets__thumbnail .sc-thumbnail-container__media{position:absolute;inset:0}
 .vault-assets__cell--name{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:0 calc(var(--vault-face)*.16);border-left:var(--sc-stroke) solid #000}
-.vault-assets__title{display:block;width:100%;min-width:0;overflow:hidden;padding:0;border:0;background:transparent;color:#000;font:1000 14px/1 var(--sc-font);font-size:14px;font-weight:1000;line-height:1;text-align:left;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;letter-spacing:0;-webkit-text-stroke:.35px #000}
+.vault-assets .vault-assets__title{display:block;width:100%;min-width:0;overflow:hidden;padding:0;border:0;background:transparent;color:#000;font:1000 14px/1 var(--sc-font);font-size:14px;font-weight:1000;line-height:1;text-align:left;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap;letter-spacing:0;-webkit-text-stroke:.35px #000}
 .vault-assets__title:focus-visible{outline:var(--sc-focus) solid var(--sc-secondary);outline-offset:1px}
-.vault-assets__title-input{width:100%;min-width:0;height:calc(var(--vault-face)*.42);padding:0 calc(var(--vault-face)*.08);border:var(--sc-stroke) solid #000;background:#fff;color:#000;font:1000 var(--sc-font-size)/1 var(--sc-font);text-transform:uppercase}
+.vault-assets .vault-assets__title-input{width:100%;min-width:0;height:calc(var(--vault-face)*.42);padding:0 calc(var(--vault-face)*.08);border:var(--sc-stroke) solid #000;background:#fff;color:#000;font:1000 14px/1 var(--sc-font);font-size:14px;text-transform:uppercase}
 .vault-assets__metadata{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;min-width:0;width:100%;overflow:hidden;padding:0}
 .vault-assets__meta-badge{display:inline-flex;align-items:baseline;gap:3px;min-width:0;padding:2px 4px;border:1px solid #000;background:#fff;color:#000;font:900 max(7px,calc(var(--sc-font-size)*.27))/1 var(--sc-font);white-space:nowrap}
 .vault-assets__meta-badge small{font-size:.72em;opacity:.7}
