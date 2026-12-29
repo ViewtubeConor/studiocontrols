@@ -50,7 +50,7 @@
       <div class="sc-control sc-split-shell sc-split-control pb-bar" data-geometry="shared-split">
         <div class="pb-part">${rail(CAL)}${face()}<span class="sc-word-rail sc-split-rail pb-stack pb-date-stack" data-rail="end"></span></div>
         <div class="pb-part">${rail(CLK, "inner")}${face()}
-          <span class="sc-word-rail sc-split-rail pb-stack" data-rail="inner"><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="up" data-step="1" aria-label="One minute later">${globalThis.StudioRailElements.chevronSvg("up", "sc-rail-chevron__glyph", { stacked:true })}</button><button type="button" class="sc-rail-chevron sc-rail-chevron--stacked sc-side-action" data-direction="down" data-step="-1" aria-label="One minute earlier">${globalThis.StudioRailElements.chevronSvg("down", "sc-rail-chevron__glyph", { stacked:true })}</button></span>
+          <span class="sc-word-rail sc-split-rail pb-stack pb-time-stack" data-rail="inner" data-time-stepper></span>
           <span class="sc-word-rail sc-split-rail pb-stack" data-rail="end"><button type="button" class="sc-side-action" data-half="AM">AM</button><button type="button" class="sc-side-action" data-half="PM">PM</button></span></div>
       </div>
       <div class="sc-menu pb-panel" role="dialog" aria-label="Publish date and time">
@@ -138,14 +138,32 @@
       step(n);
       timer = setTimeout(repeat, 350);
     };
-    root.querySelectorAll("[data-step]").forEach((b) => {
-      const n = Number(b.dataset.step);
-      b.addEventListener("pointerdown", (e) => { if (e.button !== 0) return; b.setPointerCapture(e.pointerId); b.dataset.pressHolding = "true"; start(n); });
-      ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach((type) => b.addEventListener(type, () => { delete b.dataset.pressHolding; stop(); }));
-      // Keyboard and assistive-technology activation arrives as a click with no pointer detail.
-      b.addEventListener("click", (e) => { if (e.detail === 0) { step(n); emit("publishchange"); } });
-      b.addEventListener("contextmenu", (e) => e.preventDefault());
+    const timeStepper = globalThis.StudioChevronButtons.createRail({
+      side: "inner",
+      directions: ["up", "down"],
+      labels: { up: "One minute later", down: "One minute earlier" },
+      railLabel: "Adjust publish time",
+      railClass: "sc-word-rail sc-split-rail pb-stack pb-time-stack",
+      onStep: (delta, event) => {
+        // Pointer presses are handled by the shared press-and-hold behavior below.
+        if (event.detail === 0) { step(delta); emit("publishchange"); }
+      },
+      onButton: (button, direction, delta) => {
+        button.dataset.step = String(delta);
+        button.addEventListener("pointerdown", (event) => {
+          if (event.button !== 0) return;
+          button.setPointerCapture(event.pointerId);
+          button.dataset.pressHolding = "true";
+          start(delta);
+        });
+        ["pointerup", "pointercancel", "lostpointercapture", "blur"].forEach((type) => {
+          button.addEventListener(type, () => { delete button.dataset.pressHolding; stop(); });
+        });
+        button.addEventListener("contextmenu", (event) => event.preventDefault());
+      }
     });
+    timeStepper.dataset.timeStepper = "true";
+    q("[data-time-stepper]").replaceWith(timeStepper);
     window.addEventListener("blur", stop);
 
     const setOpen = (next) => {
