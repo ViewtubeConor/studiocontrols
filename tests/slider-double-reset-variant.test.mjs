@@ -14,7 +14,8 @@ test("double-split reset slider renders reset, up/down rail, track, and value in
   assert.ok(input.includes('layout: "left-reset"'));
   assert.match(app, /layout === "left-reset"/);
   assert.match(app, /root\.append\(resetRail, makeRail\("start"\), track, readout\)/);
-  assert.ok(sliderGeometry.includes('grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track)'));
+  assert.ok(sliderGeometry.includes('grid-template-columns:var(--sc-split-rail-track) var(--sc-split-rail-track) minmax(0,1fr) var(--sc-slider-readout-width)'));
+  assert.ok(sliderGeometry.includes('--sc-slider-readout-width:calc(var(--sc-height)*1.75)'));
 });
 
 test("double-split reset reuses the exact Library X2 RefreshCw icon and animated reset-to-original behavior", () => {
