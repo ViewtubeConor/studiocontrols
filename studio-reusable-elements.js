@@ -195,8 +195,7 @@
     ].forEach(({ id, title, label, direction }) => {
       const button = window.StudioRailElements.createDoubleChevronButton({
         direction,
-        label,
-        disabled: true
+        label
       });
       button.dataset.elementPreview = id;
       elementRow(
