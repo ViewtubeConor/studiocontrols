@@ -862,3 +862,79 @@
   transition:visibility 0s;
   padding:var(--sc-module-body-inset);
 }
+
+
+/* Split Rail Icon Grid — a minimal, empty module specimen.
+   Column tracks are intrinsic to their header labels; the leading icon track
+   and all geometry are sourced from the canonical split-rail tier tokens. */
+.sc-split-rail-icon-grid {
+  display:grid;
+  grid-template-columns:var(--sc-split-rail-track) repeat(4,max-content);
+  grid-template-rows:var(--sc-rail-size) repeat(3,var(--sc-height));
+  width:max-content;
+  max-width:100%;
+  min-width:0;
+  overflow:auto;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:#fff;
+  color:#000;
+  font-family:var(--sc-font);
+}
+.sc-split-rail-icon-grid__icon,
+.sc-split-rail-icon-grid__heading,
+.sc-split-rail-icon-grid__cell {
+  box-sizing:border-box;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-split-rail-icon-grid__icon {
+  display:grid;
+  place-items:stretch;
+  width:var(--sc-split-rail-track);
+  height:var(--sc-rail-size);
+  padding:0;
+  background:var(--sc-secondary);
+}
+.sc-split-rail-icon-grid__icon > .sc-rail {
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-split-rail-icon-grid__heading {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  height:var(--sc-rail-size);
+  padding:0 calc(var(--sc-height)*.181818);
+  background:var(--sc-primary);
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-split-rail-icon-grid__cell {
+  width:100%;
+  height:var(--sc-height);
+  background:#fff;
+}
+.sc-split-rail-icon-grid__icon:nth-child(5n),
+.sc-split-rail-icon-grid__heading:nth-child(5n),
+.sc-split-rail-icon-grid__cell:nth-child(5n) { border-right:0; }
+.sc-split-rail-icon-grid__cell:nth-last-child(-n+5) { border-bottom:0; }
+@media(prefers-reduced-motion:reduce) {
+  .sc-split-rail-icon-grid { scroll-behavior:auto; }
+}
