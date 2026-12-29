@@ -113,3 +113,8 @@ This gallery is exclusively for module compositions. Its examples do not use or 
 ### Module preview restriction
 
 Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.
+
+
+### Module preview restriction
+
+Thumbnail Containers mounted inside Top Split and Collapsing Top Split module examples must use the base `StudioThumbnailContainer.create()` output only. Do not apply colored or black side labels to these embedded thumbnails. Side-label treatments are demonstrated only in the separate Thumbnail Side Labels gallery and are created through `createWithSideLabel()`.

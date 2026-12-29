@@ -83,7 +83,7 @@
     return surface;
   }
 
-  function makeModuleSpecimen(factory, split, kind, label, tone, attribute) {
+  function makeModuleSpecimen(factory, split, label, tone, attribute) {
     const template = document.createElement("template");
     template.innerHTML = factory(split).trim();
     const module = template.content.firstElementChild;
@@ -92,7 +92,7 @@
     if (!body) throw new Error("Thumbnail Container module variant has no canonical module body");
     if (module.matches("details.sc-collapsing")) module.open = true;
     module.dataset[attribute] = split;
-    const preview = createSideLabelVariant({ kind, label, placeholderTone: tone });
+    const preview = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
     preview.classList.add("sc-thumbnail-container-module-preview");
     body.prepend(preview);
     const stage = document.createElement("article");
@@ -150,9 +150,9 @@
     groups.className = "sc-thumbnail-container-module__variant-groups";
     const splitOptions = ["none", "left", "right", "double"];
     [
-      { factory: api.topSplit, kind: "colored", label: "TOP SPLIT MODULE", tone: 2, attribute: "thumbnailTopSplit" },
-      { factory: api.collapsingTopSplit, kind: "black", label: "COLLAPSING TOP SPLIT MODULE", tone: 8, attribute: "thumbnailCollapsingTopSplit" }
-    ].forEach(({ factory, kind, label, tone, attribute }) => {
+      { factory: api.topSplit, label: "TOP SPLIT MODULE", tone: 2, attribute: "thumbnailTopSplit" },
+      { factory: api.collapsingTopSplit, label: "COLLAPSING TOP SPLIT MODULE", tone: 8, attribute: "thumbnailCollapsingTopSplit" }
+    ].forEach(({ factory, label, tone, attribute }) => {
       const group = document.createElement("section");
       group.className = "sc-thumbnail-container-module__variant-group";
       const heading = document.createElement("h3");
@@ -160,7 +160,7 @@
       heading.textContent = label + " · NONE / LEFT / RIGHT / DOUBLE";
       const grid = document.createElement("div");
       grid.className = "sc-thumbnail-container-module__module-grid";
-      splitOptions.forEach((split) => grid.append(makeModuleSpecimen(factory, split, kind, label, tone, attribute)));
+      splitOptions.forEach((split) => grid.append(makeModuleSpecimen(factory, split, label, tone, attribute)));
       group.append(heading, grid);
       groups.append(group);
     });

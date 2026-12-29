@@ -122,3 +122,13 @@ test("thumbnail module specimens use plain containers without side labels", asyn
   const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
   assert.match(sideRenderer, /createSideLabelVariant/);
 });
+
+
+test("thumbnail module specimens use plain containers without side labels", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.match(moduleRenderer, /const preview = create\(\{ aspectRatio: "16:9"/);
+  assert.doesNotMatch(moduleRenderer, /createSideLabelVariant|sc-side-label/);
+  const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
+  assert.match(sideRenderer, /createSideLabelVariant/);
+});
