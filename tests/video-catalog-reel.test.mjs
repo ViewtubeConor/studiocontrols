@@ -39,7 +39,7 @@ test("reel scrolls natively on touch with scroll snap, and only a mouse drags by
   assert.match(css, /\.sc-video-catalog-reel__frame\s*\{[^}]*scroll-snap-align:\s*start/s);
   assert.ok(js.includes('event.pointerType !== "mouse"'), "script drag is mouse only");
   assert.ok(js.includes("pointercancel"));
-  assert.match(js, /wheel[\s\S]*passive:\s*false/);
+  assert.doesNotMatch(js, /addEventListener\(["']wheel["']/);
 });
 
 test("pin badge is the last badge on each row, capped at five, persisted, and keyboard reachable", async () => {
