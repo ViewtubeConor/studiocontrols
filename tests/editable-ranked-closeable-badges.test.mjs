@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const root = new URL("../", import.meta.url);
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const badges = readFileSync(new URL("../closeable-badges.js", import.meta.url), "utf8");
-const css = readFileSync(new URL("../closeable-badges.css", import.meta.url), "utf8");
+const baseJs = readFileSync(new URL("../closeable-badges.js", import.meta.url), "utf8");
+const variants = readFileSync(new URL("../editable-closeable-badges.js", import.meta.url), "utf8");
+const baseCss = readFileSync(new URL("../closeable-badges.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("../editable-closeable-badges.css", import.meta.url), "utf8");
 const rankColors = readFileSync(new URL("../tag-rank-colors.js", import.meta.url), "utf8");
 
 test("rank color adapter mirrors ViewTube's authoritative five-band rank palette", async () => {
@@ -29,40 +30,59 @@ test("rank color adapter mirrors ViewTube's authoritative five-band rank palette
 });
 
 test("rank color adapter identifies the ViewTube source contract", () => {
-  assert.match(rankColors, /Viewtube\/.*TagRankTag\.tsx/);
-  assert.match(rankColors, /#36E0F6/);
-  assert.match(rankColors, /#3FEE56/);
-  assert.match(rankColors, /#FFDA47/);
-  assert.match(rankColors, /#FFA85C/);
-  assert.match(rankColors, /#FA618A/);
+  assert.ok(rankColors.includes("ViewtubeConor/Viewtube"));
+  assert.ok(rankColors.includes("TagRankTag.tsx"));
+  for (const color of ["#36E0F6", "#3FEE56", "#FFDA47", "#FFA85C", "#FA618A"]) {
+    assert.ok(rankColors.includes(color), color);
+  }
 });
 
-test("library loads the shared rank adapter before closeable badge behaviors", () => {
+test("library loads rank colors before the editable badge adapter and its base component", () => {
   assert.ok(html.includes("./tag-rank-colors.js"));
-  assert.ok(html.indexOf("./tag-rank-colors.js") < html.indexOf("./closeable-badges.js"));
+  assert.ok(html.includes("./editable-closeable-badges.js"));
+  assert.ok(html.includes("./editable-closeable-badges.css"));
+  assert.ok(html.indexOf("./closeable-badges.js") < html.indexOf("./editable-closeable-badges.js"));
+  assert.ok(html.indexOf("./tag-rank-colors.js") < html.indexOf("./editable-closeable-badges.js"));
 });
 
-test("editable badge factory exposes two-circle and ranked three-circle variants", () => {
-  assert.match(badges, /createEditableBadge/);
-  assert.match(badges, /createRankedEditableBadge/);
-  assert.match(badges, /sc-closeable-badge__edit/);
-  assert.match(badges, /sc-closeable-badge__rank/);
-  assert.match(badges, /sc-badge-edit/);
-  assert.match(badges, /sc-badge-remove/);
+test("editable badge factory exposes the two-circle and ranked three-circle variants", () => {
+  for (const token of [
+    "createEditableBadge", "createRankedEditableBadge",
+    "sc-closeable-badge__edit", "sc-closeable-badge__remove",
+    "sc-closeable-badge__rank", "sc-badge-edit", "sc-badge-remove"
+  ]) assert.ok(variants.includes(token), token);
+  assert.match(variants, /badge\.append\(edit, close\)/);
+  assert.match(variants, /badge\.append\(rankNode\)/);
 });
 
-test("editable and ranked variants use the same closeable badge geometry tokens", () => {
-  assert.match(css, /\.sc-closeable-badge__edit/);
-  assert.match(css, /\.sc-closeable-badge__rank/);
-  assert.match(css, /--cb-close/);
-  assert.match(css, /--cb-gap/);
-  assert.match(css, /--sc-height/);
-  assert.match(css, /--sc-icon-stroke/);
+test("editing commits with Enter or blur, cancels with Escape, and rejects empty labels", () => {
+  assert.match(variants, /event\.key === "Enter"/);
+  assert.match(variants, /event\.key === "Escape"/);
+  assert.match(variants, /addEventListener\("blur"/);
+  assert.match(variants, /if \(!value\) return false/);
+  assert.match(variants, /onLabelChange\(value, previousLabel\)/);
 });
 
-test("original closeable badge behavior and global size inheritance remain present", () => {
-  assert.match(badges, /const LABEL = "CLOSEABLE"/);
-  assert.match(badges, /mountCloseableBadges/);
-  assert.match(css, /--cb-height:var\(--sc-height\)/);
-  assert.match(css, /transition: opacity 1s ease-out/);
+test("ranked badge requires a valid 1–100 rank and accepts ViewTube's resolved color", () => {
+  assert.match(variants, /Number\.isInteger\(rank\)/);
+  assert.match(variants, /rank < 1 \|\| rank > 100/);
+  assert.match(variants, /rankColor \|\| globalThis\.StudioTagRankColors/);
+  assert.match(variants, /--cb-rank-color/);
+  assert.match(variants, /Tag rank #/);
+});
+
+test("editable and ranked variants use shared closeable geometry and circle button tokens", () => {
+  for (const token of [
+    ".sc-closeable-badge__edit", ".sc-closeable-badge__remove",
+    ".sc-closeable-badge__rank", "--cb-close", "--cb-gap",
+    "--sc-height", "--sc-icon-stroke"
+  ]) assert.ok(css.includes(token), token);
+  assert.match(baseCss, /--cb-height:\s*var\(--sc-height\)/);
+});
+
+test("original closeable badge source and removal behavior remain unchanged", () => {
+  assert.match(baseJs, /const LABEL = "CLOSEABLE"/);
+  assert.match(baseJs, /mountCloseableBadges/);
+  assert.match(baseCss, /transition: opacity 1s ease-out/);
+  assert.match(html, /\.\/closeable-badges\.js/);
 });
