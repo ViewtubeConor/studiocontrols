@@ -16,7 +16,7 @@ The target is a dependency-free HTML/CSS/JavaScript library. The source React co
 
 Public browser API: `window.StudioOverlays`.
 
-- `OVERLAY_TIERS`: frozen allowlist `supreme | standard | compact | mini | micro`.
+- `OVERLAY_TIERS`: frozen allowlist `titanic | macro | supreme | standard | medium | compact | mini | micro`.
 - `createTooltip({ label, side, sizeVariant, trigger })`
 - `createPopover({ trigger, content, label, align, sizeVariant, defaultOpen, onOpenChange })`
 - `createModal({ title, content, actions, tone, sizeVariant, onClose })`
@@ -39,7 +39,8 @@ Every public component accepts `sizeVariant` (default `standard`); the standalon
 | Mini | 20px |
 | Micro | 12px |
 
-The host library retains its existing eight global selector options for unrelated families. An overlay instance carries its own supported `data-size` and falls back to Standard for unsupported values. Its scoped tier follows the global tier when mounted in the library; toast items read the current host tier when pushed so later notifications do not retain a stale size. This keeps the source's five-size component contract without globally removing Titanic, Macro or Medium from other controls.
+The overlay allowlist matches the library's eight global size tiers. The composition uses the active tier for its module frame and header; footer action buttons default to Medium when the composition is Standard or Supreme, and Compact at all other composition tiers. Each action may override this with `actions[].size`. Unsupported values normalize to Standard. All child sizing remains canonical and resolves through the existing `data-size` tier tokens.
+
 
 ## Alert and toast global-default contract
 
@@ -53,7 +54,7 @@ Alert and toast text uses the shared `.sc-face` / `.sc-text-title` / `.sc-text-s
 
 - Tooltip: appears on pointer hover and keyboard focus; trigger is connected to a `role=tooltip` description with `aria-describedby`.
 - Popover: trigger exposes `aria-haspopup=dialog` and `aria-expanded`; click toggles; outside pointer and Escape dismiss.
-- Modal/drawer: shared dialog chrome, modal semantics, focus moves into the dialog, Tab navigation is contained, Escape/scrim/close rail dismiss, and focus returns to the opener. `tone=danger` maps to `alertdialog`.
+- Modal/drawer: a `.sc-module` composition with a canonical top-split `.sc-module-head`, module body, module footer and shared Studio Split Buttons, modal semantics, focus moves into the dialog, Tab navigation is contained, Escape/scrim/close rail dismiss, and focus returns to the opener. `tone=danger` maps to `alertdialog`.
 - Alert: four tones; optional action and dismiss controls; warning/danger default to `alert`, info/success default to `status`.
 - Toasts: newest five retained by default; default timeout 5000ms; duration 0 is persistent; action callback runs before dismissal; timers are cleared on dismissal/manager destruction.
 
@@ -63,4 +64,23 @@ The upstream `useStudioToasts` is a React hook; the standalone port exposes a fr
 
 ## Verification scope
 
-The source-contract test checks public API names, five-tier allowlist, canonical token consumption, entry-point loading, and reference/index presence. Browser-level keyboard/focus and visual checks remain required before the implementation is considered complete.
+The source-contract test checks public API names, eight-tier allowlist, canonical token consumption, entry-point loading, and reference/index presence. Browser-level keyboard/focus and visual checks remain required before the implementation is considered complete.
+
+
+## Modal and drawer composition contract
+
+Modal and drawer shells are compositions, not independent control families:
+
+- Outer dialog: `.sc-module.sc-overlay-dialog`; the module owns the perimeter and radius.
+- Header: `.sc-module-head.sc-split-shell.sc-split-control` with a title face in the primary column and one canonical `.sc-rail.sc-split-rail` close rail at the end.
+- Header rail width and divider come from `--sc-split-rail-track` and the shared split-rail rules. The title must occupy only the primary grid column and must never span underneath the close rail.
+- Body: `.sc-module-body`; it owns the content inset and scroll region.
+- Footer: `.sc-module-foot`; its actions are created through `StudioButton.create()`, not bespoke flat buttons.
+- Footer action size defaults to Medium for Standard/Supreme dialogs and Compact for other tiers. An individual `actions[].size` is a property-scoped override.
+- The standalone reference loads `studio-button.js` before `overlays-feedback.js`.
+
+The overlay's focus trap, Escape/scrim dismissal, focus restoration, tone semantics and callback lifecycle remain unchanged by the visual composition refactor.
+
+## AM/PM rail perimeter correction
+
+The AM/PM rail is an inner element whose owning square shell supplies the outside perimeter. Its default class is only `.sc-ampm-toggle-rail`; option buttons do not inherit `.sc-side-action`. The rail and options explicitly suppress inline borders, while the single internal horizontal divider between AM and PM remains. Compatibility selectors also neutralize inline edges if legacy `.sc-word-rail` or `.sc-split-rail` classes are supplied.
