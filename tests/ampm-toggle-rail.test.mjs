@@ -25,11 +25,11 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
   assert.doesNotMatch(railCss, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
 });
 
-test("Rail Elements inventory includes a standalone AM/PM element specimen", () => {
+test("Rail Elements inventory includes AM/PM inside the canonical Elements specimen", () => {
   assert.match(appJs, /data-rail-square="ampm"/);
   assert.match(appJs, /createAmPmToggleRail/);
   assert.match(appJs, /AM\/PM TOGGLE/);
-  assert.match(index, /studio-rail-elements-specimen\.js/);
+  assert.doesNotMatch(index, /studio-rail-elements-specimen\.js/);
 });
 
 test("Publisher Bar consumes the canonical AM/PM rail instead of owning separate buttons", () => {
