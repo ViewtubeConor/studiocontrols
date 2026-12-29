@@ -11,7 +11,9 @@ test("word controls and toggles have a dedicated top-level library group", async
   assert.match(groups, /id:\s*"word-controls-toggles"/);
   assert.match(groups, /title:\s*"Word controls and toggles"/);
   assert.match(groups, /\[data-primitive-family="word-toggles"\]/);
-  assert.match(groups, /\.sc-word-toggle-library/);
+  const wordToggleFactory = await read("../word-toggle-controls.js");
+  assert.match(wordToggleFactory, /sc-word-toggle-library/);
+  assert.equal((groups.match(/\.sc-word-toggle-library/g) || []).length, 0, "the specimen class must not be registered as a second selector for the same node");
   assert.match(groups, /\[data-primitive-family="word-toggle-controls"\]/);
   assert.match(app, /\["word-controls-toggles",\s*"WORD CONTROLS & TOGGLES"\]/);
 });
