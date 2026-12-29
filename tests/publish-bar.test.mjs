@@ -296,8 +296,9 @@ test("hour and minute headings use simple semantic composition styling", () => {
   assert.doesNotMatch(css, /\.pb-heads|\.pb-fixed-label|--sc-pb-label-height|--sc-fl-font/);
 });
 
-test("Schedule Now footer only reserves vertical spacing, not unused left or right space", () => {
-  assert.match(css, /\.pb-foot\\s*\\{[^}]*padding:[^;]*0\\s*0\\s*0/s);
+test("Schedule Now action row only reserves vertical separation", () => {
+  assert.match(css, /\.pb-action-row\s*\{[^}]*padding:var\(--sc-dropdown-menu-padding\) 0 0/s);
+  assert.doesNotMatch(css, /\.pb-foot|\.pb-action-row > span/);
 });
 
 
