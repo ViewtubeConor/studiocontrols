@@ -23,10 +23,9 @@ Both use the same tier-scaled 1.75:1 footprint and global typography. The Elemen
 
 ## Layouts
 
-- Split Left: leading shared up/down action rail + center slider.
-- Split Right: center slider + trailing shared up/down action rail.
-- Double Split: leading shared up/down action rail + center slider + trailing numeric output cell.
-- Double Split Reset: leading circular animated reset button + shared up/down action rail + center slider + trailing numeric output cell. Reset returns to the slider minimum and respects reduced-motion preferences.
+- Split Left: leading shared up/down action rail + center slider + trailing wide value readout.
+- Split Right: leading wide value readout + center slider + trailing shared up/down action rail.
+- Split Left Reset: leading circular animated reset action + shared up/down action rail + center slider + trailing wide value readout. Reset returns to the configured reset value and respects reduced-motion preferences.
 
 The adjustment rail still reuses the unified `.sc-word-rail` and `.sc-side-action` controls; the slider has no duplicate action-button skin. The reset cell is a separate circular icon button with its own short spin animation.
 
