@@ -8,7 +8,7 @@ test("StudioRailElements exposes a native toolbox transform button using the two
   const source = await read("../studio-rail-elements.js");
   assert.match(source, /function createToolboxTransformButton\s*\(/);
   assert.match(source, /createToolboxTransformButton/);
-  assert.match(source, /data-rail-element="toolbox-transform"/);
+  assert.match(source, /button\.dataset\.railElement = "toolbox-transform"/);
   assert.match(source, /aria-pressed/);
   assert.match(source, /aria-label/);
   assert.match(source, /onChange/);
