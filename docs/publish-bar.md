@@ -11,7 +11,7 @@ A video publish date/time composition with a full-width responsive split trigger
 | Date and time text | `.sc-split-label.sc-face` |
 | Date increment/decrement | `StudioChevronButtons.createRail` using the canonical vertical up/down chevron rail |
 | Month/year navigation | `StudioWordToggles.createWordControl` using the canonical double-sided Word Controls Arrow Toggle |
-| HOUR / MIN labels | `StudioFieldLabels.createFixedLabel` |
+| HOUR / MIN labels | Plain semantic Publisher Bar time headings (`.pb-time-heading`) |
 | Minute up/down chevrons, AM/PM | `.sc-word-rail` + `.sc-side-action` |
 | Panel, rows and day cells | `.sc-menu` and `.sc-option` |
 | Schedule button | `.sc-control.sc-button` |
@@ -37,17 +37,20 @@ A video publish date/time composition with a full-width responsive split trigger
 - Calendar day, hour, and minute buttons use 82% of the canonical tier height rather than a square face.
 - Day numerals and hour/minute values scale with the active tier, then cap to the actual available cell width using container-relative sizing. This keeps two-digit dates and three-character minute values such as `:55` and `:00` fully visible at every tier and trigger width.
 - The horizontal month/year arrow rail explicitly overrides the generic vertical `.sc-word-rail` layout; its two buttons each occupy half of the rail, side by side.
-- HOUR and MIN use the shared Fixed Label Element factory from `field-labels.js`. Their label chips use the composition's own Field Label tier, are vertically centered in a compact label row, and do not inherit the factory's default floating margins or edge overlap.
-- The time row removes redundant inter-label margins and excess vertical spacing below the labels. The fixed labels sit directly above the shorter option buttons.
+- HOUR and MIN are plain semantic composition headings, not Fixed Label Elements. Each is centered over its own three-column grid, with matching tier-relative height, readable type, and one controlled gap before the options. They have no chips, borders, floating offsets, or Field Label factory overrides.
+- The hour and minute groups use identical heading-to-grid spacing so both columns align cleanly.
 - Weekday abbreviations use a larger tier-relative size with a lighter weight than the date numerals. TODAY / TOMORROW / NEXT DAY labels are slightly larger but use a reduced weight so the date values remain the visual emphasis.
-- The Schedule Now footer has no horizontal inset that creates unused space beside the button; only its vertical separation from the panel edge is retained.
+- The Schedule Now action row contains only the action button. There is no expiry-message span, status label, or reserved status space.
 - Rail geometry, strokes, radii, typography and tier metrics continue to come from canonical tokens and shared Element sources.
-- The Schedule Now action and its status row appear at the top of the open menu, above the calendar and time sections. The action is left-aligned without an empty leading spacer. A successful Schedule Now activation closes the menu.
+- The Schedule Now action appears at the top of the open menu, above the calendar and time sections. A successful Schedule Now activation closes the menu.
 - The menu's vertical section gaps and top/bottom padding are compacted after the section reflow; horizontal panel padding remains tied to the canonical dropdown spacing token.
 - The shared `StudioDropdownLayer` closes any managed open dropdown on an outside pointer interaction (mouse, pen or touch); interactions inside the menu or its trigger do not close it.
 
 ## Behavior and events
 
+- Past dates are unavailable. On the current date, hour options are disabled when no five-minute choice remains in that hour, and minute options are disabled once their time is no longer in the future. Future dates keep all hour/minute choices enabled.
+- Availability refreshes every 30 seconds while the Publisher Bar is mounted, so choices become disabled as time passes without requiring the menu to be reopened.
+- Schedule Now is disabled whenever the currently selected date/time is unavailable; no explanatory status message or status-row footprint is rendered.
 - Press-and-hold minute stepping retains the number-controls timing (350ms delay, 100ms repeat, accelerating to 25ms).
 - Escape closes the dropdown and restores focus to the date trigger.
 - Outside pointer interaction closes the dropdown through the shared global menu-layer default and synchronizes expanded state.
