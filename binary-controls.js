@@ -11,7 +11,12 @@
   if (!host || host.querySelector("[data-primitive-family='binary-controls']")) return;
 
   const section = document.createElement("section");
-  section.className = "sc-section sc-binary-family";
+  section.className = "sc-section sc-tier-scope sc-binary-family";
+  // #direct-primitives has a fixed Standard scope; Binary Controls therefore
+  // owns a live scope so global tier changes reach its canonical geometry tokens.
+  section.dataset.size = "standard";
+  section.dataset.sizeTierScope = "specimen";
+  section.dataset.sizeTierPolicy = "largest";
   section.dataset.primitiveFamily = "binary-controls";
   section.innerHTML = [
     '<div class="sc-section-head"><h2>07 / Binary Controls</h2><p>STUDIO SWITCH · RADIO · CHECKBOX</p></div>',
