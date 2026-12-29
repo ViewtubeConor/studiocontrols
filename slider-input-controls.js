@@ -51,7 +51,6 @@
     field.setAttribute("aria-describedby", id + "-slider-description");
     field.dataset.vtStudioControl = "true";
     field.dataset.vtStudioFieldKind = "number";
-    field.dataset.size = "standard";
     field.dataset.studioElement = "slider-value-input-readout";
     field.dataset.geometryException = "wide-readout-1-75";
     readout.replaceWith(field);
