@@ -34,7 +34,7 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 | Button Text Body | `StudioButton.create` → `.sc-face` | Retain the face only, without the button shell or any rail. |
 | Icon Title Module Body | Manually assembled markup in the old gallery | Removed from the canonical catalog pending a real source-owned module-body element factory. Do not replace this with another hand-built approximation. |
 | Badge Element | `StudioBadges.splitBadgeMarkup` | Retain the canonical badge specimen as one badge element. |
-| Overlay Surface Element | `StudioOverlays.createPopover` → panel | Retain the panel surface only; do not mount the trigger or popover composition. |
+| Overlay Surface Element | `StudioOverlays.createPopover` → panel | Remove pending a source-owned standalone panel factory; the existing panel depends on its parent popover/trigger state. |
 
 ## Architecture contract
 
@@ -59,7 +59,8 @@ It also mounted complete parent controls and hid sibling nodes to make an extrac
 - [ ] The 7:4 readout exception works at all eight global tiers.
 - [ ] Bar cells retain source-derived dimensions and state appearance.
 - [ ] Label and numeric face previews retain canonical tier typography.
-- [ ] Badge and overlay previews use their canonical factories.
+- [ ] Badge preview uses its canonical factory.
+- [ ] Overlay panel element is restored only after a standalone source-owned panel renderer exists.
 - [ ] Module-body element source factory is established before the entry is restored.
 - [ ] All other Elements families referenced by the global inventory are cross-checked against their canonical references.
 - [ ] `npm test` passes.
