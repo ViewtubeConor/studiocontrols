@@ -163,6 +163,19 @@
     );
   }
 
+  // Fixed Field Label is a standalone reusable Element as well as a configurable
+  // treatment inside the Field Labels composition. Keep one canonical factory preview
+  // discoverable without requiring users to open the configuration specimen.
+  if (window.StudioFieldLabels?.createFixedLabel) {
+    elementRow(
+      "fixed-field-label",
+      "Fixed Field Label",
+      "A reusable, non-interactive field-label Element from the canonical StudioFieldLabels factory. Placement is configurable by the consuming composition.",
+      window.StudioFieldLabels.createFixedLabel("FIELD LABEL", "top-center"),
+      { category: "informational", tierSupport: "all-eight" }
+    );
+  }
+
   // The badge specimen is rendered by the canonical informational badge factory.
   const badge = parseMarkup(window.StudioBadges?.splitBadgeMarkup?.({
     label: "PINNED",
