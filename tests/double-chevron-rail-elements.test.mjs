@@ -99,11 +99,11 @@ test("expandable rail cells retain square minimum width and grow for intrinsic c
 });
 
 test("both directions are catalogued inside the StudioRailElements gallery, not Reusable Elements", () => {
-  assert.match(source, /double-chevron-left-rail-action/);
-  assert.match(source, /double-chevron-right-rail-action/);
-  assert.match(source, /createDoubleChevronRail\\(\\{/);
+  assert.ok(source.includes("double-chevron-left-rail-action"));
+  assert.ok(source.includes("double-chevron-right-rail-action"));
+  assert.ok(source.includes("createDoubleChevronRail({"));
   assert.doesNotMatch(reusable, /double-chevron-left-rail-button|double-chevron-right-rail-button/);
-  assert.match(source, /section\\.dataset\\.subgroup = "03"/);
-  assert.match(source, /section\\.dataset\\.subgroupTitle = "Rail Elements"/);
-  assert.match(source, /button\\.addEventListener\\("pointerdown"/);
+  assert.ok(source.includes('section.dataset.subgroup = "03"'));
+  assert.ok(source.includes('section.dataset.subgroupTitle = "Rail Elements"'));
+  assert.ok(source.includes('button.addEventListener("pointerdown"'));
 });
