@@ -14,7 +14,7 @@ test("shared dropdown layer dismisses open menus on outside pointer interaction"
 test("outside dismissal preserves interaction inside a menu and its trigger", () => {
   assert.match(dc, /path\.includes\(menu\)/);
   assert.match(dc, /path\.includes\(trigger\)/);
-  assert.match(dc, /trigger\.contains\(target\)/);
+  assert.match(dc, /trigger\?\.contains\(target\)/);
 });
 
 test("global close synchronizes expanded state on the associated trigger", () => {
