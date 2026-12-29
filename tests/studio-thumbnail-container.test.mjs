@@ -1,0 +1,71 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("Thumbnail Container exposes 16:9, 1:1 and 9:16 ratios with a 16:9 default", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  for (const ratio of ['"16:9"', '"1:1"', '"9:16"']) assert.ok(source.includes(ratio));
+  assert.match(source, /aspectRatio\s*=\s*"16:9"/);
+  assert.ok(source.includes("Unsupported Thumbnail Container aspect ratio"));
+});
+
+test("Thumbnail Container reuses the exact Container module shell and places media inside it", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const css = await read("studio-thumbnail-container.css");
+  assert.ok(source.includes('"sc-text-box sc-container sc-thumbnail-container"'));
+  assert.match(css, /background:\s*var\(--sc-field-rest\)/);
+  assert.match(css, /outline-offset:\s*0/);
+  assert.match(css, /border-radius:\s*calc\(var\(--sc-radius\)\s*-\s*var\(--sc-stroke\)\)/);
+  assert.match(css, /\.sc-thumbnail-container__media\s*\{[\s\S]*?inset:\s*0/);
+});
+
+test("black perimeter and secondary outline are inherited from the canonical Container shell", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const containerCss = await read("text-box-controls.css");
+  assert.ok(source.includes("sc-text-box sc-container"));
+  assert.match(containerCss, /\.sc-text-box\s*\{[\s\S]*?border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
+  assert.match(containerCss, /\.sc-text-box\s*\{[\s\S]*?outline:\s*var\(--sc-focus\)\s+solid\s+var\(--sc-secondary\)/);
+});
+
+test("primary inset stroke overlays the image inside the black border", async () => {
+  const css = await read("studio-thumbnail-container.css");
+  assert.match(css, /\.sc-thumbnail-container::after\s*\{/);
+  assert.match(css, /inset:\s*0/);
+  assert.match(css, /z-index:\s*2/);
+  assert.match(css, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-primary\)/);
+  assert.match(css, /pointer-events:\s*none/);
+  assert.match(css, /object-fit:\s*cover/);
+});
+
+test("empty thumbnails use the catalog mountain-and-sun artwork instead of a flat black fill", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  assert.ok(source.includes("createPlaceholder"));
+  assert.match(source, /<circle[^>]+cx=/);
+  assert.match(source, /<path[^>]+d=/);
+  assert.ok(!source.includes('textContent = "IMAGE"'));
+});
+
+test("Video Catalog and Thumbnail Container share one placeholder artwork source", async () => {
+  const index = await read("index.html");
+  const catalog = await read("video-catalog.js");
+  assert.ok(index.indexOf('<script defer src="./studio-thumbnail-container.js"') < index.indexOf('<script defer src="./video-catalog.js"'));
+  assert.ok(catalog.includes("StudioThumbnailContainer.createPlaceholder"));
+});
+
+test("Thumbnail Container is registered in the Modules group and removed from Elements", async () => {
+  const groups = await read("library-groups.js");
+  const elements = await read("studio-reusable-elements.js");
+  assert.ok(groups.includes('[data-primitive="StudioThumbnailContainer"]'));
+  assert.ok(!elements.includes("StudioImageDisplay"));
+  assert.ok(!elements.includes("image-display"));
+});
+
+test("Thumbnail Container reference documents Container-shell inheritance and all aspect ratios", async () => {
+  const guide = await read("docs/skills/studio-controls-intelligence/references/module-thumbnail-container-system.md");
+  for (const ratio of ["16:9", "1:1", "9:16"]) assert.ok(guide.includes(ratio));
+  assert.ok(guide.includes("Modules"));
+  assert.ok(guide.includes("mountain-and-sun"));
+  assert.ok(guide.includes("sc-text-box sc-container"));
+});

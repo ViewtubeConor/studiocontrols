@@ -28,7 +28,6 @@ An element may itself be assembled from canonical primitives or components. That
 - [Element Chevron & Rail System](./element-chevron-rail-system.md) — canonical directional glyphs, rail anatomy, square faces, split tracks, divider ownership, reset/disclosure/icon rail factories, shared consumers and state behavior.
 - [Element Icon System](./element-icon-system.md) — icon glyphs, semantic versus decorative use, icon containers, square icon-button boundary, sizing, stroke, alignment and selected state.
 - [Element Tooltip System](./element-tooltip-system.md) — currently implemented tooltip treatments, their owners and consumer rules; separates verified specimens from behavior that still requires a dedicated contract.
-- [Element Image Display System](./element-image-display-system.md) — black image/thumbnail frame, secondary outside stroke, supported landscape/square/vertical ratios, image fitting, API and consumer ownership.
 - [Elements Testing & Visual QA](./element-testing-and-visual-qa.md) — source tests, consumer regression, tier coverage, interaction/accessibility checks, browser evidence and change gates.
 
 ## System boundaries
@@ -81,7 +80,6 @@ A square icon button is a complete interactive control, not merely an icon eleme
 | Field Labels settings and live preview | field-labels.js, field-labels.css | Implemented; two independently configured families |
 | Side-label treatments | side-labels.js, side-labels.css | Implemented; L7 SPINE and L24 EDGE TAPE |
 | Reusable element specimens | studio-reusable-elements.js, studio-reusable-elements.css | Implemented; gallery layout only, factories own element internals |
-| Image and thumbnail display frame | studio-image-display.js, studio-image-display.css → StudioImageDisplay | Implemented factory and three ratio specimens; browser/visual verification pending |
 | Tooltip specimen registrations | app.js design registry | Implemented specimens; see Tooltip System for limits |
 | Bar and panel tooltip styling | studio-controls.css, module-controls.css | Implemented class treatments |
 | Icon glyph and button renderers | app.js and StudioRailElements consumers | Implemented; verify exact glyph owner before editing |
@@ -90,7 +88,7 @@ The current source load order in index.html places studio-rail-elements.js befor
 
 ## Catalog and classification rules
 
-The Elements group is a place to inspect reusable building blocks and their supported settings. It must not become a second inventory of complete primitives or duplicate family variants.
+The Elements group is a place to inspect reusable building blocks and their supported settings. It must not become a second inventory of complete primitives or duplicate family variants. Standalone image containers with an independent public factory belong in Modules, not Elements; see `module-thumbnail-container-system.md`.
 
 - Field Labels is one configurable Elements specimen with two independent families and one live preview per family.
 - Colored and black side labels are selectable Field Label treatments, not separate standalone Elements entries.

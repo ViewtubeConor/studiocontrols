@@ -261,32 +261,7 @@
     );
   }
 
-  // Landscape, square and vertical thumbnail frames all reuse one canonical
-  // image display factory; the gallery owns only its comparison layout.
-  if (window.StudioImageDisplay?.create) {
-    const specimen = document.createElement("div");
-    specimen.className = "sc-image-display-specimen";
-    for (const variant of [
-      { ratio: "16:9", label: "16:9 · VIDEO" },
-      { ratio: "1:1", label: "1:1 · SQUARE" },
-      { ratio: "9:16", label: "9:16 · SHORTS" }
-    ]) {
-      const item = document.createElement("div");
-      item.className = "sc-image-display-specimen__item";
-      const preview = window.StudioImageDisplay.create({ aspectRatio: variant.ratio, alt: variant.label + " image placeholder" });
-      const label = document.createElement("p");
-      label.className = "sc-image-display-specimen__label";
-      label.textContent = variant.label;
-      item.append(preview, label);
-      specimen.append(item);
-    }
-    elementRow(
-      "image-display",
-      "Studio Image Display",
-      "Reusable black thumbnail frame with a secondary-color outside stroke. One canonical frame supports landscape video, square artwork and vertical Shorts formats.",
-      specimen
-    );
-  }
+
 
   list.append(fragment);
   host.append(section);
