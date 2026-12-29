@@ -106,7 +106,7 @@
         value: selectedMonth,
         layout: "arrow",
         arrowSide: "double",
-        canStep: (direction, nextValue, currentValue) => !(direction < 0 && currentValue === calendarMonths[0].label)
+        canStep: (direction, nextValue, currentValue) => !(direction < 0 && currentValue === calendarMonths[0].label) && !(direction > 0 && currentValue === calendarMonths[calendarMonths.length - 1].label)
       });
       monthController.dataset.calendarController = "true";
       monthController.addEventListener("wordchange", (event) => {
