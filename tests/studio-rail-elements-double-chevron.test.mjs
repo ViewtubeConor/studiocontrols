@@ -10,7 +10,8 @@ const libraryGroups = await readFile(new URL("../library-groups.js", import.meta
 test("Rail Elements gallery exposes standalone left and right double-chevron actions", () => {
   assert.match(railSource, /"double-chevron-left-rail-action"/);
   assert.match(railSource, /"double-chevron-right-rail-action"/);
-  assert.match(railSource, /createDoubleChevronButton\(\{\s*direction,/);
+  assert.match(railSource, /createDoubleChevronRail\(\{\s*direction,/);
+  assert.match(railSource, /createDoubleChevronButton\(\{/);
   assert.match(railSource, /label: firstLast \+ " page"/);
 });
 
