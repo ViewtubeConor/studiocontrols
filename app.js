@@ -138,10 +138,11 @@ const StudioTopSplitTextAreaModule = (split, id) => {
 
 const StudioCollapsingTopSplitModule = (split) => {
   const left = split === "left" || split === "double" ? rail("folder-tree", "start") : "";
+  const splitRight = split === "right" || split === "double" ? rail("layout-dashboard", "end", 'data-vt-split-right="true"') : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
   return `
     <details class="sc-module sc-collapsing" data-vt-studio-control="true" data-vt-studio-collapsing-split-module="true" data-size="standard" data-tone="default" data-open="false">
-      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${right}</summary>
+      <summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-end-rail="true" data-size="standard">${left}${splitLabel()}${splitRight}${right}</summary>
       <div class="sc-module-body">
         <div class="sc-module-body-content">
           <strong class="sc-module-body-title">MODULE CONTENT</strong>
