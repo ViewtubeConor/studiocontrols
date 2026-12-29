@@ -85,26 +85,39 @@
       const quickFace = (name, iso) => `<span class="pb-q-label">${name}</span><span class="pb-q-date">${slash(iso)}</span>`;
       const year = view.getUTCFullYear();
       q(".pb-cal").innerHTML = `<div class="pb-quick">${quick.map(([name, iso]) => btn(`data-date="${iso}" data-quick-date="true" data-key="q${name}" aria-label="${name} ${dateText(iso)}"`, quickFace(name, iso), iso === s.date, "pb-quick-option")).join("")}</div>
-        <div class="pb-head"><div class="pb-calendar-controller" role="group" aria-label="Calendar month navigation">
-          <span class="pb-calendar-period" data-calendar-period></span>
-        </div></div>
+        <div class="pb-head"><div class="pb-calendar-controller" data-calendar-controller></div></div>
         <div class="pb-week">${DOW.map((d) => `<span>${d.slice(0, 2)}</span>`).join("")}</div>
         <div class="pb-g7">${monthGrid(year, month).map((iso) => btn(`data-date="${iso}" data-key="d${iso}" aria-label="${dateText(iso)}"${iso < today ? " disabled" : ""}${iso === today ? ' aria-current="date"' : ""}`, utc(iso).getUTCDate(), iso === s.date, utc(iso).getUTCMonth() === month ? "" : "pb-out")).join("")}</div>`;
-      q("[data-calendar-period]").textContent = `${MON[month]} ${year}`;
-      const arrowToggle = globalThis.StudioChevronButtons.createRail({
-        directions: ["left", "right"],
-        labels: { left: "Previous month", right: "Next month" },
-        disabled: (direction) => direction === "left" && s.view <= today,
-        railLabel: "Change calendar month",
-        railClass: "sc-word-rail sc-split-rail pb-arrow-toggle",
-        onStep: (delta) => {
-          s.view = addMonths(s.view, delta);
-          paintDate();
-          emit("publishchange");
-        }
+      const firstMonth = today.slice(0, 8) + "01";
+      const calendarMonths = Array.from({ length: 241 }, (_, index) => {
+        const iso = addMonths(firstMonth, index);
+        const date = utc(iso);
+        return { iso, label: `${MON[date.getUTCMonth()]} ${date.getUTCFullYear()}` };
       });
-      arrowToggle.dataset.calendarArrowToggle = "true";
-      q(".pb-calendar-controller").append(arrowToggle);
+      const monthByLabel = new Map(calendarMonths.map((item) => [item.label, item.iso]));
+      const monthOptions = calendarMonths.map((item) => item.label);
+      const currentMonth = s.view.slice(0, 8) + "01";
+      const selectedMonth = monthByLabel.has(calendarMonths.find((item) => item.iso === currentMonth)?.label)
+        ? calendarMonths.find((item) => item.iso === currentMonth).label
+        : calendarMonths[0].label;
+      const monthController = globalThis.StudioWordToggles.createWordControl({
+        id: "publisher-calendar-month-year",
+        label: "Calendar month and year",
+        options: monthOptions,
+        value: selectedMonth,
+        layout: "arrow",
+        arrowSide: "double",
+        canStep: (direction, nextValue, currentValue) => !(direction < 0 && currentValue === calendarMonths[0].label)
+      });
+      monthController.dataset.calendarController = "true";
+      monthController.addEventListener("wordchange", (event) => {
+        const nextMonth = monthByLabel.get(event.detail?.value);
+        if (!nextMonth) return;
+        s.view = nextMonth;
+        paintDate();
+        emit("publishchange");
+      });
+      q("[data-calendar-controller]").replaceWith(monthController);
       const dateStepper = globalThis.StudioChevronButtons.createRail({
         side: "end",
         directions: ["up", "down"],
