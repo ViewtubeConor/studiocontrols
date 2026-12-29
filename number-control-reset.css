@@ -1,6 +1,8 @@
-/* Number-control reset layouts — cascade fix.
-   Beats :is(.sc-word-control,.sc-number-control)[data-layout]… grid rules
-   so the six X/L/R/T/U compositions keep discrete square cells. */
+/* Number-control reset layouts — cascade fix + shared rail contract.
+   Beats :is(.sc-word-control,.sc-number-control)[data-layout]… grid rules.
+   Reset and up/down cells use the same StudioRailElements / chevron sources
+   as the slider family: secondary face, black enabled icon, lighter
+   secondary disabled tone, single horizontal divider on stacked rails. */
 .sc-number-control.sc-number-reset-control {
   display: grid !important;
   align-items: stretch;
@@ -40,9 +42,13 @@
   pointer-events: none;
 }
 
+/* Vertical / horizontal chevron rails: same secondary face as slider rails.
+   Divider is owned only by .sc-chevron-button-rail[data-orientation=vertical]::after
+   from studio-rail-elements.css — do not add a second border-top. */
 .sc-number-control.sc-number-reset-control > .sc-number-rail,
 .sc-number-control.sc-number-reset-control > .sc-number-rail[data-rail="start"],
-.sc-number-control.sc-number-reset-control > .sc-number-rail[data-rail="end"] {
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-rail="end"],
+.sc-number-control.sc-number-reset-control > .sc-chevron-button-rail {
   position: relative;
   z-index: 1;
   grid-column: auto !important;
@@ -57,15 +63,16 @@
   min-height: 0;
   border: 0;
   border-radius: 0;
-  background: var(--sc-secondary);
-  color: #000;
+  background: var(--sc-rail-bg, var(--sc-secondary));
+  color: var(--sc-rail-icon-color, #000);
 }
-.sc-number-control.sc-number-reset-control > .sc-number-rail[data-orientation="vertical"] {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  grid-template-columns: 1fr;
+.sc-number-control.sc-number-reset-control > .sc-number-rail[data-orientation="vertical"],
+.sc-number-control.sc-number-reset-control > .sc-chevron-button-rail[data-orientation="vertical"] {
+  display: flex;
+  flex-direction: column;
 }
-.sc-number-control.sc-number-reset-control > .sc-number-rail > button {
+.sc-number-control.sc-number-reset-control > .sc-number-rail > button,
+.sc-number-control.sc-number-reset-control > .sc-chevron-button-rail > button {
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
@@ -75,11 +82,14 @@
   background: transparent;
   color: inherit;
 }
-.sc-number-control.sc-number-reset-control > .sc-number-rail[data-orientation="vertical"] > button + button {
-  border-top: var(--sc-stroke) solid var(--sc-border);
+.sc-number-control.sc-number-reset-control > .sc-number-rail > button:disabled,
+.sc-number-control.sc-number-reset-control > .sc-chevron-button-rail > button:disabled {
+  color: var(--sc-rail-disabled-foreground);
 }
 
-.sc-number-control.sc-number-reset-control > .sc-number-reset-cell {
+/* Reset cell: secondary fill (not primary / not transparent). */
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell,
+.sc-number-control.sc-number-reset-control > .sc-rail-element--reset {
   position: relative;
   z-index: 1;
   grid-column: auto !important;
@@ -99,12 +109,20 @@
   border: 0;
   border-radius: 0;
   border-right: var(--sc-stroke) solid var(--sc-border);
-  background: transparent;
-  color: #000;
+  background: var(--sc-rail-bg, var(--sc-secondary)) !important;
+  color: var(--sc-rail-icon-color, #000);
+}
+.sc-number-control.sc-number-reset-control > .sc-number-reset-cell:disabled,
+.sc-number-control.sc-number-reset-control > .sc-rail-element--reset:disabled {
+  color: var(--sc-rail-disabled-foreground);
+  background: var(--sc-rail-bg, var(--sc-secondary)) !important;
 }
 .sc-number-control.sc-number-reset-control[data-reset-layout="double-reset-right"] > .sc-number-reset-cell,
 .sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-number-reset-cell,
-.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-reset-cell {
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-reset-cell,
+.sc-number-control.sc-number-reset-control[data-reset-layout="double-reset-right"] > .sc-rail-element--reset,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-rail-first"] > .sc-rail-element--reset,
+.sc-number-control.sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-rail-element--reset {
   border-right: 0;
   border-left: var(--sc-stroke) solid var(--sc-border);
 }
