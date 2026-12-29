@@ -81,3 +81,21 @@ Source-contract coverage lives in `tests/studio-thumbnail-container.test.mjs`. B
 3. Keep this module in the Modules group, not Elements.
 4. Preserve the named ratios and 16:9 default unless the contract is deliberately extended with tests and documentation.
 5. Keep upload, selection and media actions outside the frame.
+
+
+## Reusable side-label and module compositions
+
+The Thumbnail Container factory exposes `StudioThumbnailContainer.createWithSideLabel(options)` in addition to the standalone `create(options)` factory. It accepts:
+
+- `kind`: `colored` or `black`; these reuse the canonical vertical side-label treatment from `side-labels.css`.
+- `label`: the vertical side-label text.
+- `src`, `alt`, `aspectRatio`, and `placeholderTone`: the same media inputs supported by the base Thumbnail Container.
+
+The colored treatment uses the active secondary palette color with black type. The black treatment uses a black label surface with white type. The side-label surface owns the outer perimeter; the Thumbnail Container retains its primary inset stroke above the image.
+
+The Modules specimen also demonstrates these media variants inside the canonical module factories exposed by `StudioModuleCompositions`:
+
+- Top Split Module: `none`, `left`, `right`, and `double`.
+- Collapsing Top Split Module: `none`, `left`, `right`, and `double`.
+
+These are compositions of the existing module factories and the shared Thumbnail Container factory, not duplicated module shells. The thumbnail is mounted into each module's canonical body. The collapsing variants retain the source module's native disclosure interaction and nested section behavior.
