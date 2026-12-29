@@ -1,0 +1,46 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
+
+test("Video Catalog trigger thumbnail occupies its full dedicated 16:9 split column", async () => {
+  const source = await read("video-catalog.js");
+  const css = await read("video-catalog-dropdown.css");
+  assert.match(source, /class="sc-video-thumb-rail"[^>]*data-vc-trigger-thumb/);
+  assert.doesNotMatch(source, /class="[^"]*sc-video-thumb-rail[^"]*(?:sc-rail|sc-split-rail)/);
+  assert.match(css, /--sc-vc-thumb-track:[^;]*16\s*\/\s*9/);
+  assert.match(css, /\.sc-video-catalog \.sc-video-trigger\.sc-split-shell\s*\{[\s\S]*?grid-template-columns:\s*var\(--sc-vc-thumb-track\)/);
+  assert.match(css, /\.sc-video-catalog \.sc-video-trigger > \.sc-video-thumb-rail\s*\{[\s\S]*?width:\s*var\(--sc-vc-thumb-track\)[\s\S]*?height:\s*100%/);
+  assert.ok(source.includes('$("[data-vc-trigger-thumb]").innerHTML = standIn('));
+});
+
+test("Video Catalog uses the shared canonical labeled double-side toggle primitive", async () => {
+  const source = await read("video-catalog.js");
+  assert.match(source, /StudioWordToggles\.labeledDoubleSideToggle\(/);
+  assert.match(source, /left:\s*\{[\s\S]*?options:\s*FORMATS[\s\S]*?value:\s*FORMATS\[0\]/);
+  assert.match(source, /right:\s*\{[\s\S]*?options:\s*SORTS[\s\S]*?value:\s*SORTS\[0\]/);
+  assert.match(source, /addEventListener\(["']wordchange["']/);
+  assert.doesNotMatch(source, /const\s+(?:glyph|sideToggle|labeledFilterToggle)\s*=/);
+});
+
+test("Video Catalog imports the primitive dependencies once and before its own module", async () => {
+  const index = await read("index.html");
+  const wordToggles = index.indexOf('<script defer src="./word-toggles.js">');
+  const thumbnail = index.indexOf('<script defer src="./studio-thumbnail-container.js">');
+  const catalog = index.indexOf('<script defer src="./video-catalog.js">');
+  assert.ok(wordToggles >= 0 && wordToggles < catalog);
+  assert.ok(thumbnail >= 0 && thumbnail < catalog);
+  assert.equal(index.match(/<script defer src="\.\/studio-thumbnail-container\.js">/g)?.length, 1);
+});
+
+test("Video Catalog filmstrip displays five 16:9 thumbnail slots", async () => {
+  const source = await read("video-catalog.js");
+  const css = await read("video-catalog-dropdown.css");
+  assert.ok(source.includes("const MAX_PINS = 5;"));
+  assert.ok(source.includes("const VISIBLE_PIN_SLOTS = 5;"));
+  assert.ok(source.includes("VISIBLE_PIN_SLOTS - pinned.length"));
+  assert.ok(css.includes("--sc-vc-per: 5;"));
+  assert.ok(css.includes("flex: 0 0 calc((100% - (var(--sc-vc-per) - 1) * var(--sc-vc-gap)) / var(--sc-vc-per));"));
+  assert.ok(css.includes("aspect-ratio: 16 / 9;"));
+});

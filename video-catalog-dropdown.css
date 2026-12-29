@@ -27,10 +27,16 @@
 }
 .sc-video-catalog .sc-video-trigger > .sc-video-thumb-rail {
   grid-column: 1;
+  display: block;
+  box-sizing: border-box;
   width: var(--sc-vc-thumb-track);
   min-width: var(--sc-vc-thumb-track);
   max-width: none;
   height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  align-self: stretch;
   padding: 0;
   overflow: hidden;
   background: var(--sc-secondary);
@@ -161,7 +167,7 @@
 /* Film strip reel: full-bleed, flush 16:9 thumbnails on black dividers with no frames. Only the selected
    thumbnail shows the primary border. Touch and pen scroll natively with CSS scroll snap; a mouse drags. */
 .sc-video-catalog-reel {
-  --sc-vc-per: 3;
+  --sc-vc-per: 5;
   --sc-vc-gap: var(--sc-stroke);
   margin: var(--sc-dropdown-menu-padding) calc(-1 * var(--sc-dropdown-menu-padding)) calc(-1 * var(--sc-dropdown-menu-padding));
   border-top: var(--sc-stroke) solid #000;

@@ -28,9 +28,9 @@ test("menu opens with a double-split search input (X left, magnifier right) abov
   const search = js.indexOf("sc-video-catalog-menu__search");
   const filters = js.indexOf("data-vc-filters", search);
   assert.ok(search >= 0 && filters > search, "filters must sit inside the search area, under the input");
-  assert.ok(js.includes('root.dataset.size = "compact"'));
-  assert.ok(js.includes('root.dataset.fixedSize = "compact"'));
-  assert.ok(js.includes("sc-labeled-double-side-toggle"));
+  assert.ok(js.includes('filterToggle.dataset.size = "compact"'));
+  assert.ok(js.includes('filterToggle.dataset.fixedSize = "compact"'));
+  assert.ok(js.includes("window.StudioWordToggles.labeledDoubleSideToggle("));
 });
 
 test("filter toggle keeps ViewTube's two-line SORT BY: / :VIDEOS label and option sets", async () => {
@@ -40,7 +40,9 @@ test("filter toggle keeps ViewTube's two-line SORT BY: / :VIDEOS label and optio
   assert.ok(js.includes('["ALL VIDEOS", "SHORTS ONLY", "LONG FORM ONLY"]'));
   assert.ok(js.includes('["DATE", "VIEWS", "LENGTH", "TITLE"]'));
   assert.doesNotMatch(js, /<select/);
-  for (const hook of ["sc-word-control", "sc-word-face", "sc-word-rail", "sc-side-action"]) assert.ok(js.includes(hook), "missing word-toggle hook " + hook);
+  assert.ok(js.includes('filterToggle.addEventListener("wordchange"'));
+  const togglePrimitive = await read("../word-toggles.js");
+  for (const hook of ["sc-word-control", "sc-word-face", "sc-word-rail", "sc-side-action"]) assert.ok(togglePrimitive.includes(hook), "canonical primitive is missing hook " + hook);
 });
 
 test("search area is primary filled, rows are divider-only with a thumbnail, index badge, title and three icon tags", async () => {
