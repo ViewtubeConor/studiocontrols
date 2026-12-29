@@ -132,3 +132,21 @@ test("thumbnail module specimens use plain containers without side labels", asyn
   const sideRenderer = source.slice(source.indexOf("function appendSideLabelVariants"), source.indexOf("function appendThumbnailModuleVariants"));
   assert.match(sideRenderer, /createSideLabelVariant/);
 });
+
+
+test("thumbnail module specimens contain only edge-to-edge thumbnail media with square top and rounded bottom strokes", async () => {
+  const source = await read("studio-thumbnail-container.js");
+  const css = await read("studio-thumbnail-container.css");
+  const containerCss = await read("text-box-controls.css");
+  const moduleRenderer = source.slice(source.indexOf("function makeModuleSpecimen"), source.indexOf("function makeVariantSection"));
+  assert.match(moduleRenderer, /querySelectorAll\("\.sc-split-label"\)/);
+  assert.match(moduleRenderer, /body\.replaceChildren\(preview\)/);
+  assert.doesNotMatch(moduleRenderer, /sc-module-body-content|sc-module-body-title|sc-module-body-subtitle/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant > \.sc-(?:module|collapsing) > \.sc-module-body\s*\{[^}]*padding:0/);
+  assert.match(css, /\.sc-thumbnail-container-module-variant \.sc-module-body > \.sc-thumbnail-container-module-preview\s*\{[^}]*margin:0/);
+  assert.match(css, /border-radius:0 0 var\(--sc-radius\) var\(--sc-radius\)/);
+  assert.match(css, /outline-offset:calc\(var\(--sc-focus\) \* -1\)/);
+  assert.match(css, /border-radius:0 0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)/);
+  assert.match(containerCss, /outline:\s*var\(--sc-focus\)\s+solid\s+var\(--sc-secondary\)/);
+  assert.match(css, /border:var\(--sc-stroke\) solid var\(--sc-primary\)/);
+});
