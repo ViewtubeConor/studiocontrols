@@ -42,25 +42,16 @@ test("Medium subtitle preserves its original ratio across all eight composition 
   }
 });
 
-test("Supreme checkbox preserves its original ratio across all eight composition tiers", () => {
-  const expected = {
-    titanic: "titanic",
-    macro: "titanic",
-    supreme: "macro",
-    standard: "supreme",
-    medium: "standard",
-    compact: "medium",
-    mini: "compact",
-    micro: "mini"
-  };
+test("Standard-origin checkbox matches the composition tier at all eight sizes", () => {
+  const expected = Object.fromEntries(Object.keys(CHECKLIST_SIZE_METRICS).map((tier) => [tier, tier]));
   for (const [compositionTier, childTier] of Object.entries(expected)) {
-    assert.equal(resolveChecklistChildTier("supreme", compositionTier), childTier);
+    assert.equal(resolveChecklistChildTier("standard", compositionTier), childTier);
   }
 });
 
-test("returning to Standard restores the original Medium subtitle and Supreme checkbox tiers", () => {
+test("returning to Standard restores the original Medium subtitle and Standard checkbox tiers", () => {
   assert.equal(resolveChecklistChildTier("medium", "standard"), "medium");
-  assert.equal(resolveChecklistChildTier("supreme", "standard"), "supreme");
+  assert.equal(resolveChecklistChildTier("standard", "standard"), "standard");
 });
 
 test("every resolved child tier is one of the eight canonical tiers", () => {
@@ -97,14 +88,16 @@ test("Interactive Checklist declares Standard as its composition reference", () 
   assert.ok(checklistSource.includes('composition.className = "sc-section sc-tier-scope sc-interactive-checklist-composition"'));
 });
 
-test("the checkbox starts at Supreme and newly created rows retain their origin metadata", () => {
-  assert.ok(checklistSource.includes('size: "supreme"'));
-  assert.ok(checklistSource.includes('row.dataset.sizeTierOrigin = "supreme"'));
-  assert.ok(checklistSource.includes('checkbox.dataset.sizeTierScaling = "preserve-ratio"'));
+test("the checkbox starts at Standard and every new row follows the selected composition tier", () => {
+  assert.ok(checklistSource.includes('size: "standard"'));
+  assert.ok(checklistSource.includes('row.dataset.sizeTierOrigin = "standard"'));
+  assert.ok(checklistSource.includes('checkbox.dataset.sizeTierScaling = "follow-base"'));
+  assert.ok(!checklistSource.includes('size: "supreme"'));
 });
 
 test("the subtitle starts Medium and is resolved proportionally instead of being fixed", () => {
-  assert.ok(checklistSource.includes('data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"'));
+  assert.ok(checklistSource.includes('subtitlePrimitive.root.dataset.size = "medium"'));
+  assert.ok(checklistSource.includes('subtitlePrimitive.field.dataset.sizeTierScaling = "preserve-ratio"'));
   assert.ok(!checklistSource.includes('data-fixed-size="medium"'));
   assert.ok(!checklistSource.includes('data-size="compact" data-size-tier-origin="compact"'));
 });

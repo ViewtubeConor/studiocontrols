@@ -11,6 +11,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `vault/` — Vault grid/compact-grid concepts, asset cards/modules, media variants, tags, notes, scrollbars, toolboxes and dashboards.
 - `overlays-feedback/` — tooltip, popover, modal, drawer, alert and toast stack reference.
 - `buttons/` — segmented button, pagination and navigation-control reference specimens.
+- `compositions/` — interactive checklist composition reference and task-priority authoring behavior.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -90,6 +91,11 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 - Source: `ViewtubeConor/Viewtube/src/studio-ui/primitives/StudioOverlays.tsx` and `src/styles/studio-extended-primitives.css`.
 - Status: reference reconstruction; see `reference-html/overlays-feedback/README.md` and `tasks/plan.md`.
 
+
+## Compositions
+
+- `compositions/interactive-checklist-priority.html` — standalone checklist reference with Standard checkboxes, single-line subtitle input, per-task priority badges, and live completion.
+- Status: reference reconstruction; production implementation and automated tests are maintained separately. See `compositions/README.md`.
 
 ## Buttons
 

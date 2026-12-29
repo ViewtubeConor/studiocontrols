@@ -16,11 +16,15 @@ test("interactive checklist composition and standalone progress bar are register
   assert.match(compositions, /StudioInteractiveChecklist/);
 });
 
-test("checklist preserves its Medium subtitle and Supreme checkbox origins, 20px spectrum badges and scalable 32px progress bar", async () => {
+test("checklist uses the canonical Text Input for subtitles and keeps the Medium origin", async () => {
   const js = await read("../interactive-checklist.js");
   const css = await read("../interactive-checklist.css");
-  assert.match(js, /size: "supreme"/);
-  assert.match(js, /data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio"/);
+  assert.match(js, /StudioInputPrimitive\.create/);
+  assert.match(js, /subtitlePrimitive\.field/);
+  assert.doesNotMatch(js, /StudioTextArea|sc-textarea|<textarea/);
+  assert.match(js, /dataset\.sizeTierOrigin = "medium"/);
+  assert.match(js, /subtitlePrimitive\.root\.dataset\.size = "medium"/);
+  assert.match(js, /subtitlePrimitive\.field\.dataset\.sizeTierScaling = "preserve-ratio"/);
   assert.match(js, /size: "20px"/);
   assert.match(css, /height: calc\(32px \* var\(--sc-checklist-scale, 1\)\)/);
   assert.match(css, /font-size: calc\(14\.8px \* var\(--sc-checklist-scale, 1\)\)/);
@@ -28,10 +32,14 @@ test("checklist preserves its Medium subtitle and Supreme checkbox origins, 20px
   assert.match(css, /transition: width 180ms ease-out/);
 });
 
-test("checklist uses the canonical double-split shell, production X checkbox and live progress semantics", async () => {
+test("checklist uses Standard-origin X checkboxes for starter and dynamically added tasks", async () => {
   const js = await read("../interactive-checklist.js");
   assert.match(js, /data-split="double"/);
   assert.match(js, /StudioXCheckbox\.create/);
+  assert.match(js, /size: "standard"/);
+  assert.match(js, /row\.dataset\.sizeTierOrigin = "standard"/);
+  assert.match(js, /checkbox\.dataset\.sizeTierScaling = "follow-base"/);
+  assert.doesNotMatch(js, /size: "supreme"|sizeTierOrigin = "supreme"/);
   assert.match(js, /setAttribute\("role", "progressbar"\)/);
   assert.match(js, /aria-valuenow/);
   assert.match(js, /StudioRailElements\.createIconButton/);
@@ -51,4 +59,16 @@ test("interactive checklist script parses and loads after its primitive dependen
 test("checklist first row has a tier-scaled inset below the module header divider", async () => {
   const css = await read("../interactive-checklist.css");
   assert.match(css, /\.sc-checklist-list\s*\{[^}]*padding-top:\s*calc\(8px\s*\*\s*var\(--sc-checklist-scale,\s*1\)\)/s);
+});
+
+test("new checklist tasks can receive every supported Spectrum priority and reset to None", async () => {
+  const js = await read("../interactive-checklist.js");
+  for (const priority of ["none", "high", "medium", "today", "urgent", "neutral"]) {
+    assert.ok(js.includes('data-value="' + priority + '"'), "missing priority option: " + priority);
+  }
+  assert.match(js, /priorityDropdown/);
+  assert.match(js, /resetPriority\(\)/);
+  assert.match(js, /selectedPriority/);
+  assert.match(js, /spectrumKey: item\.tone \|\| item\.badge/);
+  assert.match(js, /makeRow\(\{ label, description, badge, tone: badge/);
 });

@@ -1,50 +1,69 @@
-# Interactive Checklist Composition
+# Interactive Checklist Composition — Intelligence Case Study
 
-**Composition-system contract:** [Studio Controls — Composition Design, Size-Tier Scaling & Ratio System](./COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md).
+**Composition-system contract:** Composition Design, Size-Tier Scaling & Ratio System. This case study documents the current implementation and remains aligned with the source-specific composition contract.
 
-This document is the source-specific anatomy and implementation case study. The linked system specification defines the general reference-blueprint, scaling, ownership, exception, resolver, and verification rules. If a general rule here conflicts with the system specification, reconcile the source-specific details rather than maintaining competing global rules.
+## Canonical implementation map
 
-The standalone library port is sourced from the ViewTube production implementation:
+- interactive-checklist.js — composition DOM, task creation, priority assignment, and progress state
+- interactive-checklist.css — composition-owned layout
+- interactive-checklist-sizing.js — opt-in proportional resolver for the subtitle
+- app.js — StudioInputPrimitive factory and shared size metrics
+- binary-controls.js — StudioXCheckbox
+- spectrum-tags.js — StudioSpectrumTag factory and alphabetical spectrum identity
 
-- `src/studio-ui/primitives/StudioInteractiveChecklist.tsx`
-- `src/styles/studio-interactive-checklist.css`
-- `src/studio-ui/primitives/StudioControls.tsx` for the shared top split module, X-checkbox, split-right task input and text input primitives
-- `src/styles/studio-control-entry.css` and `src/styles/studio-control-system.css` for canonical tokens and split geometry
+The subtitle must be created through StudioInputPrimitive.create. It is a single-line Text Input. Do not construct a raw textarea, reuse Text Area typography, or use Text Box styling.
 
-## Composition anatomy and sizing
+## Composition anatomy
 
-| Part | Source primitive / behavior | Tier or size |
+| Part | Canonical source | Standard reference assignment |
 |---|---|---:|
-| Outer top split module | `StudioTopSplitModule` | Standard · 44px |
-| Header rails | Shared square split rails; this library version uses double split | Standard · 44px tier |
-| Task checkbox | Production `StudioXCheckbox` | Supreme · 60px |
-| Task title | `StudioSplitRightTextInput` | Standard · 44px |
-| Task subtitle | `StudioTextInput` | Compact · 28px |
-| Spectrum badge | `StudioSpectrumTag` | 20px source exception |
-| Task label typography | Inter, weight 1000 | 14.8px / .95 line-height |
-| Task description typography | Inter, weight 500 | 12px / 1.2 line-height |
-| Completion bar | Checklist-specific progress indicator | 32px high, 2px border, 6px radius |
+| Module and header rails | Shared Studio module and rail elements | Standard · 44px |
+| Task X-checkbox | StudioXCheckbox | **Standard · 44px** |
+| Task title | Canonical split-right Text Input | Standard · 44px |
+| Optional subtitle | StudioInputPrimitive Text Input | **Medium · 36px** |
+| Priority badge | StudioSpectrumTag | Fixed 20px |
+| Completion indicator | Checklist-specific progress element | 32px source height |
 
-The upstream checklist's original header uses `split="left"` with a ListChecks icon. The standalone catalog adaptation uses the requested double-split header while retaining the canonical shared split-shell rails and dividers. The standalone checklist's intended reference design uses a Supreme X-checkbox (60px); this supersedes the earlier Standard checkbox setting in this document and the previous specimen implementation.
+Starter and dynamically added task rows share one makeRow path. Each X-checkbox is created at Standard and carries Standard origin plus follow-base metadata. This guarantees matching checkbox geometry for every task.
 
-The progress bar is a distinct element in the Elements group and is reused by the composition. It is not the existing `StudioProgressBar` number-control family member: the checklist bar has a full-width secondary-color completion fill and a centered `COMPLETION N%` label. Its background is secondary mixed at 16% with white; the fill is full secondary; the fill transition is 180ms ease-out.
+## Priority behavior
 
-The composition's checkbox state drives both the visible fill and the accessible progressbar value. The add-task action creates a new row with a Supreme-origin checkbox and accepts an optional Compact-origin subtitle. Spectrum badge vocabulary is limited to HIGH, MEDIUM, TODAY, URGENT and NEUTRAL when used as task-priority tones.
+The authoring dropdown uses the shared Studio dropdown trigger, listbox, option, keyboard, and dismissal behavior. Its options are None, High, Medium, Today, Urgent, and Neutral.
 
-## Eight-tier composition sizing
+The selected option is read when a valid task is added:
+- None produces no badge.
+- A named priority produces the corresponding uppercase StudioSpectrumTag using the existing 20px tag factory and the same value as its spectrum key.
+- A successful add resets the dropdown to None.
+- Empty task titles do not create rows or reset the selection.
+- Existing task badges and completion states are not rewritten.
 
-Interactive Checklist is explicitly registered as a composition with a permanent Standard reference tier. Its composition tier is always the tier selected in the global size control; it is never inferred from the largest or most common child.
+## Eight-tier sizing
 
-- Standard-origin structural elements, module, header, task title input, add-task input and add button follow the selected composition tier.
-- The Supreme-origin checkbox and Compact-origin subtitle preserve their original height ratios against the Standard 44px reference. The resolver chooses the nearest of the eight canonical tiers using logarithmic proportional error and the relevant component-family metric.
-- At Supreme composition size, the Compact subtitle resolves to Medium (36px), and the Supreme checkbox resolves to Macro (76px).
-- At Standard composition size, the original Compact subtitle and Supreme checkbox are restored exactly.
-- The resolver always starts from the recorded origin tier, so repeated global size changes cannot accumulate rounding or tier drift.
-- Composition-owned row typography, spacing, and completion-indicator dimensions scale from the Standard composition reference according to their declared ownership and metrics. Spectrum tags remain a 20px source-defined exception.
-- Every child tier remains one of Titanic, Macro, Supreme, Standard, Medium, Compact, Mini, or Micro. No intermediate primitive tiers are introduced.
+The composition reference is permanently Standard (44px). The checkbox is Standard-origin and follow-base, so its resolved tier is identical to the selected composition tier:
 
-The composition's proportional policy is opt-in and does not change the legacy base-tier inference or offset behavior of other compositions.
+| Composition | Checkbox |
+|---|---|
+| Titanic | Titanic |
+| Macro | Macro |
+| Supreme | Supreme |
+| Standard | Standard |
+| Medium | Medium |
+| Compact | Compact |
+| Mini | Mini |
+| Micro | Micro |
+
+The subtitle remains Medium-origin and proportional. Its resolved tiers remain:
+- Titanic → Macro
+- Macro → Supreme
+- Supreme → Standard
+- Standard → Medium
+- Medium → Compact
+- Compact → Mini
+- Mini → Mini
+- Micro → Micro
+
+Resolution always starts from immutable origins, never the previously resolved tier. Composition-owned row spacing, copy typography, and progress geometry remain governed by the Standard composition reference. Spectrum tags remain a fixed 20px exception.
 
 ## Verification
 
-Verify all eight composition tiers, including Standard → Supreme → Standard and Standard → Compact → Standard reversibility. Check the resolved checkbox and subtitle tiers, row/checkbox alignment, progress behavior, dynamic task creation, and preservation of the fixed spectrum-tag exception. Inspect actual rendered desktop and mobile output; source-level resolver tests alone do not certify visual correctness.
+Run focused checklist and sizing tests, then the full repository suite. Inspect desktop and narrow/mobile output. Verify checkbox alignment at all eight tiers, subtitle parity with the canonical Text Input, all priority options, None behavior, selector reset, preservation of existing tasks, and progress updates.

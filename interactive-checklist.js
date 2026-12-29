@@ -36,7 +36,7 @@
   element.querySelector(".sc-checklist-progress-stage").append(progressMarkup(62, "Checklist completion 62 percent"));
   host.append(element);
 
-  // Composition: Standard reference module, Supreme X-checkbox rows,
+  // Composition: Standard reference module and Standard-origin X-checkbox rows,
   // Standard task input, Medium subtitle input, 20px spectrum tags and live progress.
   const composition = document.createElement("section");
   composition.className = "sc-section sc-tier-scope sc-interactive-checklist-composition";
@@ -59,7 +59,23 @@
           '<div class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-input-split="right" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">',
             '<input class="sc-input" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" type="text" autocomplete="off" placeholder="ADD A TASK" aria-label="New task">',
           '</div>',
-          '<input class="sc-input sc-checklist-subtitle-input" data-size="medium" data-size-tier-origin="medium" data-size-tier-scaling="preserve-ratio" type="text" autocomplete="off" placeholder="SUBTITLE (OPTIONAL)" aria-label="New task subtitle">',
+          '<div class="sc-checklist-priority">',
+            '<span class="sc-checklist-priority-label">PRIORITY FOR NEW TASK</span>',
+            '<div class="sc-dropdown sc-checklist-priority-dropdown" data-open="false" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" data-split="right">',
+              '<button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-end-rail="true" data-dropdown-trigger aria-label="Priority for new task" aria-haspopup="listbox" aria-expanded="false" aria-controls="checklist-priority-menu">',
+                '<span class="sc-dropdown-label" data-vt-studio-dropdown-value data-text-base="NONE">NONE</span>',
+                window.StudioIcon.rail("chevron", "end"),
+              '</button>',
+              '<div class="sc-menu" id="checklist-priority-menu" role="listbox" aria-label="New task priority">',
+                '<button class="sc-option" type="button" role="option" aria-selected="true" data-value="none"><span class="sc-option-label" data-text-base="NONE">NONE</span></button>',
+                '<button class="sc-option" type="button" role="option" aria-selected="false" data-value="high"><span class="sc-option-label" data-text-base="HIGH">HIGH</span></button>',
+                '<button class="sc-option" type="button" role="option" aria-selected="false" data-value="medium"><span class="sc-option-label" data-text-base="MEDIUM">MEDIUM</span></button>',
+                '<button class="sc-option" type="button" role="option" aria-selected="false" data-value="today"><span class="sc-option-label" data-text-base="TODAY">TODAY</span></button>',
+                '<button class="sc-option" type="button" role="option" aria-selected="false" data-value="urgent"><span class="sc-option-label" data-text-base="URGENT">URGENT</span></button>',
+                '<button class="sc-option" type="button" role="option" aria-selected="false" data-value="neutral"><span class="sc-option-label" data-text-base="NEUTRAL">NEUTRAL</span></button>',
+              '</div>',
+            '</div>',
+          '</div>',
         '</div>',
         '<div class="sc-checklist-live-progress"></div>',
       '</div>',
@@ -67,8 +83,27 @@
   ].join("");
 
   const list = composition.querySelector(".sc-checklist-list");
-  const titleInput = composition.querySelector(".sc-checklist-add .sc-input");
-  const subtitleInput = composition.querySelector(".sc-checklist-subtitle-input");
+  const titleInput = composition.querySelector(".sc-input-shell .sc-input");
+  const subtitlePrimitive = window.StudioInputPrimitive.create({
+    id: "checklist-new-task-subtitle",
+    label: "New task subtitle"
+  });
+  subtitlePrimitive.root.classList.add("sc-checklist-subtitle-input");
+  subtitlePrimitive.root.dataset.size = "medium";
+  subtitlePrimitive.root.dataset.sizeTierOrigin = "medium";
+  subtitlePrimitive.root.dataset.sizeTierScaling = "preserve-ratio";
+  subtitlePrimitive.field.dataset.size = "medium";
+  subtitlePrimitive.field.dataset.sizeTierOrigin = "medium";
+  subtitlePrimitive.field.dataset.sizeTierScaling = "preserve-ratio";
+  subtitlePrimitive.field.placeholder = "SUBTITLE (OPTIONAL)";
+  composition.querySelector(".sc-checklist-add").insertBefore(
+    subtitlePrimitive.root,
+    composition.querySelector(".sc-checklist-priority")
+  );
+  const subtitleInput = subtitlePrimitive.field;
+  const priorityDropdown = composition.querySelector(".sc-checklist-priority-dropdown");
+  const priorityValue = priorityDropdown.querySelector("[data-vt-studio-dropdown-value]");
+  const priorityOptions = [...priorityDropdown.querySelectorAll('[role="option"]')];
   const shell = composition.querySelector(".sc-input-shell");
   const addButton = window.StudioRailElements.createIconButton({
     label: "Add task",
@@ -104,18 +139,18 @@
     const row = document.createElement("li");
     row.className = "sc-checklist-row";
     row.dataset.checked = String(Boolean(item.checked));
-    row.dataset.size = "supreme";
-    row.dataset.sizeTierOrigin = "supreme";
-    row.dataset.sizeTierScaling = "preserve-ratio";
+    row.dataset.size = "standard";
+    row.dataset.sizeTierOrigin = "standard";
+    row.dataset.sizeTierScaling = "follow-base";
     const checkbox = window.StudioXCheckbox.create({
       label: item.label,
       checked: Boolean(item.checked),
-      size: "supreme"
+      size: "standard"
     });
     checkbox.dataset.checklistCheckbox = "true";
-    checkbox.dataset.size = "supreme";
-    checkbox.dataset.sizeTierOrigin = "supreme";
-    checkbox.dataset.sizeTierScaling = "preserve-ratio";
+    checkbox.dataset.size = "standard";
+    checkbox.dataset.sizeTierOrigin = "standard";
+    checkbox.dataset.sizeTierScaling = "follow-base";
     checkbox.addEventListener("click", updateProgress);
     const copy = document.createElement("span");
     copy.className = "sc-checklist-copy";
@@ -143,6 +178,14 @@
     list.append(row);
   }
 
+  function resetPriority() {
+    priorityOptions.forEach((option) => {
+      option.setAttribute("aria-selected", String(option.dataset.value === "none"));
+    });
+    priorityValue.dataset.textBase = "NONE";
+    priorityValue.textContent = "NONE";
+  }
+
   function addTask() {
     const label = titleInput.value.trim().replace(/\s+/g, " ");
     if (!label) {
@@ -150,9 +193,12 @@
       return;
     }
     const description = subtitleInput.value.trim().replace(/\s+/g, " ");
-    makeRow({ label, description, checked: false });
+    const selectedPriority = priorityOptions.find((option) => option.getAttribute("aria-selected") === "true")?.dataset.value || "none";
+    const badge = selectedPriority === "none" ? "" : selectedPriority.toUpperCase();
+    makeRow({ label, description, badge, tone: badge, checked: false });
     titleInput.value = "";
     subtitleInput.value = "";
+    resetPriority();
     titleInput.focus();
     updateProgress();
   }
