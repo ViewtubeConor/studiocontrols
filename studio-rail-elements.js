@@ -167,7 +167,7 @@
     button.setAttribute("data-vt-studio-counter-reset", "true");
     button.disabled = Boolean(disabled);
     button.innerHTML = '<span class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon" aria-hidden="true">' +
-      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
+      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.65))" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
       RESET_PATHS.map(path => '<path d="' + path + '"/>').join("") + '</svg></span>';
     if (onActivate) button.addEventListener("click", event => onActivate(event, button));
     return button;
@@ -185,8 +185,6 @@
     return button;
   }
 
-  // Canonical Toolbox/SubToolbox disclosure transform rail button.
-  // One semantic disclosure button owns both icon states and its expanded state.
   function createToolboxTransformButton({
     expanded=false, label="Toggle toolbox expansion", disabled=false,
     onChange=()=>{}, className="sc-rail-element sc-rail-element--icon-button sc-rail-element--toolbox-transform"
@@ -219,8 +217,6 @@
     return button;
   }
 
-  // Canonical two-section AM/PM split rail. It owns exclusive selection and
-  // exposes native buttons so pointer, touch and keyboard activation share one path.
   function createAmPmToggleRail({
     value="AM", disabled=false, onChange=()=>{},
     railClass="sc-ampm-toggle-rail",
@@ -281,10 +277,6 @@
     return rail;
   }
 
-
-  // Dedicated Elements > Rail Elements library subgroup. This gallery is
-  // composed from the canonical factories above; every stage contains one
-  // standalone rail Element, never a fabricated split-rail composition.
   function mountRailElementsGallery() {
     if (typeof document.querySelector !== "function") return;
     const host = document.querySelector("#direct-primitives");
@@ -407,20 +399,26 @@
 
     list.append(fragment);
     host.append(section);
-    globalThis.StudioRailElementsGallery = Object.freeze({
-      elementIds: Object.freeze([...list.children].map(node => node.dataset.elementId))
-    });
   }
+
+  window.StudioRailElements = Object.freeze({
+    createChevronRail,
+    createDoubleChevronButton,
+    createDoubleChevronRail,
+    createDisclosureButton,
+    createResetButton,
+    createIconButton,
+    createToolboxTransformButton,
+    createAmPmToggleRail,
+    iconRailMarkup,
+    disclosureRailMarkup,
+    chevronSvg,
+    doubleChevronSvg
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mountRailElementsGallery, { once: true });
   } else {
     mountRailElementsGallery();
   }
-
-  globalThis.StudioRailElements = Object.freeze({
-    chevronSvg, doubleChevronSvg, disclosureRailMarkup, createChevronRail, iconRailMarkup,
-    createDisclosureButton, createResetButton, createIconButton, createDoubleChevronButton, createDoubleChevronRail,
-    createToolboxTransformButton, createAmPmToggleRail
-  });
 })();

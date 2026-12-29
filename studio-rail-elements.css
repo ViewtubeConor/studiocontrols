@@ -127,6 +127,15 @@
   transform:none;
 }
 
+/* Reset refresh icon: heavier stroke than generic icons (parity with rail chevrons). */
+.sc-rail-element--reset .sc-rail-element__reset-icon,
+.sc-rail-element--reset .sc-rail-element__reset-icon svg,
+.sc-rail-element--reset .vt-studio-side-counter__reset-icon,
+.sc-rail-element--reset .vt-studio-side-counter__reset-icon svg,
+.sc-rail-element--reset svg.lucide-refresh-cw {
+  stroke-width: var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.65));
+}
+
 .sc-rail-element:disabled,
 .sc-rail-chevron:disabled,
 .sc-chevron-button-rail button:disabled,
