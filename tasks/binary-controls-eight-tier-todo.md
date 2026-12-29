@@ -56,9 +56,9 @@
 
 ## Phase 4 — Test and release readiness
 
-**Current validation note:** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. GitHub Actions did not report a workflow run for the push or pull-request event, and a local checkout could not be obtained because GitHub DNS resolution was unavailable. GitHub Actions executed the native Node test runner. All 20 Binary Controls tests passed (tests 24–43 in the run). The complete repository suite ran 734 tests: 700 passed and 34 failed in other existing component families (rail elements, dropdowns, segmented controls, text inputs, thumbnails, word toggles, and related primitive contracts). None of the 20 Binary Controls tests failed. The same 34 failures appeared in both repository workflows. Focused in-memory checks also passed: 20/20 binary-control assertions and 27/27 related global-tier/composition assertions. Visual browser QA remains pending.
+**Current validation note (before the scope correction below):** The repository's `package.json` defines `npm test` as `node --test tests/*.test.mjs`. GitHub Actions did not report a workflow run for the push or pull-request event, and a local checkout could not be obtained because GitHub DNS resolution was unavailable. GitHub Actions executed the native Node test runner. All 20 Binary Controls tests passed (tests 24–43 in the run). The complete repository suite ran 734 tests: 700 passed and 34 failed in other existing component families (rail elements, dropdowns, segmented controls, text inputs, thumbnails, word toggles, and related primitive contracts). None of the 20 Binary Controls tests failed. The same 34 failures appeared in both repository workflows. Focused in-memory checks also passed: 20/20 binary-control assertions and 27/27 related global-tier/composition assertions. Visual browser QA remains pending.
 
-- [ ] **Task 7 — Update automated tests first**
+- [x] **Task 7 — Update automated tests first**
   - [x] Replace stale five-tier and fixed four-column assumptions with eight-tier and 4/2/1 contract assertions.
   - [x] Add assertions for proportional mark/radio stroke geometry and specimen count.
   - [x] Native CI binary-controls tests: 20/20 passed.
@@ -70,7 +70,10 @@
   - [x] Remove stale five-tier assertions where they conflict with the canonical eight-tier contract.
   - [x] Replace four-column-at-all-widths assertions with the 4/2/1 tier-density contract.
   - [x] Add all-eight-tier propagation and geometry tests.
-  - [ ] Add browser/runtime coverage for dynamic insertion and state preservation if runtime evidence identifies a need; CSS inheritance currently avoids a JS tier adapter.
+  - [x] Add a dedicated live tier scope to the Binary Controls family; the parent `#direct-primitives` scope was freezing inherited primitive geometry at Standard.
+  - [x] Scope matrix density to the family's active `data-size` rather than the root selector.
+  - [x] Add a regression test that requires the family scope and all tier-specific layout selectors.
+  - [ ] Verify the actual rendered dimensions in a browser across all eight tiers.
   - [x] Add specimen-count, skin-count, heading alignment, and responsive behavior tests.
   - **Verify:** binary tests pass natively; full-suite status remains blocked by 34 failures outside the Binary Controls tests.
 
@@ -90,3 +93,13 @@
 - [ ] Reference artifact and indexes are complete.
 - [ ] No unrelated files or existing task plans were overwritten.
 - [ ] Changes are committed on this feature branch and ready for a PR; do not merge to `main` without explicit approval.
+
+
+## Follow-up correction — live tier scope
+
+- [x] Identified that Binary Controls was mounted beneath `#direct-primitives`, whose Standard scope prevented root-tier token inheritance from reaching the controls.
+- [x] Made the family section a `.sc-tier-scope` managed by the existing global `applyTier()` traversal.
+- [x] Changed Supreme, Macro, Titanic, and narrow-Standard matrix selectors to use the family's active tier.
+- [x] Added a regression test for the live scope and local tier selectors.
+- [ ] Re-run targeted and full native tests on this follow-up commit.
+- [ ] Complete browser QA at Micro, Standard, Supreme, Macro, and Titanic; confirm actual control heights of 12, 44, 60, 76, and 92 CSS pixels respectively.

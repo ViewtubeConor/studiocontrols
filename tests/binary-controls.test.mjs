@@ -157,7 +157,7 @@ test("binary-control skin density follows the global tier contract", async () =>
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-binary-matrix-viewport\s*\{[^}]*overflow-x:\s*hidden/s);
   assert.match(css, /\.sc-binary-skin-headings\s*,\s*\.sc-binary-matrix-row\s*\{[^}]*grid-template-columns:\s*repeat\(4,/s);
-  assert.ok(css.includes(':root[data-size="supreme"] .sc-binary-skin-headings,:root[data-size="supreme"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
+  assert.ok(css.includes('.sc-binary-family[data-size="supreme"] .sc-binary-skin-headings,.sc-binary-family[data-size="supreme"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
   for (const tier of ["macro", "titanic"]) {
     assert.ok(css.includes(':root[data-size="' + tier + '"] .sc-binary-skin-headings,:root[data-size="' + tier + '"] .sc-binary-matrix-row { grid-template-columns:repeat(1,minmax(0,1fr)); }'), "missing one-column density for " + tier);
   }
@@ -165,7 +165,7 @@ test("binary-control skin density follows the global tier contract", async () =>
     assert.ok(!css.includes(':root[data-size="' + tier + '"] .sc-binary-matrix-row'), tier + " should inherit the four-column default");
   }
   assert.ok(css.includes('@media(max-width:360px)'));
-  assert.ok(css.includes(':root[data-size="standard"] .sc-binary-skin-headings,:root[data-size="standard"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
+  assert.ok(css.includes('.sc-binary-family[data-size="standard"] .sc-binary-skin-headings,.sc-binary-family[data-size="standard"] .sc-binary-matrix-row { grid-template-columns:repeat(2,minmax(0,1fr)); }'));
   assert.match(css, /\.sc-binary-matrix-row\s*\{[^}]*min-height:\s*var\(--sc-height\)/s);
 });
 test("binary controls use one compact matrix with five component headings and four skin headings", async () => {
@@ -232,4 +232,16 @@ test("standalone binary reference exposes all eight tiers and the 4/2/1 density 
   assert.ok(html.includes('repeat(2,minmax(0,1fr))'));
   assert.ok(html.includes('repeat(1,minmax(0,1fr))'));
   assert.ok(index.includes("./binary-controls/eight-tier-binary-controls.html"));
+});
+
+test("binary controls own a live global-tier scope so primitive geometry follows the selected tier", async () => {
+  const app = await read("../binary-controls.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /section\.className\s*=\s*"sc-section sc-tier-scope sc-binary-family"/);
+  assert.match(app, /section\.dataset\.sizeTierScope\s*=\s*"specimen"/);
+  assert.match(app, /section\.dataset\.size\s*=\s*"standard"/);
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(css.includes('.sc-binary-family[data-size="' + tier + '"]'), "missing local tier layout for " + tier);
+  }
+  assert.ok(css.includes(':is(.sc-tier-scope,.sc-scope)[data-size="micro"]'));
 });
