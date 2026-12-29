@@ -6,6 +6,7 @@ import vm from "node:vm";
 const source = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const reusable = readFileSync(new URL("../studio-reusable-elements.js", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
 
 function loadApi() {
   const sandbox = {
@@ -37,7 +38,7 @@ test("double-chevron SVGs expose two vector paths in the requested direction", (
   assert.match(left, /data-double-chevron-direction="left"/);
   assert.match(right, /data-double-chevron-direction="right"/);
   assert.match(left, /var\(--sc-rail-chevron-stroke\)/);
-  assert.throws(() => api.doubleChevronSvg("up"), TypeError);
+  assert.throws(() => api.doubleChevronSvg("up"), /Unsupported double-chevron direction/);
 });
 
 test("left and right factories create accessible native rail buttons", () => {
@@ -77,7 +78,7 @@ test("factory supports custom labels, disabled state and activation callback", (
   button.disabled = true;
   button.click();
   assert.equal(activated, 1);
-  assert.throws(() => api.createDoubleChevronButton({ direction: "up" }), TypeError);
+  assert.throws(() => api.createDoubleChevronButton({ direction: "up" }), /Unsupported double-chevron direction/);
 });
 
 test("double-chevron buttons inherit canonical rail tokens and preserve a square minimum", () => {
@@ -85,7 +86,8 @@ test("double-chevron buttons inherit canonical rail tokens and preserve a square
   assert.match(styles, /height:var\(--sc-rail-size\)/);
   assert.match(styles, /aspect-ratio:1\s*\/\s*1/);
   assert.match(styles, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
-  assert.match(styles, /background:var\(--sc-secondary\)/);
+  assert.match(styles, /background:var\(--sc-rail-bg\)/);
+  assert.match(tokens, /--sc-rail-bg:\s*var\(--sc-secondary\)/);
   assert.match(styles, /outline:var\(--sc-focus\) solid var\(--sc-secondary\)/);
 });
 
