@@ -177,7 +177,7 @@ test("reset restores the configured baseline, emits reset/change events and disa
   control.addEventListener("numberchange", (event) => events.push(event));
   assert.equal(control.getValue(), 12);
   assert.equal(reset.disabled, false);
-  assert.equal(control.reset(), true);
+  reset.trigger("click");
   assert.equal(control.getValue(), 4);
   assert.equal(reset.disabled, true);
   assert.deepEqual(events.map((event) => event.type), ["numberreset", "numberchange"]);
