@@ -7,6 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("Toolbox specimens mount after component rendering and before intermodule grouping", async () => {
   const html = await read("../index.html");
   const at = (needle) => html.indexOf(needle);
+  assert.ok(at('src="./studio-rail-elements.js"') < at('src="./toolbox-modules.js"'));
   assert.ok(at('src="./toolbox-modules.js"') > at('src="./component-grid.js"'));
   assert.ok(at('src="./toolbox-modules.js"') < at('src="./library-groups.js"'));
   assert.ok(at('href="./toolbox-modules.css"') > at('href="./module-header-geometry.css"'));
@@ -68,13 +69,18 @@ test("main Toolbox and SubToolbox source geometry is documented", async () => {
   assert.match(doc, /composition scale/);
 });
 
-test("disclosure controls use keyboard-operable buttons with independent targets", async () => {
+test("Toolbox and SubToolbox disclosure controls reuse the canonical transform rail Element", async () => {
   const script = await read("../toolbox-modules.js");
-  assert.match(script, /<button class="sc-vt-module-toggle" type="button"/);
-  assert.match(script, /aria-expanded=/);
-  assert.match(script, /aria-controls=/);
-  assert.match(script, /addEventListener\("click"/);
-  assert.doesNotMatch(script, /addEventListener\("keydown"/);
+  const rail = await read("../studio-rail-elements.js");
+  const css = await read("../toolbox-modules.css");
+  assert.match(script, /createToolboxTransformButton/);
+  assert.match(script, /data-vt-demo-toggle-mount/);
+  assert.match(script, /aria-controls/);
+  assert.match(script, /getAttribute\("aria-expanded"\)/);
+  assert.doesNotMatch(script, /function expandIcon/);
+  assert.doesNotMatch(css, /sc-vt-disclosure-stack|sc-vt-disclosure-icon/);
+  assert.match(rail, /createToolboxTransformButton/);
+  assert.doesNotMatch(rail, /aria-pressed/);
 });
 
 test("active Studio primary and secondary colors own module faces and strokes", async () => {
