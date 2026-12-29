@@ -61,18 +61,19 @@ test("date face shows month/day numerals only", () => {
   assert.match(js, /dateFace\.textContent = faceText\(s\.date\)/);
 });
 
-test("hours and minutes are adjacent two-column sections with two-column option grids", () => {
+test("hours and minutes are adjacent sections with three-column option grids", () => {
   assert.match(js, /pb-time-group pb-hours/);
   assert.match(js, /pb-time-group pb-minutes/);
   assert.match(css, /\.pb-time\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
-  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(2,minmax\(0,1fr\)\)/s);
+  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css + js, /pb-g3|pb-scroll/);
 });
 
-test("hour and minute labels are centered above their own grids", () => {
-  assert.match(js, /pb-heads[^>]*><span>HOUR<\/span>/);
-  assert.match(js, /pb-heads[^>]*><span>MIN<\/span>/);
+test("hour and minute labels are centered above their own grids using fixed Elements", () => {
+  assert.match(js, /data-pb-label="HOUR"/);
+  assert.match(js, /data-pb-label="MIN"/);
   assert.match(css, /\.pb-heads\s*\{[^}]*text-align:\s*center/s);
+  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
 });
 
 test("publisher menu omits the redundant date status row and labels its action Schedule Now", () => {
@@ -109,19 +110,19 @@ test("quick dates use compact stacked labels and dates", () => {
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
 });
-test("month and year header uses the full tier font size", () => {
-  assert.match(css, /\.pb-head strong\s*\{[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)\/1/s);
+test("month and year selectors use the canonical tier-scaled disclosure control", () => {
+  assert.match(css, /\.pb-picker-toggle[^}]*font:var\(--sc-weight\) var\(--sc-font-size\)/s);
 });
 
-test("trigger stays one row: time part hugs content and stacked rows keep a square face", () => {
-  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*minmax\(max-content,1fr\) max-content/s);
+test("trigger uses natural content widths and stacked rows keep a square face", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
   assert.match(css, /height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
 });
 
 
-test("calendar day cells use half spacing and larger tier-scaled numerals without changing cell height", () => {
+test("calendar day cells use half spacing and 30-percent-smaller tier-scaled numerals without changing cell height", () => {
   assert.match(css, /\.pb-g7\s*\{[^}]*gap:calc\(var\(--sc-dropdown-row-gap\) \* \.5\)/s);
-  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* 1\.2\)/s);
+  assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*font-size:calc\(var\(--sc-font-size\) \* \.84\)/s);
   assert.match(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*height:var\(--sc-height\)[^}]*min-height:var\(--sc-height\)/s);
   assert.match(css, /\.pb-week\s*,\s*\.pb-g7\s*\{[^}]*grid-template-columns:repeat\(7,minmax\(0,1fr\)\)/s);
   assert.doesNotMatch(css, /\.pb-g7\s+\.sc-option\s*\{[^}]*min-height:\s*calc\(/s);
@@ -135,4 +136,38 @@ test("quick date shortcuts are Today, Tomorrow and Next Day in one compact three
   assert.ok(css.includes("min-height:calc(var(--sc-height) * 1.2)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .36)"));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .72)"));
+});
+
+
+test("hour and minute option grids use three columns", () => {
+  assert.match(css, /\.pb-time-options\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
+});
+
+test("numeric time buttons and calendar day cells are reduced by thirty percent", () => {
+  assert.match(css, /\.pb-time-options \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.7\)/s);
+  assert.match(css, /\.pb-g7 \.sc-option\s*\{[^}]*font-size:\s*calc\(var\(--sc-font-size\) \* \.84\)/s);
+});
+
+test("month and year are selectable from arrow-toggle controls in the calendar menu", () => {
+  assert.match(js, /\["month", "year"\]\.forEach/);
+  assert.match(js, /disclosure\.dataset\.calendarPicker = kind/);
+  assert.match(js, /data-calendar-option/);
+  assert.match(js, /createDisclosureButton/);
+});
+
+test("hour and minute labels are created through the canonical fixed-label Element source", () => {
+  assert.match(js, /StudioFieldLabels\.createFixedLabel/);
+});
+
+test("trigger date and time sections use natural content widths, not a fractional split", () => {
+  assert.match(css, /\.pb \.pb-bar\s*\{[^}]*grid-template-columns:\s*max-content max-content/s);
+  assert.doesNotMatch(css, /grid-template-columns:\s*minmax\(max-content,1fr\) max-content/);
+});
+
+test("field label source exposes the reusable fixed-label Element factory", () => {
+  const labels = readFileSync(new URL("../field-labels.js", import.meta.url), "utf8");
+  assert.match(labels, /createFixedLabel/);
+  assert.match(labels, /StudioFieldLabels/);
+  assert.match(labels, /fieldLabel = "fixed"/);
+  assert.match(labels, /labelKind = "fixed"/);
 });
