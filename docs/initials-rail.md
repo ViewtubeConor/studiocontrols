@@ -30,6 +30,7 @@ The library specimen demonstrates CB, JM, AMY and Q. The badge can be placed inl
 
 ## Verification
 - [x] Source contract and library registration tests authored.
-- [x] Focused C4 source-contract tests pass in CI.\n- [ ] Full repository suite: 48 unrelated baseline failures remain.
+- [x] Focused C4 source-contract tests pass in CI.
+- [ ] Full repository suite: 48 unrelated baseline failures remain.
 - [ ] Browser review across all eight global tiers.
 - [ ] Narrow-screen layout and visual comparison against pinned C4 source.
