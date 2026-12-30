@@ -18,7 +18,7 @@
       const position = index + 1;
       return '<button class="sc-divided-cell" type="button" data-divided-cell="' + position +
         '" data-active="' + String(position <= selectedValue) + '" aria-pressed="' +
-        String(position === selectedValue) + '" aria-label="' + label + ' ' + position + ' of ' + cellCount +
+        String(position === selectedValue) + '" tabindex="' + String(position === (selectedValue || 1) ? 0 : -1) + '" aria-label="' + label + ' ' + position + ' of ' + cellCount +
         '"></button>';
     }).join("");
     return '<div class="sc-control sc-divided-cell-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-divided-cells="true" data-size="standard" data-split="' +
@@ -53,6 +53,7 @@
       cells.forEach((item, index) => {
         item.dataset.active = String(index < value);
         item.setAttribute("aria-pressed", String(index + 1 === value));
+        item.tabIndex = index + 1 === value ? 0 : -1;
       });
       control.setAttribute("aria-label", "Priority, " + value + " of " + cells.length);
       control.dataset.value = String(value);
