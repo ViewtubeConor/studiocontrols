@@ -64,3 +64,8 @@ Keep the document independently openable, with responsive viewport metadata and 
 
 - `vault-asset-grid-split-rail-v4.html` — user-provided, self-contained exploratory HTML reference, dated 2026-12-30. It establishes the six-column split-rail layout, mixed Standard/Supreme geometry, thumbnail ratio control, fitted two-line title column, metadata badges, spectrum tags, pin-to-top FLIP behavior and shift-range selection.
 - Status: exploratory reference only; it is not production parity evidence. Production implementation is the separate `vault-split-grid.js` / `vault-split-grid.css` composition. Requires CSS subgrid.
+
+
+## Vault Card Fields & Toolbox Switches
+
+- `vault-card-field-toolbox-switches.html` — source-backed reference for the boxed Card Fields and Toolboxes settings from `viewtube_vault_libraryx 3.html`. Each box keeps the rounded Studio switch inside the perimeter, with the label beside it. Production implementation: `vault-card-field-toolbox-switches.js` / `vault-card-field-toolbox-switches.css`; contract: `docs/vault-card-field-toolbox-switches.md`; tests: `tests/vault-card-field-toolbox-switches.test.mjs`.
