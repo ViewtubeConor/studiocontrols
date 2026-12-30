@@ -93,13 +93,13 @@ For behavior changes, use test-driven development: demonstrate the failing behav
 
 ## Design-system foundation and creative intelligence
 
-The repository's three design-system documents are the shared normative reference layer:
+The design system has one normative global authority and a separate repository workflow guide:
 
 - `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions.
-- `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
-- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; not separate authorities.
+- `docs/studio-controls-authoring-guide.md` — repository-specific workflow and implementation conventions for authoring, extending, repairing, consolidating and verifying the standalone library.
+- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; they are not separate authorities.
 
-Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
+Use these documents together with the Agent Operating Manual and the relevant specialist references. They are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
 
 The foundation establishes the taxonomy: Elements are reusable design/interaction features; primitives are complete semantic controls; components implement stable contracts; families group related components; modules and Compositions coordinate children. The inventory has one primary placement per specimen, with secondary cross-classification pointing to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
 
