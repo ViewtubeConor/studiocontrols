@@ -62,7 +62,7 @@
     let active = entries.length - 1;
     let hoverTimer = 0;
 
-    function measureAndApply(next, animate = true) {
+    function measureAndApply(next, animate = true, previousIndex = active) {
       const styles = getComputedStyle(root);
       const face = parseFloat(styles.getPropertyValue("--sc-rail-size")) || 38;
       const stroke = parseFloat(styles.getPropertyValue("--sc-stroke")) || 3;
@@ -72,7 +72,7 @@
         const width = face + (index === next ? panel : 0);
         entry.style.width = width + "px";
         entry.style.transitionDuration = (animate ? duration : 0) + "ms";
-        entry.style.transitionDelay = (animate ? Math.min(180, Math.abs(index - active) * 35) : 0) + "ms";
+        entry.style.transitionDelay = (animate ? Math.min(180, Math.abs(index - previousIndex) * 35) : 0) + "ms";
         const trigger = entry.querySelector("button");
         const content = entry.querySelector(".sc-split-accordion__content");
         const selected = index === next;
@@ -95,7 +95,7 @@
       if (!entries[index] || entries[index].querySelector("button").disabled) return;
       const previous = active;
       active = index;
-      measureAndApply(index, animate && previous !== index);
+      measureAndApply(index, animate && previous !== index, previous);
     }
 
     entries.forEach((entry, index) => {
@@ -140,9 +140,9 @@
   const accordionDemo = document.createElement("div");
   accordionDemo.className = "sc-source-control-demo";
   accordionDemo.innerHTML = '<div class="sc-source-control-demo__label">CLICK TO EXPAND · KEYBOARD: ARROWS / HOME / END</div>' +
-    '<div class="sc-split-accordion sc-split-accordion--source" data-split-accordion-click></div>' +
+    '<div id="sc-split-accordion-click" class="sc-split-accordion sc-split-accordion--source" data-split-accordion-click></div>' +
     '<div class="sc-source-control-demo__label">HOVER VARIANT · MOUSE HOVER OPENS A SECTION</div>' +
-    '<div class="sc-split-accordion sc-split-accordion--source" data-split-accordion-hover></div>';
+    '<div id="sc-split-accordion-hover" class="sc-split-accordion sc-split-accordion--source" data-split-accordion-hover></div>';
   accordionSection.append(accordionDemo);
   const accordionItems = [
     { label: "OVERVIEW", icon: "panel-top", detail: "A compact view of the current workspace and its active state." },
@@ -166,13 +166,12 @@
       '<span class="sc-checkbox-card__box" aria-hidden="true"></span><span class="sc-checkbox-card__label">COMPARE CTR BY SOURCE, NOT ONLY CHANNEL-WIDE</span>' +
     '</label>';
   checkboxSection.append(checkboxDemo);
-  checkboxSection.querySelectorAll(".sc-checkbox-card").forEach((card) => {
+  const syncCheckboxCards = () => checkboxSection.querySelectorAll(".sc-checkbox-card").forEach((card) => {
     const input = card.querySelector("input");
     const update = () => {
       card.dataset.checked = String(input.checked);
       const tier = checkboxSection.dataset.size || "standard";
       input.dataset.size = lowerTier(tier);
-      const child = TIERS.indexOf(input.dataset.size);
       card.style.setProperty("--sc-checkbox-child-height", "var(--sc-" + input.dataset.size + "-height)");
       card.style.setProperty("--sc-checkbox-child-stroke", "var(--sc-" + input.dataset.size + "-stroke)");
       card.style.setProperty("--sc-checkbox-child-radius", "var(--sc-" + input.dataset.size + "-radius)");
@@ -180,6 +179,10 @@
     input.addEventListener("change", update);
     update();
   });
+  if (typeof MutationObserver !== "undefined") {
+    const checkboxTierObserver = new MutationObserver(syncCheckboxCards);
+    checkboxTierObserver.observe(checkboxSection, { attributes: true, attributeFilter: ["data-size"] });
+  }
 
   const resourceSection = section("resource-split-button", "Buttons / Resource Split Button", "VUE TUBE SOURCE · SPLIT-LEFT ICON RAIL · TWO-LINE COPY · RIGHT-EDGE METADATA", "Buttons");
   const resourceDemo = document.createElement("div");
