@@ -37,7 +37,9 @@
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
       media.setAttribute("aria-label", alt || "Thumbnail artwork placeholder");
-      media.innerHTML = detailedPlaceholder && window.StudioThumbnailArtwork.createDetailedPlaceholder\n        ? window.StudioThumbnailArtwork.createDetailedPlaceholder(placeholderTone, "sc-thumbnail-container__placeholder-art sc-thumbnail-container__placeholder-art--detailed")\n        : createPlaceholder(placeholderTone);
+      media.innerHTML = detailedPlaceholder && window.StudioThumbnailArtwork.createDetailedPlaceholder
+        ? window.StudioThumbnailArtwork.createDetailedPlaceholder(placeholderTone, "sc-thumbnail-container__placeholder-art sc-thumbnail-container__placeholder-art--detailed")
+        : createPlaceholder(placeholderTone);
     }
 
     frame.append(media);
