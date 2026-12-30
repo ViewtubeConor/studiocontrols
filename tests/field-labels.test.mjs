@@ -181,7 +181,7 @@ test("side-label designs are available to text areas, text boxes and containers 
   assert.ok(js.includes('StudioTextArea("sc-fl-side-textarea-'));
   assert.ok(js.includes("StudioTextBox()"));
   assert.ok(js.includes("StudioContainer()"));
-  assert.ok(js.includes("DESIGN_OPTIONS.slice(0,3)"));
+  assert.ok(js.includes("DESIGN_OPTIONS.slice(0,4)"));
   assert.ok(js.includes('state.design === "side"'));
 });
 
