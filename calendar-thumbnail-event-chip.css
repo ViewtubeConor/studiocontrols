@@ -53,9 +53,10 @@ button.sc-calendar-thumbnail-event-chip {
   object-fit:cover;
 }
 .sc-calendar-thumbnail-event-chip__placeholder-art {
-  width:42%;
-  height:42%;
-  color:#000;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  color:inherit;
   -webkit-text-stroke:0;
 }
 .sc-calendar-thumbnail-event-chip__body {
