@@ -8,6 +8,7 @@ const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "u
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const geometryCss = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
 const f = script;
 const c = css;
@@ -142,10 +143,10 @@ test("Fill Bar rails remain secondary while the bar uses primary with a 15 perce
 
 test("Download arrow cycles high, middle and low only while the progress bar is filling", () => {
   assert.match(f, /data-fillbar-arrow/);
-  assert.match(f, /data-animating/);
-  assert.match(c, /@keyframes\s+sc-fillbar-arrow-cycle[\s\S]*translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
-  assert.match(c, /data-animating="true"[^}]*animation:\s*sc-fillbar-arrow-cycle\s+3s\s+linear\s+infinite/s);
-  assert.match(c, /prefers-reduced-motion:\s*reduce[\s\S]*sc-fillbar-arrow-cycle/);
+  assert.match(f, /dataset\.animating\s*=\s*"true"/);
+  assert.match(railCss, /@keyframes\s+sc-download-arrow-cycle[\s\S]*translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
+  assert.match(railCss, /\.sc-fillbar-control\[data-animating="true"\] \[data-fillbar-arrow\][^}]*animation:sc-download-arrow-cycle 3s linear infinite/s);
+  assert.match(railCss, /prefers-reduced-motion:\s*reduce[\s\S]*sc-fillbar-control\[data-animating="true"\] \[data-fillbar-arrow\]/);
 });
 
 

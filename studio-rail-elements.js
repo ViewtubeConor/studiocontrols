@@ -235,6 +235,31 @@
     return button;
   }
 
+  function createDownloadButton({
+    label="Download", disabled=false, onActivate,
+    className="sc-rail-element sc-rail-element--icon-button sc-rail-element--download"
+  }={}) {
+    let animationTimer;
+    const iconMarkup = '<svg class="sc-rail-download__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
+      '<path data-download-arrow d="m7 10 5 5 5-5"/><path data-download-arrow d="M12 15V3"/>' +
+      '</svg>';
+    const button = createIconButton({
+      label, disabled, className, iconMarkup,
+      onActivate: (event, control) => {
+        control.dataset.animating = "true";
+        if (animationTimer !== undefined) window.clearTimeout(animationTimer);
+        animationTimer = window.setTimeout(() => {
+          delete control.dataset.animating;
+          animationTimer = undefined;
+        }, 3000);
+        onActivate?.(event, control);
+      }
+    });
+    button.dataset.railElement = "download";
+    return button;
+  }
+
   function createToolboxTransformButton({
     expanded=false, spinning=false, label="Toggle toolbox expansion", disabled=false,
     onChange=()=>{}, className="sc-rail-element sc-rail-element--icon-button sc-rail-element--toolbox-transform"
@@ -456,6 +481,14 @@
     );
 
     addElement(
+      "download-arrow-rail-button",
+      "Download Arrow Rail Button",
+      "A canonical square icon-action button that reuses the Fill Bar download glyph and its three-position up/center/down arrow cycle while activated.",
+      createDownloadButton({ label: "Download" }),
+      { motion: "download-arrow-cycle-3000ms", tierSupport: "all-eight" }
+    );
+
+    addElement(
       "toolbox-transform-rail-button",
       "Toolbox Transform Rail Button",
       "The four-arrow outward/inward transform as one standalone square rail button. Its icon group spins and cross-fades between disclosure states.",
@@ -487,6 +520,7 @@
     createResetButton,
     createXButton,
     createIconButton,
+    createDownloadButton,
     createToolboxTransformButton,
     createAmPmToggleRail,
     iconRailMarkup,

@@ -108,16 +108,7 @@
 @media (max-width: 700px) {
   .sc-fillbar-variants { grid-template-columns: minmax(0, 1fr); }
 }
-@keyframes sc-fillbar-arrow-cycle {
-  0%, 33.333% { transform: translateY(-3px); }
-  33.334%, 66.666% { transform: translateY(0); }
-  66.667%, 100% { transform: translateY(3px); }
-}
-.sc-fillbar-control[data-animating="true"] [data-fillbar-arrow] {
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:sc-fillbar-arrow-cycle 3s linear infinite;
-}
+/* Download-arrow motion is shared with Studio Rail Elements in studio-rail-elements.css. */
 .sc-fillbar-control > .sc-rail {
   background:var(--sc-secondary);
 }

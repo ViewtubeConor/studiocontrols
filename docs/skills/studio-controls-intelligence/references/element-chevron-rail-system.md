@@ -20,6 +20,7 @@ StudioRailElements owns:
 - Disclosure rail markup and disclosure button creation.
 - Reset button creation.
 - Icon button creation.
+- Download Arrow Rail Button creation, reusing the canonical icon-button factory and shared Fill Bar download glyph/motion.
 - Toolbox Transform Rail Button creation, including paired outward/inward four-arrow glyphs and disclosure state.
 
 StudioChevronButtons is intentionally a thin adapter that delegates to StudioRailElements.createChevronRail. Do not add a second rail builder to it.
@@ -86,6 +87,7 @@ The current source exposes:
 - createDisclosureButton(options)
 - createResetButton(options)
 - createIconButton(options)
+- createDownloadButton(options)
 - createToolboxTransformButton(options)
 
 The directional rail factory accepts options for side, directions, step callback, disabled state/predicate, labels, button hook, rail class, group label, size and slider-rail context. Verify the current source signature before changing or documenting a new option.
@@ -96,6 +98,14 @@ For a disclosure action, use the disclosure button/rail factory and expose the a
 
 Decorative icon rail markup is aria-hidden; do not use it as the only accessible name for a button.
 
+### Download Arrow Rail Button
+
+`StudioRailElements.createDownloadButton(options)` returns a reusable native square icon-action button built on `createIconButton()`. It reuses the exact download tray and arrow paths used by the Fill Bar split-left Download action. Activation starts a three-second arrow cycle (3px up, center, 3px down) and restarts that window on re-activation. The button uses the canonical rail-element face, icon, focus and disabled tokens; it does not own a split-shell border or local tier sizing.
+
+The Fill Bar and standalone Download Arrow consume one shared `sc-download-arrow-cycle` keyframe definition in `studio-rail-elements.css`. Reduced-motion preferences suppress the animation for both consumers. The gallery registers the standalone button in Elements → Rail Elements, subgroup 03, with all-eight-tier support.
+
+See `docs/studio-download-arrow-rail-element.md` for the dedicated element contract.
+ 
 ### Toolbox Transform Rail Button
 
 `StudioRailElements.createToolboxTransformButton(options)` returns one native square rail-section disclosure button. It owns the four-arrow outward/inward glyph states and exposes `aria-expanded`, `getExpanded()`, `setExpanded(value)`, `setDisabled(value)`, and `onChange(expanded, event, button)`.

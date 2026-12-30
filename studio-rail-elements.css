@@ -628,3 +628,22 @@
     color:var(--sc-rail-icon-color, #000);
   }
 }
+
+/* Shared Download Arrow motion: consumed by the standalone rail Element and Fill Bar. */
+.sc-rail-element--download[data-animating="true"] [data-download-arrow],
+.sc-fillbar-control[data-animating="true"] [data-fillbar-arrow] {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:sc-download-arrow-cycle 3s linear infinite;
+}
+@keyframes sc-download-arrow-cycle {
+  0%, 33.333% { transform:translateY(-3px); }
+  33.334%, 66.666% { transform:translateY(0); }
+  66.667%, 100% { transform:translateY(3px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-rail-element--download[data-animating="true"] [data-download-arrow],
+  .sc-fillbar-control[data-animating="true"] [data-fillbar-arrow] {
+    animation:none;
+  }
+}
