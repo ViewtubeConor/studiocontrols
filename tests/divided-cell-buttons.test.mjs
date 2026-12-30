@@ -34,6 +34,6 @@ test("A10 is loaded before library grouping and registered in Buttons", () => {
 });
 
 test("A10 cells expose selection semantics and keyboard navigation", () => {
-  assert.match(source, /aria-pressed/);
+  assert.match(source, /aria-pressed/);\n  assert.match(source, /tabindex=/);\n  assert.match(source, /item\.tabIndex = index \+ 1 === value \? 0 : -1/);
   for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) assert.ok(source.includes(key));
 });
