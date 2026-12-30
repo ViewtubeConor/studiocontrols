@@ -21,6 +21,8 @@ test("thumbnail composition is a segmented collapsible module with a 16:9 mounta
  assert.ok(css.includes("aspect-ratio:16 / 9"));
  assert.ok(css.includes(".sc-thumbnail-module-preview-artwork"));
  assert.doesNotMatch(app,/YOUR THUMBNAIL|sc-thumbnail-module-play/);
+ assert.ok(app.includes("createDetailedPlaceholder(2, \"sc-thumbnail-module-head-artwork"));
+ assert.ok(app.includes("createDetailedPlaceholder(4, \"sc-thumbnail-module-preview-artwork"));
 });
 test("small thumbnail placeholder remains the original artwork byte-for-byte", async () => {
  const art=await read("thumbnail-artwork.js");
@@ -32,7 +34,7 @@ test("small thumbnail placeholder remains the original artwork byte-for-byte", a
 test("detailed large artwork preserves the exact scaled composition and is used only in module previews", async () => {
  const art=await read("thumbnail-artwork.js"), container=await read("studio-thumbnail-container.js");
  assert.ok(art.includes('viewBox="0 0 640 360"'));
- assert.ok(art.includes('cx="488" cy="104" r="52"'));
+ assert.ok(art.includes('cx="496" cy="96" r="48"'));
  assert.ok(art.includes('M0 360V272L140 136 244 240 364 100 640 304V360Z'));
  assert.ok(art.includes('M0 360V292L132 196 220 272 364 168 496 272 580 216 640 272V360Z'));
  assert.ok(container.includes('detailedPlaceholder: true'));
