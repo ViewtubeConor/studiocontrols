@@ -42,7 +42,7 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 
 ### Explicit design boundaries (user-confirmed)
 
-These are independent designs even when they share lower-level primitives:
+These are independent designs even when they share lower-level primitives. A8, A10 and A12 are marked PROVISIONAL in the specimen because they are new rebuilds, not confirmed reuse of the old implementations.
 
 - **A8 is a new tag-editor composition.** Its enclosing box is a Top Split Module. Its contents are built from canonical closeable tags and the square icon-button contract represented by `StudioRailElements.createIconButton` in `studio-rail-elements.js`. The standalone specimen mirrors the canonical square rail face and focus/disabled states; production integration must call the shared factory rather than create a parallel rail primitive. Closeable tag child tiers scale from immutable Compact origin against a Standard composition reference tier. The existing Tag Editor implementation is explicitly excluded; do not import or mount `tag-editor.js` or its CSS as A8.
 - **A10 is a new editable divided-section primitive.** Reconstruct the source's separated-section silhouette with canonical Studio geometry: tier-driven height, stroke, radius, internal dividers, focus and selected states. Preserve the donor's fill semantics: active sections are black; empty sections are a 50% primary mix. It is not `barToggle`, `StudioBarToggle`, or a wrapper around their cells.
