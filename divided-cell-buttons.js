@@ -33,7 +33,7 @@
       const position = index + 1;
       return '<button class="sc-divided-cell" type="button" data-divided-cell="' + position +
         '" data-active="' + String(position <= selectedValue) + '" aria-pressed="' +
-        String(position === selectedValue) + '" tabindex="' + String(position === (selectedValue || 1) ? 0 : -1) + '" aria-label="' + label + ' ' + position + ' of ' + cellCount +
+        String(position === selectedValue) + '" tabindex="' + String(position === (selectedValue || 1) ? 0 : -1) + '" aria-label="' + escapeAttribute(label) + ' ' + position + ' of ' + cellCount +
         '"></button>';
     }).join("");
     return '<div class="sc-control sc-divided-cell-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-divided-cells="true" data-size="' + size +
