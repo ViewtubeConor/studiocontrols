@@ -186,6 +186,7 @@
         '[data-primitive="StudioVaultImportComposition"]',
         '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioVaultSplitGrid"]',
+        '[data-primitive="StudioVaultCardFieldToolboxSwitches"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
         '[data-primitive="StudioKanbanComposition"]',
