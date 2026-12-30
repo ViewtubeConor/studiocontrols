@@ -1,50 +1,40 @@
 # Global Defaults — Intelligence Router
 
-**Normative system documents:**
-- [Studio Controls Design System Foundation](../../../studio-controls-design-system-foundation.md)
-- [Global Defaults & Exception Index](../../../studio-controls-global-defaults-and-exception-index.md)
-- [Studio Controls Authoring Guide](../../../studio-controls-authoring-guide.md)
+**Document role:** Navigation and task routing only. This file is not a second register of global values.
 
-**Executable authority:** `tokens.css` for shared tokens and the eight global tiers; current family JavaScript/CSS and tests for actual supported behavior. This file is a concise skill router, not a second token registry.
+## Authoritative sources
 
-## Current shared identity
+- [Studio Controls Global Source of Truth](../../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md) — sole normative owner for global defaults, the canonical eight-tier ladder, geometry, appearance, interaction states, family defaults, composition-owned settings, and registered exceptions.
+- `tokens.css` — executable owner for shared tokens and tier mappings.
+- `studio-controls.css` — shared base geometry and styling, subject to the current cascade and source ownership.
+- The canonical family/Element/Composition source — owner for its implementation, behavior, and explicitly scoped specialization.
+- [Agent Operating Manual](./agent-operating-manual.md) — required workflow and authority-resolution sequence.
 
-- Standalone HTML/CSS/JavaScript library; no ViewTube runtime dependency.
-- Inter, weight 1000, uppercase control labels, zero tracking and single-line line-height 1.
-- Pair A / primary and Pair B / secondary are supplied by the global pair controls.
-- Black is an intentional Studio Controls perimeter, divider, text/glyph and named family treatment. Do not apply a blanket no-black rule.
-- White page/module-body surfaces; primary control faces; secondary split rails; named yellow module accent.
-- Full-row width is the default where family anatomy permits it; editable values and writing content are left-aligned.
-- Split shells use flush shared geometry; internal gap is zero and external spacing uses the 4px unit.
-- Focus outline uses the secondary pair, tier focus width and zero offset in the base token contract.
-- Field rest/focus fills are 50% white / 50% primary and 70% white / 30% primary respectively.
+## How to use this router
 
-## Eight canonical global tiers
+1. Start with the Global Source of Truth for any shared design-system property.
+2. Inspect `tokens.css` and the current target-branch implementation before claiming a value is implemented.
+3. Identify the narrowest canonical owner for the requested property or behavior.
+4. Read the relevant family, Element, primitive, or composition reference for local anatomy and supported behavior.
+5. Record a scoped exception only when the owning contract permits it and the deviation is justified.
+6. Verify affected consumers; update the Global Source of Truth only when a genuinely global rule changes.
 
-Smallest to largest: Micro (12px), Mini (20px), Compact (28px), Medium (36px), Standard (44px), Supreme (60px), Macro (76px), Titanic (92px).
+## Boundaries
 
-The full height, stroke, radius, type, text-stroke, icon-stroke and focus dimensions are in the Global Defaults & Exception Index and `tokens.css`. Standard is the reference ratio (1.0). Do not duplicate those metrics or infer that every family supports every tier.
+- This router summarizes where authority lives; it does not restate global metrics, palettes, typography values, or family exception tables.
+- The eight-tier ladder is global, but individual families may support only a verified subset.
+- A family exception does not become a global default.
+- A composition may own layout, spacing, and explicitly delegated properties; it does not silently take ownership of a child's internal geometry, semantics, or behavior.
+- Composition scaling is opt-in and remains governed by the existing reference blueprint, immutable child origins, follow-base / preserve-ratio / fixed-property-scoped policies, and canonical resolver.
+- A specimen demonstrates a design; it does not become an implementation authority.
 
-## Source and exception rules
+## Related references
 
-- `tokens.css` owns shared values and global tier mappings.
-- `studio-controls.css` and the owning family stylesheets define the cascade and family visual behavior.
-- JavaScript factories own markup/state/interaction; `index.html` owns asset inclusion and load order.
-- Family-specific exceptions must be explicit, narrow and source-backed.
-- Spectrum tags, close controls, word toggles, switches, text areas and overlays retain distinct anatomy where documented.
-- Composition sizing is opt-in. Use the specialist composition reference set; never infer reference tier from children, overwrite immutable origin tiers, or resolve from prior resolved values.
+- `building-blocks.md` — taxonomy and reuse classification.
+- `unified-source-architecture.md` — canonical ownership and dependency direction.
+- `source-registry-template.md` — source and relationship records.
+- `composition-architecture.md` — composition task router.
+- `task-routing-and-playbooks.md` — task-specific execution routes.
+- `verification-gates.md` — evidence and acceptance checks.
 
-## Palette
-
-The 12-stop local palette observed in `app.js` and `index.html` is Rose #FA618A, Coral #FF7F6B, Orange #FFA85C, Yellow #FFDA47, Lime #C0F240, Green #3FEE56, Teal #4EE4BE, Cyan #36E0F6, Royal #528FFA, Purple #A467F4, Magenta #F55EFC and Pink #FF7AC8. Confirm current source before changing it.
-
-## Update procedure
-
-1. Inspect current `tokens.css`, `index.html`, family sources and tests.
-2. Change the canonical owner, not this reference, when production behavior changes.
-3. Update consumers through existing inheritance/import paths.
-4. Update the Defaults & Exception Index and Foundation only when their documented contracts change.
-5. Update this router, README and affected specialist references so links and authority remain coherent.
-6. Run relevant tests and report source, behavior, visual, responsive and accessibility evidence separately.
-
-Do not treat README's historical five-tier prose or legacy upstream documentation as current authority.
+When a source conflict is found, follow the Global Source of Truth's conflict-resolution process. Do not resolve the conflict by copying values into this router or adding an unowned override.
