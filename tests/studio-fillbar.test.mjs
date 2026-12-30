@@ -7,11 +7,13 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
 const slider = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
+const sliderGeometry = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
+  assert.ok(html.indexOf("./slider-geometry.css") < html.indexOf("./studio-fillbar.css"));
   assert.ok(html.indexOf("./studio-fillbar.js") < html.indexOf("./library-groups.js"));
 });
 
@@ -111,7 +113,8 @@ test("FillBar value split reuses the Slider Split Left and Right factories", () 
   assert.match(script, /data-layout.*left|layout:\s*"left"/s);
   assert.match(script, /data-layout.*right|layout:\s*"right"/s);
   assert.match(slider, /readout\.className = "sc-slider-readout"/);
-  assert.match(script, /\.sc-word-rail/);
+  assert.match(slider, /StudioChevronButtons\.createRail\(/);
+  assert.match(slider, /sliderRail:\s*true/);
   assert.doesNotMatch(script, /sc-fillbar-value-rail/);
 });
 
@@ -119,5 +122,7 @@ test("FillBar split-left and split-right use the slider geometry contract", () =
   assert.match(script, /className\s*=\s*"sc-control sc-fillbar-control"\s*\+\s*\(isSliderSplit\s*\?\s*" sc-slider-control"/);
   assert.match(script, /dataset\.layout\s*=\s*variant\.sliderLayout/);
   assert.match(css, /\.sc-fillbar-control\.sc-slider-control/);
+  assert.match(sliderGeometry, /\.sc-slider-control\[data-layout="left"\]/);
+  assert.match(sliderGeometry, /\.sc-slider-control\[data-layout="right"\]/);
   assert.doesNotMatch(css, /\.sc-fillbar-value-rail/);
 });
