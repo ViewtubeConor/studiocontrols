@@ -1,13 +1,38 @@
 (() => {
   "use strict";
 
-  const PLACEHOLDER = '<svg class="sc-calendar-thumbnail-event-chip__placeholder-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="22" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="12" r="2.5" fill="currentColor"/><path d="M5 24l7-7 5 5 4-4 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>';
+  const BADGE_ICONS = Object.freeze({
+    calendar: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 1.8v3M11 1.8v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    clock: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    eye: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.4-4 7-4 7 4 7 4-2.4 4-7 4-7-4-7-4Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+    check: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+  });
+
+  function createBadge(badge, index) {
+    const item = typeof badge === "string" ? { label: badge } : (badge || {});
+    const node = document.createElement("span");
+    node.className = "sc-calendar-thumbnail-event-chip__catalog-badge vt-studio-split-left-spectrum-tag";
+    node.dataset.badgeIndex = String(index);
+    if (item.tone) node.dataset.tone = item.tone;
+    if (item.icon && BADGE_ICONS[item.icon]) {
+      const icon = document.createElement("span");
+      icon.className = "sc-calendar-thumbnail-event-chip__badge-icon vt-studio-split-left-spectrum-tag__icon";
+      icon.innerHTML = BADGE_ICONS[item.icon];
+      node.append(icon);
+    }
+    const text = document.createElement("span");
+    text.className = "sc-calendar-thumbnail-event-chip__badge-text vt-studio-split-left-spectrum-tag__text";
+    text.textContent = item.label || "";
+    node.append(text);
+    return node;
+  }
 
   function create({
     label = "CALENDAR EVENT",
     thumbnailSrc = "",
     thumbnailAlt = "",
     status = "",
+    badges = [],
     kind = "publish",
     selected = false,
     textStyle = "default",
@@ -22,6 +47,9 @@
     }
 
     const catalogText = textStyle === "catalog-row";
+    const resolvedBadges = Array.isArray(badges) ? badges.slice() : [];
+    if (!resolvedBadges.length && status) resolvedBadges.push({ label: status, icon: "check" });
+
     chip.className = "sc-calendar-thumbnail-event-chip";
     chip.dataset.elementId = "calendar-thumbnail-event-chip";
     chip.dataset.eventKind = kind;
@@ -30,7 +58,7 @@
     chip.dataset.sizeTierSupport = "all-eight";
     chip.dataset.geometryException = "thumbnail-media-16:9";
     chip.dataset.thumbnailRatio = "16:9";
-    chip.setAttribute("aria-label", [label, status].filter(Boolean).join(", "));
+    chip.setAttribute("aria-label", [label, ...resolvedBadges.map((badge) => typeof badge === "string" ? badge : badge?.label)].filter(Boolean).join(", "));
 
     const media = document.createElement("span");
     media.className = "sc-calendar-thumbnail-event-chip__media";
@@ -46,32 +74,36 @@
     } else {
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
-      media.setAttribute("aria-label", thumbnailAlt || label + " thumbnail");
-      media.innerHTML = window.StudioThumbnailContainer?.createPlaceholder?.(0) || PLACEHOLDER;
-      media.querySelector("svg")?.classList.add("sc-calendar-thumbnail-event-chip__mountain-art");
+      media.setAttribute("aria-label", thumbnailAlt || label + " mountain thumbnail");
+      media.innerHTML = window.StudioThumbnailContainer.createPlaceholder(0);
+      const mountain = media.querySelector("svg");
+      if (!mountain) throw new Error("Thumbnail Container did not return its mountain artwork");
+      mountain.classList.add("sc-calendar-thumbnail-event-chip__mountain-art");
     }
 
     const body = document.createElement("span");
     body.className = "sc-calendar-thumbnail-event-chip__body";
 
     const title = document.createElement("span");
-    title.className = "sc-calendar-thumbnail-event-chip__label";
+    title.className = catalogText
+      ? "sc-calendar-thumbnail-event-chip__catalog-title sc-video-catalog-option__title"
+      : "sc-calendar-thumbnail-event-chip__label";
     title.textContent = label;
-    if (catalogText) {
-      title.classList.add("sc-video-catalog-option__title");
-      body.classList.add("sc-calendar-thumbnail-event-chip__body--catalog-row");
-    }
-    body.append(title);
 
-    if (status) {
-      const state = document.createElement("span");
-      state.className = "sc-calendar-thumbnail-event-chip__status";
-      state.textContent = status;
-      if (catalogText) {
-        state.classList.add("sc-video-catalog-option__tags");
-        state.dataset.catalogStatus = "true";
+    if (catalogText) {
+      body.classList.add("sc-calendar-thumbnail-event-chip__catalog-surface");
+      const badgeRow = document.createElement("span");
+      badgeRow.className = "sc-calendar-thumbnail-event-chip__catalog-badges sc-video-catalog-option__tags";
+      resolvedBadges.forEach((badge, index) => badgeRow.append(createBadge(badge, index)));
+      body.append(title, badgeRow);
+    } else {
+      body.append(title);
+      if (resolvedBadges.length) {
+        const state = document.createElement("span");
+        state.className = "sc-calendar-thumbnail-event-chip__status";
+        state.textContent = resolvedBadges.map((badge) => typeof badge === "string" ? badge : badge?.label).filter(Boolean).join(" · ");
+        body.append(state);
       }
-      body.append(state);
     }
 
     chip.append(media, body);
