@@ -36,39 +36,44 @@ test("video catalog menu keeps donor header spacing around the search input and 
 test("video catalog reel contains pinned videos only and fills unused slots with pin hints", async () => {
   const js = await read("../video-catalog.js");
   const start = js.indexOf("function renderReel()");
-  const end = js.indexOf("function updateBar()", start);
+  const end = js.indexOf("function renderList()", start);
   const render = js.slice(start, end);
   assert.match(render, /state\.pins\.map\(\(id\) => VIDEOS\.find/);
   assert.match(render, /VISIBLE_PIN_SLOTS - pinned\.length/);
   assert.match(render, /sc-video-catalog-reel__placeholder/);
   assert.match(render, /icon\("pin"\)/);
-  assert.match(js, /const VISIBLE_PIN_SLOTS = 3/);
-  assert.match(await read("../video-catalog-dropdown.css"), /--sc-vc-per:\s*3/);
-  assert.match(js, /const MAX_PINS = 5/);
+  assert.match(js, /StudioScrollStrip/);
+  assert.match(await read("../studio-scroll-strip.js"), /const VISIBLE_SLOTS = 5/);
+  assert.match(await read("../video-catalog-dropdown.css"), /--sc-vc-per:\s*5/);
+  assert.doesNotMatch(js, /MAX_PINS/);
   assert.doesNotMatch(render, /const rows = visible\(\)/);
 });
 
 test("reel scrollbar is an interactive control that stays synced with the pinned reel", async () => {
-  const css = await read("../video-catalog-dropdown.css");
-  const js = await read("../video-catalog.js");
-  assert.match(js, /reel\.addEventListener\("scroll", updateBar, \{ passive: true \}\)/);
-  assert.match(js, /role="scrollbar"/);
-  assert.match(js, /data-vc-bar-track/);
-  assert.match(js, /scrollReelFromBarX/);
+  const css = await read("../studio-scroll-strip.css");
+  const js = await read("../studio-scroll-strip.js");
+  const catalog = await read("../video-catalog.js");
+  assert.match(js, /track\.addEventListener\("scroll", update, \{ passive: true \}\)/);
+  assert.match(js, /role", "scrollbar"/);
+  assert.match(js, /data-scroll-strip-bar/);
+  assert.match(js, /scrollFromBarX/);
   assert.match(js, /setPointerCapture/);
   assert.match(js, /aria-disabled/);
-  assert.match(js, /clientWidth \/ Math\.max\(reel\.scrollWidth, 1\)/);
-  assert.match(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*block/s);
-  assert.match(css, /\.sc-video-catalog-reel__bar\[aria-disabled="true"\] > i\s*\{[^}]*--sc-rail-disabled-foreground/s);
-  assert.doesNotMatch(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*none/s);
+  assert.match(js, /clientWidth \/ Math\.max\(track\.scrollWidth, 1\)/);
+  assert.match(catalog, /StudioScrollStrip\.createStrip/);
+  assert.match(catalog, /StudioScrollStrip\.bind/);
+  assert.match(css, /\.sc-scroll-strip__bar\s*\{[^}]*display:\s*block/s);
+  assert.match(css, /\.sc-scroll-strip__bar\s*\{[^}]*background:\s*#000/s);
+  assert.match(css, /\.sc-scroll-strip__bar\[aria-disabled="true"\] > i\s*\{[^}]*--sc-rail-disabled-foreground/s);
+  assert.doesNotMatch(css, /\.sc-scroll-strip__bar\s*\{[^}]*display:\s*none/s);
   assert.doesNotMatch(css, /!important/);
   assert.doesNotMatch(js, /!important/);
 });
 
 test("empty pinned thumbnail cells use a black field and a centered white pin at three times the previous size", async () => {
-  const css = await read("../video-catalog-dropdown.css");
-  const placeholder = css.match(/\.sc-video-catalog-reel__placeholder\s*\{([^}]*)\}/s)?.[1] ?? "";
-  const icon = css.match(/\.sc-video-catalog-reel__placeholder > svg\s*\{([^}]*)\}/s)?.[1] ?? "";
+  const css = await read("../studio-scroll-strip.css");
+  const placeholder = css.match(/\.sc-scroll-strip__placeholder\s*\{([^}]*)\}/s)?.[1] ?? "";
+  const icon = css.match(/\.sc-scroll-strip__placeholder > svg\s*\{([^}]*)\}/s)?.[1] ?? "";
   assert.match(placeholder, /background:\s*#000/);
   assert.match(placeholder, /color:\s*#fff/);
   assert.match(placeholder, /place-items:\s*center/);

@@ -14,6 +14,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `compositions/` — interactive checklist and searchable Location Input composition references.
 - `binary-controls/` — five binary control designs, four skin treatments, and the eight-tier global sizing reference.
 - `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
+- `elements/` — reusable Element specimens, including `studio-thumbnail-strip-scrollbar-2026-12-30.html` for the shared thumbnail strip and scrollbar.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules

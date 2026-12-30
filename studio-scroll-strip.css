@@ -1,0 +1,103 @@
+/* Shared thumbnail strip and scrollbar Elements.
+   The Video Catalog dropdown imports this source instead of keeping a private reel copy. */
+.sc-scroll-strip {
+  --sc-scroll-strip-per: 5;
+  --sc-scroll-strip-gap: var(--sc-stroke);
+  background: #000;
+}
+.sc-scroll-strip__track {
+  display: flex;
+  gap: var(--sc-scroll-strip-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  background: #000;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc-scroll-strip__track::-webkit-scrollbar { display: none; }
+.sc-scroll-strip.is-dragging,
+.sc-scroll-strip__track.is-dragging { cursor: grabbing; user-select: none; }
+.sc-scroll-strip.is-dragging .sc-scroll-strip__track { scroll-snap-type: none; }
+.sc-scroll-strip__frame {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex: 0 0 calc((100% - (var(--sc-scroll-strip-per) - 1) * var(--sc-scroll-strip-gap)) / var(--sc-scroll-strip-per));
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: inherit;
+  -webkit-user-drag: none;
+  font: inherit;
+  color: inherit;
+}
+.sc-scroll-strip__frame > svg { display: block; width: 100%; height: 100%; pointer-events: none; stroke: none; }
+.sc-scroll-strip__frame[data-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: var(--sc-stroke) solid var(--sc-primary);
+}
+.sc-scroll-strip__frame:focus { outline: none; }
+.sc-scroll-strip__frame:focus-visible {
+  outline: calc(var(--sc-stroke) * var(--sc-focus-ratio, .65)) solid var(--sc-secondary);
+  outline-offset: calc(-1 * var(--sc-stroke) * var(--sc-focus-ratio, .65));
+}
+.sc-scroll-strip__placeholder {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+.sc-scroll-strip__placeholder > svg {
+  width: 72%;
+  height: 72%;
+  max-width: 72%;
+  max-height: 72%;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+}
+.sc-scroll-strip__bar {
+  display: block;
+  position: relative;
+  height: calc(var(--sc-stroke) * 4);
+  background: #000;
+  border-top: var(--sc-stroke) solid #000;
+  cursor: pointer;
+  touch-action: none;
+}
+.sc-scroll-strip__bar > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--sc-secondary);
+  border-inline: 2px solid #000;
+  cursor: grab;
+}
+.sc-scroll-strip__bar:focus { outline: none; }
+.sc-scroll-strip__bar:focus-visible {
+  outline: calc(var(--sc-stroke) * var(--sc-focus-ratio, .65)) solid var(--sc-secondary);
+  outline-offset: calc(-1 * var(--sc-stroke) * var(--sc-focus-ratio, .65));
+}
+.sc-scroll-strip__bar[aria-disabled="true"],
+.sc-scroll-strip__bar[aria-disabled="true"] > i { cursor: not-allowed; }
+.sc-scroll-strip__bar[aria-disabled="true"] > i { background: var(--sc-rail-disabled-foreground); }
+.sc-scroll-strip[data-scroll-strip-mode="bar"] .sc-scroll-strip__track {
+  height: calc(var(--sc-height) * 1.2);
+}

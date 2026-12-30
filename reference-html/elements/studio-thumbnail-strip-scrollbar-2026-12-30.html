@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio thumbnail strip and scrollbar</title>
+  <!--
+    Design purpose: standalone reference for the reusable thumbnail strip and scrollbar Elements.
+    Source: Video Catalog pinned row, extracted into studio-scroll-strip.js / studio-scroll-strip.css.
+    Date: 2026-12-30
+    Status: exploratory production extraction; the library specimens remain the implementation authority.
+  -->
+  <style>
+    :root { --sc-stroke: 3px; --sc-height: 44px; --sc-primary: #36e0f6; --sc-secondary: #ff7f6b; --sc-rail-disabled-foreground: color-mix(in srgb, #fff 50%, var(--sc-secondary) 50%); --sc-focus-ratio: .65; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px; font-family: Inter, sans-serif; background: #fff; color: #000; }
+    h1, h2 { margin: 0 0 8px; text-transform: uppercase; }
+    p { margin: 0 0 16px; }
+    .stage { max-width: 720px; border: var(--sc-stroke) solid #000; }
+    .sc-scroll-strip { --sc-scroll-strip-per: 5; --sc-scroll-strip-gap: var(--sc-stroke); background: #000; }
+    .sc-scroll-strip__track { display: flex; gap: var(--sc-scroll-strip-gap); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: #000; scroll-snap-type: x mandatory; }
+    .sc-scroll-strip__track::-webkit-scrollbar { display: none; }
+    .sc-scroll-strip__frame { flex: 0 0 calc((100% - 4 * var(--sc-scroll-strip-gap)) / 5); aspect-ratio: 16 / 9; border: 0; padding: 0; background: var(--sc-secondary); scroll-snap-align: start; }
+    .sc-scroll-strip__bar { position: relative; height: calc(var(--sc-stroke) * 4); background: #000; border-top: var(--sc-stroke) solid #000; }
+    .sc-scroll-strip__bar > i { position: absolute; top: 0; bottom: 0; background: var(--sc-secondary); border-inline: 2px solid #000; }
+  </style>
+</head>
+<body>
+  <h1>Thumbnail strip + scrollbar</h1>
+  <p>Five visible 16:9 slots, black empty track, shared scrollbar thumb.</p>
+  <div class="stage" id="strip"></div>
+  <h2>Scrollbar</h2>
+  <div class="stage" id="bar"></div>
+  <script>
+    const paint = (host, count) => {
+      const strip = document.createElement("div");
+      strip.className = "sc-scroll-strip";
+      const track = document.createElement("div");
+      track.className = "sc-scroll-strip__track";
+      for (let i = 0; i < count; i += 1) {
+        const frame = document.createElement("div");
+        frame.className = "sc-scroll-strip__frame";
+        track.append(frame);
+      }
+      const bar = document.createElement("div");
+      bar.className = "sc-scroll-strip__bar";
+      bar.innerHTML = "<i></i>";
+      const thumb = bar.firstElementChild;
+      const update = () => {
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const overflow = max > 1;
+        const width = overflow ? (track.clientWidth / track.scrollWidth) * 100 : 100;
+        thumb.style.width = width + "%";
+        thumb.style.left = (overflow ? (track.scrollLeft / max) * (100 - width) : 0) + "%";
+      };
+      track.addEventListener("scroll", update);
+      bar.addEventListener("pointerdown", (event) => {
+        const rect = bar.getBoundingClientRect();
+        track.scrollLeft = ((event.clientX - rect.left) / rect.width) * Math.max(0, track.scrollWidth - track.clientWidth);
+      });
+      strip.append(track, bar);
+      host.append(strip);
+      update();
+    };
+    paint(document.getElementById("strip"), 8);
+    paint(document.getElementById("bar"), 8);
+  </script>
+</body>
+</html>

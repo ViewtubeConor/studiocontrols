@@ -16,8 +16,7 @@
     { id: "video-11", title: "NAVAL TACTICS THE FULL STORY", viewCount: "11.9K", duration: "27:44", publishedAt: "2026-10-03", format: "long" },
     { id: "video-12", title: "FORTRESS DESIGN EXPLAINED", viewCount: "7.7K", duration: "18:09", publishedAt: "2026-09-25", format: "long" },
   ];
-  const MAX_PINS = 5;
-  const VISIBLE_PIN_SLOTS = 3;
+  const VISIBLE_PIN_SLOTS = globalThis.StudioScrollStrip?.VISIBLE_SLOTS || 5;
   const PINS_KEY = "sc-video-catalog-pins";
   if (typeof ICONS === "object") {
     Object.assign(ICONS, {
@@ -32,7 +31,7 @@
   const loadPins = () => {
     try {
       const saved = JSON.parse(window.localStorage.getItem(PINS_KEY) || "[]");
-      return Array.isArray(saved) ? saved.filter((id) => VIDEOS.some((video) => video.id === id)).slice(0, MAX_PINS) : [];
+      return Array.isArray(saved) ? saved.filter((id) => VIDEOS.some((video) => video.id === id)) : [];
     } catch (error) { return []; }
   };
   const savePins = (pins) => {
@@ -105,7 +104,7 @@
       '</button>' +
       '<div class="sc-video-catalog-menu" data-vc-menu popover="manual" hidden>' +
         '<div class="sc-video-catalog-menu__search">' + searchField(uid + "-search") + '<div class="sc-video-catalog-menu__filters" data-vc-filters></div>' +
-          '<div class="sc-video-catalog-reel" data-vc-reelbox><div class="sc-video-catalog-reel__track" id="' + uid + '-reel" data-vc-reel role="listbox" aria-label="Film strip"></div><div class="sc-video-catalog-reel__bar" data-vc-bar-track role="scrollbar" aria-orientation="horizontal" aria-controls="' + uid + '-reel" aria-label="Scroll pinned videos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i data-vc-bar></i></div></div>' +
+          '<div class="sc-video-catalog-reel" data-vc-reelbox></div>' +
         '</div>' +
         '<div class="sc-video-catalog-menu__list" id="' + uid + '-list" role="listbox" aria-label="Video catalog" data-vc-list></div>' +
         '<div class="sc-video-catalog-menu__footer" data-vc-footer></div>' +
@@ -115,111 +114,14 @@
     const menu = $("[data-vc-menu]");
     globalThis.StudioDropdownLayer?.attach(trigger, menu);
     const list = $("[data-vc-list]");
-    const reel = $("[data-vc-reel]");
-    const reelBar = $("[data-vc-bar]");
-    const reelBarTrack = $("[data-vc-bar-track]");
-    reel.addEventListener("scroll", updateBar, { passive: true });
-    const reelMetrics = () => {
-      const maxScroll = Math.max(0, reel.scrollWidth - reel.clientWidth);
-      return { maxScroll, hasOverflow: maxScroll > 1 };
-    };
-    const scrollReelToRatio = (ratio) => {
-      const { maxScroll, hasOverflow } = reelMetrics();
-      if (!hasOverflow) return;
-      reel.scrollLeft = Math.max(0, Math.min(maxScroll, ratio * maxScroll));
-    };
-    const scrollReelFromBarX = (clientX, grabOffset) => {
-      const rect = reelBarTrack.getBoundingClientRect();
-      const thumbWidth = reelBar.getBoundingClientRect().width;
-      const travel = Math.max(1, rect.width - thumbWidth);
-      const x = Math.max(0, Math.min(travel, clientX - rect.left - grabOffset));
-      scrollReelToRatio(x / travel);
-    };
-    let barPointer = null;
-    let barGrabOffset = 0;
-    reelBarTrack.addEventListener("pointerdown", (event) => {
-      if (reelBarTrack.getAttribute("aria-disabled") === "true") return;
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      event.preventDefault();
-      event.stopPropagation();
-      const thumbRect = reelBar.getBoundingClientRect();
-      const onThumb = event.clientX >= thumbRect.left && event.clientX <= thumbRect.right;
-      barGrabOffset = onThumb ? event.clientX - thumbRect.left : thumbRect.width / 2;
-      if (!onThumb) scrollReelFromBarX(event.clientX, barGrabOffset);
-      barPointer = event.pointerId;
-      reelBarTrack.setPointerCapture(event.pointerId);
-      reel.classList.add("is-mouse-dragging");
-    });
-    reelBarTrack.addEventListener("pointermove", (event) => {
-      if (event.pointerId !== barPointer) return;
-      event.preventDefault();
-      scrollReelFromBarX(event.clientX, barGrabOffset);
-    });
-    const stopBarDrag = (event) => {
-      if (event.pointerId !== barPointer) return;
-      if (reelBarTrack.hasPointerCapture(event.pointerId)) reelBarTrack.releasePointerCapture(event.pointerId);
-      barPointer = null;
-      reel.classList.remove("is-mouse-dragging");
-      updateBar();
-    };
-    reelBarTrack.addEventListener("pointerup", stopBarDrag);
-    reelBarTrack.addEventListener("pointercancel", stopBarDrag);
-    reelBarTrack.addEventListener("lostpointercapture", stopBarDrag);
-    reelBarTrack.addEventListener("keydown", (event) => {
-      if (reelBarTrack.getAttribute("aria-disabled") === "true") return;
-      const { maxScroll, hasOverflow } = reelMetrics();
-      if (!hasOverflow) return;
-      const page = Math.max(1, reel.clientWidth);
-      const step = Math.max(1, page / VISIBLE_PIN_SLOTS);
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") reel.scrollLeft = Math.min(maxScroll, reel.scrollLeft + step);
-      else if (event.key === "ArrowLeft" || event.key === "ArrowUp") reel.scrollLeft = Math.max(0, reel.scrollLeft - step);
-      else if (event.key === "Home") reel.scrollLeft = 0;
-      else if (event.key === "End") reel.scrollLeft = maxScroll;
-      else if (event.key === "PageDown") reel.scrollLeft = Math.min(maxScroll, reel.scrollLeft + page);
-      else if (event.key === "PageUp") reel.scrollLeft = Math.max(0, reel.scrollLeft - page);
-      else return;
-      event.preventDefault();
-      updateBar();
-    });
-    let dragPointer = null;
-    let dragStartX = 0;
-    let dragStartScroll = 0;
-    let mouseDragged = false;
-    let suppressReelClick = false;
-    reel.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
-      if (event.target.closest("a,input,select,textarea,[data-no-drag]")) return;
-      dragPointer = event.pointerId;
-      dragStartX = event.clientX;
-      dragStartScroll = reel.scrollLeft;
-      mouseDragged = false;
-      reel.setPointerCapture(event.pointerId);
-      reel.classList.add("is-mouse-dragging");
-    });
-    reel.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || event.pointerId !== dragPointer) return;
-      const delta = event.clientX - dragStartX;
-      if (Math.abs(delta) > 3) mouseDragged = true;
-      if (!mouseDragged) return;
-      event.preventDefault();
-      reel.scrollLeft = dragStartScroll - delta;
-    });
-    const stopMouseDrag = (event) => {
-      if (event.pointerId !== dragPointer) return;
-      if (mouseDragged) suppressReelClick = true;
-      if (reel.hasPointerCapture(event.pointerId)) reel.releasePointerCapture(event.pointerId);
-      dragPointer = null;
-      reel.classList.remove("is-mouse-dragging");
-    };
-    reel.addEventListener("pointerup", stopMouseDrag);
-    reel.addEventListener("pointercancel", stopMouseDrag);
-    reel.addEventListener("lostpointercapture", stopMouseDrag);
-    reel.addEventListener("click", (event) => {
-      if (!suppressReelClick) return;
-      event.preventDefault();
-      event.stopPropagation();
-      suppressReelClick = false;
-    }, true);
+    const reelBox = $("[data-vc-reelbox]");
+    const strip = globalThis.StudioScrollStrip.createStrip({ id: uid + "-reel", label: "Film strip", visibleSlots: VISIBLE_PIN_SLOTS });
+    strip.classList.add("sc-video-catalog-reel__strip");
+    const reel = strip.querySelector("[data-scroll-strip-track]");
+    reel.dataset.vcReel = "";
+    reelBox.append(strip);
+    globalThis.StudioScrollStrip.bind(strip);
+    const updateBar = () => strip._updateScrollStrip?.();
     const footer = $("[data-vc-footer]");
     const title = $("[data-vc-title]");
     const input = $(".sc-input");
@@ -265,31 +167,19 @@
       const pinned = state.pins.map((id) => VIDEOS.find((video) => video.id === id)).filter(Boolean);
       const selected = pinned.some((video) => video.id === state.selected) ? state.selected : pinned[0]?.id;
       const frames = pinned.map((video) =>
-        '<button type="button" role="option" class="sc-video-catalog-reel__frame" tabindex="' + (video.id === selected ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>');
+        '<button type="button" role="option" class="sc-scroll-strip__frame sc-video-catalog-reel__frame" tabindex="' + (video.id === selected ? "0" : "-1") + '" aria-selected="' + (video.id === state.selected) + '" aria-label="' + video.title + '" data-vc-frame="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' + standIn(toneOf(video)) + '</button>');
       const emptySlots = Array.from({ length: Math.max(0, VISIBLE_PIN_SLOTS - pinned.length) }, () =>
-        '<div class="sc-video-catalog-reel__frame sc-video-catalog-reel__placeholder" aria-hidden="true">' + icon("pin") + '</div>');
+        '<div class="sc-scroll-strip__frame sc-scroll-strip__placeholder sc-video-catalog-reel__frame sc-video-catalog-reel__placeholder" aria-hidden="true">' + icon("pin") + '</div>');
       reel.innerHTML = frames.concat(emptySlots).join("");
       updateBar();
-    }
-    function updateBar() {
-      const { maxScroll, hasOverflow } = reelMetrics();
-      const thumbWidth = hasOverflow ? (reel.clientWidth / Math.max(reel.scrollWidth, 1)) * 100 : 100;
-      const travel = Math.max(0, 100 - thumbWidth);
-      const value = hasOverflow ? Math.round((reel.scrollLeft / maxScroll) * 100) : 0;
-      reelBarTrack.dataset.overflow = String(hasOverflow);
-      reelBarTrack.dataset.disabled = String(!hasOverflow);
-      reelBarTrack.setAttribute("aria-disabled", String(!hasOverflow));
-      reelBarTrack.setAttribute("aria-valuenow", String(value));
-      reelBarTrack.tabIndex = hasOverflow ? 0 : -1;
-      reelBar.style.width = thumbWidth + "%";
-      reelBar.style.left = (hasOverflow ? (reel.scrollLeft / maxScroll) * travel : 0) + "%";
     }
     function renderList() {
       const rows = visible();
       list.innerHTML = rows.length
         ? rows.map((video, index) => {
             const pinned = isPinned(video.id);
-            return '<button type="button" role="option" class="sc-video-catalog-option" aria-selected="' + (video.id === state.selected) + '" data-video-option="' + video.id + '"' + (video.id === state.selected ? ' data-selected="true"' : "") + '>' +
+            const compact = index >= 10 ? ' data-compact="true"' : "";
+            return '<button type="button" role="option" class="sc-video-catalog-option" aria-selected="' + (video.id === state.selected) + '" data-video-option="' + video.id + '"' + compact + (video.id === state.selected ? ' data-selected="true"' : "") + '>' +
               '<span class="sc-video-catalog-option__thumb">' + standIn(toneOf(video)) + '<span class="sc-video-catalog-option__index" aria-hidden="true">' + (index + 1) + '</span></span>' +
               '<span class="sc-video-catalog-option__title">' + video.title + '</span>' +
               '<span class="sc-video-catalog-option__tags">' +
@@ -304,7 +194,7 @@
     }
     function renderFooter() {
       footer.innerHTML = (state.message ? '<div class="sc-video-catalog-menu__message" role="status">' + state.message + '</div>' : "") +
-        '<div class="sc-video-catalog-menu__count">' + visible().length + " OF " + VIDEOS.length + " VIDEOS \u00b7 " + state.pins.length + "/" + MAX_PINS + " PINNED</div>";
+        '<div class="sc-video-catalog-menu__count">' + visible().length + " OF " + VIDEOS.length + " VIDEOS \u00b7 " + state.pins.length + " PINNED</div>";
     }
     function renderAll(resetScroll) {
       renderReel();
@@ -353,8 +243,7 @@
     const togglePin = (id) => {
       const at = state.pins.indexOf(id);
       if (at > -1) { state.pins.splice(at, 1); state.message = ""; }
-      else if (state.pins.length < MAX_PINS) { state.pins.push(id); state.message = ""; }
-      else state.message = MAX_PINS + " OF " + MAX_PINS + " PINNED. UNPIN ONE FIRST.";
+      else { state.pins.push(id); state.message = ""; }
       savePins(state.pins);
       renderReel();
       renderList();
@@ -386,15 +275,6 @@
       if (event.key === "Escape") { event.preventDefault(); setOpen(false, true); return; }
       if (target.matches("[data-vc-pin]") && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.stopPropagation(); togglePin(target.dataset.vcPin); return; }
       if ((event.key === "p" || event.key === "P") && target.matches("[data-video-option],[data-vc-frame]")) { event.preventDefault(); togglePin(target.dataset.videoOption || target.dataset.vcFrame); return; }
-      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && target.closest("[data-vc-reel]")) {
-        const { maxScroll, hasOverflow } = reelMetrics();
-        if (!hasOverflow) return;
-        event.preventDefault();
-        const step = Math.max(1, reel.clientWidth / VISIBLE_PIN_SLOTS);
-        reel.scrollLeft = event.key === "ArrowRight" ? Math.min(maxScroll, reel.scrollLeft + step) : Math.max(0, reel.scrollLeft - step);
-        updateBar();
-        return;
-      }
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
       if (target.closest(".sc-word-control")) return;
       const rows = [...list.querySelectorAll("[role=option]")];
