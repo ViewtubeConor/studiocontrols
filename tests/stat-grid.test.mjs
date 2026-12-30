@@ -7,6 +7,8 @@ const css=readFileSync(new URL("../stat-grid.css",import.meta.url),"utf8");
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const groups=readFileSync(new URL("../library-groups.js",import.meta.url),"utf8");
 const tokens=readFileSync(new URL("../tokens.css",import.meta.url),"utf8");
+const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
+const sizing=readFileSync(new URL("../interactive-checklist-sizing.js",import.meta.url),"utf8");
 const base=readFileSync(new URL("../studio-controls.css",import.meta.url),"utf8");
 
 test("C5 is classified as a four-badge composition with immutable Standard reference",()=>{
@@ -17,7 +19,7 @@ test("C5 is classified as a four-badge composition with immutable Standard refer
   assert.match(source,/DEFAULT_STATS[\s\S]*?Total cards[\s\S]*?In production[\s\S]*?Overdue[\s\S]*?Published/);
 });
 
-test("every stat cell uses the canonical global badge shell and same-tier typography",()=>{
+test("every stat badge uses global geometry and immutable child-tier typography",()=>{
   assert.match(source,/sc-control sc-button sc-stat-badge/);
   assert.match(source,/dataset\.sizeTierOrigin="standard"/);
   assert.match(source,/dataset\.sizeTierOrigin="compact"/);
@@ -26,6 +28,10 @@ test("every stat cell uses the canonical global badge shell and same-tier typogr
   assert.match(source,/StudioChecklistSizing/);
   assert.match(source,/resolveChildTier\("compact",selectedTier\)/);
   assert.match(source,/resolveChildTier\("micro",selectedTier\)/);
+  assert.match(app,/const originTier = node\.dataset\.sizeTierOrigin \|\| node\.dataset\.fixedSize \|\| node\.dataset\.size \|\| "standard"/);
+  assert.match(app,/resolveChildTier\(originTier, owner\.dataset\.size \|\| selected\)/);
+  assert.match(sizing,/function resolveChildTier\(originTier, selectedCompositionTier\)/);
+  assert.match(sizing,/METRICS\[origin\]\.height \* METRICS\[selected\]\.height \/ METRICS\[REFERENCE_TIER\]\.height/);
   assert.match(base,/\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(base,/\.sc-button\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
   assert.match(css,/font-size:var\(--sc-font-size\)/);
