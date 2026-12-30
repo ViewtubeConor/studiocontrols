@@ -22,7 +22,9 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/StudioStatGrid\.create/);
   assert.match(source,/StudioInitialsRail\.create/);
   assert.match(source,/StudioDividedCellButtons\.create/);
-  assert.match(source,/sizeTierOrigin:"compact"/);
+  assert.match(source,/sizeTierOrigin:"mini"/);
+  assert.match(source,/data-size="standard" draggable="true"/);
+  assert.match(source,/data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio"/);
   assert.match(source,/badge\.dataset\.sizeTierOrigin = "mini"/);
   assert.match(source,/statsFor\(state\.cards\)/);
   assert.match(source,/cellCount:5/);
