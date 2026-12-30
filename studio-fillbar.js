@@ -143,9 +143,9 @@
       '<div class="sc-section-head"><h2>STUDIO FILL BAR</h2><p>PROGRESS BAR · SHARED SPLIT-BUTTON FOUNDATION · EIGHT GLOBAL SIZE TIERS</p></div>' +
       '<div class="sc-variants sc-fillbar-variants">' +
       VARIANTS.map(variant =>
-        '<div class="sc-specimen" data-fillbar-specimen="' + escapeHTML(variant.id) + '">' +
-          '<div class="sc-specimen-label">' + escapeHTML(variant.title) + '</div>' +
-          '<div class="sc-stage" data-fillbar-stage="' + escapeHTML(variant.id) + '"></div>' +
+        '<div class="sc-card-base sc-fillbar-specimen-card" data-fillbar-specimen="' + escapeHTML(variant.id) + '">' +
+          '<div class="sc-label-base sc-fillbar-specimen-label">' + escapeHTML(variant.title) + '</div>' +
+          '<div class="sc-stage-base sc-fillbar-stage" data-fillbar-stage="' + escapeHTML(variant.id) + '"></div>' +
         '</div>'
       ).join("") +
       '</div>';
