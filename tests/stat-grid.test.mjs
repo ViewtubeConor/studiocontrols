@@ -52,3 +52,13 @@ test("C5 responsive layout and badge registration are loaded",()=>{
   const badges=groups.slice(groups.indexOf('id: "badges"'),groups.indexOf('id: "compositions"'));
   assert.match(badges,/StudioStatGrid/);
 });
+
+test("C5 grid owns the only outer perimeter and shares single internal dividers",()=>{
+  const gridRule=css.match(/\.sc-stat-grid\s*\{([^}]*)\}/s)?.[1] || "";
+  const badgeRule=css.match(/\.sc-stat-badge\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(gridRule,/border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(gridRule,/gap:\s*0/);
+  assert.match(badgeRule,/border:\s*0/);
+  assert.match(css,/\.sc-stat-badge:not\(:nth-child\(4n\)\)\s*\{[^}]*border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css,/\.sc-stat-badge:nth-last-child\(-n\+4\)\s*\{[^}]*border-bottom:\s*0/s);
+});
