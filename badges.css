@@ -97,21 +97,29 @@
   .sc-badge-specimen-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
-/* Video Catalog open-row icon badges. Preserve the upstream 16px treatment:
-   2px perimeter, 4px radius, 10px label/icon, and pair A / pair B sequence. */
+/* Video Catalog badge specimens retain the two source bracket geometries.
+   Text follows the Spectrum tag brackets; icon growth is capped by each badge's
+   inner height so the perimeter and total badge height remain unchanged. */
 .sc-badge-video-catalog-tags {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+.sc-badge-video-catalog-tags__row {
   display:flex;
   align-items:center;
   flex-wrap:wrap;
   gap:8px;
   min-width:0;
 }
-.sc-badge-video-catalog-tags > .vt-studio-split-left-spectrum-tag {
-  --vt-sl-tag-h:20px;
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag {
+  --vt-sl-tag-h:16px;
   --vt-sl-tag-border:2px;
   --vt-sl-tag-radius:4px;
   --vt-sl-tag-font:10px;
-  --vt-sl-tag-icon:10px;
+  --vt-sl-tag-icon:12.5px;
   --vt-sl-tag-icon-stroke:2.75;
   --vt-sl-tag-pad:4px;
   --vt-sl-tag-gap:3px;
@@ -124,6 +132,8 @@
   box-sizing:border-box;
   flex:0 1 auto;
   height:var(--vt-sl-tag-h);
+  min-height:var(--vt-sl-tag-h);
+  max-height:var(--vt-sl-tag-h);
   min-width:0;
   max-width:100%;
   margin:0;
@@ -140,7 +150,7 @@
   text-transform:uppercase;
   white-space:nowrap;
 }
-.sc-badge-video-catalog-tags > .vt-studio-split-left-spectrum-tag:nth-child(2) {
+.sc-badge-video-catalog-tags__row .vt-studio-split-left-spectrum-tag:nth-child(2) {
   --vt-spectrum-tag-color:var(--sc-secondary);
 }
 .sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__icon {
@@ -164,4 +174,15 @@
   min-width:0;
   overflow:hidden;
   text-overflow:clip;
+}
+
+/* The 20px bracket matches the Spectrum tag's expanded size: 16px type,
+   14px icon, 2px border and 5px radius. */
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag.is-20px {
+  --vt-sl-tag-h:20px;
+  --vt-sl-tag-radius:5px;
+  --vt-sl-tag-font:16px;
+  --vt-sl-tag-icon:14px;
+  --vt-sl-tag-pad:5px;
+  --vt-sl-tag-gap:4px;
 }
