@@ -63,20 +63,32 @@
 
   // These three fixed 16px icon badges are copied from the Video Catalog open-row
   // treatment. The icons are decorative; the complete badge exposes one image name.
-  const videoCatalogIconBadge = (iconName, value, accessibleName) =>
-    '<span class="vt-studio-split-left-spectrum-tag" role="img" aria-label="' + escapeHTML(accessibleName) + '">' +
+  const videoCatalogIconBadge = (iconName, value, accessibleName, size = "16px") =>
+    '<span class="vt-studio-split-left-spectrum-tag' + (size === "20px" ? ' is-20px' : '') +
+      '" data-catalog-tag-size="' + size + '" role="img" aria-label="' + escapeHTML(accessibleName) + '">' +
       '<span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">' + icon(iconName) + '</span>' +
       '<span class="vt-studio-split-left-spectrum-tag__text" aria-hidden="true">' + escapeHTML(value) + '</span>' +
     '</span>';
 
+  const catalogBadgeValues = [
+    ["eye", "128K", "128K views"],
+    ["clock", "12:48", "Length 12:48"],
+    ["calendar", "12/18/26", "Published 12/18/26"]
+  ];
+  const catalogBadgeRow = (size) =>
+    '<div class="sc-badge-video-catalog-tags__row" data-catalog-tag-size="' + size + '">' +
+      catalogBadgeValues.map(([iconName, value, accessibleName]) =>
+        videoCatalogIconBadge(iconName, value, accessibleName, size)
+      ).join("") +
+    '</div>';
+
   makeSection(
     "Video Catalog Icon Badges",
     "video-catalog-icon-badges",
-    "VIEWS · VIDEO LENGTH · PUBLISH DATE · SOURCE-MATCHED 16PX ROW BADGES",
+    "VIEWS · VIDEO LENGTH · PUBLISH DATE · 16PX AND 20PX BADGE BRACKETS",
     '<div class="sc-badge-video-catalog-tags" aria-label="Video catalog metadata badge specimens">' +
-      videoCatalogIconBadge("eye", "128K", "128K views") +
-      videoCatalogIconBadge("clock", "12:48", "Length 12:48") +
-      videoCatalogIconBadge("calendar", "12/18/26", "Published 12/18/26") +
+      catalogBadgeRow("16px") +
+      catalogBadgeRow("20px") +
     '</div>'
   );
 
