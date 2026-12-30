@@ -324,9 +324,15 @@
 .sc-rail-element-square > .sc-rail-element--icon-button,
 .sc-rail-element-square > .sc-rail-element--disclosure-button,
 .sc-rail-element-square > .sc-rail-element--reset,
+.sc-rail-element-square > .sc-rail-element--x,
+.sc-rail-element-square > .sc-rail-element--download,
+.sc-rail-element-square > .sc-rail-element--toolbox-transform,
 .sc-chevron-button-square > .sc-rail-element--icon-button,
 .sc-chevron-button-square > .sc-rail-element--disclosure-button,
-.sc-chevron-button-square > .sc-rail-element--reset {
+.sc-chevron-button-square > .sc-rail-element--reset,
+.sc-chevron-button-square > .sc-rail-element--x,
+.sc-chevron-button-square > .sc-rail-element--download,
+.sc-chevron-button-square > .sc-rail-element--toolbox-transform {
   box-sizing:border-box;
   width:100%;
   min-width:0;
@@ -664,6 +670,24 @@
   }
 }
 
+
+/* Combined Rail element buttons specimen: square frames own the outer face.
+   Later standalone rail-size rules must not shrink framed download, X, or
+   four-arrow buttons inside the donor specimen squares. */
+.sc-rail-elements-specimen .sc-rail-element-square > .sc-rail-element--x,
+.sc-rail-elements-specimen .sc-rail-element-square > .sc-rail-element--download,
+.sc-rail-elements-specimen .sc-rail-element-square > .sc-rail-element--toolbox-transform,
+.sc-rail-elements-specimen .sc-chevron-button-square > .sc-rail-element--x,
+.sc-rail-elements-specimen .sc-chevron-button-square > .sc-rail-element--download,
+.sc-rail-elements-specimen .sc-chevron-button-square > .sc-rail-element--toolbox-transform {
+  width:100%;
+  min-width:0;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  flex:1 1 auto;
+}
 
 /* Rail Elements subgroup: preserve the original individually framed specimen
    sections while keeping the canonical element controls and their animations. */

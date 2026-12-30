@@ -173,4 +173,4 @@ These source tests verify the single factory, canonical token ratios, 1:1 square
 
 ### Rail Elements library registration
 
-The canonical rail factories mount a dedicated direct-child section with `data-primitive="StudioRailElements"` and `data-subgroup="03"` inside `#direct-primitives`. The Elements group consumes it as **03 Rail Elements**. Every specimen is a standalone row using the shared reusable-element copy/stage structure, canonical typography and spacing, and black border/separator treatment. The Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation belong here—not in the general Reusable Elements gallery or an invented split-rail composition.
+The Elements group consumes `data-primitive="StudioRailElements"` as **03 Rail element buttons**. The visible specimen uses the donor combined square-framed layout. The Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation belong here with AM/PM—not in the general Reusable Elements gallery.

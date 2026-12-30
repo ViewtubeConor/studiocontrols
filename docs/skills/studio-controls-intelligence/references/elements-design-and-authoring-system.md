@@ -314,7 +314,7 @@ The Global Source of Truth remains the only normative global-defaults authority.
 
 ### Rail Elements library registration
 
-The canonical rail factories mount a dedicated direct-child section with `data-primitive="StudioRailElements"` and `data-subgroup="03"` inside `#direct-primitives`. The Elements group consumes it as **03 Rail Elements**. Every specimen is a standalone row built with the shared `sc-reusable-element` copy/stage structure and canonical rail factory; preserve the shared black border/separator, typography and spacing treatment. The subgroup includes the Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation. Do not move these specimens into the general Reusable Elements gallery or wrap them in invented split-rail compositions.
+The Elements group consumes `data-primitive="StudioRailElements"` as **03 Rail element buttons**. The visible specimen uses the donor combined square-framed layout and canonical rail factories. It includes AM/PM, the Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation. Do not move these specimens into the general Reusable Elements gallery.
 
 ## 14. Element identity within the building-block taxonomy
 
