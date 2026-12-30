@@ -2,13 +2,13 @@
   "use strict";
 
   const STAGES = Object.freeze([
-    Object.freeze({ id:"idea", label:"Ideas", icon:"lightbulb", zone:3 }),
+    Object.freeze({ id:"idea", label:"Ideas", icon:"layers", zone:3 }),
     Object.freeze({ id:"script", label:"Scripting", icon:"file-text", zone:2 }),
-    Object.freeze({ id:"storyboard", label:"Storyboard", icon:"layout", zone:9 }),
+    Object.freeze({ id:"storyboard", label:"Storyboard", icon:"layout-dashboard", zone:9 }),
     Object.freeze({ id:"filming", label:"Filming", icon:"video", zone:8 }),
-    Object.freeze({ id:"editing", label:"Editing", icon:"scissors", zone:7 }),
-    Object.freeze({ id:"review", label:"Review", icon:"eye", zone:10 }),
-    Object.freeze({ id:"published", label:"Published", icon:"badge-check", zone:5 })
+    Object.freeze({ id:"editing", label:"Editing", icon:"image", zone:7 }),
+    Object.freeze({ id:"review", label:"Review", icon:"search", zone:10 }),
+    Object.freeze({ id:"published", label:"Published", icon:"check", zone:5 })
   ]);
 
   const DEFAULT_CARDS = Object.freeze([
@@ -35,7 +35,8 @@
       ["StudioInitialsRail", window.StudioInitialsRail?.create],
       ["StudioStatGrid", window.StudioStatGrid?.create],
       ["StudioChecklistSizing", window.StudioChecklistSizing?.resolveCompositionTier && window.StudioChecklistSizing?.resolveChildTier],
-      ["StudioSpectrumTag", Array.isArray(window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06) && window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06.length === 12 && typeof window.StudioSpectrumTag?.getAlphabeticalSpectrumColor === "function"]
+      ["StudioSpectrumTag", Array.isArray(window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06) && window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06.length === 12 && typeof window.StudioSpectrumTag?.getAlphabeticalSpectrumColor === "function"],
+      ["StudioIcon", window.StudioIcon?.rail]
     ].filter(([, ready]) => !ready).map(([name]) => name);
     if (missing.length) throw new Error("Kanban composition requires canonical donors: " + missing.join(", "));
   }
@@ -149,7 +150,7 @@
         const cardsInStage = visibleCards(stage.id);
         return '<div class="sc-kanban-column" data-stage="' + stage.id + '">' +
           '<section class="sc-module" data-size="' + columnTier + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" style="--sc-kanban-zone-primary:' + palette[stage.zone] + ';--sc-kanban-zone-secondary:' + palette[(stage.zone + 6) % palette.length] + '" aria-label="' + stage.label + '">' +
-          '<div class="sc-module-head"><span class="sc-module-title">' + stage.label + '</span>' +
+          '<div class="sc-module-head">' + window.StudioIcon.rail(stage.icon,"start") + '<span class="sc-module-title">' + stage.label + '</span>' +
           '<span class="sc-kanban-count" aria-label="' + cardsInStage.length + ' cards">' + cardsInStage.length + '</span></div>' +
           '<div class="sc-kanban-column-list" data-stage-list="' + stage.id + '">' +
           (cardsInStage.length ? cardsInStage.map(card => cardMarkup(card,compositionTier)).join("") : '<div class="sc-kanban-empty" role="presentation">DROP HERE</div>') +
