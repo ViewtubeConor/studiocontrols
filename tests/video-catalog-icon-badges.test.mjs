@@ -8,7 +8,8 @@ test("Badges exposes a dedicated Video Catalog Icon Badges subgroup", async () =
   const badges = await read("badges.js");
   const groups = await read("library-groups.js");
 
-  assert.match(badges, /data-primitive-family="video-catalog-icon-badges"/);
+  assert.match(badges, /section\.dataset\.primitiveFamily = family/);
+  assert.match(badges, /"video-catalog-icon-badges"/);
   assert.match(badges, /"Video Catalog Icon Badges"/);
   assert.match(badges, /videoCatalogIconBadge\("eye", "128K", "128K views"\)/);
   assert.match(badges, /videoCatalogIconBadge\("clock", "12:48", "Length 12:48"\)/);
