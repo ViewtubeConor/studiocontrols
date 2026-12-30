@@ -60,14 +60,14 @@ Studio Controls has eight selectable global tiers:
 
 | Tier | Reference height |
 |---|---:|
-| Titanic | 92px |
-| Macro | 76px |
-| Supreme | 60px |
-| Standard | 44px |
-| Medium | 36px |
-| Compact | 28px |
-| Mini | 20px |
 | Micro | 12px |
+| Mini | 20px |
+| Compact | 28px |
+| Medium | 36px |
+| Standard | 44px |
+| Supreme | 60px |
+| Macro | 76px |
+| Titanic | 92px |
 
 These are reference tier heights, not a universal instruction that every component must have identical width and height. Component families have their own canonical geometry and measurements.
 
