@@ -52,13 +52,30 @@ test("C4 inherits global typography and pair coloring without local overrides", 
 });
 
 test("C4 badges size to their content and expose rounded and pill variants",()=>{
-  assert.match(source,/shape\s*=\s*["']rounded["']/);
+  assert.match(source,/shape\s*=\s*["']rectangular["']/);
   assert.ok(source.includes("marker.dataset.shape = shape"));
-  assert.ok(source.includes('shapes: Object.freeze(["rounded","pill"])'));
+  assert.ok(source.includes('shapes: Object.freeze(["rectangular","pill"])'));
   assert.match(css,/width:\s*max-content/);
   assert.match(css,/min-width:\s*var\(--sc-rail-size\)/);
   assert.match(css,/max-width:\s*none/);
   assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
   assert.match(css,/data-shape=["']rounded["']/);
   assert.match(css,/\.sc-initials-rail \.sc-button-face\s*\{[^}]*position:\s*relative[^}]*width:\s*max-content/s);
+});
+
+test("C4 resets the global button-face upward optical offset for true vertical centering", () => {
+  const faceRule=css.match(/\.sc-initials-rail \.sc-button-face\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(faceRule,/transform:\s*none/);
+  assert.match(faceRule,/align-items:\s*center/);
+  assert.match(faceRule,/justify-content:\s*center/);
+});
+
+test("C4 exposes explicit rectangular and pill shape variants in the specimen", () => {
+  assert.match(source,/shape\s*=\s*["']rectangular["']/);
+  assert.ok(source.includes('shapes: Object.freeze(["rectangular","pill"])'));
+  assert.match(css,/data-shape=["']rectangular["'][^}]*border-radius:\s*var\(--sc-radius\)/s);
+  assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
+  assert.match(source,/\["CB",\s*"JM",\s*"AMY",\s*"Q"\]/);
+  assert.match(source,/:\s*["']rectangular["']/);
+  assert.match(source,/shape:\s*["']pill["']/);
 });
