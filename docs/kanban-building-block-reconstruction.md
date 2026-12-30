@@ -27,8 +27,8 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 | Selected design | Existing source / donor | Audit conclusion |
 |---|---|---|
 | A4 Action Buttons | `app.js` — `StudioSplitButton`; `studio-controls.css`; `studio-rail-elements.js` | Reuse the canonical split-button, rail and shared split geometry. |
-| A5 Column Module | `app.js` — `StudioTopSplitModule`; `studio-controls.css`; module header geometry styles | Reuse the existing Top Split Module. The Kanban column is a composition around it, not a new module primitive. |
-| A8 Tag Editor | `closeable-badges.js`, square icon-button/rail elements, `StudioTopSplitModule` container | Build a new Kanban tag-editor composition from closeable tags and square icon buttons inside a Top Split Module used as the containing box. Do not import or mount `tag-editor.js` / `tag-editor.css`; the existing Tag Editor is not the A8 implementation. |
+| A5 Column Module | `app.js` — `StudioModuleCompositions.topSplit`; `studio-controls.css`; module header geometry styles | Reuse the exported Top Split Module composition. The Kanban column is a composition around it, not a new module primitive. |
+| A8 Tag Editor | `closeable-badges.js` / `.css`, `StudioRailElements.createIconButton`, `StudioModuleCompositions.topSplit` | Build a new Kanban tag-editor composition from the closeable-badge visual contract and square icon buttons inside the exported Top Split Module. The closeable-badge file currently has no reusable factory; extract one before production integration. Do not import or mount `tag-editor.js` / `tag-editor.css`. |
 | A9 Dropdown | `app.js` — `StudioDropdown`; `dropdown-layer.js`; `legend-multi.js`; `spectrum-tag-dropdowns.js` | Use the Spectrum Rail / Spectrum Checklist as visual and interaction donors where appropriate. Keep single-select and multi-select semantics distinct. |
 | A10 Editable Priority Bars | Original Kanban segmented source silhouette + canonical Studio geometry from `tokens.css`, split rails and button primitives | Create a new editable divided-section primitive. Each section is its own equal segment with canonical tier height, border, radius, divider, pair colors, focus and selected states. Do not use `barToggle`, `StudioBarToggle` or its cell renderer. |
 | A12 Kanban Checklist Composition | `StudioTopSplitModule`, canonical split rails, square check controls and Studio Text Input | A distinct new Kanban checklist composition. It is not the existing Interactive Checklist and must not import, mount, wrap or inherit that composition. Build its own row and add-item interaction from shared Studio primitives. |
@@ -62,6 +62,18 @@ These are independent designs even when they share lower-level primitives. A8, A
 The current `main` branch was checked in `app.js`, `library-groups.js`, `toolbox-modules.js`, `component-grid.js`, `studio-component-grid.css`, and the Component Grid reference document. No `SubToolboxKpiCard`, KPI-card, stat-card or stat-grid component was found in those sources. `StudioComponentGrid` owns a two-column 2×2/2×3 frame and lets each cell host an existing control; its current option registry contains buttons, inputs, dropdowns, sliders, word toggles, counters and Bar Toggle, but no stat-card content primitive. It is therefore a layout donor, not the C5 card implementation.
 
 C5 remains a new four-column desktop / two-column narrow-screen composition. Each cell owns a pair zone and square icon rail. Value text has immutable Compact origin; label text has immutable Micro origin. Both resolve against the composition's selected tier and Standard reference tier to canonical Studio tiers only. The four-cell composition owns grid placement, spacing and outer frame; child text and rail geometry remain independently tiered.
+### A8 reusable closeable-tag API audit
+
+The main-branch source confirms two reusable APIs and one missing API:
+
+- `window.StudioRailElements.createIconButton({ label, iconMarkup, disabled, className, onActivate })` is exported from `studio-rail-elements.js`. Use it for A8's square add action; do not create a parallel square-button primitive.
+- `window.StudioModuleCompositions.topSplit` is exported from `app.js`. Use it as A8's enclosing module.
+- `closeable-badges.js` and `closeable-badges.css` currently define the canonical closeable-badge specimen, but the JavaScript exports only `LABEL` and `mountCloseableBadges`. The `badgeMarkup` and `closeBadge` helpers are private; there is no `createCloseableBadge` factory.
+
+Therefore, the standalone A8 specimen is a faithful design reconstruction, not yet a production import of a reusable closeable-tag API. Before A8 production integration, extract and export a parameterized closeable-badge factory from the existing implementation, preserving its shared geometry, focus treatment, reduced-motion behavior and remove event. The A8 composition should consume that factory and update its own tag state; it must not copy the badge markup or mount the full badge specimen.
+
+A9's canonical sources are also confirmed: `StudioDropdown` is the dropdown primitive registered by `app.js`; `StudioDropdownLayer` owns native top-layer behavior; `StudioSpectrumTagDropdowns` exposes the Spectrum Rail and Spectrum Checklist donor designs. Keep the standalone's behavior as a specimen and use those actual sources during production integration.
+
 ### Source drift / risks to reconcile
 
 1. `word-toggle-controls.js` contains an older five-tier allow-list. Do not use it as a size authority. Determine whether it is still active and whether it affects A10/B6 before changing it.
