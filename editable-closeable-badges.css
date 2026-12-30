@@ -5,8 +5,10 @@
 .sc-closeable-badge-slot[data-variant="ranked-editable"] .sc-closeable-badge__close{margin-left:calc(var(--cb-rail)*-.22)}
 .sc-closeable-badge-slot[data-variant="editable"] .sc-closeable-badge__close svg path,
 .sc-closeable-badge-slot[data-variant="ranked-editable"] .sc-closeable-badge__close svg path{fill:none;stroke:currentColor;stroke-width:var(--sc-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
-button[data-action="edit"] svg{width:65%;height:65%}
-button[data-action="edit"] svg path{stroke-width:1.8}
+.sc-closeable-badge-slot[data-variant="editable"] button[data-action="edit"] svg,
+.sc-closeable-badge-slot[data-variant="ranked-editable"] button[data-action="edit"] svg{width:65%;height:65%}
+.sc-closeable-badge-slot[data-variant="editable"] button[data-action="edit"] svg path,
+.sc-closeable-badge-slot[data-variant="ranked-editable"] button[data-action="edit"] svg path{stroke-width:1.8}
 .sc-closeable-badge-slot[data-variant="editable"].is-editing .sc-closeable-badge,
 .sc-closeable-badge-slot[data-variant="ranked-editable"].is-editing .sc-closeable-badge{opacity:0;transition:opacity var(--sc-focus-fade) ease-out}
 .sc-closeable-badge__rank{box-sizing:border-box;display:grid;place-items:center;flex:0 0 var(--cb-close);width:var(--cb-close);min-width:var(--cb-close);height:var(--cb-close);margin:0;padding:0;border:0;border-radius:50%;background:var(--cb-rank-color,#36E0F6);color:#000;font-family:var(--sc-font);font-size:calc(var(--cb-font)*.78);font-weight:1000;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;-webkit-text-stroke:0;user-select:none;pointer-events:none}
