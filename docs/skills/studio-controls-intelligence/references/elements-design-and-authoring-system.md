@@ -8,7 +8,7 @@
 
 This document defines how reusable Elements are identified, designed, authored, consumed, tested and maintained.
 
-An Element is a reusable design or interaction feature that can appear inside more than one primitive, component, module or composition. It may be visual (an icon glyph), structural (a rail or label wrapper), informational (a tooltip treatment), or interaction-bearing (a disclosure control).
+An Element is a reusable design or interaction feature that can appear inside more than one primitive, component, module or composition. It may be visual (an icon glyph), structural (a rail or label wrapper), informational (a tooltip treatment), or interaction-bearing (a reusable disclosure affordance/rail). A complete disclosure control or module with its own task and state contract is classified separately; do not label the whole control as an Element merely because it contains a reusable disclosure feature.
 
 The Elements system exists to prevent repeated features from drifting into slightly different implementations. It provides shared contracts while allowing each consuming control to retain its own semantics and behavior.
 
@@ -21,7 +21,7 @@ Resolve conflicts using this order:
 1. **Global Studio Controls source of truth:** global defaults, eight-tier ladder, geometry, color, typography, focus and interaction-state rules.
 2. **Canonical executable tokens and metrics:** tokens.css and any existing verified family metric owner.
 3. **Element contract and canonical element source:** element anatomy, public factory/API, variants and element-owned behavior.
-4. **Primitive/component family contract:** semantic control behavior and family-owned anatomy.
+4. **Primitive and component-family contracts:** semantic control behavior, family membership, and family-owned anatomy.
 5. **Consumer or composition contract:** how a consumer positions, configures and orchestrates the element.
 6. **Rendered specimen and tests:** evidence of current behavior, not independent sources of defaults.
 
