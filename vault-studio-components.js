@@ -69,7 +69,8 @@
     return el;
   };
 
-  const elements=section("StudioVaultElements","Vault Studio Elements","STANDALONE SOURCE-LED ELEMENTS · REUSED BY THEIR COMPOSITIONS");
+  const elements=section("StudioVaultElements","Vault Studio Designs","SPECIALIZED SOURCE-LED DESIGNS · REUSED BY THEIR COMPOSITIONS");
+  const colorComponents=section("StudioVaultColorComponents","Color Components","COLOR-SPECIFIC SINGLE-ROW COMPONENTS");
   ["upload","segmented","done","queued"].forEach((kind,i)=>{
     const values=[62,30,100,0];
     const names=["Upload Progress","Segmented Progress","Completed Progress","Queued Progress"];
@@ -104,7 +105,7 @@
     b.addEventListener("click",()=>picker.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
     picker.append(b);
   });
-  row(elements,"color-picker-row","Color Picker Row","Standalone twelve-choice single-row selector; selected state is exposed accessibly.",picker,{category:"color-selection"});
+  row(colorComponents,"color-picker-row","Color Picker Row","Standalone twelve-choice single-row selector; selected state is exposed accessibly.",picker,{category:"color-selection"});
 
   const spectrum=document.createElement("div");spectrum.className="sc-control sc-vault-spectrum";spectrum.setAttribute("role","group");spectrum.setAttribute("aria-label","Spectrum strip");
   COLORS.forEach((color,i)=>{
@@ -112,7 +113,7 @@
     b.addEventListener("click",()=>spectrum.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
     spectrum.append(b);
   });
-  row(elements,"spectrum-strip","Spectrum Strip","Twelve ordered spectrum cells as one continuous strip; independent of color-picker spacing and selection.",spectrum,{category:"spectrum"});
+  row(colorComponents,"spectrum-strip","Spectrum Strip","Twelve ordered spectrum cells as one continuous strip; independent of color-picker spacing and selection.",spectrum,{category:"spectrum"});
 
   const dropZone=document.createElement("div");
   dropZone.className="sc-vault-dropzone";
