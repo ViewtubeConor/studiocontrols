@@ -4,7 +4,7 @@
 Merged via PR #443. The C4-specific contract assertions pass with the whitespace correction in PR #448. Browser visual verification across all eight tiers remains open.
 
 ## Purpose and classification
-A reusable **Badge** for showing a person's initials as a compact owner marker. It replaces a circular avatar with a square Studio rail cell. It is presentational, not an action or selection control.
+A reusable **Badge** for showing a person's initials as a compact owner marker, optionally paired with a circular profile image. It is presentational, not an action or selection control.
 
 ## Visual contract
 - Classification: Badge, not Element. The specimen is presentational and non-interactive.
@@ -13,7 +13,7 @@ A reusable **Badge** for showing a person's initials as a compact owner marker. 
 - Rectangular variant inherits the canonical global radius; pill variant uses a 1000px corner radius. Both support an optional profile-image circle on the left.
 - The global badge face and primary/secondary pair roles, inherited from the shared badge/button foundation.
 - Global typography, text formatting, height, stroke, radius, alignment and color settings apply without local overrides. The badge uses the exact selected tier text size; it does not scale the text independently.
-- One to three uppercase initials. No per-person hue, circular treatment, gradients, shadows, or third accent.
+- One to three uppercase initials. Profile imagery is clipped to the circular avatar; no per-person hue, gradients, shadows, or third accent.
 - No local tier table or duplicated geometry values.
 
 ## Semantic and API contract
