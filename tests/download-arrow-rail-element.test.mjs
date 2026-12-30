@@ -12,7 +12,7 @@ const docs = await readFile(new URL("../docs/studio-rail-elements.md", import.me
 test("Download Arrow is a reusable button built on the canonical icon-button foundation", () => {
   assert.match(railSource, /function createDownloadButton/);
   assert.match(railSource, /createIconButton\(/);
-  assert.match(railSource, /data-rail-element="download"/);
+  assert.match(railSource, /dataset\.railElement\s*=\s*"download"/);
   assert.match(railSource, /createDownloadButton,/);
 });
 
@@ -23,7 +23,7 @@ test("Download Arrow reuses the Fill Bar arrow paths and three-position cycle ti
   assert.match(railStyles, /3s linear/);
   assert.match(railStyles, /prefers-reduced-motion:\s*reduce/);
   assert.match(fillbarSource, /M12 15V3/);
-  assert.match(fillbarStyles, /translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
+  assert.match(railStyles, /translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
 });
 
 test("Download Arrow is catalogued in Elements subgroup 03 using standard rail specimen metadata", () => {
