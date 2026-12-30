@@ -147,7 +147,10 @@
   min-width:0;
   padding:calc(var(--sc-height)*.181818);
   border-bottom:var(--sc-stroke) solid var(--sc-border);
-  background:var(--sc-primary);
+  background:var(--sc-kanban-zone-primary);
+}
+.sc-kanban-card:hover .sc-kanban-card-head {
+  background:var(--sc-kanban-zone-secondary);
 }
 .sc-kanban-format {
   display:block;
