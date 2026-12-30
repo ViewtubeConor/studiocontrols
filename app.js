@@ -1,5 +1,4 @@
 const SPLITS = ["none", "left", "right", "double"];
-const PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6", "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"];
 // Lucide icon paths are embedded locally: no runtime CDN or icon-font dependency.
 const ICONS = {
   "sliders-horizontal": '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
@@ -298,7 +297,7 @@ const StudioSplitRailIconGrid = () => {
 };
 /** Thumbnail preview paired with the canonical responsive segmented control. */
 const THUMBNAIL_ASSET_TAGS = ["ANALYTICS","ART","AUDIO","DOCUMENTARY","HISTORY","MOTION","RESEARCH","THUMBNAIL","VIDEO","VISUALS"];
-const thumbnailSpectrumColor = (index) => PALETTE[index % PALETTE.length];
+const thumbnailSpectrumColor = (index) => GLOBAL_PALETTE_HEX[index % GLOBAL_PALETTE_HEX.length];
 const thumbnailTagMarkup = () => THUMBNAIL_ASSET_TAGS.map((label,index) => `
   <button class="vt-studio-spectrum-tag sc-thumbnail-spectrum-tag" type="button" data-thumbnail-tag="${label}"
     aria-pressed="false" style="--vt-spectrum-tag-color:${thumbnailSpectrumColor(index)}">${label}</button>`).join("");
@@ -426,7 +425,7 @@ const VIDEO_CATALOG_SAMPLE = [
   {id:"video-03",title:"THE VISUAL HISTORY OF THE EMPIRE",views:"9.4K",duration:"08:16",date:"11/29/26",format:"long",tone:6},
   {id:"video-04",title:"MOTION DESIGN PROCESS / STUDY 04",views:"3.2K",duration:"1:24",date:"11/21/26",format:"short",tone:9}
 ];
-const videoThumb = (tone) => '<span class="sc-video-thumb" style="--thumb-tone:' + PALETTE[tone % PALETTE.length] + '"><span class="sc-video-play" aria-hidden="true">▶</span></span>';
+const videoThumb = (tone) => '<span class="sc-video-thumb" style="--thumb-tone:' + GLOBAL_PALETTE_HEX[tone % GLOBAL_PALETTE_HEX.length] + '"><span class="sc-video-play" aria-hidden="true">▶</span></span>';
 const StudioVideoCatalogDropdown = (id) => [
   '<div class="sc-video-catalog" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-vt-library-component="StudioVideoCatalogDropdown" data-size="standard" data-open="false" data-selected-video="video-01">',
   '<button class="sc-control sc-video-trigger" type="button" data-video-trigger aria-expanded="false" aria-haspopup="listbox" aria-controls="' + id + '-menu">' + videoThumb(0) + '<span class="sc-video-trigger-title" data-video-current-title>NAPOLEONIC MILITARY AESTHETICS</span>' + rail("chevron","end") + '</button>',
@@ -567,11 +566,11 @@ function applyTier(tier) {
 function randomizePalette() {
   const pairA = document.querySelector("#pair-a");
   const pairB = document.querySelector("#pair-b");
-  const firstIndex = Math.floor(Math.random() * PALETTE.length);
-  const offset = 1 + Math.floor(Math.random() * (PALETTE.length - 1));
-  const secondIndex = (firstIndex + offset) % PALETTE.length;
-  pairA.value = PALETTE[firstIndex];
-  pairB.value = PALETTE[secondIndex];
+  const firstIndex = Math.floor(Math.random() * GLOBAL_PALETTE_HEX.length);
+  const offset = 1 + Math.floor(Math.random() * (GLOBAL_PALETTE_HEX.length - 1));
+  const secondIndex = (firstIndex + offset) % GLOBAL_PALETTE_HEX.length;
+  pairA.value = GLOBAL_PALETTE_HEX[firstIndex];
+  pairB.value = GLOBAL_PALETTE_HEX[secondIndex];
 }
 function applyPalette() {
   document.documentElement.style.setProperty("--pair-a", document.querySelector("#pair-a").value);
@@ -601,6 +600,8 @@ const GLOBAL_SETTING_COLORS = Object.freeze([
   ["#FFDA47","YELLOW"],["#C0F240","LIME"],["#3FEE56","GREEN"],["#4EE4BE","TEAL"],
   ["#528FFA","ROYAL"],["#A467F4","PURPLE"],["#F55EFC","MAGENTA"],["#FF7AC8","PINK"]
 ]);
+// One canonical named palette; consumers use this derived hex-only projection.
+const GLOBAL_PALETTE_HEX = Object.freeze(GLOBAL_SETTING_COLORS.map(([hex]) => hex));
 const settingOptionMarkup = (value,label,selected=false,color="") =>
   `<button class="sc-option sc-setting-option" type="button" role="option" aria-selected="${selected}" data-setting-value="${value}" ${color ? `data-setting-color style="--setting-swatch:${color}"` : ""}><span class="sc-option-label">${label}</span></button>`;
 const settingDropdownMarkup = ({id,label,setting,split="right",options=[],selected="",group=false}) => {
