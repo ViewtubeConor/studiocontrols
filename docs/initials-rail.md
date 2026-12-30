@@ -8,18 +8,18 @@ A reusable **Badge** for showing a person's initials as a compact owner marker. 
 
 ## Visual contract
 - Classification: Badge, not Element. The specimen is presentational and non-interactive.
-- Square width and height equal the active global Studio tier height.
+- Height equals the active global Studio tier height. Width is content-based, expanding to fit one to three initials with a minimum square rail footprint.
 - Black perimeter using the canonical global stroke and border tokens.
-- Canonical global radius.
+- Rounded variant inherits the canonical global radius; pill variant uses a 1000px corner radius.
 - The global badge face and primary/secondary pair roles, inherited from the shared badge/button foundation.
 - Global typography, text formatting, height, stroke, radius, alignment and color settings apply without local overrides. The badge uses the exact selected tier text size; it does not scale the text independently.
 - One to three uppercase initials. No per-person hue, circular treatment, gradients, shadows, or third accent.
 - No local tier table or duplicated geometry values.
 
 ## Semantic and API contract
-`StudioInitialsRail.create({ initials = "CB", ownerLabel = "Owner" })` returns a non-interactive `span[role="img"]` with a descriptive accessible name (for example, “Owner CB”). Initials are trimmed, whitespace is removed, and text is uppercased. Empty values and values longer than three characters are rejected.
+`StudioInitialsRail.create({ initials = "CB", ownerLabel = "Owner", shape = "rounded" })` returns a non-interactive `span[role="img"]` with a descriptive accessible name (for example, “Owner CB”). Initials are trimmed, whitespace is removed, and text is uppercased. Empty values and values longer than three characters are rejected.
 
-The library specimen demonstrates CB, JM, AMY and Q. The badge can be placed inline with other controls and inherits the global selected size tier through its `data-size` token.
+The `shape` option accepts `rounded` or `pill`; the library specimen demonstrates both shapes with CB, JM, AMY and Q. The text face participates in intrinsic sizing, so longer initials are not clipped by a fixed square width. The badge can be placed inline with other controls and inherits the global selected size tier through its `data-size` token.
 
 ## Ownership
 - Markup/API: `initials-rail.js`
