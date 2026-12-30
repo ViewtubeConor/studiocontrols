@@ -299,6 +299,15 @@
     return button;
   }
 
+  function createToolboxTransformSpinButton({ label="Rotating four-arrow transform", disabled=false }={}) {
+    return createToolboxTransformButton({
+      spinning: true,
+      label,
+      disabled,
+      className: "sc-rail-element sc-rail-element--icon-button sc-rail-element--toolbox-transform sc-rail-element--toolbox-transform-spin"
+    });
+  }
+
   function createAmPmToggleRail({
     value="AM", disabled=false, onChange=()=>{},
     railClass="sc-ampm-toggle-rail",
@@ -498,13 +507,9 @@
 
     addElement(
       "toolbox-transform-spin-rail-button",
-      "Toolbox Transform Spin Rail Button",
-      "A continuously rotating four-arrow transform. The outward icon smoothly cross-fades into the inward icon over 600 ms, then reverses back to outward over 600 ms.",
-      createToolboxTransformButton({
-        expanded: false,
-        spinning: true,
-        label: "Continuously spinning toolbox transform"
-      }),
+      "Rotating Four-Arrow Rail Button",
+      "A continuously rotating four-arrow rail button. The outward and inward arrow forms cross-fade through one full rotation cycle.",
+      createToolboxTransformSpinButton(),
       { motion: "toolbox-spin-fade-loop-1200ms", tierSupport: "all-eight" }
     );
 
@@ -522,6 +527,7 @@
     createIconButton,
     createDownloadButton,
     createToolboxTransformButton,
+    createToolboxTransformSpinButton,
     createAmPmToggleRail,
     iconRailMarkup,
     disclosureRailMarkup,
