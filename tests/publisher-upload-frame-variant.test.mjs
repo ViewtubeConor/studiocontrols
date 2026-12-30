@@ -9,7 +9,7 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 test("Publisher upload frame is registered as a distinct variant beside the existing frame", () => {
   assert.match(app, /StudioUploadFrame\(id, variant = "default"\)/);
   assert.match(app, /StudioUploadFrameVariants/);
-  assert.match(app, /data-variant="publisher"/);
+  assert.match(app, /StudioUploadFrame\(id \+ "-publisher", "publisher"\)/);
   assert.match(app, /PUBLISHER VARIANT/);
 });
 
@@ -28,7 +28,7 @@ test("Publisher filename badge supports upload/image rails and measured two-line
 });
 
 test("the existing upload frame remains available and shared eight-tier sizing is unchanged", () => {
-  assert.match(app, /data-variant="default"/);
+  assert.match(app, /StudioUploadFrame\(id, "default"\)/);
   assert.match(app, /const SIZE_TIERS = Object\.freeze\(\["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"\]\)/);
   assert.ok(html.includes("./upload-frame.css"));
 });
