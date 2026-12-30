@@ -159,6 +159,46 @@
 }
 .sc-video-catalog-option__tags .vt-studio-split-left-spectrum-tag__text { display: block; min-width: 0; overflow: hidden; text-overflow: clip; }
 
+/* Expanded ViewTube icon-spectrum tag bracket: 20px height, 16px type, 14px icon. */
+.sc-video-catalog-option__tags > .vt-studio-split-left-spectrum-tag.is-20px {
+  --vt-sl-tag-h: 20px;
+  --vt-sl-tag-radius: 5px;
+  --vt-sl-tag-font: 16px;
+  --vt-sl-tag-icon: 14px;
+  --vt-sl-tag-pad: 5px;
+  --vt-sl-tag-gap: 4px;
+}
+
+/* Both catalog tag brackets are shown together as a reusable size reference below the dropdown. */
+.sc-video-catalog-tag-size-specimen {
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #c7c7c2;
+  background: #f8f8f5;
+}
+.sc-video-catalog-tag-size-specimen__heading,
+.sc-video-catalog-tag-size-specimen__label {
+  font-size: 10px;
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.sc-video-catalog-tag-size-specimen__label { color: #555; }
+.sc-video-catalog-tag-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 20px;
+  padding: 0;
+  overflow: visible;
+}
+
 /* Selected row: 25% primary tint. Hover on other rows stays the lighter 15% tint. No check mark. */
 .sc-video-catalog-option[data-selected="true"] { background: var(--sc-vc-row-selected); }
 .sc-video-catalog-option:hover { background: color-mix(in srgb, var(--sc-primary) 15%, white); }
