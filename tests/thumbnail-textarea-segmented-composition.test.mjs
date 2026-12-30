@@ -45,3 +45,22 @@ test("composition script parses and loads after dependencies and before library 
   assert.ok(html.indexOf("./thumbnail-textarea-segmented-composition.js") < html.indexOf("./library-groups.js"));
   assert.ok(html.includes("./thumbnail-textarea-segmented-composition.css"));
 });
+
+test("composition uses native inner-section disclosures and canonical rails, not hand-built multi-section rails", async () => {
+  const js = await read("../thumbnail-textarea-segmented-composition.js");
+  assert.match(js, /createElement\("details"\)/);
+  assert.match(js, /className = "sc-inner-section"/);
+  assert.match(js, /window\.StudioIcon\.innerRail/);
+  assert.doesNotMatch(js, /cloneNode\(true\)[\s\S]{0,180}sc-composition-section-rail/);
+  assert.doesNotMatch(js, /addEventListener\("click", \(event\) => \{[\s\S]*?sectionHeader/);
+});
+
+test("composition CSS has no invalid trailing-comma selector lists and leaves child geometry canonical", async () => {
+  const css = await read("../thumbnail-textarea-segmented-composition.css");
+  assert.doesNotMatch(css, /,\s*\n\s*\}/);
+  assert.doesNotMatch(css, /,\s*\n\s*\n\s*\}/);
+  assert.doesNotMatch(css, /\.sc-composition-section-rail/);
+  assert.doesNotMatch(css, /height:\s*var\(--sc-medium-height\)/);
+  assert.match(css, /\.sc-inner-section/);
+});
+
