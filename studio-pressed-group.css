@@ -1,0 +1,32 @@
+/* Studio pressed-in button group: rows are one tier component tall and every text value comes from the global tier tokens.
+   Pressed shadow = 75% black + 25% of the pressed row's fill, then 75% opaque. */
+.sc-pressed-group{
+  --sc-pressed-fill:var(--sc-primary);
+  --sc-pressed-shadow:color-mix(in srgb,color-mix(in srgb,#000 75%,var(--sc-pressed-fill) 25%) 75%,transparent);
+  --sc-pressed-shift-x:calc(var(--sc-height)*.227273);
+  --sc-pressed-shift-y:calc(var(--sc-height)*.034091);
+  --sc-pressed-overlap:.2;
+  --sc-pressed-ms:120ms;
+  display:flex;flex-direction:column;box-sizing:border-box;width:max-content;min-width:calc(var(--sc-height)*3.363636);max-width:100%;
+  overflow:hidden;border:var(--sc-stroke) solid var(--sc-border,#000);border-radius:var(--sc-radius);background:var(--sc-pressed-fill);
+  color:var(--sc-border,#000);font-family:var(--sc-font);
+}
+.sc-pressed-group *,.sc-pressed-group *::before,.sc-pressed-group *::after{box-sizing:border-box}
+.sc-pressed-specimens{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--sc-space,4px)*4)}
+.sc-pressed-row{
+  --sc-pressed-inset:0px;
+  position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:var(--sc-height);min-height:var(--sc-height);
+  margin:0;padding:0 calc(var(--sc-height)*.181818);border:0;border-radius:0;overflow:hidden;background:var(--sc-pressed-fill);color:inherit;
+  font-family:var(--sc-font);font-size:var(--sc-font-size);font-weight:var(--sc-weight);line-height:var(--sc-line);letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);text-align:left;white-space:nowrap;cursor:pointer;-webkit-text-stroke:var(--sc-text-stroke) currentColor;-webkit-tap-highlight-color:transparent;
+}
+.sc-pressed-row+.sc-pressed-row{--sc-pressed-inset:var(--sc-stroke);border-top:var(--sc-stroke) solid var(--sc-border,#000)}
+.sc-pressed-row{--sc-pressed-band:calc((var(--sc-height) - var(--sc-pressed-inset) - var(--sc-font-size))/2 + var(--sc-pressed-shift-y) + var(--sc-font-size)*(.137 + .727*var(--sc-pressed-overlap)))}
+.sc-pressed-label{position:relative;z-index:1;display:block;transition:transform var(--sc-pressed-ms) ease}
+.sc-pressed-row::before,.sc-pressed-row::after{content:"";position:absolute;z-index:2;pointer-events:none;background:var(--sc-pressed-shadow);opacity:0;transition:opacity var(--sc-pressed-ms) ease}
+.sc-pressed-row::before{top:0;right:0;left:0;height:var(--sc-pressed-band)}
+.sc-pressed-row::after{top:var(--sc-pressed-band);bottom:0;left:0;width:calc(var(--sc-stroke)*2)}
+.sc-pressed-row[aria-checked="true"]::before,.sc-pressed-row[aria-checked="true"]::after{opacity:1}
+.sc-pressed-row[aria-checked="true"] .sc-pressed-label{transform:translate(var(--sc-pressed-shift-x),var(--sc-pressed-shift-y))}
+.sc-pressed-row:focus-visible{z-index:3;outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--sc-secondary);outline-offset:calc(var(--sc-stroke)*-1)}
+@media (prefers-reduced-motion: reduce){.sc-pressed-label,.sc-pressed-row::before,.sc-pressed-row::after{transition:none}}
