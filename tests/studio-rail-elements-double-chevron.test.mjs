@@ -21,12 +21,11 @@ test("double-chevron actions share canonical chevron rail button and glyph styli
   assert.doesNotMatch(railStyles, /\.sc-rail-element--double-chevron:active:not\(:disabled\) \{ background:var\(--sc-secondary\); \}/);
 });
 
-test("both double-chevron buttons are mounted in the visible Rail Elements specimen", () => {
-  assert.match(appSource, /data-chevron-square="double-left"/);
-  assert.match(appSource, /data-chevron-square="double-right"/);
-  assert.match(appSource, /orientation\.startsWith\("double-"\)/);
-  assert.match(appSource, /createDoubleChevronRail\(\{/);
-  assert.match(appSource, /railElements\.querySelectorAll\("\[data-chevron-square\]"\)/);
+test("both double-chevron buttons are mounted in the canonical Rail Elements gallery", () => {
+  assert.match(railSource, /\["left",\s*"right"\]\.forEach\(direction => \{/);
+  assert.match(railSource, /"double-chevron-" \+ direction \+ "-rail-action"/);
+  assert.match(railSource, /createDoubleChevronRail\(\{\s*direction,/);
+  assert.match(railSource, /label: firstLast \+ " page"/);
 });
 
 test("Rail Elements remains the third specimen in the Elements library group", () => {
