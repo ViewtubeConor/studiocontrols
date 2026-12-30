@@ -248,7 +248,10 @@
   animation:sc-rail-chevron-hold 1.15s ease-in-out infinite;
 }
 
-.sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon {
+.sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon svg,
+.sc-rail-element--reset[data-spin="true"] .vt-studio-side-counter__reset-icon svg {
+  display:block;
+  transform-origin:center;
   animation:sc-slider-reset-spin 480ms cubic-bezier(.4,0,.2,1);
 }
 
@@ -277,7 +280,9 @@
   .sc-rail[data-chevron-rail="true"] > svg,
   .sc-inner-section-rail .sc-chevron,
   .sc-rail-chevron > svg,
-  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon,
+  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon svg,
+  .sc-rail-element--reset[data-spin="true"] .vt-studio-side-counter__reset-icon svg,
+  .sc-rail-element--x[data-flash-negative="true"],
   .sc-square-icon-button,
   .sc-square-icon-button *,
   .sc-chevron-button-rail > button[data-chevron-pop="true"] svg {
@@ -565,5 +570,61 @@
   .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon--inward {
     opacity:0;
     transform:rotate(180deg) scale(.75);
+  }
+}
+
+
+/* X action rail Element: same square track and exact chevron stroke token. */
+.sc-rail-element--x {
+  flex:0 0 var(--sc-rail-size);
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
+  background:var(--sc-rail-bg, var(--sc-secondary));
+  color:var(--sc-rail-icon-color, #000);
+}
+.sc-rail-element--x:disabled {
+  background:var(--sc-rail-bg, var(--sc-secondary));
+  color:var(--sc-rail-disabled-foreground);
+  cursor:not-allowed;
+}
+.sc-rail-element--x .sc-rail-element__x-icon,
+.sc-rail-element--x .sc-rail-x__glyph {
+  display:grid;
+  place-items:center;
+  width:var(--sc-rail-glyph-size);
+  height:var(--sc-rail-glyph-size);
+}
+.sc-rail-element--x .sc-rail-element__x-icon svg,
+.sc-rail-element--x .sc-rail-x__glyph {
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-rail-chevron-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform:none;
+  transform-origin:center;
+}
+.sc-rail-element--x[data-flash-negative="true"] {
+  animation:sc-rail-x-negative-flash 900ms ease-in-out;
+}
+@keyframes sc-rail-x-negative-flash {
+  0%, 100% {
+    background:var(--sc-rail-bg, var(--sc-secondary));
+    color:var(--sc-rail-icon-color, #000);
+  }
+  8%, 18%, 48%, 58%, 88%, 96% {
+    background:#000;
+    color:#fff;
+  }
+  28%, 38%, 68%, 78% {
+    background:var(--sc-rail-bg, var(--sc-secondary));
+    color:var(--sc-rail-icon-color, #000);
   }
 }
