@@ -54,3 +54,8 @@ Add an HTML comment near the document start with:
 - status: exploratory, approved, superseded, or donor-reference.
 
 Keep the document independently openable, with responsive viewport metadata and self-contained CSS/JS where practical.
+
+
+## Vault Studio Components reconstruction
+
+- `vault-studio-components-reconstruction.html` — standalone exploratory reconstruction of the requested Vault Studio source designs from `vault-studio-components.html`, sections 3, 6, 13, 17, 18 and 24. Includes all four Progress Bar variants, standalone Drop Zone, Import composition, Workbench Slider Bars, rounded aspect-ratio segmented group, individual Storyboard Thumbnail and reel, Color Picker Row, and Spectrum Strip. Production implementation: `vault-studio-components.js` / `vault-studio-components.css`; contract: `docs/vault-studio-components.md`; tests: `tests/vault-studio-components.test.mjs`.
