@@ -132,3 +132,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Location Input
 
 - `compositions/location-input-demo-2026-12-30.html` — self-contained searchable Location Input reference with local mock data, keyboard selection, ranked results and injectable provider example. Status: exploratory library specimen; no production integration.
+
+
+## Vault Card Fields & Toolbox Switches
+
+- `vault/vault-card-field-toolbox-switches.html` — source-backed reconstruction of the `Sw()` setting box, the four Card Fields toggles and the twelve Toolbox toggles from `viewtube_vault_libraryx 3.html`. The switch reuses the canonical round Studio Binary Controls family. Status: composition reference; production implementation and tests are maintained separately.

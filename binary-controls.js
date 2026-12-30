@@ -263,6 +263,44 @@
     }
   });
 
+  // Canonical round/solid switch factory for compositions and other consumers.
+  // Geometry, Pair A/Pair B colors, focus and disabled styling remain owned by
+  // the Binary Controls family stylesheet.
+  globalThis.StudioBinaryControls = Object.freeze({
+    createSwitch({ id, label = "Switch", checked = false, size = "standard", disabled = false } = {}) {
+      let on = Boolean(checked);
+      const control = makeControl({ kind: "switch", shape: "round", skin: "solid", checked: on });
+      control.dataset.size = size;
+      control.dataset.state = on ? "on" : "off";
+      if (id) control.id = id;
+      control.setAttribute("aria-label", label);
+      control.disabled = Boolean(disabled);
+
+      const set = (next, emit) => {
+        const value = Boolean(next);
+        if (value === on) return;
+        on = value;
+        control.classList.toggle("is-on", on);
+        control.setAttribute("aria-checked", String(on));
+        control.setAttribute("aria-pressed", String(on));
+        control.dataset.state = on ? "on" : "off";
+        if (emit) {
+          control.dispatchEvent(new CustomEvent("switchchange", {
+            bubbles: true,
+            detail: { checked: on, id: id || null }
+          }));
+        }
+      };
+
+      control.addEventListener("click", () => {
+        if (!control.disabled) set(!on, true);
+      });
+      control.setChecked = (next) => set(next, true);
+      control.getChecked = () => on;
+      return control;
+    }
+  });
+
   function addRow(parent, component, controls) {
     const row = document.createElement("div");
     row.className = "sc-binary-matrix-row";

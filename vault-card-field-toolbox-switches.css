@@ -1,0 +1,76 @@
+/* Vault Card Fields + Toolboxes composition.
+   The box owns only its perimeter, spacing and label placement.
+   The rounded switch remains owned by Binary Controls. */
+.sc-vault-card-field-toolbox-switches {
+  width: 100%;
+  min-width: 0;
+}
+
+.sc-vault-settings__group + .sc-vault-settings__group {
+  margin-top: calc(var(--sc-height) * .272727);
+}
+
+.sc-vault-settings__group-title {
+  margin: 0 0 calc(var(--sc-height) * .136364);
+  color: #000;
+  font-family: var(--sc-font);
+  font-size: max(var(--sc-micro-font), calc(var(--sc-font-size) * .263158));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.sc-vault-settings__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: calc(var(--sc-height) * .136364);
+  width: 100%;
+  min-width: 0;
+}
+
+.sc-vault-setting {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(var(--sc-height) * .181818);
+  width: max-content;
+  max-width: 100%;
+  min-height: calc(var(--sc-height) + (var(--sc-stroke) * 2) + (var(--sc-height) * .181818));
+  margin: 0;
+  padding: calc(var(--sc-height) * .090909) calc(var(--sc-height) * .181818);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-body);
+  color: #000;
+}
+
+.sc-vault-setting .sc-binary-control {
+  flex: 0 0 auto;
+}
+
+.sc-vault-setting__label {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: #000;
+  font-family: var(--sc-font);
+  font-size: max(var(--sc-micro-font), calc(var(--sc-font-size) * .315789));
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+@media (max-width: 340px) {
+  .sc-vault-setting {
+    flex-basis: 100%;
+  }
+}

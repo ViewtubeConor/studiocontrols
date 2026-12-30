@@ -62,6 +62,9 @@ npm test
 - `calendar-thumbnail-event-chip.js` / `calendar-thumbnail-event-chip.css` — ViewTube-derived thumbnail event chip Element; inherits all eight global tiers and uses a scoped 16:9 media-face exception
 - `docs/calendar-thumbnail-event-chip-element.md` — event-chip anatomy, global-token inheritance, API and fixed media-ratio exception
 - `vault-studio-components.js` / `vault-studio-components.css` — source-led Vault Progress Bar variants, Drop Zone, Workbench Slider Bars, aspect-ratio segmented buttons, Storyboard Thumbnail/Reel, Color Picker Row and Spectrum Strip
+- `vault-card-field-toolbox-switches.js` / `vault-card-field-toolbox-switches.css` — Card Fields (TAGS, NOTES, SIZE, STAGE) and twelve Toolbox setting boxes; each reuses the canonical round Studio Binary Controls switch
+- `docs/vault-card-field-toolbox-switches.md` — source mapping, composition ownership, eight-tier inheritance and interaction contract
+- `reference-html/vault/vault-card-field-toolbox-switches.html` — standalone source-backed Card Fields and Toolboxes composition reference
 - `docs/vault-studio-components.md` — Vault component source mapping, ownership, interaction contracts and acceptance gates
 - `reference-html/vault/vault-studio-components-reconstruction.html` — standalone exploratory Vault component reconstruction
 - `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action

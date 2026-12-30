@@ -186,12 +186,13 @@
         '[data-primitive="StudioVaultImportComposition"]',
         '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioVaultSplitGrid"]',
+        '[data-primitive="StudioVaultCardFieldToolboxSwitches"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
         '[data-primitive="StudioKanbanComposition"]',
         "#component-grid"
       ],
-      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid" }
+      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid", StudioVaultCardFieldToolboxSwitches: "Vault Card Fields & Toolboxes" }
     }
   ];
 
