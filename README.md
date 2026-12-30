@@ -50,6 +50,9 @@ npm test
 - `docs/vault-asset-grid-composition.md` — Vault Asset Grid ownership, Standard reference tier, Supreme child origins and interaction contract
 - `reference-html/vault/vault-asset-grid-standard.html` — approved standalone Standard composition reference
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
+- `vault-studio-components.js` / `vault-studio-components.css` — source-led Vault Progress Bar variants, Drop Zone, Workbench Slider Bars, aspect-ratio segmented buttons, Storyboard Thumbnail/Reel, Color Picker Row and Spectrum Strip
+- `docs/vault-studio-components.md` — Vault component source mapping, ownership, interaction contracts and acceptance gates
+- `reference-html/vault/vault-studio-components-reconstruction.html` — standalone exploratory Vault component reconstruction
 - `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action
 - `editable-closeable-badges.js` / `editable-closeable-badges.css` — clones the canonical Tags subgroup 2 badge and inserts a pencil button using the exact same circular close-button class and geometry
 - `docs/editable-closeable-badge.md` — editable tag anatomy, source reuse, API and verification contract
