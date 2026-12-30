@@ -14,15 +14,18 @@ test("composition is registered in Compositions and cross-linked from Modules", 
   assert.ok(compositions.includes("StudioThumbnailTextAreaSegmentedComposition"));
 });
 
-test("composition uses a Standard outer header and a Medium-reference interior", async () => {
+test("composition uses Standard size for every building block and module", async () => {
   const js = await read("../thumbnail-textarea-segmented-composition.js");
   assert.ok(js.includes('header.dataset.size = "standard"'));
   assert.ok(js.includes('querySelector(".sc-split-label")'));
-  assert.ok(js.includes('composition.dataset.sizeTierBase = "medium"'));
-  assert.ok(js.includes('composition.dataset.sizeTierPolicy = "preserve-ratios"'));
+  assert.ok(js.includes('composition.dataset.sizeTierBase = "standard"'));
+  assert.ok(js.includes('composition.dataset.sizeTierPolicy = "standard"'));
+  assert.ok(js.includes('setStandardSizeTree(composition)'));
+  assert.ok(js.includes('factory.multiSection'));
+  assert.ok(js.includes('factory.topSplitTextArea'));
   for (const section of ['key: "thumbnail"', 'key: "textarea"', 'key: "segmented"']) assert.ok(js.includes(section));
   assert.ok(js.includes("artwork.createDetailed"));
-  assert.ok(js.includes("sc-module-body-textarea"));
+  assert.ok(js.includes("sc-top-split-textarea-module"));
   assert.ok(js.includes(".sc-thumbnail-module-segments"));
 });
 
@@ -63,4 +66,26 @@ test("composition CSS has no invalid trailing-comma selector lists and leaves ch
   assert.doesNotMatch(css, /\.sc-composition-section-rail/);
   assert.doesNotMatch(css, /^\s*height:\s*var\(--sc-medium-height\)/m);
   assert.match(css, /\.sc-inner-section/);
+});
+
+test("interior uses the canonical StudioMultiSectionModule with a top-split text-area module body", async () => {
+  const js = await read("../thumbnail-textarea-segmented-composition.js");
+  const app = await read("../app.js");
+  assert.ok(js.includes("factory.multiSection"));
+  assert.ok(js.includes("factory.topSplitTextArea"));
+  assert.ok(js.includes('key: "textarea"'));
+  assert.ok(app.includes("multiSection: StudioMultiSectionModule"));
+  assert.ok(app.includes("topSplitTextArea: StudioTopSplitTextAreaModule"));
+  assert.ok(app.includes("section.content"));
+  assert.ok(app.includes("data-vt-library-component=\\"StudioMultiSectionModule\\""));
+});
+
+test("all composition descendants are explicitly normalized to Standard without changing the thumbnail ratio", async () => {
+  const js = await read("../thumbnail-textarea-segmented-composition.js");
+  const css = await read("../thumbnail-textarea-segmented-composition.css");
+  assert.ok(js.includes('node.dataset.size = "standard"'));
+  assert.ok(js.includes('node.dataset.sizeTierOrigin = "standard"'));
+  assert.ok(css.includes("var(--sc-standard-height)"));
+  assert.ok(css.includes("aspect-ratio:16 / 9"));
+  assert.doesNotMatch(css, /--sc-medium-(?:height|stroke|radius|font|text-stroke|icon-stroke)/);
 });
