@@ -49,11 +49,14 @@
   margin:0;
   padding:0;
   border:0;
-  border-bottom:var(--sc-medium-stroke) solid var(--sc-border);
+  border:0;
   background:#fff;
 }
 .sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section:last-child > .sc-composition-inner-panel {
   border-bottom:0;
+}
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section + .sc-composition-inner-section > .sc-inner-section-head {
+  border-top:0;
 }
 .sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-thumbnail-module-preview {
   display:block;
