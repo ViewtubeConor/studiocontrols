@@ -36,13 +36,6 @@ Object.assign(root.dataset, {
 root.innerHTML =
   '<div class="sc-section-head"><h2>VAULT SPLIT RAIL GRID</h2><p>SPLIT RAIL ICON GRID · STANDARD TYPE BADGE · PIN STRIP · SUPREME X CHECKBOX · VIDEO CATALOG BADGES · SPECTRUM TAGS</p></div>' +
   '<div class="vsg__frame">' +
-    '<div class="vsg__toolbar">' +
-      '<div class="vsg__ratio" role="group" aria-label="Preview aspect ratio">' +
-        '<button class="sc-control sc-button" type="button" data-ratio="1:1" aria-pressed="false" data-size="standard" data-fixed-size="standard">1:1</button>' +
-        '<button class="sc-control sc-button" type="button" data-ratio="16:9" aria-pressed="true" data-size="standard" data-fixed-size="standard">16:9</button>' +
-      '</div>' +
-      '<div class="vsg__count" role="status" aria-live="polite"></div>' +
-    '</div>' +
     '<div class="vsg__viewport" role="region" aria-label="Vault assets" tabindex="0">' +
       '<div class="vsg__grid" role="grid" aria-label="Vault asset split rail grid">' +
         '<div class="vsg__row vsg__head" role="row"></div>' +
@@ -54,7 +47,6 @@ root.innerHTML =
 const grid = root.querySelector(".vsg__grid");
 const head = root.querySelector(".vsg__head");
 const body = root.querySelector(".vsg__body");
-const count = root.querySelector(".vsg__count");
 const live = root.querySelector(".vsg__live");
 
 const checkbox = (asset, all = false) => {
@@ -171,13 +163,12 @@ const sync = () => {
     r.classList.toggle("is-selected", state.selected.has(id));
     r.classList.toggle("is-pinned", state.pinned.has(id));
   });
-  root.querySelectorAll("[data-ratio]").forEach((n) => n.setAttribute("aria-pressed", String(n.dataset.ratio === state.ratio)));
   root.dataset.ratio = state.ratio;
-  count.textContent = state.selected.size + " OF " + state.assets.length + " SELECTED · " + state.pinned.size + " PINNED";
 };
 
 // Face (Supreme) and badge (Standard) heights come from the tier-scoped children, so the composition keeps its mixed-tier ratios.
 const fitTitleColumn = () => {
+  if (!grid.getClientRects().length) return; // hidden (closed <details>): keep the max-content fallback, never write 0px
   const probe = make("span", "vsg__title");
   probe.style.cssText = "position:absolute;visibility:hidden;display:inline-block;white-space:nowrap;padding:0;overflow:visible";
   grid.append(probe);
@@ -216,12 +207,6 @@ const scheduleMetrics = () => { cancelAnimationFrame(frame); frame = requestAnim
 root.addEventListener("click", (event) => {
   const b = event.target.closest("button");
   if (!b || !root.contains(b)) return;
-  if (b.dataset.ratio) {
-    state.ratio = b.dataset.ratio;
-    state.assets.forEach((a) => rows.get(a.id).querySelector(".vsg__cell--preview").firstElementChild.replaceWith(preview(a)));
-    sync();
-    return;
-  }
   if (b.dataset.assetPin) {
     event.stopPropagation();
     const id = b.dataset.assetPin, on = !state.pinned.has(id);
@@ -249,6 +234,14 @@ state.assets.forEach(buildRow);
 host.append(root);
 if (typeof applyTier === "function") applyTier(document.querySelector("#size-tier")?.value || "standard");
 layout(false); sync(); updateMetrics();
+let lastWidth = 0;
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(() => {
+    const w = root.clientWidth;
+    if (w && w !== lastWidth) { lastWidth = w; scheduleMetrics(); }
+  }).observe(root);
+}
+document.addEventListener("toggle", (e) => { if (e.target.contains?.(root)) scheduleMetrics(); }, true);
 new MutationObserver(scheduleMetrics).observe(root, { subtree: true, attributes: true, attributeFilter: ["data-size"] });
 if (document.fonts?.ready) document.fonts.ready.then(scheduleMetrics);
 
