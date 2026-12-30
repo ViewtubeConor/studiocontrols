@@ -33,7 +33,7 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  background: #fff;
+  background: color-mix(in srgb, var(--sc-primary) 15%, #fff);
   border: 0;
   box-shadow: none;
   pointer-events: none;
@@ -108,8 +108,25 @@
 @media (max-width: 700px) {
   .sc-fillbar-variants { grid-template-columns: minmax(0, 1fr); }
 }
+@keyframes sc-fillbar-arrow-cycle {
+  0%, 33.333% { transform: translateY(-3px); }
+  33.334%, 66.666% { transform: translateY(0); }
+  66.667%, 100% { transform: translateY(3px); }
+}
+.sc-fillbar-control[data-animating="true"] [data-fillbar-arrow] {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:sc-fillbar-arrow-cycle 3s linear infinite;
+}
+.sc-fillbar-control > .sc-rail {
+  background:var(--sc-secondary);
+}
+.sc-fillbar-control > .sc-slider-readout {
+  background:var(--sc-secondary);
+}
 @media (prefers-reduced-motion: reduce) {
   .sc-fillbar-progress { transition: none; }
+  .sc-fillbar-control[data-animating="true"] [data-fillbar-arrow] { animation:none; }
 }
 
 /* Specimen labels sit directly above each design; individual cards are intentionally unboxed. */
