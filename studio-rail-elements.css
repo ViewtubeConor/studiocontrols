@@ -522,3 +522,48 @@
 @media(prefers-reduced-motion:reduce) {
   .sc-rail-element--x[data-flash-negative="true"] { animation:none; }
 }
+
+
+/* Continuous Toolbox Transform specimen: one full 360-degree stack rotation
+   per 1200ms loop, with a 600ms outward-to-inward cross-fade and reversal. */
+.sc-rail-element--toolbox-transform[data-spinning="true"] {
+  cursor:default;
+}
+.sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-stack {
+  animation:sc-toolbox-transform-spin-fade-stack 1200ms linear infinite;
+}
+.sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon--outward {
+  animation:sc-toolbox-transform-spin-fade-outward 1200ms ease-in-out infinite;
+}
+.sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon--inward {
+  animation:sc-toolbox-transform-spin-fade-inward 1200ms ease-in-out infinite;
+}
+@keyframes sc-toolbox-transform-spin-fade-stack {
+  from { transform:rotate(45deg); }
+  to { transform:rotate(405deg); }
+}
+@keyframes sc-toolbox-transform-spin-fade-outward {
+  0%,100% { opacity:.8; transform:rotate(0deg) scale(1); }
+  50% { opacity:0; transform:rotate(180deg) scale(.75); }
+}
+@keyframes sc-toolbox-transform-spin-fade-inward {
+  0%,100% { opacity:0; transform:rotate(180deg) scale(.75); }
+  50% { opacity:.8; transform:rotate(360deg) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-stack,
+  .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon {
+    animation:none;
+  }
+  .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-stack {
+    transform:rotate(45deg);
+  }
+  .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon--outward {
+    opacity:.8;
+    transform:rotate(0deg) scale(1);
+  }
+  .sc-rail-element--toolbox-transform[data-spinning="true"] .sc-toolbox-transform-icon--inward {
+    opacity:0;
+    transform:rotate(180deg) scale(.75);
+  }
+}
