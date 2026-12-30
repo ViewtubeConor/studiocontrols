@@ -3,6 +3,7 @@ const PALETTE = ["#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47", "#C0F240", "#3FEE56
 // Lucide icon paths are embedded locally: no runtime CDN or icon-font dependency.
 const ICONS = {
   "sliders-horizontal": '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
+  eyedropper: '<path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m14 6 4 4"/><path d="m16 4 4 4"/><path d="M18 2l4 4-8 8-4-4z"/>',
   "panel-top": '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',

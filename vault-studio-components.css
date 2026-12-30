@@ -58,3 +58,53 @@
 .sc-vault-skipped svg{width:55%;height:55%}
 .sc-vault-story-reel{display:flex;gap:var(--sc-space);width:100%;overflow-x:auto;padding:2px}
 @media(max-width:520px){.sc-vault-slider{grid-template-columns:minmax(3.5em,4em) minmax(0,1fr) 2em}.sc-vault-story-reel{scroll-snap-type:x mandatory}.sc-vault-story-card{flex:0 0 78%;scroll-snap-align:start}}
+
+/* Color Picker Composition: Standard outer split shell, Medium canonical swatches. */
+.sc-vault-color-picker-shell{
+  display:grid;
+  align-items:stretch;
+  width:100%;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  overflow:hidden;
+  background:#fff;
+}
+.sc-vault-color-picker__viewport{
+  display:flex;
+  align-items:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  overflow:hidden;
+  padding:0 var(--sc-space);
+  background:#fff;
+}
+.sc-vault-color-picker__viewport>.sc-vault-color-row{
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  height:100%;
+  align-items:center;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:0;
+  scrollbar-width:thin;
+}
+.sc-vault-color-picker-shell .sc-vault-swatch{
+  flex:0 0 var(--sc-medium-height);
+  width:var(--sc-medium-height);
+  min-width:var(--sc-medium-height);
+  max-width:var(--sc-medium-height);
+  height:var(--sc-medium-height);
+  min-height:var(--sc-medium-height);
+  max-height:var(--sc-medium-height);
+  border:var(--sc-medium-stroke) solid var(--sc-border);
+  border-radius:var(--sc-medium-radius);
+}
+.sc-vault-color-picker-shell .sc-vault-swatch[aria-pressed=true]{
+  box-shadow:inset 0 0 0 var(--sc-medium-stroke) #fff;
+}
+.sc-vault-color-picker-shell[data-split="left"]>.sc-vault-color-picker__viewport{
+  grid-column:2;
+}

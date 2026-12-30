@@ -99,13 +99,37 @@
   workbenchVariants.append(standardVariant,splitVariant);
   row(elements,"workbench-slider","Workbench Slider Bar","One canonical tier-height adjustment bar, with a split-rail value variant using the shared Number Control value face.",workbenchVariants,{category:"number-controls"});
 
-  const picker=document.createElement("div");picker.className="sc-vault-color-row";picker.setAttribute("role","group");picker.setAttribute("aria-label","Color picker");
-  COLORS.forEach((color,i)=>{
-    const b=document.createElement("button");b.type="button";b.className="sc-control sc-button sc-square-icon-button sc-vault-swatch";b.style.setProperty("--swatch",color);b.setAttribute("aria-label","Color "+(i+1));b.setAttribute("aria-pressed",i===7?"true":"false");
-    b.addEventListener("click",()=>picker.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
-    picker.append(b);
-  });
+  const createColorSwatches=({label="Color picker",medium=false}={})=>{
+    const picker=document.createElement("div");picker.className="sc-vault-color-row";picker.setAttribute("role","group");picker.setAttribute("aria-label",label);
+    COLORS.forEach((color,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="sc-control sc-button sc-square-icon-button sc-vault-swatch";b.style.setProperty("--swatch",color);b.setAttribute("aria-label","Color "+(i+1));b.setAttribute("aria-pressed",i===7?"true":"false");
+      if(medium){b.dataset.size="medium";b.dataset.fixedSize="medium";}
+      b.addEventListener("click",()=>picker.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
+      picker.append(b);
+    });
+    return picker;
+  };
+  const createColorPickerShell=(split="none",label="Color picker")=>{
+    const shell=document.createElement("div");
+    shell.className="sc-control sc-split-shell sc-split-control sc-vault-color-picker-shell";
+    shell.dataset.geometry="shared-split";
+    shell.dataset.vtStudioControl="true";
+    shell.dataset.vtStudioSplit=split;
+    shell.dataset.split=split;
+    shell.dataset.size="standard";
+    shell.setAttribute("role","group");
+    shell.setAttribute("aria-label",label);
+    if(split==="left") shell.append(document.createRange().createContextualFragment(window.StudioIcon.rail("eyedropper","start")));
+    const viewport=document.createElement("div");
+    viewport.className="sc-vault-color-picker__viewport";
+    viewport.append(createColorSwatches({label,medium:true}));
+    shell.append(viewport);
+    return shell;
+  };
+  const picker=createColorSwatches();
   row(colorComponents,"color-picker-row","Color Picker Row","Standalone twelve-choice single-row selector; selected state is exposed accessibly.",picker,{category:"color-selection"});
+  row(colorComponents,"color-picker-composition","Color Picker","Standard-height white shell composition containing Medium square palette buttons in a horizontal scroll row.",createColorPickerShell("none","Color picker"),{category:"color-selection"});
+  row(colorComponents,"color-picker-composition-split-left","Split-left Color Picker","The same Standard shell and Medium palette row, with a canonical eyedropper icon rail on the left.",createColorPickerShell("left","Split-left color picker"),{category:"color-selection"});
 
   const spectrum=document.createElement("div");spectrum.className="sc-control sc-vault-spectrum";spectrum.setAttribute("role","group");spectrum.setAttribute("aria-label","Spectrum strip");
   COLORS.forEach((color,i)=>{
