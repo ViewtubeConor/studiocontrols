@@ -37,8 +37,8 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   assert.match(html, /data-size="\$\{size\}"/);
   assert.match(composition, /--kcl-control-h:/);
   assert.match(composition, /countLabel:'tasks'/);
-  assert.match(html, /\.sv-mod-body\\{padding:var\\(--pad\\)/);
-  assert.match(html, /\.sv-mod-title\\{display:flex;align-items:center;padding:0 var\\(--pad\\)/);
+  assert.match(html, /\.sv-mod-body\{padding:var\(--pad\)/);
+  assert.match(html, /\.sv-mod-title\{display:flex;align-items:center;padding:0 var\(--pad\)/);
   assert.match(composition, /squareIconButton\(\{icon:'check'/);
   assert.match(composition, /role:'checkbox'/);
   assert.match(composition, /squareIconButton\(\{icon:'x'/);
