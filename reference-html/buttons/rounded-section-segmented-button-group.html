@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rounded-section Segmented Button Group — Studio Controls</title>
+<!-- Purpose: standalone specimen for tier-rounded segmented button sections. Source: rounded segmented group feature branch, 2026-12-30. Status: exploratory reference; production specimen lives in segmented-controls.js. -->
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 12px;background:#fff;color:#000;font-family:Inter,Arial,sans-serif}
+main{max-width:900px;margin:auto}h1{font-size:clamp(22px,4vw,36px);font-weight:1000;text-transform:uppercase}p{font-size:12px;line-height:1.5}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:20px 0}.controls label{font-size:11px;font-weight:900}.controls select{height:36px;border:2px solid #000;border-radius:4px;font-weight:900}
+.specimen{display:grid;gap:14px}.row{display:flex;align-items:stretch;gap:0;min-width:0}
+.segment{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 max-content;min-width:max-content;height:var(--h);padding:0 .6em;border:var(--s) solid #000;border-radius:var(--r);margin-right:calc(0px - var(--s));background:var(--primary);color:#000;font-size:var(--f);font-weight:1000;white-space:nowrap;cursor:pointer}
+.segment:last-child{margin-right:0}.segment:not(:last-child)::after{content:"";position:absolute;z-index:2;inset-block:var(--r);right:calc(0px - var(--s));width:var(--s);background:#000;pointer-events:none}
+.segment[aria-pressed=true]{background:var(--secondary)}.segment:focus-visible{outline:var(--s) solid var(--secondary);outline-offset:2px;z-index:4}
+.note{margin-top:18px;color:#555;font-size:11px}
+[data-tier=micro]{--h:12px;--s:1px;--r:2px;--f:10px}[data-tier=mini]{--h:20px;--s:1.5px;--r:3px;--f:17.5px}
+[data-tier=compact]{--h:28px;--s:2px;--r:4px;--f:24px}[data-tier=medium]{--h:36px;--s:3px;--r:6px;--f:30px}
+[data-tier=standard]{--h:44px;--s:3px;--r:6px;--f:38px}[data-tier=supreme]{--h:60px;--s:3px;--r:6px;--f:52px}
+[data-tier=macro]{--h:76px;--s:5px;--r:8px;--f:66px}[data-tier=titanic]{--h:92px;--s:6px;--r:12px;--f:80px}
+</style>
+</head>
+<body data-tier="standard">
+<main>
+<h1>Rounded-section Segmented Button Group</h1>
+<p>Each section retains the global corner radius for its selected tier. Adjacent sections overlap by one stroke to share a single-weight side seam; the visible vertical divider is inset from the top and bottom by the tier radius.</p>
+<div class="controls"><label for="tier">GLOBAL SIZE</label><select id="tier"><option>micro</option><option>mini</option><option>compact</option><option>medium</option><option selected>standard</option><option>supreme</option><option>macro</option><option>titanic</option></select></div>
+<div class="specimen" role="group" aria-label="Rounded-section segmented button group">
+<div class="row"><button class="segment" aria-pressed="false">DOCS</button><button class="segment" aria-pressed="true">VIDEO</button><button class="segment" aria-pressed="false">CONTENT</button><button class="segment" aria-pressed="false">FAVORITES</button></div>
+</div>
+<p class="note">Select a section to change its pressed state. Change GLOBAL SIZE to inspect all eight canonical tier geometries.</p>
+</main>
+<script>
+const root=document.body;document.querySelector("#tier").addEventListener("change",event=>{root.dataset.tier=event.target.value});
+document.querySelectorAll(".segment").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".segment").forEach(item=>item.setAttribute("aria-pressed",String(item===button)))}));
+</script>
+</body></html>
