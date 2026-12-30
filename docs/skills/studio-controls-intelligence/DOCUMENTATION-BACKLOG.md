@@ -268,7 +268,7 @@ Source: `reference-html/studio-controls-kanban-reconstruction.html` at `d808dab0
 | Priority | Design | Destination | Work |
 |---|---|---|---|
 | P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Promote the five-cell default and none/left/right/double split variants. Verify shared rail geometry, all eight global tiers, keyboard selection and accessible state. |
-| P1 | C4 Initials Rail | Elements | Implemented on `feat/kanban-c4-initials-rail-2026-12-29`; verify focused/full tests and all-tier browser behavior before marking complete. |
+| P1 | C4 Initials Rail | Badges | Merged via PR #443 as a non-interactive owner-identity badge; verify focused tests and all-tier browser behavior. |
 | P1 | C5 Stat Grid | Badges | Add a responsive composition of four coordinated stat badges. Each badge inherits the global defaults for its resolved tier; composition owns arrangement only. |
 | P2 | Kanban composition | Compositions | Integrate promoted A10, C4 and C5 only after their independent contracts and tier behavior are verified. |
 
