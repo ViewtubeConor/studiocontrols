@@ -35,7 +35,7 @@ test("C4 inherits canonical global size, typography, pair and geometry tokens", 
   assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
 });
 
-test("C4 is registered as an Elements subgroup and loaded before library grouping", () => {
+test("C4 is registered in the Badges library group and loaded before library grouping", () => {
   assert.ok(html.indexOf("initials-rail.js") < html.indexOf("library-groups.js"));
   assert.ok(html.includes("initials-rail.css"));
   assert.match(groups, /StudioInitialsRail/);
