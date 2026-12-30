@@ -494,3 +494,28 @@ A composition is integrated only when it has an explicit reference blueprint, or
 The global selector establishes the active scale. The composition reference blueprint establishes the original design identity. Original child tiers establish intended proportions. Property ownership determines which system controls each dimension. The resolver translates those relationships into canonical tiers. Components preserve their own geometry. Composition layout coordinates them into a coherent whole.
 
 **A composition is a designed system of independently owned parts, coordinated through an explicit reference blueprint and the shared canonical sizing system.**
+
+## 21. Building-block relationships and composition identity
+
+The taxonomy and reuse role are defined in [Building Blocks](./building-blocks.md). A building block is an existing Element, primitive, component, module, or composition reused as part of a larger design; it is not an extra hierarchy level. Preserve each child's identity and contract while declaring the relationships that make the arrangement work.
+
+For each child relationship that affects behavior, sizing, ownership, or maintenance, the blueprint should identify:
+- Stable child identity and canonical source.
+- Structural parent and placement/order.
+- Relationship type: contains, consumes, pairs, shares-perimeter-with, or depends-on.
+- Immutable child original tier and composition reference tier.
+- Existing scaling policy: follow-base, preserve-ratio, or fixed/property-scoped.
+- Composition-owned versus child-owned properties.
+- Explicit exceptions, consumers, dependencies, and evidence/status.
+
+### Structural relationships are not scaling policies
+
+Grouping, alignment, ordering, responsive reflow, and adaptive arrangement are structural/layout decisions owned by the composition. They do not add a tier-scaling policy or create a competing resolver. The sizing system remains limited to the established policies and the canonical resolver. Never store a resolved tier as the child's new origin or calculate from a previously resolved value.
+
+### Compound as a constrained assembly pattern
+
+A Compound is exactly two existing components assigned the same canonical tier in the reference configuration, directly connected and sharing one continuous outer perimeter. It is an assembly pattern, not a new taxonomy level or a general name for compositions. Preserve both child contracts and assign one owner to the shared perimeter/seam. If the arrangement does not meet every condition, classify it by its actual module/composition structure. See [Building Blocks](./building-blocks.md) and [Composition Ownership and Layout](./composition-ownership-and-layout.md).
+
+### Reference tier remains a structural decision
+
+The composition reference tier expresses the intended structural identity of the complete arrangement. It is not the maximum child tier. A composition may contain a Supreme child and a Compact child while retaining a Standard reference tier when Standard is the intended structural baseline. The immutable child origins and composition reference tier are separate blueprint facts; the existing resolver calculates any opt-in target from those original facts only.
