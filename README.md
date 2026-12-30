@@ -10,6 +10,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 - `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces.
 - `StudioSliderInput` — reset-left slider with divided up/down chevrons and an editable numeric value cell sharing the slider value.
 - `StudioDropdown` — single-select listbox and split-rail arrangements.
+- `StudioLocationInput` — searchable location combobox with ranked local results, eight-tier field/menu sizing and injectable provider seam.
 - `StudioTopSplitModule` — four header layouts, default/accent tone and separate white body.
 - `StudioCollapsingTopSplitModule` — native `details/summary` disclosure module.
 - `StudioSegmentedButton` — exclusive ALL / PROJECTS / CONTENT / DOCS / VIDEO / FAVORITES selection with measured, multi-row label fitting in standard and split-left layouts.
@@ -32,7 +33,10 @@ npm test
 
 ## Architecture
 
-- `tokens.css` — one local global token authority, pair variables and eight tiers
+- `tokens.css` — one local global token authority, pair variables, eight tiers and the explicitly scoped Location Input focus token
+- `location-input.js` / `location-input.css` — searchable combobox, ranked local mock provider, keyboard navigation and shared dropdown-layer integration
+- `docs/location-input.md` — Location Input ownership, behavior, provider and verification contract
+- `tests/location-input.test.mjs` — Location Input filtering and ranking regression tests
 - `studio-controls.css` — consolidated standalone geometry and states
 - `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional- and double-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border
 - `studio-fillbar.js` / `studio-fillbar.css` — canonical StudioFillBar renderer, seven variants, three-second progress animation and shared eight-tier split geometry

@@ -31,6 +31,7 @@
   --sc-focus-hold: 1500ms;
   --sc-field-rest: color-mix(in srgb, white 50%, var(--sc-primary) 50%);
   --sc-field-focus: color-mix(in srgb, white 70%, var(--sc-primary) 30%);
+  --sc-location-field-focus: color-mix(in srgb, white 85%, var(--sc-primary) 15%);
   --sc-split-input-clearance: 4px;
   --sc-textarea-min-height: 92px;
   --sc-textarea-line-height: .85;
