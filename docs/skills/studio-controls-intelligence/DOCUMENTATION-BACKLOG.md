@@ -90,8 +90,8 @@ Elements need a clear taxonomy and implementation contract, separate from full i
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P1.1 | Elements system overview and taxonomy | Create | Defines elements versus primitives, components, modules, and compositions; identifies canonical element registry |
-| P1.2 | Element authoring and change guide | Create | Covers admission, reuse, variants, sizing, source ownership, accessibility, and tests |
+| P1.1 | Elements system overview and taxonomy | Extend existing `element-architecture.md` and `elements-design-and-authoring-system.md` | Reconcile the existing taxonomy, source registry, and cross-links; do not create a competing overview or duplicate registry |
+| P1.2 | Element authoring and change guide | Extend existing `elements-design-and-authoring-system.md` | Keep admission, reuse, variants, sizing, source ownership, accessibility, tests, and maintenance in the existing specialist authority |
 | P1.3 | Element geometry and tier contract | Create or extend | Elements use canonical tier metrics and documented scoped exceptions |
 | P1.4 | Field-label system reference | Extend existing label work | Floating, fixed, side, and inline label variants; compatibility by control type; spacing and alignment |
 | P1.5 | Chevron rail reference | Create or extend | Up/down/left/right anatomy, divider rules, shared geometry, states, and usage |
@@ -107,7 +107,7 @@ Complete the specialist coverage without duplicating the primitive and family en
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P2.1 | Primitive inventory and source map | Extend building-blocks/source registry | Each primitive has one canonical source, family, dependencies, and test location |
+| P2.1 | Primitive inventory and source map | Extend `building-blocks.md` and `source-registry-template.md` | Each primitive has one canonical source, family, dependencies, test location, and linked parent/consumer relationships; building-block is a reuse role, not a taxonomy class |
 | P2.2 | Primitive sizing and geometry catalog | Extend | Every primitive's tier behavior and geometry are sourced from canonical metrics |
 | P2.3 | Buttons family reference | Create or extend | Standard, split, icon, and relevant special button variants documented |
 | P2.4 | Text-fields family reference | Create or extend | Single-line inputs, textareas, textboxes, containers, and label compatibility |
@@ -188,11 +188,11 @@ The composition sizing system and Interactive Checklist case study already exist
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P7.1 | Repository reconnaissance playbook | Extend task routing | Agent inspects branch, source files, dependencies, tests, and current work before edits |
+| P7.1 | Repository reconnaissance playbook | Extend existing task routing and PR reconciliation | Agent inspects branch, source files, dependencies, tests, current work, and design relationships before edits |
 | P7.2 | Element editing playbook | Create | Safe edit workflow with impact analysis and verification |
 | P7.3 | Primitive editing playbook | Extend primitive engineering | Safe primitive changes with family-wide regression |
 | P7.4 | Family editing playbook | Create | Variant-level work with shared-source and dependency checks |
-| P7.5 | Composition editing playbook | Extend composition routing | Composition blueprint, ownership, sizing, state, and all-tier validation |
+| P7.5 | Composition editing playbook | Extend existing composition routing and building-block crosswalk | Composition blueprint, child identity, ownership, sizing, state, parent/consumer relationships, and all-tier validation |
 | P7.6 | HTML-to-production workflow | Extend promotion guide | Prototype, review, approve, implement, compare, test, and promote gates |
 | P7.7 | Source-conflict resolution protocol | Create or extend adaptive governance | Resolves conflicts among user requirements, canonical docs, source, HTML, and legacy behavior |
 | P7.8 | Design decision record template/process | Create or extend templates | Captures decision, alternatives, rationale, scope, source, and migration impact |
@@ -259,17 +259,3 @@ A backlog item is complete only when:
 - Any superseded document is reconciled, redirected, or removed through an explicit change.
 
 **Operating instruction:** Treat this file as the living backlog. Update its status and paths as work lands. Do not generate the entire backlog mechanically; use it to plan coherent, reviewable batches.
-
-
-## 9. Kanban reconstruction promotion — A10, C4, C5
-
-Source: `reference-html/studio-controls-kanban-reconstruction.html` at `d808dab03bd29a203b180081e67e8774de31f946`.
-
-| Priority | Design | Destination | Work |
-|---|---|---|---|
-| P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Merged via PR #439. This Kanban integration adds reusable delegated event binding so the control works outside its library specimen. |
-| P1 | C4 Initials Rail | Badges | Merged via PR #443; five focused contract tests pass. Browser verification across all tiers remains open. |
-| P1 | C5 Stat Grid | Badges | Merged via PR #447; four focused contract tests pass. Browser verification across all tiers remains open. |
-| P1 | Kanban composition | Compositions | Implemented on `feat/kanban-composition-integrate-a10-c4-c5-2026-12-30`; focused tests and browser QA remain. |
-
-A10 is merged via PR #439, C4 via PR #443, and C5 via PR #447. Their focused source-contract tests pass; browser review and eight-tier visual QA remain open. The Kanban integration branch reuses the public component APIs and must not be marked complete until its tests and runtime visual/interaction review pass.
