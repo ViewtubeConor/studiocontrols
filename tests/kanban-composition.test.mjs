@@ -27,9 +27,8 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/sizeTierOrigin:"mini"/);
   assert.match(source,/resolveChildTier\("mini",compositionTier\)/);
   assert.match(source,/resolveChildTier\("compact",compositionTier\)/);
-  assert.match(source,/data-size="' \+ compositionTier/);
-  assert.match(source,/data-size="' \\+ compositionTier/);
-  assert.match(source,/data-size="' \\+ miniTier \\+ '" data-size-tier-origin="mini"/);
+  assert.ok(source.includes(`data-size="' + compositionTier`));
+  assert.ok(source.includes(`data-size="' + miniTier + '" data-size-tier-origin="mini"`));
   assert.match(source,/badge\.dataset\.sizeTierOrigin = "mini"/);
   assert.match(source,/statsFor\(state\.cards\)/);
   assert.match(source,/cellCount:5/);
@@ -54,6 +53,7 @@ test("Kanban uses the global immutable-origin tier resolver for child controls",
   assert.match(source,/event\.altKey/);
   assert.match(source,/ArrowLeft/);
   assert.match(source,/ArrowRight/);
+  assert.match(source,/\[data-vt-studio-divided-cells\],button,input/);
 });
 
 test("Kanban is registered under Compositions and loads after all three donors",()=>{
