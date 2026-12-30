@@ -1,73 +1,136 @@
-/* Composition-owned arrangement; canonical child primitives and tokens remain authoritative. */
-.sc-thumbnail-textarea-segmented-composition { position:relative; isolation:isolate; }
-.sc-thumbnail-textarea-segmented-composition > .sc-module-body { padding:0; overflow:hidden; }
-.sc-thumbnail-textarea-segmented-interior {
-  --sc-ms-height:var(--sc-medium-height); --sc-ms-stroke:var(--sc-medium-stroke);
-  --sc-ms-radius:var(--sc-medium-radius); --sc-ms-font:var(--sc-medium-font);
-  border:0; border-radius:0; overflow:hidden;
+/* Composition layout only. Header, disclosure rails, inner sections and children
+   retain their canonical Studio Controls contracts. */
+.sc-thumbnail-textarea-segmented-composition {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-width:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section { border-bottom:var(--sc-medium-stroke) solid var(--sc-border); }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section:last-child { border-bottom:0; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section-header {
-  height:var(--sc-medium-height); min-height:var(--sc-medium-height); max-height:var(--sc-medium-height);
-  font-size:var(--sc-medium-font);
+.sc-thumbnail-textarea-segmented-composition > .sc-module-body {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section-rail {
-  flex-basis:var(--sc-medium-height); width:var(--sc-medium-height); height:var(--sc-medium-height);
-  border-right:var(--sc-medium-stroke) solid var(--sc-border);
+.sc-thumbnail-textarea-segmented-composition > .sc-module-body > .sc-composition-interior {
+  --sc-height:var(--sc-medium-height);
+  --sc-stroke:var(--sc-medium-stroke);
+  --sc-radius:var(--sc-medium-radius);
+  --sc-font-size:var(--sc-medium-font);
+  --sc-text-stroke:var(--sc-medium-text-stroke);
+  --sc-icon-stroke:var(--sc-medium-icon-stroke);
+  --sc-inner-section-rail:var(--sc-medium-height);
+  --sc-module-body-inset:0px;
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  border:0;
+  gap:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section-rail[data-rail="end"] {
-  border-right:0;
-  border-left:var(--sc-medium-stroke) solid var(--sc-border);
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section {
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+  margin:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-ms-label {
-  padding-inline:calc(var(--sc-medium-height)*.227273); font-size:var(--sc-medium-font);
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-bottom:var(--sc-medium-stroke) solid var(--sc-border);
+  background:#fff;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section-panel {
-  display:grid; grid-template-rows:0fr; min-height:0; overflow:hidden; background:#fff;
-  transition:grid-template-rows 220ms ease;
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section:last-child > .sc-composition-inner-panel {
+  border-bottom:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section[data-open="true"] .sc-composition-section-panel { grid-template-rows:1fr; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-section-panel > * { min-height:0; overflow:hidden; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-thumbnail {
-  display:block; box-sizing:border-box; width:100%; aspect-ratio:16 / 9;
-  margin:0; padding:0; overflow:hidden; border:0;
-  border-bottom:var(--sc-medium-stroke) solid var(--sc-border); border-radius:0;
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-thumbnail-module-preview {
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+  margin:0;
+  padding:0;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-thumbnail::after { display:none; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-textarea {
-  display:block; width:100%; min-height:calc(var(--sc-medium-height)*3.25); border:0; border-radius:0;
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-textarea,
+.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-module-body-textarea {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+  border:0;
+  border-radius:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-segmented-content { display:flex; flex-direction:column; gap:0; width:100%; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-segmented-content > .sc-thumbnail-module-segments { border:0; border-radius:0; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-segmented-content .sc-segmented-row { border-radius:0; }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-segment-panels { border-top:var(--sc-medium-stroke) solid var(--sc-border); }
-.sc-thumbnail-textarea-segmented-interior .sc-composition-segment-panels .sc-thumbnail-module-panel {
-  min-height:calc(var(--sc-medium-height)*2.1); padding:calc(var(--sc-medium-height)*.272727);
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content {
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
 }
-.sc-thumbnail-textarea-segmented-interior .sc-module-body-title { font-size:var(--sc-medium-font); }
-.sc-thumbnail-textarea-segmented-interior .sc-module-body-subtitle { font-size:calc(var(--sc-medium-font)*.368421); }
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content > .sc-thumbnail-module-segments,
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content > .sc-thumbnail-module-detail {
+  width:100%;
+  min-width:0;
+  margin:0;
+  border-radius:0;
+}
 
-/* A sibling overlay keeps the editable field outside summary's interactive content. */
+/* The editable title overlays only the center face of the Standard outer header.
+   It does not become a third grid row or alter the canonical header geometry. */
 .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
-  position:absolute; z-index:4; top:0; left:var(--sc-standard-height);
-  right:calc(var(--sc-standard-height)*2); width:auto;
-  height:var(--sc-standard-height); min-height:var(--sc-standard-height); max-height:var(--sc-standard-height);
-  opacity:0; pointer-events:none; transition:opacity 100ms ease-out;
+  position:absolute;
+  z-index:3;
+  top:var(--sc-stroke);
+  left:var(--sc-split-rail-track);
+  right:var(--sc-split-rail-track);
+  box-sizing:border-box;
+  width:auto;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
+  margin:0;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 100ms ease-out;
 }
 .sc-thumbnail-textarea-segmented-composition:hover > .sc-composition-title-input,
-.sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input,
-
-.sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input { z-index:6; }
-.sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-composition-title-face { justify-content:center; width:100%; }
-.sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-composition-title-face[data-title-display] { pointer-events:auto; cursor:text; }
-.sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input:focus { outline:var(--sc-standard-focus) solid var(--sc-secondary); }
+.sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input {
+  opacity:1;
+  pointer-events:auto;
+}
+.sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-module-title[data-title-display] {
+  cursor:text;
+}
+.sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input:focus {
+  outline:var(--sc-standard-focus) solid var(--sc-secondary);
+  outline-offset:0;
+}
 @media (hover:none) {
-  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input { opacity:0; pointer-events:none; }
-  .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input,
-
+  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
+    opacity:0;
+    pointer-events:none;
+  }
+  .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input {
+    opacity:1;
+    pointer-events:auto;
+  }
 }
 @media (prefers-reduced-motion:reduce) {
-  .sc-thumbnail-textarea-segmented-interior .sc-composition-section-panel,
-  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input { transition:none; }
+  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
+    transition:none;
+  }
 }
