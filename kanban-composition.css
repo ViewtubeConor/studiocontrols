@@ -82,10 +82,7 @@
 .sc-kanban-column .sc-module {
   max-height:calc(100vh - 12rem);
 }
- .sc-kanban-column .sc-module-head.sc-split-control {
-  display:grid;
-  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
-  align-items:stretch;
+.sc-kanban-column .sc-module-head.sc-split-control {
   background:var(--sc-kanban-zone-primary);
 }
 .sc-kanban-column .sc-module-head.sc-split-control > .sc-rail {
