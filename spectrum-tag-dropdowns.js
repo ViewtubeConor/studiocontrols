@@ -234,7 +234,7 @@
     });
   }
 
-  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, mountSpectrumTagDropdowns });
+  globalThis.StudioSpectrumTagDropdowns = Object.freeze({ DESIGNS, LABELS, checkboxMarkup: () => CHECK_X, mountSpectrumTagDropdowns });
 
   const mount = () => { mountSpectrumTagDropdowns(); mountThumbnailTagMatrix(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });

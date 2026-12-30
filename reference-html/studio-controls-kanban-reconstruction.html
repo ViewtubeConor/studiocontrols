@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls · Kanban Building-Block Reconstruction</title>
+<style>
+/* ===== Studio Kanban Specimen · substrate: 12 hues + #000/#fff, black strokes, flat, Inter 1000 uppercase ===== */
+:root{--c0:#FA618A;--c1:#FF7F6B;--c2:#FFA85C;--c3:#FFDA47;--c4:#C0F240;--c5:#3FEE56;--c6:#4EE4BE;--c7:#36E0F6;--c8:#528FFA;--c9:#A467F4;--c10:#F55EFC;--c11:#FF7AC8;--pair-a:var(--c7);--pair-b:var(--c1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+::selection{background:var(--pair-a);color:#000}
+
+/* ---- canonical Studio Controls tiers: mirrored from tokens.css ---- */
+.sv-t{--h:44px;--stroke:3px;--radius:6px;--fs:38px;--ts:1px;--is:1.9}
+.sv-t[data-size=titanic]{--h:92px;--stroke:6px;--radius:12px;--fs:80px;--ts:1.4px;--is:2.1}
+.sv-t[data-size=macro]{--h:76px;--stroke:5px;--radius:8px;--fs:66px;--ts:1.2px;--is:2}
+.sv-t[data-size=supreme]{--h:60px;--stroke:3px;--radius:6px;--fs:52px;--ts:1px;--is:1.9}
+.sv-t[data-size=standard]{--h:44px;--stroke:3px;--radius:6px;--fs:38px;--ts:1px;--is:1.9}
+.sv-t[data-size=medium]{--h:36px;--stroke:3px;--radius:6px;--fs:30px;--ts:.8px;--is:1.9}
+.sv-t[data-size=compact]{--h:28px;--stroke:2px;--radius:4px;--fs:24px;--ts:.5px;--is:2}
+.sv-t[data-size=mini]{--h:20px;--stroke:1.5px;--radius:3px;--fs:17.5px;--ts:.4px;--is:1.6}
+.sv-t[data-size=micro]{--h:12px;--stroke:1px;--radius:2px;--fs:10px;--ts:.4px;--is:1.5}
+.sv-t{--ri:calc(var(--h) - var(--stroke)*2);--rw:calc(var(--ri) + var(--stroke));--pad:calc(var(--h)*.2)}
+.sv-txt{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:1000;font-size:var(--fs);line-height:1;letter-spacing:-.02em;text-transform:uppercase;-webkit-text-stroke:var(--ts) currentColor;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sv-ico{width:var(--fs);height:var(--fs);fill:none;stroke:currentColor;stroke-width:var(--is);stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+/* ---- split shell: button / badge / field ---- */
+.sv-split{display:grid;height:var(--h);min-width:0;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:var(--pair-a);color:#000;text-align:left;cursor:pointer;width:100%}
+.sv-split[data-split=left]{grid-template-columns:var(--rw) minmax(0,1fr)}
+.sv-split[data-split=right]{grid-template-columns:minmax(0,1fr) var(--rw)}
+.sv-split[data-split=double]{grid-template-columns:var(--rw) minmax(0,1fr) var(--rw)}
+.sv-split[data-split=none]{grid-template-columns:minmax(0,1fr)}
+.sv-rail{display:grid;place-items:center;background:var(--pair-b);color:#000;min-width:0;overflow:hidden}
+.sv-split>.sv-rail:first-child:not(:only-child){border-right:var(--stroke) solid #000}
+.sv-split[data-split=right]>.sv-rail:last-child,.sv-split[data-split=double]>.sv-rail:last-child{border-left:var(--stroke) solid #000;border-right:0}
+.sv-face{display:flex;align-items:center;padding:0 var(--pad);min-width:0;color:#000}
+.sv-fit{width:max-content;max-width:100%}
+.sv-static{cursor:default}
+button.sv-split:hover{background:var(--pair-b)}
+button.sv-split:hover>.sv-rail{background:var(--pair-a)}
+button.sv-split:active{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-split:focus-visible,.sv-wt button:focus-visible,.sv-card:focus-visible,.sv-pairbtn:focus-visible,.sv-bar button:focus-visible,.sv-ddbtn:focus-visible{outline:calc(var(--stroke,3px)*.65) solid var(--pair-b);outline-offset:0;position:relative;z-index:2}
+.sv-card:focus-visible{outline-width:3px}
+
+/* ---- text fields: black border + always-on primary inset stroke + focus outline ---- */
+.sv-fieldwrap{cursor:text;background:#000}
+.sv-in{width:100%;height:100%;min-width:0;border:var(--stroke) solid var(--pair-a);border-radius:0;background:color-mix(in srgb,#fff 50%,var(--pair-a));color:var(--pair-a);caret-color:var(--pair-a);padding:0 var(--pad);outline:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;font-size:var(--fs);line-height:1;letter-spacing:-.02em;text-transform:uppercase;-webkit-text-stroke:var(--ts) currentColor}
+.sv-in::placeholder{color:var(--pair-a);opacity:1}
+.sv-fieldwrap:focus-within{outline:calc(var(--stroke)*.65) solid var(--pair-b);outline-offset:0;position:relative;z-index:2}
+.sv-fieldwrap:focus-within .sv-in{background:color-mix(in srgb,#fff 85%,var(--pair-a));color:#000;-webkit-text-stroke-color:#000}
+.sv-ta{height:auto;min-height:92px;resize:vertical;font-size:14px;line-height:.85;padding:calc(var(--h)*.2) var(--pad);display:block}
+.sv-t[data-size=standard] .sv-ta{font-size:18px}
+.sv-fieldwrap.sv-multi{height:auto}
+.sv-in[type=date]{padding-top:0;padding-bottom:0}
+
+/* ---- word toggle (content-width segmented) ---- */
+.sv-wt{display:inline-grid;grid-auto-flow:column;height:var(--h);width:max-content;max-width:100%;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
+.sv-wt button{border:0;border-right:var(--stroke) solid #000;background:var(--pair-a);color:#000;padding:0 calc(var(--h)*.3);cursor:pointer;display:flex;align-items:center}
+.sv-wt button:last-child{border-right:0}
+.sv-wt button[aria-pressed=true]{background:var(--pair-b)}
+.sv-wt button:hover{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-wt button[aria-pressed=true]:hover{background:var(--pair-b)}
+.sv-wt button:focus-visible{outline-offset:calc(var(--stroke)*-1.3);outline-color:#000}
+
+/* ---- top split module ---- */
+.sv-mod{display:flex;flex-direction:column;width:100%;min-width:0;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#fff}
+.sv-mod-head{display:grid;height:var(--h);min-height:var(--h);border-bottom:var(--stroke) solid #000;background:var(--pair-a);color:#000}
+.sv-mod-head[data-split=left]{grid-template-columns:var(--h) minmax(0,1fr)}
+.sv-mod-head[data-split=right]{grid-template-columns:minmax(0,1fr) var(--h)}
+.sv-mod-head[data-split=double]{grid-template-columns:var(--h) minmax(0,1fr) var(--h)}
+.sv-mod-head[data-split=none]{grid-template-columns:minmax(0,1fr)}
+.sv-mod-rail{display:grid;place-items:center;background:var(--pair-b);color:#000;overflow:hidden;-webkit-text-stroke:0}
+.sv-mod-head[data-split=left]>.sv-mod-rail:first-child,.sv-mod-head[data-split=double]>.sv-mod-rail:first-child{border-right:var(--stroke) solid #000}
+.sv-mod-head[data-split=right]>.sv-mod-rail:last-child,.sv-mod-head[data-split=double]>.sv-mod-rail:last-child{border-left:var(--stroke) solid #000}
+.sv-mod-title{display:flex;align-items:center;padding:0 var(--pad);min-width:0}
+.sv-mod-body{padding:var(--pad);background:#fff;color:#000}
+.sv-count{font-size:calc(var(--fs)*.75);-webkit-text-stroke-width:calc(var(--ts)*.8)}
+
+/* ---- spectrum tag (library geometry) + legibility variant ---- */
+.sv-tag{--tc:var(--c7);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:16px;padding:0 3px;border:2px solid color-mix(in srgb,var(--tc) 50%,color-mix(in srgb,var(--tc) 35%,#fff) 50%);border-radius:4px;background:color-mix(in srgb,var(--tc) 35%,#fff);color:var(--tc);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:10px;font-weight:900;line-height:1;letter-spacing:0;text-transform:uppercase;white-space:nowrap;user-select:none;width:max-content;max-width:100%}
+.sv-tag.is-20{height:20px;padding:0 4px;border-radius:5px;font-size:16px}
+.sv-tag.is-selected,.sv-tag.is-solid{background:var(--tc);color:#000;border-color:#000}
+button.sv-tag{cursor:pointer}
+.sv-tag:focus-visible{outline:2px solid #000;outline-offset:2px;position:relative;z-index:2}
+
+/* ---- closeable badge ---- */
+.sv-cb{display:inline-flex;align-items:center;flex:0 0 auto;width:max-content;max-width:100%;height:var(--h);gap:calc(var(--h)*.3);padding:0 calc(var(--h)*.1) 0 calc(var(--h)*.4);border-radius:999px;background:var(--pair-a);color:color-mix(in srgb,var(--pair-a) 50%,#fff);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;font-size:calc(var(--h)*.875);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.sv-cb[data-text=solid]{color:#000}
+.sv-cb-x{display:grid;place-items:center;width:calc(var(--h) - calc(var(--h)*.2));height:calc(var(--h) - calc(var(--h)*.2));border:0;border-radius:999px;background:var(--pair-b);color:#000;cursor:pointer;padding:0}
+.sv-cb-x svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sv-cb-x:hover{background:#000;color:var(--pair-b)}
+.sv-cb-x:focus-visible{outline:2px solid #000;outline-offset:1px}
+
+/* ---- tag editor ---- */
+.sv-te{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:var(--h);padding:4px;border:var(--stroke) solid #000;border-radius:var(--radius);background:color-mix(in srgb,#fff 50%,var(--pair-a));outline:0}
+.sv-te:focus-within{outline:calc(var(--stroke)*.65) solid var(--pair-b);background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-te input{flex:1 1 90px;min-width:60px;height:20px;border:0;background:transparent;outline:0;color:#000;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;font-size:14px;letter-spacing:-.02em;text-transform:uppercase;padding:0 4px}
+.sv-te input::placeholder{color:var(--pair-a);opacity:1}
+.sv-te-add{width:20px;height:20px;display:grid;place-items:center;background:var(--pair-b);border:1.5px solid #000;border-radius:3px;cursor:pointer;color:#000;padding:0}
+.sv-te-add:hover{background:var(--pair-a)}
+.sv-te-add svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* ---- dropdown ---- */
+.sv-dd{position:relative;width:100%}
+.sv-ddbtn{width:100%}
+.sv-ddmenu{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;display:flex;flex-direction:column;gap:3px;padding:4px;border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--pair-a)}
+.sv-ddmenu[hidden]{display:none}
+.sv-ddopt{display:flex;align-items:center;gap:6px;height:var(--h);padding:0 var(--pad);border:0;border-radius:calc(var(--radius) - 1px);background:#fff;color:#000;cursor:pointer;text-align:left;width:100%}
+.sv-ddopt[aria-selected=true]{background:var(--pair-b)}
+.sv-ddopt:hover,.sv-ddopt[data-active=true]{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-ddopt[aria-selected=true]:hover{background:var(--pair-b)}
+.sv-ddopt i{width:calc(var(--h)*.4);height:calc(var(--h)*.4);border:var(--stroke) solid #000;border-radius:calc(var(--radius)*.6);flex:none}
+
+/* ---- bar toggle (editable) + read-only priority bars ---- */
+.sv-bar{display:inline-grid;grid-auto-flow:column;height:var(--h);width:calc(var(--h)*2.5);border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#000}
+.sv-bar button,.sv-bar span{border:0;border-right:var(--stroke) solid #000;background:color-mix(in srgb,#fff 50%,var(--pair-a));cursor:pointer;padding:0}
+.sv-bar>:last-child{border-right:0}
+.sv-bar [data-full=true]{background:#000}
+.sv-bar span{cursor:default}
+.sv-bar button:hover:not([data-full=true]){background:var(--pair-b)}
+.sv-bar button:focus-visible{outline-offset:calc(var(--stroke)*-1.3);outline-color:#000}
+
+/* ---- new divided-section primitive: canonical Studio geometry, not Bar Toggle ---- */
+.sv-division{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:calc(var(--h)*3);height:var(--h);min-width:0;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#000}
+.sv-division-segment{display:grid;place-items:center;min-width:0;min-height:0;border:0;border-right:var(--stroke) solid #000;background:color-mix(in srgb,#fff 50%,var(--pair-a));color:#000;padding:0;cursor:pointer}
+.sv-division-segment:last-child{border-right:0}
+.sv-division-segment[data-active=true]{background:#000;color:#fff}
+.sv-division-segment:hover:not([data-active=true]){background:var(--pair-a)}
+.sv-division-segment:focus-visible{outline:calc(var(--stroke)*.65) solid var(--pair-b);outline-offset:calc(var(--stroke)*-1.5);position:relative;z-index:2}
+.sv-division[data-editable=false] .sv-division-segment{cursor:default}
+.sv-division[data-orientation=vertical]{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr);grid-auto-columns:auto;width:var(--h);height:calc(var(--h)*3)}
+.sv-division[data-orientation=vertical] .sv-division-segment{border-right:0;border-bottom:var(--stroke) solid #000}
+.sv-division[data-orientation=vertical] .sv-division-segment:last-child{border-bottom:0}
+
+/* ---- canonical square icon button, mapped to Studio rail geometry ---- */
+.sv-square-icon-button{box-sizing:border-box;display:grid;place-items:center;flex:0 0 var(--h);width:var(--h);min-width:var(--h);max-width:var(--h);height:var(--h);min-height:var(--h);max-height:var(--h);margin:0;padding:0;border:var(--stroke) solid #000;border-radius:0;background:var(--pair-b);color:#000;cursor:pointer}
+.sv-square-icon-button>.sv-ico{width:min(calc(var(--fs)*.58),90%);height:min(calc(var(--fs)*.58),90%);stroke-width:var(--is)}
+.sv-square-icon-button:hover{background:var(--pair-a)}
+.sv-square-icon-button:focus-visible{outline:calc(var(--stroke)*.65) solid var(--pair-b);outline-offset:calc(var(--stroke)*-1);position:relative;z-index:2}
+.sv-square-icon-button:disabled{color:color-mix(in srgb,#000 35%,var(--pair-b));cursor:not-allowed}
+/* ---- A8: independent tag-editor composition in a Top Split Module container ---- */
+.sv-kte{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--h)*.12);min-height:var(--h);padding:calc(var(--h)*.12);border:var(--stroke) solid #000;border-radius:0;background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-kte input{flex:1 1 calc(var(--h)*2);min-width:calc(var(--h)*1.5);height:var(--h);min-height:0;border:0;background:transparent;outline:0;padding:0 calc(var(--h)*.12);font:1000 calc(var(--fs)*.42)/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;color:#000}
+.sv-kte input::placeholder{color:var(--pair-a);opacity:1}
+.sv-kte-add{display:grid;place-items:center;flex:none;width:var(--h);height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--pair-b);color:#000;cursor:pointer;padding:0}
+.sv-kte-add:hover{background:var(--pair-a)}
+.sv-kte .sv-cb-x{width:calc(var(--h)*.72);height:calc(var(--h)*.72);border:var(--stroke) solid #000;border-radius:var(--radius)}
+.sv-kte-add svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* ---- A12: independent Kanban checklist composition ---- */
+.sv-kcl-list{display:flex;flex-direction:column;min-width:0}
+.sv-kcl-row{display:grid;grid-template-columns:var(--kcl-control-h) minmax(0,1fr) var(--kcl-control-h);align-items:center;min-height:var(--h);border-top:var(--stroke) solid #000}
+.sv-kcl-row:first-child{border-top:0}
+.sv-kcl-check,.sv-kcl-remove{justify-self:center;align-self:center;background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-kcl-check>.sv-ico,.sv-kcl-remove>.sv-ico{width:calc(var(--fs)*.62);height:calc(var(--fs)*.62)}
+.sv-kcl-check[aria-checked=true]{background:var(--pair-b)}
+.sv-kcl-check[aria-checked=true]{background:var(--pair-b)}
+.sv-kcl-check svg{visibility:hidden}.sv-kcl-check[aria-checked=true] svg{visibility:visible}
+.sv-kcl-label{display:flex;align-items:center;min-width:0;padding:0 var(--pad);background:#fff;color:#000}
+.sv-kcl-row[data-done=true] .sv-kcl-label{background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-kcl-add{border-top:var(--stroke) solid #000}
+.sv-kcl-add .sv-split{border:0;border-radius:0}
+
+/* ---- checklist module ---- */
+.sv-cl-row{display:grid;grid-template-columns:var(--h) minmax(0,1fr) var(--h);height:var(--h);border-top:var(--stroke) solid #000}
+.sv-cl-row:first-child{border-top:0}
+.sv-cl-chk,.sv-cl-del{display:grid;place-items:center;border:0;background:color-mix(in srgb,#fff 50%,var(--pair-a));color:#000;cursor:pointer;padding:0}
+.sv-cl-chk{border-right:var(--stroke) solid #000}
+.sv-cl-del{border-left:var(--stroke) solid #000}
+.sv-cl-chk[aria-checked=true]{background:var(--pair-b)}
+.sv-cl-chk svg{visibility:hidden}.sv-cl-chk[aria-checked=true] svg{visibility:visible}
+.sv-cl-del:hover{background:var(--pair-b)}
+.sv-cl-lab{display:flex;align-items:center;padding:0 var(--pad);background:#fff;color:#000;min-width:0}
+.sv-cl-row[data-done=true] .sv-cl-lab{background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-cl-chk:focus-visible,.sv-cl-del:focus-visible{outline:2px solid #000;outline-offset:-4px}
+.sv-cl-add{border-top:var(--stroke) solid #000}
+.sv-cl-add .sv-split{border:0;border-radius:0}
+
+/* ---- modal ---- */
+.sv-scrim{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-dialog{width:min(640px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;border:3px solid #000;border-radius:6px;background:#fff;overflow:hidden}
+.sv-dialog[data-size=sm]{width:min(440px,100%)}
+.sv-dialog-body{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:#000 #fff}
+.sv-dialog-foot{display:flex;gap:8px;padding:8px 16px 16px;flex-wrap:wrap}
+.sv-dialog-foot>*{flex:1 1 160px}
+.sv-lab{display:block;font-size:10px;margin-bottom:4px}
+.sv-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.sv-row2{grid-template-columns:1fr}}
+
+/* ---- toast ---- */
+.sv-toasts{position:fixed;right:16px;bottom:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;width:min(320px,calc(100vw - 32px))}
+.sv-toasts .sv-split{cursor:default}
+
+/* ---- PROVISIONAL: stat grid ---- */
+.sv-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--stroke);background:#000;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
+.sv-stat{display:grid;grid-template-columns:var(--ri) minmax(0,1fr);background:var(--pair-a);color:#000;height:var(--ri)}
+.sv-stat .sv-rail{border-right:var(--stroke) solid #000}
+.sv-stat-face{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--h)*.04);padding:0 var(--pad);min-width:0}
+.sv-stat-l{-webkit-text-stroke-width:calc(var(--ts)*.3)}
+@media(max-width:720px){.sv-statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- PROVISIONAL: segment meter ---- */
+.sv-meter{min-width:calc(var(--h)*6);display:grid;grid-template-columns:minmax(0,1fr) auto;height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#000;min-width:0}
+.sv-meter-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-width:0}
+.sv-meter-seg i{background:color-mix(in srgb,#fff 50%,var(--pair-a));border-right:var(--stroke) solid #000}
+.sv-meter-seg i[data-full=true]{background:var(--pair-b)}
+.sv-meter-n{display:flex;align-items:center;padding:0 var(--pad);background:var(--pair-a);color:#000}
+
+/* ---- PROVISIONAL: initials rail ---- */
+.sv-av{display:grid;place-items:center;flex:none;width:var(--h);height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--pair-b);color:#000;font-size:calc(var(--fs)*.62);overflow:hidden}
+
+/* ---- PROVISIONAL: drop / empty slot ---- */
+.sv-slot{display:grid;place-items:center;min-height:calc(var(--h)*2);border:var(--stroke) solid #000;border-radius:var(--radius);background:color-mix(in srgb,#fff 85%,var(--pair-a));color:#000}
+.sv-slot[data-over=true]{background:var(--pair-b)}
+
+/* ---- PROVISIONAL: kanban card ---- */
+.sv-card{display:flex;flex-direction:column;border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;color:#000;overflow:hidden;cursor:grab;text-align:left;width:100%;min-width:0}
+.sv-card-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-bottom:var(--stroke) solid #000}
+.sv-card-priority{box-sizing:border-box;align-self:stretch;width:var(--h);height:calc(var(--h)*3);border:0;border-right:var(--stroke) solid #000;border-radius:0}
+.sv-card-title{display:flex;align-items:center;min-width:0;min-height:calc(var(--h)*3);padding:var(--pad);background:var(--pair-a)}
+.sv-card-title .sv-clip{font-size:var(--fs);line-height:1;-webkit-text-stroke:var(--ts) currentColor}
+.sv-clip{display:block;white-space:normal;overflow:hidden;max-height:calc(var(--fs)*2);overflow-wrap:anywhere;text-overflow:clip}
+.sv-card:hover .sv-card-title{background:var(--pair-b)}
+.sv-card-tags{display:flex;flex-wrap:wrap;gap:calc(var(--h)*.1);padding:calc(var(--h)*.1);border-bottom:var(--stroke) solid #000}
+.sv-card-meta{display:flex;align-items:center;gap:calc(var(--h)*.1);padding:calc(var(--h)*.1);min-width:0}
+.sv-card-meta .sv-meter{flex:1 1 60px;min-width:calc(var(--h)*4)}
+.sv-card[data-dragging=true]{background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-card[data-dragging=true] .sv-card-title{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-card[data-selected=true]{outline:calc(var(--stroke)*.65) solid #000;outline-offset:1px}
+
+/* ---- tier-aware Kanban card spectrum tags ---- */
+.sv-tag-tier{height:var(--h);padding:0 calc(var(--h)*.18);border:var(--stroke) solid #000;border-radius:var(--radius);font-size:calc(var(--fs)*.5);font-weight:1000;line-height:1;letter-spacing:-.02em;color:#000}
+
+/* ---- board composition ---- */
+
+.sv-frame{border:3px solid #000;border-radius:6px;background:#fff;overflow:hidden}
+.sv-topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border-bottom:3px solid #000;background:#fff}
+.sv-topbar .sv-grow{flex:1 1 180px;max-width:320px;min-width:140px}
+.sv-topbar .sv-brand{flex:0 0 auto;width:max-content}
+.sv-topbar .sv-newbtn{flex:0 0 auto;width:max-content}
+.sv-stats{padding:8px;border-bottom:3px solid #000;background:#fff}
+.sv-board{display:flex;gap:16px;align-items:flex-start;padding:16px;overflow-x:auto;background:color-mix(in srgb,#fff 85%,var(--pair-a));min-height:520px;scrollbar-width:thin;scrollbar-color:#000 #fff}
+.sv-col{flex:0 0 296px;width:296px}
+.sv-col .sv-mod{max-height:calc(100vh - 120px)}
+.sv-col-list{display:flex;flex-direction:column;gap:8px;padding:8px;overflow-y:auto;min-height:72px;scrollbar-width:thin;scrollbar-color:#000 #fff}
+.sv-col-foot{padding:0 8px 8px}
+.sv-col[data-over=true] .sv-mod{outline:3px solid var(--pair-b);outline-offset:0}
+
+/* ---- specimen page layer ---- */
+.sv-page{max-width:1240px;margin:0 auto;padding:16px}
+.sv-head{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid #000}
+.sv-head-in{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sv-head h1{font-size:20px;font-weight:1000;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.sv-head small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;margin-top:2px}
+.sv-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sv-picker b{font-size:10px;font-weight:1000;text-transform:uppercase}
+.sv-pairs{display:flex;gap:4px;flex-wrap:wrap}
+.sv-pairbtn{display:grid;grid-template-columns:1fr 1fr;width:28px;height:20px;border:2px solid #000;border-radius:3px;overflow:hidden;padding:0;cursor:pointer;background:#fff}
+.sv-pairbtn i{display:block}
+.sv-pairbtn[aria-pressed=true]{outline:3px solid #000;outline-offset:2px}
+.sv-note{font-size:12px;font-weight:700;line-height:1.4}
+.sv-sec{margin-top:32px}
+.sv-sec>h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:20px;font-weight:1000;letter-spacing:-.02em;text-transform:uppercase;line-height:1;margin-bottom:8px}
+.sv-sec>p{max-width:760px;margin-bottom:16px}
+.sv-pill{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:2px solid #000;border-radius:3px;font-size:10px;font-weight:1000;letter-spacing:-.01em;text-transform:uppercase;color:#000;white-space:nowrap}
+.sv-pill[data-s=CONFIRMED-PARTS]{background:var(--c5)}
+.sv-pill[data-s=EXTENDED]{background:var(--c3)}
+.sv-pill[data-s=PROVISIONAL]{background:var(--c0)}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+@media(max-width:480px){.sv-grid{grid-template-columns:minmax(0,1fr)}}
+.sv-spec{border:2px solid #000;border-radius:4px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.sv-spec.wide{grid-column:1/-1}
+.sv-spec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-bottom:2px solid #000;background:#fff}
+.sv-spec-h b{font-size:14px;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;flex:1 1 auto;line-height:1}
+.sv-stage{padding:16px;background:color-mix(in srgb,#fff 85%,var(--pair-a));display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-height:96px;overflow:visible}
+.sv-stage>*{max-width:100%}
+.sv-stage.row{flex-direction:row;flex-wrap:wrap;align-items:center}
+.sv-stage.full>*{width:100%}
+.sv-spec-f{padding:8px;border-top:2px solid #000;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:11px;font-weight:700;line-height:1.35}
+.sv-spec-f dt{font-size:9px;font-weight:1000;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+.sv-spec-f dd{min-width:0}
+.sv-sumtbl{width:100%;border-collapse:collapse;font-size:12px;font-weight:700}
+.sv-sumtbl th,.sv-sumtbl td{border:2px solid #000;padding:4px 8px;text-align:left;vertical-align:top}
+.sv-sumtbl th{font-size:10px;font-weight:1000;text-transform:uppercase;background:var(--pair-a)}
+.sv-sumtbl-wrap{overflow-x:auto;border-radius:4px}
+.sv-tiernote{font-size:10px;font-weight:1000;text-transform:uppercase;background:var(--c3);border:2px solid #000;border-radius:3px;padding:2px 6px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.sv-rail>.sv-ico{max-width:100%;max-height:100%}
+.sv-count-s{font-size:calc(var(--fs)*.5)}
+.sv-fit{flex:none}
+.sv-stat .sv-ico{width:calc(var(--fs)*.8);height:calc(var(--fs)*.8)}
+.sv-dialog-head{border:0;border-bottom:3px solid #000;border-radius:0;cursor:default}
+.sv-dialog-head h2{margin:0}
+button.sv-rail{border:0;cursor:pointer;padding:0}
+.sv-dialog-head>button.sv-rail:hover{background:#000;color:var(--pair-b)}
+.sv-dialog-head>button.sv-rail:focus-visible{outline:2px solid #000;outline-offset:-5px}
+.sv-hint{font-size:11px;font-weight:700;line-height:1.35}
+.sv-toast-live{position:fixed;right:16px;bottom:16px}
+
+.sv-lab{--fs:10px;--ts:.3px;display:block;margin-bottom:4px}
+.sv-dialog-body p{font-size:14px;font-weight:700;line-height:1.35}
+
+.sv-ddopt[aria-selected=true][data-active=true]{background:var(--pair-b)}
+.sv-in:not(:placeholder-shown){color:#000;-webkit-text-stroke-color:#000}
+.sv-in[type=date]{color:#000;-webkit-text-stroke-color:#000}
+.sv-picker>div{min-width:0}
+#tierpick{max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#000 #fff}
+#tierpick .sv-wt{max-width:none}
+@media(max-width:720px){.sv-head{position:static}.sv-picker{width:100%}}
+
+.sv-wtscroll{max-width:100%;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#000 #fff;min-width:0}
+.sv-wtscroll .sv-wt{max-width:none}
+
+</style></head><body><div id="app"></div>
+<script>
+'use strict';
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ---------- palette, pairs, spectrum (ported from the library bundle) ---------- */
+const PAL=['#FA618A','#FF7F6B','#FFA85C','#FFDA47','#C0F240','#3FEE56','#4EE4BE','#36E0F6','#528FFA','#A467F4','#F55EFC','#FF7AC8'];
+const PNAMES=['Rose','Coral','Orange','Yellow','Lime','Green','Teal','Cyan','Royal','Purple','Magenta','Pink'];
+const zoneStyle=i=>`--pair-a:var(--c${i});--pair-b:var(--c${(i+6)%12})`;
+const alphaPos=l=>{const L=(String(l).trim().toUpperCase().match(/[A-Z]/g)||[]);if(!L.length)return 0;const f=L[0].charCodeAt(0)-65;const suf=L.slice(1).reduce((p,c,i)=>p+(c.charCodeAt(0)-64)/Math.pow(27,i+1),0);return Math.max(0,Math.min(1,(f+suf)/26));};
+const interp=pos=>{const sc=Math.max(0,Math.min(1,pos))*(PAL.length-1);const a=Math.floor(sc),b=Math.min(a+1,PAL.length-1),t=sc-a;const A=parseInt(PAL[a].slice(1),16),B=parseInt(PAL[b].slice(1),16);const ch=sh=>Math.round(((A>>sh)&255)+(((B>>sh)&255)-((A>>sh)&255))*t).toString(16).padStart(2,'0');return('#'+ch(16)+ch(8)+ch(0)).toUpperCase();};
+const spectrum=label=>interp(alphaPos(label));
+
+/* ---------- icons ---------- */
+const ICON={
+film:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',
+x:'<path d="M18 6 6 18M6 6l12 12"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+trash:'<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
+chevd:'<path d="m6 9 6 6 6-6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+bulb:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12c.8.8 1 1.6 1 2h6c0-.4.2-1.2 1-2a7 7 0 0 0-4-12z"/>',
+filetext:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+layout:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+badge:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',
+layers:'<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+alert:'<path d="m21.7 18-8-14.3a2 2 0 0 0-3.4 0l-8 14.3A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4M12 17h.01"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const ico=n=>`<svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
+
+/* ---------- builders (return HTML strings) ---------- */
+const zs=z=>z!=null?`style="${zoneStyle(z)}"`:'';
+function btn(o){const{icon,icon2,label,split='left',size='compact',zone,cls='',attrs='',fit=false}=o;
+ const F=`<span class="sv-face sv-txt">${esc(label)}</span>`,R=i=>`<span class="sv-rail">${ico(i)}</span>`;
+ const inner=split==='left'?R(icon)+F:split==='right'?F+R(icon):split==='double'?R(icon)+F+R(icon2||icon):F;
+ return `<button type="button" class="sv-t sv-split${fit?' sv-fit':''} ${cls}" data-size="${size}" data-split="${split}" ${zs(zone)} ${attrs}>${inner}</button>`;}
+function badge(o){const{icon,label,split='left',size='compact',zone,cls='',attrs='',fit=true,role='status'}=o;
+ const F=`<span class="sv-face sv-txt">${esc(label)}</span>`,R=`<span class="sv-rail">${ico(icon)}</span>`;
+ return `<span class="sv-t sv-split sv-static${fit?' sv-fit':''} ${cls}" role="${role}" data-size="${size}" data-split="${split}" ${zs(zone)} ${attrs}>${split==='right'?F+R:R+F}</span>`;}
+function field(o){const{icon,split=icon?'left':'none',placeholder='',value='',type='text',size='compact',attrs='',zone,label='',max}=o;
+ const input=`<input class="sv-in" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}" aria-label="${esc(label||placeholder)}" ${max?`maxlength="${max}"`:''} ${attrs}>`;
+ const rail=icon?`<span class="sv-rail">${ico(icon)}</span>`:'';
+ return `<div class="sv-t sv-split sv-fieldwrap" data-size="${size}" data-split="${split}" ${zs(zone)}>${split==='right'?input+rail:rail+input}</div>`;}
+function area(o){const{placeholder='',value='',size='compact',label='',attrs=''}=o;
+ return `<div class="sv-t sv-split sv-fieldwrap sv-multi" data-size="${size}" data-split="none"><textarea class="sv-in sv-ta" placeholder="${esc(placeholder)}" aria-label="${esc(label||placeholder)}" ${attrs}>${esc(value)}</textarea></div>`;}
+function wordToggle({options,value,size='compact',label='',zone}){
+ return `<div class="sv-t sv-wt" role="group" aria-label="${esc(label)}" data-size="${size}" ${zs(zone)}>${options.map(o=>`<button type="button" class="sv-txt" aria-pressed="${o.id===value}" data-v="${o.id}">${esc(o.label)}</button>`).join('')}</div>`;}
+function wireWordToggle(root,onChange){root.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;$$('button',root).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));onChange&&onChange(b.dataset.v);});}
+function tag(label,o={}){const{size=16,solid=false,selected=false,key,as='span',attrs='',tier}=o;const c=spectrum(key||label);
+ if(tier){const cls=`sv-t sv-tag sv-tag-tier${solid?' is-solid':''}${selected?' is-selected':''}`;return as==='button'?`<button type="button" class="${cls}" data-size="${tier}" style="--tc:${c}" aria-pressed="${selected}" ${attrs}>${esc(label)}</button>`:`<span class="${cls}" data-size="${tier}" style="--tc:${c}" ${attrs}>${esc(label)}</span>`;}
+ const cls=`sv-tag${size===20?' is-20':''}${solid?' is-solid':''}${selected?' is-selected':''}`;
+ return as==='button'?`<button type="button" class="${cls}" style="--tc:${c}" aria-pressed="${selected}" ${attrs}>${esc(label)}</button>`:`<span class="${cls}" style="--tc:${c}" ${attrs}>${esc(label)}</span>`;}
+function closeable(label,o={}){const{size='compact',solid=false,hue,zone,i}=o;
+ const st=[zone!=null?zoneStyle(zone):'',hue?`--pair-a:${hue}`:''].filter(Boolean).join(';');
+ return `<span class="sv-t sv-cb" data-size="${size}" ${solid?'data-text="solid"':''} ${st?`style="${st}"`:''}><span>${esc(label)}</span><button type="button" class="sv-cb-x" aria-label="Remove ${esc(label)}" ${i!=null?`data-i="${i}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`;}
+function barToggle({value=1,max=3,size='compact',label='Priority',editable=true,zone}){
+ const cells=[...Array(max)].map((_,i)=>editable?`<button type="button" data-v="${i+1}" data-full="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`:`<span data-full="${i<value}"></span>`).join('');
+ return `<div class="sv-t sv-bar" data-size="${size}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${editable?'':value+' of '+max}" ${zs(zone)}>${cells}</div>`;}
+function wireBar(root,onChange){root.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=+b.dataset.v;$$('button',root).forEach((x,i)=>{x.dataset.full=String(i<v);x.setAttribute('aria-pressed',String(i+1===v));});onChange&&onChange(v);});}
+function wireDivision(root,onChange){root.addEventListener('click',e=>{const button=e.target.closest('.sv-division-segment[aria-pressed]');if(!button||!root.contains(button))return;const buttons=$$('.sv-division-segment[aria-pressed]',root);const value=buttons.indexOf(button)+1;buttons.forEach((b,i)=>{b.dataset.active=String(i<value);b.setAttribute('aria-pressed',String(i+1===value));});onChange&&onChange(value);});}
+function module({title,icon,count,countLabel='cards',size='compact',zone,body,split}){const sp=split||(count!=null?'double':'left');
+ return `<section class="sv-t sv-mod" data-size="${size}" ${zs(zone)}><div class="sv-mod-head" data-split="${sp}">${sp!=='right'?`<span class="sv-mod-rail">${ico(icon)}</span>`:''}<h3 class="sv-mod-title sv-txt">${esc(title)}</h3>${count!=null?`<span class="sv-mod-rail sv-txt sv-count${String(count).length>2?' sv-count-s':''}" aria-label="${esc(countLabel)} ${count}">${count}</span>`:''}</div>${body!=null?`<div class="sv-mod-body">${body}</div>`:''}</section>`;}
+function meter(done,total,{size='mini',zone}={}){const N=Math.max(1,Math.min(total,10));let f=total?Math.round(done/total*N):0;if(done>0&&f===0)f=1;if(total&&done>=total)f=N;
+ return `<div class="sv-t sv-meter" data-size="${size}" role="img" aria-label="${done} of ${total} tasks done" ${zs(zone)}><div class="sv-meter-seg">${[...Array(N)].map((_,i)=>`<i data-full="${i<f}"></i>`).join('')}</div><div class="sv-meter-n sv-txt">${done}/${total}</div></div>`;}
+function avatar(txt,size='mini',zone){return `<span class="sv-t sv-av sv-txt" data-size="${size}" role="img" aria-label="Owner ${esc(txt)}" ${zs(zone)}>${esc(txt)}</span>`;}
+function statGrid(stats,size='standard',referenceTier='standard'){const valueTier=scaledTier('compact',size,referenceTier),labelTier=scaledTier('micro',size,referenceTier);return `<div class="sv-t sv-statgrid" data-size="${size}">${stats.map(s=>`<div class="sv-stat" style="${zoneStyle(s.zone)}"><span class="sv-rail">${ico(s.icon)}</span><div class="sv-stat-face"><span class="sv-t sv-stat-n sv-txt" data-size="${valueTier}">${s.n}</span><span class="sv-t sv-stat-l sv-txt" data-size="${labelTier}">${esc(s.label)}</span></div></div>`).join('')}</div>`;}
+function slot(label='Drop here',over=false,size='compact'){return `<div class="sv-t sv-slot sv-txt" data-size="${size}" ${over?'data-over="true"':''} role="presentation"><span style="font-size:calc(var(--fs)*.6)">${esc(label)}</span></div>`;}
+
+/* ---------- dropdown ---------- */
+function dropdownHTML(size,zone){return `<div class="sv-dd sv-t" data-size="${size}" ${zs(zone)}></div>`;}
+function initDropdown(root,{options,value,onChange,label='Select',size=root.dataset.size||'compact'}){
+ let open=false,active=0,val=value;
+ const cur=()=>options.find(o=>o.id===val)||options[0];
+ function draw(){root.innerHTML=`<button type="button" class="sv-t sv-split sv-ddbtn" data-size="${size}" data-split="right" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${esc(label)}: ${esc(cur().label)}"><span class="sv-face sv-txt">${esc(cur().label)}</span><span class="sv-rail">${ico('chevd')}</span></button>
+  <div class="sv-t sv-ddmenu" data-size="${size}" role="listbox" aria-label="${esc(label)}" ${open?'':'hidden'}>${options.map((o,i)=>`<button type="button" role="option" class="sv-ddopt sv-txt" data-i="${i}" aria-selected="${o.id===val}" ${i===active?'data-active="true"':''} tabindex="-1">${o.zone!=null?`<i style="background:var(--c${o.zone})"></i>`:''}${esc(o.label)}</button>`).join('')}</div>`;}
+ function setOpen(v,focusBtn){open=v;if(v)active=Math.max(0,options.findIndex(o=>o.id===val));draw();if(v){const a=$('.sv-ddopt[data-active="true"]',root);a&&a.focus();}else if(focusBtn){$('.sv-ddbtn',root).focus();}}
+ function pick(i){val=options[i].id;open=false;draw();$('.sv-ddbtn',root).focus();onChange&&onChange(val);}
+ root.addEventListener('click',e=>{const o=e.target.closest('.sv-ddopt');if(o){pick(+o.dataset.i);return;}if(e.target.closest('.sv-ddbtn'))setOpen(!open,false);});
+ root.addEventListener('keydown',e=>{
+  if(!open){if(e.target.closest('.sv-ddbtn')&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();setOpen(true);}return;}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();setOpen(false,true);}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;draw();$('.sv-ddopt[data-active="true"]',root).focus();}
+  else if(e.key==='Home'||e.key==='End'){e.preventDefault();active=e.key==='Home'?0:options.length-1;draw();$('.sv-ddopt[data-active="true"]',root).focus();}
+  else if(e.key==='Tab'){open=false;draw();}
+ });
+ document.addEventListener('click',e=>{if(open&&!e.composedPath().includes(root)){open=false;if(root.isConnected)draw();}});
+ draw();
+ return{get value(){return val},set value(v){val=v;draw();}};}
+
+/* ---------- tag editor (closeable tags) ---------- */
+function squareIconButton({icon,label,size='standard',disabled=false,cls='',role,checked}={}){const semantics=role==='checkbox'?`role="checkbox" aria-checked="${Boolean(checked)}"`:'';return `<button type="button" class="sv-t sv-square-icon-button ${cls}" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${semantics} ${disabled?'disabled':''}>${ico(icon)}</button>`;}
+function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal',cls=''}={}){
+ const cells=[...Array(max)].map((_,i)=>editable
+  ?`<button type="button" class="sv-division-segment" data-active="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`
+  :`<span class="sv-division-segment" data-active="${i<value}" aria-hidden="true"></span>`).join('');
+ return `<div class="sv-t sv-division ${cls}" data-size="${size}" data-editable="${editable}" data-orientation="${orientation}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${value} of ${max}" ${zs(zone)}>${cells}</div>`;
+}
+function initKanbanTagEditor(root,{tags,onChange,size='standard',referenceTier='standard',title='Tags'}={}){
+ const draw=(focus=false)=>{root.innerHTML=module({title,icon:'tag',size,split:'left',body:`<div class="sv-kte" role="group" aria-label="Kanban tags" data-kte-inner>${tags.map((t,i)=>closeable(t,{size:scaledTier('compact',size,referenceTier),solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="ADD TAG" aria-label="Add tag">${squareIconButton({icon:'plus',label:'Add tag',size,cls:'sv-kte-add'})}</div>`});if(focus)$('input',root).focus();};
+ const add=()=>{const input=$('input',root);const v=input.value.trim().toUpperCase().slice(0,32);if(!v){input.focus();return;}if(!tags.includes(v)){tags.push(v);onChange&&onChange(tags);}draw(true);};
+ root.addEventListener('click',e=>{const x=e.target.closest('.sv-cb-x');if(x&&root.contains(x)){tags.splice(+x.dataset.i,1);onChange&&onChange(tags);draw(true);return;}if(e.target.closest('.sv-kte-add'))add();});
+ root.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'||!root.contains(e.target))return;if(e.key==='Enter'){e.preventDefault();add();}else if(e.key==='Backspace'&&!e.target.value&&tags.length){tags.pop();onChange&&onChange(tags);draw(true);}});
+ draw();
+}
+function initKanbanChecklist(root,{items,onChange,size='standard',referenceTier='standard',title='Kanban checklist'}={}){
+ const draw=(focus=false)=>{const done=items.filter(x=>x.d).length;const controlTier=scaledTier('compact',size,referenceTier);const controlH=TIER_METRICS[controlTier];root.innerHTML=module({title,icon:'list-check',count:`${done}/${items.length}`,countLabel:'tasks',size,split:'double',body:`<div class="sv-kcl-list" role="list" style="--kcl-control-h:${controlH}px">${items.map((it,i)=>`<div class="sv-kcl-row" role="listitem" data-i="${i}" data-done="${!!it.d}">${squareIconButton({icon:'check',label:'Complete '+it.t,size:controlTier,role:'checkbox',checked:!!it.d,cls:'sv-kcl-check'})}<div class="sv-kcl-label sv-txt">${esc(it.t)}</div>${squareIconButton({icon:'x',label:'Remove '+it.t,size:controlTier,cls:'sv-kcl-remove'})}</div>`).join('')}</div><div class="sv-kcl-add">${field({icon:'plus',split:'right',placeholder:'Add checklist item',label:'Add item',size,max:80})}</div>`});if(focus===true)$('.sv-kcl-add input',root).focus();else if(typeof focus==='string')$(focus,root)?.focus();};
+ const add=()=>{const input=$('.sv-kcl-add input',root);const value=input.value.trim();if(!value){input.focus();return;}items.push({t:value,d:false});onChange&&onChange(items);draw(true);};
+ root.addEventListener('click',e=>{const row=e.target.closest('.sv-kcl-row');if(row&&root.contains(row)){const i=+row.dataset.i;let focusTarget;if(e.target.closest('.sv-kcl-check')){items[i].d=!items[i].d;focusTarget=`.sv-kcl-row[data-i="${i}"] .sv-kcl-check`;}else if(e.target.closest('.sv-kcl-remove')){items.splice(i,1);focusTarget=items.length?`.sv-kcl-row[data-i="${Math.min(i,items.length-1)}"] .sv-kcl-check`:'.sv-kcl-add input';}else return;onChange&&onChange(items);draw(focusTarget);return;}if(e.target.closest('.sv-kcl-add .sv-rail'))add();});
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.sv-kcl-add')){e.preventDefault();add();}});
+ draw();
+}
+
+function initTagEditor(root,{tags,onChange,size='compact'}){
+ function draw(focus){root.innerHTML=`<div class="sv-t sv-te" data-size="${size}" role="group" aria-label="Tags">${tags.map((t,i)=>closeable(t,{size:'compact',solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="TAG NAME" aria-label="Add tag"><button type="button" class="sv-te-add" aria-label="Add tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;if(focus)$('input',root).focus();}
+ function add(){const inp=$('input',root);const v=inp.value.trim().toUpperCase().slice(0,32);if(!v){inp.focus();return;}if(!tags.includes(v)){tags.push(v);onChange&&onChange(tags);}draw(true);}
+ root.addEventListener('click',e=>{const x=e.target.closest('.sv-cb-x');if(x){tags.splice(+x.dataset.i,1);onChange&&onChange(tags);draw(true);return;}if(e.target.closest('.sv-te-add'))add();});
+ root.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT')return;if(e.key==='Enter'){e.preventDefault();add();}else if(e.key==='Backspace'&&!e.target.value&&tags.length){tags.pop();onChange&&onChange(tags);draw(true);}});
+ draw();}
+
+/* ---------- checklist module ---------- */
+function initChecklist(root,{items,onChange,size='compact',title='Checklist',zone}){
+ function draw(focusAdd){const done=items.filter(i=>i.d).length;
+  root.innerHTML=`<section class="sv-t sv-mod" data-size="${size}" ${zs(zone)}><div class="sv-mod-head" data-split="double"><span class="sv-mod-rail">${ico('list')}</span><h3 class="sv-mod-title sv-txt">${esc(title)}</h3><span class="sv-mod-rail sv-txt sv-count sv-count-s" aria-label="${done} of ${items.length} done">${done}/${items.length}</span></div>
+  <div role="list">${items.map((it,i)=>`<div class="sv-cl-row" role="listitem" data-done="${!!it.d}" data-i="${i}"><button type="button" class="sv-cl-chk" role="checkbox" aria-checked="${!!it.d}" aria-label="Done: ${esc(it.t)}">${ico('check')}</button><div class="sv-cl-lab sv-txt">${esc(it.t)}</div><button type="button" class="sv-cl-del" aria-label="Delete task ${esc(it.t)}">${ico('x')}</button></div>`).join('')}</div>
+  <div class="sv-cl-add">${field({icon:'plus',split:'right',placeholder:'Add task',label:'Add task',size,max:80,zone})}</div></section>`;
+  if(focusAdd)$('.sv-cl-add input',root).focus();}
+ function add(){const inp=$('.sv-cl-add input',root);const v=inp.value.trim();if(!v){inp.focus();return;}items.push({t:v,d:false});onChange&&onChange(items);draw(true);}
+ root.addEventListener('click',e=>{const row=e.target.closest('.sv-cl-row');
+  if(row){const i=+row.dataset.i;if(e.target.closest('.sv-cl-chk')){items[i].d=!items[i].d;onChange&&onChange(items);draw();}else if(e.target.closest('.sv-cl-del')){items.splice(i,1);onChange&&onChange(items);draw();}return;}
+  if(e.target.closest('.sv-cl-add .sv-rail'))add();});
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.sv-cl-add')){e.preventDefault();add();}});
+ draw();}
+
+/* ---------- modal + toast ---------- */
+let modalStack=[];
+function openModal({title,body,foot,size,tone,zone,onClose,returnFocus}){
+ const prev=returnFocus||document.activeElement;const id='m'+Math.random().toString(36).slice(2,8);
+ const scrim=document.createElement('div');scrim.className='sv-scrim';scrim.setAttribute('role','presentation');if(zone!=null)scrim.style.cssText=zoneStyle(zone);if(tone==='danger')scrim.style.cssText=zoneStyle(0);
+ scrim.innerHTML=`<div class="sv-dialog" ${size==='sm'?'data-size="sm"':''} role="${tone==='danger'?'alertdialog':'dialog'}" aria-modal="true" aria-labelledby="${id}"><div class="sv-t sv-split sv-dialog-head" data-size="standard" data-split="right"><h2 class="sv-face sv-txt" id="${id}">${esc(title)}</h2><button type="button" class="sv-rail" aria-label="Close dialog">${ico('x')}</button></div><div class="sv-dialog-body"></div>${foot?'<div class="sv-dialog-foot"></div>':''}</div>`;
+ const bodyEl=$('.sv-dialog-body',scrim);typeof body==='string'?bodyEl.innerHTML=body:body&&bodyEl.appendChild(body);
+ const footEl=$('.sv-dialog-foot',scrim);if(footEl)typeof foot==='string'?footEl.innerHTML=foot:footEl.appendChild(foot);
+ document.body.appendChild(scrim);
+ const h={el:scrim,body:bodyEl,foot:footEl,close(silent){if(!scrim.isConnected)return;scrim.remove();modalStack=modalStack.filter(x=>x!==h);document.removeEventListener('keydown',key,true);if(prev&&prev.isConnected)prev.focus();if(!silent&&onClose)onClose();},setZone(z){scrim.style.cssText=zoneStyle(z);}};
+ function key(e){if(modalStack[modalStack.length-1]!==h)return;if(e.key==='Escape'){e.preventDefault();h.close();}
+  else if(e.key==='Tab'){const f=$$('button:not([disabled]),input,textarea,[tabindex="0"]',scrim).filter(n=>n.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}}
+ document.addEventListener('keydown',key,true);modalStack.push(h);
+ scrim.addEventListener('mousedown',e=>{if(e.target===scrim)h.close();});
+ $('.sv-dialog-head>button',scrim).addEventListener('click',()=>h.close());
+ const first=$('input,textarea,button.sv-split,button',bodyEl)||$('.sv-dialog-head>button',scrim);setTimeout(()=>first&&first.focus(),0);
+ return h;}
+function toast(msg,icon='check',zone){let box=$('.sv-toasts');if(!box){box=document.createElement('div');box.className='sv-toasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box);}
+ const t=document.createElement('div');t.innerHTML=badge({icon,label:msg,size:'compact',zone,fit:false});const el=t.firstElementChild;el.removeAttribute('role');box.appendChild(el);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>el.remove(),3200);}
+/* ---------- kanban domain + composition ---------- */
+const STAGES=[
+ {id:'idea',name:'Ideas',icon:'bulb',zone:3},{id:'script',name:'Scripting',icon:'filetext',zone:2},
+ {id:'storyboard',name:'Storyboard',icon:'layout',zone:9},{id:'filming',name:'Filming',icon:'video',zone:8},
+ {id:'editing',name:'Editing',icon:'scissors',zone:7},{id:'review',name:'Review',icon:'eye',zone:10},
+ {id:'published',name:'Published',icon:'badge',zone:5}];
+const FORMATS={long:{label:'Long-form',key:'E'},short:{label:'Short',key:'Q'},live:{label:'Live',key:'A'}};
+const PRIO=['','Low','Medium','High'];
+const isoDay=off=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+function dueInfo(c){if(!c.due)return null;const p=c.due.split('-').map(Number);if(p.length<3||p.some(isNaN))return null;
+ const d=new Date(p[0],p[1]-1,p[2]),t=new Date();t.setHours(0,0,0,0);const days=Math.round((d-t)/86400000);
+ let zone=null;if(c.col!=='published'){if(days<0)zone=0;else if(days<=2)zone=3;}
+ return{label:MON[p[1]-1]+' '+p[2],days,zone,state:zone===0?'overdue':zone===3?'due soon':'due'};}
+let _id=1;
+const mkCard=(title,col,type,prio,owner,off,tags,desc,checklist)=>({id:_id++,title,col,type,prio,owner,due:off==null?'':isoDay(off),tags,desc,checklist});
+const SEED=()=>[
+ mkCard('The Camera Move That Changed Cinema','idea','long',2,'CB',10,['History','Hook'],'Dolly zoom origin story. Open on the Jaws shot cold.',[{t:'Pull reference clips',d:true},{t:'Outline 3-act structure',d:false}]),
+ mkCard('Silent Era Special Effects, Explained','idea','long',1,'CB',16,['History','VFX'],'',[{t:'Source archive footage',d:false}]),
+ mkCard('60s Hook: "This Shot Broke Editors"','idea','short',3,'JM',5,['Shorts'],'',[]),
+ mkCard("Ep. 12: Technicolor's Secret Process",'script','long',2,'CB',7,['History','Script'],'First draft of narration; fact-check patent dates.',[{t:'Draft narration',d:true},{t:'Fact-check dates',d:false},{t:'Trim to 11 min',d:false}]),
+ mkCard('Q&A Live: Editing Your Questions','script','live',1,'JM',12,['Community'],'',[{t:'Collect audience questions',d:true}]),
+ mkCard('How Montage Theory Was Invented','storyboard','long',3,'CB',6,['History'],'Storyboard the Odessa Steps homage shots.',[{t:'Shot list',d:true},{t:'Storyboard frames',d:false}]),
+ mkCard('The Rise of the Jump Cut','filming','long',2,'CB',14,['History','Filming'],'B-roll day booked; confirm Breathless clip license.',[{t:'Book studio day',d:true},{t:'Confirm clip licensing',d:false},{t:'Record VO',d:false}]),
+ mkCard('Shorts Batch: 5 Film Facts','filming','short',1,'JM',-1,['Shorts'],'',[{t:'Film all 5 in one session',d:false}]),
+ mkCard('Ep. 11: Sound Design Before Sound','editing','long',3,'CB',-2,['History'],'Rough cut done; color pass then mix.',[{t:'Rough cut',d:true},{t:'Color grade',d:true},{t:'Audio mix',d:false},{t:'Export and QC',d:false}]),
+ mkCard('The First Special Effects Shot Ever','review','long',2,'CB',1,['History'],'Final review before thumbnail and title lock.',[{t:'Cut locked',d:true},{t:'Thumbnail A/B set',d:true},{t:'Title options ranked',d:false}]),
+ mkCard('Ep. 10: Birth of the Close-Up','published','long',1,'CB',-9,['History'],'',[{t:'Cut locked',d:true},{t:'Uploaded',d:true},{t:'Community post',d:true}])];
+
+function cardHTML(c,o={}){
+ const compositionTier=o.compositionTier||'standard',referenceTier=o.referenceTier||'standard';
+ const childTier=scaledTier('mini',compositionTier,referenceTier);
+ const f=FORMATS[c.type]||FORMATS.long,due=dueInfo(c),tot=(c.checklist||[]).length,done=(c.checklist||[]).filter(i=>i.d).length;
+ const tags=[tag(f.label,{tier:childTier,solid:true,key:f.key}),...(c.tags||[]).map(t=>tag(t,{tier:childTier,solid:true}))].join('');
+ const meta=[];
+ if(c.owner)meta.push(avatar(c.owner,childTier));
+ if(due)meta.push(badge({icon:'cal',label:due.label,size:childTier,zone:due.zone,attrs:`aria-label="Due ${due.label}, ${due.state}"`}));
+ if(tot)meta.push(meter(done,tot,{size:childTier}));
+ const label=`${c.title||'Untitled'}. ${f.label}. Priority ${PRIO[c.prio]}.${due?' Due '+due.label+(due.zone===0?' overdue':'')+'.':''}${tot?` ${done} of ${tot} tasks done.`:''} Enter to edit, Alt plus arrow keys to change stage.`;
+ return `<article class="sv-t sv-card" data-size="${compositionTier}" ${o.static?'':'draggable="true" tabindex="0"'} data-id="${c.id}" ${o.dragging?'data-dragging="true"':''} role="group" aria-roledescription="card" aria-label="${esc(label)}">
+ <div class="sv-card-top">${studioDivision({value:c.prio,size:childTier,editable:false,orientation:'vertical',label:'Priority',cls:'sv-card-priority'})}<div class="sv-t sv-card-title" data-size="${childTier}" title="${esc(c.title)}"><span class="sv-txt sv-clip">${esc(c.title)||'Untitled'}</span></div></div>
+ <div class="sv-card-tags">${tags}</div>${meta.length?`<div class="sv-card-meta">${meta.join('')}</div>`:''}</article>`;}
+
+const KB={cards:SEED(),search:'',fmt:'all',root:null};
+const stageOf=id=>STAGES.find(s=>s.id===id);
+const visible=id=>KB.cards.filter(c=>c.col===id&&(KB.fmt==='all'||c.type===KB.fmt)&&(!KB.search||(c.title+' '+(c.tags||[]).join(' ')+' '+(c.owner||'')).toLowerCase().includes(KB.search.toLowerCase())));
+
+function renderStats(){
+ const t=KB.cards.length,prod=KB.cards.filter(c=>!['idea','published'].includes(c.col)).length;
+ const over=KB.cards.filter(c=>{const d=dueInfo(c);return d&&d.zone===0}).length,pub=KB.cards.filter(c=>c.col==='published').length;
+ $('#kbStats',KB.root).innerHTML=statGrid([{icon:'layers',n:t,label:'Total cards',zone:7},{icon:'video',n:prod,label:'In production',zone:8},{icon:'alert',n:over,label:'Overdue',zone:0},{icon:'badge',n:pub,label:'Published',zone:5}]);}
+function renderBoard(){
+ const b=$('#board',KB.root);b.innerHTML=STAGES.map(st=>{const list=visible(st.id);
+  return `<div class="sv-col" data-col="${st.id}" style="${zoneStyle(st.zone)}"><section class="sv-t sv-mod" data-size="compact" aria-label="${st.name}"><div class="sv-mod-head" data-split="double"><span class="sv-mod-rail">${ico(st.icon)}</span><h3 class="sv-mod-title sv-txt">${st.name}</h3><span class="sv-mod-rail sv-txt sv-count${String(list.length).length>2?' sv-count-s':''}" aria-label="${list.length} cards">${list.length}</span></div>
+  <div class="sv-col-list" data-list="${st.id}">${list.length?list.map(c=>cardHTML(c)).join(''):slot('Drop here')}</div>
+  <div class="sv-col-foot">${btn({icon:'plus',label:'Add card',size:'compact',attrs:`data-add="${st.id}"`})}</div></section></div>`;}).join('');
+ renderStats();}
+
+/* ---------- drag and drop (shells never move; state is a role swap + slot) ---------- */
+let dragId=null;
+function clearOver(){$$('.sv-col[data-over]',KB.root).forEach(c=>c.removeAttribute('data-over'));$$('.sv-slot[data-live]',KB.root).forEach(s=>s.remove());}
+function moveCard(id,colId,beforeId){
+ const i=KB.cards.findIndex(c=>c.id===id);if(i<0)return;const[c]=KB.cards.splice(i,1);const from=c.col;c.col=colId;let idx;
+ if(beforeId!=null){idx=KB.cards.findIndex(x=>x.id===beforeId);if(idx<0)idx=KB.cards.length;}else{let last=-1;KB.cards.forEach((x,k)=>{if(x.col===colId)last=k;});idx=last+1;}
+ KB.cards.splice(idx,0,c);renderBoard();return from;}
+function wireBoard(){
+ const b=$('#board',KB.root);
+ b.addEventListener('dragstart',e=>{const c=e.target.closest('.sv-card');if(!c)return;dragId=+c.dataset.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragId));setTimeout(()=>{c.dataset.dragging='true'},0);});
+ b.addEventListener('dragend',()=>{dragId=null;renderBoard();});
+ b.addEventListener('dragover',e=>{const list=e.target.closest('.sv-col-list');if(!list||dragId==null)return;e.preventDefault();e.dataTransfer.dropEffect='move';
+  $$('.sv-col[data-over]',b).forEach(c=>{if(c!==list.closest('.sv-col'))c.removeAttribute('data-over')});list.closest('.sv-col').dataset.over='true';
+  $$('.sv-slot',b).forEach(s=>s.remove());let before=null;for(const c of $$('.sv-card:not([data-dragging])',list)){const r=c.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=c;break;}}
+  const w=document.createElement('div');w.innerHTML=slot('Drop here',true);const el=w.firstElementChild;el.dataset.live='1';list.insertBefore(el,before);});
+ b.addEventListener('drop',e=>{const list=e.target.closest('.sv-col-list');if(!list||dragId==null)return;e.preventDefault();
+  const live=$('.sv-slot[data-live]',list);let beforeId=null;if(live){let n=live.nextElementSibling;while(n){if(n.classList.contains('sv-card')&&!n.dataset.dragging){beforeId=+n.dataset.id;break;}n=n.nextElementSibling;}}
+  const id=dragId,to=list.dataset.list;dragId=null;const from=moveCard(id,to,beforeId);toast(from!==to?'Moved to '+stageOf(to).name:'Reordered','arrow',stageOf(to).zone);});
+ b.addEventListener('click',e=>{const add=e.target.closest('[data-add]');if(add){openEditor(newCard(add.dataset.add),true);return;}const c=e.target.closest('.sv-card');if(c)openEditor(KB.cards.find(x=>x.id===+c.dataset.id));});
+ b.addEventListener('keydown',e=>{const c=e.target.closest('.sv-card');if(!c||e.target!==c)return;const card=KB.cards.find(x=>x.id===+c.dataset.id);if(!card)return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openEditor(card);}
+  else if(e.altKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();const i=STAGES.findIndex(s=>s.id===card.col),j=i+(e.key==='ArrowRight'?1:-1);if(j<0||j>=STAGES.length)return;moveCard(card.id,STAGES[j].id,null);toast('Moved to '+STAGES[j].name,'arrow',STAGES[j].zone);const n=$(`.sv-card[data-id="${card.id}"]`,b);n&&n.focus();}});
+}
+
+/* ---------- card editor (StudioModal composition) ---------- */
+const newCard=col=>({id:0,isNew:true,title:'',col,type:'long',prio:2,owner:'',due:'',tags:[],desc:'',checklist:[]});
+function openEditor(card,isNew){
+ const d=JSON.parse(JSON.stringify(card));const wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;gap:12px';
+ wrap.innerHTML=`<div><span class="sv-lab sv-txt">Title</span>${field({placeholder:'Untitled video idea',value:d.title,label:'Title',attrs:'data-f="title" maxlength="120"'})}</div>
+ <div class="sv-row2"><div><span class="sv-lab sv-txt">Stage</span><div data-slot="stage"></div></div><div><span class="sv-lab sv-txt">Owner initials</span>${field({icon:'user',placeholder:'Initials',value:d.owner,label:'Owner initials',max:3,attrs:'data-f="owner"'})}</div></div>
+ <div><span class="sv-lab sv-txt">Format</span><div data-slot="format" class="sv-wtscroll"></div></div>
+ <div class="sv-row2"><div><span class="sv-lab sv-txt">Priority</span><div data-slot="prio" style="display:flex;align-items:center;gap:8px"></div></div><div><span class="sv-lab sv-txt">Due date</span>${field({icon:'cal',type:'date',value:d.due||'',label:'Due date',attrs:'data-f="due"'})}</div></div>
+ <div><span class="sv-lab sv-txt">Tags</span><div data-slot="tags"></div></div>
+ <div><span class="sv-lab sv-txt">Notes</span>${area({placeholder:'Hook idea, references, links',value:d.desc,label:'Notes',attrs:'data-f="desc"'})}</div>
+ <div data-slot="check"></div>`;
+ const st0=stageOf(d.col);
+ const h=openModal({title:isNew?'New card':'Edit card',body:wrap,zone:st0.zone,size:'lg',
+  foot:(isNew?btn({icon:'x',label:'Cancel',attrs:'data-act="cancel"',zone:st0.zone}):btn({icon:'trash',label:'Delete',zone:0,attrs:'data-act="del"'}))+btn({icon:'check',label:isNew?'Add card':'Save card',attrs:'data-act="save"'})});
+ $$('[data-f]',wrap).forEach(inp=>inp.addEventListener('input',()=>{d[inp.dataset.f]=inp.value;}));
+ const ownerIn=$('[data-f=owner]',wrap);ownerIn.addEventListener('input',()=>{ownerIn.value=ownerIn.value.toUpperCase();d.owner=ownerIn.value;});
+ const sd=$('[data-slot=stage]',wrap);sd.innerHTML=dropdownHTML('compact');
+ initDropdown(sd.firstElementChild,{options:STAGES.map(s=>({id:s.id,label:s.name,zone:s.zone})),value:d.col,label:'Stage',size:'compact',onChange:v=>{d.col=v;h.setZone(stageOf(v).zone);}});
+ const fm=$('[data-slot=format]',wrap);fm.innerHTML=wordToggle({options:Object.entries(FORMATS).map(([id,f])=>({id,label:f.label})),value:d.type,label:'Format'});wireWordToggle($('.sv-wt',fm),v=>{d.type=v;});
+ const pr=$('[data-slot=prio]',wrap);pr.innerHTML=barToggle({value:d.prio,label:'Priority'})+`<span class="sv-hint sv-txt" style="--fs:10px;--ts:.3px" data-prio-label>${PRIO[d.prio]}</span>`;
+ wireBar($('.sv-bar',pr),v=>{d.prio=v;$('[data-prio-label]',pr).textContent=PRIO[v];});
+ initTagEditor($('[data-slot=tags]',wrap),{tags:d.tags});
+ initChecklist($('[data-slot=check]',wrap),{items:d.checklist,zone:null});
+ h.foot.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;
+  if(a.dataset.act==='cancel')h.close();
+  else if(a.dataset.act==='save'){if(!d.title.trim()){toast('Add a title first','alert',0);$('[data-f=title]',wrap).focus();return;}
+   d.title=d.title.trim();const wasNew=!!card.isNew;if(wasNew){delete d.isNew;d.id=_id++;KB.cards.push(d);}else{Object.assign(card,d);}
+   h.close(true);renderBoard();toast(wasNew?'Card added':'Card saved','check',stageOf(d.col).zone);const nf=$(`.sv-card[data-id="${d.id}"]`,KB.root);nf&&nf.focus();}
+  else if(a.dataset.act==='del'){const c=openModal({title:'Delete card?',tone:'danger',size:'sm',body:`<p style="font-size:14px;font-weight:700;line-height:1.35">${esc(card.title||'This card')} will be removed from the board. This cannot be undone.</p>`,
+    foot:btn({icon:'x',label:'Keep it',attrs:'data-act="no"',zone:6})+btn({icon:'trash',label:'Delete',attrs:'data-act="yes"',zone:0})});
+   c.foot.addEventListener('click',ev=>{const y=ev.target.closest('[data-act]');if(!y)return;if(y.dataset.act==='no')c.close();else{KB.cards=KB.cards.filter(x=>x.id!==card.id);c.close(true);h.close(true);renderBoard();toast('Card deleted','trash',0);const af=$(`[data-add="${card.col}"]`,KB.root);af&&af.focus();}});}});
+}
+
+function initBoard(root){
+ KB.root=root;
+ root.innerHTML=`<div class="sv-topbar" id="kbTop"></div><div class="sv-stats" id="kbStats"></div><div class="sv-board" id="board" role="region" aria-label="Content pipeline board"></div>`;
+ const top=$('#kbTop',root);
+ top.innerHTML=`<div class="sv-brand">${badge({icon:'film',label:'ViewTube pipeline',size:'compact'})}</div><div class="sv-grow">${field({icon:'search',placeholder:'Search cards, tags',label:'Search cards',attrs:'data-search'})}</div><div data-fmt class="sv-wtscroll">${wordToggle({options:[{id:'all',label:'All'},...Object.entries(FORMATS).map(([id,f])=>({id,label:f.label}))],value:'all',label:'Filter by format'})}</div><div class="sv-newbtn">${btn({icon:'plus',label:'New card',attrs:'data-new',fit:true})}</div>`;
+ $('[data-search]',top).addEventListener('input',e=>{KB.search=e.target.value;renderBoard();});
+ wireWordToggle($('[data-fmt] .sv-wt',top),v=>{KB.fmt=v;renderBoard();});
+ $('[data-new]',top).addEventListener('click',()=>openEditor(newCard('idea'),true));
+ wireBoard();renderBoard();}
+/* ---------- specimen registry ---------- */
+const ST={pair:7,tier:'standard'};
+const ALL=['micro','mini','compact','medium','standard','supreme','macro','titanic'];
+const REG=[];const add=s=>REG.push(s);
+const tierLabel=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const TIER_METRICS=Object.freeze({micro:12,mini:20,compact:28,medium:36,standard:44,supreme:60,macro:76,titanic:92});
+function scaledTier(childOriginTier,compositionTier,referenceTier='standard'){const target=TIER_METRICS[childOriginTier]*(TIER_METRICS[compositionTier]/TIER_METRICS[referenceTier]);return ALL.reduce((best,tier)=>Math.abs(TIER_METRICS[tier]-target)<Math.abs(TIER_METRICS[best]-target)?tier:best,ALL[0]);}
+
+/* ===== A · CONFIRMED-PARTS (exist in the library; recreated here) ===== */
+add({id:'A1',g:'A',name:'Brand badge',status:'CONFIRMED-PARTS',lib:'StudioSplitLeftBadge',replaces:'Topbar brand mark (gradient square + wordmark)',contract:'Static, role=status. Rail icon is decorative. Face text clips on one line.',tiers:ALL,def:'compact',
+ render:s=>badge({icon:'film',label:'ViewTube pipeline',size:s})});
+add({id:'A2',g:'A',name:'Search field',status:'CONFIRMED-PARTS',lib:'StudioSplitLeftTextInput',replaces:'Search input with absolutely placed icon',contract:'Placeholder doubles as accessible name. Focus: secondary outline + 15% fill.',tiers:ALL,def:'compact',full:true,
+ render:s=>field({icon:'search',placeholder:'Search cards, tags',label:'Search cards',size:s})});
+add({id:'A3',g:'A',name:'Format filter',status:'CONFIRMED-PARTS',lib:'StudioWordToggle',replaces:'All / Long-form / Short / Live filter chips',contract:'Single select, aria-pressed, content-width. Pressed segment takes the secondary.',tiers:ALL,def:'compact',
+ render:s=>'<div class="sv-wtscroll">'+wordToggle({options:[{id:'all',label:'All'},{id:'long',label:'Long-form'},{id:'short',label:'Short'},{id:'live',label:'Live'}],value:'all',size:s,label:'Filter by format'})+'</div>',
+ init:el=>wireWordToggle($('.sv-wt',el))});
+add({id:'A4',g:'A',name:'Action buttons',status:'CONFIRMED-PARTS',lib:'StudioSplitLeftButton',replaces:'NEW CARD, dashed + ADD CARD, SAVE, trash icon button',contract:'Reuse canonical Studio Split Button geometry, global pair roles and all eight size tiers. Hover swaps rail and face roles without lift.',tiers:ALL,def:'standard',row:true,
+ render:s=>btn({icon:'plus',label:'New card',size:s,fit:true})+btn({icon:'plus',label:'Add card',size:s,fit:true,zone:2})+btn({icon:'check',label:'Save card',size:s,fit:true,zone:5})+btn({icon:'trash',label:'Delete',size:s,fit:true,zone:0})});
+add({id:'A5',g:'A',name:'Column module',status:'CONFIRMED-PARTS',lib:'StudioTopSplitModule',replaces:'Column header (colour dot, name, count pill) and column shell',contract:'Reuse the canonical Top Split Module, shared rail geometry, global pair roles and eight-tier resolver. Rails are inert and aria-hidden.',tiers:ALL,def:'standard',row:true,wide:true,
+ render:s=>STAGES.map((st,i)=>`<div style="width:${s==='standard'?300:s==='mini'?200:240}px">${module({title:st.name,icon:st.icon,size:s,zone:st.zone,split:'left',body:'<span class="sv-txt" style="--fs:10px;--ts:.3px">Module body</span>'})}</div>`).join('')});
+add({id:'A6',g:'A',name:'Spectrum tags',status:'CONFIRMED-PARTS',lib:'StudioSpectrumTag',replaces:'Colour-coded tag chips',contract:'Two sizes only: 16px and 20px. Hue is derived from the label, alphabetically. selected = solid hue.',tiers:[],def:'compact',row:true,
+ render:()=>['Alpha','Echo','Item','Mike','Quebec','Uniform','Yankee'].map(l=>tag(l,{size:16})).join('')+['History','Hook','VFX','Script','Shorts'].map(l=>tag(l,{size:20})).join('')+tag('Selected',{size:20,selected:true,key:'History'})});
+add({id:'A7',g:'A',name:'Closeable badge',status:'CONFIRMED-PARTS',lib:'StudioCloseableBadge',replaces:'Tag pills with an x',contract:'Pill, no stroke. Library text is the primary at 50% on the primary: weak contrast (see B5).',tiers:[],def:'compact',row:true,
+ render:()=>['standard','compact','mini','micro'].map(sz=>closeable('History',{size:sz})).join('')});
+add({id:'A8',g:'A',name:'Tag editor',status:'PROVISIONAL',compositionRefTier:'standard',scalingPolicy:'preserve-ratios',lib:'New Kanban tag-editor composition built from closeable tags + square icon buttons inside a container module',replaces:'Tag pills + prompt() "Add tag"',contract:'Fresh composition. Reuse only the closeable tag and square icon-button building blocks; the Top Split Module is the enclosing box. Do not import or mount the existing Tag Editor.',tiers:ALL,def:'standard',full:true,
+ render:s=>`<div data-kte style="width:100%"></div>`,init:(el,s)=>initKanbanTagEditor($('[data-kte]',el),{tags:['HISTORY','HOOK'],size:s,referenceTier:'standard'})});
+add({id:'A9',g:'A',name:'Dropdown',status:'CONFIRMED-PARTS',lib:'StudioDropdown',replaces:'Seven stage buttons in the modal',contract:'Use the Spectrum Rail / Spectrum Checklist Dropdown as donor references; preserve exact trigger/menu width, canonical chevron rails, keyboard navigation, focus and menu layering.',tiers:ALL,def:'standard',full:true,
+ render:s=>dropdownHTML(s),init:(el,s)=>initDropdown($('.sv-dd',el),{options:STAGES.map(x=>({id:x.id,label:x.name,zone:x.zone})),value:'script',label:'Stage',size:s})});
+add({id:'A10',g:'A',name:'Priority divisions (editable)',status:'PROVISIONAL',lib:'New Studio divided-section primitive',replaces:'LOW / MED / HIGH segmented buttons with colour dots',contract:'New divided-section primitive reconstructed from the source silhouette using canonical Studio tier height, border, radius, dividers and pair colors. Independent of Bar Toggle and its cells.',tiers:ALL,def:'standard',row:true,
+ render:s=>studioDivision({value:2,size:s,label:'Priority',editable:true}),init:el=>wireDivision($('.sv-division',el))});
+add({id:'A11',g:'A',name:'Text fields',status:'CONFIRMED-PARTS',lib:'StudioTextInput / StudioTextArea',replaces:'Title, owner and notes inputs',contract:'Black border + always-on primary inset stroke. Multiline uses its own smaller size.',tiers:['standard','compact'],def:'compact',full:true,
+ render:s=>field({placeholder:'Untitled video idea',label:'Title',size:s})+field({icon:'user',placeholder:'Initials',label:'Owner',max:3,size:s})+area({placeholder:'Hook idea, references, links',label:'Notes',size:s})});
+add({id:'A12',g:'A',name:'Kanban checklist composition',status:'PROVISIONAL',compositionRefTier:'standard',scalingPolicy:'preserve-ratios',lib:'New standalone Kanban checklist composition; independent from Interactive Checklist',replaces:'Custom checklist rows + add-task input',contract:'Separate design and composition. Build its own rows and add-task interaction around canonical Studio module, split rails, square check controls and text input primitives. Do not reuse or import interactive-checklist.',tiers:ALL,def:'standard',full:true,
+ render:s=>`<div data-kcl style="width:100%"></div>`,init:(el,s)=>initKanbanChecklist($('[data-kcl]',el),{items:[{t:'Pull reference clips',d:true},{t:'Outline 3-act structure',d:false},{t:'Draft narration',d:false}],size:s,referenceTier:'standard'})});
+add({id:'A13',g:'A',name:'Modal and danger confirm',status:'CONFIRMED-PARTS',lib:'StudioModal (Dialog)',replaces:'Card editor overlay and browser confirm()',contract:'Focus trapped, Esc closes, focus returns. Scrim is an opaque 15% mix (no alpha).',tiers:[],def:'compact',row:true,
+ render:()=>btn({icon:'layout',label:'Open modal',fit:true,attrs:'data-m="a"'})+btn({icon:'alert',label:'Danger confirm',fit:true,zone:0,attrs:'data-m="d"'}),
+ init:el=>{$('[data-m=a]',el).onclick=()=>openModal({title:'Edit card',zone:3,body:field({placeholder:'Untitled video idea',label:'Title'})+'<p class="sv-hint" style="font-size:14px;line-height:1.35">Dialog body. Tab cycles inside; Esc closes.</p>',foot:btn({icon:'check',label:'Save card'})});
+  $('[data-m=d]',el).onclick=()=>openModal({title:'Delete card?',tone:'danger',size:'sm',body:'<p style="font-size:14px;font-weight:700;line-height:1.35">This cannot be undone.</p>',foot:btn({icon:'x',label:'Keep it',zone:6})+btn({icon:'trash',label:'Delete',zone:0})});}});
+add({id:'A14',g:'A',name:'Toast stack',status:'CONFIRMED-PARTS',lib:'StudioToastStack',replaces:'alert()',contract:'role=status, polite. Max three; auto-dismiss at 3.2s. No motion.',tiers:[],def:'compact',row:true,
+ render:()=>btn({icon:'check',label:'Saved',fit:true,zone:5,attrs:'data-t="s"'})+btn({icon:'arrow',label:'Moved',fit:true,zone:7,attrs:'data-t="m"'})+btn({icon:'alert',label:'Error',fit:true,zone:0,attrs:'data-t="e"'}),
+ init:el=>{$('[data-t=s]',el).onclick=()=>toast('Card saved','check',5);$('[data-t=m]',el).onclick=()=>toast('Moved to Editing','arrow',7);$('[data-t=e]',el).onclick=()=>toast('Add a title first','alert',0);}});
+
+/* ===== B · EXTENDED (real primitive, new prop or variant) ===== */
+add({id:'B1',g:'B',name:'Due chip with status zones',status:'EXTENDED',lib:'StudioSplitLeftBadge',replaces:'Plain date text (red when overdue)',gap:'Badge has no status tone. Status is carried by swapping the pair zone, so no new colour rule is needed: Rose/Teal = overdue, Yellow/Purple = due within 2 days.',contract:'Name carries the state in text for screen readers (aria-label). Hue is never the only signal: the label reads the date.',tiers:['compact','mini'],def:'mini',row:true,
+ render:s=>badge({icon:'cal',label:'Dec 20',size:s})+badge({icon:'cal',label:'Dec 16',size:s,zone:3})+badge({icon:'cal',label:'Dec 12',size:s,zone:0})});
+add({id:'B2',g:'B',name:'Count rail',status:'EXTENDED',lib:'StudioTopSplitModule',replaces:'Round count pill in the column header',gap:'Module rails are icon-only and inert. Adds numeric rail content at 75% of the tier font (50% at 3+ characters).',contract:'aria-label states the count. Still not interactive.',tiers:['compact','mini'],def:'compact',row:true,
+ render:s=>[0,7,12,120].map(n=>`<div style="width:200px">${module({title:'Ideas',icon:'bulb',count:n,size:s,zone:3})}</div>`).join('')});
+add({id:'B3',g:'B',name:'Date field',status:'EXTENDED',lib:'StudioSplitLeftTextInput',replaces:'Native date input',gap:'Input type=date inside the field contract with a calendar rail. A calendar popover is the later step; StudioLabCalendar is still a lab part.',contract:'Native picker keeps keyboard and screen reader support.',tiers:['compact','standard'],def:'compact',full:true,
+ render:s=>field({icon:'cal',type:'date',label:'Due date',size:s,value:isoDay(5)})});
+add({id:'B4',g:'B',name:'Solid spectrum tag',status:'EXTENDED',lib:'StudioSpectrumTag',replaces:'Format chip and topic tags on the card',gap:'Reuses the selected look as a static variant. The default tag draws its hue as text on a 35% fill, which is nearly unreadable for yellow and lime. Format and topic are information, so on cards they get black on solid.',contract:'Same 16/20px sizes. Hue pinned with spectrumKey so Long-form and Live never share a colour.',tiers:[],def:'compact',row:true,
+ render:()=>Object.values(FORMATS).map(f=>tag(f.label,{size:20,key:f.key})).join('')+'<span style="width:100%"></span>'+Object.values(FORMATS).map(f=>tag(f.label,{size:20,key:f.key,solid:true})).join('')});
+add({id:'B5',g:'B',name:'Legible closeable badge',status:'EXTENDED',lib:'StudioCloseableBadge',replaces:'Tag pills in the editor',gap:'Adds data-text=solid (black text) and takes its hue from the tag label, so the editor tag matches the card tag.',contract:'Remove button has an accessible name per tag.',tiers:[],def:'compact',row:true,
+ render:()=>closeable('Echo',{size:'compact'})+closeable('Echo',{size:'compact',solid:true,hue:spectrum('Echo')})+closeable('History',{size:'compact',solid:true,hue:spectrum('History')})+closeable('Quebec',{size:'compact',solid:true,hue:spectrum('Quebec')})});
+add({id:'B6',g:'B',name:'Read-only priority divisions',status:'EXTENDED',lib:'New Studio divided-section primitive (read-only presentation)',replaces:'Priority colour stripe on the card',gap:'Static divided sections with no buttons or focus targets. Used where the card shows priority outside the vertical rail.',contract:'Shares only the new division geometry with A10; filled sections are black and empty sections use the 50% primary mix. Read-only role=img and value in accessible name. No Bar Toggle cells or disabled buttons.',tiers:['compact','mini','micro'],def:'mini',row:true,
+ render:s=>[1,2,3].map(v=>studioDivision({value:v,size:s,editable:false,label:'Priority'})).join('')});
+
+add({id:'B7',g:'B',name:'Filled field value',status:'EXTENDED',lib:'StudioTextInput / StudioTextArea',replaces:'Typed text in title, owner and notes',gap:'Library fields draw typed text in the primary on a 50% mix at rest, which is faint for content people read back. Adds a filled state: once a field has a value its text is black. Placeholder stays primary. Detected with :placeholder-shown; date fields are always black.',contract:'Focus look unchanged. No new colour.',tiers:['standard','compact'],def:'compact',full:true,
+ render:s=>field({placeholder:'Untitled video idea',label:'Empty title',size:s})+field({placeholder:'Untitled video idea',label:'Filled title',size:s,value:'Ep. 12: Technicolor'})+area({placeholder:'Hook idea, references, links',label:'Notes',size:s,value:'First draft of narration; fact-check patent dates.'})});
+
+/* ===== C · PROVISIONAL (not in the library) ===== */
+const sampleCards=()=>({a:mkCard('How Montage Theory Was Invented','storyboard','long',3,'CB',6,['History','Hook'],'',[{t:'a',d:true},{t:'b',d:false}]),
+ b:mkCard('Ep. 11: Sound Design Before Sound','editing','long',2,'CB',-2,['History'],'',[{t:'a',d:true},{t:'b',d:true},{t:'c',d:false},{t:'d',d:false}]),
+ c:mkCard('Q&A Live','script','live',1,'',null,['Community'],'',[])});
+add({id:'C1',g:'C',name:'Kanban card',status:'PROVISIONAL',compositionRefTier:'standard',scalingPolicy:'preserve-ratios',lib:'New composition assembled from existing Studio elements and primitives',replaces:'The whole card',gap:'Compose from the A10/B6/C2 divided-section priority rail, canonical title face/Text Input typography, spectrum tags, initials rail, due badge and segment meter. Standard is the immutable composition reference tier; child controls resolve from immutable Mini origins.',contract:'Focusable group. Enter edits, Alt+Left/Right moves stage. Draggable. Full title in tooltip and modal. The card shell owns border, radius and spacing; child primitives retain their own resolved tiers.',tiers:ALL,def:'standard',wide:true,row:true,
+ render:s=>{const c=sampleCards(),scale=TIER_METRICS[s]/TIER_METRICS.standard,w=264*scale;const wrap=(card,zone)=>`<div style="width:${w}px;${zoneStyle(zone)}">${cardHTML(card,{static:true,compositionTier:s,referenceTier:'standard'})}</div>`;return wrap(c.a,3)+wrap(c.b,7)+wrap(c.c,2)}});add({id:'C2',g:'C',name:'Priority rail',status:'PROVISIONAL',lib:'Vertical read-only variant of the new Studio divided-section primitive (A10/B6)',replaces:'Left colour stripe (red / yellow / green)',gap:'A vertical three-segment display uses the new divided-section primitive and canonical Studio rail geometry. No third accent color.',contract:'Read-only vertical orientation of the A10/B6 divided-section primitive; priority is also spoken in the containing card label.',tiers:ALL,def:'standard',row:true,
+ render:s=>[1,2,3].map(v=>studioDivision({value:v,size:s,editable:false,label:'Priority',orientation:'vertical',zone:2})).join('')});
+add({id:'C3',g:'C',name:'Segment meter',status:'PROVISIONAL',lib:'New reusable Number Controls / Elements building block',replaces:'Checklist progress bar + 3/5 text',gap:'Equal segments with shared strokes plus a count face. Max 10 visual segments, scaled when there are more tasks. Filled = secondary, empty = 50% mix.',contract:'Read-only; role=img with "n of m tasks done". Reuse A10 segment language without sharing editable behavior.',tiers:ALL,def:'standard',row:true,
+ render:s=>meter(0,5,{size:s})+meter(2,5,{size:s})+meter(5,5,{size:s})+meter(7,12,{size:s})});
+add({id:'C4',g:'C',name:'Initials rail',status:'PROVISIONAL',lib:'New reusable square rail element using canonical split geometry',replaces:'Round assignee avatar',gap:'Square cell on the secondary with 1 to 3 initials. Do not add a per-person hue or a third accent.',contract:'role=img with "Owner XX"; use global typography, border and tier tokens.',tiers:ALL,def:'standard',row:true,
+ render:s=>avatar('CB',s)+avatar('JM',s)+avatar('AMY',s)+avatar('Q',s)});
+add({id:'C5',g:'C',name:'Stat grid',status:'PROVISIONAL',compositionRefTier:'standard',scalingPolicy:'preserve-ratios',lib:'New Stat Grid composition; no KPI card found in inspected app.js, library-groups.js or toolbox-modules.js; StudioComponentGrid is layout-only',replaces:'Four stat tiles above the board',gap:'No existing KPI/stat-card primitive. Four cells, each with its own pair zone, square rail icon and two-line value/label face.',contract:'Each cell reads as "value label". Composition-owned grid and spacing; child controls retain canonical geometry and tier origins.',tiers:ALL,def:'standard',wide:true,full:true,
+ render:s=>statGrid([{icon:'layers',n:11,label:'Total cards',zone:7},{icon:'video',n:6,label:'In production',zone:8},{icon:'alert',n:2,label:'Overdue',zone:0},{icon:'badge',n:1,label:'Published',zone:5}],s,'standard')});
+add({id:'C6',g:'C',name:'Drop and empty slot',status:'PROVISIONAL',lib:'none (dashed borders are not in the system)',replaces:'Dashed "Drop a card here" box',gap:'Solid stroke on a 15% fill. When a drag is over it, the fill becomes the secondary.',contract:'Presentational.',tiers:['compact','mini'],def:'compact',row:true,
+ render:s=>`<div style="width:200px">${slot('Drop here',false,s)}</div><div style="width:200px">${slot('Drop here',true,s)}</div>`});
+add({id:'C7',g:'C',name:'Drag state language',status:'PROVISIONAL',lib:'none',replaces:'Hover lift, drag opacity and dashed outline',gap:'Shells must not move or lift. Source card swaps to 15% and 50% fills. Target column gets a secondary outline and a live slot at the insert point. The browser draws its own drag image.',contract:'Keyboard path: Alt+Left/Right on a focused card, or the Stage dropdown in the editor. Pointer-only drag is never the only way.',tiers:[],def:'compact',wide:true,row:true,
+ render:()=>{const c=sampleCards();const col=(st,over,body)=>`<div class="sv-col" ${over?'data-over="true"':''} style="${zoneStyle(st.zone)}"><section class="sv-t sv-mod" data-size="compact"><div class="sv-mod-head" data-split="double"><span class="sv-mod-rail">${ico(st.icon)}</span><h3 class="sv-mod-title sv-txt">${st.name}</h3><span class="sv-mod-rail sv-txt sv-count">${over?2:1}</span></div><div class="sv-col-list">${body}</div></section></div>`;
+  return col(STAGES[4],false,cardHTML(c.b,{static:true,dragging:true}))+col(STAGES[5],true,slot('Drop here',true)+cardHTML(c.c,{static:true}))}});
+add({id:'C8',g:'C',name:'Two-line title face',status:'PROVISIONAL',lib:'none (controls are one-line clip)',replaces:'Wrapping card title',gap:'Titles clip at two lines with no ellipsis; the full title is in the tooltip and the editor. Pending your call: allow wrapping instead.',contract:'Font is Mini (17.5px). Clipping is a fixed max-height, not line-clamp.',tiers:[],def:'compact',row:true,
+ render:()=>['Short title','A title long enough to wrap onto a second line','An extremely long working title that keeps going well past the second line and is clipped cleanly'].map((t,i)=>`<div style="width:240px;${zoneStyle(2+i*3)}"><div class="sv-card" style="cursor:default"><div class="sv-card-title"><span class="sv-clip">${esc(t)}</span></div></div></div>`).join('')});
+
+/* ---------- selected reconstruction scope ---------- */
+const SELECTED=['A4','A5','A8','A9','A10','A12','B6','C1','C2','C3','C4','C5','C7'];
+REG.splice(0,REG.length,...REG.filter(s=>SELECTED.includes(s.id)));
+
+/* ---------- page ---------- */
+function specEl(s){const el=document.createElement('article');el.className='sv-spec'+(s.wide?' wide':'');el.id='spec-'+s.id;
+ el.innerHTML=`<div class="sv-spec-h"><span class="sv-pill" style="background:#fff">${s.id}</span><b>${esc(s.name)}</b><span class="sv-pill" data-s="${s.status}">${s.status}</span><span data-tnote></span></div><div class="sv-stage${s.row?' row':''}${s.full?' full':''}" data-stage></div>
+ <dl class="sv-spec-f"><dt>Replaces</dt><dd>${esc(s.replaces)}</dd><dt>Library</dt><dd>${esc(s.lib)}</dd>${s.gap?`<dt>Gap</dt><dd>${esc(s.gap)}</dd>`:''}<dt>Contract</dt><dd>${esc(s.contract)}</dd><dt>Tiers</dt><dd data-tiers></dd></dl>`;return el;}
+function renderSpec(s){const el=$('#spec-'+s.id);if(!el)return;const ok=s.tiers&&s.tiers.length&&s.tiers.includes(ST.tier);const size=ok?ST.tier:s.def;
+ const stage=$('[data-stage]',el);stage.innerHTML=s.render(size);s.init&&s.init(stage,size);
+ $('[data-tnote]',el).innerHTML=s.tiers&&s.tiers.length&&!ok?`<span class="sv-tiernote">Not designed for ${tierLabel(ST.tier)}: showing ${tierLabel(size)}</span>`:'';
+ $('[data-tiers]',el).textContent=s.tiers&&s.tiers.length?`Designed for ${s.tiers.map(tierLabel).join(', ')}. Showing ${tierLabel(size)}.`:`Fixed size (${tierLabel(s.def)} chrome). Does not follow the tier picker.`;}
+const SECS={A:['A · Source donor designs and rebuild targets','These selected designs use existing library primitives as donors where appropriate. New independent compositions and primitives are explicitly marked provisional; shared building blocks remain the canonical sources of truth.'],
+ B:['B · Extended','A real primitive with a new prop, variant or content type. Small, additive changes.'],
+ C:['C · Provisional, not in the library','New designs. Each states the gap it fills. Treat as proposals until they are reviewed and promoted.']};
+function buildPage(){
+ const app=$('#app');
+ app.innerHTML=`<header class="sv-head"><div class="sv-head-in"><div><h1>Studio Controls · Kanban Reconstruction</h1><small>Selected A/B/C building blocks · standalone design laboratory</small></div><div class="sv-picker"><b>Pair</b><div class="sv-pairs" id="pairs"></div></div><div class="sv-picker"><b>Tier</b><div id="tierpick"></div></div></div></header>
+ <main class="sv-page"><p class="sv-note" style="max-width:760px">Reconstruction specimen for the selected A/B/C designs. It uses the canonical eight global tiers, 12-color palette, black strokes, flat fills and Inter typography. Status pills: <span class="sv-pill" data-s="CONFIRMED-PARTS">Confirmed parts</span> <span class="sv-pill" data-s="EXTENDED">Extended</span> <span class="sv-pill" data-s="PROVISIONAL">Provisional</span>. Section D is the board assembled from all of them, fully working.</p>
+ <section class="sv-sec" id="sum"><h2>Inventory</h2><div class="sv-sumtbl-wrap"><table class="sv-sumtbl"><thead><tr><th>#</th><th>Design</th><th>Status</th><th>Replaces in the old Kanban</th></tr></thead><tbody>${REG.map(s=>`<tr><td>${s.id}</td><td><a href="#spec-${s.id}" style="color:#000">${esc(s.name)}</a></td><td><span class="sv-pill" data-s="${s.status}">${s.status}</span></td><td>${esc(s.replaces)}</td></tr>`).join('')}</tbody></table></div></section>
+ ${['A','B','C'].map(g=>`<section class="sv-sec" id="sec-${g}"><h2>${SECS[g][0]}</h2><p class="sv-note">${SECS[g][1]}</p><div class="sv-grid" id="grid-${g}"></div></section>`).join('')}
+ <section class="sv-sec" id="sec-D"><h2>System integration demo</h2><p class="sv-note">Integration-only demo. It intentionally composes supporting donor parts beyond the selected 13-design inventory to prove the selected card, module, dropdown, action, checklist and drag-state foundations together. Data lives in memory only.</p><div class="sv-frame" id="kb"></div></section></main>`;
+ REG.forEach(s=>{$('#grid-'+s.g).appendChild(specEl(s));});
+ $('#pairs').innerHTML=[...Array(12)].map((_,i)=>`<button type="button" class="sv-pairbtn" data-i="${i}" aria-pressed="${i===ST.pair}" aria-label="Pair ${PNAMES[i]} with ${PNAMES[(i+6)%12]}"><i style="background:var(--c${i})"></i><i style="background:var(--c${(i+6)%12})"></i></button>`).join('');
+ $('#pairs').addEventListener('click',e=>{const b=e.target.closest('.sv-pairbtn');if(!b)return;ST.pair=+b.dataset.i;applyPair();$$('.sv-pairbtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+ $('#tierpick').innerHTML=wordToggle({options:ALL.map(t=>({id:t,label:tierLabel(t)})),value:ST.tier,size:'mini',label:'Specimen tier',zone:null});
+ wireWordToggle($('#tierpick .sv-wt'),v=>{ST.tier=v;REG.forEach(renderSpec);});
+ REG.forEach(renderSpec);initBoard($('#kb'));applyPair();}
+function applyPair(){const r=document.documentElement.style;r.setProperty('--pair-a',`var(--c${ST.pair})`);r.setProperty('--pair-b',`var(--c${(ST.pair+6)%12})`);}
+buildPage();
+
+</script></body></html>

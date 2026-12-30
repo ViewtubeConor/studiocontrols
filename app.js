@@ -125,6 +125,11 @@ const StudioDropdown = (split, id) => {
 };
 
 
+window.StudioDropdownPrimitive = Object.freeze({
+  create: (split = "right", id = "studio-dropdown-menu") => StudioDropdown(split, id)
+});
+
+
 
 const LEGEND_MULTI_OPTIONS = [
   { value:"a",label:"SERIES A" },
@@ -1007,6 +1012,13 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;
     applyTextFormat(document.querySelector("#text-format").value);
     dropdown.querySelectorAll('[role="option"]').forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+    if (dropdown.matches("[data-kanban-stage-dropdown]")) {
+      dropdown.dataset.selectedStage = option.dataset.value;
+      dropdown.dispatchEvent(new CustomEvent("studio-dropdown-change", {
+        bubbles: true,
+        detail: { value: option.dataset.value, label: option.querySelector(".sc-option-label")?.dataset.textBase || "" }
+      }));
+    }
     closeDropdown(dropdown, true);
   }
 });

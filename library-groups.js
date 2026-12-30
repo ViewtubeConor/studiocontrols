@@ -113,6 +113,7 @@
       icon: "list-filter",
       specimens: [
         '[data-primitive="StudioDropdown"]',
+        '[data-primitive="StudioKanbanStageDropdown"]',
         '[data-primitive-family="spectrum-tag-dropdowns"]',
         '[data-primitive-family="publish-bar"]',
         '[data-primitive-family="playlist-multi-dropdown"]',
@@ -121,6 +122,7 @@
       ],
       specimenTitles: {
         StudioDropdown: "Split dropdown",
+        StudioKanbanStageDropdown: "Kanban stage dropdown",
         "spectrum-tag-dropdowns": "Spectrum tags",
         "publish-bar": "Publisher bar",
         "playlist-multi-dropdown": "Playlist menu",
