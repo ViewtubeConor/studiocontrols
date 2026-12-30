@@ -27,6 +27,10 @@
   header.dataset.sizeTierOrigin = "standard";
   header.dataset.sizeTierScaling = "follow-base";
   titleFace.setAttribute("tabindex", "0");
+  titleFace.addEventListener("focus", () => composition.classList.add("sc-title-editing"));
+  titleFace.addEventListener("blur", () => {
+    if (document.activeElement !== titleInput) composition.classList.remove("sc-title-editing");
+  });
   titleFace.classList.add("sc-composition-title-face");
   titleFace.dataset.titleDisplay = "true";
   titleFace.textContent = "THUMBNAIL / TEXT AREA / SEGMENTED";
