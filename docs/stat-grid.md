@@ -1,30 +1,25 @@
-# C5 — Stat Grid Composition
+# C5 — Stat Grid Badge Composition
 
 ## Status
-Implemented on the C5 feature branch. Automated contract tests are included; runtime and visual verification across all eight tiers remain pending.
+Implemented on the C5 feature branch. Source-contract tests are authored; browser review and all-tier verification remain open.
 
-## Purpose
-A four-cell, full-width Kanban overview composition replacing the four stat tiles above the board. Each cell contains a square icon rail and a two-line value/label face. The four cells have independent pair zones.
+## Classification
+C5 is a **Badge composition**, not a general-purpose dashboard module. It is a responsive arrangement of four coordinated informational stat badges.
 
-## Immutable composition blueprint
-- Composition ID: `StudioStatGrid` (C5).
+## Global badge inheritance
+Each stat cell is a canonical Studio badge shell (\`sc-control sc-button\`). Its height, font size, weight, line height, case, tracking, text stroke, perimeter, radius, face and icon sizing inherit from the selected global size tier and shared badge/button foundation. No child-specific font scaling, height, stroke, radius or typography values are allowed.
+
+The value and label are two text roles inside one badge. Both inherit the same global tier typography and the active global Text Format setting. The component may arrange the roles vertically but must not independently shrink or restyle either role.
+
+## Composition blueprint
+- Composition ID: \`StudioStatGrid\` (C5).
 - Immutable reference tier: **Standard**.
 - Scaling policy: **preserve-ratios**.
-- Composition layout: four equal columns at desktop widths, two columns on compact/tablet widths, and one column on very narrow screens.
-- Outer perimeter, grid gaps, responsive reflow and grid allocation are composition-owned.
-- Child geometry, typography, icon sizing and pair colors remain child/token-owned.
+- Four equal columns at desktop widths, two columns on compact/tablet widths, and one column on very narrow screens.
+- Composition owns grid allocation, gaps, perimeter, and responsive reflow only.
+- Each child stat badge has immutable Standard origin and preserve-ratio scaling. It resolves from the selected composition tier, never from a previously resolved value.
 
-## Child origins and scaling
-| Child | Original tier | Policy | Ownership |
-|---|---|---|---|
-| Stat cell shell | Standard | follow-base | Child geometry follows the active composition tier |
-| Value | Compact | preserve-ratio | Typography resolves from immutable Compact origin |
-| Label | Micro | preserve-ratio | Typography resolves from immutable Micro origin |
-| Icon rail | Follows its stat cell | Child-owned | Canonical square rail and icon source |
-
-All tier changes resolve from the immutable Standard composition blueprint and each child's original tier through the existing `StudioChecklistSizing` resolver. Never calculate from a previously resolved tier. Only canonical Studio tiers may be assigned.
-
-## Default cells and pair zones
+## Default badges and pair zones
 | Icon | Value | Label | Primary zone | Secondary zone |
 |---|---:|---|---:|---:|
 | Layers | 11 | Total cards | Cyan (7) | Coral (1) |
@@ -32,25 +27,23 @@ All tier changes resolve from the immutable Standard composition blueprint and e
 | Alert | 2 | Overdue | Rose (0) | Teal (6) |
 | Badge check | 1 | Published | Green (5) | Pink (11) |
 
-Pair colors are read from the existing `StudioSpectrumTag.VT_SPECTRUM_PALETTE_06` source; C5 does not create a second palette or local color table.
-
-## Implementation contract
-`StudioStatGrid.create({ stats })` creates a four-cell composition. Each stat requires an allowed icon, a non-empty value and label, and a palette zone from 0 through 11. The default specimen uses the four source-defined cells above.
+All color values come from \`StudioSpectrumTag.VT_SPECTRUM_PALETTE_06\`; C5 defines no local palette.
 
 ## Ownership
-- Composition structure and API: `stat-grid.js`
-- Composition layout: `stat-grid.css`
-- Canonical tiers and geometry: `tokens.css`
-- Immutable child-tier resolver: `interactive-checklist-sizing.js`
-- Canonical 12-color palette: `spectrum-tags.js`
-- Library placement: Compositions → Stat Grid in `library-groups.js`
-- Tests: `tests/stat-grid.test.mjs`
+- Composition structure/API: \`stat-grid.js\`
+- Composition layout: \`stat-grid.css\`
+- Canonical badge shell and typography: \`studio-controls.css\`
+- Global tier metrics: \`tokens.css\`
+- Canonical spectrum pair palette: \`spectrum-tags.js\`
+- Canonical icon rails: \`studio-rail-elements.js\`
+- Library placement: Badges → Stat Grid in \`library-groups.js\`
+- Tests: \`tests/stat-grid.test.mjs\`
 
 ## Verification
-- [x] Explicit Standard reference and preserve-ratios metadata.
-- [x] Immutable Compact value and Micro label origins.
-- [x] Canonical palette reuse and four source pair zones.
-- [x] Composition registration and source-contract tests authored.
+- [x] Badge family classification and global typography inheritance.
+- [x] Immutable Standard child origins and preserve-ratio policy.
+- [x] Canonical palette and icon rail reuse.
+- [x] Responsive grid source and focused tests authored.
 - [ ] Focused and full Node test suite run.
 - [ ] Eight-tier reversible sizing and browser visual QA.
 - [ ] Desktop, tablet and narrow-mobile layout review.
