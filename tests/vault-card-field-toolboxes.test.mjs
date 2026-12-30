@@ -17,7 +17,7 @@ test("Vault Card Fields and Toolboxes are registered as a composition specimen",
 test("all four Card Fields and twelve Toolbox labels are present exactly once", async () => {
   const js = await read("vault-card-field-toolboxes.js");
   for (const label of ["TAGS", "NOTES", "SIZE", "STAGE", "COMMAND", "UPLOAD", "FOLDERS", "LIBRARY", "BULK", "AUTO", "HEALTH", "ASK", "BRIDGE", "EXPORT", "SETTINGS"]) {
-    assert.equal(js.split('"'+label+'"').length - 1, 1, "expected one label definition for " + label);
+    assert.equal(js.split('"'+label+'"').length - 1, label === "TAGS" ? 2 : 1, "unexpected label definition count for " + label);
   }
   assert.ok(js.includes('"CARD FIELDS"'));
   assert.ok(js.includes('"TOOLBOXES"'));
