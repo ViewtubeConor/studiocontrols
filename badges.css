@@ -96,3 +96,72 @@
   .sc-badge-variant { grid-template-columns:calc(var(--sc-height)*1.318182) minmax(0,1fr); }
   .sc-badge-specimen-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Video Catalog open-row icon badges. Preserve the upstream 16px treatment:
+   2px perimeter, 4px radius, 10px label/icon, and pair A / pair B sequence. */
+.sc-badge-video-catalog-tags {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+.sc-badge-video-catalog-tags > .vt-studio-split-left-spectrum-tag {
+  --vt-sl-tag-h:16px;
+  --vt-sl-tag-border:2px;
+  --vt-sl-tag-radius:4px;
+  --vt-sl-tag-font:10px;
+  --vt-sl-tag-icon:10px;
+  --vt-sl-tag-icon-stroke:2.75;
+  --vt-sl-tag-pad:4px;
+  --vt-sl-tag-gap:3px;
+  --vt-spectrum-tag-color:var(--sc-primary);
+  --vt-spectrum-tag-text:var(--vt-spectrum-tag-color);
+  --vt-spectrum-tag-fill:color-mix(in srgb,var(--vt-spectrum-tag-color) 35%,white);
+  display:inline-flex;
+  align-items:center;
+  gap:var(--vt-sl-tag-gap);
+  box-sizing:border-box;
+  flex:0 1 auto;
+  height:var(--vt-sl-tag-h);
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  padding:0 var(--vt-sl-tag-pad);
+  overflow:hidden;
+  border:var(--vt-sl-tag-border) solid color-mix(in srgb,var(--vt-spectrum-tag-text) 50%,var(--vt-spectrum-tag-fill));
+  border-radius:var(--vt-sl-tag-radius);
+  background:var(--vt-spectrum-tag-fill);
+  color:var(--vt-spectrum-tag-text);
+  font-size:var(--vt-sl-tag-font);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.sc-badge-video-catalog-tags > .vt-studio-split-left-spectrum-tag:nth-child(2) {
+  --vt-spectrum-tag-color:var(--sc-secondary);
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  width:var(--vt-sl-tag-icon);
+  height:var(--vt-sl-tag-icon);
+  color:inherit;
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__icon svg {
+  display:block;
+  width:100%;
+  height:100%;
+  stroke:currentColor;
+  stroke-width:var(--vt-sl-tag-icon-stroke);
+  fill:none;
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__text {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:clip;
+}
