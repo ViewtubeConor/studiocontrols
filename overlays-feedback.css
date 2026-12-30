@@ -58,7 +58,7 @@
 .sc-overlay-tooltip__bubble {
   position:absolute; z-index:700; left:50%; bottom:calc(100% + var(--sco-stroke)*2);
   transform:translateX(-50%); visibility:hidden; opacity:0; pointer-events:none;
-  white-space:nowrap; padding:calc(var(--sco-stroke)*.7) calc(var(--sco-stroke)*2);
+  white-space:nowrap; padding:calc(var(--sco-stroke)*.35) calc(var(--sco-stroke)*1);
   border:var(--sco-stroke) solid #000; border-radius:var(--sco-radius);
   background:var(--sco-b); font-size:var(--sco-small); text-transform:uppercase;
   transition:opacity 150ms ease;
