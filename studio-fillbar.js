@@ -121,11 +121,24 @@
 
   function mount() {
     const host = document.querySelector("#direct-primitives");
-    if (!host || host.querySelector('[data-primitive="StudioFillBar"]')) return;
+    if (!host) return null;
 
-    const section = document.createElement("section");
+    // Reuse an existing specimen shell, but do not mistake a heading-only
+    // placeholder for a mounted gallery. This is important when another
+    // initializer has created the section before this renderer runs.
+    let section = host.querySelector('[data-primitive="StudioFillBar"]');
+    if (!section) {
+      section = document.createElement("section");
+      section.className = "sc-section sc-studio-fillbar-specimen";
+      section.setAttribute("data-primitive", "StudioFillBar");
+    }
+
+    const galleryIsComplete = VARIANTS.every(variant =>
+      section.querySelector('[data-fillbar-stage="' + variant.id + '"] [data-fillbar-variant="' + variant.id + '"]')
+    );
+    if (galleryIsComplete) return section;
+
     section.className = "sc-section sc-studio-fillbar-specimen";
-    section.setAttribute("data-primitive", "StudioFillBar");
     section.innerHTML =
       '<div class="sc-section-head"><h2>STUDIO FILL BAR</h2><p>PROGRESS BAR · SHARED SPLIT-BUTTON FOUNDATION · EIGHT GLOBAL SIZE TIERS</p></div>' +
       '<div class="sc-variants sc-fillbar-variants">' +
@@ -142,7 +155,8 @@
       stage.append(createControl(variant));
     });
 
-    host.append(section);
+    if (!section.isConnected) host.append(section);
+    return section;
   }
 
   globalThis.StudioFillBar = Object.freeze({
