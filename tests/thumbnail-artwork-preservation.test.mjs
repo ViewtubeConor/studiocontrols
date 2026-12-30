@@ -25,6 +25,7 @@ test("small thumbnail graphics retain their original independent designs", async
 test("thumbnail module keeps its original split header and horizontal border", async () => {
   const app = await read("app.js");
   const css = await read("module-controls.css");
+  const artworkCss = await read("studio-thumbnail-container.css");
 
   assert.match(app, /rail\("layout-dashboard","start"\).*THUMBNAIL.*rail\("panel-top","end"\)/s);
   assert.doesNotMatch(app, /sc-thumbnail-module-head-art/);
