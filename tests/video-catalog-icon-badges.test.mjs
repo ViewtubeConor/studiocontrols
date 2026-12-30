@@ -14,8 +14,8 @@ test("Badges exposes a dedicated Video Catalog Icon Badges subgroup", async () =
   assert.match(badges, /videoCatalogIconBadge\("eye", "128K", "128K views"\)/);
   assert.match(badges, /videoCatalogIconBadge\("clock", "12:48", "Length 12:48"\)/);
   assert.match(badges, /videoCatalogIconBadge\("calendar", "12\/18\/26", "Published 12\/18\/26"\)/);
-  assert.match(groups, /if \(\/tag\|badge\/\.test\(identity\)\) return 9/);
-  assert.match(groups, /id: "badges"/);
+  const badgesGroup = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
+  assert.match(badgesGroup, /\\[data-primitive-family="video-catalog-icon-badges"\\]/);
 });
 
 test("Video Catalog icon badges preserve the open-row icon, value and accessible-name structure", async () => {
