@@ -73,6 +73,20 @@ test("progress fill is distinct from the empty track and download label is verti
   assert.doesNotMatch(css, /\.sc-fillbar-control\[data-fillbar-variant="download"\] \.sc-fillbar-label\s*\{[^}]*transform:/s);
 });
 
+
+test("Standard inline-value variant overlays a left-aligned number and colors each bar region for contrast", () => {
+  assert.match(script, /id:\s*"standard-inline-value"[^}]*inlineValue:\s*true/);
+  assert.match(script, /data-fillbar-value-region="filled"/);
+  assert.match(script, /data-fillbar-value-region="empty"/);
+  assert.match(script, /querySelectorAll\("\[data-fillbar-value\]"\)/);
+  assert.match(script, /--sc-fillbar-value-progress/);
+  assert.match(css, /\.sc-fillbar-inline-value[^}]*text-align:\s*left/s);
+  assert.match(css, /data-fillbar-value-region="filled"[^}]*color:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s+15%,\s*#fff\)/s);
+  assert.match(css, /data-fillbar-value-region="empty"[^}]*color:\s*var\(--sc-primary\)/s);
+  assert.match(css, /clip-path:\s*inset\(0\s+calc\(100%\s*-\s*var\(--sc-fillbar-value-progress\)\)\s+0\s+0\)/);
+  assert.match(css, /clip-path:\s*inset\(0\s+0\s+0\s+var\(--sc-fillbar-value-progress\)\)/);
+});
+
 test("StudioFillBar renderer parses as browser JavaScript", () => {
   const result = spawnSync(process.execPath, ["--check", new URL("../studio-fillbar.js", import.meta.url).pathname], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
