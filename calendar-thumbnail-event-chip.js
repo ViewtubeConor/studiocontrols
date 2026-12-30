@@ -47,11 +47,8 @@
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
       media.setAttribute("aria-label", thumbnailAlt || label + " thumbnail");
-      const mountain = window.StudioThumbnailArtwork?.createDetailed?.(
-        0,
-        "sc-calendar-thumbnail-event-chip__mountain-art"
-      );
-      media.innerHTML = mountain || PLACEHOLDER;
+      media.innerHTML = window.StudioThumbnailContainer?.createPlaceholder?.(0) || PLACEHOLDER;
+      media.querySelector("svg")?.classList.add("sc-calendar-thumbnail-event-chip__mountain-art");
     }
 
     const body = document.createElement("span");
