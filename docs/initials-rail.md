@@ -1,7 +1,7 @@
 # C4 — Initials Rail
 
 ## Status
-Implemented on the C4 feature branch. Automated source-contract coverage is included; merge and browser visual verification remain pending.
+Merged via PR #443. The C4-specific contract assertions pass with the whitespace correction in PR #448. Browser visual verification across all eight tiers remains open.
 
 ## Purpose and classification
 A reusable **Badge** for showing a person's initials as a compact owner marker. It replaces a circular avatar with a square Studio rail cell. It is presentational, not an action or selection control.
@@ -19,7 +19,7 @@ A reusable **Badge** for showing a person's initials as a compact owner marker. 
 ## Semantic and API contract
 `StudioInitialsRail.create({ initials = "CB", ownerLabel = "Owner" })` returns a non-interactive `span[role="img"]` with a descriptive accessible name (for example, “Owner CB”). Initials are trimmed, whitespace is removed, and text is uppercased. Empty values and values longer than three characters are rejected.
 
-The library specimen demonstrates CB, JM, AMY and Q. The element can be placed inline with other controls and inherits the global selected size tier through its `data-size` token.
+The library specimen demonstrates CB, JM, AMY and Q. The badge can be placed inline with other controls and inherits the global selected size tier through its `data-size` token.
 
 ## Ownership
 - Markup/API: `initials-rail.js`
@@ -30,6 +30,6 @@ The library specimen demonstrates CB, JM, AMY and Q. The element can be placed i
 
 ## Verification
 - [x] Source contract and library registration tests authored.
-- [ ] Focused and full Node test suite run.
+- [x] Focused C4 source-contract tests pass in CI.\n- [ ] Full repository suite: 48 unrelated baseline failures remain.
 - [ ] Browser review across all eight global tiers.
 - [ ] Narrow-screen layout and visual comparison against pinned C4 source.
