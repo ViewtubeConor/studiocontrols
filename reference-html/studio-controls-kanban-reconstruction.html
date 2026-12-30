@@ -86,7 +86,6 @@ button.sv-tag{cursor:pointer}
 /* ---- closeable badge ---- */
 .sv-cb{display:inline-flex;align-items:center;flex:0 0 auto;width:max-content;max-width:100%;height:var(--h);gap:calc(var(--h)*.3);padding:0 calc(var(--h)*.1) 0 calc(var(--h)*.4);border-radius:999px;background:var(--pair-a);color:color-mix(in srgb,var(--pair-a) 50%,#fff);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;font-size:calc(var(--h)*.875);line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
 .sv-cb[data-text=solid]{color:#000}
-.sv-cb[data-size=titanic]{--h:92px}.sv-cb[data-size=macro]{--h:76px}.sv-cb[data-size=supreme]{--h:60px}.sv-cb[data-size=standard]{--h:44px}.sv-cb[data-size=medium]{--h:36px}.sv-cb[data-size=compact]{--h:28px}.sv-cb[data-size=mini]{--h:20px}.sv-cb[data-size=micro]{--h:12px}
 .sv-cb-x{display:grid;place-items:center;width:calc(var(--h) - calc(var(--h)*.2));height:calc(var(--h) - calc(var(--h)*.2));border:0;border-radius:999px;background:var(--pair-b);color:#000;cursor:pointer;padding:0}
 .sv-cb-x svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .sv-cb-x:hover{background:#000;color:var(--pair-b)}
@@ -375,7 +374,7 @@ function tag(label,o={}){const{size=16,solid=false,selected=false,key,as='span',
  return as==='button'?`<button type="button" class="${cls}" style="--tc:${c}" aria-pressed="${selected}" ${attrs}>${esc(label)}</button>`:`<span class="${cls}" style="--tc:${c}" ${attrs}>${esc(label)}</span>`;}
 function closeable(label,o={}){const{size='compact',solid=false,hue,zone,i}=o;
  const st=[zone!=null?zoneStyle(zone):'',hue?`--pair-a:${hue}`:''].filter(Boolean).join(';');
- return `<span class="sv-cb" data-size="${size}" ${solid?'data-text="solid"':''} ${st?`style="${st}"`:''}><span>${esc(label)}</span><button type="button" class="sv-cb-x" aria-label="Remove ${esc(label)}" ${i!=null?`data-i="${i}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`;}
+ return `<span class="sv-t sv-cb" data-size="${size}" ${solid?'data-text="solid"':''} ${st?`style="${st}"`:''}><span>${esc(label)}</span><button type="button" class="sv-cb-x" aria-label="Remove ${esc(label)}" ${i!=null?`data-i="${i}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>`;}
 function barToggle({value=1,max=3,size='compact',label='Priority',editable=true,zone}){
  const cells=[...Array(max)].map((_,i)=>editable?`<button type="button" data-v="${i+1}" data-full="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`:`<span data-full="${i<value}"></span>`).join('');
  return `<div class="sv-t sv-bar" data-size="${size}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${editable?'':value+' of '+max}" ${zs(zone)}>${cells}</div>`;}
