@@ -8,9 +8,9 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 
 test("A10 defaults to five cells and exposes the four split variants", () => {
-  assert.match(source, /cellCount\s*=\s*5/);
+  assert.match(source, /DEFAULT_CELL_COUNT\s*=\s*5/);
   for (const split of ["none", "left", "right", "double"]) assert.ok(source.includes('"'+split+'"'));
-  assert.match(source, /dataset\\.primitive = "StudioDividedCellButtons"/);
+  assert.match(source, /dataset\.primitive = "StudioDividedCellButtons"/);
 });
 
 test("A10 split rails reuse the shared Studio icon rail source", () => {
