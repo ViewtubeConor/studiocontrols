@@ -107,7 +107,7 @@
   min-width:0;
 }
 .sc-badge-video-catalog-tags > .vt-studio-split-left-spectrum-tag {
-  --vt-sl-tag-h:16px;
+  --vt-sl-tag-h:20px;
   --vt-sl-tag-border:2px;
   --vt-sl-tag-radius:4px;
   --vt-sl-tag-font:10px;

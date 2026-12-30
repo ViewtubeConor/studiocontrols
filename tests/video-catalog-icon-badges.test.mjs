@@ -35,7 +35,7 @@ test("Video Catalog icon badge styling retains the source 16px treatment and pai
   const catalogStyles = await read("video-catalog-dropdown.css");
 
   for (const token of [
-    "--vt-sl-tag-h:16px",
+    "--vt-sl-tag-h:20px",
     "--vt-sl-tag-border:2px",
     "--vt-sl-tag-radius:4px",
     "--vt-sl-tag-font:10px",
