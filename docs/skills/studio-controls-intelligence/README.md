@@ -12,6 +12,11 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
 - ../../studio-controls-design-system-foundation.md and ../../studio-controls-global-defaults-and-exception-index.md — compatibility pointers retained for existing links; not separate authorities.
 
+## Current feature contracts
+- [C4 Initials Rail](../../initials-rail.md) — square owner-identity badge; inherits global height, typography, text formatting, border and pair defaults.
+- [A10 Divided Cell Buttons](../../divided-cell-buttons.md) — five-cell default and none/left/right/double split variants.
+- [C5 Stat Grid](../../stat-grid.md) — four coordinated stat badges; the shell follows the composition tier while value and label retain Compact and Micro origins.
+- [Kanban Composition](../../kanban-composition.md) — integrates A10 priority cells, C4 owner badges and C5 live statistics in a responsive board.
 ## Agent operating system
 - references/agent-operating-manual.md — required end-to-end workflow, authority resolution, source discovery, implementation, verification and delivery.
 - references/design-classification-decision-tree.md — classify Elements, primitives, components, compounds, families, modules, compositions, tools and specimens before choosing an architecture.
@@ -31,6 +36,10 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
 - references/variance-protocol.md — controlled variance, provisional status and system-lock rules.
 
+## Detailed feature references
+- ../../divided-cell-buttons.md — A10 Divided Cell Buttons anatomy, split variants, global-tier inheritance, keyboard and event contract.
+- ../../kanban-composition.md — Kanban composition structure, child-tier contracts, data API and interactions.
+
 ## Engineering references
 - references/element-architecture.md — Elements system reference index and task router.
 - references/elements-design-and-authoring-system.md — element taxonomy, source ownership, inheritance, authoring and maintenance contract.
@@ -41,7 +50,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/element-testing-and-visual-qa.md — element source tests, consumer regression, tier coverage and visual/accessibility QA.
 - references/primitive-engineering.md — primitive admission, anatomy, variants and test contracts.
 - references/component-family-engineering.md — family inventory, inheritance and regression.
-- references/composition-architecture.md — composition reference index, building-block assembly model, relationship metadata, and task router.
+- references/composition-architecture.md — composition reference index and task router.
 - references/composition-design-and-scaling-system.md — authoritative composition blueprint, reference tiers, policies, metadata, and migration rules.
 - references/composition-ownership-and-layout.md — property ownership, module/split anatomy, borders/dividers, and responsive structure.
 - references/composition-sizing-resolver.md — pure proportional resolver, canonical tier selection, and reversibility.
@@ -69,12 +78,8 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - templates/variant-record.md
 - templates/change-plan.md
 - templates/prototype-review.md
+- templates/design-specification.md
 - templates/pr-reconciliation-record.md
 
 ## Authority reminder
 These references are guidance, not a checklist to execute wholesale. Follow explicit user instructions and protected contracts. Use discretion to skip or adapt flexible guidance when it is irrelevant or counterproductive. Never skip a canonical source that owns the concern being changed.
-
-
-## Taxonomy and assembly navigation
-
-Start with `references/building-blocks.md` before classifying or combining designs. It defines the cross-cutting building-block reuse role and routes to the primitive, Element, family, and composition authorities. The composition index and specialist references own composition blueprints, property ownership, canonical scaling, and QA; the source registry connects those designs without duplicating their implementation values.
