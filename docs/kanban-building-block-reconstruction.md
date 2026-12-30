@@ -114,7 +114,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Create feature branch.
 - [x] Add initial standalone reconstruction specimen.
 - [x] Add source-contract test for selected inventory and tier contract.
-- [x] Run repository tests through GitHub Actions on the draft PR.
+- [x] Run repository tests through GitHub Actions on the draft PR; all seven Kanban source-contract tests pass on the latest tested code head.
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
@@ -137,4 +137,4 @@ The repository's `npm test` command ran in the Primitive Contract Tests workflow
 - The Visual Parity Regression workflow also ran 766 tests: 721 passed and 45 failed. Its failure set matches the same observed repository baseline list.
 - These baseline failures remain open repository issues and are not fixed or hidden by this reconstruction work.
 
-Latest refinement commit `35ba25776a3df21e06d7c416b9aea58005331789` adds tests for eight-tier metrics, child-tier scaling, A8 square icon add interaction, A10 collection-based segment selection and read-only semantics. The inline JavaScript parses successfully under V8. GitHub Actions checks for the latest branch head were queued at the time of this update; results are not yet verified. Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
+Latest tested code head `10b25d45a37ceba0afcdc081c964ce478a7abb36`: 778 tests, 733 passed and 45 failed. All seven Kanban reconstruction tests passed. The 45 failing test names match the same 45 failures from the prior main-baseline comparison; no new failures were introduced. The inline JavaScript parses successfully under V8. A subsequent documentation-only update does not change the tested code or tests. Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
