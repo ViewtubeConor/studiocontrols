@@ -33,9 +33,14 @@
     const missing = [
       ["StudioDividedCellButtons", window.StudioDividedCellButtons?.create && window.StudioDividedCellButtons?.bind],
       ["StudioInitialsRail", window.StudioInitialsRail?.create],
-      ["StudioStatGrid", window.StudioStatGrid?.create]
+      ["StudioStatGrid", window.StudioStatGrid?.create],
+      ["StudioChecklistSizing", window.StudioChecklistSizing?.resolveCompositionTier && window.StudioChecklistSizing?.resolveChildTier]
     ].filter(([, ready]) => !ready).map(([name]) => name);
     if (missing.length) throw new Error("Kanban composition requires canonical donors: " + missing.join(", "));
+  }
+
+  function resolveChildTier(originTier, compositionTier) {
+    return window.StudioChecklistSizing.resolveChildTier(originTier, compositionTier);
   }
 
   function cloneCards(cards) {
@@ -64,35 +69,38 @@
     ];
   }
 
-  function priorityMarkup(card) {
+  function priorityMarkup(card, compositionTier) {
+    const miniTier = resolveChildTier("mini",compositionTier);
     return window.StudioDividedCellButtons.create({
       split:"none", cellCount:5, value:card.priority, label:"Priority",
-      size:"mini", sizeTierOrigin:"mini", sizeTierScaling:"preserve-ratio"
+      size:miniTier, sizeTierOrigin:"mini", sizeTierScaling:"preserve-ratio"
     });
   }
 
-  function ownerBadge(card) {
+  function ownerBadge(card, compositionTier) {
     if (!card.owner) return "";
+    const miniTier = resolveChildTier("mini",compositionTier);
     const badge = window.StudioInitialsRail.create({
       initials:card.owner, ownerLabel:"Owner"
     });
-    badge.dataset.size = "mini";
+    badge.dataset.size = miniTier;
     badge.dataset.sizeTierOrigin = "mini";
     badge.dataset.sizeTierScaling = "preserve-ratio";
     return badge.outerHTML;
   }
 
-  function cardMarkup(card) {
-    const tags = card.tags.map(tag => '<span class="sc-kanban-tag" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(tag) + '</span>').join("");
+  function cardMarkup(card, compositionTier) {
+    const miniTier = resolveChildTier("mini",compositionTier);
+    const tags = card.tags.map(tag => '<span class="sc-kanban-tag" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(tag) + '</span>').join("");
     return '<article class="sc-kanban-card" data-card-id="' + escapeHTML(card.id) +
-      '" data-size="standard" draggable="true" tabindex="0" role="group" aria-label="' +
+      '" data-size="' + compositionTier + '" draggable="true" tabindex="0" role="group" aria-label="' +
       escapeHTML(card.title + ". " + card.format + ". Priority " + card.priority + " of 5.") + '">' +
-      '<div class="sc-kanban-card-head"><span class="sc-kanban-format" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.format) +
-      '</span><h3 class="sc-kanban-card-title" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.title) + '</h3></div>' +
-      '<div class="sc-kanban-priority">' + priorityMarkup(card) + '</div>' +
-      '<div class="sc-kanban-card-foot">' + ownerBadge(card) +
+      '<div class="sc-kanban-card-head"><span class="sc-kanban-format" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.format) +
+      '</span><h3 class="sc-kanban-card-title" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.title) + '</h3></div>' +
+      '<div class="sc-kanban-priority">' + priorityMarkup(card,compositionTier) + '</div>' +
+      '<div class="sc-kanban-card-foot">' + ownerBadge(card,compositionTier) +
       '<div class="sc-kanban-tags">' + tags + '</div>' +
-      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">OVERDUE</span>' : "") +
+      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">OVERDUE</span>' : "") +
       '</div></article>';
   }
 
@@ -102,16 +110,17 @@
     const composition = document.createElement("section");
     composition.className = "sc-section sc-tier-scope sc-kanban-composition";
     composition.dataset.primitive = "StudioKanbanComposition";
-    composition.dataset.size = window.StudioChecklistSizing?.resolveCompositionTier(size) || "standard";
+    const selectedTier = window.StudioChecklistSizing.resolveCompositionTier(size);
+    composition.dataset.size = selectedTier;
     composition.dataset.sizeTierScope = "composition";
     composition.dataset.sizeTierBase = "standard";
     composition.dataset.sizeTierPolicy = "preserve-ratios";
     composition.dataset.compositionReferenceTier = "standard";
     composition.setAttribute("aria-label","Kanban content pipeline composition");
     composition.innerHTML =
-      '<div class="sc-kanban-toolbar"><div><h2 data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">CONTENT PIPELINE</h2><p data-size="micro" data-size-tier-origin="micro" data-size-tier-scaling="preserve-ratio">IDEAS TO PUBLISHED · DRAG TO MOVE · PRIORITY CELLS EDIT IN PLACE</p></div>' +
-      '<label class="sc-kanban-search-wrap"><span class="sc-kanban-search-label" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">SEARCH CARDS</span>' +
-      '<input class="sc-input sc-kanban-search" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" type="search" placeholder="TITLE, OWNER OR TAG" aria-label="Search Kanban cards"></label></div>' +
+      '<div class="sc-kanban-toolbar"><div><h2 data-size="' + selectedTier + '" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">CONTENT PIPELINE</h2><p data-size="' + resolveChildTier("micro",selectedTier) + '" data-size-tier-origin="micro" data-size-tier-scaling="preserve-ratio">IDEAS TO PUBLISHED · DRAG TO MOVE · PRIORITY CELLS EDIT IN PLACE</p></div>' +
+      '<label class="sc-kanban-search-wrap"><span class="sc-kanban-search-label" data-size="' + resolveChildTier("mini",selectedTier) + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">SEARCH CARDS</span>' +
+      '<input class="sc-input sc-kanban-search" data-size="' + resolveChildTier("compact",selectedTier) + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" type="search" placeholder="TITLE, OWNER OR TAG" aria-label="Search Kanban cards"></label></div>' +
       '<div class="sc-kanban-stats"></div>' +
       '<div class="sc-kanban-board" role="region" aria-label="Content pipeline board"></div>';
 
@@ -129,14 +138,16 @@
     }
 
     function renderBoard() {
+      const compositionTier = composition.dataset.size || "standard";
+      const columnTier = resolveChildTier("compact",compositionTier);
       board.innerHTML = STAGES.map(stage => {
         const cardsInStage = visibleCards(stage.id);
         return '<div class="sc-kanban-column" data-stage="' + stage.id + '">' +
-          '<section class="sc-module" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" aria-label="' + stage.label + '">' +
+          '<section class="sc-module" data-size="' + columnTier + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" aria-label="' + stage.label + '">' +
           '<div class="sc-module-head"><span class="sc-module-title">' + stage.label + '</span>' +
           '<span class="sc-kanban-count" aria-label="' + cardsInStage.length + ' cards">' + cardsInStage.length + '</span></div>' +
           '<div class="sc-kanban-column-list" data-stage-list="' + stage.id + '">' +
-          (cardsInStage.length ? cardsInStage.map(cardMarkup).join("") : '<div class="sc-kanban-empty" role="presentation">DROP HERE</div>') +
+          (cardsInStage.length ? cardsInStage.map(card => cardMarkup(card,compositionTier)).join("") : '<div class="sc-kanban-empty" role="presentation">DROP HERE</div>') +
           '</div></section></div>';
       }).join("");
       window.StudioDividedCellButtons.bind(composition);
