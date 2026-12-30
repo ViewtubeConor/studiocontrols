@@ -191,20 +191,41 @@
     );
   }
 
-  // The calendar thumbnail chip is an individual reusable Element. Its
-  // 16:9 media face is a property-scoped exception; the chip itself inherits
-  // all eight global size tiers and the global primary/secondary color roles.
+  // The calendar thumbnail chip keeps its original text treatment and exposes
+  // a second Video Catalog / Vault Asset Grid title-row treatment as a true variant.
   if (window.StudioCalendarThumbnailEventChip?.create) {
-    const calendarChip = window.StudioCalendarThumbnailEventChip.create({
+    const showcase = document.createElement("div");
+    showcase.className = "sc-calendar-thumbnail-event-chip__variant-showcase";
+
+    const defaultVariant = document.createElement("div");
+    defaultVariant.className = "sc-calendar-thumbnail-event-chip__variant";
+    const defaultLabel = document.createElement("span");
+    defaultLabel.className = "sc-calendar-thumbnail-event-chip__variant-label";
+    defaultLabel.textContent = "DEFAULT TEXT";
+    defaultVariant.append(defaultLabel, window.StudioCalendarThumbnailEventChip.create({
       label: "PUBLISH · STUDIO UPDATE",
       status: "SCHEDULED",
       kind: "publish"
-    });
+    }));
+
+    const catalogVariant = document.createElement("div");
+    catalogVariant.className = "sc-calendar-thumbnail-event-chip__variant";
+    const catalogLabel = document.createElement("span");
+    catalogLabel.className = "sc-calendar-thumbnail-event-chip__variant-label";
+    catalogLabel.textContent = "CATALOG TITLE + STATUS";
+    catalogVariant.append(catalogLabel, window.StudioCalendarThumbnailEventChip.create({
+      label: "PUBLISH · STUDIO UPDATE",
+      status: "SCHEDULED",
+      kind: "publish",
+      textStyle: "catalog-row"
+    }));
+
+    showcase.append(defaultVariant, catalogVariant);
     elementRow(
       "calendar-thumbnail-event-chip",
       "Calendar Thumbnail Event Chip",
-      "A thumbnail-led event chip with a fixed 16:9 media face, flexible event details and optional status. Outer geometry, typography and colors inherit the selected global Studio tier.",
-      calendarChip,
+      "Mountain-and-sun thumbnail split face with two text treatments: the original single-line event face and a Video Catalog / Vault Asset Grid title-plus-status variant. The outer chip inherits all eight global Studio tiers.",
+      showcase,
       {
         category: "interaction-bearing",
         geometryException: "thumbnail-media-16:9",
