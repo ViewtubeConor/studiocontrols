@@ -183,6 +183,7 @@
     });
 
     composition.addEventListener("keydown", event => {
+      if (event.target.closest?.("[data-vt-studio-divided-cells],button,input")) return;
       const cardNode = event.target.closest?.("[data-card-id]");
       if (!cardNode || !event.altKey || !["ArrowLeft","ArrowRight"].includes(event.key)) return;
       const card = state.cards.find(item => item.id === cardNode.dataset.cardId);
