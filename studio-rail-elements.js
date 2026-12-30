@@ -386,7 +386,7 @@
   function mountRailElementsGallery() {
     if (typeof document.querySelector !== "function") return;
     const host = document.querySelector("#direct-primitives");
-    if (!host || host.querySelector("[data-rail-elements-gallery]")) return;
+    if (!host || host.querySelector('[data-primitive="StudioRailElements"]') || host.querySelector("[data-rail-elements-gallery]")) return;
 
     const section = document.createElement("section");
     section.className = "sc-section sc-reusable-elements sc-rail-elements-gallery";

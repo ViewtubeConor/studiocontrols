@@ -35,13 +35,13 @@ The registry currently has more specimen selectors than group headings. A select
 
 ### Rail Elements
 
-Rail Elements are catalogued in their own Elements specimen. The gallery renders individual examples from canonical factories, including:
-- Icon rail cell and disclosure rail cell
-- Up, down, left, and right chevron rail actions
-- Disclosure rail button
-- Reset rail button
-- Icon rail button
-- Toolbox transform rail button
+Rail Elements are catalogued in their own Elements specimen. The visible 03 subgroup restores the combined square-framed Rail element buttons layout from canonical factories, including:
+- Up/down, left, and right chevron rail actions
+- Double-chevron left and right actions
+- Icon, reset, X, and disclosure rail buttons
+- AM/PM toggle rail
+- Download split icon
+- Four-arrow attention toggle and continuous four-arrow animation
 
 These remain Elements. They are not promoted to top-level Buttons because their intended geometry and semantics are rail primitives.
 

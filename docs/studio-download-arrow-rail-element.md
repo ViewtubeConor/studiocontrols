@@ -14,7 +14,7 @@ The Download Arrow Rail Button promotes the animated download icon from the Fill
 - Uses the same download tray and downward arrow paths as the Fill Bar split-left Download rail.
 - The button owns only the icon action and its short animation state. A parent split composition owns the outer border, divider and placement.
 - Face geometry, tier sizing, icon sizing, icon stroke, focus and disabled treatment inherit the shared rail-element contract. No local tier dimensions or duplicate button geometry are introduced.
-- The standalone specimen is registered in subgroup `03` with the same title, description, preview stage, motion metadata and all-eight-tier support as neighboring rail buttons.
+- The standalone specimen is registered in subgroup `03` inside the combined Rail element buttons layout, using the current download factory and square specimen frame.
 
 ## Motion
 
@@ -41,7 +41,7 @@ The returned value is a native button. It inherits `createIconButton()` semantic
 | Square face, tier geometry, focus and disabled styling | Canonical rail-element tokens and CSS |
 | Three-position download-arrow cycle (three 1.5-second cycles) | `studio-rail-elements.css` |
 | Split-left placement and outer divider | Fill Bar composition / shared split geometry |
-| Specimen subgroup and preview metadata | `mountRailElementsGallery()` |
+| Specimen subgroup and preview metadata | Combined Rail element buttons specimen in `app.js` |
 
 ## Verification
 

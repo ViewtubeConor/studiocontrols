@@ -118,7 +118,7 @@ Do not add a parallel source, duplicate registry, wrapper, or compatibility alia
 
 ### Rail Elements library registration
 
-The canonical rail factories mount a dedicated direct-child section with `data-primitive="StudioRailElements"` and `data-subgroup="03"` inside `#direct-primitives`. The Elements group consumes it as **03 Rail Elements**. Every specimen is a standalone row using the shared reusable-element copy/stage structure and canonical black border/separator treatment. The Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation belong here—not in the general Reusable Elements gallery or an invented split-rail composition.
+The Elements group consumes `data-primitive="StudioRailElements"` as **03 Rail element buttons**. The visible specimen restores the donor combined square-framed layout: directional and double-chevron actions, icon, reset, X, disclosure and AM/PM, plus the current Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation. Canonical factories remain in `studio-rail-elements.js`.
 
 ## Building-block taxonomy boundary
 

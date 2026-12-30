@@ -25,10 +25,11 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
 });
 
 test("Rail Elements inventory includes AM/PM inside the canonical Elements subgroup", () => {
-  assert.match(railJs, /section\.dataset\.subgroup\s*=\s*"03"/);
-  assert.match(railJs, /addElement\(\s*"ampm-toggle-rail"/);
-  assert.match(railJs, /createAmPmToggleRail/);
-  assert.match(railJs, /AM\/PM Toggle Rail/);
+  const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(app, /railElements\.dataset\.subgroup = "03"/);
+  assert.match(app, /data-rail-demo="ampm"/);
+  assert.match(app, /createAmPmToggleRail/);
+  assert.match(app, /AM\/PM TOGGLE/);
   assert.doesNotMatch(index, /studio-rail-elements-specimen\.js/);
 });
 

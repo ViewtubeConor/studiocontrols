@@ -463,6 +463,7 @@ const StudioVideoCatalogDropdown = (id) => [
 const designs = [
   ["StudioSplitButton", "Split button", (split) => StudioSplitButton(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
   ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
+  ["StudioRailElements", "Rail element buttons", () => '<div class="sc-rail-elements-specimen"><div class="sc-rail-element-demo" data-rail-demo="vertical"><span class="sc-chevron-button-demo-label">UP / DOWN</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="vertical"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="left"><span class="sc-chevron-button-demo-label">LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="left"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="right"><span class="sc-chevron-button-demo-label">RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="right"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="double-left"><span class="sc-chevron-button-demo-label">DOUBLE LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-left"></span></div><div class="sc-rail-element-demo" data-rail-demo="double-right"><span class="sc-chevron-button-demo-label">DOUBLE RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-right"></span></div><div class="sc-rail-element-demo" data-rail-demo="icon"><span class="sc-chevron-button-demo-label">ICON BUTTON</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="icon"></span></div><div class="sc-rail-element-demo" data-rail-demo="reset"><span class="sc-chevron-button-demo-label">RESET</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="reset"></span></div><div class="sc-rail-element-demo" data-rail-demo="x"><span class="sc-chevron-button-demo-label">X ACTION</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="x"></span></div><div class="sc-rail-element-demo" data-rail-demo="disclosure"><span class="sc-chevron-button-demo-label">DISCLOSURE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="disclosure"></span></div><div class="sc-rail-element-demo" data-rail-demo="ampm"><span class="sc-chevron-button-demo-label">AM/PM TOGGLE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="ampm"></span><output data-ampm-demo-value>AM</output></div><div class="sc-rail-element-demo" data-rail-demo="download"><span class="sc-chevron-button-demo-label">DOWNLOAD</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="download"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow"><span class="sc-chevron-button-demo-label">FOUR-ARROW</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow-spin"><span class="sc-chevron-button-demo-label">FOUR-ARROW SPIN</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow-spin"></span></div></div>', "UP / DOWN · LEFT · RIGHT · DOUBLE CHEVRONS · ICON · RESET · X ACTION · DISCLOSURE · AM/PM · DOWNLOAD · FOUR-ARROW · SHARED OUTER BORDER"],
   ["StudioTooltips", "Tooltip designs", () => '<div class="sc-tooltip-specimens"><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">BAR TOGGLE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="bar"><span class="sc-bar-tooltip">62%</span></div><p>VALUE CALLOUT WITH POINTER</p></div><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">PANEL MODULE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="panel"><span class="sc-panel-tooltip">INFO</span></div><p>ICON RAIL LABEL ON HOVER OR FOCUS</p></div></div>', "BAR VALUE CALLOUT · PANEL ICON LABEL · SHARED TOOLTIP TREATMENT"],
   ["StudioSquareIconButtonEffects", "Square Icon Button Effects", () => StudioSquareIconButtons(), "V1–V4 · HEART · BELL · REFRESH · LIKE · DOWNLOAD"],
   ["StudioTextInput", "Text input", (_split, id) => StudioTextInput(id), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
@@ -741,7 +742,7 @@ function render() {
     const compositionNames = new Set([
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
-      "StudioPanelModule", "StudioSplitRailIconGrid", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioTooltips",
+      "StudioPanelModule", "StudioSplitRailIconGrid", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioRailElements", "StudioTooltips",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const splitCompositionNames = new Set([
@@ -752,6 +753,80 @@ function render() {
       : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
+
+  const railElements = host.querySelector('[data-primitive="StudioRailElements"]');
+  if (railElements) {
+    railElements.dataset.subgroup = "03";
+    railElements.dataset.subgroupTitle = "Rail element buttons";
+    const iconStage = railElements.querySelector('[data-rail-square="icon"]');
+    iconStage.append(window.StudioRailElements.createIconButton({
+      label:"Search icon action",
+      iconMarkup:icon("search"),
+      onActivate:(_event,button) => {
+        button.dataset.activated = String(button.dataset.activated !== "true");
+      }
+    }));
+    const disclosureStage = railElements.querySelector('[data-rail-square="disclosure"]');
+    disclosureStage.append(window.StudioRailElements.createDisclosureButton({
+      label:"Expand section",
+      expanded:false,
+      onActivate:(_event,button) => {
+        button.setAttribute("aria-expanded",String(button.getAttribute("aria-expanded") !== "true"));
+      }
+    }));
+    const ampmStage = railElements.querySelector('[data-rail-square="ampm"]');
+    const ampmValue = railElements.querySelector("[data-ampm-demo-value]");
+    const ampmRail = window.StudioRailElements.createAmPmToggleRail({
+      value: "AM",
+      railLabel: "AM/PM Toggle Rail specimen",
+      onChange: value => {
+        ampmValue.value = value;
+        ampmValue.textContent = value;
+      }
+    });
+    ampmStage.append(ampmRail);
+    const resetStage = railElements.querySelector('[data-rail-square="reset"]');
+    resetStage.append(window.StudioRailElements.createResetButton({
+      label:"Reset example"
+    }));
+    const xStage = railElements.querySelector('[data-rail-square="x"]');
+    xStage.append(window.StudioRailElements.createXButton({
+      label:"Close example"
+    }));
+    const downloadStage = railElements.querySelector('[data-rail-square="download"]');
+    downloadStage.append(window.StudioRailElements.createDownloadButton({
+      label:"Download"
+    }));
+    const fourArrowStage = railElements.querySelector('[data-rail-square="four-arrow"]');
+    fourArrowStage.append(window.StudioRailElements.createToolboxTransformButton({
+      expanded:false,
+      label:"Toggle four-arrow attention state"
+    }));
+    const fourArrowSpinStage = railElements.querySelector('[data-rail-square="four-arrow-spin"]');
+    fourArrowSpinStage.append(window.StudioRailElements.createToolboxTransformSpinButton());
+    railElements.querySelectorAll("[data-chevron-square]").forEach((square) => {
+      let value = 50;
+      const orientation = square.dataset.chevronSquare;
+      const isDouble = orientation.startsWith("double-");
+      const direction = isDouble ? orientation.slice("double-".length) : orientation;
+      const output = square.parentElement.querySelector("[data-chevron-demo-value]");
+      if (isDouble) {
+        const firstLast = direction === "left" ? "First" : "Last";
+        square.append(window.StudioRailElements.createDoubleChevronRail({
+          direction,
+          label:firstLast+" page",
+          railLabel:firstLast+" page double-chevron button"
+        }));
+        return;
+      }
+      const directions = orientation === "vertical" ? ["up","down"] : [orientation];
+      square.append(window.StudioRailElements.createChevronRail({
+        side:"start", directions,
+        railLabel:orientation === "vertical" ? "Up and down chevron buttons" : (orientation.toUpperCase()+" chevron button"),
+        onStep:(delta)=>{ value=Math.max(0,Math.min(99,value+delta)); output.value=String(value); output.textContent=String(value); }
+      }));
+    });
+  }
 
   const legendSection = document.createElement("section");
   legendSection.className = "sc-section sc-legend-multi-specimen";

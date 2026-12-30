@@ -25,11 +25,11 @@ test("Download Arrow reuses the Fill Bar arrow paths and three-position cycle ti
   assert.match(railStyles, /translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
 });
 
-test("Download Arrow is catalogued in Elements subgroup 03 using standard rail specimen metadata", () => {
-  assert.match(railSource, /section\.dataset\.subgroup\s*=\s*"03"/);
-  assert.match(railSource, /"download-arrow-rail-button"/);
+test("Download Arrow is catalogued in Elements subgroup 03 using standard rail specimen metadata", async () => {
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  assert.match(app, /railElements\.dataset\.subgroup = "03"/);
+  assert.match(app, /data-rail-demo="download"/);
   assert.match(railSource, /createDownloadButton\(/);
-  assert.match(railSource, /download-arrow-cycle-1500ms-3x-4500ms/);
   assert.match(railSource, /finishAnimation\(control\), 4500/);
   assert.match(librarySource, /window\.StudioRailElements\?\.mountGallery\?\.\(\)/);
   assert.match(docs, /Download Arrow Rail Button/);
