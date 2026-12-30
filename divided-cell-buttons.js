@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const SPLIT_VARIANTS = Object.freeze(["none", "left", "right", "double"]);
+  const SPLIT_VARIANTS = Object.freeze(["none", "left", "right", "double", "double-step"]);
   const DEFAULT_CELL_COUNT = 5;
   const SIZE_TIERS = Object.freeze(["micro","mini","compact","medium","standard","supreme","macro","titanic"]);
   const boundRoots = new WeakSet();
@@ -29,6 +29,12 @@
     const rightRail = split === "right" || split === "double"
       ? window.StudioIcon.rail("panel-top", "end", 'data-divided-cell-rail="right"')
       : "";
+    const stepLeftRail = split === "double-step"
+      ? window.StudioRailElements.plusMinusRailMarkup({ side:"start", action:"decrease" })
+      : "";
+    const stepRightRail = split === "double-step"
+      ? window.StudioRailElements.plusMinusRailMarkup({ side:"end", action:"increase" })
+      : "";
     const cells = Array.from({ length: cellCount }, (_, index) => {
       const position = index + 1;
       return '<button class="sc-divided-cell" type="button" data-divided-cell="' + position +
@@ -36,11 +42,13 @@
         String(position === selectedValue) + '" tabindex="' + String(position === (selectedValue || 1) ? 0 : -1) + '" aria-label="' + escapeAttribute(label) + ' ' + position + ' of ' + cellCount +
         '"></button>';
     }).join("");
+    const startRail = stepLeftRail || leftRail;
+    const endRail = stepRightRail || rightRail;
     return '<div class="sc-control sc-divided-cell-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-divided-cells="true" data-size="' + size +
       '" data-size-tier-origin="' + sizeTierOrigin + '" data-size-tier-scaling="' + sizeTierScaling + '" data-split="' +
       split + '" data-cell-count="' + cellCount + '" role="group" aria-label="' + escapeAttribute(label) + ', ' + selectedValue +
-      ' of ' + cellCount + '">' + leftRail + '<div class="sc-divided-cell-track" data-divided-cell-track>' +
-      cells + '</div>' + rightRail + '</div>';
+      ' of ' + cellCount + '">' + startRail + '<div class="sc-divided-cell-track" data-divided-cell-track>' +
+      cells + '</div>' + endRail + '</div>';
   }
 
   function bind(root) {
@@ -50,7 +58,32 @@
     if (boundRoots.has(root)) return root;
     boundRoots.add(root);
 
+    root.addEventListener("pointerdown", event => {
+      const step = event.target.closest?.("[data-divided-step]");
+      if (!step || !root.contains(step)) return;
+      window.StudioRailElements.popChevron(step);
+    });
+
     root.addEventListener("click", event => {
+      const step = event.target.closest?.("[data-divided-step]");
+      if (step && root.contains(step)) {
+        const control = step.closest("[data-vt-studio-divided-cells]");
+        if (!control || !root.contains(control)) return;
+        const cells = [...control.querySelectorAll("[data-divided-cell]")];
+        const current = cells.filter(item => item.dataset.active === "true").length;
+        const delta = Number(step.dataset.dividedStep) || 0;
+        const value = Math.max(0, Math.min(cells.length, current + delta));
+        cells.forEach((item, index) => {
+          item.dataset.active = String(index < value);
+          item.setAttribute("aria-pressed", String(index + 1 === value));
+          item.tabIndex = index + 1 === (value || 1) ? 0 : -1;
+        });
+        const label = control.getAttribute("aria-label")?.split(",")[0] || "Priority";
+        control.setAttribute("aria-label", label + ", " + value + " of " + cells.length);
+        control.dataset.value = String(value);
+        control.dispatchEvent(new CustomEvent("studio:change", { bubbles:true, detail:{ value, max:cells.length } }));
+        return;
+      }
       const cell = event.target.closest?.("[data-divided-cell]");
       if (!cell || !root.contains(cell)) return;
       const control = cell.closest("[data-vt-studio-divided-cells]");
@@ -98,7 +131,7 @@
     section.dataset.sizeTierPolicy = "largest";
     section.dataset.primitive = "StudioDividedCellButtons";
     section.innerHTML = '<div class="sc-section-head"><h2>A10 / Divided cell buttons</h2><p>StudioDividedCellButtons</p></div>' +
-      '<div class="sc-family-versions">DEFAULT · FIVE CELLS · NONE / LEFT / RIGHT / DOUBLE SPLIT</div>' +
+      '<div class="sc-family-versions">DEFAULT · FIVE CELLS · NONE / LEFT / RIGHT / DOUBLE SPLIT / PLUS-MINUS DOUBLE STEP</div>' +
       '<div class="sc-divided-cell-variants">' +
       SPLIT_VARIANTS.map(split => '<div class="sc-divided-cell-specimen"><div class="sc-specimen-label">' +
         split.toUpperCase() + '</div><div class="sc-stage">' + createControl({ split, label: "Priority" }) +

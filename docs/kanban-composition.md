@@ -13,7 +13,7 @@ The integration follows the pinned reconstruction at `reference-html/studio-cont
 - Board structure, column widths, scrolling, card layout and responsive behavior belong to the composition.
 - Kanban card shells follow the selected composition tier; card child controls preserve immutable Mini origins.
 - Child data-size values are pre-resolved from their immutable origins for the supplied `size` before the first global tier pass; later global changes recalculate from those same origins.
-- Stage surfaces use the canonical 12-color spectrum pairs; card tags use the canonical alphabetical spectrum resolver. Stage-header icons use the shared Studio icon rail factory. No private palette or color interpolation is defined.
+- Stage surfaces use the canonical 12-color spectrum pairs; card tags use the canonical alphabetical spectrum resolver. Stage-header icons and count badges use the shared double-split module header geometry: an inner-tier header face with square end rails plus one shared divider. No private rail dimensions are defined.
 - A10, C4 and C5 remain the authoritative implementations for priority cells, owner identity badges and statistics.
 - All child tiers resolve from immutable origins using the shared global `applyTier` mechanism.
 

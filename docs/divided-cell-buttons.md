@@ -15,7 +15,7 @@ A10 is an editable, equal-cell division control. It is distinct from the existin
 - The default cell count is five; the public factory accepts 1–12 cells.
 - Each cell is a native button with an accessible position label.
 - Cell boundaries use the canonical global stroke token.
-- The first selected cell through the selected value use the solid active treatment; remaining cells use the muted primary mix.
+- The first selected cell through the selected value use a solid 100% primary fill; remaining cells use the muted primary mix.
 - Optional split icon rails are non-interactive visual regions, not nested buttons.
 
 ## Split variants
@@ -26,8 +26,9 @@ A10 is an editable, equal-cell division control. It is distinct from the existin
 | left | Canonical left icon rail + five-cell track |
 | right | Five-cell track + canonical right icon rail |
 | double | Canonical left and right icon rails + five-cell track |
+| double-step | Shared plus/minus action rails + five-cell track; minus removes one filled cell and plus adds one filled cell |
 
-The rail regions reuse `StudioIcon.rail` and the shared split-rail track token. They must not define private rail dimensions.
+Icon rail regions reuse `StudioIcon.rail`. The adjustable double-step variant reuses `StudioRailElements.plusMinusRailMarkup`, the canonical chevron stroke token, and the shared `popChevron` motion helper. All rail tracks use the shared split-rail geometry token. They must not define private rail dimensions.
 
 ## Global inheritance
 
@@ -38,6 +39,7 @@ Do not add a local tier table or hard-code tier-specific dimensions in A10. The 
 ## Interaction contract
 
 - Selecting cell N sets the value to N and fills cells 1 through N.
+- In `double-step`, the left minus button decrements the filled-cell count by one and the right plus button increments it by one, clamped between zero and the total cell count. Both controls use the shared chevron pop-growth motion and remain keyboard-operable native buttons.
 - The selected endpoint exposes `aria-pressed="true"`; other cells expose false.
 - ArrowLeft / ArrowRight move to adjacent cells and commit the corresponding value.
 - Home / End move to the first / last cell and commit the value.

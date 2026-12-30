@@ -37,3 +37,16 @@ test("multi-section icon alignment uses global sizing and fixed header flex geom
   assert.match(geometry, /\.sc-multi-section \.sc-ms-header\s*\{[^}]*flex:\s*0 0 calc\(var\(--sc-ms-height\) - 2 \* var\(--sc-ms-stroke\)\)[^}]*flex-shrink:\s*0/s);
   assert.doesNotMatch(typography, /\.sc-ms-rail svg\s*\{[^}]*transform:/s);
 });
+
+test("double-split module headers reuse the inner-square header and shared end-track geometry",async()=>{
+  const geometry=await read("../module-header-geometry.css");
+  const kanban=await read("../kanban-composition.css");
+  const source=await read("../kanban-composition.js");
+  assert.match(source,/sc-module-head sc-split-control/);
+  assert.match(source,/sc-rail sc-kanban-count/);
+  assert.match(geometry,/:root \.sc-module-head\.sc-split-control\s*\{[^}]*height:\s*var\(--sc-rail-size\)[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/s);
+  assert.match(geometry,/:root \.sc-module-head\.sc-split-control > \.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)[^}]*height:\s*100%[^}]*aspect-ratio:\s*auto/s);
+  assert.match(geometry,/:root \.sc-module-head\.sc-split-control > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(geometry,/:root \.sc-module-head\.sc-split-control > \.sc-rail\[data-rail="end"\]\s*\{[^}]*border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.doesNotMatch(kanban,/\.sc-kanban-count\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
+});
