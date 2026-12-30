@@ -87,6 +87,6 @@ test("Workbench Bar is one canonical design with tier-height and a split-value v
  assert.ok(app.includes('"workbench-slider"'));
  assert.doesNotMatch(app,/workbench-slider-(brightness|contrast|saturate|warmth|sharpen)/);
  assert.match(css,/\.sc-vault-slider\s*\{[^}]*height:var\(--sc-height\)/);
- assert.match(css,/\.sc-vault-slider__value\s*\{[^}]*sc-number-face/s);
+ assert.ok(app.includes("sc-number-face sc-vault-slider__value"));
  assert.ok(app.includes('data-workbench-variant'));
 });
