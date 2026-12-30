@@ -8,6 +8,7 @@ const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "u
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const geometryCss = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
@@ -104,11 +105,11 @@ test("Fill Bar value rails reuse the Slider numeric readout Element contract", (
 });
 
 test("Fill Bar split columns use Slider split-track and wide-readout geometry", () => {
-  assert.match(css, /--sc-slider-readout-width:\s*calc\(var\(--sc-height\)\s*\*\s*1\.75\)/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-slider-readout-width\)/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-slider-readout-width\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
-  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/);
-  assert.match(css, /grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+  assert.match(geometryCss, /--sc-slider-readout-width:\s*calc\(var\(--sc-height\)\s*\*\s*1\.75\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-slider-readout-width\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-slider-readout-width\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
 });
 
 test("Fill Bar specimens do not render individual bordered cards", () => {
