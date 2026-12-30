@@ -22,3 +22,20 @@ test("thumbnail composition is a segmented collapsible module with a 16:9 mounta
  assert.ok(css.includes(".sc-thumbnail-module-preview-artwork"));
  assert.doesNotMatch(app,/YOUR THUMBNAIL|sc-thumbnail-module-play/);
 });
+test("small thumbnail placeholder remains the original artwork byte-for-byte", async () => {
+ const art=await read("thumbnail-artwork.js");
+ assert.ok(art.includes('circle cx="124" cy="24" r="12"'));
+ assert.ok(art.includes('M0 90V68L35 34 61 60 91 25 160 76V90Z'));
+ assert.ok(art.includes('M0 90V73L33 49 55 68 91 42 124 68 145 54 160 68V90Z'));
+ assert.ok(art.includes('fill="#000" opacity=".78"'));
+});
+test("detailed large artwork preserves the exact scaled composition and is used only in module previews", async () => {
+ const art=await read("thumbnail-artwork.js"), container=await read("studio-thumbnail-container.js");
+ assert.ok(art.includes('viewBox="0 0 640 360"'));
+ assert.ok(art.includes('cx="488" cy="104" r="52"'));
+ assert.ok(art.includes('M0 360V232l128-88 144 112 120-72 248 120v56z'));
+ assert.ok(art.includes('M0 360V296l160-48 176 56 304-72v128z'));
+ assert.ok(container.includes('detailedPlaceholder: true'));
+ assert.match(container,/detailedPlaceholder && window\.StudioThumbnailArtwork\.createDetailedPlaceholder/);
+ assert.ok(container.includes('createPlaceholder(placeholderTone)'));
+});
