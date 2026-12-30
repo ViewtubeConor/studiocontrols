@@ -66,6 +66,14 @@ Centralize genuinely shared values, geometry, styles, configuration, and behavio
 
 See references/unified-source-architecture.md, references/source-registry-template.md, and references/source-audit-procedure.md. Record material architecture choices with templates/architecture-decision-record.md and shared-owner migrations with templates/canonical-source-change-record.md.
 
+## Agent operating system and design classification
+
+For material design-system work, follow [Agent Operating Manual](references/agent-operating-manual.md) for the end-to-end sequence and authority-resolution rules. Before creating or materially changing a design, use [Design Classification Decision Tree](references/design-classification-decision-tree.md) to distinguish its primary identity from implementation form, reuse role, family membership, version lineage, supported variants, runtime states, and tier metadata.
+
+Use [Design Specification Template](templates/design-specification.md) to record the contract when a new design or material contract change warrants it. Use [Verification Gates](references/verification-gates.md) to select checks and report evidence. These references route and operationalize work; they do not replace the Global Source of Truth, executable sources, or specialist contracts.
+
+The taxonomy crosswalk in [Building Blocks](references/building-blocks.md) is the central terminology reference. Treat **building block** as a reuse role, not a taxonomy level. Keep Element, primitive, implementation component, component family, compound assembly, module, composition, tool, and specimen boundaries distinct.
+
 ## Required task loop
 
 Use judgment about which steps are relevant. Repair and audit tasks may skip creative exploration; concept tasks may skip production implementation.
