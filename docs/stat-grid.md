@@ -7,7 +7,7 @@ Merged via PR #447. Four focused C5 source-contract tests passed in CI. Browser 
 C5 is a **Badge composition**, not a general-purpose dashboard module. It arranges four coordinated informational badges in a responsive grid.
 
 ## Global badge inheritance
-Each stat cell is a canonical Studio badge shell (`sc-control sc-button`). The shell's height, border, radius, face and icon rail inherit from the selected global composition tier and shared badge/button foundation. The shell has an immutable Standard origin and follows the selected composition base.
+Each stat cell is a canonical Studio badge shell (`sc-control sc-button`) whose individual perimeter is suppressed inside the grid; the composition draws one outer frame and one shared separator between adjacent cells. The shell's height, border, radius, face and icon rail inherit from the selected global composition tier and shared badge/button foundation. The shell has an immutable Standard origin and follows the selected composition base.
 
 The value and label preserve the source design's distinct immutable origins:
 - Value: Compact origin, `preserve-ratio`.
@@ -20,7 +20,7 @@ The global `applyTier` mechanism recalculates each text role from its immutable 
 - Immutable reference tier: **Standard**.
 - Scaling policy: **preserve-ratios**.
 - Four equal columns at desktop widths, two columns at compact/tablet widths, and one column on very narrow screens.
-- Composition owns grid allocation, gaps, perimeter, and responsive reflow only.
+- Composition owns grid allocation, its single outer perimeter, shared internal divider lines, and responsive reflow only. The grid has zero gap; child badges do not draw their own perimeters. Each internal divider is rendered once, with the final row and column sharing the outer composition edge.
 - Child badge shells follow the composition base; child text roles retain their own immutable origins.
 
 ## Default badges and pair zones
