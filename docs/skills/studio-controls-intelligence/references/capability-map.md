@@ -20,7 +20,7 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 11. Primitive anatomy reference — primitive-engineering.md and building-blocks.md.
 12. Building-block discovery and assembly — building-blocks.md, primitive-engineering.md and composition-architecture.md; distinguish reusable role from taxonomy type, and use the existing composition blueprint/resolver.
 13. Taxonomy and primitive-versus-component decisions — building-blocks.md and primitive-engineering.md; preserve Element, primitive, component, family, module, composition and specimen boundaries.
-14. Variant architecture — primitive-engineering.md, system-dna-and-creative-moves.md and variance-protocol.md.
+14. Version, variant, state and tier distinctions — building-blocks.md, primitive-engineering.md, system-dna-and-creative-moves.md and variance-protocol.md.
 15. Primitive compatibility matrix — component-family-engineering.md; build from current source evidence.
 
 ## 16–20 Component-family design
