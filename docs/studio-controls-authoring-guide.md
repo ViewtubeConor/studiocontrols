@@ -11,7 +11,7 @@ Use this guide when creating, extending, refining, repairing, reorganizing or au
 
 This is not a ViewTube React authoring guide. Do not add React, TSX, a ViewTube runtime dependency, a build system or a runtime package merely to imitate the upstream implementation.
 
-Read the Design System Foundation for the system architecture and the Global Defaults & Exception Index for exact shared values and registered exceptions.
+Read the [Global Source of Truth](./STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md) for the normative system contract, the [Global System Contract router](./skills/studio-controls-intelligence/references/global-defaults.md) for section navigation, and this guide for authoring workflow. The old Foundation and Defaults Index files are compatibility pointers, not parallel authorities.
 
 ## 2. Before editing
 
@@ -244,8 +244,36 @@ A complete delivery states:
 
 ## Related documents
 
-- docs/studio-controls-design-system-foundation.md
-- docs/studio-controls-global-defaults-and-exception-index.md
+- docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md
+- docs/skills/studio-controls-intelligence/references/global-defaults.md
+- docs/skills/studio-controls-intelligence/references/building-blocks.md
+- docs/skills/studio-controls-intelligence/references/agent-operating-manual.md
+- docs/skills/studio-controls-intelligence/references/verification-gates.md
 - docs/skills/studio-controls-intelligence/SKILL.md
 - docs/skills/studio-controls-stabilization/SKILL.md
 - docs/interactive-checklist-composition.md
+
+## 13. Taxonomy, building blocks and assembly
+
+Before creating or combining a design, use `docs/skills/studio-controls-intelligence/references/building-blocks.md` as the taxonomy and reuse crosswalk. **Building block** is a reuse role, not an additional taxonomy level. Preserve the distinct roles of Elements, primitives, components, component families, modules, compositions, task-oriented tools, and inspection specimens.
+
+Use the narrowest existing contract:
+- **Element:** recurring reusable feature intended for use inside larger controls or layouts; not a complete task-oriented control.
+- **Primitive:** complete semantic control with its own task, value/state, interaction, and accessibility contract.
+- **Component:** stable implementation/API for a design contract; it is not automatically a separate taxonomy level.
+- **Component family:** related controls sharing task, interaction, anatomy, or canonical source ownership.
+- **Module:** reusable functional grouping with a module-level contract.
+- **Composition:** two or more building blocks arranged/orchestrated into an intentional design; child tiers may differ.
+- **Compound:** only the strict assembly pattern of exactly two existing same-tier components, directly connected and sharing one continuous outer perimeter. Preserve both component contracts and give the shared perimeter/seam one owner.
+- **Tool:** a task-oriented user experience, usually assembled from modules and compositions.
+- **Specimen:** an inspection artifact, not a production design or API by itself.
+
+Keep **version** (redesign lineage), **variant** (supported configuration), **state** (runtime condition), **tier** (canonical size assignment), and **composition reference tier** (structural baseline of the complete arrangement) separate.
+
+Choose a composition reference tier from the composition's structural identity, never from its largest child. Child original tiers remain immutable. Use only the existing opt-in sizing policies and canonical resolver; layout/reflow relationships do not create another scaling engine.
+
+Record reuse relationships by linking stable design identities to canonical sources, parents/consumers, dependencies, ownership, exceptions, tests, and evidence. Extend the existing source registry rather than duplicating API, token, CSS, or resolver values. The Intelligence references own the detailed crosswalk and composition-specific rules.
+
+## 14. Agent operating route
+
+For the complete inspect → classify → discover → specify → plan → implement → verify → reconcile → deliver sequence, follow `docs/skills/studio-controls-intelligence/references/agent-operating-manual.md`. Use the classification decision tree, design specification template, and verification gates linked from the Intelligence README. This guide remains the repository authoring reference; it does not replace the global contract or specialist implementation rules.
