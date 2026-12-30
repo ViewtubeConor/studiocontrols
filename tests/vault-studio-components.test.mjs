@@ -30,7 +30,7 @@ test("color picker and spectrum strip remain separate single-row elements",()=>{
  assert.ok(app.includes('className="sc-vault-color-row"'));
  assert.ok(app.includes('className="sc-control sc-button sc-square-icon-button sc-vault-swatch"'));
  assert.ok(app.includes('className="sc-control sc-vault-spectrum"'));
- assert.ok(app.includes('className="sc-vault-spectrum"'));
+ assert.ok(app.includes('className="sc-control sc-vault-spectrum"'));
  assert.match(css,/\.sc-vault-color-row\s*\{[^}]*display:flex/);
  assert.match(css,/\.sc-vault-color-row\s*\{[^}]*overflow-x:auto/);
  assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*repeat\(12/);
