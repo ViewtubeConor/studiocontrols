@@ -28,6 +28,7 @@ This change extracts the following source designs into reusable Studio Controls 
 - A Storyboard Thumbnail is a module. The reel only arranges thumbnail modules and owns horizontal overflow/reordering if that behavior is added.
 - Color Picker Row and Spectrum Strip are intentionally distinct: each picker choice reuses the canonical `.sc-square-icon-button` square shell and active-tier dimensions; the row scrolls horizontally rather than shrinking the buttons. The Spectrum Strip reuses the full-width `.sc-control` perimeter and exact `var(--sc-height)` control height, with flush adjoining cells inside. Each cell is filled directly from the twelve-color palette; there are no internal dividers, gray default fills or selected-cell outlines.
 - The Spectrum Strip excludes tag groups and drop-tag surfaces from donor section 13.
+- Vault-specific designs are catalogued under the dedicated **Unique Designs** primary group, not generic Elements. Its **Color Components** subgroup contains both the Color Picker Row and Spectrum Strip.
 
 ## Global system inheritance
 
@@ -66,7 +67,7 @@ Exactly twelve ordered spectrum cells, one continuous horizontal strip. Keep cel
 4. All eight global tiers change actual control geometry.
 5. Palette colors derive from the canonical twelve-color Studio palette.
 6. Keyboard and screen-reader state is exposed for interactive controls.
-7. Library placement is Elements, Buttons, Modules and Compositions as mapped above.
+7. Library placement follows the dedicated Unique Designs group for Vault-specific designs; Color Picker Row and Spectrum Strip share its Color Components subgroup. Generic Elements is reserved for reusable primitive elements.
 8. Source specimen is preserved; new reference HTML is independently openable and indexed.
 9. Add source-contract tests and run `npm test` (Node 18+).
 10. Do not claim production parity until browser-level behavior and all-tier geometry have been verified.
