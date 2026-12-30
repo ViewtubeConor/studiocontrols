@@ -19,9 +19,17 @@ test("picker compositions reuse the original palette swatches in a scrollable st
   assert.match(app, /createColorSwatches/);
   assert.match(app, /data-geometry.*shared-split|dataset\.geometry\s*=\s*"shared-split"/);
   assert.match(css, /\.sc-vault-color-picker-shell[^}]*height:var\(--sc-height\)/);
-  assert.match(css, /\.sc-vault-color-picker-shell[^}]*background:#fff/);
+  assert.match(css, /\.sc-vault-color-picker-shell[^}]*background:#000/);
+  assert.match(css, /\.sc-vault-color-picker__viewport[^}]*padding:0/);
+  assert.match(css, /\.sc-vault-color-picker__viewport[^}]*background:#000/);
+  assert.match(css, /\.sc-vault-color-picker__viewport>\.sc-vault-color-row[^}]*justify-content:space-between/);
   assert.match(css, /\.sc-vault-color-picker__viewport>\.sc-vault-color-row[^}]*overflow-x:auto/);
   assert.match(css, /\.sc-vault-color-picker-shell[^}]*var\(--sc-medium-height\)/);
+});
+
+test("picker swatches reach the shell perimeter without white side gutters", () => {
+  assert.match(css, /\.sc-vault-color-picker__viewport[^}]*padding:0/);
+  assert.doesNotMatch(css, /\.sc-vault-color-picker__viewport[^}]*padding:0\s+var\(--sc-space\)/);
 });
 
 test("eyedropper is registered as a local icon and the Color Components guide records both variants", () => {
