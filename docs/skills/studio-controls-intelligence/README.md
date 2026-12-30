@@ -15,7 +15,8 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 ## Current feature contracts
 - [C4 Initials Rail](../../initials-rail.md) — square owner-identity badge; inherits global height, typography, text formatting, border and pair defaults.
 - [A10 Divided Cell Buttons](../../divided-cell-buttons.md) — five-cell default and none/left/right/double split variants.
-- [C5 Stat Grid](../../stat-grid.md) — four coordinated stat badges arranged as a responsive grid.
+- [C5 Stat Grid](../../stat-grid.md) — four coordinated stat badges; the shell follows the composition tier while value and label retain Compact and Micro origins.
+- [Kanban Composition](../../kanban-composition.md) — integrates A10 priority cells, C4 owner badges and C5 live statistics in a responsive board.
 ## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
 - references/capability-map.md — 80-capability reference router.
@@ -31,6 +32,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 
 ## Current feature contracts
 - ../../divided-cell-buttons.md — A10 Divided Cell Buttons anatomy, split variants, global-tier inheritance, keyboard and event contract.
+- ../../kanban-composition.md — Kanban composition structure, child-tier contracts, data API and interactions.
 
 ## Engineering references
 - references/element-architecture.md — Elements system reference index and task router.
