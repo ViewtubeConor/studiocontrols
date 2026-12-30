@@ -1,10 +1,6 @@
 (() => {
   "use strict";
 
-  // Self-contained 16:9 mountain-and-moon artwork. It deliberately does not
-  // depend on another script loading first and contains no generic image icon.
-  const MOUNTAIN_ART = '<svg class="sc-calendar-thumbnail-event-chip__mountain-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="#FA618A"/><circle cx="124" cy="24" r="10" fill="#C0F240"/><path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="#C0F240"/></svg>';
-
   const BADGE_ICONS = Object.freeze({
     calendar: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 1.8v3M11 1.8v3M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
     clock: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
@@ -79,7 +75,10 @@
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
       media.setAttribute("aria-label", thumbnailAlt || label + " mountain thumbnail");
-      media.innerHTML = MOUNTAIN_ART;
+      media.innerHTML = window.StudioThumbnailContainer.createPlaceholder(0);
+      const mountain = media.querySelector("svg");
+      if (!mountain) throw new Error("Thumbnail Container did not return its mountain artwork");
+      mountain.classList.add("sc-calendar-thumbnail-event-chip__mountain-art");
     }
 
     const body = document.createElement("span");
