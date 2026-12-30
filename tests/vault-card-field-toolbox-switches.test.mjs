@@ -77,6 +77,7 @@ test("the composition is classified in the Compositions library group", async ()
   const compositionGroup = groups.slice(start, end < 0 ? undefined : end);
   assert.ok(start >= 0);
   assert.ok(compositionGroup.includes('StudioVaultCardFieldToolboxSwitches'));
+  assert.ok(compositionGroup.includes('StudioVaultCardFieldToolboxSwitches: "Vault Card Fields & Toolboxes"'));
 });
 
 test("the source-led reference specimen is indexed in both Vault HTML inventories", async () => {
