@@ -39,7 +39,7 @@ C5 is created through `StudioStatGrid.create` with live values derived from the 
 - `tags`: string array.
 - `overdue`: boolean.
 
-The returned element exposes `kanban.getCards()`, `kanban.refresh()` and `kanban.search(value)`. Drag/drop and Alt+ArrowLeft/Alt+ArrowRight move cards between adjacent stages. Priority controls support pointer and keyboard operation through A10.
+The returned element exposes `kanban.getCards()`, `kanban.refresh()` and `kanban.search(value)`. Drag/drop and Alt+ArrowLeft/Alt+ArrowRight move cards between adjacent stages. Priority controls support pointer and keyboard operation through A10. This is an interactive composition specimen, not a persistence or CRUD layer: the host application owns storage, editing dialogs, creation and deletion.
 
 ## Ownership
 - Composition markup, state and events: `kanban-composition.js`
