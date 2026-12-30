@@ -9,6 +9,8 @@ const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "u
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 const geometryCss = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
+const f = script;
+const c = css;
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
@@ -61,7 +63,7 @@ test("Download action displays its pending label over the progress fill", () => 
 });
 
 test("progress fill is distinct from the empty track and download label is vertically centered", () => {
-  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*background:\s*#fff/s);
+  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s+15%,\s*#fff\)/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*background:\s*var\(--sc-primary\)/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*width:\s*50%/s);
   assert.match(css, /transition:\s*width\s+3000ms/);
@@ -121,4 +123,27 @@ test("Fill Bar specimens do not render individual bordered cards", () => {
 
 test("Fill Bar controls inherit the global size tier instead of pinning Standard", () => {
   assert.doesNotMatch(script, /dataset\.size\s*=\s*["']standard["']/);
+});
+
+
+test("Fill Bar numeric readouts show plain 0-100 values and track the animated progress", () => {
+  assert.match(f, /readout\.textContent\s*=\s*String\(DEFAULT_PROGRESS\)/);
+  assert.match(f, /value\.textContent\s*=\s*String\(progress\)/);
+  assert.match(f, /aria-valuenow/);
+  assert.doesNotMatch(f, /value\.textContent\s*=\s*["'`]\d+%/);
+});
+
+test("Fill Bar rails remain secondary while the bar uses primary with a 15 percent empty tint", () => {
+  assert.match(c, /\.sc-fillbar-control\s*>\s*\.sc-rail[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(c, /\.sc-fillbar-control\s*>\s*\.sc-slider-readout[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(c, /\.sc-fillbar-track[^}]*background:\s*color-mix\(in srgb,\s*var\(--sc-primary\)\s+15%,\s*#fff\)/s);
+  assert.match(c, /\.sc-fillbar-progress[^}]*background:\s*var\(--sc-primary\)/s);
+});
+
+test("Download arrow cycles high, middle and low only while the progress bar is filling", () => {
+  assert.match(f, /data-fillbar-arrow/);
+  assert.match(f, /data-animating/);
+  assert.match(c, /@keyframes\s+sc-fillbar-arrow-cycle[\s\S]*translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
+  assert.match(c, /data-animating="true"[^}]*animation:\s*sc-fillbar-arrow-cycle\s+3s\s+linear\s+infinite/s);
+  assert.match(c, /prefers-reduced-motion:\s*reduce[\s\S]*sc-fillbar-arrow-cycle/);
 });
