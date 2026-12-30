@@ -1,0 +1,185 @@
+/* StudioMarquee: V4 Marquis.
+   Source design: the "V4 marquee" section of viewtube-studio-redesigns 2.html. A standalone copy lives at
+   reference-html/unique-designs/viewtube-v4-marquis-source-2026-12-30.html.
+   Frame: right-split rail shell (face viewport plus one end rail). Geometry, stroke, radius, type and
+   colour come from tokens.css, so the marquee follows the global size tier and text defaults. */
+.sc-marquee {
+  --sc-marquee-distance:0px;
+  --sc-marquee-duration:40s;
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track);
+  align-items:stretch;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:var(--sc-height);
+  min-height:var(--sc-height);
+  max-height:var(--sc-height);
+  overflow:hidden;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-primary);
+  color:#000;
+  font-family:var(--sc-font);
+}
+.sc-marquee:has(.sc-marquee__toggle:focus-visible) {
+  outline:var(--sc-focus) solid var(--sc-secondary);
+  outline-offset:var(--sc-focus-offset);
+}
+.sc-marquee__viewport {
+  position:relative;
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+  height:100%;
+  overflow:hidden;
+}
+.sc-marquee__track {
+  display:flex;
+  width:max-content;
+  height:100%;
+  will-change:transform;
+  animation:sc-marquee-scroll var(--sc-marquee-duration) linear infinite;
+}
+.sc-marquee__group {
+  display:flex;
+  flex:none;
+  height:100%;
+}
+.sc-marquee:hover .sc-marquee__track,
+.sc-marquee:focus-within .sc-marquee__track,
+.sc-marquee[data-paused="true"] .sc-marquee__track { animation-play-state:paused; }
+@keyframes sc-marquee-scroll {
+  to { transform:translateX(calc(-1 * var(--sc-marquee-distance))); }
+}
+
+/* Scenes: each scene owns one background colour and ends with one divider. */
+.sc-marquee__scene {
+  display:flex;
+  align-items:center;
+  flex:none;
+  box-sizing:border-box;
+  height:100%;
+  background:var(--sc-marquee-scene,var(--sc-primary));
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  white-space:nowrap;
+}
+.sc-marquee__scene--text {
+  gap:calc(var(--sc-height)*.272727);
+  padding-inline:calc(var(--sc-height)*.272727);
+}
+.sc-marquee__line {
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-transform:var(--sc-case);
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+}
+.sc-marquee__glyph {
+  font-size:calc(var(--sc-font-size)*.7);
+  font-weight:var(--sc-weight);
+  line-height:1;
+}
+.sc-marquee .sc-marquee__tag {
+  --vt-sl-tag-h:calc(var(--sc-rail-size)*.72);
+  --vt-sl-tag-font:calc(var(--sc-font-size)*.42);
+  --vt-sl-tag-icon:calc(var(--sc-font-size)*.42);
+  --vt-sl-tag-pad:calc(var(--sc-height)*.136364);
+  --vt-sl-tag-gap:calc(var(--sc-height)*.090909);
+  --vt-sl-tag-border:max(1px,calc(var(--sc-stroke)*.666667));
+  --vt-sl-tag-radius:calc(var(--sc-radius)*.666667);
+  flex:none;
+}
+
+/* Icon scenes: square rail-face tiles that scroll sideways like the scroll strip. */
+.sc-marquee__scene--icons { padding:0; }
+.sc-marquee__icon {
+  display:grid;
+  place-items:center;
+  flex:none;
+  box-sizing:border-box;
+  width:var(--sc-split-rail-track);
+  height:100%;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+  color:#000;
+}
+.sc-marquee__icon:nth-child(even) { background:color-mix(in srgb,#fff 35%,var(--sc-marquee-scene,var(--sc-primary))); }
+.sc-marquee__icon:last-child { border-right:0; }
+.sc-marquee__icon svg {
+  display:block;
+  width:min(var(--sc-icon-size),90%);
+  height:min(var(--sc-icon-size),90%);
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transform-origin:50% 50%;
+}
+.sc-marquee__icon[data-fx="pop"] svg { animation:sc-marquee-pop 1.2s ease-in-out infinite; }
+.sc-marquee__icon[data-fx="ring"] svg { animation:sc-marquee-ring 1.4s ease-in-out infinite; }
+.sc-marquee__icon[data-fx="spin"] svg { animation:sc-marquee-spin 2.4s linear infinite; }
+.sc-marquee__icon[data-fx="drop"] svg { animation:sc-marquee-drop .9s steps(3) infinite; }
+.sc-marquee__icon[data-fx="twinkle"] svg { animation:sc-marquee-twinkle 1.8s ease-in-out infinite; }
+.sc-marquee__icon[data-fx="float"] svg { animation:sc-marquee-float 1.6s ease-in-out infinite; }
+@keyframes sc-marquee-pop { 0%,100% { transform:scale(1); } 45% { transform:scale(1.25); } }
+@keyframes sc-marquee-ring { 0%,60%,100% { transform:rotate(0deg); } 10% { transform:rotate(14deg); } 20% { transform:rotate(-12deg); } 30% { transform:rotate(9deg); } 40% { transform:rotate(-6deg); } }
+@keyframes sc-marquee-spin { to { transform:rotate(360deg); } }
+@keyframes sc-marquee-drop { from { transform:translateY(-12%); } to { transform:translateY(12%); } }
+@keyframes sc-marquee-twinkle { 0%,100% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(36deg) scale(1.2); } }
+@keyframes sc-marquee-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10%); } }
+
+/* End rail: pause / play toggle on the shared split-rail track. */
+.sc-marquee__toggle {
+  position:relative;
+  z-index:2;
+  grid-column:2;
+  grid-row:1;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
+  background:var(--sc-secondary);
+  color:#000;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sc-marquee__toggle svg {
+  display:block;
+  width:min(var(--sc-icon-size),90%);
+  height:min(var(--sc-icon-size),90%);
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--sc-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sc-marquee__sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  margin:-1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sc-marquee__track { animation:none; }
+  .sc-marquee__viewport { overflow-x:auto; scrollbar-width:none; }
+  .sc-marquee__group:nth-child(n+2) { display:none; }
+  .sc-marquee__icon svg { animation:none; }
+}
