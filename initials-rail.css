@@ -1,30 +1,11 @@
-/* C4 Initials Rail — square owner marker; all metrics and pair colors are global. */
+/* C4 Initials Rail badge — only the square footprint is specialized.
+   Height, typography, stroke, radius, text formatting, and state inherit globally. */
 .sc-initials-rail {
-  box-sizing:border-box;
-  display:grid;
-  place-items:center;
-  flex:0 0 var(--sc-height);
   width:var(--sc-height);
   min-width:var(--sc-height);
   max-width:var(--sc-height);
-  height:var(--sc-height);
-  min-height:var(--sc-height);
-  max-height:var(--sc-height);
-  margin:0;
-  padding:0;
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
-  background:var(--sc-secondary);
-  color:#000;
-  font-family:var(--sc-font);
-  font-size:calc(var(--sc-font-size) * .62);
-  font-weight:var(--sc-weight);
-  line-height:1;
-  letter-spacing:-.02em;
-  text-transform:uppercase;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
-  white-space:nowrap;
-  overflow:hidden;
+  flex:0 0 var(--sc-height);
+  text-align:center;
   user-select:none;
 }
 .sc-initials-rail-variants {
