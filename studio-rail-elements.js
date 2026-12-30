@@ -225,7 +225,7 @@
   }
 
   function createToolboxTransformButton({
-    expanded=false, label="Toggle toolbox expansion", disabled=false,
+    expanded=false, spinning=false, label="Toggle toolbox expansion", disabled=false,
     onChange=()=>{}, className="sc-rail-element sc-rail-element--icon-button sc-rail-element--toolbox-transform"
   }={}) {
     let current = Boolean(expanded);
@@ -233,6 +233,7 @@
     button.type = "button";
     button.className = className;
     button.dataset.railElement = "toolbox-transform";
+    if (spinning) button.dataset.spinning = "true";
     button.setAttribute("aria-label", label);
     button.disabled = Boolean(disabled);
     const outward = "M15 15 21 21M15 9l6-6M21 16v5h-5M21 8V3h-5M3 16v5h5M3 21l6-6M3 8V3h5M9 9 3 3";
@@ -243,16 +244,22 @@
       button.setAttribute("aria-expanded", String(current));
       button.dataset.expanded = String(current);
     };
-    button.addEventListener("click", event => {
-      if (button.disabled) return;
-      current = !current;
-      sync();
-      onChange(current, event, button);
-    });
+    if (!spinning) {
+      button.addEventListener("click", event => {
+        if (button.disabled) return;
+        current = !current;
+        sync();
+        onChange(current, event, button);
+      });
+    }
     button.getExpanded = () => current;
     button.setExpanded = next => { current = Boolean(next); sync(); };
     button.setDisabled = next => { button.disabled = Boolean(next); };
-    sync();
+    if (spinning) {
+      button.removeAttribute("aria-expanded");
+    } else {
+      sync();
+    }
     return button;
   }
 
@@ -443,6 +450,18 @@
       "The four-arrow outward/inward transform as one standalone square rail button. Its icon group spins and cross-fades between disclosure states.",
       createToolboxTransformButton({ expanded: false, label: "Toggle toolbox expansion" }),
       { motion: "toolbox-spin-fade-600ms", tierSupport: "all-eight" }
+    );
+
+    addElement(
+      "toolbox-transform-spin-rail-button",
+      "Toolbox Transform Spin Rail Button",
+      "A continuously rotating four-arrow transform. The outward icon smoothly cross-fades into the inward icon over 600 ms, then reverses back to outward over 600 ms.",
+      createToolboxTransformButton({
+        expanded: false,
+        spinning: true,
+        label: "Continuously spinning toolbox transform"
+      }),
+      { motion: "toolbox-spin-fade-loop-1200ms", tierSupport: "all-eight" }
     );
 
     list.append(fragment);
