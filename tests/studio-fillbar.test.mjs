@@ -86,19 +86,13 @@ test("mount hydrates an existing heading-only StudioFillBar specimen instead of 
   assert.doesNotMatch(mount, /if\s*\(!host\s*\|\|\s*host\.querySelector\(/);
 });
 
-test("Fill Bar previews use shared visible specimen foundations", () => {
-  for (const [hook, base] of [
-    ["sc-fillbar-specimen-card", "sc-card-base"],
-    ["sc-fillbar-specimen-label", "sc-label-base"],
-    ["sc-fillbar-stage", "sc-stage-base"]
-  ]) {
-    assert.ok(script.includes('class="' + base + " " + hook + '"'));
-    assert.ok(sharedCss.includes("." + base + " {"));
-  }
-  assert.match(sharedCss, /\.sc-card-base[^}]*padding:\s*10px/s);
-  assert.match(sharedCss, /\.sc-label-base[^}]*margin-bottom:\s*10px/s);
-  assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
-  assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
+test("Fill Bar previews use unboxed labels and full-width stages", () => {
+  assert.ok(script.includes('class="sc-label-base sc-fillbar-specimen-label"'));
+  assert.ok(script.includes('class="sc-stage-base sc-fillbar-stage"'));
+  assert.doesNotMatch(script, /sc-card-base/);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*background:\s*transparent/s);
+  assert.match(css, /\.sc-fillbar-stage\s*\{[^}]*width:\s*100%/s);
 });
 
 test("Fill Bar value rails reuse the Slider numeric readout Element contract", () => {
@@ -122,4 +116,8 @@ test("Fill Bar specimens do not render individual bordered cards", () => {
   assert.doesNotMatch(script, /class="sc-card-base sc-fillbar-specimen-card"/);
   assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*border:\s*0/s);
   assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*background:\s*transparent/s);
+});
+
+test("Fill Bar controls inherit the global size tier instead of pinning Standard", () => {
+  assert.doesNotMatch(script, /dataset\.size\s*=\s*["']standard["']/);
 });
