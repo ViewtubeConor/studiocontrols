@@ -39,6 +39,7 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   assert.match(editor, /module\(/);
   assert.match(editor, /closeable\(/);
   assert.match(editor, /sv-kte-add/);
+  assert.match(html, /\.sv-kte \.sv-cb-x\\{[^}]*border-radius:var\\(--radius\\)/);
   assert.doesNotMatch(a8, /initTagEditor|tag-editor\.js/i);
 });
 
@@ -46,9 +47,11 @@ test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cel
   const a10 = html.slice(html.indexOf("add({id:'A10'"), html.indexOf("add({id:'A11'"));
   const b6 = html.slice(html.indexOf("add({id:'B6'"), html.indexOf("add({id:'B7'"));
   assert.match(a10, /studioDivision/);
+  assert.match(a10, /wireDivision/);
   assert.match(b6, /studioDivision/);
   assert.doesNotMatch(a10 + b6, /barToggle|StudioBarToggle|data-v=/i);
   assert.match(html, /function studioDivision\(/);
+  assert.match(html, /function wireDivision\(/);
   assert.match(html, /\.sv-division-segment/);
 });
 
