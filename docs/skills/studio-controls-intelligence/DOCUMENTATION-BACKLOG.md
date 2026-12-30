@@ -268,8 +268,8 @@ Source: `reference-html/studio-controls-kanban-reconstruction.html` at `d808dab0
 | Priority | Design | Destination | Work |
 |---|---|---|---|
 | P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Promote the five-cell default and none/left/right/double split variants. Verify shared rail geometry, all eight global tiers, keyboard selection and accessible state. |
-| P1 | C4 Initials Rail | Elements | Promote the square 1–3 initial display using canonical rail geometry, global typography and pair colors. No per-person hue or circular avatar treatment. |
+| P1 | C4 Initials Rail | Elements | Implemented on `feat/kanban-c4-initials-rail-2026-12-29`; verify focused/full tests and all-tier browser behavior before marking complete. |
 | P1 | C5 Stat Grid | Compositions | Add the four-cell composition with independent pair zones, square icon rails and value/label faces. Standard immutable reference tier; preserve-ratios scaling from immutable child origins. |
 | P2 | Kanban composition | Compositions | Integrate promoted A10, C4 and C5 only after their independent contracts and tier behavior are verified. |
 
-A10 implementation is tracked in `docs/divided-cell-buttons.md`. C4 and C5 remain planned; do not mark them implemented until their production sources, library registrations, tests and visual QA exist.
+A10 implementation is tracked in `docs/divided-cell-buttons.md` and merged via PR #439. C4 has a production source, Elements registration, tests and contract on its feature branch; test and browser verification remain open. C5 remains planned. Do not integrate the Kanban composition until A10, C4 and C5 have independently verified contracts and tier behavior.
