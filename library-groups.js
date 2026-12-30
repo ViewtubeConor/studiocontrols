@@ -14,12 +14,14 @@
         '[data-primitive="StudioFillBar"]',
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive="StudioDividedCellButtons"]',
+        '[data-primitive="StudioPressedButtonGroup"]',
         '[data-primitive="StudioPagination"]',
         '[data-primitive="StudioVaultAspectRatioButtons"]',
       ],
       specimenTitles: {
         StudioPagination: "Pagination",
-        StudioDividedCellButtons: "Divided Cell Buttons"
+        StudioDividedCellButtons: "Divided Cell Buttons",
+        StudioPressedButtonGroup: "Pressed-in button group"
       }
     },
     {
