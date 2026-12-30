@@ -29,6 +29,13 @@
     copy.innerHTML='<h3>'+title+'</h3><p>'+description+'</p>';
     const stage=document.createElement("div");
     stage.className="sc-vault-design__stage";
+    stage.dataset.sizeTierScope="composition";
+    stage.dataset.size="standard";
+    stage.dataset.sizeTierBase="standard";
+    stage.dataset.sizeTierPolicy="dominant";
+    content.dataset.size="standard";
+    content.dataset.sizeTierOrigin="standard";
+    content.dataset.sizeTierScaling="follow-base";
     stage.append(content);
     article.append(copy,stage);
     host.append(article);
