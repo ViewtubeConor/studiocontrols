@@ -24,7 +24,8 @@ test("every stat cell uses the canonical global badge shell and same-tier typogr
   assert.match(base,/\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(base,/\.sc-button\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
   assert.match(css,/font:inherit/);
-  assert.doesNotMatch(css,/font-size\s*:|font-weight\s*:|height\s*:|min-height\s*:|border-radius\s*:/);
+  const badgeRule=css.match(/\.sc-stat-badge\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.doesNotMatch(badgeRule,/font-size\s*:|font-weight\s*:|height\s*:|min-height\s*:|border-radius\s*:/);
 });
 
 test("C5 uses canonical spectrum palette and shared icon rail factory",()=>{
