@@ -121,3 +121,7 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Vault Studio Components
 
 - `vault/vault-studio-components-reconstruction.html` — self-contained exploratory reconstruction of donor sections 3, 6, 13, 17, 18 and 24: Progress Bar variants, Import Drop Zone, Workbench Slider Bars, rounded aspect-ratio segmented buttons, Storyboard thumbnails/reel, Color Picker Row and Spectrum Strip. Production renderers and source-contract tests are maintained separately.
+
+## Vault Split Rail Grid
+
+- [Vault Asset Grid v4 — Split Rail Icon Grid](./vault/vault-asset-grid-split-rail-v4.html) — user-provided standalone exploratory prototype; created 2026-12-30. CSS subgrid layout, mixed-tier type badge/checkbox columns, thumbnail ratio control, fitted two-line titles, pin ordering and shift-range selection. Production composition: `vault-split-grid.js` / `vault-split-grid.css`; contract: `docs/vault-split-grid.md`.
