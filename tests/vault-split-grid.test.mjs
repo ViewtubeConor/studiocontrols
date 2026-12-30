@@ -49,3 +49,30 @@ test("pinning moves assets to the top without losing stable order", async () => 
   assert.match(js, /state\.pinned\.has\(y\.a\.id\) - state\.pinned\.has\(x\.a\.id\)\) \|\| \(x\.i - y\.i\)/);
   assert.match(js, /aria-live/);
 });
+
+test("composition opts into the existing preserve-ratios resolver with immutable child origins", async () => {
+  const js = await read("../vault-split-grid.js");
+  assert.match(js, /sizeTierScope: "composition"/);
+  assert.match(js, /sizeTierPolicy: "preserve-ratios"/);
+  assert.match(js, /sizeTierBase: "standard"/);
+  assert.match(js, /sizeTierReference: "standard"/);
+  assert.match(js, /size: document\.querySelector\("#size-tier"\)\?\.value \|\| "standard"/);
+  assert.match(js, /data\.sizeTierOrigin = size/);
+  assert.match(js, /data\.sizeTierScaling = "preserve-ratio"/);
+  assert.match(js, /getPropertyValue\("--sc-height"\)/);
+  assert.match(js, /setProperty\("--vsg-face", face\)/);
+  assert.match(js, /setProperty\("--vsg-badge", badge\)/);
+  assert.doesNotMatch(js, /size:\s*"standard"\s*,\s*vtStudioComposition/);
+});
+
+test("the previous Vault Asset Grid source remains separate and is not replaced", async () => {
+  const [js, css, index] = await Promise.all([
+    read("../vault-asset-grid.js"),
+    read("../vault-asset-grid.css"),
+    read("../index.html")
+  ]);
+  assert.match(js, /data-primitive-family.*vault-asset-grid|primitiveFamily:\s*"vault-asset-grid"/);
+  assert.match(css, /\.vault-assets/);
+  assert.match(index, /href="\.\/vault-asset-grid\.css"/);
+  assert.match(index, /src="\.\/vault-asset-grid\.js"/);
+});
