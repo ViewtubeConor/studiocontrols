@@ -35,8 +35,8 @@ test("Video Catalog icon badge specimens expose the 16px and 20px brackets", asy
   const styles = await read("badges.css");
   const catalogStyles = await read("video-catalog-dropdown.css");
 
-  assert.match(badges, /data-catalog-tag-size="16px"/);
-  assert.match(badges, /data-catalog-tag-size="20px"/);
+  assert.match(badges, /catalogBadgeRow\\("16px"\\)/);
+  assert.match(badges, /catalogBadgeRow\\("20px"\\)/);
   assert.match(badges, /is-20px/);
   assert.match(styles, /--vt-sl-tag-h:16px/);
   assert.match(styles, /--vt-sl-tag-h:20px/);
