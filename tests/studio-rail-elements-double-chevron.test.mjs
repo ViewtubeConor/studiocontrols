@@ -4,7 +4,6 @@ import { readFile } from "node:fs/promises";
 
 const railSource = await readFile(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const railStyles = await readFile(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
-const appSource = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const libraryGroups = await readFile(new URL("../library-groups.js", import.meta.url), "utf8");
 
 test("Rail Elements gallery exposes standalone left and right double-chevron actions", () => {
