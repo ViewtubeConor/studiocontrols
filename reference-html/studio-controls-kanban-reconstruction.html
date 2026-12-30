@@ -152,10 +152,9 @@ button.sv-tag{cursor:pointer}
 .sv-kcl-list{display:flex;flex-direction:column;min-width:0}
 .sv-kcl-row{display:grid;grid-template-columns:var(--kcl-control-h) minmax(0,1fr) var(--kcl-control-h);align-items:center;min-height:var(--h);border-top:var(--stroke) solid #000}
 .sv-kcl-row:first-child{border-top:0}
-.sv-kcl-check,.sv-kcl-remove{display:grid;place-items:center;justify-self:center;align-self:center;width:var(--h);height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);background:color-mix(in srgb,#fff 50%,var(--pair-a));color:#000;cursor:pointer;padding:0}
-.sv-kcl-check{border-right:var(--stroke) solid #000}
-.sv-kcl-remove{border-left:var(--stroke) solid #000}
+.sv-kcl-check,.sv-kcl-remove{justify-self:center;align-self:center;background:color-mix(in srgb,#fff 50%,var(--pair-a))}
 .sv-kcl-check>.sv-ico,.sv-kcl-remove>.sv-ico{width:calc(var(--fs)*.62);height:calc(var(--fs)*.62)}
+.sv-kcl-check[aria-checked=true]{background:var(--pair-b)}
 .sv-kcl-check[aria-checked=true]{background:var(--pair-b)}
 .sv-kcl-check svg{visibility:hidden}.sv-kcl-check[aria-checked=true] svg{visibility:visible}
 .sv-kcl-label{display:flex;align-items:center;min-width:0;padding:0 var(--pad);background:#fff;color:#000}
@@ -412,7 +411,7 @@ function initDropdown(root,{options,value,onChange,label='Select',size=root.data
  return{get value(){return val},set value(v){val=v;draw();}};}
 
 /* ---------- tag editor (closeable tags) ---------- */
-function squareIconButton({icon,label,size='standard',disabled=false,cls=''}={}){return `<button type="button" class="sv-t sv-square-icon-button ${cls}" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${disabled?'disabled':''}>${ico(icon)}</button>`;}
+function squareIconButton({icon,label,size='standard',disabled=false,cls='',role,checked}={}){const semantics=role==='checkbox'?`role="checkbox" aria-checked="${Boolean(checked)}"`:'';return `<button type="button" class="sv-t sv-square-icon-button ${cls}" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${semantics} ${disabled?'disabled':''}>${ico(icon)}</button>`;}
 function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal'}={}){
  const cells=[...Array(max)].map((_,i)=>editable
   ?`<button type="button" class="sv-division-segment" data-active="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`
@@ -427,7 +426,7 @@ function initKanbanTagEditor(root,{tags,onChange,size='standard',title='Tags'}={
  draw();
 }
 function initKanbanChecklist(root,{items,onChange,size='standard',title='Kanban checklist'}={}){
- const draw=(focus=false)=>{const done=items.filter(x=>x.d).length;const controlTier=scaledTier('compact',size);const controlH=TIER_METRICS[controlTier];root.innerHTML=module({title,icon:'list-check',count:`${done}/${items.length}`,countLabel:'tasks',size,split:'double',body:`<div class="sv-kcl-list" role="list" style="--kcl-control-h:${controlH}px">${items.map((it,i)=>`<div class="sv-kcl-row" role="listitem" data-i="${i}" data-done="${!!it.d}"><button type="button" class="sv-t sv-kcl-check" data-size="${controlTier}" role="checkbox" aria-checked="${!!it.d}" aria-label="Complete ${esc(it.t)}">${ico('check')}</button><div class="sv-kcl-label sv-txt">${esc(it.t)}</div><button type="button" class="sv-t sv-kcl-remove" data-size="${controlTier}" aria-label="Remove ${esc(it.t)}">${ico('x')}</button></div>`).join('')}</div><div class="sv-kcl-add">${field({icon:'plus',split:'right',placeholder:'Add checklist item',label:'Add item',size,max:80})}</div>`});if(focus)$('.sv-kcl-add input',root).focus();};
+ const draw=(focus=false)=>{const done=items.filter(x=>x.d).length;const controlTier=scaledTier('compact',size);const controlH=TIER_METRICS[controlTier];root.innerHTML=module({title,icon:'list-check',count:`${done}/${items.length}`,countLabel:'tasks',size,split:'double',body:`<div class="sv-kcl-list" role="list" style="--kcl-control-h:${controlH}px">${items.map((it,i)=>`<div class="sv-kcl-row" role="listitem" data-i="${i}" data-done="${!!it.d}">${squareIconButton({icon:'check',label:'Complete '+it.t,size:controlTier,role:'checkbox',checked:!!it.d,cls:'sv-kcl-check'})}<div class="sv-kcl-label sv-txt">${esc(it.t)}</div>${squareIconButton({icon:'x',label:'Remove '+it.t,size:controlTier,cls:'sv-kcl-remove'})}</div>`).join('')}</div><div class="sv-kcl-add">${field({icon:'plus',split:'right',placeholder:'Add checklist item',label:'Add item',size,max:80})}</div>`});if(focus)$('.sv-kcl-add input',root).focus();};
  const add=()=>{const input=$('.sv-kcl-add input',root);const value=input.value.trim();if(!value){input.focus();return;}items.push({t:value,d:false});onChange&&onChange(items);draw(true);};
  root.addEventListener('click',e=>{const row=e.target.closest('.sv-kcl-row');if(row&&root.contains(row)){const i=+row.dataset.i;if(e.target.closest('.sv-kcl-check'))items[i].d=!items[i].d;else if(e.target.closest('.sv-kcl-remove'))items.splice(i,1);else return;onChange&&onChange(items);draw();return;}if(e.target.closest('.sv-kcl-add .sv-rail'))add();});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.sv-kcl-add')){e.preventDefault();add();}});
