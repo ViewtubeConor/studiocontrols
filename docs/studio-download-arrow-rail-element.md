@@ -18,7 +18,7 @@ The Download Arrow Rail Button promotes the animated download icon from the Fill
 
 ## Motion
 
-Activation starts the arrow's three-position cycle: 3px upward, centered, then 3px downward. The cycle repeats for the three-second activation window and then stops. Re-activation restarts the window. The Fill Bar and standalone button consume the same `sc-download-arrow-cycle` keyframes in `studio-rail-elements.css`; there is one authoritative motion definition. Reduced-motion preferences suppress the arrow animation.
+Activation starts the arrow's three-position cycle: 3px upward, centered, then 3px downward. The cycle runs three times at 1.5 seconds per cycle (4.5 seconds total), then stops. Re-activation cleanly restarts all three cycles. The control clears its animation state after both arrow paths emit their final animation-end event, with a 4.5-second fallback timeout. The Fill Bar and standalone button consume the same `sc-download-arrow-cycle` keyframes in `studio-rail-elements.css`; there is one authoritative motion definition. Reduced-motion preferences suppress the arrow animation.
 
 ## API
 
@@ -39,7 +39,7 @@ The returned value is a native button. It inherits `createIconButton()` semantic
 | Native icon-button construction and base semantics | `createIconButton()` |
 | Download glyph and activation state | `createDownloadButton()` |
 | Square face, tier geometry, focus and disabled styling | Canonical rail-element tokens and CSS |
-| Three-position download-arrow cycle | `studio-rail-elements.css` |
+| Three-position download-arrow cycle (three 1.5-second cycles) | `studio-rail-elements.css` |
 | Split-left placement and outer divider | Fill Bar composition / shared split geometry |
 | Specimen subgroup and preview metadata | `mountRailElementsGallery()` |
 

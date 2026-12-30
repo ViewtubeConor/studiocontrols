@@ -41,7 +41,6 @@
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioRailElements"]',
-        '[data-primitive="StudioAttentionElements"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
@@ -191,7 +190,6 @@
   // Ensure the rail gallery exists before taking the one-time specimen snapshot.
   // This makes registration deterministic even if script loading order changes.
   window.StudioRailElements?.mountGallery?.();
-  window.StudioAttentionElements?.mountGallery?.();
   window.StudioFillBar?.mount?.();
 
   const originalSections = [...host.children].filter((node) => node.matches(".sc-section"));

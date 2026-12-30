@@ -505,11 +505,27 @@
     );
 
     addElement(
-      "toolbox-transform-rail-button",
-      "Toolbox Transform Rail Button",
-      "The four-arrow outward/inward transform as one standalone square rail button. Its icon group spins and cross-fades between disclosure states.",
-      createToolboxTransformButton({ expanded: false, label: "Toggle toolbox expansion" }),
-      { motion: "toolbox-spin-fade-600ms", tierSupport: "all-eight" }
+      "download-arrow-rail-button",
+      "Download Split Icon & Animation",
+      "A reusable download split-icon element using the canonical download glyph and three-position arrow motion.",
+      createDownloadButton({ label: "Download" }),
+      { motion: "download-arrow-cycle-1500ms-3x-4500ms", tierSupport: "all-eight" }
+    );
+
+    addElement(
+      "toolbox-transform-toggle-rail-button",
+      "Four-Arrow Attention Toggle",
+      "A stationary four-arrow rail element by default. Click to rotate and cross-fade into the alternate state; click again to reverse the transition.",
+      createToolboxTransformButton({ expanded: false, label: "Toggle four-arrow attention state" }),
+      { motion: "toolbox-toggle-spin-600ms", tierSupport: "all-eight" }
+    );
+
+    addElement(
+      "toolbox-transform-spin-rail-button",
+      "Four-Arrow Continuous Animation",
+      "A separate continuous specimen that rotates and cross-fades through its outward and inward arrow states.",
+      createToolboxTransformSpinButton(),
+      { motion: "toolbox-spin-fade-loop-1200ms", tierSupport: "all-eight" }
     );
 
     list.append(fragment);
