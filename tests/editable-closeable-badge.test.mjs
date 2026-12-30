@@ -85,7 +85,7 @@ test("the split-right apply action commits; Escape cancels without blur auto-sav
 });
 
 test("edit and X circles have reduced inter-button spacing", () => {
-  assert.match(editableCss, /\.sc-closeable-badge-slot\[data-variant="editable"\] \.sc-closeable-badge__close\s*\{[^}]*margin-left:calc\(var\(--cb-rail\)\*-.22\)/s);
+  assert.match(editableCss, /\.sc-closeable-badge-slot\[data-variant="editable"\] \.sc-closeable-badge__close,\s*\.sc-closeable-badge-slot\[data-variant="ranked-editable"\] \.sc-closeable-badge__close\s*\{[^}]*margin-left:calc\(var\(--cb-rail\)\*-.22\)/s);
 });
 
 test("blank values are rejected and committed values notify the caller", () => {
