@@ -98,6 +98,39 @@
   white-space: nowrap;
   -webkit-text-stroke: var(--sc-text-stroke) currentColor;
 }
+
+/* Standard inline-value variant: the value is split at the live fill edge so
+   each glyph keeps a contrasting color over the section beneath it. */
+.sc-fillbar-inline-value {
+  position:absolute;
+  z-index:2;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  min-width:0;
+  padding:0 calc(var(--sc-height) * .181818);
+  overflow:hidden;
+  font-family:var(--sc-font);
+  font-size:var(--sc-font-size);
+  font-weight:var(--sc-weight);
+  line-height:var(--sc-line);
+  letter-spacing:var(--sc-tracking);
+  text-align:left;
+  text-transform:var(--sc-case);
+  white-space:nowrap;
+  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  pointer-events:none;
+}
+.sc-fillbar-inline-value[data-fillbar-value-region="filled"] {
+  color:color-mix(in srgb, var(--sc-primary) 15%, #fff);
+  clip-path:inset(0 calc(100% - var(--sc-fillbar-value-progress, 50%)) 0 0);
+}
+.sc-fillbar-inline-value[data-fillbar-value-region="empty"] {
+  color:var(--sc-primary);
+  clip-path:inset(0 0 0 var(--sc-fillbar-value-progress, 50%));
+}
+
 .sc-fillbar-control[data-fillbar-variant="download"] .sc-fillbar-track {
   grid-column: 2;
 }
