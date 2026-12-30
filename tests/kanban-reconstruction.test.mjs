@@ -111,16 +111,17 @@ test("standalone specimen is self-contained and keeps the system demo separate f
 
 test("C1 card is a Standard-reference composition with tiered Mini-origin child controls", () => {
   const c1 = html.slice(html.indexOf("add({id:'C1'"), html.indexOf("add({id:'C2'"));
-  const card = html.slice(html.indexOf("function cardTag("), html.indexOf("const KB="));
+  const card = html.slice(html.indexOf("function cardHTML("), html.indexOf("const KB="));
   assert.match(c1, /Standard is the immutable composition reference tier/i);
   assert.match(c1, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.match(card, /referenceTier=o\.referenceTier\|\|'standard'/);
   assert.match(c1, /tiers:ALL/);
   assert.match(card, /const childTier=scaledTier\('mini',compositionTier\)/);
-  assert.match(card, /cardTag\(f\.label,\{size:childTier,key:f\.key\}\)/);
-  assert.match(card, /cardTag\(t,\{size:childTier\}\)/);
+  assert.match(card, /tag\(f\.label,\{tier:childTier,solid:true,key:f\.key\}\)/);
+  assert.match(card, /tag\(t,\{tier:childTier,solid:true\}\)/);
   assert.doesNotMatch(card, /tag\(f\.label|size:20|size:16/);
-  assert.match(html, /\.sv-card-tag\{[^}]*height:var\(--h\)/);
+  assert.match(html, /if\(tier\)\{const cls=`sv-t sv-tag sv-tag-tier/);
+  assert.match(html, /\.sv-tag-tier\{height:var\(--h\)/);
   assert.match(html, /class="sv-t sv-division \$\{cls\}"/);
   assert.match(html, /cls:'sv-card-priority'/);
 });
