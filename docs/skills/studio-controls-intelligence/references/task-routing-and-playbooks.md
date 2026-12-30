@@ -101,3 +101,18 @@ Read: pr-reconciliation.md and templates/pr-reconciliation-record.md.
 
 ## Documentation-only work
 Read the Foundation for architecture/taxonomy, the Global Defaults & Exception Index for values/exceptions, and the Authoring Guide for process. Load specialist references only for the concern they own. Inspect current source for factual claims, update related navigation and registries, reconcile duplicate or stale guidance, check links, and avoid presenting historical notes as current authority.
+
+
+## Discover and assemble building blocks
+
+Use this route when a request introduces a new design, combines existing controls, proposes a compound, or asks whether something should become an Element, primitive, component, module, or composition.
+
+1. Read [Building Blocks](./building-blocks.md) and perform a source/test reuse scan before proposing a new identity.
+2. Classify the design using the existing taxonomy. Treat “building block” only as a reuse role; do not create a new hierarchy layer.
+3. Check whether an existing Element, primitive, component, family variant, module, or composition already satisfies the task.
+4. Apply the strict Compound test only to exactly two existing same-tier components that connect and share one continuous outer perimeter. Otherwise use the actual module/composition structure.
+5. For compositions, define the structural reference tier independently from child tiers, preserve immutable child origins, and use only the existing sizing policies/resolver.
+6. Record canonical source, parent/consumer relationships, dependencies, ownership, exceptions, versions/variants/states, tests, and evidence in the source registry.
+7. Update only the specialist documents that own changed facts, then update the capability/README routes when navigation changes.
+
+**Verification:** confirm no duplicate canonical source was introduced; every relationship points to a real source or is explicitly marked unverified; compound perimeter ownership is singular; mixed-tier composition metadata remains deterministic; all affected links resolve.
