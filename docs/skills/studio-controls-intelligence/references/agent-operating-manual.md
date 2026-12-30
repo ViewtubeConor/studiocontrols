@@ -186,7 +186,7 @@ Use isolated specimens and explicit provisional status. Compare meaningful alter
 
 - One authoritative source per owned value, geometry rule, API, or behavior.
 - Reuse relationships do not change the identity or ownership of the reused design.
-- The canonical global tier ladder is exactly: **Micro, Mini, Compact, Standard, Medium, Macro, Supreme, Titanic**. Consult `tokens.css` and the Global Source of Truth for exact metrics.
+- The canonical global tier ladder is exactly: **Micro, Mini, Compact, Medium, Standard, Supreme, Macro, Titanic**. Consult `tokens.css` and the Global Source of Truth for exact metrics.
 - Never infer a composition's reference tier from its largest child.
 - A composition reference tier is immutable design metadata; child original tiers are immutable origins.
 - Proportional sizing resolves from original child metrics and the composition reference tier, never from a previous resolved result.
