@@ -93,13 +93,13 @@
 
   const picker=document.createElement("div");picker.className="sc-vault-color-row";picker.setAttribute("role","group");picker.setAttribute("aria-label","Color picker");
   COLORS.forEach((color,i)=>{
-    const b=document.createElement("button");b.type="button";b.className="sc-vault-swatch";b.style.setProperty("--swatch",color);b.setAttribute("aria-label","Color "+(i+1));b.setAttribute("aria-pressed",i===7?"true":"false");
+    const b=document.createElement("button");b.type="button";b.className="sc-control sc-button sc-square-icon-button sc-vault-swatch";b.style.setProperty("--swatch",color);b.setAttribute("aria-label","Color "+(i+1));b.setAttribute("aria-pressed",i===7?"true":"false");
     b.addEventListener("click",()=>picker.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
     picker.append(b);
   });
   row(elements,"color-picker-row","Color Picker Row","Standalone twelve-choice single-row selector; selected state is exposed accessibly.",picker,{category:"color-selection"});
 
-  const spectrum=document.createElement("div");spectrum.className="sc-vault-spectrum";spectrum.setAttribute("role","group");spectrum.setAttribute("aria-label","Spectrum strip");
+  const spectrum=document.createElement("div");spectrum.className="sc-control sc-vault-spectrum";spectrum.setAttribute("role","group");spectrum.setAttribute("aria-label","Spectrum strip");
   COLORS.forEach((color,i)=>{
     const b=document.createElement("button");b.type="button";b.style.setProperty("--swatch",color);b.setAttribute("aria-label","Spectrum color "+(i+1));b.setAttribute("aria-pressed","false");
     b.addEventListener("click",()=>spectrum.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));
@@ -124,19 +124,58 @@
   const dropWrap=document.createElement("div");dropWrap.className="sc-vault-dropzone-wrap";dropWrap.append(dropZone,dropStatus);
   row(elements,"drop-zone-element","Drop Zone Element","Standalone accessible drag-and-drop surface used by the Import composition.",dropWrap,{category:"file-input"});
 
-  const buttons=section("StudioVaultAspectRatioButtons","Aspect-Ratio Segmented Buttons","IMAGE WORKBENCH VARIANT · SHARED DIVIDERS WITH ROUNDED SEGMENT CORNERS");
-  const segmented=document.createElement("div");segmented.className="sc-vault-aspect-group";segmented.setAttribute("role","group");segmented.setAttribute("aria-label","Image aspect ratio");
-  ["Free","16:9","1:1","9:16"].forEach((label,i)=>{
-    const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(i===1));b.addEventListener("click",()=>segmented.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));segmented.append(b);
+  const buttons=section("StudioVaultAspectRatioButtons","Aspect-Ratio Segmented Buttons","EXISTING STUDIO SEGMENTED BUTTON DESIGN · INDIVIDUAL ROUNDED SEGMENT CORNERS");
+  const segmented=document.createElement("div");
+  segmented.className="sc-control sc-split-shell sc-split-control sc-segmented-group";
+  segmented.dataset.geometry="shared-split";
+  segmented.dataset.vtStudioControl="true";
+  segmented.dataset.vtStudioControlFamily="segmented";
+  segmented.dataset.size="standard";
+  segmented.dataset.split="none";
+  segmented.dataset.segmentMode="single";
+  segmented.dataset.selectedValues="16:9";
+  segmented.dataset.segmentVariant="rounded-shared-divider";
+  segmented.setAttribute("role","group");
+  segmented.setAttribute("aria-label","Image aspect ratio");
+  const segmentOptions=["Free","16:9","1:1","9:16"].map((label,i)=>{
+    const b=document.createElement("button");
+    b.className="sc-segment-option";
+    b.type="button";
+    b.dataset.segmentOption=label.toLowerCase();
+    b.setAttribute("aria-pressed",String(i===1));
+    b.setAttribute("aria-label",label);
+    const text=document.createElement("span");
+    text.className="sc-segment-label";
+    text.textContent=label;
+    b.append(text);
+    return b;
   });
-  segmented.addEventListener("keydown",event=>{
-    const buttons=[...segmented.querySelectorAll("button")],current=buttons.indexOf(event.target);
-    if(current<0||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
-    event.preventDefault();
-    const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
-    buttons[next].focus();
-  });
-  row(buttons,"aspect-ratio-segmented","Image Aspect Ratio","New visual variant of StudioSegmentedButton; existing segmented families remain unchanged.",segmented,{variant:"rounded-shared-divider"});
+  const measure=document.createElement("div");
+  measure.className="sc-segment-measure";
+  measure.setAttribute("aria-hidden","true");
+  segmentOptions.forEach(option=>measure.append(option.cloneNode(true)));
+  const segmentRows=document.createElement("div");
+  segmentRows.className="sc-segment-rows";
+  segmentRows.dataset.segmentRows="";
+  const segmentRow=document.createElement("div");
+  segmentRow.className="sc-segmented-row";
+  segmentRow.dataset.segmentRow="0";
+  segmentRow.dataset.segmentLast="true";
+  segmentOptions.forEach(option=>segmentRow.append(option.cloneNode(true)));
+  segmentRows.append(segmentRow);
+  segmented.append(measure,segmentRows);
+  const aspectRatioArticle=row(buttons,"aspect-ratio-segmented","Image Aspect Ratio","The canonical StudioSegmentedButton structure and behavior, with only the individual segment corner radius varied.",segmented,{variant:"rounded-shared-divider"});
+  if(typeof recomputeSegmentedGroup==="function"){
+    const recompute=()=>recomputeSegmentedGroup(segmented);
+    recompute();
+    if(typeof ResizeObserver!=="undefined"){
+      const observer=new ResizeObserver(recompute);
+      observer.observe(segmented);
+    }else{
+      window.addEventListener("resize",recompute,{passive:true});
+    }
+    if(document.fonts?.ready)document.fonts.ready.then(recompute);
+  }
 
   const modules=section("StudioVaultStoryboardThumbnail","Storyboard Thumbnail Module","INDIVIDUAL NUMBERED 16:9 BEAT CARD · REUSABLE OUTSIDE THE REEL");
   const thumbnail=(n,colors)=>{
