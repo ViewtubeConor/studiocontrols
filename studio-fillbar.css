@@ -143,3 +143,18 @@
   width:100%;
   min-width:0;
 }
+
+
+/* Fill Bar participates in the shared global Focus Mode contract. */
+:root[data-focus-mode] .sc-fillbar-control:is(:focus,:focus-visible,:focus-within,[data-vt-interaction-focus="true"]) {
+  outline:var(--sc-focus-outline);
+  outline-offset:var(--sc-focus-offset);
+  box-shadow:var(--sc-focus-halo);
+  z-index:4;
+}
+
+/* Generic selected-button styling must never recolor Fill Bar's split Elements. */
+.sc-fillbar-control.sc-button[data-vt-studio-button="true"][data-selected="true"] > .sc-rail,
+.sc-fillbar-control.sc-button[data-vt-studio-button="true"][data-selected="true"] > .sc-slider-readout {
+  background:var(--sc-secondary);
+}
