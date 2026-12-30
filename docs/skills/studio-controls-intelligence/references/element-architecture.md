@@ -76,7 +76,9 @@ A square icon button is a complete interactive control, not merely an icon eleme
 | Element area | Canonical source / owner | Current evidence |
 |---|---|---|
 | Directional chevrons, disclosure/reset/icon rail factories | studio-rail-elements.js → StudioRailElements | Implemented; shared-source and geometry tests exist |
-| Toolbox Transform Rail Button | studio-rail-elements.js → StudioRailElements.createToolboxTransformButton; studio-rail-elements.css | Native square disclosure button, paired outward/inward four-arrow states, 600ms spin/fade and reduced-motion support; pure standalone gallery specimen |
+| Four-Arrow Attention Toggle | studio-rail-elements.js → StudioRailElements.createToolboxTransformButton; studio-rail-elements.css | Default stationary square disclosure button; reversible 600ms outward/inward four-arrow spin/fade, reduced-motion support; O3 specimen `toolbox-transform-toggle-rail-button` |
+| Four-Arrow Continuous Animation | studio-rail-elements.js → StudioRailElements.createToolboxTransformSpinButton; studio-rail-elements.css | Separate explicitly labelled looping four-arrow specimen; O3 specimen `toolbox-transform-spin-rail-button` |
+| Download Split Icon & Animation | studio-rail-elements.js → StudioRailElements.createDownloadButton; studio-rail-elements.css | Three 1.5-second arrow cycles (4.5 seconds total), separate from Fill Bar's 3-second infinite loop; O3 specimen `download-arrow-rail-button` |
 | Chevron consumer adapter | chevron-buttons.js → StudioChevronButtons | Thin adapter to StudioRailElements.createChevronRail; not a second implementation |
 | Field Labels settings and live preview | field-labels.js, field-labels.css | Implemented; two independently configured families |
 | Side-label treatments | side-labels.js, side-labels.css | Implemented; L7 SPINE and L24 EDGE TAPE |
@@ -116,7 +118,7 @@ Do not add a parallel source, duplicate registry, wrapper, or compatibility alia
 
 ### Rail Elements library registration
 
-The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.
+The canonical rail factories mount a dedicated direct-child section with `data-primitive="StudioRailElements"` and `data-subgroup="03"` inside `#direct-primitives`. The Elements group consumes it as **03 Rail Elements**. Every specimen is a standalone row using the shared reusable-element copy/stage structure and canonical black border/separator treatment. The Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation belong here—not in the general Reusable Elements gallery or an invented split-rail composition.
 
 ## Building-block taxonomy boundary
 
