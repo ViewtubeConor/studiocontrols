@@ -1,0 +1,26 @@
+/* Open Label element specimen. Arrangement only: the chip, its wrap stroke and its focus
+   ring are owned by field-labels.css, and every size comes from the global tier tokens. */
+.sc-open-label-matrix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--sc-inset, 12px) * 2);
+  width: 100%;
+  min-width: 0;
+}
+.sc-open-label-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--sc-inset, 12px);
+  min-width: 0;
+  padding-top: calc(var(--sc-inset, 12px) * .5);
+  border-top: var(--sc-stroke) solid var(--sc-border);
+}
+.sc-open-label-row > .sc-family-versions { grid-column: 1 / -1; margin: 0; }
+.sc-open-label-cell { display: grid; gap: calc(var(--sc-inset, 12px) * .5); min-width: 0; }
+.sc-open-label-cell > .sc-family-versions { margin: 0; }
+.sc-open-label-cell > .sc-stage { width: 100%; min-width: 0; }
+
+@media (max-width: 720px) {
+  .sc-open-label-row { grid-template-columns: minmax(0, 1fr); }
+}

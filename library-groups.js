@@ -39,6 +39,7 @@
       // Reusable labels, helper text, tooltips and indicators belong here.
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
+        '[data-primitive="StudioOpenLabel"]',
         '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
@@ -48,6 +49,7 @@
         '[data-primitive="StudioScrollbar"]'
       ],
       specimenTitles: {
+        StudioOpenLabel: "Open label",
         StudioThumbnailStrip: "Thumbnail strip",
         StudioScrollbar: "Scrollbar"
       },

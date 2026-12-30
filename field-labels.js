@@ -62,13 +62,14 @@
     host.replaceWith(node);
   };
 
-  const fieldHost = ({ kind, appearance = state.appearance, placement, split, control, node, text }) => {
+  const fieldHost = ({ kind, appearance = state.appearance, wrap = "none", placement, split, control, node, text }) => {
     const wrapper = document.createElement("div");
     wrapper.className = "sc-fl";
     wrapper.dataset.labelKind = kind;
     wrapper.dataset.labelAppearance = appearance;
     wrapper.dataset.labelControl = control;
     wrapper.dataset.split = split;
+    if (wrap !== "none") wrapper.dataset.labelWrap = wrap;
     const editable = node.matches("label") ? node.querySelector(".sc-input") : node.matches(".sc-textarea") ? node : null;
     let controlNode = node;
     if (node.matches("label")) {
@@ -337,6 +338,10 @@
     return host;
   }
   window.StudioFieldLabels = Object.freeze({ createFixedLabel });
+  // The canonical label host is shared with other Elements through its own factory, so a
+  // second label system never grows beside this one. StudioFieldLabels keeps its published
+  // shape for the reusable fixed-label Element.
+  window.StudioFieldLabelHost = Object.freeze({ create: fieldHost });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
