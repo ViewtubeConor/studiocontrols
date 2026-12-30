@@ -128,7 +128,7 @@
   };
   const picker=createColorSwatches();
   row(colorComponents,"color-picker-row","Color Picker Row","Standalone twelve-choice single-row selector; selected state is exposed accessibly.",picker,{category:"color-selection"});
-  row(colorComponents,"color-picker-composition","Color Picker","Standard-height white shell composition containing Medium square palette buttons in a horizontal scroll row.",createColorPickerShell("none","Color picker"),{category:"color-selection"});
+  row(colorComponents,"color-picker-composition","Color Picker","Standard-height black shell composition containing Medium square palette buttons extending to the shell edges.",createColorPickerShell("none","Color picker"),{category:"color-selection"});
   row(colorComponents,"color-picker-composition-split-left","Split-left Color Picker","The same Standard shell and Medium palette row, with a canonical eyedropper icon rail on the left.",createColorPickerShell("left","Split-left color picker"),{category:"color-selection"});
 
   const spectrum=document.createElement("div");spectrum.className="sc-control sc-vault-spectrum";spectrum.setAttribute("role","group");spectrum.setAttribute("aria-label","Spectrum strip");
