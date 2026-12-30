@@ -50,8 +50,7 @@
 }
 .sc-closeable-badge__close:focus-visible { outline:var(--sc-focus) solid #000; outline-offset: 1px; }
 .sc-closeable-badge__close svg { display: block; width: var(--cb-icon); height: var(--cb-icon); pointer-events: none; }
-.sc-closeable-badge__close svg line { stroke-width:var(--cb-icon-stroke); }
-.sc-closeable-badge__close svg line { fill: none; stroke: currentColor; stroke-width:var(--sc-icon-stroke); stroke-linecap: round; }
+.sc-closeable-badge__close svg line { fill: none; stroke: currentColor; stroke-width:var(--cb-icon-stroke); stroke-linecap: round; }
 .sc-closeable-badge__close[data-swapping="true"] { animation: sc-closeable-badge-swap 180ms linear 3; }
 @keyframes sc-closeable-badge-swap {
   0%, 100% { background: var(--sc-secondary); color: var(--sc-primary); }
