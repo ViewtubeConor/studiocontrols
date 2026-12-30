@@ -24,6 +24,25 @@ test("standalone specimen uses the canonical eight global size tiers", () => {
   for (const [tier,px] of Object.entries({micro:12,mini:20,compact:28,medium:36,standard:44,supreme:60,macro:76,titanic:92})) assert.match(html,new RegExp(tier+":"+px));
 });
 
+test("immutable child-origin tiers resolve to canonical Studio tiers across all eight composition sizes", () => {
+  const metrics = { micro: 12, mini: 20, compact: 28, medium: 36, standard: 44, supreme: 60, macro: 76, titanic: 92 };
+  const tiers = Object.keys(metrics);
+  const source = html.match(/function scaledTier\(childOriginTier,compositionTier,referenceTier='standard'\)\{[^}]+\}/)?.[0];
+  assert.ok(source, "canonical child-tier resolver is missing");
+  const resolve = new Function("TIER_METRICS", "ALL", `${source}; return scaledTier;`)(metrics, tiers);
+  const expected = {
+    micro: ["micro", "micro", "micro", "micro", "micro", "mini", "mini", "compact"],
+    mini: ["micro", "micro", "micro", "mini", "mini", "compact", "medium", "standard"],
+    compact: ["micro", "micro", "mini", "mini", "compact", "medium", "standard", "supreme"],
+  };
+  for (const origin of Object.keys(expected)) {
+    assert.deepEqual(tiers.map(composition => resolve(origin, composition)), expected[origin], origin);
+  }
+  assert.match(html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist")), /scaledTier\('compact',size\)/);
+  assert.match(html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor")), /scaledTier\('compact',size\)/);
+  assert.match(html.slice(html.indexOf("function statGrid("), html.indexOf("function slot(")), /scaledTier\('compact',size\).*scaledTier\('micro',size\)/);
+});
+
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
   const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("add({id:'A13'"));
   assert.match(a12, /new standalone Kanban checklist composition/i);
