@@ -192,7 +192,7 @@
         '[data-primitive="StudioKanbanComposition"]',
         "#component-grid"
       ],
-      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid" }
+      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid", StudioVaultCardFieldToolboxSwitches: "Vault Card Fields & Toolboxes" }
     }
   ];
 
