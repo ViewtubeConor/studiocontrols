@@ -59,6 +59,8 @@ npm test
 - `reference-html/vault/vault-asset-grid-standard.html` — approved standalone Standard composition reference
 - `reference-html/vault/vault-asset-grid-split-rail-v4.html` — exploratory Split Rail Icon Grid design reference, created 2026-12-30
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
+- `calendar-thumbnail-event-chip.js` / `calendar-thumbnail-event-chip.css` — ViewTube-derived thumbnail event chip Element; inherits all eight global tiers and uses a scoped 16:9 media-face exception
+- `docs/calendar-thumbnail-event-chip-element.md` — event-chip anatomy, global-token inheritance, API and fixed media-ratio exception
 - `vault-studio-components.js` / `vault-studio-components.css` — source-led Vault Progress Bar variants, Drop Zone, Workbench Slider Bars, aspect-ratio segmented buttons, Storyboard Thumbnail/Reel, Color Picker Row and Spectrum Strip
 - `docs/vault-studio-components.md` — Vault component source mapping, ownership, interaction contracts and acceptance gates
 - `reference-html/vault/vault-studio-components-reconstruction.html` — standalone exploratory Vault component reconstruction

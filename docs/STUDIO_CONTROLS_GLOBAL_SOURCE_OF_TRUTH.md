@@ -1185,6 +1185,7 @@ The global tier, palette, setting and import-graph evidence for this revision wa
 - `docs/skills/studio-controls-intelligence/references/element-icon-system.md` — icon glyph, rail and button boundaries.
 - `docs/skills/studio-controls-intelligence/references/element-tooltip-system.md` — tooltip treatments and behavior status.
 - `docs/skills/studio-controls-intelligence/references/element-image-display-system.md` — reusable image/thumbnail frame and aspect-ratio variants.
+- `docs/calendar-thumbnail-event-chip-element.md` — calendar thumbnail event chip anatomy, global-tier inheritance and the property-scoped 16:9 media exception.
 - `docs/skills/studio-controls-intelligence/references/element-testing-and-visual-qa.md` — element validation and regression.
 - `docs/skills/studio-controls-intelligence/references/composition-architecture.md` — composition reference router.
 - `docs/skills/studio-controls-intelligence/references/composition-design-and-scaling-system.md` — composition blueprint and scaling policies.

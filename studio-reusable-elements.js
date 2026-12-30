@@ -191,6 +191,28 @@
     );
   }
 
+  // The calendar thumbnail chip is an individual reusable Element. Its
+  // 16:9 media face is a property-scoped exception; the chip itself inherits
+  // all eight global size tiers and the global primary/secondary color roles.
+  if (window.StudioCalendarThumbnailEventChip?.create) {
+    const calendarChip = window.StudioCalendarThumbnailEventChip.create({
+      label: "PUBLISH · STUDIO UPDATE",
+      status: "SCHEDULED",
+      kind: "publish"
+    });
+    elementRow(
+      "calendar-thumbnail-event-chip",
+      "Calendar Thumbnail Event Chip",
+      "A thumbnail-led event chip with a fixed 16:9 media face, flexible event details and optional status. Outer geometry, typography and colors inherit the selected global Studio tier.",
+      calendarChip,
+      {
+        category: "interaction-bearing",
+        geometryException: "thumbnail-media-16:9",
+        tierSupport: "all-eight"
+      }
+    );
+  }
+
 
 
 
