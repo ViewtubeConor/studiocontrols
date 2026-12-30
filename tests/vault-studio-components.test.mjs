@@ -28,9 +28,13 @@ test("Progress Bar variants share one factory and expose progress semantics",()=
 test("color picker and spectrum strip remain separate single-row elements",()=>{
  assert.ok(app.includes('window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06'));
  assert.ok(app.includes('className="sc-vault-color-row"'));
+ assert.ok(app.includes('className="sc-control sc-button sc-square-icon-button sc-vault-swatch"'));
+ assert.ok(app.includes('className="sc-control sc-vault-spectrum"'));
  assert.ok(app.includes('className="sc-vault-spectrum"'));
  assert.match(css,/\.sc-vault-color-row\s*\{[^}]*repeat\(12/);
  assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*repeat\(12/);
+ assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*height:var\(--sc-height\)/);
+ assert.match(css,/\.sc-vault-swatch\s*\{[^}]*width:var\(--sc-height\)/);
 });
 test("aspect ratio variant uses the four requested exclusive choices",()=>{
  for(const label of ["Free","16:9","1:1","9:16"]) assert.ok(app.includes('"'+label+'"'));
