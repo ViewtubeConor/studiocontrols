@@ -215,7 +215,11 @@
     catalogLabel.textContent = "CATALOG TITLE + STATUS";
     catalogVariant.append(catalogLabel, window.StudioCalendarThumbnailEventChip.create({
       label: "PUBLISH · STUDIO UPDATE",
-      status: "SCHEDULED",
+      badges: [
+        { label: "SCHEDULED", icon: "check", tone: "primary" },
+        { label: "DEC 30", icon: "calendar", tone: "secondary" },
+        { label: "PUBLISH", icon: "eye", tone: "primary" }
+      ],
       kind: "publish",
       textStyle: "catalog-row"
     }));
