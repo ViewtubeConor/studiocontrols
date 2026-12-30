@@ -5,10 +5,12 @@ import { readFile } from "node:fs/promises";
 const html = await readFile(new URL("../reference-html/studio-controls-kanban-reconstruction.html", import.meta.url), "utf8");
 
 test("Kanban reconstruction specimen contains exactly the requested A/B/C inventory", () => {
-  const ids = [...html.matchAll(/add\(\{id:'([ABC][0-9]+)'/g)].map((match) => match[1]);
   const selected = ["A4", "A5", "A8", "A9", "A10", "A12", "B6", "C1", "C2", "C3", "C4", "C5", "C7"];
-  for (const id of selected) assert.ok(ids.includes(id), "missing selected design " + id);
-  assert.deepEqual(ids.sort(), selected.sort());
+  const inventory = html.match(/const SELECTED=\[([^\]]+)\]/);
+  assert.ok(inventory, "selected inventory declaration is missing");
+  const ids = [...inventory[1].matchAll(/'([ABC][0-9]+)'/g)].map((match) => match[1]);
+  assert.deepEqual(ids, selected);
+  assert.match(html, /REG\.splice\(0,REG\.length,\.\.\.REG\.filter\(s=>SELECTED\.includes\(s\.id\)\)\)/);
 });
 
 test("standalone specimen uses the canonical eight global size tiers", () => {
