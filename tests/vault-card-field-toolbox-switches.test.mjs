@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("Vault settings composition is loaded into the standalone library", async () => {
+  const html = await read("../index.html");
+  assert.ok(html.includes('href="./vault-card-field-toolbox-switches.css"'));
+  assert.ok(html.includes('src="./vault-card-field-toolbox-switches.js"'));
+});
+
+test("Vault settings composition exposes the four card fields and twelve toolbox settings", async () => {
+  const source = await read("../vault-card-field-toolbox-switches.js");
+  for (const label of ["TAGS", "NOTES", "SIZE", "STAGE"]) assert.ok(source.includes('"' + label + '"'));
+  for (const label of ["COMMAND", "UPLOAD", "TAGS", "FOLDERS", "LIBRARY", "BULK", "AUTO", "HEALTH", "ASK", "BRIDGE", "EXPORT", "SETTINGS"]) {
+    assert.ok(source.includes('"' + label + '"'), "missing toolbox setting " + label);
+  }
+  assert.ok(source.includes('data-primitive="StudioVaultCardFieldToolboxSwitches"'));
+  assert.ok(source.includes('data-setting-group="card-fields"'));
+  assert.ok(source.includes('data-setting-group="toolboxes"'));
+  assert.equal((source.match(/createSwitch\(/g) || []).length, 1, "the renderer should use one shared switch factory call site");
+});
+
+test("Vault settings composition reuses the canonical round Studio switch factory", async () => {
+  const source = await read("../vault-card-field-toolbox-switches.js");
+  const binary = await read("../binary-controls.js");
+  assert.ok(binary.includes("globalThis.StudioBinaryControls"));
+  assert.ok(binary.includes("createSwitch({"));
+  assert.ok(binary.includes('shape: "round"'));
+  assert.ok(source.includes("window.StudioBinaryControls.createSwitch"));
+  assert.ok(source.includes('role="group"'));
+  assert.ok(source.includes("aria-labelledby"));
+});
+
+test("Vault settings composition inherits the eight-tier global composition scope", async () => {
+  const source = await read("../vault-card-field-toolbox-switches.js");
+  const css = await read("../vault-card-field-toolbox-switches.css");
+  assert.ok(source.includes('data-size-tier-scope="composition"'));
+  assert.ok(source.includes('data-size-tier-base="standard"'));
+  assert.ok(source.includes('data-size-tier-policy="dominant"'));
+  assert.ok(source.includes('data-size="standard"'));
+  assert.ok(css.includes("var(--sc-height)"));
+  assert.ok(css.includes("var(--sc-stroke)"));
+  assert.ok(css.includes("var(--sc-radius)"));
+  assert.ok(!css.includes("height:44px"));
+  assert.ok(!css.includes("width:44px"));
+});
+
+test("each setting box contains its label and its own independent accessible switch", async () => {
+  const source = await read("../vault-card-field-toolbox-switches.js");
+  assert.ok(source.includes("aria-checked"));
+  assert.ok(source.includes("switchchange"));
+  assert.ok(source.includes("data-setting-key"));
+  assert.ok(source.includes("data-setting-group"));
+  assert.ok(source.includes("checked: true"));
+  assert.ok(source.includes("disabled"));
+});
+
+test("Vault settings styling respects Studio focus, disabled, reduced-motion and responsive contracts", async () => {
+  const css = await read("../vault-card-field-toolbox-switches.css");
+  assert.ok(css.includes(":focus-visible"));
+  assert.ok(css.includes(":disabled"));
+  assert.ok(css.includes("prefers-reduced-motion"));
+  assert.ok(css.includes("@media"));
+  assert.ok(css.includes("--sc-primary"));
+  assert.ok(css.includes("--sc-secondary"));
+});
+
+test("the composition is classified in the Compositions library group", async () => {
+  const groups = await read("../library-groups.js");
+  const compositionGroup = groups.match(/id: "compositions"[\s\S]*?specimens: \[([\s\S]*?)\]/)?.[1] || "";
+  assert.ok(compositionGroup.includes('StudioVaultCardFieldToolboxSwitches'));
+});
+
+test("the source-led reference specimen is indexed in both Vault HTML inventories", async () => {
+  const root = await read("../reference-html/README.md");
+  const vault = await read("../reference-html/vault/README.md");
+  const path = "vault-card-field-toolbox-switches.html";
+  assert.ok(root.includes(path));
+  assert.ok(vault.includes(path));
+});
+
+test("the design contract records source provenance and composition ownership", async () => {
+  const doc = await read("../docs/vault-card-field-toolbox-switches.md");
+  assert.ok(doc.includes("viewtube_vault_libraryx 3.html"));
+  assert.ok(doc.includes("StudioBinaryControls.createSwitch"));
+  assert.ok(doc.includes("reference tier"));
+  assert.ok(doc.includes("TAGS"));
+  assert.ok(doc.includes("SETTINGS"));
+});
