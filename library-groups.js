@@ -95,6 +95,9 @@
         '[data-primitive-family="ai-tanks"]',
         '[data-primitive-family="ai-settings"]',
         '[data-primitive-family="ai-admin"]'
+      ],
+      secondaryReferences: [
+        { href: "#compositions", label: "Thumbnail + Text Area + Segmented", note: "Composition" }
       ]
     },
     {
@@ -184,6 +187,7 @@
         '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioVaultSplitGrid"]',
         '[data-primitive="StudioInteractiveChecklist"]',
+        '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
         '[data-primitive="StudioKanbanComposition"]',
         "#component-grid"
       ],
