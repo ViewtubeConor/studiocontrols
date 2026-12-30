@@ -107,3 +107,10 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 80. Production conversion checklist — production-promotion.md.
 
 The 80 capabilities describe what the skill can do. They are not 80 mandatory actions and do not require 80 separate documents.
+74. Agent operating sequence and authority resolution — agent-operating-manual.md.
+75. Design taxonomy and classification — design-classification-decision-tree.md and building-blocks.md.
+76. Design contract/specification — templates/design-specification.md.
+77. Risk-based verification gates — verification-gates.md.
+78. Evidence quality and truthful reporting — verification-gates.md and quality-and-regression.md.
+79. Documentation reconciliation and source conflict handling — agent-operating-manual.md and the Global Source of Truth.
+80. Agent workflow discoverability and route validation — SKILL.md, README.md, task-routing-and-playbooks.md, and skill-validation-benchmarks.md.
