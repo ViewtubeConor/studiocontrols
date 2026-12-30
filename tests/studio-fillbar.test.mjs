@@ -100,3 +100,26 @@ test("Fill Bar previews use shared visible specimen foundations", () => {
   assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
   assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
 });
+
+test("Fill Bar value rails reuse the Slider numeric readout Element contract", () => {
+  assert.match(script, /document\.createElement\(["']output["']\)/);
+  assert.match(script, /className\s*=\s*["']sc-slider-readout sc-fillbar-value-rail["']/);
+  assert.match(script, /dataset\.studioElement\s*=\s*["']slider-value-readout["']/);
+  assert.match(script, /dataset\.geometryException\s*=\s*["']wide-readout-1-75["']/);
+  assert.doesNotMatch(script, /sc-number-face sc-fillbar-value-rail/);
+});
+
+test("Fill Bar split columns use Slider split-track and wide-readout geometry", () => {
+  assert.match(css, /--sc-slider-readout-width:\s*calc\(var\(--sc-height\)\s*\*\s*1\.75\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-slider-readout-width\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-slider-readout-width\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/);
+  assert.match(css, /grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+});
+
+test("Fill Bar specimens do not render individual bordered cards", () => {
+  assert.match(script, /class="sc-fillbar-specimen-card"/);
+  assert.doesNotMatch(script, /class="sc-card-base sc-fillbar-specimen-card"/);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*background:\s*transparent/s);
+});
