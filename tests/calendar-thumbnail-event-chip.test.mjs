@@ -14,13 +14,13 @@ test("calendar chip is registered as an all-eight-tier Element and both variants
   assert.ok(gallery.includes('tierSupport: "all-eight"'));
 });
 
-test("mountain artwork is self-contained, scenic, and fills the media split without an icon fallback", async () => {
+test("mountain media uses the canonical Thumbnail Container artwork with no generic icon fallback", async () => {
   const source = await read("calendar-thumbnail-event-chip.js");
+  const container = await read("studio-thumbnail-container.js");
   const css = await read("calendar-thumbnail-event-chip.css");
-  assert.match(source, /<svg[^>]+viewBox="0 0 160 90"/);
-  assert.match(source, /<circle cx="124" cy="24" r="10" fill="#C0F240"/);
-  assert.match(source, /M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z/);
-  assert.doesNotMatch(source, /StudioThumbnailContainer\?\.createPlaceholder/);
+  assert.ok(source.includes("window.StudioThumbnailContainer.createPlaceholder(0)"));
+  assert.ok(source.includes('mountain.classList.add("sc-calendar-thumbnail-event-chip__mountain-art")'));
+  assert.ok(container.includes("function createPlaceholder"));
   assert.doesNotMatch(source, /viewBox="0 0 32 32"/);
   assert.match(css, /\.sc-calendar-thumbnail-event-chip__mountain-art[\s\S]*?width:\s*100%[\s\S]*?height:\s*100%/);
   assert.match(css, /\.sc-calendar-thumbnail-event-chip__media[\s\S]*?overflow:\s*hidden/);
@@ -44,7 +44,7 @@ test("catalog row content remains legible within all eight global tiers", async 
   assert.ok(css.includes("var(--sc-height)"));
   assert.ok(css.includes("var(--sc-font-size)"));
   assert.ok(css.includes("var(--sc-stroke)"));
-  assert.ok(css.includes("thumbnail-media-16:9"));
+  assert.ok(css.includes("aspect-ratio:16 / 9"));
   assert.ok(css.includes("clamp("));
   assert.doesNotMatch(css, /height:\s*16px/);
   assert.doesNotMatch(css, /padding:\s*4px 8px/);
