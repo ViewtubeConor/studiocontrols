@@ -39,12 +39,14 @@ test("primary inset stroke overlays the image inside the black border", async ()
   assert.match(css, /object-fit:\s*cover/);
 });
 
-test("empty thumbnails use the catalog mountain-and-sun artwork instead of a flat black fill", async () => {
+test("empty thumbnails use the shared mountain-and-sun artwork instead of a flat black fill", async () => {
   const source = await read("studio-thumbnail-container.js");
-  assert.ok(source.includes("createPlaceholder"));
-  assert.match(source, /<circle[^>]+cx=/);
-  assert.match(source, /<path[^>]+d=/);
-  assert.ok(!source.includes('textContent = "IMAGE"'));
+  const artwork = await read("thumbnail-artwork.js");
+  assert.ok(source.includes("StudioThumbnailArtwork.createPlaceholder"));
+  assert.match(artwork, /<circle[^>]+cx="124" cy="24"/);
+  assert.match(artwork, /<path[^>]+d=/);
+  assert.ok(artwork.includes("mountain-and-sun"));
+  assert.doesNotMatch(artwork, /cx="80"/);
 });
 
 test("Video Catalog and Thumbnail Container share one placeholder artwork source", async () => {
