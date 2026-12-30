@@ -2,6 +2,16 @@
 
 Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For global rules, see `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`; for authoring workflow, see `docs/studio-controls-authoring-guide.md` and `references/agent-operating-manual.md`. Elements, primitives, implementation components, component families, modules and compositions have distinct responsibilities; do not create a duplicate merely to obtain a different presentation.
 
+## Badge family references
+
+- **C4 Initials Rail:** a non-interactive owner-identity badge, not an Element. The square footprint is tier-aware; height, typography, text formatting, stroke, radius and pair colors inherit the canonical global badge/button defaults. See [C4 contract](../../../initials-rail.md).
+- **C5 Stat Grid:** a responsive composition of four stat badges. Badge shells follow the composition tier; value and label retain immutable Compact and Micro origins and resolve through the global tier system. See [C5 contract](../../../stat-grid.md).
+- **A10 Divided Cell Buttons:** a button-family design, not a badge. See [A10 contract](../../../divided-cell-buttons.md).
+
+## Integrated compositions
+
+- **StudioKanbanComposition:** consumes A10 Divided Cell Buttons for card priority, C4 Initials Rail for owner identity, and C5 Stat Grid for live pipeline metrics. It owns board columns, card layout, responsive scrolling and movement interactions. See [Kanban contract](../../../kanban-composition.md).
+
 ## Direct browser-entry controls and modules
 
 The README and current app.js describe these core direct primitives:
@@ -23,6 +33,7 @@ The current app.js may not expose every newer family or variant listed elsewhere
 | Number controls | number-controls.js | Inspect current API and tests before reuse |
 | Binary controls | binary-controls.js | Radio, checkbox, X-checkbox and switch specimens; four skins; radio build/orbit/spiral motions |
 | Segmented controls | segmented-controls.js | Text and icon groups, selection, measured row packing and keyboard behavior |
+| **A10 Divided Cell Buttons** | divided-cell-buttons.js, divided-cell-buttons.css | Five-cell default; none/left/right/double split rails; ordered selection; eight-tier global token inheritance. See [A10 contract](../../../divided-cell-buttons.md). |
 | Slider controls | slider-controls.js | Inspect current implementation and tier support; do not infer from filename |
 | Spectrum tags | spectrum-tags.js, spectrum-tags.css | Alphabetical spectrum resolver and tag state; 16px/20px named exception |
 | Spectrum tag dropdowns | spectrum-tag-dropdowns.js, spectrum-tag-dropdowns.css | Separate family; inspect multi-select and menu behavior |
@@ -63,7 +74,6 @@ Free to change:
 Unknowns:
 
 Unknowns remain unknown. Do not infer unsupported tiers or behavior from screenshots alone.
-
 
 ## Taxonomy crosswalk: type versus reuse role
 
