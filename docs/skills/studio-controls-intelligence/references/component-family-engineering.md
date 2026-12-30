@@ -53,3 +53,12 @@ Names should describe task and semantic responsibility. Avoid parallel aliases, 
 
 ## Family regression rule
 A shared-source change must test every family that consumes it. A family-specific change must test the family and any shared building blocks it touches. Avoid treating a green isolated unit test as proof that sibling variants remain correct.
+
+
+## Compound assemblies and building-block roles
+
+A component can be reused as a building block without changing its family membership or canonical API. Record the consumer relationship and dependency rather than copying the component or promoting the consumer-specific arrangement into a new family.
+
+Use **Compound** only for the narrow assembly pattern defined in [Building Blocks](./building-blocks.md): exactly two already-existing components, assigned the same canonical tier in the reference configuration, directly connected, and sharing a continuous outer perimeter. A compound is not a component family, a third child component, or a synonym for a split control. Preserve both component contracts and give the shared perimeter/seam one owner. If more than two parts participate, tiers differ, or coordinated orchestration is required, classify the result according to its actual module/composition contract instead.
+
+Keep family membership based on shared task, interaction model, anatomy, and source ownership. Compound status describes how two members are assembled in one context; it does not redefine the family or create a parallel variant registry.
