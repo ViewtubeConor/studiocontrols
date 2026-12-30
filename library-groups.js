@@ -190,7 +190,6 @@
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
         '[data-primitive="StudioKanbanComposition"]',
-        '[data-primitive="StudioVaultCardFieldToolboxes"]',
         "#component-grid"
       ],
       specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid" }
