@@ -7,7 +7,7 @@
 ## Anatomy
 
 - A single horizontal event chip with a black global-stroke perimeter.
-- A left media panel showing a supplied thumbnail or a neutral image placeholder.
+- A left media panel showing a supplied thumbnail or the shared mountain-and-sun thumbnail artwork when no image is supplied.
 - A shared black vertical divider between media and event information.
 - A flexible body containing a left-aligned event label and optional status.
 - Optional selected state and click callback.
