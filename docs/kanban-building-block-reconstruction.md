@@ -110,7 +110,21 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Create feature branch.
 - [x] Add initial standalone reconstruction specimen.
 - [x] Add source-contract test for selected inventory and tier contract.
-- [ ] Run repository tests in a checked-out runtime.
+- [x] Run repository tests through GitHub Actions on the draft PR.
 - [ ] Complete exact source/import audit for every selected design.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
+
+
+## CI result for draft PR #424
+
+The repository's `npm test` command ran in the Primitive Contract Tests workflow.
+
+- Main baseline commit `af33bce55b570c07530d8f8cf4b94adad2434b68`: 760 tests, 715 passed, 45 failed.
+- Reconstruction PR head `c92afded19fe6349ff3d135d70070ab3579a67eb`: 766 tests, 721 passed, 45 failed.
+- The 45 failing test names are identical between the baseline and PR run; no new failure was introduced by this PR.
+- All six newly added Kanban reconstruction tests passed.
+- The Visual Parity Regression workflow also ran 766 tests: 721 passed and 45 failed. Its failure set matches the same observed repository baseline list.
+- These baseline failures remain open repository issues and are not fixed or hidden by this reconstruction work.
+
+Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
