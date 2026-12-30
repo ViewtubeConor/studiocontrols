@@ -24,14 +24,14 @@ test("thumbnail composition is a segmented collapsible module with a 16:9 mounta
  assert.ok(app.includes("createDetailedPlaceholder(2, \"sc-thumbnail-module-head-artwork"));
  assert.ok(app.includes("createDetailedPlaceholder(4, \"sc-thumbnail-module-preview-artwork"));
 });
-test("small thumbnail placeholder remains the original artwork byte-for-byte", async () => {
+test("small thumbnail placeholder retains its original geometry and palette mapping", async () => {
  const art=await read("thumbnail-artwork.js");
  assert.ok(art.includes('circle cx="124" cy="24" r="12"'));
  assert.ok(art.includes('M0 90V68L35 34 61 60 91 25 160 76V90Z'));
  assert.ok(art.includes('M0 90V73L33 49 55 68 91 42 124 68 145 54 160 68V90Z'));
  assert.ok(art.includes('fill="#000" opacity=".78"'));
 });
-test("detailed large artwork preserves the exact scaled composition and is used only in module previews", async () => {
+test("detailed large artwork preserves the exact scaled composition in module headers and previews", async () => {
  const art=await read("thumbnail-artwork.js"), container=await read("studio-thumbnail-container.js");
  assert.ok(art.includes('viewBox="0 0 640 360"'));
  assert.ok(art.includes('cx="496" cy="96" r="48"'));
@@ -41,3 +41,4 @@ test("detailed large artwork preserves the exact scaled composition and is used 
  assert.match(container,/detailedPlaceholder && window\.StudioThumbnailArtwork\.createDetailedPlaceholder/);
  assert.ok(container.includes('createPlaceholder(placeholderTone)'));
 });
+
