@@ -10,7 +10,7 @@ const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "u
 test("A10 defaults to five cells and exposes the four split variants", () => {
   assert.match(source, /cellCount\s*=\s*5/);
   for (const split of ["none", "left", "right", "double"]) assert.ok(source.includes('"'+split+'"'));
-  assert.match(source, /data-primitive="StudioDividedCellButtons"/);
+  assert.match(source, /dataset\\.primitive = "StudioDividedCellButtons"/);
 });
 
 test("A10 split rails reuse the shared Studio icon rail source", () => {
