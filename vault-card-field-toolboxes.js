@@ -25,11 +25,11 @@
         <div class="sc-vault-setting-grid" data-setting-group="${group.id}">
           ${group.labels.map((label) => `
             <div class="sc-vault-setting-card" data-setting-card="${label.toLowerCase()}" data-state="off">
-              <span class="sc-vault-setting-label">${label}</span>
               <button class="sc-binary-control sc-binary-switch is-round is-solid" type="button"
                 role="switch" aria-label="${label}" aria-checked="false" data-vault-setting="${label.toLowerCase()}">
                 <span class="sc-binary-switch-handle" aria-hidden="true"></span>
               </button>
+              <span class="sc-vault-setting-label">${label}</span>
             </div>
           `).join("")}
         </div>
