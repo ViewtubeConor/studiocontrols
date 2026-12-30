@@ -79,3 +79,18 @@ Experimental prototypes may read or reproduce documented DNA but must not become
 - Documentation consistency audit.
 
 Report confirmed duplicates separately from plausible candidates. Never delete a candidate merely because a search found repeated text.
+
+## Reuse relationships and the design graph
+
+The single-source rule applies to both implementation ownership and design identity. A reusable design may have many consumers and parent compositions, but it keeps one canonical implementation owner. **Building block** names the reuse role; it does not create another taxonomy class or justify copying the source.
+
+Maintain two connected but distinct views:
+
+1. **Canonical source ownership:** which file, API, token, selector, or contract owns each value or behavior.
+2. **Design relationship graph:** which identified designs contain, consume, pair with, share a perimeter with, depend on, version, vary, or supersede other designs.
+
+The relationship graph links to canonical source records rather than mirroring their values. Record known parents/consumers, source provenance/revision, dependencies, immutable child tier and composition reference tier where applicable, existing scaling policy, property ownership, exceptions, tests, evidence status, and lifecycle links. See [Source Registry Template](./source-registry-template.md) and [Building Blocks](./building-blocks.md).
+
+A Compound does not merge the canonical source identities of its two components. It records the assembly relationship and one explicit owner for the shared perimeter/seam. A composition may contain mixed-tier children; its reference tier remains an explicit structural decision. Keep composition layout relationships—grouping, ordering, alignment, responsive reflow—separate from the existing tier resolver and scaling policies.
+
+When a source changes, traverse the relationship graph to find consumers and dependent compositions, then verify their contracts. Do not infer dependencies from visual similarity alone or treat an unverified relationship as an implementation fact.
