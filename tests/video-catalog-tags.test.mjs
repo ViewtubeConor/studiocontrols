@@ -7,7 +7,7 @@ const css = readFileSync(new URL("../video-catalog-dropdown.css", import.meta.ur
 
 test("video catalog tag renderer supports both 16px and 20px icon-spectrum brackets", () => {
   assert.match(script, /const tag = \(iconKind, label, ariaLabel, size = "16px"\)/);
-  assert.match(script, /vt-studio-split-left-spectrum-tag is-20px/);
+  assert.match(script, /" is-20px"/);
   assert.match(script, /size === "20px"/);
 });
 
