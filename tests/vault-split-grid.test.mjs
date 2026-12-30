@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("vault split grid is a new composition registered once in the Compositions group", async () => {
@@ -75,4 +76,9 @@ test("the previous Vault Asset Grid source remains separate and is not replaced"
   assert.match(css, /\.vault-assets/);
   assert.match(index, /href="\.\/vault-asset-grid\.css"/);
   assert.match(index, /src="\.\/vault-asset-grid\.js"/);
+});
+
+
+test("vault split grid browser script passes Node syntax validation", () => {
+  execFileSync(process.execPath, ["--check", new URL("../vault-split-grid.js", import.meta.url).pathname]);
 });
