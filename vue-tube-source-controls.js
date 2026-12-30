@@ -176,7 +176,10 @@
       card.style.setProperty("--sc-checkbox-child-stroke", "var(--sc-" + input.dataset.size + "-stroke)");
       card.style.setProperty("--sc-checkbox-child-radius", "var(--sc-" + input.dataset.size + "-radius)");
     };
-    input.addEventListener("change", update);
+    if (!input.dataset.tierSyncBound) {
+      input.addEventListener("change", update);
+      input.dataset.tierSyncBound = "true";
+    }
     update();
   });
   if (typeof MutationObserver !== "undefined") {
