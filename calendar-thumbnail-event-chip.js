@@ -10,6 +10,7 @@
     status = "",
     kind = "publish",
     selected = false,
+    textStyle = "default",
     onClick = null
   } = {}) {
     const chip = document.createElement(onClick ? "button" : "div");
@@ -20,10 +21,12 @@
       chip.setAttribute("role", "group");
     }
 
+    const catalogText = textStyle === "catalog-row";
     chip.className = "sc-calendar-thumbnail-event-chip";
     chip.dataset.elementId = "calendar-thumbnail-event-chip";
     chip.dataset.eventKind = kind;
     chip.dataset.selected = selected ? "true" : "false";
+    chip.dataset.textStyle = catalogText ? "catalog-row" : "default";
     chip.dataset.sizeTierSupport = "all-eight";
     chip.dataset.geometryException = "thumbnail-media-16:9";
     chip.dataset.thumbnailRatio = "16:9";
@@ -43,8 +46,12 @@
     } else {
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
-      media.setAttribute("aria-label", thumbnailAlt || label + " thumbnail placeholder");
-      media.innerHTML = PLACEHOLDER;
+      media.setAttribute("aria-label", thumbnailAlt || label + " thumbnail");
+      const mountain = window.StudioThumbnailArtwork?.createDetailed?.(
+        0,
+        "sc-calendar-thumbnail-event-chip__mountain-art"
+      );
+      media.innerHTML = mountain || PLACEHOLDER;
     }
 
     const body = document.createElement("span");
@@ -53,12 +60,20 @@
     const title = document.createElement("span");
     title.className = "sc-calendar-thumbnail-event-chip__label";
     title.textContent = label;
+    if (catalogText) {
+      title.classList.add("sc-video-catalog-option__title");
+      body.classList.add("sc-calendar-thumbnail-event-chip__body--catalog-row");
+    }
     body.append(title);
 
     if (status) {
       const state = document.createElement("span");
       state.className = "sc-calendar-thumbnail-event-chip__status";
       state.textContent = status;
+      if (catalogText) {
+        state.classList.add("sc-video-catalog-option__tags");
+        state.dataset.catalogStatus = "true";
+      }
       body.append(state);
     }
 
