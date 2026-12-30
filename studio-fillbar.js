@@ -8,8 +8,8 @@
   // rail contents. The center face is always the same progress-bar primitive.
   const VARIANTS = Object.freeze([
     { id: "standard", title: "STANDARD FILL BAR", layout: "plain", split: "none" },
-    { id: "double-split", title: "DOUBLE SPLIT · ICON / VALUE", layout: "icon-value", split: "double", icon: "chart" },
-    { id: "reverse-double-split", title: "REVERSE DOUBLE SPLIT · VALUE / ICON", layout: "value-icon", split: "double", icon: "layers" },
+    { id: "double-split", title: "SLIDER SPLIT LEFT · VALUE", layout: "slider-left", sliderLayout: "left", split: "left" },
+    { id: "reverse-double-split", title: "SLIDER SPLIT RIGHT · VALUE", layout: "slider-right", sliderLayout: "right", split: "right" },
     { id: "split-left", title: "SPLIT LEFT", layout: "icon-left", split: "left", icon: "download" },
     { id: "split-right", title: "SPLIT RIGHT", layout: "icon-right", split: "right", icon: "check" },
     { id: "download", title: "DOWNLOAD · INTERACTIVE", layout: "download", split: "left", icon: "download", download: true }
@@ -32,90 +32,146 @@
     return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-fillbar-icon="' + icon + '" aria-hidden="true"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round">' + (fallback[icon] || fallback.chart) + '</svg></span>';
   }
 
-  function valueRail(side) {
-    return '<span class="sc-number-face sc-fillbar-value-rail" data-rail="' + side + '" data-fillbar-value aria-hidden="true">' + DEFAULT_PROGRESS + '%</span>';
-  }
 
   function progressTrack({ download = false } = {}) {
-    return '<span class="sc-fillbar-track" data-fillbar-progress role="progressbar" aria-label="' + (download ? "Download progress" : "Progress") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + DEFAULT_PROGRESS + '">' +
-      '<span class="sc-fillbar-progress" data-fillbar-fill style="width:' + DEFAULT_PROGRESS + '%"></span>' +
-      (download ? '<span class="sc-fillbar-label" data-fillbar-label>DOWNLOAD</span>' : '') +
-      '</span>';
+    const action = document.createElement("button");
+    action.type = "button";
+    action.className = "sc-slider-track sc-fillbar-track";
+    action.setAttribute("aria-label", download ? "Start download" : "Animate progress to full");
+    action.dataset.fillbarAction = "true";
+
+    const meter = document.createElement("span");
+    meter.className = "sc-fillbar-meter";
+    meter.dataset.fillbarProgress = "true";
+    meter.setAttribute("role", "progressbar");
+    meter.setAttribute("aria-label", download ? "Download progress" : "Progress");
+    meter.setAttribute("aria-valuemin", "0");
+    meter.setAttribute("aria-valuemax", "100");
+    meter.setAttribute("aria-valuenow", String(DEFAULT_PROGRESS));
+
+    const fill = document.createElement("span");
+    fill.className = "sc-fillbar-progress";
+    fill.dataset.fillbarFill = "true";
+    fill.style.width = DEFAULT_PROGRESS + "%";
+    meter.append(fill);
+
+    if (download) {
+      const label = document.createElement("span");
+      label.className = "sc-fillbar-label";
+      label.dataset.fillbarLabel = "true";
+      label.textContent = "DOWNLOAD";
+      meter.append(label);
+    }
+    action.append(meter);
+    return action;
+  }
+
+  function syncProgress(control, value) {
+    const numeric = Math.max(0, Math.min(100, Number(value) || 0));
+    const meter = control.querySelector("[data-fillbar-progress]");
+    const fill = control.querySelector("[data-fillbar-fill]");
+    if (!meter || !fill) return;
+    control.dataset.progress = String(numeric);
+    meter.setAttribute("aria-valuenow", String(numeric));
+    fill.style.width = numeric + "%";
   }
 
   function createControl(variant) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "sc-control sc-split-shell sc-split-control sc-button sc-fillbar-control";
-    button.dataset.vtStudioControl = "true";
-    button.dataset.vtStudioButton = "true";
-    button.dataset.vtStudioSplit = variant.split;
-    button.dataset.split = variant.split;
-    button.dataset.size = "standard";
-    button.setAttribute("data-fillbar-variant", variant.id);
-    button.setAttribute("data-fillbar-layout", variant.layout);
-    button.dataset.progress = String(DEFAULT_PROGRESS);
-    button.setAttribute("aria-label", variant.download
-      ? "Download. Activate to start downloading."
-      : variant.title + ", 50 percent. Activate to fill.");
-    if (variant.download) button.setAttribute("data-fillbar-download", "true");
-
-    const pieces = [];
-    if (variant.layout === "icon-value" || variant.layout === "icon-left" || variant.layout === "download") {
-      pieces.push(iconRail(variant.icon, "start"));
+    const control = document.createElement("div");
+    const isSliderSplit = variant.sliderLayout === "left" || variant.sliderLayout === "right";
+    control.className = "sc-control sc-fillbar-control" + (isSliderSplit ? " sc-slider-control" : "");
+    control.dataset.vtStudioControl = "true";
+    control.dataset.vtStudioSplit = variant.split;
+    control.dataset.split = variant.split;
+    control.dataset.size = "standard";
+    control.setAttribute("data-fillbar-variant", variant.id);
+    control.setAttribute("data-fillbar-layout", variant.layout);
+    control.dataset.progress = String(DEFAULT_PROGRESS);
+    control.setAttribute("role", "group");
+    control.setAttribute("aria-label", variant.download
+      ? "Download progress control"
+      : variant.title + ", " + DEFAULT_PROGRESS + " percent");
+    if (isSliderSplit) {
+      control.dataset.layout = variant.sliderLayout;
+      control.dataset.vtStudioSlider = "split-" + variant.sliderLayout;
     }
-    if (variant.layout === "value-icon") pieces.push(valueRail("start"));
+    if (variant.download) control.setAttribute("data-fillbar-download", "true");
 
-    pieces.push(progressTrack({ download: Boolean(variant.download) }));
+    const action = progressTrack({ download: Boolean(variant.download) });
+    action.addEventListener("click", () => animateProgress(control, Boolean(variant.download)));
 
-    if (variant.layout === "icon-value") pieces.push(valueRail("end"));
-    if (variant.layout === "value-icon" || variant.layout === "icon-right") {
-      pieces.push(iconRail(variant.icon, "end"));
+    if (isSliderSplit) {
+      if (!window.StudioSlider?.createValueSplit) {
+        throw new Error("StudioSlider.createValueSplit must load before StudioFillBar.");
+      }
+      const valueSplit = window.StudioSlider.createValueSplit({
+        layout: variant.sliderLayout,
+        value: DEFAULT_PROGRESS,
+        min: 0,
+        max: 100,
+        step: 1,
+        precision: 0,
+        label: "Progress",
+        onChange: value => syncProgress(control, value)
+      });
+      control._fillbarValueSplit = valueSplit;
+      if (variant.sliderLayout === "left") {
+        control.append(valueSplit.rail, action, valueSplit.readout);
+      } else {
+        control.append(valueSplit.readout, action, valueSplit.rail);
+      }
+    } else {
+      if (variant.layout === "icon-left" || variant.layout === "download") {
+        control.append(parseIconRail(variant.icon, "start"));
+      }
+      control.append(action);
+      if (variant.layout === "icon-right") {
+        control.append(parseIconRail(variant.icon, "end"));
+      }
     }
-
-    button.innerHTML = pieces.join("");
-    button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
-    return button;
+    return control;
   }
 
-  function animateProgress(button, download = false) {
-    const track = button.querySelector("[data-fillbar-progress]");
-    const fill = button.querySelector("[data-fillbar-fill]");
-    const value = button.querySelector("[data-fillbar-value]");
-    const label = button.querySelector("[data-fillbar-label]");
-    if (!track || !fill) return;
+  function parseIconRail(icon, side) {
+    const template = document.createElement("template");
+    template.innerHTML = iconRail(icon, side).trim();
+    return template.content.firstElementChild;
+  }
 
-    if (button._fillbarTimer !== undefined) window.clearTimeout(button._fillbarTimer);
-    button.dataset.animating = "true";
-    button.dataset.progress = "0";
-    track.setAttribute("aria-valuenow", "0");
-    if (value) value.textContent = "0%";
+  function animateProgress(control, download = false) {
+    const meter = control.querySelector("[data-fillbar-progress]");
+    const fill = control.querySelector("[data-fillbar-fill]");
+    const label = control.querySelector("[data-fillbar-label]");
+    if (!meter || !fill) return;
+
+    if (control._fillbarTimer !== undefined) window.clearTimeout(control._fillbarTimer);
+    control.dataset.animating = "true";
+    if (control._fillbarValueSplit) control._fillbarValueSplit.setValue(0);
+    else syncProgress(control, 0);
     if (download && label) {
       label.textContent = "DOWNLOADING…";
-      button.setAttribute("aria-label", "Downloading");
+      control.setAttribute("aria-label", "Downloading");
     }
 
     fill.style.transition = "none";
     fill.style.width = "0%";
-    // Force the empty state to paint before the three-second transition begins.
     void fill.offsetWidth;
     window.requestAnimationFrame(() => {
       fill.style.transition = "";
       fill.style.width = "100%";
     });
 
-    button._fillbarTimer = window.setTimeout(() => {
-      track.setAttribute("aria-valuenow", "100");
-      button.dataset.progress = "100";
-      if (value) value.textContent = "100%";
-      delete button.dataset.animating;
+    control._fillbarTimer = window.setTimeout(() => {
+      if (control._fillbarValueSplit) control._fillbarValueSplit.setValue(100);
+      else syncProgress(control, 100);
+      delete control.dataset.animating;
       if (download && label) {
         label.textContent = "DOWNLOADED";
-        button.setAttribute("aria-label", "Downloaded");
+        control.setAttribute("aria-label", "Downloaded");
       } else {
-        button.setAttribute("aria-label", button.dataset.fillbarVariant + ", 100 percent. Activate to fill again.");
+        control.setAttribute("aria-label", control.dataset.fillbarVariant + ", 100 percent");
       }
-      button._fillbarTimer = undefined;
+      control._fillbarTimer = undefined;
     }, DURATION_MS);
   }
 
