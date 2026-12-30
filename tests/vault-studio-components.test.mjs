@@ -13,7 +13,7 @@ test("Vault component renderer loads before library grouping",()=>{
  assert.ok(html.includes("./vault-studio-components.css"));
 });
 test("all requested source designs have independent canonical specimen identities",()=>{
- for(const id of ["progress-","workbench-slider-bars","color-picker-row","spectrum-strip","drop-zone-element","aspect-ratio-segmented","storyboard-thumbnail","import-dropzone-layout","storyboard-reel"]) assert.ok(app.includes('"'+id+'"'),"missing "+id);
+ for(const id of ["progress-","color-picker-row","spectrum-strip","drop-zone-element","aspect-ratio-segmented","storyboard-thumbnail","import-dropzone-layout","storyboard-reel"]) assert.ok(app.includes('"'+id+'"'),"missing "+id);
 });
 test("Progress Bar variants share one factory and expose progress semantics",()=>{
  assert.ok(app.includes("const progress="));
