@@ -16,7 +16,7 @@ This change extracts the following source designs into reusable Studio Controls 
 | 18 | Rounded aspect-ratio segmented button group | Buttons |
 | 17 | Individual numbered 16:9 storyboard thumbnail | Modules |
 | 17 | Multi-thumbnail storyboard reel | Compositions |
-| 24 | Twelve-choice horizontal Color Picker Row | Unique Designs → Color Components |
+| 24 | Twelve-choice horizontal Color Picker Row and Standard-shell Color Picker compositions | Unique Designs → Color Components |
 | 13 | Twelve-cell continuous Spectrum Strip only | Unique Designs → Color Components |
 
 ## Ownership and reuse
@@ -27,6 +27,8 @@ This change extracts the following source designs into reusable Studio Controls 
 - The aspect-ratio selector reuses the exact existing `.sc-segmented-group` / `.sc-segmented-row` / `.sc-segment-option` structure, global typography, selected/focus states, shared divider borders, responsive row packing and keyboard behavior. Its only visual exception is `data-segment-variant="rounded-shared-divider"`, which applies the canonical inset corner radius to every segment. Do not create a second segmented-control implementation.
 - A Storyboard Thumbnail is a module. The reel only arranges thumbnail modules and owns horizontal overflow/reordering if that behavior is added.
 - Color Picker Row and Spectrum Strip are intentionally distinct: each picker choice reuses the canonical `.sc-square-icon-button` square shell and active-tier dimensions; the row scrolls horizontally rather than shrinking the buttons. The Spectrum Strip reuses the full-width `.sc-control` perimeter and exact `var(--sc-height)` control height, with flush adjoining cells inside. Each cell is filled directly from the twelve-color palette; there are no internal dividers, gray default fills or selected-cell outlines.
+- The Color Picker Composition variants reuse the original twelve square Color Picker buttons inside a Standard-height, white, no-fill split shell. The button row remains horizontally scrollable and each swatch is fixed to the canonical Medium tier; the shell itself retains the shared split-shell geometry and global composition sizing.
+- The split-left Color Picker Composition adds the canonical Studio eyedropper icon rail on the left. It is an icon-rail variant of the same composition, not a second picker implementation or a new icon/button primitive.
 - The Spectrum Strip excludes tag groups and drop-tag surfaces from donor section 13.
 - Vault-specific designs are catalogued under the dedicated **Unique Designs** primary group, not generic Elements. Its **Color Components** subgroup contains both the Color Picker Row and Spectrum Strip.
 
@@ -56,6 +58,9 @@ Inputs: beat number, media content/URL, optional label. The media window is alwa
 ### Color Picker Row
 Exactly twelve palette choices in one horizontal row. Each button has an independent hit target, accessible name and selected state. The selected choice is exclusive.
 
+### Color Picker Composition
+The standard variant uses one white Standard-tier shell perimeter with the Medium-tier square palette row inside. The row scrolls horizontally and does not shrink its buttons. The split-left variant adds the shared eyedropper icon rail using canonical split geometry; the viewport and swatches remain identical to the standard version.
+
 ### Spectrum Strip
 Exactly twelve ordered spectrum cells, one continuous horizontal strip. Keep cell order and hue identity stable. Selection is exclusive and does not turn the strip into tags.
 
@@ -67,7 +72,7 @@ Exactly twelve ordered spectrum cells, one continuous horizontal strip. Keep cel
 4. All eight global tiers change actual control geometry.
 5. Palette colors derive from the canonical twelve-color Studio palette.
 6. Keyboard and screen-reader state is exposed for interactive controls.
-7. Library placement follows the dedicated Unique Designs group for Vault-specific designs; Color Picker Row and Spectrum Strip share its Color Components subgroup. Generic Elements is reserved for reusable primitive elements.
+7. Library placement follows the dedicated Unique Designs group for Vault-specific designs; Color Picker Row, both Color Picker Composition variants, and Spectrum Strip share its Color Components subgroup. Generic Elements is reserved for reusable primitive elements.
 8. Source specimen is preserved; new reference HTML is independently openable and indexed.
 9. Add source-contract tests and run `npm test` (Node 18+).
 10. Do not claim production parity until browser-level behavior and all-tier geometry have been verified.
