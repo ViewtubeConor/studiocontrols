@@ -42,7 +42,7 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, start with references/building-blocks.md for taxonomy and reuse discovery, then read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
 
 ## Elements engineering
 
@@ -66,6 +66,14 @@ Centralize genuinely shared values, geometry, styles, configuration, and behavio
 
 See references/unified-source-architecture.md, references/source-registry-template.md, and references/source-audit-procedure.md. Record material architecture choices with templates/architecture-decision-record.md and shared-owner migrations with templates/canonical-source-change-record.md.
 
+## Agent operating system and design classification
+
+For material design-system work, follow [Agent Operating Manual](references/agent-operating-manual.md) for the end-to-end sequence and authority-resolution rules. Before creating or materially changing a design, use [Design Classification Decision Tree](references/design-classification-decision-tree.md) to distinguish its primary identity from implementation form, reuse role, family membership, version lineage, supported variants, runtime states, and tier metadata.
+
+Use [Design Specification Template](templates/design-specification.md) to record the contract when a new design or material contract change warrants it. Use [Verification Gates](references/verification-gates.md) to select checks and report evidence. These references route and operationalize work; they do not replace the Global Source of Truth, executable sources, or specialist contracts.
+
+The taxonomy crosswalk in [Building Blocks](references/building-blocks.md) is the central terminology reference. Treat **building block** as a reuse role, not a taxonomy level. Keep Element, primitive, implementation component, component family, compound assembly, module, composition, tool, and specimen boundaries distinct.
+
 ## Required task loop
 
 Use judgment about which steps are relevant. Repair and audit tasks may skip creative exploration; concept tasks may skip production implementation.
@@ -85,13 +93,13 @@ For behavior changes, use test-driven development: demonstrate the failing behav
 
 ## Design-system foundation and creative intelligence
 
-The repository's three design-system documents are the shared normative reference layer:
+The design system has one normative global authority and a separate repository workflow guide:
 
 - `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions.
-- `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
-- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; not separate authorities.
+- `docs/studio-controls-authoring-guide.md` — repository-specific workflow and implementation conventions for authoring, extending, repairing, consolidating and verifying the standalone library.
+- `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; they are not separate authorities.
 
-Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
+Use these documents together with the Agent Operating Manual and the relevant specialist references. They are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
 
 The foundation establishes the taxonomy: Elements are reusable design/interaction features; primitives are complete semantic controls; components implement stable contracts; families group related components; modules and Compositions coordinate children. The inventory has one primary placement per specimen, with secondary cross-classification pointing to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
 
@@ -152,3 +160,12 @@ A result is complete only to the level demonstrated:
 - PR opened, CI observed, or merged.
 
 A passing Node test suite is not visual certification. A rendered specimen is not production confirmation. An open PR is not a merge.
+
+
+## Building-block taxonomy and assembly
+
+For any request to reuse, combine, classify, or create a design, start with references/building-blocks.md. Treat **building block** as a contextual reuse role, not a new taxonomy level. Preserve the distinctions among Elements, primitives, components, component families, modules, compositions, tools, and specimens. A **Compound** is only the strict assembly of exactly two existing same-tier components that connect and share one continuous outer perimeter; it is not a synonym for every composition or split control.
+
+Keep version lineage, supported variants, runtime states, canonical size tiers, and composition reference tiers as separate dimensions. Composition reference tier is chosen for the structural identity of the whole arrangement, never inferred from the largest child. Child original tiers remain immutable. Use only the existing follow-base, preserve-ratio, and fixed/property-scoped sizing policies and the canonical resolver; layout/reflow relationships do not create a parallel scaling system.
+
+Record design relationships by linking stable identities to canonical sources, parents/consumers, dependencies, ownership, exceptions, tests, and evidence status. Extend the source registry rather than copying implementation values. See references/composition-architecture.md, references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/source-registry-template.md, and references/variance-protocol.md.
