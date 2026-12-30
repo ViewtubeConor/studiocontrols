@@ -55,3 +55,11 @@ Every primitive needs tests for:
 - No duplicate competing owner for shared behavior.
 
 Test observable contracts, not incidental implementation details, unless a source-ownership invariant is itself intentional and documented.
+
+## Taxonomy and building-block reuse
+
+A primitive is one classification in the design-system taxonomy; **building block** is a cross-cutting reuse role. A primitive may be reused inside a module or composition without changing its primitive identity or public contract. A reusable feature that is not a complete task-oriented control may instead qualify as an Element. A gallery specimen does not become a primitive solely because it is displayed independently.
+
+Before creating or extending a primitive, cross-check [Building Blocks](./building-blocks.md) for the Element/primitive/component/family/module/composition boundaries, strict Compound pattern, version-versus-variant distinction, and relationship record. Preserve the existing primitive admission test and source owner; do not introduce a second taxonomy or duplicate API to make reuse convenient.
+
+A two-part same-tier assembly of two existing components sharing one continuous outer perimeter may be described as a **Compound** assembly pattern. That label does not automatically create a new primitive. Each component keeps its own semantics and interaction contract; the shared perimeter/seam has one explicit owner. If the pair requires coordinated state, layout, or orchestration, document that broader behavior under the appropriate composition contract.
