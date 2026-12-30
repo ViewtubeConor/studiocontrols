@@ -68,7 +68,7 @@
   min-height:var(--sc-height);
   max-height:var(--sc-height);
   overflow:hidden;
-  background:#fff;
+  background:#000;
 }
 .sc-vault-color-picker__viewport{
   display:flex;
@@ -77,8 +77,8 @@
   height:100%;
   min-width:0;
   overflow:hidden;
-  padding:0 var(--sc-space);
-  background:#fff;
+  padding:0;
+  background:#000;
 }
 .sc-vault-color-picker__viewport>.sc-vault-color-row{
   flex:1 1 auto;
