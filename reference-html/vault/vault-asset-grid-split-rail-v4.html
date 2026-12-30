@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Studio Controls — Vault Asset Grid v4 (split rail icon grid foundation)
+  Purpose: redesign of vault-asset-grid-standalone.html on the Split Rail Icon Grid anatomy.
+  Source: vault-asset-grid-standalone.html (donor composition) + StudioSplitRailIconGrid (module-controls.css).
+  Created: 2026-12-30 (v4 revision). Status: exploratory. Requires CSS subgrid. Save to reference-html/vault/ and index in reference-html/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Vault Asset Grid v4 (split rail icon grid)</title>
+<style>
+:root {
+  color-scheme: light;
+  --pair-a: #36E0F6;
+  --pair-b: #FF7F6B;
+  --sc-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-primary: var(--pair-a);
+  --sc-secondary: var(--pair-b);
+  --sc-border: #000;
+  --sc-weight: 1000;
+  --sc-half: color-mix(in srgb, var(--sc-primary) 50%, #fff);
+  --sc-field-rest: color-mix(in srgb, #fff 50%, var(--sc-primary) 50%);
+  --sc-standard-height: 44px; --sc-standard-stroke: 3px; --sc-standard-radius: 6px;
+  --sc-standard-font: 38px; --sc-standard-icon: 1.9; --sc-standard-text-stroke: 1px;
+  --sc-supreme-height: 60px;
+  --sc-compact-height: 28px; --sc-compact-stroke: 2px; --sc-compact-radius: 4px;
+  --sc-compact-font: 24px; --sc-compact-icon-stroke: 2;
+  --sc-height: var(--sc-standard-height); --sc-stroke: var(--sc-standard-stroke);
+  --sc-radius: var(--sc-standard-radius); --sc-font-size: var(--sc-standard-font);
+  --sc-text-stroke: var(--sc-standard-text-stroke);
+  --sc-rail-size: calc(var(--sc-height) - (var(--sc-stroke) * 2));
+  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
+  --sc-glyph-stroke: 2.3;
+  --face: var(--sc-supreme-height);
+  --thumb-w: calc(var(--face) * 16 / 9);
+  --col-pin: calc(var(--sc-standard-height) + var(--sc-stroke));
+  --col-select: calc(var(--face) + var(--sc-stroke));
+  --col-thumb: calc(var(--thumb-w) + var(--sc-stroke));
+  --col-tags: 133px; --pin-strip: calc(var(--face) - var(--sc-standard-height) - var(--sc-stroke));
+  --col-source: 173px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f4f4f1; color: #000; font: 1000 24px/1 var(--sc-font); text-transform: uppercase; letter-spacing: 0; font-synthesis: none; -webkit-text-stroke: 1px currentColor; padding: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+button { font: inherit; text-transform: uppercase; color: #000; border: 0; border-radius: 0; background: #fff; min-width: 0; cursor: pointer; }
+button:focus-visible { outline: 2px solid #000; outline-offset: -6px; position: relative; z-index: 2; }
+svg.g { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: var(--sc-glyph-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.comp-label { font-size: 14px; font-weight: 900; -webkit-text-stroke: 0; letter-spacing: .04em; margin-bottom: 8px; }
+.vault-grid { border: var(--sc-stroke) solid var(--sc-border); border-radius: var(--sc-radius); overflow: hidden; background: #fff; max-width: 100%; justify-self: start; min-width: 0; }
+.vault-grid[data-ratio="1:1"] { --thumb-w: var(--face); }
+.vault-toolbar { display: flex; align-items: center; gap: 12px; padding: 8px; border-bottom: var(--sc-stroke) solid var(--sc-border); background: #fff; }
+.vault-ratio { display: flex; height: var(--sc-height); width: max-content; border: var(--sc-stroke) solid var(--sc-border); border-radius: var(--sc-radius); overflow: hidden; }
+.vault-ratio button { min-width: 96px; height: 100%; padding: 0 8px; font-size: var(--sc-font-size); -webkit-text-stroke: var(--sc-text-stroke) currentColor; background: var(--sc-primary); }
+.vault-ratio button + button { border-left: var(--sc-stroke) solid var(--sc-border); }
+.vault-ratio [aria-pressed="true"] { background: var(--sc-secondary); }
+.vault-status { font-size: 14px; -webkit-text-stroke: 0; letter-spacing: .04em; font-weight: 900; }
+.vault-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.vg { display: grid; grid-template-columns: var(--col-pin) var(--col-select) var(--col-thumb) var(--col-title, max-content) var(--col-tags) var(--col-source); width: 100%; min-width: max-content; background: #fff; }
+.vg-head, .vg-body { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+.vg-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: stretch; }
+.c { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; border-right: var(--sc-stroke) solid var(--sc-border); border-bottom: var(--sc-stroke) solid var(--sc-border); }
+.vg-row > .c:last-child { border-right: 0; }
+.vg-head { height: calc(var(--sc-rail-size) + var(--sc-stroke)); }
+.vg-head > .c { padding-inline: 12px; height: calc(var(--sc-rail-size) + var(--sc-stroke)); display: grid; place-items: center; background: var(--sc-primary); font-size: var(--sc-font-size); -webkit-text-stroke: var(--sc-text-stroke) currentColor; white-space: nowrap; }
+.vg-head > .rail { background: var(--sc-secondary); place-items: start stretch; }
+.vg-head > .rail > .rail-face { display: grid; place-items: center; width: 100%; height: var(--sc-rail-size); }
+.vg-head > .rail { border-right: var(--sc-stroke) solid var(--sc-border); }
+.vg-head > .rail svg { width: min(var(--sc-font-size), 90%); height: min(var(--sc-font-size), 90%); }
+.vg-head > .c.hico svg { width: 30px; height: 30px; }
+.vg-body .vg-row { height: calc(var(--face) + var(--sc-stroke)); will-change: transform; }
+.vg-body .vg-row:last-child { height: var(--face); }
+.vg-body .vg-row:last-child > .c { border-bottom: 0; }
+.vg-row.is-sel > .name, .vg-row.is-sel > .src { background: color-mix(in srgb, var(--sc-primary) 25%, #fff); }
+.c.pt { display: grid; grid-template-rows: var(--sc-standard-height) minmax(0, 1fr); background: #fff; }
+.typecell { display: grid; place-items: center; min-height: 0; background: var(--sc-primary); color: #000; }
+.badge { display: grid; place-items: center; width: 100%; height: 100%; }
+.badge svg { width: min(var(--sc-standard-font), 90%); height: min(var(--sc-standard-font), 90%); fill: none; stroke: currentColor; stroke-width: var(--sc-standard-icon); stroke-linecap: round; stroke-linejoin: round; }
+.pin { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; padding: 0; overflow: hidden; background: #fff; border-top: var(--sc-stroke) solid var(--sc-border); transition: background-color .15s ease; }
+.pin:hover { background: color-mix(in srgb, var(--sc-secondary) 35%, #fff); }
+.pin svg { display: block; width: 18px; height: 11px; fill: none; stroke: #000; stroke-width: var(--sc-glyph-stroke); stroke-linecap: round; stroke-linejoin: round; transition: transform .2s cubic-bezier(.2,.8,.2,1), fill .15s, stroke .15s; }
+.pin[aria-pressed="true"] { background: #000; }
+.pin[aria-pressed="true"]:hover { background: #000; }
+.pin[aria-pressed="true"] svg { fill: #fff; stroke: #fff; transform: scale(1.1); }
+.x { width: 100%; height: 100%; display: grid; place-items: center; background: var(--sc-half); padding: 0; }
+.x:not([aria-checked="false"]) { background: var(--sc-primary); }
+.x svg { width: 56px; height: 56px; fill: none; stroke: var(--sc-secondary); stroke-width: 8; stroke-linecap: round; }
+.vg-head .x svg { width: 26px; height: 26px; }
+.x path { stroke-dasharray: 60; stroke-dashoffset: 60; opacity: 0; transition: stroke-dashoffset .28s cubic-bezier(.2,.8,.2,1), opacity .2s; }
+.x[aria-checked="true"] path:not(.dash) { stroke-dashoffset: 0; opacity: 1; }
+.x[aria-checked="true"] path + path { transition-delay: .28s; }
+.x[aria-checked="mixed"] .dash { stroke-dashoffset: 0; opacity: 1; }
+.thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--sc-field-rest); }
+.thumb svg.art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-index { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; min-width: 14px; height: 16px; padding: 0 3px; border-radius: 0 0 4px 0; background: #000; color: #fff; font-size: 12px; font-weight: 1000; line-height: 1; -webkit-text-stroke: 0; }
+.name { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: #fff; }
+.name-title { align-self: end; padding: 3px 12px 0; overflow: hidden; font-size: calc(var(--sc-font-size) * .42); font-weight: 1000; line-height: 1; -webkit-text-stroke: .35px #000; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; text-wrap: balance; }
+.name-meta { display: flex; align-items: center; gap: 4px; padding: 2px 12px 3px; overflow: hidden; width: max-content; min-width: 100%; }
+.meta-badge { display: inline-flex; align-items: center; gap: 3px; height: 16px; padding: 0 4px 0 2px; flex: 0 0 auto; border: 2px solid color-mix(in srgb, var(--mb) 50%, color-mix(in srgb, var(--mb) 35%, #fff)); border-radius: 4px; background: color-mix(in srgb, var(--mb) 35%, #fff); color: var(--mb); font-size: 10px; font-weight: 900; line-height: 1; -webkit-text-stroke: 0; white-space: nowrap; }
+.meta-badge svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2.4; flex: none; }
+.meta-badge.is-primary { --mb: var(--sc-primary); }
+.meta-badge.is-secondary { --mb: var(--sc-secondary); }
+.tags { display: grid; width: 100%; height: 100%; grid-template-rows: repeat(3, 1fr); background: #fff; }
+.tag { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; --f: color-mix(in srgb, var(--c) 35%, #fff); background: var(--f); color: var(--c); border: 2px solid color-mix(in srgb, var(--c) 50%, var(--f)); font-size: 16px; font-weight: 900; -webkit-text-stroke: 0; }
+.src { display: grid; place-items: center; font-size: 22px; -webkit-text-stroke: .5px currentColor; background: #fff; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div>
+  <div class="comp-label">Composition · Vault Asset Grid v4 · Split Rail Icon Grid foundation</div>
+  <section class="vault-grid" data-vt-studio-composition="vault-asset-grid" data-ratio="16:9" aria-label="Vault asset grid">
+    <div class="vault-toolbar">
+      <div class="vault-ratio" role="group" aria-label="Thumbnail ratio">
+        <button type="button" data-ratio-btn="1:1" aria-pressed="false">1:1</button>
+        <button type="button" data-ratio-btn="16:9" aria-pressed="true">16:9</button>
+      </div>
+      <div class="vault-status" id="status" aria-hidden="true"></div>
+    </div>
+    <div class="vault-scroll"><div class="vg" role="grid" id="grid" aria-label="Vault assets"></div></div>
+  </section>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+"use strict";
+const P = {
+layout:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+image:'<path d="M3 5h18v14H3zM3 17l6-6 5 5 3-3 4 4M16 8h1"/>',
+video:'<path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/>',
+document:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',
+audio:'<path d="M9 18V5l10-2v13M9 18H5v-3h4M19 16h-4v-3h4"/>',
+pin:'<path d="M21 9v6l-7-1-3 3V7l3 3 7-1zM11 12H3"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+clock:'<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+calendar:'<path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'
+};
+const svg = (n, cls = "g") => '<svg class="'+cls+'" viewBox="'+(n==="pin"?"2 6 20 12":"0 0 24 24")+'" aria-hidden="true" focusable="false">'+P[n]+'</svg>';
+const S = ["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+const spectrum = (label) => {
+ const l=label.toUpperCase().match(/[A-Z]/g)||["A"];
+ const pos=Math.min(1,(l[0].charCodeAt(0)-65+l.slice(1).reduce((p,c,i)=>p+(c.charCodeAt(0)-64)/27**(i+1),0))/26)*11;
+ const a=Math.floor(pos),b=Math.min(a+1,11);
+ return 'color-mix(in srgb,'+S[b]+' '+((pos-a)*100)+'%,'+S[a]+')';
+};
+const assets = [
+{id:0,name:"Napoleonic Military Aesthetics — Full Visual Study",type:"video",tags:["intro","set","broll"],source:"Upload",views:"128K",duration:"12:48",published:"2026-12-18"},
+{id:1,name:"Spline · Ambient Geometry Study For Title Sequences",type:"image",tags:["thumb","face","hero"],source:"AI",views:"42.6K",duration:"0:58",published:"2026-12-12"},
+{id:2,name:"The Visual History Of The Empire — Episode Twelve Script",type:"document",tags:["script","draft","vlog"],source:"Project",views:"9.4K",duration:"08:16",published:"2026-11-29"},
+{id:3,name:"Desk Hum Ambient Loop — Continuous Take For B-Roll Beds",type:"audio",tags:["amb","loop","desk"],source:"Upload",views:"3.2K",duration:"1:24",published:"2026-11-21"},
+{id:4,name:"Cavalry Charge Explained With Field Gear B-Roll Package",type:"video",tags:["gear","broll","cam"],source:"Import",views:"21.8K",duration:"14:02",published:"2026-11-15"},
+{id:5,name:"Brand Logo Mark Variants — Primary Lockup And Monochrome",type:"image",tags:["brand","logo","mark"],source:"Upload",views:"64.1K",duration:"0:47",published:"2026-11-09"},
+{id:6,name:"Sponsorship Deal Brief And Legal Clearance Notes",type:"document",tags:["deal","brief","legal"],source:"Project",views:"5.6K",duration:"22:31",published:"2026-11-02"},
+{id:7,name:"Subscribe Sting And Call-To-Action Outro Package",type:"audio",tags:["sting","cta","outro"],source:"AI",views:"88.3K",duration:"0:59",published:"2026-10-27"}
+];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=$('[data-vt-studio-composition="vault-asset-grid"]'),grid=$("#grid"),status=$("#status"),live=$("#live");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,sel=new Set(),pins=new Set(),rows=new Map();let anchor=null;
+const fmtDate=iso=>new Date(iso+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}).toUpperCase();
+const xBtn=(key,label)=>'<button type="button" class="x" role="checkbox" aria-checked="false" aria-label="'+label+'" data-c="'+key+'"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M10 10L40 40"/><path d="M40 10L10 40"/><path class="dash" d="M10 25H40"/></svg></button>';
+const art=tone=>{const base=S[tone%S.length],accent=S[(tone+4)%S.length];return '<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="160" height="90" fill="'+base+'"/><circle cx="124" cy="24" r="10" fill="'+accent+'"/><path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="'+accent+'"/><circle cx="80" cy="45" r="17" fill="#fff"/><path d="M75 37 L90 45 L75 53 Z" fill="#000"/></svg>';};
+const meta=a=>'<span class="meta-badge is-primary" title="'+a.views+' views">'+svg("eye","")+'<span>'+a.views+'</span></span><span class="meta-badge is-secondary" title="Length '+a.duration+'">'+svg("clock","")+'<span>'+a.duration+'</span></span><span class="meta-badge is-primary" title="Published '+fmtDate(a.published)+'">'+svg("calendar","")+'<span>'+fmtDate(a.published)+'</span></span>';
+const svgBadge=(n)=>'<svg class="" viewBox="0 0 24 24" aria-hidden="true">'+P[n]+'</svg>';
+const head=document.createElement("div");head.className="vg-row vg-head";head.setAttribute("role","row");
+head.innerHTML='<div class="c rail" role="columnheader" aria-label="Library"><span class="rail-face">'+svg("layout")+'</span></div><div class="c" role="columnheader" aria-label="Select">'+xBtn("all","Select all")+'</div><div class="c hico" role="columnheader" aria-label="Thumbnail">'+svg("image")+'</div><div class="c" role="columnheader">Title</div><div class="c" role="columnheader">Tags</div><div class="c" role="columnheader">Source</div>';
+const body=document.createElement("div");body.className="vg-body";body.setAttribute("role","rowgroup");grid.append(head,body);
+assets.forEach(a=>{
+ const r=document.createElement("div");r.className="vg-row";r.setAttribute("role","row");r.dataset.id=a.id;
+ r.innerHTML='<div class="c pt" role="cell"><div class="typecell"><span class="badge" role="img" aria-label="Type: '+a.type+'">'+svgBadge(a.type)+'</span></div><button type="button" class="pin" aria-pressed="false" aria-label="Pin '+a.name+'" title="Pin to top" data-p="'+a.id+'">'+svg("pin","")+'</button></div><div class="c" role="cell">'+xBtn(a.id,"Select "+a.name)+'</div><div class="c" role="cell"><figure class="thumb" aria-label="'+a.name+'">'+art(a.id)+'<span class="thumb-index" aria-hidden="true"></span></figure></div><div class="c name" role="cell"><div class="name-title">'+a.name+'</div><div class="name-meta">'+meta(a)+'</div></div><div class="c" role="cell"><div class="tags">'+a.tags.map(t=>'<span class="tag" style="--c:'+spectrum(t)+'">'+t+'</span>').join("")+'</div></div><div class="c src" role="cell">'+a.source+'</div>';
+ rows.set(a.id,r);
+});
+const order=()=>[...assets].sort((a,b)=>(pins.has(b.id)-pins.has(a.id))||(a.id-b.id)).map(a=>a.id);
+function layout(animate){
+ const before=new Map();if(animate&&!reduce)rows.forEach((r,id)=>before.set(id,r.getBoundingClientRect().top));
+ const ids=order();ids.forEach((id,i)=>{const r=rows.get(id);body.append(r);r.setAttribute("aria-rowindex",i+2);$(".thumb-index",r).textContent=i+1;});
+ if(before.size)ids.forEach(id=>{const r=rows.get(id),d=before.get(id)-r.getBoundingClientRect().top;if(d)r.animate([{transform:'translateY('+d+'px)'},{transform:"none"}],{duration:240,easing:"cubic-bezier(.2,.8,.2,1)"});});
+}
+function sync(){
+ rows.forEach((r,id)=>{r.classList.toggle("is-sel",sel.has(id));$(".x",r).setAttribute("aria-checked",String(sel.has(id)));const p=$(".pin",r);p.setAttribute("aria-pressed",String(pins.has(id)));p.title=pins.has(id)?"Unpin":"Pin to top";});
+ $('.x[data-c="all"]',head).setAttribute("aria-checked",sel.size===assets.length?"true":sel.size?"mixed":"false");
+ status.textContent=pins.size+" PINNED · "+sel.size+" SELECTED";
+}
+root.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!root.contains(b))return;
+ if(b.dataset.ratioBtn){root.dataset.ratio=b.dataset.ratioBtn;$$("[data-ratio-btn]",root).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return;}
+ if(b.dataset.p!==undefined){const id=+b.dataset.p,on=!pins.has(id);on?pins.add(id):pins.delete(id);layout(true);sync();live.textContent=(on?"Pinned ":"Unpinned ")+assets[id].name;return;}
+ if(b.dataset.c!==undefined){
+  if(b.dataset.c==="all"){const fill=sel.size<assets.length;assets.forEach(a=>fill?sel.add(a.id):sel.delete(a.id));}
+  else{const id=+b.dataset.c,on=!sel.has(id),ids=order(),to=ids.indexOf(id),from=e.shiftKey&&anchor!==null?ids.indexOf(anchor):to;ids.slice(Math.min(from,to),Math.max(from,to)+1).forEach(k=>on?sel.add(k):sel.delete(k));anchor=id;}
+  sync();
+ }
+});
+function fitTitleColumn(){
+ const probe=document.createElement("span");probe.className="name-title";probe.style.cssText="position:absolute;visibility:hidden;display:inline-block;white-space:nowrap;padding:0;overflow:visible;width:auto";document.body.append(probe);
+ const longest=Math.max(...assets.map(a=>{probe.textContent=a.name;return probe.getBoundingClientRect().width;}));probe.remove();grid.style.setProperty("--col-title","0px");
+ const pad=24,metaNeed=Math.max(...$$(".name-meta",body).map(m=>m.offsetWidth)),titles=$$(".name-title",body);
+ const lines=el=>{const prev=el.style.display;el.style.display="block";const range=document.createRange();range.selectNodeContents(el);const tops=new Set([...range.getClientRects()].map(r=>Math.round(r.top)));el.style.display=prev;return tops.size;};
+ let w=Math.max(Math.ceil(longest/2)+pad,metaNeed);for(let i=0;i<80;i++){grid.style.setProperty("--col-title",w+"px");if(titles.every(t=>lines(t)<=2))break;w+=6;}
+}
+layout(false);sync();fitTitleColumn();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitleColumn);
+})();
+</script>
+</body>
+</html>
