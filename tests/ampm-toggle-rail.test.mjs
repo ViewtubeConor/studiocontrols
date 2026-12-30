@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 
 const railJs = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const railCss = readFileSync(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
-const appJs = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const publishJs = readFileSync(new URL("../publish-bar.js", import.meta.url), "utf8");
 const publishCss = readFileSync(new URL("../publish-bar.css", import.meta.url), "utf8");
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -25,10 +24,11 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
   assert.doesNotMatch(railCss, /--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-/);
 });
 
-test("Rail Elements inventory includes AM/PM inside the canonical Elements specimen", () => {
-  assert.match(appJs, /data-rail-square="ampm"/);
-  assert.match(appJs, /createAmPmToggleRail/);
-  assert.match(appJs, /AM\/PM TOGGLE/);
+test("Rail Elements inventory includes AM/PM inside the canonical Elements subgroup", () => {
+  assert.match(railJs, /section\.dataset\.subgroup\s*=\s*"03"/);
+  assert.match(railJs, /addElement\(\s*"ampm-toggle-rail"/);
+  assert.match(railJs, /createAmPmToggleRail/);
+  assert.match(railJs, /AM\/PM Toggle Rail/);
   assert.doesNotMatch(index, /studio-rail-elements-specimen\.js/);
 });
 
