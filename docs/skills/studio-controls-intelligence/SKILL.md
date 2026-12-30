@@ -42,7 +42,7 @@ Classify instructions before applying them:
 
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
-Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, start with references/building-blocks.md for taxonomy and reuse discovery, then read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
 
 ## Elements engineering
 
@@ -152,3 +152,12 @@ A result is complete only to the level demonstrated:
 - PR opened, CI observed, or merged.
 
 A passing Node test suite is not visual certification. A rendered specimen is not production confirmation. An open PR is not a merge.
+
+
+## Building-block taxonomy and assembly
+
+For any request to reuse, combine, classify, or create a design, start with references/building-blocks.md. Treat **building block** as a contextual reuse role, not a new taxonomy level. Preserve the distinctions among Elements, primitives, components, component families, modules, compositions, tools, and specimens. A **Compound** is only the strict assembly of exactly two existing same-tier components that connect and share one continuous outer perimeter; it is not a synonym for every composition or split control.
+
+Keep version lineage, supported variants, runtime states, canonical size tiers, and composition reference tiers as separate dimensions. Composition reference tier is chosen for the structural identity of the whole arrangement, never inferred from the largest child. Child original tiers remain immutable. Use only the existing follow-base, preserve-ratio, and fixed/property-scoped sizing policies and the canonical resolver; layout/reflow relationships do not create a parallel scaling system.
+
+Record design relationships by linking stable identities to canonical sources, parents/consumers, dependencies, ownership, exceptions, tests, and evidence status. Extend the source registry rather than copying implementation values. See references/composition-architecture.md, references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/source-registry-template.md, and references/variance-protocol.md.
