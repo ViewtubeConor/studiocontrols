@@ -10,7 +10,7 @@
 
 Reconstruct the selected Kanban designs as native Studio Controls building blocks. The original Kanban HTML is a donor/reference inventory, not a new design-system authority. Reuse verified canonical elements and primitives, extend existing components only where necessary, and build new compositions from those shared sources.
 
-The standalone reconstruction is the first design and interaction laboratory. Production component files, library registrations and global design tokens are not changed in this phase.
+The standalone reconstruction is the first design and interaction laboratory. A9 is the first selected design promoted from that specimen into the production library as a controlled integration; the remaining selected designs stay gated on their own source and visual reviews. Global design tokens are not changed.
 
 ## Repository audit findings
 
@@ -153,6 +153,10 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Run repository tests through GitHub Actions on the draft PR; all twelve Kanban reconstruction contract tests pass on the latest tested code head.
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
+- [x] Add A9 as a distinct Kanban Stage Dropdown specimen in the primary Dropdowns library group.
+- [x] Reuse the existing StudioDropdown renderer for the A9 trigger and the shared app-level menu/keyboard/focus behavior.
+- [x] Reuse the Spectrum Checklist X-checkbox markup, square styles and Spectrum Tag color resolver for A9 menu row markers.
+- [x] Add A9 source-contract tests, including browser-module syntax validation.
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
 - [x] Add immutable Mini-origin scaling for C1 card child controls, including the spectrum tags and vertical priority rail.
 - [x] Add explicit immutable composition reference-tier and scaling-policy metadata for A8, A12, C1 and C5.
@@ -168,13 +172,15 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 
 ## CI results for draft PR #424
 
-The repository's `npm test` command was run by both GitHub Actions workflows on the latest tested PR head, `d94d7d85a80c03bce5a1c93dc43964c0090cfa1b`.
+Latest tested code head: `dae1f200659f260adaac1a181b31f09a897cf08e`.
 
-- Main baseline commit `af33bce55b570c07530d8f8cf4b94adad2434b68`: 760 tests, 715 passed, 45 failed.
-- Latest tested PR head: 783 tests, 738 passed, 45 failed.
-- The Primitive Contract Tests and Visual Parity Regression workflows produced the same 45 failing test names as the baseline.
-- All twelve Kanban reconstruction contract tests passed, including the separate A8/A10/A12 boundaries, A12 keyboard-focus restoration, C1 eight-tier composition scaling and C5 child-tier scaling.
-- No new test failure was introduced. The 45 pre-existing repository failures remain visible and are not masked or changed by this PR.
-- Inline JavaScript syntax and source-contract checks pass. Browser-based visual review across all eight tiers remains outstanding.
+- Primitive Contract Tests: 794 tests, **749 passed, 45 failed**.
+- Visual Parity Regression: 794 tests, **749 passed, 45 failed**.
+- All six A9-specific tests passed, including library registration, shared StudioDropdown trigger reuse, global menu/row defaults, Spectrum Checklist X-square reuse, seven stage options, shared interaction contract and JavaScript syntax.
+- All twelve earlier Kanban reconstruction tests also pass.
+- The 45 failing tests are the repository's existing baseline failures; the same 45 were present in the previously recorded main baseline (commit `af33bce55b570c07530d8f8cf4b94adad2434b68`, 760 tests / 715 passed / 45 failed). No new failure was introduced by A9.
+- Both workflows therefore remain marked failed overall because of those existing 45 failures; they are not reported as green.
 
-The PR remains draft and unmerged. No production primitive, component, library registration or global token file has been changed. Production integration remains gated on visual specimen review and approval.
+Browser-based visual/runtime review of A9 across all eight tiers remains outstanding. In particular, review the trigger, native menu top-layer placement, row perimeter, spectrum squares, pair colors, keyboard navigation and focus restoration.
+
+A9 is now integrated into the library inventory. The other selected Kanban designs remain gated on their own source/visual review and subsequent integration. The PR remains draft and unmerged. No global token definitions were changed.
