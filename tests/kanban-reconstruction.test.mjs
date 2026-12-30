@@ -36,9 +36,9 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   assert.match(composition, /data-size="\$\{controlTier\}"/);
   assert.match(composition, /--kcl-control-h:/);
   assert.match(composition, /countLabel:'tasks'/);
-  assert.match(composition, /squareIconButton\\(\\{icon:'check'/);
+  assert.match(composition, /squareIconButton\(\{icon:'check'/);
   assert.match(composition, /role:'checkbox'/);
-  assert.match(composition, /squareIconButton\\(\\{icon:'x'/);
+  assert.match(composition, /squareIconButton\(\{icon:'x'/);
 });
 
 test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
