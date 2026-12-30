@@ -8,6 +8,7 @@
   // rail contents. The center face is always the same progress-bar primitive.
   const VARIANTS = Object.freeze([
     { id: "standard", title: "STANDARD FILL BAR", layout: "plain", split: "none" },
+    { id: "standard-inline-value", title: "STANDARD FILL BAR · INLINE VALUE", layout: "plain-value", split: "none", inlineValue: true },
     { id: "double-split", title: "DOUBLE SPLIT · ICON / VALUE", layout: "icon-value", split: "double", icon: "chart" },
     { id: "reverse-double-split", title: "REVERSE DOUBLE SPLIT · VALUE / ICON", layout: "value-icon", split: "double", icon: "layers" },
     { id: "split-left", title: "SPLIT LEFT", layout: "icon-left", split: "left", icon: "download" },
@@ -49,9 +50,14 @@
     return readout;
   }
 
-  function progressTrack({ download = false } = {}) {
-    return '<span class="sc-fillbar-track" data-fillbar-progress role="progressbar" aria-label="' + (download ? "Download progress" : "Progress") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + DEFAULT_PROGRESS + '">' +
+  function progressTrack({ download = false, inlineValue = false } = {}) {
+    const inlineValueMarkup = inlineValue
+      ? '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="filled" aria-hidden="true">' + DEFAULT_PROGRESS + '</span>' +
+        '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="empty" aria-hidden="true">' + DEFAULT_PROGRESS + '</span>'
+      : '';
+    return '<span class="sc-fillbar-track" data-fillbar-progress role="progressbar" aria-label="' + (download ? "Download progress" : "Progress") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + DEFAULT_PROGRESS + '" style="--sc-fillbar-value-progress:' + DEFAULT_PROGRESS + '%">' +
       '<span class="sc-fillbar-progress" data-fillbar-fill style="width:' + DEFAULT_PROGRESS + '%"></span>' +
+      inlineValueMarkup +
       (download ? '<span class="sc-fillbar-label" data-fillbar-label>DOWNLOAD</span>' : '') +
       '</span>';
   }
@@ -78,7 +84,7 @@
     }
     if (variant.layout === "value-icon") pieces.push(valueRail("start"));
 
-    pieces.push(progressTrack({ download: Boolean(variant.download) }));
+    pieces.push(progressTrack({ download: Boolean(variant.download), inlineValue: Boolean(variant.inlineValue) }));
 
     if (variant.layout === "icon-value") pieces.push(valueRail("end"));
     if (variant.layout === "value-icon" || variant.layout === "icon-right") {
@@ -96,7 +102,7 @@
   function animateProgress(button, download = false) {
     const track = button.querySelector("[data-fillbar-progress]");
     const fill = button.querySelector("[data-fillbar-fill]");
-    const value = button.querySelector("[data-fillbar-value]");
+    const values = button.querySelectorAll("[data-fillbar-value]");
     const label = button.querySelector("[data-fillbar-label]");
     if (!track || !fill) return;
 
@@ -104,7 +110,8 @@
     button.dataset.animating = "true";
     button.dataset.progress = "0";
     track.setAttribute("aria-valuenow", "0");
-    if (value) value.textContent = "0";
+    values.forEach(value => { value.textContent = "0"; });
+    track.style.setProperty("--sc-fillbar-value-progress", "0%");
     if (download && label) {
       label.textContent = "DOWNLOADING…";
       button.setAttribute("aria-label", "Downloading");
@@ -121,7 +128,8 @@
         const progress = Math.min(100, Math.round(((timestamp - startedAt) / DURATION_MS) * 100));
         button.dataset.progress = String(progress);
         track.setAttribute("aria-valuenow", String(progress));
-        if (value) value.textContent = String(progress);
+        track.style.setProperty("--sc-fillbar-value-progress", progress + "%");
+        values.forEach(value => { value.textContent = String(progress); });
         if (progress < 100) {
           button._fillbarFrame = window.requestAnimationFrame(updateProgress);
           return;
@@ -186,7 +194,7 @@
       if (!variant) throw new TypeError("Unsupported StudioFillBar variant: " + id);
       return createControl(variant);
     },
-    variants: VARIANTS.map(({ id, title, split, layout }) => Object.freeze({ id, title, split, layout })),
+    variants: VARIANTS.map(({ id, title, split, layout, inlineValue }) => Object.freeze({ id, title, split, layout, inlineValue: Boolean(inlineValue) })),
     duration: DURATION_MS,
     defaultProgress: DEFAULT_PROGRESS,
     mount
