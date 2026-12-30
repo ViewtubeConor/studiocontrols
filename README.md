@@ -48,9 +48,12 @@ npm test
 - `segmented-controls.js` — four six-option text segmented specimens plus an icon-only segmented button group, Lucide icon mapping, per-option split icon sections, measured row packing and keyboard navigation
 - `index.html` — Direct Primitives library
 - `studio-image-display.js` / `studio-image-display.css` — canonical reusable image/thumbnail frame with 16:9 landscape (default), 1:1 square and 9:16 vertical/Shorts variants
-- `vault-asset-grid.js` / `vault-asset-grid.css` — canonical seven-column Vault Asset Grid composition, replacing the former List + Filmstrip runtime
-- `docs/vault-asset-grid-composition.md` — Vault Asset Grid ownership, Standard reference tier, Supreme child origins and interaction contract
+- `vault-asset-grid.js` / `vault-asset-grid.css` — existing seven-column Vault Asset Grid composition; retained unchanged alongside the additive Split Rail Grid
+- `vault-split-grid.js` / `vault-split-grid.css` — six-column StudioVaultSplitGrid composition with mixed-tier children, pin strip, selection, thumbnail ratio, metadata and tags
+- `docs/vault-asset-grid-composition.md` — existing Vault Asset Grid ownership, Standard reference tier, Supreme child origins and interaction contract
+- `docs/vault-split-grid.md` — StudioVaultSplitGrid anatomy, geometry, building blocks and interaction contract
 - `reference-html/vault/vault-asset-grid-standard.html` — approved standalone Standard composition reference
+- `reference-html/vault/vault-asset-grid-split-rail-v4.html` — exploratory Split Rail Icon Grid design reference, created 2026-12-30
 - `studio-reusable-elements.js` / `studio-reusable-elements.css` — reusable Elements subgroup, composed from canonical rail, slider, toggle, counter, button, module, badge, overlay and image-display sources
 - `vault-studio-components.js` / `vault-studio-components.css` — source-led Vault Progress Bar variants, Drop Zone, Workbench Slider Bars, aspect-ratio segmented buttons, Storyboard Thumbnail/Reel, Color Picker Row and Spectrum Strip
 - `docs/vault-studio-components.md` — Vault component source mapping, ownership, interaction contracts and acceptance gates
@@ -78,7 +81,7 @@ The library keeps direct primitives and related control families in one catalog.
 
 ## Vault Asset Grid replacement
 
-Vault Asset Grid is the sole active Vault asset-grid composition. The former List + Filmstrip runtime is removed from active imports and the Compositions selector. Historical Vault HTML donor files remain preserved and indexed under `reference-html/vault/`; the approved new Standard reference is `reference-html/vault/vault-asset-grid-standard.html`.
+The existing seven-column Vault Asset Grid remains active and unchanged. StudioVaultSplitGrid is a separate, additive six-column composition in Compositions; it does not replace or modify the existing grid. The former List + Filmstrip runtime remains removed from active imports and the Compositions selector. Historical Vault HTML donor files remain preserved and indexed under `reference-html/vault/`; the approved Standard reference for the existing grid is `reference-html/vault/vault-asset-grid-standard.html`.
 
 ## Inventory groups and cross-classification
 
