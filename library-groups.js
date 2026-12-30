@@ -40,11 +40,13 @@
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioReusableElements"]',
-        '[data-primitive="StudioRailElements"]',\n        '[data-primitive="StudioInitialsRail"]',
+        '[data-primitive="StudioRailElements"]',
+        '[data-primitive="StudioInitialsRail"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
-      ]
+      ],
+      specimenTitles: { StudioInitialsRail: "Initials Rail" }
     },
     {
       id: "unique-designs",
