@@ -38,7 +38,7 @@ The composition does not introduce a new switch primitive or copy the Binary Con
 | `.vx-sw` | Composition-owned box geometry and label/switch arrangement |
 | `.vt-studio-44-switch.is-round.is-solid` | Existing `StudioBinaryControls.createSwitch()` round/solid variant |
 
-The original source uses a wrapping row of compact switch boxes. The reconstruction retains the inline, intrinsic-width wrapping arrangement and scales its box padding, gap, label and switch through the canonical Studio tier tokens. The visible setting label retains the donor's 900 weight as a property-scoped source exception; its 12px Standard size scales with the tier and uses the canonical Micro font token as its minimum.
+The original source uses a wrapping row of compact switch boxes. The reconstruction retains the inline, intrinsic-width wrapping arrangement and scales its box padding, gap, label and switch through the canonical Studio tier tokens. The setting switches use Medium, the next smaller canonical tier below the composition's Standard reference tier. Labels inherit the global `--sc-weight` default and use the proportional font-size ratio that maps the Standard composition font to the Medium font size (30px at the Standard reference), keeping label height visually closest to the 36px switch height while scaling with the active composition tier.
 
 ## Sizing and global inheritance
 
@@ -46,7 +46,7 @@ The original source uses a wrapping row of compact switch boxes. The reconstruct
 - Supported global tiers: Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic.
 - Composition scope: `data-size-tier-scope="composition"`.
 - Composition policy: `dominant`, with Standard as the declared reference tier.
-- Child switch origin: Standard; switches inherit the active composition tier through the existing global tier application.
+- Child switch origin: Medium (one canonical tier below the Standard composition reference); switches inherit global composition scaling through the existing tier application.
 - No custom size tier, switch-specific dimension, duplicated pair token, or local switch geometry is introduced.
 
 The box uses canonical `--sc-height`, `--sc-stroke`, `--sc-radius`, `--sc-font`, and `--sc-body` values. Its relative padding, gap and label scale are composition-owned proportions; the switch remains controlled by the Binary Controls family. The global source of truth and `tokens.css` remain the only authorities for tier metrics and shared color roles.
