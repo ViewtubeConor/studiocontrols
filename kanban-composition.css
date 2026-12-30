@@ -84,9 +84,13 @@
 }
  .sc-kanban-column .sc-module-head {
   display:grid;
-  grid-template-columns:minmax(0,1fr) var(--sc-rail-size);
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
   align-items:stretch;
   background:var(--sc-kanban-zone-primary);
+}
+ .sc-kanban-column .sc-module-head > .sc-rail {
+  align-self:stretch;
+  height:100%;
 }
 .sc-kanban-column .sc-module-title {
   display:flex;
@@ -97,7 +101,8 @@
 .sc-kanban-count {
   display:grid;
   place-items:center;
-  min-width:0;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
   border-left:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-kanban-zone-secondary);
   font-size:var(--sc-font-size);
