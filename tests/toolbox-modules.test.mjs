@@ -80,7 +80,7 @@ test("Toolbox and SubToolbox disclosure controls reuse the canonical transform r
   assert.doesNotMatch(script, /function expandIcon/);
   assert.doesNotMatch(css, /sc-vt-disclosure-stack|sc-vt-disclosure-icon/);
   assert.match(rail, /createToolboxTransformButton/);
-  const factory = rail.slice(rail.indexOf("function createToolboxTransformButton"), rail.indexOf("// Canonical two-section AM/PM split rail."));
+  const factory = rail.slice(rail.indexOf("function createToolboxTransformButton"), rail.indexOf("function createToolboxTransformSpinButton"));
   assert.doesNotMatch(factory, /aria-pressed/);
 });
 
