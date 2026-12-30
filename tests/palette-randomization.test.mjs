@@ -12,7 +12,7 @@ test("a fresh library load randomizes both palette controls before rendering", (
 });
 
 test("random palette pairing always selects two different available colors", () => {
-  const palette = app.match(/const PALETTE = \[([^\]]+)\]/);
+  const palette = app.match(/const GLOBAL_PALETTE_HEX = /);
   assert.ok(palette, "palette options must be defined");
   const randomizer = app.match(/function randomizePalette\(\) \{([\s\S]*?)\n\}/);
   assert.ok(randomizer, "randomizePalette must exist");
@@ -27,4 +27,6 @@ test("manual palette changes continue updating the live CSS variables", () => {
   assert.match(app, /document\.querySelector\("#pair-b"\)\.addEventListener\("change",\s*applyPalette\)/);
   assert.match(app, /setProperty\("--pair-a",\s*document\.querySelector\("#pair-a"\)\.value\)/);
   assert.match(app, /setProperty\("--pair-b",\s*document\.querySelector\("#pair-b"\)\.value\)/);
+});
+r-b"\)\.value\)/);
 });
