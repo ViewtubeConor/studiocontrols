@@ -107,7 +107,7 @@ window.StudioInputPrimitive = Object.freeze({
 const StudioTextArea = (id) => `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><textarea id="${id}-simple" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea></div></div></div>`;
 
 
-const createStudioDropdownMarkup = (split, id) => {
+const StudioDropdown = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label" data-text-base="${label}">${label}</span></button>`;
@@ -125,9 +125,8 @@ const createStudioDropdownMarkup = (split, id) => {
 };
 
 
-const StudioDropdown = (split, id) => createStudioDropdownMarkup(split, id);
 window.StudioDropdownPrimitive = Object.freeze({
-  create: (split = "right", id = "studio-dropdown-menu") => createStudioDropdownMarkup(split, id)
+  create: (split = "right", id = "studio-dropdown-menu") => StudioDropdown(split, id)
 });
 
 
