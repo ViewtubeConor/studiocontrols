@@ -69,8 +69,10 @@ test("composition CSS has no invalid trailing-comma selector lists and leaves ch
   assert.doesNotMatch(css, /,\s*\n\s*\}/);
   assert.doesNotMatch(css, /,\s*\n\s*\n\s*\}/);
   assert.doesNotMatch(css, /\.sc-composition-section-rail/);
-  assert.doesNotMatch(css, /^\s*height:\s*var\(--sc-medium-height\)/m);
-  assert.match(css, /\.sc-inner-section/);
+  assert.doesNotMatch(css, /--sc-medium-(?:height|stroke|radius|font|text-stroke|icon-stroke)/);
+  assert.match(css, /\.sc-ms-section/);
+  assert.match(css, /\.sc-ms-panel-inner/);
+  assert.match(css, /\.sc-top-split-textarea-module/);
 });
 
 test("interior uses the canonical StudioMultiSectionModule with a top-split text-area module body", async () => {
@@ -78,7 +80,7 @@ test("interior uses the canonical StudioMultiSectionModule with a top-split text
   const app = await read("../app.js");
   assert.ok(js.includes("factory.multiSection"));
   assert.ok(js.includes("factory.topSplitTextArea"));
-  assert.ok(js.includes('key: "textarea"'));
+  assert.ok(js.includes('key:"textarea"'));
   assert.ok(app.includes("multiSection: StudioMultiSectionModule"));
   assert.ok(app.includes("topSplitTextArea: StudioTopSplitTextAreaModule"));
   assert.ok(app.includes("section.content"));
