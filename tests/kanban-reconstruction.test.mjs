@@ -39,6 +39,9 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   assert.match(editor, /module\(/);
   assert.match(editor, /closeable\(/);
   assert.match(editor, /sv-kte-add/);
+  assert.match(editor, /scaledTier\\('compact',size\\)/);
+  assert.match(html, /function squareIconButton\\(/);
+  assert.match(html, /class=\\"sv-t sv-square-icon-button\\"/);
   assert.match(html, /\.sv-kte \.sv-cb-x\{[^}]*border-radius:var\(--radius\)/);
   assert.doesNotMatch(a8, /initTagEditor|tag-editor\.js/i);
 });
