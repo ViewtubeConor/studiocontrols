@@ -109,14 +109,15 @@
     composition.dataset.compositionReferenceTier = "standard";
     composition.setAttribute("aria-label","Kanban content pipeline composition");
     composition.innerHTML =
-      '<div class="sc-kanban-toolbar"><div><h2>CONTENT PIPELINE</h2><p>IDEAS TO PUBLISHED · DRAG TO MOVE · PRIORITY CELLS EDIT IN PLACE</p></div>' +
-      '<label class="sc-kanban-search-wrap"><span class="sc-kanban-search-label">SEARCH CARDS</span>' +
+      '<div class="sc-kanban-toolbar"><div><h2 data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base">CONTENT PIPELINE</h2><p data-size="micro" data-size-tier-origin="micro" data-size-tier-scaling="preserve-ratio">IDEAS TO PUBLISHED · DRAG TO MOVE · PRIORITY CELLS EDIT IN PLACE</p></div>' +
+      '<label class="sc-kanban-search-wrap"><span class="sc-kanban-search-label" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">SEARCH CARDS</span>' +
       '<input class="sc-input sc-kanban-search" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" type="search" placeholder="TITLE, OWNER OR TAG" aria-label="Search Kanban cards"></label></div>' +
       '<div class="sc-kanban-stats"></div>' +
       '<div class="sc-kanban-board" role="region" aria-label="Content pipeline board"></div>';
 
     const stats = window.StudioStatGrid.create({ stats:statsFor(state.cards), size:composition.dataset.size });
     stats.classList.add("sc-kanban-stats-grid");
+    stats.setAttribute("aria-label","Kanban statistics");
     composition.querySelector(".sc-kanban-stats").append(stats);
 
     const board = composition.querySelector(".sc-kanban-board");
@@ -144,6 +145,7 @@
     function refreshStats() {
       const replacement = window.StudioStatGrid.create({ stats:statsFor(state.cards), size:composition.dataset.size || "standard" });
       replacement.classList.add("sc-kanban-stats-grid");
+      replacement.setAttribute("aria-label","Kanban statistics");
       composition.querySelector(".sc-kanban-stats").replaceChildren(replacement);
     }
 
@@ -166,6 +168,10 @@
     });
 
     composition.addEventListener("dragstart", event => {
+      if (event.target.closest?.("button,input,a,[data-vt-studio-divided-cells]")) {
+        event.preventDefault();
+        return;
+      }
       const card = event.target.closest?.("[data-card-id]");
       if (!card) return;
       state.dragId = card.dataset.cardId;
@@ -174,6 +180,23 @@
         event.dataTransfer.effectAllowed = "move";
         event.dataTransfer.setData("text/plain", state.dragId);
       }
+    });
+
+    composition.addEventListener("keydown", event => {
+      const cardNode = event.target.closest?.("[data-card-id]");
+      if (!cardNode || !event.altKey || !["ArrowLeft","ArrowRight"].includes(event.key)) return;
+      const card = state.cards.find(item => item.id === cardNode.dataset.cardId);
+      if (!card) return;
+      const current = STAGES.findIndex(stage => stage.id === card.stage);
+      const next = Math.max(0,Math.min(STAGES.length - 1,current + (event.key === "ArrowRight" ? 1 : -1)));
+      if (next === current) return;
+      event.preventDefault();
+      const from = card.stage, to = STAGES[next].id;
+      card.stage = to;
+      renderBoard();
+      refreshStats();
+      composition.querySelector('[data-card-id="' + CSS.escape(card.id) + '"]')?.focus();
+      if (typeof onCardMove === "function") onCardMove({ card:{...card}, from, to });
     });
 
     composition.addEventListener("dragend", event => {
