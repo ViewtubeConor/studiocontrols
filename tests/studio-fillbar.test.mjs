@@ -143,7 +143,7 @@ test("Fill Bar rails remain secondary while the bar uses primary with a 15 perce
 
 test("Download arrow cycles high, middle and low only while the progress bar is filling", () => {
   assert.match(f, /data-fillbar-arrow/);
-  assert.match(f, /data-animating/);
+  assert.match(f, /dataset\.animating\s*=\s*"true"/);
   assert.match(railCss, /@keyframes\s+sc-download-arrow-cycle[\s\S]*translateY\(-3px\)[\s\S]*translateY\(0\)[\s\S]*translateY\(3px\)/);
   assert.match(railCss, /\.sc-fillbar-control\[data-animating="true"\] \[data-fillbar-arrow\][^}]*animation:sc-download-arrow-cycle 3s linear infinite/s);
   assert.match(railCss, /prefers-reduced-motion:\s*reduce[\s\S]*sc-fillbar-control\[data-animating="true"\] \[data-fillbar-arrow\]/);
