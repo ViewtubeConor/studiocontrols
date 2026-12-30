@@ -24,6 +24,7 @@ test("Progress Bar variants share one factory and expose progress semantics",()=
  assert.ok(app.includes('const importProgress=progress("upload",40,"Upload")'));
 });
 test("color picker and spectrum strip remain separate single-row elements",()=>{
+ assert.ok(app.includes('window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06'));
  assert.ok(app.includes('className="sc-vault-color-row"'));
  assert.ok(app.includes('className="sc-vault-spectrum"'));
  assert.match(css,/\.sc-vault-color-row\s*\{[^}]*repeat\(12/);
@@ -43,6 +44,8 @@ test("the eight-tier token system remains the only sizing authority",()=>{
  assert.match(css,/var\(--sc-height\)/);
  assert.match(css,/var\(--sc-stroke\)/);
  assert.match(css,/var\(--sc-radius\)/);
+ assert.ok(app.includes('stage.dataset.sizeTierScope="composition"'));
+ assert.ok(app.includes('content.dataset.sizeTierScaling="follow-base"'));
  assert.doesNotMatch(css,/--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-(height|stroke)\s*:/);
 });
 test("documentation records ownership, source mapping and acceptance gates",()=>{
