@@ -121,7 +121,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 The repository's `npm test` command ran in the Primitive Contract Tests workflow.
 
 - Main baseline commit `af33bce55b570c07530d8f8cf4b94adad2434b68`: 760 tests, 715 passed, 45 failed.
-- Reconstruction PR head `c92afded19fe6349ff3d135d70070ab3579a67eb`: 766 tests, 721 passed, 45 failed.
+- Reconstruction PR head `6c5002c4caaf4e42147018836e0bbdad74d5405e`: 766 tests, 721 passed, 45 failed.
 - The 45 failing test names are identical between the baseline and PR run; no new failure was introduced by this PR.
 - All six newly added Kanban reconstruction tests passed.
 - The Visual Parity Regression workflow also ran 766 tests: 721 passed and 45 failed. Its failure set matches the same observed repository baseline list.
