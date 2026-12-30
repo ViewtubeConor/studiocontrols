@@ -16,7 +16,7 @@ test("StudioRailElements exposes one accessible disclosure button with outward a
   assert.match(source, /getExpanded/);
   assert.match(source, /setExpanded/);
   assert.match(source, /setDisabled/);
-  const factory = source.slice(source.indexOf("function createToolboxTransformButton"), source.indexOf("// Canonical two-section AM/PM split rail."));
+  const factory = source.slice(source.indexOf("function createToolboxTransformButton"), source.indexOf("function createToolboxTransformSpinButton"));
   assert.doesNotMatch(factory, /aria-pressed/);
 });
 
@@ -63,6 +63,14 @@ test("Elements group receives a dedicated Rail Elements subgroup with the standa
   assert.match(source, /section\.dataset\.primitive = "StudioRailElements"/);
   assert.match(source, /<h2>Rail Elements<\/h2>/);
   assert.match(source, /createToolboxTransformButton/);
-  assert.match(source, /toolbox-transform-rail-button/);
+  for (const id of [
+    "download-arrow-rail-button",
+    "toolbox-transform-toggle-rail-button",
+    "toolbox-transform-spin-rail-button"
+  ]) assert.match(source, new RegExp(id));
+  assert.match(source, /section\.dataset\.subgroup = "03"/);
+  assert.match(source, /section\.dataset\.subgroupTitle = "Rail Elements"/);
+  assert.match(source, /row\.className = "sc-reusable-element"/);
+  assert.match(source, /stage\.className = "sc-reusable-element__stage"/);
   assert.match(source, /preview\.dataset\.elementPreview = id/);
 });
