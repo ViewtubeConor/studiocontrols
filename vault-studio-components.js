@@ -76,20 +76,20 @@
     row(elements,"progress-"+kind,names[i],"Canonical Progress Bar family · "+kind+" variant.",progress(kind,values[i]),{category:"progress"});
   });
 
-  const sliderHost=document.createElement("div");
-  sliderHost.className="sc-vault-slider-list";
-  ["Brightness","Contrast","Saturate","Warmth","Sharpen"].forEach((label,i)=>{
-    const value=[0,20,-10,0,30][i];
+  const createWorkbenchSlider=(label,value)=>{
     const line=document.createElement("label");
     line.className="sc-vault-slider";
     const name=document.createElement("span");name.textContent=label;
-    const input=document.createElement("input");input.type="range";input.min="-100";input.max="100";input.value=String(value);input.setAttribute("aria-label",label);
+    const input=document.createElement("input");input.type="range";input.min="-100";input.max="100";input.step="1";input.value=String(value);input.setAttribute("aria-label",label);
     const output=document.createElement("output");output.value=String(value);output.textContent=String(value);
     input.style.setProperty("--fill",((value+100)/200*100)+"%");
     input.addEventListener("input",()=>{output.value=input.value;output.textContent=input.value;input.style.setProperty("--fill",((Number(input.value)+100)/200*100)+"%");});
-    line.append(name,input,output);sliderHost.append(line);
+    line.append(name,input,output);
+    return line;
+  };
+  [["Brightness",0],["Contrast",20],["Saturate",-10],["Warmth",0],["Sharpen",30]].forEach(([label,value])=>{
+    row(elements,"workbench-slider-"+label.toLowerCase(),"Workbench "+label+" Bar","Standalone image-adjustment slider bar from source section 18.",createWorkbenchSlider(label,value),{category:"number-controls"});
   });
-  row(elements,"workbench-slider-bars","Workbench Slider Bars","Five individually reusable adjustment tracks. Range values remain independently editable.",sliderHost,{category:"number-controls"});
 
   const picker=document.createElement("div");picker.className="sc-vault-color-row";picker.setAttribute("role","group");picker.setAttribute("aria-label","Color picker");
   COLORS.forEach((color,i)=>{
@@ -128,6 +128,13 @@
   const segmented=document.createElement("div");segmented.className="sc-vault-aspect-group";segmented.setAttribute("role","group");segmented.setAttribute("aria-label","Image aspect ratio");
   ["Free","16:9","1:1","9:16"].forEach((label,i)=>{
     const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(i===1));b.addEventListener("click",()=>segmented.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))));segmented.append(b);
+  });
+  segmented.addEventListener("keydown",event=>{
+    const buttons=[...segmented.querySelectorAll("button")],current=buttons.indexOf(event.target);
+    if(current<0||!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+    event.preventDefault();
+    const next=event.key==="Home"?0:event.key==="End"?buttons.length-1:(current+(event.key==="ArrowRight"?1:-1)+buttons.length)%buttons.length;
+    buttons[next].focus();
   });
   row(buttons,"aspect-ratio-segmented","Image Aspect Ratio","New visual variant of StudioSegmentedButton; existing segmented families remain unchanged.",segmented,{variant:"rounded-shared-divider"});
 
@@ -172,6 +179,7 @@
   window.StudioVaultComponents=Object.freeze({
     colors:Object.freeze(COLORS),
     createProgressBar:progress,
+    createWorkbenchSlider,
     createStoryboardThumbnail:thumbnail
   });
 })();
