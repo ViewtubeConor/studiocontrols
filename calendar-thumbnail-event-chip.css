@@ -37,11 +37,13 @@ button.sc-calendar-thumbnail-event-chip {
   place-items:center;
   width:auto;
   height:100%;
-  aspect-ratio:16 / 9;
   min-width:0;
   overflow:hidden;
   border-right:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-secondary);
+}
+.sc-calendar-thumbnail-event-chip__media[data-thumbnail-ratio="16:9"] {
+  aspect-ratio:16 / 9;
 }
 .sc-calendar-thumbnail-event-chip__image,
 .sc-calendar-thumbnail-event-chip__placeholder-art {
