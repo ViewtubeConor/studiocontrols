@@ -41,7 +41,7 @@
     section.dataset.sizeTierPolicy = "largest";
     section.dataset.primitive = "StudioInitialsRail";
     section.innerHTML =
-      '<div class="sc-section-head"><h2>C4 / Initials rail</h2><p>StudioInitialsRail · 1–3 initials · canonical square rail</p></div>' +
+      '<div class="sc-section-head"><h2>C4 / Initials rail</h2><p>StudioInitialsRail · content-width initials · rounded / pill</p></div>' +
       '<div class="sc-initials-rail-variants" aria-label="Initials rail examples"></div>';
 
     const examples = section.querySelector(".sc-initials-rail-variants");
@@ -51,7 +51,7 @@
     host.append(section);
   }
 
-  window.StudioInitialsRail = Object.freeze({ create, mount, maxInitials: MAX_INITIALS });
+  window.StudioInitialsRail = Object.freeze({ create, mount, maxInitials: MAX_INITIALS, shapes: Object.freeze(["rounded","pill"]) });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
