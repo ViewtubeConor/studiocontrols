@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const source=readFileSync(new URL("../kanban-composition.js",import.meta.url),"utf8");
 const css=readFileSync(new URL("../kanban-composition.css",import.meta.url),"utf8");
@@ -10,6 +11,7 @@ const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const a10=readFileSync(new URL("../divided-cell-buttons.js",import.meta.url),"utf8");
 const c4=readFileSync(new URL("../initials-rail.js",import.meta.url),"utf8");
 const c5=readFileSync(new URL("../stat-grid.js",import.meta.url),"utf8");
+const sizingSource=readFileSync(new URL("../interactive-checklist-sizing.js",import.meta.url),"utf8");
 
 test("Kanban composition uses the immutable Standard preserve-ratios contract",()=>{
   assert.match(source,/dataset\.primitive\s*=\s*"StudioKanbanComposition"/);
@@ -23,6 +25,9 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/StudioInitialsRail\.create/);
   assert.match(source,/StudioDividedCellButtons\.create/);
   assert.match(source,/sizeTierOrigin:"mini"/);
+  assert.match(source,/resolveChildTier\("mini",compositionTier\)/);
+  assert.match(source,/resolveChildTier\("compact",compositionTier\)/);
+  assert.match(source,/data-size="' \+ compositionTier/);
   assert.match(source,/data-size="standard" draggable="true"/);
   assert.match(source,/data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio"/);
   assert.match(source,/badge\.dataset\.sizeTierOrigin = "mini"/);
@@ -68,4 +73,17 @@ test("Kanban layout owns board structure but inherits global geometry and text t
   assert.match(css,/var\(--sc-radius\)/);
   assert.doesNotMatch(css,/font-size\s*:\s*\d/);
   assert.doesNotMatch(css,/height\s*:\s*\d+px/);
+});
+
+test("initial child tiers resolve from immutable origins for all eight composition tiers",()=>{
+  const context={};
+  runInNewContext(sizingSource,context);
+  const resolver=context.StudioChecklistSizing;
+  assert.deepEqual(Array.from(resolver.tiers),["micro","mini","compact","medium","standard","supreme","macro","titanic"]);
+  for (const tier of resolver.tiers) {
+    assert.ok(resolver.tiers.includes(resolver.resolveChildTier("mini",tier)));
+    assert.ok(resolver.tiers.includes(resolver.resolveChildTier("compact",tier)));
+  }
+  assert.equal(resolver.resolveChildTier("mini","standard"),"mini");
+  assert.equal(resolver.resolveChildTier("compact","standard"),"compact");
 });
