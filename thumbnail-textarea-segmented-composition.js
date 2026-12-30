@@ -27,7 +27,7 @@
   composition.open = true;
 
   const header = composition.querySelector(":scope > .sc-module-head");
-  const titleFace = header?.querySelector(".sc-module-title");
+  const titleFace = header?.querySelector(".sc-split-label");
   const body = composition.querySelector(":scope > .sc-module-body");
   if (!header || !titleFace || !body) return;
 
