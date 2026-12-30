@@ -41,9 +41,9 @@
    shared divider, matching the canonical double split control geometry. */
 :root .sc-module-head.sc-split-control {
   box-sizing:border-box;
-  height:var(--sc-rail-size);
-  min-height:var(--sc-rail-size);
-  max-height:var(--sc-rail-size);
+  height:var(--sc-split-rail-track);
+  min-height:var(--sc-split-rail-track);
+  max-height:var(--sc-split-rail-track);
   grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
 }
 :root .sc-module-head.sc-split-control > .sc-rail {
