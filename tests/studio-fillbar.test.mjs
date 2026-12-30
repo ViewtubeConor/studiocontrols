@@ -63,7 +63,7 @@ test("Download action displays its pending label over the progress fill", () => 
 });
 
 test("progress fill is distinct from the empty track and download label is vertically centered", () => {
-  assert.match(css, /\\.sc-fillbar-control > \\.sc-fillbar-track[^\\{]*\\{[^}]*background:\\s*#fff/s);
+  assert.match(css, /\.sc-fillbar-control > \.sc-fillbar-track[^{]*\{[^}]*background:\s*#fff/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*background:\s*var\(--sc-primary\)/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*width:\s*50%/s);
   assert.match(css, /transition:\s*width\s+3000ms/);
