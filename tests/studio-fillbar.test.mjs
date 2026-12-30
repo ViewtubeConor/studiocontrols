@@ -30,7 +30,7 @@ test("one StudioFillBar family exposes five split layouts and one Download actio
   ]) {
     assert.ok(script.includes('"'+variant+'"'), "missing variant " + variant);
   }
-  assert.match(script, /data-primitive = "StudioFillBar"|data-primitive = "StudioFillBar"/);
+  assert.match(script, /setAttribute\("data-primitive",\s*"StudioFillBar"\)/);
   assert.match(script, /data-fillbar-variant/);
 });
 
