@@ -107,7 +107,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - A12 is a distinct checklist composition and does not use the existing Interactive Checklist.
 - A8, A12, C1 and C5 declare machine-readable `compositionRefTier: standard` and `scalingPolicy: preserve-ratios`; child tier resolution receives that immutable reference tier explicitly.
 - C1/C5 composition-owned layout is separated from child-owned geometry and typography.
-- C1 card child controls (including spectrum tags, priority rail, title, owner, due badge and meter) resolve from immutable Mini-origin tiers against the Standard composition reference tier.
+- C1 card child controls (including Spectrum Tag variants, priority rail, title, owner, due badge and meter) resolve from immutable Mini-origin tiers against the Standard composition reference tier. The card reuses the canonical Spectrum Tag helper with a tiered variant rather than introducing a duplicate tag primitive.
 - C5 value and label text resolve from immutable Compact and Micro origins respectively; grid spacing follows the selected composition tier.
 - Every composition declares an immutable reference tier and explicit scaling policy.
 - No duplicate primitives, per-component hardcoded global defaults or broad `!important` overrides.
