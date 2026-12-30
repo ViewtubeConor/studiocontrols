@@ -11,6 +11,7 @@
         '[data-primitive="StudioSquareIconButton"]',
         '[data-primitive="StudioSquareIconButtonEffects"]',
         '[data-primitive="StudioButton"]',
+        '[data-primitive="StudioFillBar"]',
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive="StudioPagination"]',
         '[data-primitive="StudioVaultAspectRatioButtons"]',

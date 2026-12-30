@@ -1,0 +1,71 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
+const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
+
+test("StudioFillBar styles and renderer load before library grouping", () => {
+  assert.ok(html.includes("./studio-fillbar.css"));
+  assert.ok(html.indexOf("./studio-fillbar.js") < html.indexOf("./library-groups.js"));
+});
+
+test("StudioFillBar is registered exactly once under Buttons", () => {
+  const buttons = groups.match(/id: "buttons",[\s\S]*?\n    },/)?.[0] || "";
+  assert.ok(buttons.includes('[data-primitive="StudioFillBar"]'));
+  assert.equal((groups.match(/\[data-primitive="StudioFillBar"\]/g) || []).length, 1);
+});
+
+test("one StudioFillBar family exposes five split layouts and one Download action", () => {
+  for (const variant of [
+    "standard",
+    "double-split",
+    "reverse-double-split",
+    "split-left",
+    "split-right",
+    "download"
+  ]) {
+    assert.ok(script.includes('"'+variant+'"'), "missing variant " + variant);
+  }
+  assert.match(script, /setAttribute\("data-primitive",\s*"StudioFillBar"\)/);
+  assert.match(script, /data-fillbar-variant/);
+});
+
+test("static previews start at 50 percent and expose accessible progress values", () => {
+  assert.match(script, /DEFAULT_PROGRESS\s*=\s*50/);
+  assert.match(script, /role="progressbar"/);
+  assert.match(script, /aria-valuenow/);
+  assert.match(script, /data-fillbar-progress/);
+});
+
+test("clicking a fill bar animates from empty to full over three seconds", () => {
+  assert.match(script, /DURATION_MS\s*=\s*3000/);
+  assert.match(script, /requestAnimationFrame/);
+  assert.match(script, /addEventListener\("click"/);
+});
+
+test("Download action displays its pending label over the progress fill", () => {
+  assert.match(script, /DOWNLOADING…/);
+  assert.match(script, /DOWNLOADED/);
+  assert.match(script, /data-fillbar-download/);
+  assert.match(script, /data-fillbar-label/);
+});
+
+test("progress fill and empty track use primary color roles without an internal divider", () => {
+  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*color-mix\(in srgb,\s*var\(--sc-primary\)\s*25%/s);
+  assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*background:\s*var\(--sc-primary\)/s);
+  assert.match(css, /transition:\s*width\s+3000ms/);
+  assert.doesNotMatch(css, /\.sc-fillbar-(?:track|progress)[^}]*border-(?:left|right):/s);
+});
+
+test("StudioFillBar renderer parses as browser JavaScript", () => {
+  const result = spawnSync(process.execPath, ["--check", new URL("../studio-fillbar.js", import.meta.url).pathname], { encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("StudioFillBar stylesheet has balanced rule blocks", () => {
+  assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length);
+});
