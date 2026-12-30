@@ -22,11 +22,11 @@ test("calendar thumbnail event chip is catalogued as an all-eight-tier reusable 
 
 test("calendar chip uses the shared mountain artwork for its thumbnail split face", async () => {
   const source = await read("calendar-thumbnail-event-chip.js");
-  const artwork = await read("thumbnail-artwork.js");
+  const artwork = await read("studio-thumbnail-container.js");
   const css = await read("calendar-thumbnail-event-chip.css");
-  assert.ok(source.includes("StudioThumbnailArtwork?.createDetailed"));
+  assert.ok(source.includes("StudioThumbnailContainer?.createPlaceholder"));
   assert.ok(source.includes("sc-calendar-thumbnail-event-chip__mountain-art"));
-  assert.ok(artwork.includes("function createDetailed"));
+  assert.ok(artwork.includes("function createPlaceholder"));
   assert.ok(css.includes(".sc-calendar-thumbnail-event-chip__mountain-art"));
   assert.ok(css.includes("width:100%"));
   assert.ok(css.includes("height:100%"));
