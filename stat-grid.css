@@ -17,6 +17,9 @@
   align-items:stretch;
   width:100%;
   min-width:0;
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
   border:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
   border-bottom:var(--sc-stroke) solid var(--sc-border);
@@ -27,10 +30,11 @@
 .sc-stat-badge > .sc-rail {
   grid-row:1;
   grid-column:1;
-  width:var(--sc-rail-size);
-  min-width:var(--sc-rail-size);
-  max-width:var(--sc-rail-size);
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
   height:100%;
+  aspect-ratio:auto;
   border-right:var(--sc-stroke) solid var(--sc-border);
 }
 .sc-stat-badge-face {
