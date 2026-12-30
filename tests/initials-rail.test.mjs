@@ -96,10 +96,11 @@ test("C4 supports profile-image badges with tier-matched circular geometry", () 
   assert.match(avatarRule,/top:\s*50%/);
   assert.match(avatarRule,/translateY\(-50%\)/);
   assert.match(css,/data-avatar=["']true["'][^}]*border-left-color:\s*transparent/s);
+  assert.match(css,/data-avatar=["']true["'][^}]*overflow:\s*visible/s);
 });
 
 test("C4 profile-image badge keeps initials content clear of the overlapping avatar", () => {
   assert.match(css,/data-avatar=["']true["'][^}]*padding-left:\s*calc\(var\(--sc-height\)\s*\*\s*\.5\s*\+/s);
-  assert.match(source,/image\.alt\s*=\s*String\(avatarAlt\)/);
+  assert.match(source,/image\.alt\s*=\s*accessibleAvatar/);
   assert.match(source,/image\.src\s*=\s*String\(avatarSrc\)/);
 });
