@@ -38,9 +38,9 @@ test("immutable child-origin tiers resolve to canonical Studio tiers across all 
   for (const origin of Object.keys(expected)) {
     assert.deepEqual(tiers.map(composition => resolve(origin, composition)), expected[origin], origin);
   }
-  assert.match(html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist")), /scaledTier\('compact',size\)/);
-  assert.match(html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor")), /scaledTier\('compact',size\)/);
-  assert.match(html.slice(html.indexOf("function statGrid("), html.indexOf("function slot(")), /scaledTier\('compact',size\).*scaledTier\('micro',size\)/);
+  assert.match(html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist")), /scaledTier\('compact',size(?:,referenceTier)?\)/);
+  assert.match(html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor")), /scaledTier\('compact',size(?:,referenceTier)?\)/);
+  assert.match(html.slice(html.indexOf("function statGrid("), html.indexOf("function slot(")), /scaledTier\('compact',size(?:,referenceTier)?\).*scaledTier\('micro',size\)/);
 });
 
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
@@ -53,7 +53,7 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /sv-kcl-row/);
   assert.match(composition, /module\(/);
-  assert.match(composition, /scaledTier\('compact',size\)/);
+  assert.match(composition, /scaledTier\('compact',size(?:,referenceTier)?\)/);
   assert.match(composition, /size:controlTier/);
   assert.match(html, /data-size="\$\{size\}"/);
   assert.match(composition, /--kcl-control-h:/);
@@ -78,7 +78,7 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   assert.match(editor, /sv-kte-add/);
   assert.match(editor, /cls:'sv-kte-add'/);
   assert.match(editor, /closest\('\.sv-kte-add'\)/);
-  assert.match(editor, /scaledTier\('compact',size\)/);
+  assert.match(editor, /scaledTier\('compact',size(?:,referenceTier)?\)/);
   assert.match(html, /function squareIconButton\(/);
   assert.match(html, /class="sv-t sv-square-icon-button/);
   assert.match(html, /\.sv-kte \.sv-cb-x\{[^}]*border-radius:var\(--radius\)/);
@@ -116,7 +116,7 @@ test("C1 card is a Standard-reference composition with tiered Mini-origin child 
   assert.match(c1, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.match(card, /referenceTier=o\.referenceTier\|\|'standard'/);
   assert.match(c1, /tiers:ALL/);
-  assert.match(card, /const childTier=scaledTier\('mini',compositionTier\)/);
+  assert.match(card, /const childTier=scaledTier\('mini',compositionTier(?:,referenceTier)?\)/);
   assert.match(card, /tag\(f\.label,\{tier:childTier,solid:true,key:f\.key\}\)/);
   assert.match(card, /tag\(t,\{tier:childTier,solid:true\}\)/);
   assert.doesNotMatch(card, /size:20|size:16/);
@@ -132,7 +132,7 @@ test("C5 stat grid is new and scales its value and label from immutable child ti
   assert.match(c5, /New Stat Grid composition/i);
   assert.match(c5, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.doesNotMatch(c5, /Audit SubToolboxKpiCard/);
-  assert.match(grid, /scaledTier\('compact',size\)/);
+  assert.match(grid, /scaledTier\('compact',size(?:,referenceTier)?\)/);
   assert.match(grid, /scaledTier\('micro',size\)/);
   assert.match(grid, /data-size="\$\{valueTier\}"/);
   assert.match(grid, /data-size="\$\{labelTier\}"/);
@@ -158,7 +158,7 @@ test("C1 Kanban card resolves its child primitives from immutable Mini origins a
   assert.match(c1, /tiers:ALL/);
   assert.match(c1, /render:s=>/);
   assert.match(c1, /compositionTier:s/);
-  assert.match(card, /scaledTier\('mini',compositionTier\)/);
+  assert.match(card, /scaledTier\('mini',compositionTier(?:,referenceTier)?\)/);
   assert.match(card, /studioDivision\(\{value:c\.prio/);
   assert.match(card, /data-size="\$\{compositionTier\}"/);
   assert.doesNotMatch(card, /class="sv-prio"|class="sv-card-top"[^>]*>\s*<div class="sv-prio"/);
