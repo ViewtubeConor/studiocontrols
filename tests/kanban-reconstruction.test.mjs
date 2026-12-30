@@ -29,6 +29,7 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   assert.match(a12, /new standalone Kanban checklist composition/i);
   assert.doesNotMatch(a12, /interactive-checklist\.js|interactive-checklist\.css/i);
   assert.match(a12, /status:'PROVISIONAL'/);
+  assert.match(a12, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.match(a12, /initKanbanChecklist/);
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /sv-kcl-row/);
@@ -49,6 +50,7 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   const a8 = html.slice(html.indexOf("add({id:'A8'"), html.indexOf("add({id:'A9'"));
   assert.match(a8, /New Kanban tag-editor composition/i);
   assert.match(a8, /status:'PROVISIONAL'/);
+  assert.match(a8, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.match(a8, /initKanbanTagEditor/);
   const editor = html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist"));
   assert.match(editor, /module\(/);
@@ -92,6 +94,8 @@ test("C1 card is a Standard-reference composition with tiered Mini-origin child 
   const c1 = html.slice(html.indexOf("add({id:'C1'"), html.indexOf("add({id:'C2'"));
   const card = html.slice(html.indexOf("function cardTag("), html.indexOf("const KB="));
   assert.match(c1, /Standard is the immutable composition reference tier/i);
+  assert.match(c1, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
+  assert.match(card, /referenceTier=o\.referenceTier\|\|'standard'/);
   assert.match(c1, /tiers:ALL/);
   assert.match(card, /const childTier=scaledTier\('mini',compositionTier\)/);
   assert.match(card, /cardTag\(f\.label,\{size:childTier,key:f\.key\}\)/);
@@ -106,6 +110,7 @@ test("C5 stat grid is new and scales its value and label from immutable child ti
   const c5 = html.slice(html.indexOf("add({id:'C5'"), html.indexOf("add({id:'C6'"));
   const grid = html.slice(html.indexOf("function statGrid("), html.indexOf("function slot("));
   assert.match(c5, /New Stat Grid composition/i);
+  assert.match(c5, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.doesNotMatch(c5, /Audit SubToolboxKpiCard/);
   assert.match(grid, /scaledTier\('compact',size\)/);
   assert.match(grid, /scaledTier\('micro',size\)/);
