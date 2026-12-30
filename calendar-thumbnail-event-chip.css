@@ -1,6 +1,5 @@
-/* Calendar Thumbnail Event Chip — source structure adapted from
-   ViewTube's StudioCalendarThumbnailEventChip. The chip inherits the selected
-   global tier; only the media panel owns a fixed 16:9 ratio exception. */
+/* Calendar Thumbnail Event Chip: the outer Element inherits global Studio
+   tokens; only its media face is a scoped 16:9 geometry exception. */
 .sc-calendar-thumbnail-event-chip {
   display:flex;
   box-sizing:border-box;
@@ -24,17 +23,14 @@
   text-transform:var(--sc-case);
   -webkit-text-stroke:var(--sc-text-stroke) var(--sc-border);
 }
-button.sc-calendar-thumbnail-event-chip {
-  cursor:pointer;
-}
-.sc-calendar-thumbnail-event-chip[data-selected="true"] {
-  background:var(--sc-secondary);
-}
+button.sc-calendar-thumbnail-event-chip { cursor:pointer; }
+.sc-calendar-thumbnail-event-chip[data-selected="true"] { background:var(--sc-secondary); }
+
 .sc-calendar-thumbnail-event-chip__media {
-  display:grid;
+  display:block;
+  position:relative;
   flex:0 0 auto;
   align-self:stretch;
-  place-items:center;
   width:calc(var(--sc-height) * 16 / 9);
   height:100%;
   min-width:0;
@@ -42,26 +38,18 @@ button.sc-calendar-thumbnail-event-chip {
   border-right:var(--sc-stroke) solid var(--sc-border);
   background:var(--sc-secondary);
 }
-.sc-calendar-thumbnail-event-chip__media[data-thumbnail-ratio="16:9"] {
-  aspect-ratio:16 / 9;
-}
+.sc-calendar-thumbnail-event-chip__media[data-thumbnail-ratio="16:9"] { aspect-ratio:16 / 9; }
 .sc-calendar-thumbnail-event-chip__image,
-.sc-calendar-thumbnail-event-chip__placeholder-art,
 .sc-calendar-thumbnail-event-chip__mountain-art {
   display:block;
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
-  object-fit:cover;
-}
-.sc-calendar-thumbnail-event-chip__placeholder-art {
-  width:42%;
-  height:42%;
-  color:#000;
-  -webkit-text-stroke:0;
-}
-.sc-calendar-thumbnail-event-chip__mountain-art {
   max-width:none;
   max-height:none;
+  object-fit:cover;
+  object-position:center;
 }
 .sc-calendar-thumbnail-event-chip__body {
   display:flex;
@@ -70,6 +58,7 @@ button.sc-calendar-thumbnail-event-chip {
   justify-content:space-between;
   gap:calc(var(--sc-stroke) * 2);
   min-width:0;
+  overflow:hidden;
   padding-inline:calc(var(--sc-stroke) * 2);
 }
 .sc-calendar-thumbnail-event-chip__label,
@@ -79,66 +68,108 @@ button.sc-calendar-thumbnail-event-chip {
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.sc-calendar-thumbnail-event-chip__label {
-  flex:1 1 auto;
-}
+.sc-calendar-thumbnail-event-chip__label { flex:1 1 auto; }
 .sc-calendar-thumbnail-event-chip__status {
   flex:0 1 auto;
   max-width:34%;
   font-size:calc(var(--sc-font-size) * .62);
 }
 
-/* Catalog-row variant: preserve the same thumbnail/split geometry, but use the
-   Vault Asset Grid / Video Catalog title-and-metadata hierarchy in the text face. */
-.sc-calendar-thumbnail-event-chip__body--catalog-row {
+/* Catalog-row face is a distinct white field, not the default chip text field.
+   Its title and icon badges follow the open Video Catalog row hierarchy. */
+.sc-calendar-thumbnail-event-chip__catalog-surface {
+  --sc-calendar-catalog-scale:clamp(.38,calc(var(--sc-height) / 44px),1);
   display:grid;
+  flex:1 1 auto;
+  grid-template-columns:minmax(0,1fr);
   grid-template-rows:minmax(0,1fr) auto;
-  align-content:center;
+  align-content:stretch;
   justify-content:stretch;
-  align-items:end;
-  gap:3px;
-  padding:4px 8px;
+  align-items:stretch;
+  gap:calc(3px * var(--sc-calendar-catalog-scale));
+  box-sizing:border-box;
+  min-width:0;
+  height:100%;
+  padding:calc(4px * var(--sc-calendar-catalog-scale)) calc(8px * var(--sc-calendar-catalog-scale));
+  overflow:hidden;
+  background:#fff;
+  color:#000;
+  -webkit-text-stroke:0;
 }
-.sc-calendar-thumbnail-event-chip[data-text-style="catalog-row"] .sc-calendar-thumbnail-event-chip__label {
-  grid-column:auto;
+.sc-calendar-thumbnail-event-chip__catalog-title {
+  grid-column:1;
   grid-row:1;
   align-self:end;
   display:-webkit-box;
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
   line-clamp:2;
+  box-sizing:border-box;
   width:100%;
+  min-width:0;
   max-height:100%;
   padding:0;
   overflow:hidden;
-  white-space:normal;
-  overflow-wrap:anywhere;
-  text-overflow:clip;
+  color:#000;
+  font-family:var(--sc-font);
   font-size:calc(var(--sc-font-size) * .42);
   font-weight:1000;
   line-height:1;
   letter-spacing:0;
+  text-align:left;
+  text-overflow:clip;
   text-transform:uppercase;
+  white-space:normal;
+  overflow-wrap:anywhere;
   -webkit-text-stroke:.35px #000;
 }
-.sc-calendar-thumbnail-event-chip[data-text-style="catalog-row"] .sc-calendar-thumbnail-event-chip__status {
-  grid-column:auto;
+.sc-calendar-thumbnail-event-chip__catalog-badges {
+  grid-column:1;
   grid-row:2;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:calc(4px * var(--sc-calendar-catalog-scale));
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  transform:none;
+}
+.sc-calendar-thumbnail-event-chip__catalog-badge {
+  --vt-sl-tag-h:calc(16px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-border:calc(2px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-radius:calc(4px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-font:calc(10px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-icon:calc(10px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-icon-stroke:2.75;
+  --vt-sl-tag-pad:calc(4px * var(--sc-calendar-catalog-scale));
+  --vt-sl-tag-gap:calc(3px * var(--sc-calendar-catalog-scale));
+  --vt-spectrum-tag-color:var(--sc-primary);
+  --vt-spectrum-tag-text:#000;
+  --vt-spectrum-tag-fill:color-mix(in srgb,var(--vt-spectrum-tag-color) 35%,white);
   display:inline-flex;
   align-items:center;
-  justify-self:start;
+  gap:var(--vt-sl-tag-gap);
   box-sizing:border-box;
-  width:max-content;
+  flex:0 1 auto;
+  height:var(--vt-sl-tag-h);
+  min-width:0;
   max-width:100%;
-  height:16px;
   margin:0;
-  padding:0 5px;
+  padding:0 var(--vt-sl-tag-pad);
   overflow:hidden;
-  border:2px solid color-mix(in srgb,var(--sc-secondary) 50%,white);
-  border-radius:4px;
-  background:color-mix(in srgb,var(--sc-secondary) 35%,white);
-  color:var(--sc-secondary);
-  font-size:10px;
+  border:var(--vt-sl-tag-border) solid color-mix(in srgb,var(--vt-spectrum-tag-color) 50%,var(--vt-spectrum-tag-fill));
+  border-radius:var(--vt-sl-tag-radius);
+  background:var(--vt-spectrum-tag-fill);
+  color:#000;
+  font-family:var(--sc-font);
+  font-size:var(--vt-sl-tag-font);
   font-weight:1000;
   line-height:1;
   letter-spacing:0;
@@ -147,8 +178,27 @@ button.sc-calendar-thumbnail-event-chip {
   white-space:nowrap;
   -webkit-text-stroke:0;
 }
-.sc-calendar-thumbnail-event-chip[data-text-style="catalog-row"] .sc-calendar-thumbnail-event-chip__body:not(:has(.sc-calendar-thumbnail-event-chip__status)) {
-  grid-template-rows:1fr;
+.sc-calendar-thumbnail-event-chip__catalog-badge[data-tone="secondary"] { --vt-spectrum-tag-color:var(--sc-secondary); }
+.sc-calendar-thumbnail-event-chip__badge-icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  width:var(--vt-sl-tag-icon);
+  height:var(--vt-sl-tag-icon);
+}
+.sc-calendar-thumbnail-event-chip__badge-icon svg {
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--vt-sl-tag-icon-stroke);
+}
+.sc-calendar-thumbnail-event-chip__badge-text {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:clip;
 }
 .sc-calendar-thumbnail-event-chip:focus-visible {
   outline:var(--sc-focus) solid var(--sc-secondary);
@@ -172,8 +222,5 @@ button.sc-calendar-thumbnail-event-chip {
 }
 @media (prefers-reduced-motion:reduce) {
   .sc-calendar-thumbnail-event-chip,
-  .sc-calendar-thumbnail-event-chip * {
-    animation:none;
-    transition:none;
-  }
+  .sc-calendar-thumbnail-event-chip * { animation:none; transition:none; }
 }
