@@ -17,8 +17,8 @@ test("composition is registered in Compositions and cross-linked from Modules", 
 test("every composition building block and module is assigned the Standard tier", async () => {
   const js = await read("../thumbnail-textarea-segmented-composition.js");
   assert.ok(js.includes('composition.dataset.size = "standard"'));
-  assert.ok(js.includes('composition.dataset.sizeTierBase = "standard"'));
-  assert.ok(js.includes('composition.dataset.sizeTierPolicy = "preserve-ratios"'));
+  assert.ok(js.includes('shell.dataset.sizeTierBase = "standard"'));
+  assert.ok(js.includes('shell.dataset.sizeTierPolicy = "preserve-ratios"'));
   assert.ok(js.includes('node.dataset.size = "standard"'));
   assert.ok(js.includes('node.dataset.sizeTierOrigin = "standard"'));
   for (const selector of [".sc-ms-section", ".sc-ms-header", ".sc-ms-rail", ".sc-ms-label", ".sc-ms-panel", ".sc-ms-panel-inner", ".sc-segmented-row", ".sc-thumbnail-module-panel", ".sc-module-head"]) {
@@ -58,6 +58,9 @@ test("title editor remains disguised at rest and revealed on hover or explicit a
   assert.ok(css.includes(":hover"));
   assert.ok(css.includes(".sc-title-editing"));
   assert.ok(css.includes("@media (hover:none)"));
+  assert.ok(js.includes("shell.insertBefore(titleInput, composition)"));
+  assert.ok(js.includes("host.append(shell)"));
+  assert.ok(css.includes(".sc-thumbnail-textarea-segmented-shell:hover > .sc-composition-title-input"));
 });
 
 test("composition CSS keeps canonical Standard geometry and the thumbnail 16:9 ratio", async () => {
