@@ -7,7 +7,7 @@
     return window.StudioThumbnailArtwork.createPlaceholder(tone, "sc-thumbnail-container__placeholder-art");
   }
 
-  function create({ src = "", alt = "Thumbnail preview", aspectRatio = "16:9", placeholderTone = 0 } = {}) {
+  function create({ src = "", alt = "Thumbnail preview", aspectRatio = "16:9", placeholderTone = 0, detailedPlaceholder = false } = {}) {
     if (!Object.prototype.hasOwnProperty.call(RATIOS, aspectRatio)) {
       throw new TypeError("Unsupported Thumbnail Container aspect ratio: " + aspectRatio);
     }
@@ -37,7 +37,7 @@
       media.classList.add("is-placeholder");
       media.setAttribute("role", "img");
       media.setAttribute("aria-label", alt || "Thumbnail artwork placeholder");
-      media.innerHTML = createPlaceholder(placeholderTone);
+      media.innerHTML = detailedPlaceholder && window.StudioThumbnailArtwork.createDetailedPlaceholder\n        ? window.StudioThumbnailArtwork.createDetailedPlaceholder(placeholderTone, "sc-thumbnail-container__placeholder-art sc-thumbnail-container__placeholder-art--detailed")\n        : createPlaceholder(placeholderTone);
     }
 
     frame.append(media);
@@ -79,7 +79,7 @@
     module.dataset[attribute] = split;
     // Keep the canonical module header and split rails, but make the body
     // media-only: remove all factory-provided text, copy and nested content.
-    const preview = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone });
+    const preview = create({ aspectRatio: "16:9", alt: label + " thumbnail", placeholderTone: tone, detailedPlaceholder: true });
     preview.classList.add("sc-thumbnail-container-module-preview");
     body.replaceChildren(preview);
     const stage = document.createElement("article");
