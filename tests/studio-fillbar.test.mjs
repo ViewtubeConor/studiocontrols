@@ -30,13 +30,13 @@ test("one StudioFillBar family exposes five split layouts and one Download actio
   ]) {
     assert.ok(script.includes('"'+variant+'"'), "missing variant " + variant);
   }
-  assert.match(script, /data-primitive="StudioFillBar"/);
+  assert.match(script, /data-primitive = "StudioFillBar"|data-primitive = "StudioFillBar"/);
   assert.match(script, /data-fillbar-variant/);
 });
 
 test("static previews start at 50 percent and expose accessible progress values", () => {
   assert.match(script, /DEFAULT_PROGRESS\s*=\s*50/);
-  assert.match(script, /role",\s*"progressbar"/);
+  assert.match(script, /role="progressbar"/);
   assert.match(script, /aria-valuenow/);
   assert.match(script, /data-fillbar-progress/);
 });
