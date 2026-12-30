@@ -107,7 +107,7 @@ window.StudioInputPrimitive = Object.freeze({
 const StudioTextArea = (id) => `<div class="sc-textarea-family" data-primitive="StudioTextArea"><div class="sc-family-versions">SIMPLE</div><div class="sc-textarea-variants"><div class="sc-textarea-specimen"><textarea id="${id}-simple" class="sc-textarea" data-vt-studio-control="true" data-vt-studio-field-kind="textarea" data-size="standard" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="TYPE HERE" aria-label="STUDIO UI"></textarea></div></div></div>`;
 
 
-const StudioDropdown = (split, id) => {
+const createStudioDropdownMarkup = (split, id) => {
   const left = split === "left" || split === "double" ? rail("list-filter", "start") : "";
   const right = rail("chevron", "end", 'data-chevron-rail="true"');
   const option = (value, label, selected) => `<button class="sc-option" type="button" role="option" aria-selected="${selected}" data-value="${value}"><span class="sc-option-label" data-text-base="${label}">${label}</span></button>`;
@@ -123,6 +123,12 @@ const StudioDropdown = (split, id) => {
       </div>
     </div>`;
 };
+
+
+const StudioDropdown = (split, id) => createStudioDropdownMarkup(split, id);
+window.StudioDropdownPrimitive = Object.freeze({
+  create: (split = "right", id = "studio-dropdown-menu") => createStudioDropdownMarkup(split, id)
+});
 
 
 
@@ -1007,6 +1013,13 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     dropdown.querySelector("[data-vt-studio-dropdown-value]").dataset.textBase = option.querySelector(".sc-option-label").dataset.textBase;
     applyTextFormat(document.querySelector("#text-format").value);
     dropdown.querySelectorAll('[role="option"]').forEach((item) => item.setAttribute("aria-selected", String(item === option)));
+    if (dropdown.matches("[data-kanban-stage-dropdown]")) {
+      dropdown.dataset.selectedStage = option.dataset.value;
+      dropdown.dispatchEvent(new CustomEvent("studio-dropdown-change", {
+        bubbles: true,
+        detail: { value: option.dataset.value, label: option.querySelector(".sc-option-label")?.dataset.textBase || "" }
+      }));
+    }
     closeDropdown(dropdown, true);
   }
 });
