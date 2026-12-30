@@ -48,10 +48,10 @@
 
 - Pin toggles use a black active cell and white filled pin glyph. Pinned rows move to the top in stable original order, with a 240ms FLIP transition and reduced-motion handling.
 - X-checkbox selection supports shift-range selection in the current pinned order. Select-all exposes unchecked, mixed and checked states.
-- Ratio controls switch between 1:1 and 16:9 previews.
-- Selection count is exposed through a live status; pin changes are announced through a separate polite live region.
+- The library composition has no toolbar, ratio toggle or selection-count strip; its 16:9 thumbnail ratio is fixed.
+- Selection state is exposed through each checkbox's `aria-checked`; pin changes are announced through the visually hidden polite live region.
 - Interactive controls retain native button semantics, accessible names, pressed/checked state and visible focus styling.
 
 ## Verification contract
 
-Source tests cover registration, load order, reused source contracts, geometry tokens, title clamp, ratio default, pin path, stable ordering and live status. The full verification gate also requires runtime browser inspection and measurement at all eight global tiers: header height, Supreme row face plus seam, Standard badge face, pin target remainder and title line count. Source tests do not certify visual geometry or runtime interactions.
+Source tests cover registration, load order, reused source contracts, geometry tokens, title clamp, fixed 16:9 ratio, hidden-container refitting, toolbar removal, pin path and stable ordering. The full verification gate also requires runtime browser inspection and measurement at all eight global tiers: header height, Supreme row face plus seam, Standard badge face, pin target remainder and title line count. Source tests do not certify visual geometry or runtime interactions.
