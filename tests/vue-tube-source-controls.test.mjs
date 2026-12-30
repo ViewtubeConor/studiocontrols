@@ -17,7 +17,7 @@ test("VueTube source controls are loaded after the shared Studio icon and primit
 
 test("the active SplitAccordion source is ported and the retired SplitRailAccordion is not restored", () => {
   assert.ok(js.includes("sc-split-accordion"));
-  for (const key of ["ArrowRight", "ArrowLeft", "Home", "End", "ResizeObserver", "prefers-reduced-motion"]) assert.ok(js.includes(key));
+  for (const key of ["ArrowRight", "ArrowLeft", "Home", "End", "ResizeObserver", "prefers-reduced-motion", "planTrain", "trainWidthsAt", "easeTrainInverse"]) assert.ok(js.includes(key));
   assert.ok(docs.includes("StudioSplitAccordion"));
   assert.ok(docs.includes("retired StudioSplitRailAccordion"));
 });
