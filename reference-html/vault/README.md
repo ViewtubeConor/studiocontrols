@@ -59,3 +59,8 @@ Keep the document independently openable, with responsive viewport metadata and 
 ## Vault Studio Components reconstruction
 
 - `vault-studio-components-reconstruction.html` — standalone exploratory reconstruction of the requested Vault Studio source designs from `vault-studio-components.html`, sections 3, 6, 13, 17, 18 and 24. Includes all four Progress Bar variants, standalone Drop Zone, Import composition, Workbench Slider Bars, rounded aspect-ratio segmented group, individual Storyboard Thumbnail and reel, Color Picker Row, and Spectrum Strip. Production implementation: `vault-studio-components.js` / `vault-studio-components.css`; contract: `docs/vault-studio-components.md`; tests: `tests/vault-studio-components.test.mjs`.
+
+## Vault Split Rail Grid v4 — Split Rail Icon Grid
+
+- `vault-asset-grid-split-rail-v4.html` — user-provided, self-contained exploratory HTML reference, dated 2026-12-30. It establishes the six-column split-rail layout, mixed Standard/Supreme geometry, thumbnail ratio control, fitted two-line title column, metadata badges, spectrum tags, pin-to-top FLIP behavior and shift-range selection.
+- Status: exploratory reference only; it is not production parity evidence. Production implementation is the separate `vault-split-grid.js` / `vault-split-grid.css` composition. Requires CSS subgrid.
