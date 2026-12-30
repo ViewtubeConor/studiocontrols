@@ -11,9 +11,11 @@ Use this guide when creating, extending, refining, repairing, reorganizing or au
 
 This is not a ViewTube React authoring guide. Do not add React, TSX, a ViewTube runtime dependency, a build system or a runtime package merely to imitate the upstream implementation.
 
-Read the Design System Foundation for the system architecture and the Global Defaults & Exception Index for exact shared values and registered exceptions.
+Use the [Global Source of Truth](./STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md) for normative global rules and `tokens.css` for executable token values. Follow the [Agent Operating Manual](./skills/studio-controls-intelligence/references/agent-operating-manual.md) for the end-to-end workflow. Use the [classification decision tree](./skills/studio-controls-intelligence/references/design-classification-decision-tree.md) before choosing an architecture; load specialist references for the exact design and property being changed.
 
 ## 2. Before editing
+
+The Agent Operating Manual defines the required sequence. This guide supplies repository-specific authoring conventions; it is not a second source of global design rules. For a material new design or a changed contract, use `docs/skills/studio-controls-intelligence/templates/design-specification.md`. For acceptance checks, use `docs/skills/studio-controls-intelligence/references/verification-gates.md`.
 
 ### 2.1 Establish the repository state
 
