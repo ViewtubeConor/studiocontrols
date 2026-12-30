@@ -39,3 +39,202 @@
 @keyframes sc-upload-breathe { 0%,100% { opacity:.06; } 45% { opacity:.38; } }
 @keyframes sc-upload-core { 0%,100% { scale:1; } 45% { scale:.975; } }
 @media (prefers-reduced-motion:reduce) { .sc-upload-disc img { transition:none; } .sc-upload-layer { animation:none; } }
+
+
+/* Publisher variant — faithful port of the Video Publisher / Studio Hub upload canvas.
+   It is opt-in and leaves the existing default upload frame untouched. */
+@property --sc-upload-publisher-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.sc-upload-frame[data-variant="publisher"] {
+  --sc-upload-publisher-angle: 0deg;
+  --sc-upload-publisher-step: clamp(4px, 1cqw, 6px);
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  container-type: inline-size;
+  border-radius: calc(var(--sc-radius) * 2);
+  background: conic-gradient(
+    from var(--sc-upload-publisher-angle),
+    var(--pair-a),
+    color-mix(in srgb, var(--pair-a) 50%, var(--pair-b)),
+    var(--pair-b),
+    var(--pair-a)
+  );
+  animation: sc-upload-publisher-spin 4s linear infinite;
+}
+.sc-upload-frame[data-variant="publisher"][data-dragging="true"] {
+  animation-duration: 1.6s;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-inset {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #000;
+  border-radius: calc(var(--sc-radius) * 1.5);
+  background: #fff;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-inset::before,
+.sc-upload-frame[data-variant="publisher"] .sc-upload-inset::after {
+  position: absolute;
+  z-index: 2;
+  inset: 4px;
+  content: "";
+  border: 4px solid var(--pair-a);
+  border-radius: calc(var(--sc-radius) * .8);
+  pointer-events: none;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-inset::after {
+  inset: 8px;
+  border: 2px solid var(--pair-b);
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-center {
+  border: var(--sc-stroke) solid var(--pair-a);
+  border-radius: var(--sc-radius);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--pair-b) 24%, white),
+    color-mix(in srgb, var(--pair-a) 24%, white)
+  );
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-disc {
+  width: 68.75cqw;
+  height: 68.75cqw;
+  max-width: none;
+  border: var(--sc-stroke) solid #000;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--sc-upload-publisher-angle),
+    var(--pair-a),
+    var(--pair-b),
+    var(--pair-a)
+  );
+  animation: sc-upload-publisher-spin 4s linear infinite reverse;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-disc::before,
+.sc-upload-frame[data-variant="publisher"] .sc-upload-disc::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -7px;
+  border: 4px solid var(--pair-a);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-disc::after {
+  inset: -13px;
+  border: 2px solid var(--pair-b);
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-disc > svg {
+  width: 43%;
+  height: 43%;
+  stroke-width: 2.4;
+  animation: sc-upload-publisher-nudge 1.6s ease-in-out infinite;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-badge {
+  bottom: 6%;
+  width: min(66%, 100%);
+  min-height: var(--sc-height);
+  height: auto;
+  grid-template-columns: var(--sc-rail-size) minmax(0, 1fr) var(--sc-rail-size);
+  border: var(--sc-stroke) solid #000;
+  border-radius: var(--sc-radius);
+  background: color-mix(in srgb, var(--pair-a) 50%, white);
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-badge > span:nth-child(2) {
+  min-width: 0;
+  padding: 4px 8px;
+  overflow: hidden;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  text-overflow: clip;
+  line-height: 1;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-badge[data-two-line="true"] > span:nth-child(2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-block: 2px;
+  font-size: calc(var(--sc-font-size) * .5);
+  line-height: 1.05;
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-publisher-rail {
+  background: var(--pair-b);
+}
+.sc-upload-frame[data-variant="publisher"] .sc-upload-publisher-rail svg {
+  width: min(16px, calc(var(--sc-icon-size) * .65));
+  height: min(16px, calc(var(--sc-icon-size) * .65));
+}
+.sc-upload-frame[data-variant="publisher"][data-mode="image"] .sc-upload-center,
+.sc-upload-frame[data-variant="publisher"][data-mode="video"] .sc-upload-center {
+  display: grid;
+  place-items: center;
+}
+.sc-upload-frame[data-variant="publisher"][data-mode="image"] .sc-upload-disc,
+.sc-upload-frame[data-variant="publisher"][data-mode="video"] .sc-upload-disc {
+  position: relative;
+  inset: auto;
+  width: 68.75cqw;
+  height: 68.75cqw;
+  border: var(--sc-stroke) solid #000;
+  border-radius: 50%;
+  background: conic-gradient(from var(--sc-upload-publisher-angle), var(--pair-a), var(--pair-b), var(--pair-a));
+}
+.sc-upload-frame[data-variant="publisher"][data-mode="image"] .sc-upload-disc img,
+.sc-upload-frame[data-variant="publisher"][data-mode="video"] .sc-upload-disc video {
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+}
+.sc-upload-frame[data-variant="publisher"][data-mode="image"] .sc-upload-disc svg,
+.sc-upload-frame[data-variant="publisher"][data-mode="video"] .sc-upload-disc svg {
+  display: none;
+}
+.sc-upload-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.sc-upload-variant {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.sc-upload-variant-label {
+  color: #555;
+  font-size: 10px;
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: .06em;
+}
+@keyframes sc-upload-publisher-spin {
+  to { --sc-upload-publisher-angle: 360deg; }
+}
+@keyframes sc-upload-publisher-nudge {
+  0%, 100% { translate: 0 2px; }
+  50% { translate: 0 -4px; }
+}
+@media (max-width: 680px) {
+  .sc-upload-variant-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-upload-frame[data-variant="publisher"],
+  .sc-upload-frame[data-variant="publisher"] *,
+  .sc-upload-frame[data-variant="publisher"]::before,
+  .sc-upload-frame[data-variant="publisher"]::after {
+    animation: none;
+    transition: none;
+  }
+}
