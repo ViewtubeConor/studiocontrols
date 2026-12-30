@@ -20,7 +20,7 @@ test("calendar thumbnail event chip is catalogued as an all-eight-tier reusable 
   assert.ok(testSource.includes("status"));
 });
 
-test("calendar chip uses the shared mountain artwork for its thumbnail split face", async () => {
+test("calendar chip uses the original shared mountain artwork for its thumbnail split face", async () => {
   const source = await read("calendar-thumbnail-event-chip.js");
   const artwork = await read("studio-thumbnail-container.js");
   const css = await read("calendar-thumbnail-event-chip.css");
@@ -43,11 +43,12 @@ test("catalog-row text variant follows the Video Catalog title and metadata hier
   assert.ok(css.includes('data-text-style="catalog-row"'));
   assert.ok(css.includes("font-size:calc(var(--sc-font-size) * .42)"));
   assert.ok(css.includes("font-weight:1000"));
-  assert.ok(gallery.includes("textStyle: "catalog-row""));
+  assert.ok(gallery.includes('textStyle: "catalog-row"'));
 });
 
 test("thumbnail event chip inherits global tier geometry and retains the scoped 16:9 media exception", async () => {
   const css = await read("calendar-thumbnail-event-chip.css");
+  const gallery = await read("studio-reusable-elements.js");
   assert.ok(css.includes("var(--sc-height)"));
   assert.ok(css.includes("var(--sc-stroke)"));
   assert.ok(css.includes("var(--sc-radius)"));
@@ -56,6 +57,9 @@ test("thumbnail event chip inherits global tier geometry and retains the scoped 
   assert.ok(css.includes("aspect-ratio:16 / 9"));
   assert.ok(css.includes("height:100%"));
   assert.ok(css.includes("width:calc(var(--sc-height) * 16 / 9)"));
+  assert.ok(gallery.includes('geometryException: "thumbnail-media-16:9"'));
+  assert.ok(css.includes('data-thumbnail-ratio="16:9"'));
+  assert.ok(css.includes("flex:0 0 auto"));
   assert.doesNotMatch(css, /color-mix\([^;]*var\(--sc-primary/);
   assert.doesNotMatch(css, /aspect-ratio:\s*1\s*\/\s*1/);
 });
