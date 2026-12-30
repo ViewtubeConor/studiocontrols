@@ -33,8 +33,8 @@ test("detailed large artwork preserves the exact scaled composition and is used 
  const art=await read("thumbnail-artwork.js"), container=await read("studio-thumbnail-container.js");
  assert.ok(art.includes('viewBox="0 0 640 360"'));
  assert.ok(art.includes('cx="488" cy="104" r="52"'));
- assert.ok(art.includes('M0 360V232l128-88 144 112 120-72 248 120v56z'));
- assert.ok(art.includes('M0 360V296l160-48 176 56 304-72v128z'));
+ assert.ok(art.includes('M0 360V272L140 136 244 240 364 100 640 304V360Z'));
+ assert.ok(art.includes('M0 360V292L132 196 220 272 364 168 496 272 580 216 640 272V360Z'));
  assert.ok(container.includes('detailedPlaceholder: true'));
  assert.match(container,/detailedPlaceholder && window\.StudioThumbnailArtwork\.createDetailedPlaceholder/);
  assert.ok(container.includes('createPlaceholder(placeholderTone)'));
