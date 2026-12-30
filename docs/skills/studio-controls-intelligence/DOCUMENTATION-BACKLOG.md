@@ -267,9 +267,9 @@ Source: `reference-html/studio-controls-kanban-reconstruction.html` at `d808dab0
 
 | Priority | Design | Destination | Work |
 |---|---|---|---|
-| P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Promote the five-cell default and none/left/right/double split variants. Verify shared rail geometry, all eight global tiers, keyboard selection and accessible state. |
-| P1 | C4 Initials Rail | Badges | Merged via PR #443 as a non-interactive owner-identity badge; verify focused tests and all-tier browser behavior. |
-| P1 | C5 Stat Grid | Badges | Implemented on `feat/kanban-c5-stat-grid-rebased-2026-12-30` as four coordinated stat badges; run tests and verify global tier/text-format inheritance before merge. |
-| P2 | Kanban composition | Compositions | Integrate promoted A10, C4 and C5 only after their independent contracts and tier behavior are verified. |
+| P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Merged via PR #439. This Kanban integration adds reusable delegated event binding so the control works outside its library specimen. |
+| P1 | C4 Initials Rail | Badges | Merged via PR #443; five focused contract tests pass. Browser verification across all tiers remains open. |
+| P1 | C5 Stat Grid | Badges | Merged via PR #447; four focused contract tests pass. Browser verification across all tiers remains open. |
+| P1 | Kanban composition | Compositions | Implemented on `feat/kanban-composition-integrate-a10-c4-c5-2026-12-30`; focused tests and browser QA remain. |
 
-A10 implementation is tracked in `docs/divided-cell-buttons.md` and merged via PR #439. C4 is implemented on its feature branch as a Badge, with automated source-contract tests authored; test execution and browser verification remain open. C5 is implemented on its rebased feature branch as a badge composition; test execution and browser verification remain open. Do not integrate the Kanban composition until A10, C4 and C5 have independently verified contracts and tier behavior.
+A10 is merged via PR #439, C4 via PR #443, and C5 via PR #447. Their focused source-contract tests pass; browser review and eight-tier visual QA remain open. The Kanban integration branch reuses the public component APIs and must not be marked complete until its tests and runtime visual/interaction review pass.
