@@ -166,8 +166,11 @@ test("single-row component and split settings use one labeled double-side toggle
   assert.ok(!js.includes('pickerMarkup("split"'));
 });
 
-test("multiline controls can select floating, fixed-floating, fixed and side-label designs", () => {
-  for (const design of ["floating", "fixed-floating", "fixed", "side"]) assert.ok(js.includes('"' + design + '"'), design);
+test("border and open label appearances each support fixed and floating behaviour", () => {
+  for (const choice of ["BORDER LABEL · FIXED", "BORDER LABEL · FLOATING", "OPEN LABEL · FIXED", "OPEN LABEL · FLOATING"]) assert.ok(js.includes(choice), choice);
+  assert.match(js, /appearanceValue/);
+  assert.match(js, /wrapper.dataset.labelAppearance = appearance/);
+  assert.match(css, /data-label-appearance="open"/);
   assert.ok(js.includes('id: "sc-fl-label-design"'));
   assert.ok(js.includes("StudioWordToggles.labeledDoubleSideToggle"));
   for (const placement of ["top-start", "top-center", "top-end", "bottom-start", "bottom-center", "bottom-end"]) assert.ok(js.includes(placement), placement);
