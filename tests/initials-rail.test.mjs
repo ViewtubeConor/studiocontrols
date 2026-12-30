@@ -49,3 +49,12 @@ test("C4 inherits global typography and pair coloring without local overrides", 
   assert.match(source, /sc-control sc-button/);
   assert.doesNotMatch(css, /data-zone|--c[0-9]|data-owner-color|--sc-secondary|--sc-primary/);
 });
+
+test("C4 badges size to their content and expose rounded and pill variants",()=>{
+  assert.match(source,/shape\s*=\s*["']rounded["']/);
+  assert.match(source,/data-shape/);
+  assert.match(css,/width:\s*max-content/);
+  assert.match(css,/min-width:\s*var\(--sc-rail-size\)/);
+  assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
+  assert.match(css,/data-shape=["']rounded["']/);
+});
