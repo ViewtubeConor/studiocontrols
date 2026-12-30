@@ -21,11 +21,30 @@ test("standalone specimen uses the canonical eight global size tiers", () => {
   assert.doesNotMatch(html, /const ALL=\['supreme','standard','compact','mini','micro'\]/);
 });
 
-test("A12 explicitly defers to the existing canonical Interactive Checklist implementation", () => {
-  const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("/* ===== B"));
-  assert.match(a12, /interactive-checklist\.js/);
-  assert.match(a12, /interactive-checklist\.css/);
-  assert.match(a12, /reconstruction audit/i);
+test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
+  const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("add({id:'A13'"));
+  assert.match(a12, /new standalone Kanban checklist composition/i);
+  assert.doesNotMatch(a12, /interactive-checklist\\.js|interactive-checklist\\.css/i);
+  assert.match(a12, /initKanbanChecklist/);
+});
+
+test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
+  const a8 = html.slice(html.indexOf("add({id:'A8'"), html.indexOf("add({id:'A9'"));
+  assert.match(a8, /new composition/i);
+  assert.match(a8, /initKanbanTagEditor/);
+  assert.match(a8, /module\\(/);
+  assert.match(a8, /closeable\\(/);
+  assert.doesNotMatch(a8, /initTagEditor|tag-editor\\.js/i);
+});
+
+test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cells", () => {
+  const a10 = html.slice(html.indexOf("add({id:'A10'"), html.indexOf("add({id:'A11'"));
+  const b6 = html.slice(html.indexOf("add({id:'B6'"), html.indexOf("add({id:'B7'"));
+  assert.match(a10, /studioDivision/);
+  assert.match(b6, /studioDivision/);
+  assert.doesNotMatch(a10 + b6, /barToggle|StudioBarToggle|data-v=/i);
+  assert.match(html, /function studioDivision\\(/);
+  assert.match(html, /\.sv-division-segment/);
 });
 
 test("standalone specimen is self-contained and keeps the system demo separate from the selected inventory", () => {
