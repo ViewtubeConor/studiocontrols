@@ -85,7 +85,7 @@ test("numbered page sections expand to fit every digit while navigation rails st
   assert.match(pageRule, /min-width:\s*var\(--sc-rail-size\)/);
   assert.match(pageRule, /padding-inline:\s*[^;]+/);
   assert.match(pageRule, /white-space:\s*nowrap/);
-  assert.match(css, /\.sc-pagination__nav-button\s*\{[^}]*width:\s*var\(--sc-rail-size\)/s);
+  assert.match(css, /\.sc-pagination__button\s*\{[^}]*width:\s*var\(--sc-rail-size\)/s);
 });
 
 test("standalone Pagination reference is indexed under Buttons", () => {
