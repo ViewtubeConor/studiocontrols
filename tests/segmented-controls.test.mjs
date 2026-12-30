@@ -210,17 +210,17 @@ test("five-row segmented geometry stays consistent with every global size tier",
 
 
 test("every individual segment uses the global default corner radius, including interior segments", () => {
-  const option = css.match(/\\.sc-segmented-row > \\.sc-segment-option\\s*\\{([^}]+)\\}/);
+  const option = css.match(/\.sc-segmented-row > \.sc-segment-option\s*\{([^}]+)\}/);
   assert.ok(option, "shared segment option rule exists");
-  assert.match(option[1], /border-radius:var\\(--sc-radius\\)/);
-  assert.doesNotMatch(option[1], /border-radius:0(?:;|\\s)/);
-  assert.doesNotMatch(css, /\\.sc-segmented-row\\[data-segment-row="0"\\].*border-(?:top|bottom)-.*radius/);
+  assert.match(option[1], /border-radius:var\(--sc-radius\)/);
+  assert.doesNotMatch(option[1], /border-radius:0(?:;|\s)/);
+  assert.doesNotMatch(css, /\.sc-segmented-row\[data-segment-row="0"\].*border-(?:top|bottom)-.*radius/);
 });
 
 test("multi-row segmented groups retain the same individual radius on every row and column", () => {
-  const option = css.match(/\\.sc-segmented-row > \\.sc-segment-option\\s*\\{([^}]+)\\}/);
+  const option = css.match(/\.sc-segmented-row > \.sc-segment-option\s*\{([^}]+)\}/);
   assert.ok(option, "one shared rule styles all segment positions");
-  assert.match(option[1], /border-radius:var\\(--sc-radius\\)/);
+  assert.match(option[1], /border-radius:var\(--sc-radius\)/);
   assert.doesNotMatch(css, /data-segment-row="0"[^}]*border-(?:top|bottom)-.*radius/);
   assert.doesNotMatch(css, /data-segment-last="true"[^}]*border-(?:top|bottom)-.*radius/);
 });
