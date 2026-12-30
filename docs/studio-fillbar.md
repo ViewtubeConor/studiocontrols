@@ -35,12 +35,14 @@ The first five are the initial progress-bar layouts. Download is the additional 
 
 ## Sizing and ownership
 
-The outer control declares the canonical `data-size="standard"` reference and inherits the active global tier through the library's existing tier application. The implementation does not create a private size scale. Rail dimensions, outer height, perimeter stroke, radius, typography and focus treatment use shared Studio tokens. The progress fill and empty track own only their progress-specific color and animation properties.
+The outer control does not pin a local `data-size`; it inherits the active global tier. The value rail is the same native `output.sc-slider-readout` Element used by Slider Split Left/Right, including the `slider-value-readout` identity and `wide-readout-1-75` geometry exception. Split columns use the slider geometry source: `--sc-split-rail-track` for icon rails and a tier-scaled 1.75× height readout for percentage rails. Individual specimens are unboxed; their labels and stages do not introduce private control surfaces. The progress fill and empty track own only their progress-specific color and animation properties.
 
 ## Sources
 
 - `studio-fillbar.js` — one renderer and variant registry.
-- `studio-fillbar.css` — progress track and split layout styling.
+- `studio-fillbar.css` — progress track and unboxed specimen presentation.
+- `slider-geometry.css` — shared split-track and wide-readout geometry.
+- `studio-controls.css` — shared slider readout Element styling.
 - `index.html` — stylesheet and renderer load order.
 - `library-groups.js` — Buttons subgroup placement.
 - `tests/studio-fillbar.test.mjs` — source-contract and syntax checks.
