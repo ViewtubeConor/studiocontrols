@@ -412,13 +412,20 @@ const StudioContainer = () => `
 
 
 /** Canonical 16:9 media upload canvas with local image previews and native file selection. */
-const StudioUploadFrame = (id) => [
-  '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
+const StudioUploadFrame = (id, variant = "default") => [
+  '<div class="sc-upload-frame" data-vt-studio-control="true" data-vt-studio-control-family="upload" data-vt-library-component="StudioUploadFrame" data-size="standard" data-variant="' + variant + '" data-mode="empty" role="button" tabindex="0" aria-label="Upload images or videos">',
   '<input class="sc-upload-input" id="' + id + '-files" data-upload-input type="file" accept="image/*,video/*" multiple aria-label="Choose image or video files">',
   '<div class="sc-upload-inset" aria-hidden="true"><div class="sc-upload-center"><span class="sc-upload-layers">' + Array.from({length:9},(_,index) => '<i class="sc-upload-layer" style="--layer:' + index + '"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i></span><div class="sc-upload-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><img data-upload-preview alt=""><video data-upload-video muted loop playsinline preload="metadata"></video></div>',
-  '<div class="sc-upload-badge" data-size="compact" data-fixed-size="compact"><span class="sc-upload-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail">' + icon("layers") + '</span></div></div></div></div>'
+  '<div class="sc-upload-badge" data-size="compact" data-fixed-size="compact"><span class="sc-upload-rail sc-upload-publisher-rail">' + icon("upload") + '</span><span data-upload-filename>DROP OR CHOOSE FILE</span><span class="sc-upload-rail sc-upload-publisher-rail">' + (variant === "publisher" ? icon("image") : icon("layers")) + '</span></div></div></div></div>'
 ].join("");
 
+/** Show the established frame and the Publisher-specific source-faithful variant together. */
+const StudioUploadFrameVariants = (id) => [
+  '<div class="sc-upload-variant-grid">',
+  '<div class="sc-upload-variant"><div class="sc-upload-variant-label">STANDARD</div>' + StudioUploadFrame(id, "default") + '</div>',
+  '<div class="sc-upload-variant"><div class="sc-upload-variant-label">PUBLISHER</div>' + StudioUploadFrame(id + "-publisher", "publisher") + '</div>',
+  '</div>'
+].join("");
 const VIDEO_CATALOG_SAMPLE = [
   {id:"video-01",title:"NAPOLEONIC MILITARY AESTHETICS",views:"128K",duration:"12:48",date:"12/18/26",format:"long",tone:0},
   {id:"video-02",title:"SPLINE · AMBIENT GEOMETRY STUDY",views:"42.6K",duration:"0:58",date:"12/12/26",format:"short",tone:3},
@@ -449,7 +456,7 @@ const designs = [
   ["StudioMultiSectionModule", "Multi section module", (_split,id) => StudioMultiSectionModule(id), "VERTICAL SECTIONS · INDEPENDENT EXPANSION · ALL HEADERS VISIBLE"],
   ["StudioThumbnailSegmentedModule", "Thumbnail / segmented module", (_split,id) => StudioThumbnailSegmentedModule(id), "16:9 PREVIEW · INFO / TAGS / NOTES · COLLAPSING BODY"],
   ["StudioThumbnailTextInputHeaderModule", "Thumbnail module · text input header", (_split,id) => StudioThumbnailTextInputHeaderModule(id), "EDITABLE HEADER · INFO / TAGS / NOTES"],
-  ["StudioUploadFrame", "Upload frame", (_split,id) => StudioUploadFrame(id), "16:9 MEDIA CANVAS · DRAG / DROP · IMAGE PREVIEW"],
+  ["StudioUploadFrame", "Upload frame", (_split,id) => StudioUploadFrameVariants(id), "STANDARD · PUBLISHER VARIANT · 16:9 MEDIA CANVAS · DRAG / DROP · IMAGE PREVIEW"],
   ["StudioVideoCatalogDropdown", "Video catalog dropdown", (_split,id) => StudioVideoCatalogDropdown(id), "SEARCH · FORMAT FILTER · SORT · THUMBNAIL ROWS"],
   ["StudioPanelModule", "Panel module", (_split,id) => StudioPanelModule(id), "SQUARE ICON RAIL · SINGLE ACTIVE PANEL · LABEL TOOLTIPS"],
   ["StudioSplitRailIconGrid", "Split rail icon grid", () => StudioSplitRailIconGrid(), "EMPTY CONTENT-SIZED GRID · CANONICAL SPLIT RAIL ICON · FOUR COLUMN HEADERS"],
@@ -1078,7 +1085,15 @@ const showUploadFiles = (frame, files) => {
   const preview = frame.querySelector("[data-upload-preview]");
   const video = frame.querySelector("[data-upload-video]");
   const label = frame.querySelector("[data-upload-filename]");
+  const badge = frame.querySelector(".sc-upload-badge");
   const glyph = frame.querySelector(".sc-upload-disc > svg");
+  const measureFilename = () => {
+    if (!badge || !label) return;
+    if (label.scrollWidth > label.clientWidth + 1) badge.setAttribute("data-two-line", "true");
+    else badge.removeAttribute("data-two-line");
+  };
+  const badgeObserver = typeof ResizeObserver === "undefined" || !badge || !label ? null : new ResizeObserver(measureFilename);
+  if (badgeObserver) { badgeObserver.observe(badge); badgeObserver.observe(label); }
 
   const clearMedia = () => {
     preview.removeAttribute("src");
@@ -1097,6 +1112,7 @@ const showUploadFiles = (frame, files) => {
     }
     const slide = slides[active % slides.length];
     label.textContent = slide.file.name;
+    requestAnimationFrame(measureFilename);
     clearMedia();
     if (slide.url && slide.kind === "image") {
       preview.src = slide.url;
@@ -1118,6 +1134,7 @@ const showUploadFiles = (frame, files) => {
 
   uploadFrameCleanups.set(frame, () => {
     if (timer) window.clearInterval(timer);
+    badgeObserver?.disconnect();
     clearMedia();
     media.forEach((item) => {
       if (item.url) URL.revokeObjectURL(item.url);
