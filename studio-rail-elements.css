@@ -628,3 +628,25 @@
     color:var(--sc-rail-icon-color, #000);
   }
 }
+
+/* The standalone double-chevron specimen sits inside a bordered square.
+   Give its single-action rail a definite box so the 100%-sized button has
+   real dimensions instead of resolving against an intrinsic inline span. */
+.sc-rail-element-square > .sc-chevron-button-rail[data-orientation="single"] {
+  display:grid;
+  place-items:stretch;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+}
+.sc-rail-element-square > .sc-chevron-button-rail[data-orientation="single"] > .sc-rail-element--double-chevron {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  flex:1 1 auto;
+}
