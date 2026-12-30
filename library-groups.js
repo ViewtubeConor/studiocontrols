@@ -13,6 +13,7 @@
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive="StudioPagination"]',
+        '[data-primitive="StudioVaultAspectRatioButtons"]',
       ],
       specimenTitles: {
         StudioPagination: "Pagination"
@@ -38,7 +39,8 @@
         '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
-        '[data-primitive="StudioChecklistProgressBar"]'
+        '[data-primitive="StudioChecklistProgressBar"]',
+        '[data-primitive="StudioVaultElements"]'
       ]
     },
     {
@@ -56,6 +58,7 @@
       specimens: [
         '[data-primitive="StudioContainer"]',
         '[data-primitive="StudioThumbnailContainer"]',
+        '[data-primitive="StudioVaultStoryboardThumbnail"]',
         '[data-primitive="StudioToolboxModule"]',
         '[data-primitive="StudioSubToolboxModule"]',
         '[data-primitive="StudioMultiSectionModule"]',
@@ -148,6 +151,7 @@
       icon: "layout-dashboard",
       specimens: [
         '[data-primitive="StudioUploadFrame"]',
+        '[data-primitive="StudioVaultImportComposition"]',
         '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         "#component-grid"
