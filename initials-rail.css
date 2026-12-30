@@ -3,7 +3,7 @@
   box-sizing:border-box;
   width:max-content;
   min-width:var(--sc-rail-size);
-  max-width:100%;
+  max-width:none;
   flex:0 0 auto;
   grid-template-columns:max-content;
   padding-inline:calc(var(--sc-height)*.181818);
