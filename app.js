@@ -232,16 +232,15 @@ const StudioMultiSectionModule = (id, customSections) => {
     const key = String(section.key || index);
     const label = String(section.label || "SECTION");
     const open = section.defaultOpen === false ? false : (index === 0 || section.defaultOpen === true);
-    const body = section.content ?? (
-      '<div class="sc-module-body-content"><strong class="sc-module-body-title">' +
-      label + ' CONTENT</strong><p class="sc-module-body-subtitle">' +
-      String(section.body || "").split("\n")[1] + '</p></div>'
-    );
     return '<section class="sc-ms-section" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" data-open="' + String(open) + '" data-section-index="' + index + '">' +
       '<button class="sc-ms-header" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" type="button" aria-expanded="' + String(open) + '" aria-controls="' + id + '-panel-' + key + '" id="' + id + '-header-' + key + '">' +
         '<span class="sc-ms-rail" data-size="standard" aria-hidden="true">' + icon(section.icon || "layers") + '</span><span class="sc-ms-label" data-size="standard">' + label + '</span>' +
       '</button><div class="sc-ms-panel" data-size="standard" id="' + id + '-panel-' + key + '" role="region" aria-labelledby="' + id + '-header-' + key + '" aria-hidden="' + String(!open) + '">' +
-        '<div class="sc-ms-panel-inner" data-size="standard">' + body + '</div>' +
+        '<div class="sc-ms-panel-inner" data-size="standard">' + (section.content ?? (
+          '<div class="sc-module-body-content"><strong class="sc-module-body-title">' +
+          label + ' CONTENT</strong><p class="sc-module-body-subtitle">' +
+          String(section.body || "").split("\\n")[1] + '</p></div>'
+        )) + '</div>' +
       '</div></section>';
   };
   return '<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-studio-control-family="module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">' +
