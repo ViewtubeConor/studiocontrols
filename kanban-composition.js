@@ -35,7 +35,7 @@
       ["StudioInitialsRail", window.StudioInitialsRail?.create],
       ["StudioStatGrid", window.StudioStatGrid?.create],
       ["StudioChecklistSizing", window.StudioChecklistSizing?.resolveCompositionTier && window.StudioChecklistSizing?.resolveChildTier],
-      ["StudioSpectrumTag", Array.isArray(window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06) && window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06.length === 12]
+      ["StudioSpectrumTag", Array.isArray(window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06) && window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06.length === 12 && typeof window.StudioSpectrumTag?.getAlphabeticalSpectrumColor === "function"]
     ].filter(([, ready]) => !ready).map(([name]) => name);
     if (missing.length) throw new Error("Kanban composition requires canonical donors: " + missing.join(", "));
   }
@@ -92,7 +92,10 @@
 
   function cardMarkup(card, compositionTier) {
     const miniTier = resolveChildTier("mini",compositionTier);
-    const tags = card.tags.map(tag => '<span class="sc-kanban-tag" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(tag) + '</span>').join("");
+    const tags = card.tags.map(tag => {
+      const hue = window.StudioSpectrumTag.getAlphabeticalSpectrumColor(tag);
+      return '<span class="sc-kanban-tag" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio" style="--sc-kanban-tag-color:' + hue + '">' + escapeHTML(tag) + '</span>';
+    }).join("");
     return '<article class="sc-kanban-card" data-card-id="' + escapeHTML(card.id) +
       '" data-size="' + compositionTier + '" draggable="true" tabindex="0" role="group" aria-label="' +
       escapeHTML(card.title + ". " + card.format + ". Priority " + card.priority + " of 5.") + '">' +
@@ -101,7 +104,7 @@
       '<div class="sc-kanban-priority">' + priorityMarkup(card,compositionTier) + '</div>' +
       '<div class="sc-kanban-card-foot">' + ownerBadge(card,compositionTier) +
       '<div class="sc-kanban-tags">' + tags + '</div>' +
-      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">OVERDUE</span>' : "") +
+      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue" data-size="' + miniTier + '" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio" style="--sc-kanban-tag-color:' + window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06[0] + '">OVERDUE</span>' : "") +
       '</div></article>';
   }
 
