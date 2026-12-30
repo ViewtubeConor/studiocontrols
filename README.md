@@ -4,7 +4,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 
 ## Phase 1: Direct Primitives only
 
-- `StudioSplitButton` — native button perimeter with shared face-only split geometry.
+- `StudioSplitButton` — native button perimeter with shared face-only split geometry.\n- `StudioFillBar` — shared split-button foundation with five progress layouts and an animated Download action.
 - `StudioTextInput` — native simple, floating-label and fixed-label input variants.
 - `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces.
 - `StudioSliderInput` — reset-left slider with divided up/down chevrons and an editable numeric value cell sharing the slider value.
@@ -33,7 +33,7 @@ npm test
 
 - `tokens.css` — one local global token authority, pair variables and eight tiers
 - `studio-controls.css` — consolidated standalone geometry and states
-- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional- and double-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border
+- `studio-rail-elements.js` / `studio-rail-elements.css` — canonical square icon, disclosure, directional- and double-chevron, reset and AM/PM toggle rail factories/states, including the combined Rail element buttons specimen with a shared outer border\n- `studio-fillbar.js` / `studio-fillbar.css` — canonical StudioFillBar renderer, six variants, three-second progress animation and shared eight-tier split geometry
 - `studio-rail-elements-specimen.js` — Rail Elements inventory specimen, including the standalone AM/PM Toggle Rail
 - `docs/studio-ampm-toggle-rail-element.md` — AM/PM Toggle Rail anatomy, API, ownership and Publisher Bar integration contract
 - `docs/double-chevron-rail-elements.md` — First/Last double-chevron Rail Elements and expandable rail-cell geometry
