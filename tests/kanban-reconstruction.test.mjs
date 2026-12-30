@@ -47,7 +47,8 @@ test("C3 is a read-only segmented meter and C7 preserves keyboard movement", () 
   const c3 = html.slice(html.indexOf("add({id:'C3'"), html.indexOf("add({id:'C4'"));
   const c7 = html.slice(html.indexOf("add({id:'C7'"), html.indexOf("add({id:'C8'"));
   assert.match(c3, /meter\(/);
-  assert.match(c3, /role=.?img|role=.?img/);
+  const meter = html.slice(html.indexOf("function meter("), html.indexOf("function avatar("));
+  assert.match(meter, /role="img"/);
   assert.match(c7, /Alt\+Left\/Right/);
   assert.match(c7, /shells must not move|Shells must not move/i);
 });
