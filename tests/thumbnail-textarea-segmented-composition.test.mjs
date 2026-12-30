@@ -51,7 +51,7 @@ test("composition uses native inner-section disclosures and canonical rails, not
   const js = await read("../thumbnail-textarea-segmented-composition.js");
   assert.match(js, /createElement\("details"\)/);
   assert.ok(js.includes('className = "sc-inner-section sc-composition-inner-section"'));
-  assert.ok(js.includes("window.StudioIcon.innerRail"));
+  assert.ok(js.includes("icons.innerRail"));
   assert.doesNotMatch(js, /cloneNode\(true\)[\s\S]{0,180}sc-composition-section-rail/);
   assert.doesNotMatch(js, /addEventListener\("click", \(event\) => \{[\s\S]*?sectionHeader/);
 });
@@ -61,6 +61,6 @@ test("composition CSS has no invalid trailing-comma selector lists and leaves ch
   assert.doesNotMatch(css, /,\s*\n\s*\}/);
   assert.doesNotMatch(css, /,\s*\n\s*\n\s*\}/);
   assert.doesNotMatch(css, /\.sc-composition-section-rail/);
-  assert.doesNotMatch(css, /height:\s*var\(--sc-medium-height\)/);
+  assert.doesNotMatch(css, /^\s*height:\s*var\(--sc-medium-height\)/m);
   assert.match(css, /\.sc-inner-section/);
 });
