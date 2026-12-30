@@ -4,14 +4,15 @@
 Implemented on the C4 feature branch. Automated source-contract coverage is included; merge and browser visual verification remain pending.
 
 ## Purpose and classification
-A reusable **Element** for showing a person's initials as a compact owner marker. It replaces a circular avatar with a square Studio rail cell. It is presentational, not an action or selection control.
+A reusable **Badge** for showing a person's initials as a compact owner marker. It replaces a circular avatar with a square Studio rail cell. It is presentational, not an action or selection control.
 
 ## Visual contract
+- Classification: Badge, not Element. The specimen is presentational and non-interactive.
 - Square width and height equal the active global Studio tier height.
 - Black perimeter using the canonical global stroke and border tokens.
 - Canonical global radius.
-- Secondary pair color as the face; black foreground.
-- Global Inter typography, weight, casing, and text-stroke; initials are set at 62% of the tier font size.
+- The global badge face and primary/secondary pair roles, inherited from the shared badge/button foundation.
+- Global typography, text formatting, height, stroke, radius, alignment and color settings apply without local overrides. The badge uses the exact selected tier text size; it does not scale the text independently.
 - One to three uppercase initials. No per-person hue, circular treatment, gradients, shadows, or third accent.
 - No local tier table or duplicated geometry values.
 
@@ -24,7 +25,7 @@ The library specimen demonstrates CB, JM, AMY and Q. The element can be placed i
 - Markup/API: `initials-rail.js`
 - Geometry and appearance: `initials-rail.css`
 - Canonical metrics, pair colors and typography: `tokens.css`
-- Library placement: Elements → Initials Rail in `library-groups.js`
+- Library placement: Badges → Initials Rail in `library-groups.js`
 - Tests: `tests/initials-rail.test.mjs`
 
 ## Verification
