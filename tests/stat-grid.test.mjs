@@ -59,7 +59,8 @@ test("C5 grid owns the only outer perimeter and shares single internal dividers"
   assert.match(gridRule,/border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
   assert.match(gridRule,/gap:\s*0/);
   assert.match(badgeRule,/border:\s*0/);
-  assert.match(badgeRule,/height:\s*var\(--sc-rail-size\)/);
+  assert.match(badgeRule,/height:\s*var\(--sc-split-rail-track\)/);
+  assert.match(css,/\.sc-stat-badge:nth-last-child\(-n\+4\)\s*\{[^}]*height:\s*var\(--sc-rail-size\)/s);
   assert.match(css,/\.sc-stat-badge > \.sc-rail\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)[^}]*height:\s*100%/s);
   assert.match(css,/\.sc-stat-badge:nth-child\(4n\)\s*\{[^}]*border-right:\s*0/s);
   assert.match(css,/\.sc-stat-badge:nth-child\(2n\)\s*\{[^}]*border-right:\s*0/s);
