@@ -47,7 +47,7 @@
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  background: color-mix(in srgb, var(--sc-primary) 25%, transparent);
+  background: #fff;
   border: 0;
   box-shadow: none;
   pointer-events: none;
@@ -130,9 +130,6 @@
 }
 .sc-fillbar-control[data-fillbar-variant="download"] .sc-fillbar-track {
   grid-column: 2;
-}
-.sc-fillbar-control[data-fillbar-variant="download"] .sc-fillbar-label {
-  transform: translateY(calc(var(--sc-height) * -.045455));
 }
 .sc-fillbar-control:focus-visible {
   outline: var(--sc-focus) solid var(--sc-secondary);

@@ -59,11 +59,14 @@ test("Download action displays its pending label over the progress fill", () => 
   assert.match(script, /data-fillbar-label/);
 });
 
-test("progress fill and empty track use primary color roles without an internal divider", () => {
-  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*color-mix\(in srgb,\s*var\(--sc-primary\)\s*25%/s);
+test("progress fill is distinct from the empty track and download label is vertically centered", () => {
+  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*background:\s*#fff/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*background:\s*var\(--sc-primary\)/s);
+  assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*width:\s*50%/s);
   assert.match(css, /transition:\s*width\s+3000ms/);
   assert.doesNotMatch(css, /\.sc-fillbar-(?:track|progress)[^}]*border-(?:left|right):/s);
+  assert.match(css, /\.sc-fillbar-label[^{]*\{[^}]*align-items:\s*center/s);
+  assert.doesNotMatch(css, /\.sc-fillbar-control\[data-fillbar-variant="download"\] \.sc-fillbar-label\s*\{[^}]*transform:/s);
 });
 
 test("StudioFillBar renderer parses as browser JavaScript", () => {
