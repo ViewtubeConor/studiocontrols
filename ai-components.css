@@ -32,4 +32,17 @@
 .ac-family .ac-state[aria-checked="true"]{background:var(--sc-secondary)}
 .ac-family .ac-state:focus-visible{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--ac-border);outline-offset:2px}
 
+/* 26.3 Value Chevron: the chevron rail is a disclosure button; its menu sits only under the value and chevron rails. */
+.ac-family .ac-vc{position:relative}
+.ac-family button.ac-rail{margin:0;border-top:0;border-right:0;border-bottom:0;border-radius:0;cursor:pointer}
+.ac-family button.ac-rail:focus-visible{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio)) solid var(--ac-border);outline-offset:calc(var(--sc-stroke)*-1)}
+.ac-family .ac-rail.chev svg{transition:transform 150ms ease}
+.ac-family .ac-rail.chev[aria-expanded="true"] svg{transform:rotate(90deg)}
+.ac-family .ac-vc-menu{position:absolute;z-index:30;top:calc(100% + var(--sc-dropdown-menu-gap));right:0;display:grid;gap:var(--sc-dropdown-row-gap);padding:var(--sc-dropdown-menu-padding);border:var(--sc-stroke) solid var(--ac-border);border-radius:var(--sc-radius);background:var(--sc-primary)}
+.ac-family .ac-vc-menu[hidden]{display:none}
+.ac-family .ac-vc-opt{display:flex;align-items:center;justify-content:center;width:100%;height:var(--sc-height);margin:0;padding:0 calc(var(--sc-stroke)*2.5);border:var(--sc-stroke) solid var(--ac-border);border-radius:var(--sc-radius);background:var(--ac-body);font-size:calc(var(--sc-font-size)*.62);cursor:pointer;white-space:nowrap;-webkit-text-stroke:calc(var(--sc-text-stroke)*.5) currentColor}
+.ac-family .ac-vc-opt:hover{background:var(--sc-primary)}
+.ac-family .ac-vc-opt[aria-selected="true"]{background:var(--sc-secondary)}
+.ac-family .ac-vc-opt:focus-visible{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio)) solid var(--ac-border);outline-offset:calc(var(--sc-stroke)*-1)}
+
 @media (prefers-reduced-motion: reduce){.ac-family *{transition:none!important}}

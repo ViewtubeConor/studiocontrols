@@ -49,3 +49,19 @@ test("index loads the AI component stylesheet and script, and the script parses"
   const result = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
+
+test("26.3 Value Chevron is a disclosure whose Basic / Expert / Genius menu opens under the two right sections", async () => {
+  const js = await read("../ai-components.js");
+  const css = await read("../ai-components.css");
+  assert.ok(js.includes('var MODELS=["Basic","Expert","Genius"]'));
+  assert.ok(js.includes("data-ac-vc-toggle"));
+  assert.ok(js.includes('aria-haspopup="listbox"'));
+  assert.ok(js.includes('aria-controls="ac-vc-menu"'));
+  assert.ok(js.includes('role="listbox"') && js.includes('role="option"'));
+  assert.ok(js.includes("data-ac-vc-value"), "menu is positioned from the value rail");
+  assert.ok(js.includes("getBoundingClientRect"));
+  assert.ok(js.includes('e.key==="Escape"'));
+  assert.ok(css.includes(".ac-family .ac-vc-menu{position:absolute"));
+  assert.ok(css.includes('.ac-family .ac-rail.chev[aria-expanded="true"] svg{transform:rotate(90deg)}'));
+  assert.ok(css.includes(".ac-family .ac-vc-menu[hidden]{display:none}"));
+});
