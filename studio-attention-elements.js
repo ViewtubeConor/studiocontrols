@@ -52,13 +52,21 @@
       "Download Split Icon & Animation",
       "The reusable download split-icon element, using the Fill Bar's canonical download glyph and shared three-position arrow animation.",
       rail.createDownloadButton({ label: "Download" }),
-      { motion: "download-arrow-cycle-3000ms", tierSupport: "all-eight" }
+      { motion: "download-arrow-cycle-1500ms-3x-4500ms", tierSupport: "all-eight" }
+    );
+
+    addElement(
+      "toolbox-transform-toggle-rail-button",
+      "Four-Arrow Attention Toggle",
+      "A stationary four-arrow attention element by default. Click to rotate and cross-fade into the alternate state; click again to reverse the same transition.",
+      rail.createToolboxTransformButton({ expanded: false, label: "Toggle four-arrow attention state" }),
+      { motion: "toolbox-toggle-spin-600ms", tierSupport: "all-eight" }
     );
 
     addElement(
       "toolbox-transform-spin-rail-button",
-      "Rotating Four-Arrow Attention",
-      "A continuously rotating four-arrow attention element. The outward and inward arrow forms cross-fade through one full rotation cycle.",
+      "Four-Arrow Continuous Animation",
+      "A separate continuous specimen that keeps rotating and cross-fading through its outward and inward arrow states.",
       rail.createToolboxTransformSpinButton(),
       { motion: "toolbox-spin-fade-loop-1200ms", tierSupport: "all-eight" }
     );
