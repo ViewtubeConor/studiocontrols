@@ -207,3 +207,13 @@ test("five-row segmented geometry stays consistent with every global size tier",
   assert.match(tokens, /--sc-split-rail-track:\s*calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
   assert.match(css, /\.sc-segmented-group\.sc-control\s*\{[^}]*min-height:var\(--sc-height\)/s);
 });
+
+
+test("rounded-section segmented group gives every segment tier radius with shared inset seams", () => {
+  assert.ok(app.includes("Rounded-section Segmented Button Group"));
+  assert.ok(app.includes('data-segment-style="rounded-sections"'));
+  assert.match(css, /\.sc-segmented-group\[data-segment-style="rounded-sections"\]/);
+  assert.match(css, /border-radius:var\(--sc-radius\)/);
+  assert.match(css, /margin-right:calc\(0px - var\(--sc-stroke\)\)/);
+  assert.match(css, /inset-block:var\(--sc-radius\)/);
+});

@@ -29,6 +29,26 @@ function segmentedIconOptionMarkup({ value, label, icon }, selected) {
   return `<button class="sc-segment-option sc-segment-icon-option" type="button" data-segment-option="${value}" aria-pressed="${selected}" aria-label="${label}" title="${label}"><span class="sc-segment-icon-only-glyph" aria-hidden="true">${segmentedIcon(icon)}</span></button>`;
 }
 
+function roundedSegmentedGroup(id, title, initial = ["video"]) {
+  const options = SEGMENTED_OPTIONS.map(option =>
+    segmentedOptionMarkup(option, "none", initial.includes(option.value))
+  ).join("");
+  return `
+    <div class="sc-segmented-specimen">
+      <div class="sc-segmented-label">${title}</div>
+      <div class="sc-stage sc-segmented-stage">
+        <div class="sc-control sc-split-shell sc-segmented-group"
+          id="${id}" data-geometry="rounded-segments" data-vt-studio-control="true"
+          data-vt-studio-control-family="segmented" data-size="standard"
+          data-split="none" data-segment-mode="single" data-segment-style="rounded-sections"
+          data-selected-values="${initial.join(",")}" role="group" aria-label="${title}">
+          <div class="sc-segment-measure" aria-hidden="true">${options}</div>
+          <div class="sc-segment-rows" data-segment-rows>${options}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
 function segmentedIconGroup(id, title) {
   const options = SEGMENTED_OPTIONS.map(option => segmentedIconOptionMarkup(option, option.value === "docs")).join("");
   return `
@@ -166,6 +186,7 @@ function renderSegmentedControls() {
     <div class="sc-segmented-examples">
       ${segmentedGroup("segmented-single", "Segmented Button", "single", "none")}
       ${segmentedGroup("segmented-multi", "Segmented Multi-Select", "multi", "none")}
+      ${roundedSegmentedGroup("segmented-rounded-sections", "Rounded-section Segmented Button Group")}
       ${segmentedGroup("segmented-split-single", "Split-Left Segmented Button", "single", "left")}
       ${segmentedGroup("segmented-split-multi", "Split-Left Segmented Multi-Select", "multi", "left")}
       ${segmentedIconGroup("segmented-icon-buttons", "Segmented Icon Button Group")}

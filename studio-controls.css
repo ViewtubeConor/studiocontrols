@@ -2795,3 +2795,56 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-number-reset-control[data-reset-layout="side-reset-right-value-first"] > .sc-number-rail {
   border-left:var(--sc-stroke) solid var(--sc-border);
 }
+
+/* Rounded-section segmented variant: each option keeps the global tier radius.
+   Adjacent option edges overlap by one canonical stroke so seams stay single-weight;
+   the visible divider is inset from each row edge by the tier radius. */
+.sc-segmented-group[data-segment-style="rounded-sections"] {
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row {
+  gap:0;
+  border:0;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row + .sc-segmented-row {
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  margin-top:var(--sc-stroke);
+  border:0;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row > .sc-segment-option {
+  flex:1 1 max-content;
+  min-width:max-content;
+  height:var(--sc-rail-size);
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  margin-right:calc(0px - var(--sc-stroke));
+  background:var(--sc-primary);
+  color:var(--sc-segment-muted);
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row > .sc-segment-option:last-child {
+  margin-right:0;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row > .sc-segment-option::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset-block:var(--sc-radius);
+  right:calc(0px - var(--sc-stroke));
+  width:var(--sc-stroke);
+  background:var(--sc-border);
+  pointer-events:none;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segmented-row > .sc-segment-option:last-child::after {
+  display:none;
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segment-icon-section {
+  border-radius:calc(var(--sc-radius) - var(--sc-stroke));
+}
+.sc-segmented-group[data-segment-style="rounded-sections"] .sc-segment-option:focus-visible {
+  z-index:4;
+  outline-offset:var(--sc-focus-offset);
+}
