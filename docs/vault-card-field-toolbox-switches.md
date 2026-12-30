@@ -38,7 +38,7 @@ The composition does not introduce a new switch primitive or copy the Binary Con
 | `.vx-sw` | Composition-owned box geometry and label/switch arrangement |
 | `.vt-studio-44-switch.is-round.is-solid` | Existing `StudioBinaryControls.createSwitch()` round/solid variant |
 
-The original source uses a wrapping row of compact switch boxes. The reconstruction retains the inline, wrapping arrangement and scales its box padding, gap, label and switch through the canonical Studio tier tokens.
+The original source uses a wrapping row of compact switch boxes. The reconstruction retains the inline, intrinsic-width wrapping arrangement and scales its box padding, gap, label and switch through the canonical Studio tier tokens. The visible setting label retains the donor's 900 weight as a property-scoped source exception; its 12px Standard size scales with the tier and uses the canonical Micro font token as its minimum.
 
 ## Sizing and global inheritance
 
