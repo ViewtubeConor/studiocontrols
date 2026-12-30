@@ -79,7 +79,7 @@
     if (!host || host.querySelector('[data-primitive="StudioKanbanStageDropdown"]')) return null;
     const section = document.createElement("section");
     section.className = "sc-section sc-tier-scope";
-    section.dataset.primitive = "StudioKanbanStageDropdown";
+    section.setAttribute("data-primitive", "StudioKanbanStageDropdown");
     section.dataset.size = "standard";
     section.dataset.sizeTierScope = "specimen";
     section.dataset.sizeTierPolicy = "largest";
