@@ -161,9 +161,9 @@
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="studio-split-badges"]',
         '[data-primitive-family="badge-switch-composition"]',
-        '[data-primitive="StudioInitialsRail"]',
-        '[data-primitive="StudioStatGrid"]'
-      ]
+        '[data-primitive="StudioInitialsRail"]'
+      ],
+      specimenTitles: { StudioInitialsRail: "Initials Rail" }
     },
     {
       id: "compositions",
