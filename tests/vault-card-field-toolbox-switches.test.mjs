@@ -110,7 +110,7 @@ test("setting labels inherit global font weight and use the tier font size match
   const css = await read("../vault-card-field-toolbox-switches.css");
   assert.ok(css.includes("width: max-content"));
   assert.ok(css.includes("font-weight: var(--sc-weight)"));
-  assert.ok(css.includes("font-size: var(--sc-font-size)"));
+  assert.ok(css.includes("font-size: calc(var(--sc-font-size) * .789474)"));
   assert.ok(!css.includes("font-weight: 900"));
   assert.ok(!css.includes(".315789"));
   assert.ok(!css.includes("min-width: calc(var(--sc-height) * 3.4)"));
