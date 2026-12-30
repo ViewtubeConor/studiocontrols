@@ -41,7 +41,7 @@
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioRailElements"]',
-        '[data-primitive="StudioAttentionElements"],'
+        '[data-primitive="StudioAttentionElements"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
