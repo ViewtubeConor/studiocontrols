@@ -6,7 +6,7 @@ For any task that creates, edits, designs, audits, repairs, or reorganizes a Stu
 
 1. Read this file and `docs/skills/studio-controls-intelligence/SKILL.md`.
 2. Follow `docs/skills/studio-controls-intelligence/references/agent-operating-manual.md` for the end-to-end working sequence.
-3. Use `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` as the single normative authority for global design rules; use `tokens.css` as the executable token authority.
+3. Use `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` as the single normative authority for global design rules, settings, exceptions, taxonomy and import/load-graph rules; use `docs/skills/studio-controls-intelligence/references/global-defaults.md` as its navigation router and `tokens.css` as the executable token authority.
 4. Use `docs/studio-controls-authoring-guide.md` for repository workflow.
 5. Classify the design with `docs/skills/studio-controls-intelligence/references/design-classification-decision-tree.md`.
 6. Load only the relevant specialist references, but always consult the canonical owner for every property or behavior being changed.

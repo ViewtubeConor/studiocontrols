@@ -3,8 +3,8 @@
 **Repository:** `ViewtubeConor/studiocontrols`  
 **Document role:** Single normative authority for global defaults, size tiers, geometry, appearance, interaction states, family defaults and scoped exceptions.  
 **Status:** Normative design-system contract; implementation claims must be verified against the target branch.  
-**Last reviewed:** 2026-12-28  
-**Evidence baseline:** current `main` source inspected for this revision; implementation details are labeled as verified, policy, or drift.
+**Last reviewed:** 2026-12-30  
+**Evidence baseline:** current `main` source inspected at `ba96e09ce59debfa97c60fa425f5ed14a9141d10` on 2026-12-30; implementation details are labeled as verified, policy, or drift.
 
 ## Purpose and scope
 
@@ -38,6 +38,8 @@ Resolve every design decision in this order, from broadest to narrowest:
 8. **Individual and composition-scoped exceptions** — the narrowest property-scoped deviation for one named component, child or composition.
 
 Composition-owned rules are applied at the level of the composition's own properties. They do not silently supersede child-owned component rules. Composition exceptions are not a parallel authority tier: they are scoped exceptions governed by the same property-level record contract as family and individual exceptions. A composition can own arrangement, spacing, grid, responsive layout and an explicitly opted-in sizing policy; a child continues to own its internal control geometry, typography, semantics and interaction unless a documented interface explicitly delegates a property.
+
+**Request precedence:** The user's explicit current instruction and protected decisions define the requested outcome and scope. They may require a task-specific deviation from a default, but that deviation does not become a permanent system default unless the user explicitly asks to change the system. For every property the request does not address, the global-to-narrow inheritance hierarchy remains in force.
 
 ### 1.2 Inheritance rule
 
@@ -106,16 +108,16 @@ A missing value is not permission to guess. Mark unknown or pending verification
 
 There are exactly eight global tiers. They are discrete named tiers, not a continuously adjustable range.
 
-| Tier | Height | Border/stroke | Radius | Text/icon size | Text stroke | Focus outline |
-|---|---:|---:|---:|---:|---:|---:|
-| Micro | 12px | 1px | 2px | 10px | 0.4px | 0.65px |
-| Mini | 20px | 1.5px | 3px | 17.5px | 0.4px | 0.975px |
-| Compact | 28px | 2px | 4px | 24px | 0.5px | 1.3px |
-| Medium | 36px | 3px | 6px | 30px | 0.8px | 1.95px |
-| Standard | 44px | 3px | 6px | 38px | 1px | 1.95px |
-| Supreme | 60px | 3px | 6px | 52px | 1px | 1.95px |
-| Macro | 76px | 5px | 8px | 66px | 1.2px | 3.25px |
-| Titanic | 92px | 6px | 12px | 80px | 1.4px | 3.9px |
+| Tier | Height | Border/stroke | Radius | Text/icon size | Text stroke | Icon stroke (SVG units) | Focus outline | Chevron size | Chevron stroke |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Micro | 12px | 1px | 2px | 10px | 0.4px | 1.5 | 0.65px | 8px | 0.714286px |
+| Mini | 20px | 1.5px | 3px | 17.5px | 0.4px | 1.6 | 0.975px | 14px | 1.25px |
+| Compact | 28px | 2px | 4px | 24px | 0.5px | 2 | 1.3px | 18px | 1.65px |
+| Medium | 36px | 3px | 6px | 30px | 0.8px | 1.9 | 1.95px | 22px | 1.964286px |
+| Standard | 44px | 3px | 6px | 38px | 1px | 1.9 | 1.95px | 28px | 2.5px |
+| Supreme | 60px | 3px | 6px | 52px | 1px | 1.9 | 1.95px | 38px | 3.392857px |
+| Macro | 76px | 5px | 8px | 66px | 1.2px | 2 | 3.25px | 48px | 4.285714px |
+| Titanic | 92px | 6px | 12px | 80px | 1.4px | 2.1 | 3.9px | 58px | 5.178571px |
 
 Order from smallest to largest:
 
@@ -325,7 +327,24 @@ The square rail contract does not convert every control into a square. Checkboxe
 - The named yellow module accent is an accent-tone exception, not a third global pair role.
 - Spectrum tags use a deterministic, separately specified color-identity system. That exception does not authorize arbitrary local palettes in ordinary controls.
 
-The system supports a 12-color pair selection model. The exact palette values and selection behavior must remain owned by the canonical palette/token implementation. Do not reproduce or fork the palette list in component CSS.
+The system supports one shared 12-color palette for both Pair A and Pair B. The current picker order and readable palette index are:
+
+| Palette name | Hex |
+|---|---|
+| Cyan | `#36E0F6` |
+| Rose | `#FA618A` |
+| Coral | `#FF7F6B` |
+| Orange | `#FFA85C` |
+| Yellow | `#FFDA47` |
+| Lime | `#C0F240` |
+| Green | `#3FEE56` |
+| Teal | `#4EE4BE` |
+| Royal | `#528FFA` |
+| Purple | `#A467F4` |
+| Magenta | `#F55EFC` |
+| Pink | `#FF7AC8` |
+
+The current default Pair A is Cyan (`#36E0F6`); Pair B is Coral (`#FF7F6B`). The executable picker list is `GLOBAL_SETTING_COLORS` in `app.js`; `tokens.css` supplies the CSS fallbacks. The separate `PALETTE` array in `app.js` currently repeats the same values in a different order for randomization. Treat that as a known duplicate-source cleanup item: consolidate both consumers onto one canonical palette array before changing palette membership or values. Do not reproduce or fork the palette list in component CSS.
 
 ### 4.2 Typography
 
@@ -756,63 +775,34 @@ The case study's complete blueprint, policies and test expectations belong in th
 
 ## 8. Exception register and individual component exceptions
 
-### 8.1 Registered family-level exceptions
+### 8.1 Canonical family-level exception register
 
-The following are global contract exceptions or constraints that must be preserved. Where a detail is not yet confirmed in the active source, the status is a required verification item rather than an assertion of implementation.
+This is the single family-level exception register. The IDs below are the canonical index; specialist references may expand implementation details but must link back here and must not create a second global/family exception list. **Verified** means the cited source was inspected; **drift** means source and intended behavior disagree; **policy** means the rule needs implementation/verification before being treated as existing behavior.
 
-| Owner | Target | Property | Inherited default | Exception / constraint | Scope |
+| ID | Owner / target | Property | Inherited default | Exception or constraint | Scope / evidence |
 |---|---|---|---|---|---|
-| Text Fields | Single-line text inputs | Content alignment | General action content is centered | Editable value is left-aligned | Single-line editable value only |
-| Text Fields | Text areas | Internal typography/height | Global tier typography and control height | Multiline writing uses the textarea-specific typography and minimum-height contract from canonical tokens/family source | Textarea content only |
-| Text Fields | Text boxes/containers | Perimeter | Shared shell perimeter | Container boundary may remain permanently visible | Named text-box/container variants only |
-| Text Fields | Text areas | Focus outline | Shared focus outline | Some textarea variants use focus-only outline treatment | Only the variants explicitly registered by the field-label/field renderer |
-| Text Fields / Elements | Field labels | Placement | No universal label placement | Floating and side-label variants are available only to compatible field anatomies | Text areas, text boxes and containers where supported |
-| Buttons / Text Fields | Single-row input and button | Side labels | Field label element may support side placement | Side-label treatments are not supported on single-row inputs or buttons | These anatomies only |
-| Buttons / Dropdowns / Badges / Modules | Split variants | Rail geometry | Shared split-shell geometry | No family-specific rail dimensions; reuse canonical shared rail contract | Supported split variants |
-| Elements | Directional rails | Divider construction | Shared rail element | Direction-specific divider rules may differ and must follow the canonical directional element | Named directional variants |
-| Number Controls | Slider and slider-input | Track/value geometry | Global shell geometry | Slider track, thumb and value-cell geometry are family-owned and source-defined | Slider family only |
-| Modules | Header tone | Surface color | Primary/secondary pair roles | Named accent header tone may use the dedicated accent token | Explicit accent module variant |
-| Dropdowns | Publisher Bar | Inventory placement | One primary placement per specimen | Dropdowns is primary; Compositions is secondary | Same specimen/source, never a duplicate |
-| Tags & Badges | Spectrum tag | Color identity and geometry | Pair-based ordinary control styling | Deterministic alphabetical spectrum palette and tag-specific geometry | Spectrum tag family only |
-| Compositions | Scaled composition | Child sizing | Child retains its own original tier | Explicit opt-in policy may resolve child tier from immutable origin | Only compositions with declared metadata |
-
-
-### 8.1.1 Detailed family exception register (F1–F15)
-
-The following IDs preserve the more specific exception taxonomy from the alternate PR version. They are subordinate to the inheritance rules above. **Verified** means the cited source was inspected; **drift** means source and intended behavior disagree; **policy** means the rule needs implementation/verification before being treated as an existing behavior.
-
-| ID | Family / variant | Property | Inherited default | Exception or constraint | Scope / evidence |
-|---|---|---|---|---|---|
-| F1 | Text Fields / editable content | Text alignment | General action content is centered | Editable values and multiline content are left-aligned | Text-field family contract |
-| F2 | Text Fields / textarea | Typography and dimensions | General tier text and control height | Tier-derived textarea font, half text-stroke, line-height 0.85 and tier-derived minimum height | Verified in `tokens.css` |
-| F3 | Text Fields / text box | Rest boundary | Shared shell boundary | Black perimeter plus primary inset boundary remain visible at rest | Verified in `text-box-controls.css` |
-| F4 | Text Fields / textarea | Focus outline | Shared focus outline | Focus-only treatment applies only to variants whose renderer/source explicitly implements it | Variant-level verification required |
-| F5 | Text Fields / `.sc-text-box` | Outline at rest | Focus-only outline expectation | **Drift:** `text-box-controls.css` sets `outline: var(--sc-focus) solid var(--sc-secondary)` on the base `.sc-text-box` selector and repeats it in focus selectors. The current text box therefore has a resting outline; do not claim focus-only behavior until implementation is reconciled. | Verified source drift; not changed by this document |
-| F6 | Field Labels / side label | Placement | Floating/fixed label choices | Side labels only on compatible multiline/text-box/container anatomies; excluded from single-row inputs and buttons | Family compatibility rule |
-| F7 | Side Labels / named treatments | Color treatment | Pair-based label styling | L7 SPINE uses secondary; L24 EDGE TAPE uses black with white text | Variant-level exception; verify against active label source before editing |
-| F8 | Tags & Badges / split badge | Geometry | Badge-specific shape | Reuse the shared split-button shell and rails | Shared geometry contract |
-| F9 | Tags / spectrum tag | Color and geometry | Pair colors and global tier | Deterministic alphabetical color identity and tag-specific geometry | Specialist spectrum-tag source owns exact palette/geometry |
-| F10 | Dropdowns / Publisher Bar | Catalog placement | One primary specimen placement | Primary under Dropdowns; secondary reference under Compositions; both point to the same source/specimen | Inventory exception |
-| F11 | Number Controls / sliders | Track and thumb | Shared shell geometry | Track/thumb are slider-family owned; slider rail sections use shared divider-inclusive rail track | Verified in `slider-geometry.css` |
-| F12 | Feedback / alerts and toasts | Color semantics | Pair fills | Named red/green/yellow two-tone status treatments remain semantic exceptions | Family/variant source verification required |
-| F13 | Switches & Toggles / RectSwitch and word toggles | Layout variants | No universal split enum | Their own named layout variants; do not expose unsupported split arrangements | Family-owned anatomy |
-| F14 | Closeable Tags & Badges | Close control | Square rail | Circular 1:1 close action | Variant-level exception |
-| F15 | Upload frame / video catalog | Inner layout | Shared outer perimeter and tier | Drop-target and catalog internals remain family/composition-owned | Family-specific layout; do not clone global shell |
+| F1 | Text Fields / editable content | Text alignment | General action content is centered | Editable values and multiline writing are left-aligned | Field content only; family contract |
+| F2 | Text Fields / textarea | Typography and dimensions | General tier typography and control height | Tier-derived textarea font, half text-stroke, line-height 0.85 and tier-derived minimum height | Verified in `tokens.css` |
+| F3 | Text Fields / text box | Rest boundary | Shared shell boundary | Black perimeter plus primary inset boundary remain visible at rest | Named text-box variants; verified in `text-box-controls.css` |
+| F4 | Text Fields / textarea | Focus outline | Shared focus outline | Focus-only treatment applies only to variants whose renderer/source explicitly implements it | Variant-level contract; verify renderer |
+| F5 | Text Fields / `.sc-text-box` | Outline at rest | Focus-only outline expectation | **Drift:** `text-box-controls.css` declares a secondary outline on the base `.sc-text-box` selector as well as focus selectors; do not describe current behavior as focus-only until reconciled | Verified source drift; not changed by this document |
+| F6 | Field Labels / side label | Placement | No universal label placement | Floating and side-label treatments are available only to compatible multiline/text-box/container anatomies; excluded from single-row inputs and buttons | Field-label compatibility rule |
+| F7 | Side Labels / named treatments | Color treatment | Pair-based label styling | L7 SPINE uses secondary; L24 EDGE TAPE uses black with white text | Named variants; verify active side-label source before editing |
+| F8 | Buttons, Dropdowns, Badges, Modules / supported split variants | Rail and perimeter geometry | Shared shell and rail contract | All supported split forms reuse the canonical shared split shell; no family-specific rail dimensions and no universal split enum | Supported split variants only; §3.3 |
+| F9 | Elements / directional rails | Divider construction | Shared rail element | Direction-specific divider rules may differ and must follow the canonical directional element | Named directional variants; specialist rail source |
+| F10 | Tags / spectrum tag | Color identity and geometry | Pair palette and global tier | Deterministic alphabetical color identity and tag-specific geometry; not a generic pair-colored badge | Specialist spectrum-tag source owns exact palette/geometry |
+| F11 | Dropdowns / Publisher Bar | Inventory placement | One primary placement per specimen | Dropdowns is primary; Compositions is secondary; both point to the same source/specimen | Same specimen/source, never a duplicate |
+| F12 | Number Controls / sliders | Track and thumb geometry | Shared shell geometry | Track/thumb remain slider-family owned; rail sections use the shared divider-inclusive rail track | Verified in `slider-geometry.css` |
+| F13 | Modules / accent header | Header surface color | Primary/secondary pair roles | Named accent tone uses the dedicated yellow accent token; it is not a third pair role | Explicit accent module variant |
+| F14 | Overlays & Feedback / alerts and toasts | Semantic color | Pair fills | Named red/green/yellow two-tone status treatments remain semantic exceptions | Family/variant source verification required |
+| F15 | Switches & Toggles / RectSwitch and Word Controls | Layout variants | No universal split enum | Each family uses its own named layout variants; do not expose unsupported split arrangements | Family-owned anatomy |
+| F16 | Tags & Badges / closeable tag or badge | Close-control shape | Square action rail | Close action is circular with a 1:1 footprint | Named closeable variants |
+| F17 | Upload frame / video catalog | Inner layout | Shared outer perimeter and tier | Drop-target and catalog internals remain family/composition-owned | Family-specific layout; do not clone global shell |
+| F18 | Compositions / scaled composition child | Child tier | Child retains immutable original tier | Explicit opt-in policy resolves from immutable origin to a canonical tier; fixed exceptions name only the exact child property | Declared composition metadata only; §7 |
 
 ### 8.2 Individual component exception records
 
-Individual exceptions must be recorded at the narrowest level. Examples of valid records include:
-
-| Target | Property | Inherited rule | Permitted exception | Required record |
-|---|---|---|---|---|
-| Fixed square icon button | Aspect ratio / footprint | Flexible full-row control width | Inner icon-button face remains square while its shell follows its parent layout | Component name, exact dimension property, supported tiers |
-| Specific badge | Label placement | Family label alignment | One badge may use a fixed label placement | Badge variant, placement property, reason |
-| Checklist spectrum tag | Size tier | Child may follow composition sizing policy | Remains Mini/20px | Child identity, tier property, composition scope |
-| Specific composition child | One or more named dimensions | Child family owns internal geometry | Only explicitly delegated property may be composition-controlled | Child, property list, origin, target and policy |
-| Named field-label variant | Placement | Field-label family supported placements | Fixed floating or side placement | Field anatomy compatibility and placement property |
-
-These are examples of record shapes, not permission to add an exception without checking the actual component and source.
-
+Individual exceptions are maintained in the I1–I8 register below, not in a second illustrative index. New records must follow the property-scoped contract in §1.5 and identify the exact component, property, inherited rule, override, reason, scope, evidence and dependencies. The examples in the register are not permission to add an exception without inspecting the active source.
 
 ### 8.2.1 Detailed individual exception register (I1–I8)
 
@@ -829,26 +819,7 @@ These are examples of record shapes, not permission to add an exception without 
 
 ### 8.3 Global settings and their ownership
 
-The global settings interface may expose the following shared controls. Each setting must have one canonical state/token owner and a clearly defined set of consumers.
-
-- **GLOBAL SIZE** — selects one of the eight canonical tiers.
-- **TEXT FORMAT** — selects a supported shared text layout/format.
-- **Pair A / Primary** — controls primary palette role.
-- **Pair B / Secondary** — controls secondary palette role.
-- **Focus Mode** — controls the shared focus treatment according to its documented modes.
-- **Stroke** — controls the shared stroke adjustment through the canonical stroke mechanism.
-- **Module Header Tone** — controls module header tone, including the named accent option.
-- **Buttons** — family-level supported button settings.
-- **Text Fields** — family-level field settings and compatible label choices.
-- **Elements** — shared element settings.
-- **Modules** — module-family settings.
-- **Number Controls** — number-control family settings.
-- **Switches & Toggles** — binary/word-toggle family settings.
-- **Dropdowns** — dropdown-family settings.
-- **Tags & Badges** — tag/badge family settings.
-- **Compositions** — composition-owned layout and declared sizing settings.
-
-A setting is not a second source of truth. It is a user-facing control that writes to the canonical owner. Family settings may expose only the options that family supports. Do not invent a setting mode or default value where the canonical setting implementation has not defined one; record the missing contract and resolve it centrally.
+The canonical global settings index, exact supported values, defaults, owners and library navigation groups are maintained in §9. Do not maintain a second abbreviated settings list here or in the Global Defaults router. A setting is a user-facing control that writes to one canonical owner; it does not create a new authority level or independent registry.
 
 ### 8.4 Exception quality gates
 
@@ -865,6 +836,305 @@ Before adding or changing an exception, verify:
 ---
 
 
+## 9. Canonical global settings and indexes
+
+This section is the normative index for the shared settings exposed by the Confirmed Primitive Library. A setting control is an interface to a canonical owner; it is not an independent source of design values. The current UI wiring is implemented in `app.js` and consumes the tokens and family sources named below.
+
+### 9.1 Global setting index
+
+| Setting | Canonical state / values | Current default | Owner and scope |
+|---|---|---|---|
+| GLOBAL SIZE | Eight canonical tier IDs: `micro`, `mini`, `compact`, `medium`, `standard`, `supreme`, `macro`, `titanic` | `standard` | `tokens.css` defines metrics; `app.js` applies the selected tier; consumers inherit unless explicitly scoped |
+| TEXT FORMAT | `one-line`, `two-line`, `title-subtitle` | `one-line` | Shared formatter selectors in `studio-controls.css`; `app.js` cycles/applies supported formats |
+| PAIR A / PRIMARY | The 12-color palette in §4.1 | Cyan, `#36E0F6` | `app.js` setting state writes `--pair-a`; `tokens.css` consumes it as `--sc-primary` |
+| PAIR B / SECONDARY | The same 12-color palette in §4.1 | Coral, `#FF7F6B` | `app.js` setting state writes `--pair-b`; `tokens.css` consumes it as `--sc-secondary` |
+| FOCUS MODE | `stroke`, `glow`, `both` | `stroke` | `app.js` sets `data-focus-mode`; `studio-controls.css` defines the visual modes |
+| STROKE | `0.75`, `1`, `1.15`, `1.3`, `1.5` | `1` (tier default) | `app.js` writes `--sc-stroke-scale`; `tokens.css` applies it to the tier border stroke |
+| MODULE HEADER TONE | `default`, `accent` | `default` | `app.js` applies the tone state; module family sources consume it; accent uses `--sc-accent-tone` |
+ 
+The Stroke labels are presentation only: `0.75` = Light (75%), `1` = Tier Default, `1.15` = Medium (115%), `1.3` = Heavy (130%), and `1.5` = Extra (150%). Stroke scales the border-stroke token; it does not independently scale icon stroke, text stroke, chevrons, radius, focus width or layout unless a canonical source explicitly binds that property.
+
+The Text Format control supports the three named formats above. It must affect only elements with a supported formatter contract. Editable text inputs and multiline writing content are not to inherit button-label formatting merely because they share the same global setting surface.
+
+The Focus Mode values are mutually exclusive modes, not three independent toggles. Their appearance must remain distinct from selected, pressed and disabled state. A focus mode must preserve keyboard-visible focus and must not change layout footprint.
+
+### 9.2 Tier index and display order
+
+The canonical tier order is always smallest-to-largest as defined in §2.1. The current GLOBAL SIZE dropdown displays options largest-to-smallest for selection convenience. That reversed presentation order is not a second tier index and must not be copied into architecture, resolver, documentation or test ordering. Tier IDs and metrics remain stable regardless of UI order.
+
+All tier-aware settings, selectors, specimen controls, composition metadata and test matrices must use the same eight IDs. Do not create a family-specific alias, alternate spelling, ordinal ladder or intermediate tier. If a family supports only a subset, declare the subset while preserving canonical IDs.
+
+### 9.3 Library group and family navigation index
+
+The global settings bar also exposes selectors that navigate to library groups/specimen subgroups. These are inventory navigation controls, not global visual settings and not a second family-default registry.
+
+The current library navigation groups are:
+
+1. Buttons
+2. Text Fields
+3. Elements
+4. Overlays & Feedback
+5. Modules
+6. Number Controls
+7. Switches & Toggles
+8. Word Controls & Toggles
+9. Dropdowns
+10. Tags & Badges
+11. Compositions
+
+The executable navigation index is `GLOBAL_SETTING_GROUPS` in `app.js`; available subgroup options are discovered from the live `.sc-library-subgroup` specimens. Keep this navigation list synchronized with the actual library inventory. Do not turn navigation groups into new taxonomy levels: a design's semantic classification is defined in §10 and the classification decision tree.
+
+### 9.4 Setting ownership and precedence
+
+- Global settings write only to their canonical state/token/renderer owner.
+- A family setting may expose only values supported by that family; unsupported settings are omitted, not disabled as a substitute for a valid contract.
+- A composition may coordinate its own layout and explicitly declared scaling policy, but does not silently replace child-owned control settings.
+- A local setting may override a global selection only when its scope, precedence and reset behavior are explicit.
+- A user request for a one-off design does not permanently change a global default unless the user explicitly asks to change the system default.
+- A setting's displayed label, dropdown order or current UI implementation does not redefine its underlying canonical value.
+- If a setting has no verified implementation owner, mark it policy/pending; do not invent state, persistence or side effects.
+
+### 9.5 Settings change checklist
+
+Before changing a global setting:
+1. Identify its canonical state, token or renderer owner.
+2. Trace every consumer and any compatibility controls.
+3. Confirm the default, supported values, scope and reset behavior.
+4. Change the owner rather than adding a second state variable or late CSS override.
+5. Update this index only when the normative contract changes.
+6. Verify all affected families, nested scopes, keyboard behavior and responsive behavior.
+7. Check that the setting does not leak into unsupported control anatomies.
+
+---
+
+## 10. Design identity, taxonomy and assembly relationships
+
+The following definitions govern classification across the library. Classification describes what a design is; implementation structure describes how it is built. Do not collapse these dimensions into one hierarchy.
+
+| Term | Normative meaning | Boundary |
+|---|---|---|
+| Building block | A reuse role describing that an existing design is consumed by another design | Not a taxonomy level or a new component type |
+| Element | A recurring reusable design/interaction part that is not itself a complete task-oriented control | Owns its part-level anatomy and contract; consumers reuse it rather than copy it |
+| Primitive | A complete, independently meaningful semantic control with its own task/value/state, interaction and accessibility contract | A primitive may be implemented by one or more components |
+| Component | An implementation unit/API/markup/lifecycle/behavior boundary | May implement a primitive, Element, module or composition; not synonymous with primitive |
+| Component family | Related components sharing a genuine task, interaction, anatomy and source contract | Shares only the behavior and properties actually common to the family |
+| Compound | Exactly two existing same-tier components directly connected to form one continuous shared perimeter/seam | One explicit owner controls the shared perimeter/seam; child source identities remain independent |
+| Module | A bounded functional section that organizes controls/content within a distinct section boundary | May contain multiple primitives/elements; not automatically a composition |
+| Composition | An intentional arrangement of two or more independently meaningful building blocks into a larger layout or workflow | May mix tiers; owns declared arrangement/orchestration, not child internals by default |
+| Tool | A task-oriented experience that guides a user through an outcome | May be composed from modules, compositions and primitives |
+| Specimen | An inspectable example/reference used to compare, document or verify a design | Does not automatically establish production status or canonical source ownership |
+
+Versions, variants, states, tiers, settings and specimens are separate dimensions, not taxonomy classes. A version records lineage; a variant records a supported design alternative; a state records current interaction/semantic condition; a tier records size; a setting selects a supported configuration; a specimen renders an example.
+
+### 10.1 Classification and reuse rules
+
+- Classify semantic identity before selecting an implementation pattern or inventory placement.
+- A complete disclosure control with its own expanded/collapsed state and keyboard contract is not merely an Element; its reusable chevron affordance may be an Element.
+- Two designs that look alike are not one family unless their task, interaction, anatomy and source contracts genuinely align.
+- A Compound is a specific assembly relationship, not a generic name for any split control, grouped pair or composition.
+- A composition does not become a primitive merely because it is visually presented as one card or one gallery specimen.
+- A design can have many consumers and parent compositions but retains one canonical implementation owner.
+- One specimen has one primary inventory placement. Secondary discovery is expressed through linked metadata, not duplicate runtime instances.
+
+Use [Design Classification Decision Tree](./skills/studio-controls-intelligence/references/design-classification-decision-tree.md) before creating or reclassifying a design. Use [Building Blocks](./skills/studio-controls-intelligence/references/building-blocks.md) for reuse and parent/consumer relationships.
+
+### 10.2 Relationship graph contract
+
+Track design identity and implementation ownership as connected but distinct records. A relationship record may include:
+- Stable design ID and primary classification.
+- Reuse role and relationship type: contains, consumes, pairs, shares-perimeter-with, depends-on, version-of, variant-of or supersedes.
+- Canonical implementation/document source and verified revision.
+- Parent compositions/modules and direct consumers.
+- Immutable child origin tier and composition reference tier where applicable.
+- Declared scaling policy and property ownership boundary.
+- Registered exceptions, tests, evidence status and lifecycle state.
+
+The relationship graph links to canonical source records; it does not copy token values, implementation code, settings state or resolver logic. A child may have many parents/consumers while retaining one canonical source.
+
+---
+
+## 11. Unified canonical source, import and dependency architecture
+
+### 11.1 Governing rule: one owner, many consumers
+
+Every shared value, behavior, geometry, renderer, factory and load-order decision has one canonical owner. Consumers reference that owner; they do not create shadow implementations.
+
+Unify responsibilities only when their semantics, lifecycle, supported values, accessibility behavior and dependency contracts genuinely match. Similar CSS, repeated labels or visual resemblance alone are not proof of shared ownership. Preserve legitimate family specializations and property-scoped exceptions.
+
+The canonical dependency direction is:
+
+`tokens and global contracts → shared Elements/primitives → family renderers → modules/compositions → specimens and evidence`
+
+Documentation routes to and describes these sources; it is not imported by runtime code. Experimental HTML/prototypes may demonstrate the system but must never become production imports or override confirmed source.
+
+### 11.2 Canonical source ownership index
+
+| Concern | Canonical owner | Contract / consumers |
+|---|---|---|
+| Global token values and all eight tier metrics | `tokens.css` | CSS custom properties; all tier-aware consumers |
+| Shared base geometry, color application, typography, focus and common states | `studio-controls.css` | Imports `tokens.css`; shared control families |
+| Global settings UI, setting value application and library-group navigation | `app.js` | `GLOBAL_SETTING_SIZES`, `GLOBAL_SETTING_COLORS`, `GLOBAL_SETTING_GROUPS`, setting builders and apply handlers |
+| Root browser entrypoint and ordered asset graph | `index.html` | Canonical stylesheet and deferred-script load order |
+| Shared dropdown attachment, positioning and dismissal | `dropdown-layer.js` | `StudioDropdownLayer`; all participating dropdowns/overlays |
+| Shared rail/chevron construction and styling | `studio-rail-elements.js` / `studio-rail-elements.css` | Shared rail factories and their consumers |
+| Family markup and interaction | Owning family JavaScript source | One renderer/initializer per family contract |
+| Family-only geometry and visual behavior | Owning family stylesheet | Family consumers only |
+| Composition arrangement, state and declared sizing policy | Composition source pair | Its identified children; no copied child primitives |
+| Regression and source-contract protection | `tests/` | Automated behavior, geometry, ownership and load-graph checks |
+| Normative written global contract | This document | All design, implementation, review and documentation work |
+| Repository authoring workflow | `docs/studio-controls-authoring-guide.md` | Branching, discovery, implementation and delivery |
+| Agent task sequence and authority routing | `references/agent-operating-manual.md` | Agent workflow; does not redefine global values |
+
+This is the stable ownership index, not a substitute for checking exact symbols, imports and consumers on the target branch. The [Source Registry Template](./skills/studio-controls-intelligence/references/source-registry-template.md) records the exact symbol/selector, consumers, exceptions, tests and verified revision when ownership is audited or changed.
+
+### 11.3 Canonical import and load-graph contract
+
+For the Confirmed Primitive Library, `index.html` is the single root browser entrypoint and the canonical import/load-order source.
+
+1. **CSS root:** `index.html` links `studio-controls.css` first. That stylesheet imports `tokens.css` as its first rule. Do not add a second direct `tokens.css` link to the page or copy its values into another stylesheet.
+2. **Stylesheet order:** family stylesheets are linked from `index.html` in explicit cascade order. That order is part of the implementation contract; do not alphabetize, reorder or duplicate links without tracing cascade dependencies and verifying the rendered result.
+3. **Script order:** scripts are loaded with `defer` and their document order is intentional. A provider/factory must load before any consumer that calls it. In particular, inspect the active graph for dependencies such as `dropdown-layer.js`, `studio-rail-elements.js` and `interactive-checklist-sizing.js` before moving or adding consumers.
+4. **One inclusion per asset:** a stylesheet or script is included once in the root graph. Do not add a second loader, inline duplicate initialization, or a second path to the same asset.
+5. **No shadow entrypoints:** do not create a competing library root page, runtime import manifest or dynamically assembled load list to bypass `index.html`. A deliberately standalone reference specimen may have its own explicit imports, but it remains an isolated specimen and is not the production/library entrypoint.
+6. **CSS imports:** use `@import` only where the canonical stylesheet architecture explicitly owns it. Do not use nested or late imports as a way to bypass load order or create a second token entry.
+7. **JavaScript modules:** preserve the repository's current script/module conventions. Do not convert classic deferred scripts to ES modules, add a bundler or introduce dynamic imports merely to reorganize files. A module migration requires a separate architecture decision, complete dependency audit and regression plan.
+8. **Local assets:** prefer repository-owned styles/scripts and local icon assets. Do not introduce a CDN, icon font or remote runtime dependency as a substitute for an existing local source.
+9. **Documentation and prototypes:** documentation, screenshots and reference HTML are not runtime dependencies. Production sources must not import prototypes or depend on specimen-only selectors/markup.
+
+When adding or removing a source file, update the canonical owner and its consumers, then update `index.html` exactly once in the correct order. If a file is intentionally not loaded by the main page, document the separate entrypoint and its scope rather than adding a duplicate inclusion.
+
+### 11.4 Import-graph change and audit workflow
+
+Before changing imports or source ownership:
+1. Inspect `index.html` on the target branch and record its current CSS and script order.
+2. Inspect all `@import` declarations, script tags, module imports, dynamic loaders and initialization entrypoints for the affected files.
+3. Trace direct and transitive consumers; confirm the provider is loaded before each consumer.
+4. Identify duplicate inclusions, circular dependencies, duplicate factories/listeners and stale files.
+5. Classify each candidate as canonical, intentional specialization, duplicate, stale or unresolved. Do not delete an unresolved candidate.
+6. Make the smallest owner-level change; update consumers rather than adding a parallel import or override.
+7. Run the relevant source/load-graph tests and full test suite; inspect browser console, network, keyboard behavior and visual states when runtime behavior is affected.
+8. Update the source registry, this document and affected specialist references in the same change.
+9. Review the final diff for accidental cascade changes, duplicate source definitions and unrelated edits.
+
+### 11.5 Shared-source consolidation rules
+
+- One canonical token per shared value; one canonical factory per shared Element; one owner for each setting state; one resolver for each declared sizing contract; one owner for each outer perimeter/seam.
+- Do not create a second registry, token ladder, palette, settings store, factory, resolver or menu-layer implementation.
+- Do not centralize behavior that is genuinely family-specific. Keep a specialization at its narrowest owner and register the exact exception.
+- Do not remove a duplicate-looking selector/helper until its consumers, load order, side effects and test coverage have been checked.
+- Report confirmed duplicates separately from suspected duplicates. A search match is evidence to inspect, not permission to delete.
+- When a duplication is discovered but not corrected in the current task, record it as drift with owner, scope, risk and follow-up; do not present it as already unified.
+
+---
+
+## 12. Agent operating workflow, skills and verification
+
+This document owns the normative design rules. The agent operating manual, Intelligence skill and authoring guide route execution; they must not create competing global defaults or exceptions.
+
+### 12.1 Required reading route
+
+For material work on any Studio Controls design:
+1. Read repository `AGENTS.md` and `docs/skills/studio-controls-intelligence/SKILL.md`.
+2. Read this Global Source of Truth and inspect the executable owner for every property being changed.
+3. Follow [Agent Operating Manual](./skills/studio-controls-intelligence/references/agent-operating-manual.md) for the end-to-end sequence.
+4. Follow [Studio Controls Authoring Guide](./studio-controls-authoring-guide.md) for repository-specific implementation and delivery.
+5. Classify the design with [Design Classification Decision Tree](./skills/studio-controls-intelligence/references/design-classification-decision-tree.md).
+6. Load only relevant specialist references, including the taxonomy crosswalk, Element, primitive, family, composition, variance and source-architecture guides.
+7. Use [Design Specification Template](./skills/studio-controls-intelligence/templates/design-specification.md) for material new designs or changes to an existing contract.
+8. Use [Verification Gates](./skills/studio-controls-intelligence/references/verification-gates.md) to choose evidence and report results.
+
+The Intelligence skill is modular: start with its master file, route by capability/classification, then load only the specialist reference needed. Do not load every reference for every task. If a task spans multiple owners, load each relevant specialist contract and preserve their boundaries.
+
+### 12.2 Required execution sequence
+
+1. **Understand the request:** record the desired outcome, explicit constraints, protected decisions, scope, acceptance criteria and whether the change is exploratory, confirmed or corrective.
+2. **Reconcile repository state:** verify repository, default branch, current branch, working tree, recent commits, open PRs and overlapping work. Never rely on stale branch/PR status.
+3. **Inspect the system:** read the active entrypoint/load graph, relevant sources, consumers, tests, specimens, current documentation and relationship records before editing.
+4. **Classify and route:** decide whether the design is an Element, primitive, component, family, Compound, module, composition, tool or specimen. Choose its primary inventory placement only after classification.
+5. **Find and reuse:** search existing implementations, APIs, Elements, variants and family sources. Reuse or extend a valid source before proposing a new one.
+6. **Specify:** define identity, semantic purpose, owner, anatomy, supported tiers/variants, global inheritance, exact exceptions, states, keyboard/accessibility behavior, responsive behavior, dependencies and verification evidence.
+7. **Plan dependencies:** order work from canonical tokens/shared sources through Elements/primitives, family renderers, compositions, specimens, documentation and tests.
+8. **Implement at the canonical owner:** change the narrowest correct source. Preserve unrelated inherited properties. Do not create late overrides, duplicate imports or parallel implementations.
+9. **Verify proportionately:** use test-first development for behavior changes; run focused and full repository tests; inspect relevant tiers, states, narrow/wide layouts, keyboard paths, reduced motion and accessibility where applicable. For documentation-only work, validate links, paths, source claims, terminology and index consistency.
+10. **Reconcile and deliver:** update this document only for normative global changes; update the source registry and specialist references where ownership/contracts change; update specimens, tests, backlog and capability routing as needed. Review the diff and report exact evidence, limitations, branch and PR status.
+
+### 12.3 Design exploration and controlled variance
+
+Exploration is permitted, but it must not silently become a confirmed global or family default.
+
+- S0 Faithful: preserve the source design and behavior.
+- S1 Bold: introduce a deliberate, bounded variation while preserving the system identity.
+- S2 Wild: explore a materially different direction and clearly label it provisional.
+- Use the System DNA and Creative Moves references as optional exploration tools, not mandatory recipes.
+- Mark unapproved concepts `PROVISIONAL`; record their source, differences, assumptions and promotion criteria.
+- Promote a design only after its identity, source ownership, behavior, accessibility, supported tiers, specimen provenance and verification are accepted.
+
+Use [Variance Protocol](./skills/studio-controls-intelligence/references/variance-protocol.md) for version/variant/state/experiment distinctions and lifecycle rules.
+
+### 12.4 Verification and evidence rules
+
+Evidence must state what was actually inspected or run. Keep these categories separate:
+- Source inspection and ownership/load-graph audit.
+- Automated tests and exact command/result.
+- Runtime interaction and browser-console checks.
+- Visual inspection and the tiers/states/viewports inspected.
+- Responsive behavior.
+- Keyboard and accessibility checks.
+- Reduced-motion checks.
+- CI workflow/job status and commit SHA.
+
+For behavior changes, follow the repository's test-first workflow. For visual/browser changes, source inspection alone is insufficient. For documentation-only changes, do not claim application tests or visual verification; report the documentation checks actually performed. Never state “all tests pass”, “visually verified”, “accessible” or “CI green” without the corresponding evidence.
+
+---
+
+## 13. Documentation, provenance and change control
+
+### 13.1 Document ownership
+
+- This file is the only normative written source for global defaults, tier metrics, geometry, appearance, interaction defaults, family inheritance, composition ownership and registered global/family/individual exceptions.
+- `tokens.css` is the executable authority for global token values and tier metrics.
+- `studio-controls-authoring-guide.md` owns repository authoring workflow.
+- `agent-operating-manual.md` owns agent execution sequence and authority routing.
+- The Intelligence `SKILL.md` owns capability routing and specialist-reference discovery.
+- Specialist references own their declared local anatomy, APIs, family behavior, composition blueprint, scaling resolver and test detail.
+- The source registry records ownership and relationships; it does not override source or duplicate its values.
+- HTML references and specimens demonstrate the contract; they do not establish new defaults.
+- Historical documents are provenance only. Convert superseded normative documents into compatibility pointers or mark them historical.
+
+### 13.2 Required documentation updates
+
+When a normative global rule changes:
+1. Update the canonical executable owner if implementation changes.
+2. Update this document's relevant section and evidence status.
+3. Update the Global Defaults router only if navigation or section routing changes; do not copy the values there.
+4. Update affected specialist references, source registry, tests and specimens.
+5. Update indexes, capability map and documentation backlog where coverage or task routing changes.
+6. Check all links, tier lists, exception records and terminology for consistency.
+
+A family-only change updates its specialist source and reference; it does not require duplicating global defaults here. A composition-only change updates its blueprint/resolver/test references and records only the global ownership implications here.
+
+### 13.3 Global exception and source-conflict protocol
+
+When an exception or conflict is proposed:
+1. Identify the exact property and intended owner.
+2. Compare the proposed behavior with the global default and existing family/individual exceptions.
+3. Verify the active target-branch source and all affected consumers.
+4. Decide whether it is a valid new exception, accidental drift, stale documentation or an unresolved policy.
+5. Register only the narrowest property scope with inherited value, override, rationale, evidence, dependencies and verification.
+6. Preserve all unrelated inherited properties.
+7. Update tests/specimens and affected documentation.
+8. Remove superseded material only after source and reference tracing proves it is unused.
+
+### 13.4 Versioning, PR reconciliation and release evidence
+
+- Use a task-specific branch from the latest default branch; do not build from a stale consolidation branch.
+- Inspect open PRs and compare base/head before touching shared files. Reconcile newer changes instead of overwriting them.
+- Preserve user-protected decisions and unrelated work.
+- Keep one active successor PR for a consolidated change; close older PRs only when the replacement is ready and clearly supersedes them.
+- Verify mergeability, required reviews, status checks, branch protection and exact head SHA immediately before merging.
+- Merge only when explicitly requested and GitHub reports the PR is mergeable and required gates are satisfied.
+- Record the merge commit and verify the resulting default-branch content after merge.
+
 ## Evidence, policy and known drift ledger
 
 This document intentionally distinguishes what the source currently does from what the design system intends.
@@ -872,6 +1142,9 @@ This document intentionally distinguishes what the source currently does from wh
 | Topic | Evidence status | Current understanding | Required handling |
 |---|---|---|---|
 | Eight tier metrics, icon stroke, chevrons and scale ratios | **Verified** | Read from `tokens.css` on the reviewed branch | Keep this table synchronized with token changes |
+| Palette arrays in global settings | **Drift / cleanup** | `app.js` currently defines the same 12 palette hex values in both `GLOBAL_SETTING_COLORS` and `PALETTE`, with different array order | Keep `GLOBAL_SETTING_COLORS` as the canonical named palette and derive randomization values from it in a separately tested implementation change; do not add another palette copy |
+| Global settings and group navigation | **Verified** | `app.js` owns current settings controls, values and library-group navigation; `index.html` supplies the compatibility controls/default values | Keep the index in §9 synchronized with the executable owner; group pickers navigate specimens and are not design-setting registries |
+| Root import/load graph | **Verified** | `index.html` is the root CSS/script list; `studio-controls.css` imports `tokens.css` first; scripts use ordered `defer` loading | Preserve the explicit load order and audit provider-before-consumer dependencies before changing imports |
 | Rail face and split track formulas | **Verified** | `--sc-rail-size` and `--sc-split-rail-track` derive from selected height/stroke | Consumers use the tokens, not local arithmetic |
 | Field rest/focus mixes | **Verified** | Shared tokens define 50/50 rest and 70/30 focus mixes | Family CSS consumes tokens |
 | Text-box resting outline | **Drift** | Base `.sc-text-box` currently declares a secondary outline at rest | Decide intended behavior, change canonical source and add regression coverage before documenting focus-only behavior |
@@ -882,7 +1155,7 @@ This document intentionally distinguishes what the source currently does from wh
 | Loading state | **Policy** | No single global loading appearance is established by the inspected sources | Family must declare it before use |
 | Reduced motion | **Accessibility requirement** | Nonessential motion must respect user preference | Verify in each animated family and regression suite |
 
-The evidence baseline for this revision is the repository's current `main` sources inspected on 2026-12-28, including `tokens.css`, `text-box-controls.css`, `slider-geometry.css`, `dropdown-layer.js` and `module-body-typography.css`. This is a source review, not a browser, visual, keyboard or accessibility audit. No claim of visual verification is made.
+The global tier, palette, setting and import-graph evidence for this revision was checked against `main` at commit `ba96e09ce59debfa97c60fa425f5ed14a9141d10` on 2026-12-30, including `tokens.css`, `app.js`, `index.html` and the opening import of `studio-controls.css`. The family-specific text-box, slider, dropdown and module typography drift notes retain their earlier 2026-12-28 source-review baseline unless a row states otherwise. This is a source review, not a browser, visual, keyboard or accessibility audit. No claim of visual verification is made.
 
 ## Implementation and documentation rules
 
@@ -894,6 +1167,7 @@ The evidence baseline for this revision is the repository's current `main` sourc
 - Composition guides define composition metadata, ownership, layout, scaling and case studies without redefining global tier metrics or global visual defaults.
 - HTML references demonstrate the documented contract; they do not become a new source of defaults.
 - The intelligence skill routes work to these references but does not override this contract.
+- Sections 9–13 of this document define the canonical global settings index, taxonomy boundaries, source/import architecture, agent workflow, verification, documentation maintenance and PR reconciliation rules.
 - Historical documents must be marked historical or converted to concise pointers when their normative content has been consolidated here.
 
 ## Related specialist references
@@ -922,3 +1196,9 @@ The evidence baseline for this revision is the repository's current `main` sourc
 - `docs/studio-badge-system.md` — badge family contracts.
 - `docs/studio-spectrum-tag-system.md` — spectrum-tag exception and color identity.
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow.
+- `docs/skills/studio-controls-intelligence/references/agent-operating-manual.md` — agent execution sequence and authority routing.
+- `docs/skills/studio-controls-intelligence/references/design-classification-decision-tree.md` — semantic classification before architecture selection.
+- `docs/skills/studio-controls-intelligence/references/verification-gates.md` — risk-based acceptance and evidence reporting.
+- `docs/skills/studio-controls-intelligence/templates/design-specification.md` — material design-contract template.
+- `docs/skills/studio-controls-intelligence/references/unified-source-architecture.md` — source consolidation and dependency direction.
+- `docs/skills/studio-controls-intelligence/references/source-registry-template.md` — exact source ownership and design relationship records.

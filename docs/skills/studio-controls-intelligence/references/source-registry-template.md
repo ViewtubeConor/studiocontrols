@@ -1,5 +1,8 @@
 # Canonical source registry
 
+> **Authority:** Follow §11 of the [Studio Controls Global Source of Truth](../../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md). This is a record template for verified ownership and relationships, not a parallel registry of global values, settings, tiers or exceptions. Populate entries only after inspecting the active target branch.
+
+
 > Verify every entry against the active branch before use. Candidate entries are not authority until source ownership is confirmed.
 
 | Concern | Canonical file | Symbol / selector / token | Consumers | Intentional exceptions | Tests / audits | Last verified |
