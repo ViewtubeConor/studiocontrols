@@ -49,22 +49,24 @@ test("Vault settings composition inherits the eight-tier global composition scop
 
 test("each setting box contains its label and its own independent accessible switch", async () => {
   const source = await read("../vault-card-field-toolbox-switches.js");
-  assert.ok(source.includes("aria-checked"));
-  assert.ok(source.includes("switchchange"));
+  const binary = await read("../binary-controls.js");
+  assert.ok(binary.includes("aria-checked"));
+  assert.ok(binary.includes("switchchange"));
   assert.ok(source.includes("data-setting-key"));
   assert.ok(source.includes("data-setting-group"));
   assert.ok(source.includes("checked: true"));
-  assert.ok(source.includes("disabled"));
+  assert.ok(binary.includes("disabled"));
 });
 
 test("Vault settings styling respects Studio focus, disabled, reduced-motion and responsive contracts", async () => {
   const css = await read("../vault-card-field-toolbox-switches.css");
-  assert.ok(css.includes(":focus-visible"));
-  assert.ok(css.includes(":disabled"));
-  assert.ok(css.includes("prefers-reduced-motion"));
+  const shared = await read("../studio-controls.css");
   assert.ok(css.includes("@media"));
-  assert.ok(css.includes("--sc-primary"));
-  assert.ok(css.includes("--sc-secondary"));
+  assert.ok(shared.includes(":focus-visible"));
+  assert.ok(shared.includes(":disabled"));
+  assert.ok(shared.includes("prefers-reduced-motion:reduce"));
+  assert.ok(shared.includes("var(--pair-a"));
+  assert.ok(shared.includes("var(--pair-b"));
 });
 
 test("the composition is classified in the Compositions library group", async () => {
