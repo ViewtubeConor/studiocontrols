@@ -238,3 +238,184 @@
     transition: none;
   }
 }
+
+
+/* Metadata / Video Manager — Tight Reveal (#05), ported from the canonical
+   Studio Hub SubToolbox file target. Seven nested 5px bands reveal on hover
+   or drag; palette comes from the owning Studio pair, not a fixed color. */
+.sc-upload-frame[data-variant="metadata"] {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 220px;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--sc-radius);
+  background: #fff;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-inset {
+  display: grid;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: inherit;
+  background: #fff;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-center {
+  display: grid;
+  min-height: 100%;
+  overflow: hidden;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layers {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer {
+  inset: calc(var(--layer) * 5px);
+  border-radius: 3px;
+  background: var(--pair-a);
+  opacity: .12;
+  animation: none;
+  transition: opacity .35s ease, filter .35s ease;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(n+8):not(.sc-upload-layer-core) {
+  display: none;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer-core {
+  inset: 30px;
+  opacity: 1;
+  background: color-mix(in srgb, var(--pair-a) 22%, #fff);
+  animation: none;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-disc {
+  z-index: 4;
+  display: grid;
+  width: 78px;
+  height: 78px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pair-a);
+  color: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pair-a) 16%, transparent);
+  transition: transform .35s ease;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-disc::before,
+.sc-upload-frame[data-variant="metadata"] .sc-upload-disc::after {
+  display: none;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-disc svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-badge {
+  position: relative;
+  z-index: 4;
+  inset: auto;
+  display: block;
+  width: auto;
+  min-height: 0;
+  overflow: visible;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 1000;
+  letter-spacing: .1em;
+  line-height: 1.1;
+  text-align: center;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-badge > span:nth-child(2) {
+  display: block;
+  padding: 0;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-rail {
+  display: none;
+}
+.sc-upload-frame[data-variant="metadata"]:hover .sc-upload-layer,
+.sc-upload-frame[data-variant="metadata"][data-dragging="true"] .sc-upload-layer {
+  animation: sc-upload-tight-reveal .55s both;
+  opacity: 1;
+}
+.sc-upload-frame[data-variant="metadata"]:hover .sc-upload-disc,
+.sc-upload-frame[data-variant="metadata"][data-dragging="true"] .sc-upload-disc {
+  transform: scale(1.06);
+}
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(2) { animation-delay: .04s; }
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(3) { animation-delay: .08s; }
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(4) { animation-delay: .12s; }
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(5) { animation-delay: .16s; }
+.sc-upload-frame[data-variant="metadata"] .sc-upload-layer:nth-child(6) { animation-delay: .2s; }
+.sc-upload-frame[data-variant="metadata"][data-mode="image"] .sc-upload-center,
+.sc-upload-frame[data-variant="metadata"][data-mode="video"] .sc-upload-center {
+  display: block;
+  padding: 0;
+}
+.sc-upload-frame[data-variant="metadata"][data-mode="image"] .sc-upload-disc,
+.sc-upload-frame[data-variant="metadata"][data-mode="video"] .sc-upload-disc {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.sc-upload-frame[data-variant="metadata"][data-mode="image"] .sc-upload-disc img,
+.sc-upload-frame[data-variant="metadata"][data-mode="video"] .sc-upload-disc video {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  opacity: 1;
+}
+.sc-upload-frame[data-variant="metadata"][data-mode="image"] .sc-upload-disc svg,
+.sc-upload-frame[data-variant="metadata"][data-mode="video"] .sc-upload-disc svg,
+.sc-upload-frame[data-variant="metadata"][data-mode="image"] .sc-upload-badge,
+.sc-upload-frame[data-variant="metadata"][data-mode="video"] .sc-upload-badge {
+  display: none;
+}
+.sc-upload-variant-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@keyframes sc-upload-tight-reveal {
+  to { opacity: 1; }
+}
+@media (max-width: 900px) {
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-disc { width: 58px; height: 58px; }
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-disc svg { width: 32px; height: 32px; }
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-badge { font-size: 16px; }
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-center { padding: 24px; }
+}
+@media (max-width: 680px) {
+  .sc-upload-variant-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-layer,
+  .sc-upload-frame[data-variant="metadata"] .sc-upload-disc { animation: none; transition: none; }
+}
