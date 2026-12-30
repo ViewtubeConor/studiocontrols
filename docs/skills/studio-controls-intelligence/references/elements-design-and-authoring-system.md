@@ -8,7 +8,7 @@
 
 This document defines how reusable Elements are identified, designed, authored, consumed, tested and maintained.
 
-An Element is a reusable design or interaction feature that can appear inside more than one primitive, component, module or composition. It may be visual (an icon glyph), structural (a rail or label wrapper), informational (a tooltip treatment), or interaction-bearing (a disclosure control).
+An Element is a reusable design or interaction feature that can appear inside more than one primitive, component, module or composition. It may be visual (an icon glyph), structural (a rail or label wrapper), informational (a tooltip treatment), or interaction-bearing (a reusable disclosure affordance/rail). A complete disclosure control or module with its own task and state contract is classified separately; do not label the whole control as an Element merely because it contains a reusable disclosure feature.
 
 The Elements system exists to prevent repeated features from drifting into slightly different implementations. It provides shared contracts while allowing each consuming control to retain its own semantics and behavior.
 
@@ -21,7 +21,7 @@ Resolve conflicts using this order:
 1. **Global Studio Controls source of truth:** global defaults, eight-tier ladder, geometry, color, typography, focus and interaction-state rules.
 2. **Canonical executable tokens and metrics:** tokens.css and any existing verified family metric owner.
 3. **Element contract and canonical element source:** element anatomy, public factory/API, variants and element-owned behavior.
-4. **Primitive/component family contract:** semantic control behavior and family-owned anatomy.
+4. **Primitive and component-family contracts:** semantic control behavior, family membership, and family-owned anatomy.
 5. **Consumer or composition contract:** how a consumer positions, configures and orchestrates the element.
 6. **Rendered specimen and tests:** evidence of current behavior, not independent sources of defaults.
 
@@ -313,3 +313,17 @@ The Global Source of Truth remains the only normative global-defaults authority.
 ### Rail Elements library registration
 
 The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.
+
+
+## 14. Element identity within the building-block taxonomy
+
+An Element is a reusable feature classification; **building block** describes its contextual reuse role. An Element can be consumed by many primitives, components, modules, and compositions without changing its identity or canonical owner. It is intended to be a recurring part of a larger design, not a complete task-oriented control. Showing an Element by itself in the catalog is an inspection specimen, not a claim that it is a standalone control.
+
+Keep the taxonomy boundaries explicit:
+- A complete control with its own task, value/state, interaction, and accessibility contract is a primitive/component, even when it contains Elements.
+- A family groups related components by shared task, interaction model, anatomy, or source ownership.
+- A module groups related content or controls under a module-level contract.
+- A composition arranges/orchestrates multiple building blocks and may contain mixed child tiers.
+- A Compound is the strict assembly pattern of exactly two existing same-tier components connected with one continuous shared outer perimeter; it is not a new Element or generic composition class.
+
+Use [Building Blocks](./building-blocks.md) for the full crosswalk and terminology decisions. Keep version lineage, variants, runtime states, canonical tiers, and composition reference tiers separate. Do not promote a consumer-specific feature into a new Element unless it passes the existing admission test and has one reusable contract/source owner.
