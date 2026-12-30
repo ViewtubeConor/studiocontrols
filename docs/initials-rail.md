@@ -1,7 +1,7 @@
 # C4 — Initials Rail
 
 ## Status
-Implemented in the Studio Controls library. Automated source-contract coverage is included; browser visual verification remains pending until the branch preview is reviewed.
+Implemented on the C4 feature branch. Automated source-contract coverage is included; merge and browser visual verification remain pending.
 
 ## Purpose and classification
 A reusable **Element** for showing a person's initials as a compact owner marker. It replaces a circular avatar with a square Studio rail cell. It is presentational, not an action or selection control.
