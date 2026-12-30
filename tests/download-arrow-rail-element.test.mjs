@@ -29,7 +29,8 @@ test("Download Arrow is catalogued in Elements subgroup 03 using standard rail s
   assert.match(railSource, /section\.dataset\.subgroup\s*=\s*"03"/);
   assert.match(railSource, /"download-arrow-rail-button"/);
   assert.match(railSource, /createDownloadButton\(/);
-  assert.match(railSource, /download-arrow-cycle-3000ms/);
+  assert.match(railSource, /download-arrow-cycle-1500ms-3x-4500ms/);
+  assert.match(railSource, /finishAnimation\(control\), 4500/);
   assert.match(librarySource, /window\.StudioRailElements\?\.mountGallery\?\.\(\)/);
   assert.match(docs, /Download Arrow Rail Button/);
   assert.match(docs, /Rail Elements/);
