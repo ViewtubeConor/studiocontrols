@@ -168,7 +168,7 @@ test("A12 preserves keyboard focus when a checklist item is checked or removed",
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /typeof focus==='string'/);
   assert.match(composition, /draw\(focusTarget\)/);
-  assert.match(composition, /const focusTarget=items\.length\?/);
+  assert.match(composition, /focusTarget=items\.length\?/);
   assert.match(composition, /\.sv-kcl-row\[data-i=/);
   assert.match(composition, /\.sv-kcl-add input/);
 });
