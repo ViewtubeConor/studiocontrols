@@ -1,0 +1,640 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault Studio Component Library</title>
+<style>/*SPECIMEN-CHROME*/
+/* ═══════════════════════════════════════════════════════════════════════════
+   STUDIO SPECIMEN KIT (sv-*) — specimen layer only, NOT production CSS.
+   Values follow tokens.ts (STUDIO_CONTROL_SIZE_BASE): Supreme 60/3/6/52,
+   Standard 44/3/6/38, Compact 28/2/4/24, Mini 20/1.5/3/17.5, Micro 12/1/2/10.
+   Substrate: 12-hue palette, black strokes, flat, Inter 1000 uppercase, square rails.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --c0: #FA618A; --c1: #FF7F6B; --c2: #FFA85C; --c3: #FFDA47;
+  --c4: #C0F240; --c5: #3FEE56; --c6: #4EE4BE; --c7: #36E0F6;
+  --c8: #528FFA; --c9: #A467F4; --c10: #F55EFC; --c11: #FF7AC8;
+  --pair-a: var(--c7);            /* primary: faces, accents */
+  --pair-b: var(--c1);            /* secondary: rails, focus outline */
+  --space: 4px;                   /* external gaps only */
+  --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ia: var(--pair-b); --ib: var(--pair-a);   /* inverted pair, resolved at the root; used by .sv-invert */
+}
+/* mix vars recompute per element so pair zones get their own 50% / 15% white mixes */
+*, *::before, *::after {
+  --mix50: color-mix(in srgb, white 50%, var(--pair-a) 50%);
+  --mix15: color-mix(in srgb, white 85%, var(--pair-a) 15%);
+}
+.sv-invert { --pair-a: var(--ia); --pair-b: var(--ib); }   /* pair invert zone (relative to the page pair) */
+[hidden] { display: none !important; }
+
+/* Tier variables. Default tier is Standard; nest data-size to switch locally. */
+:root, [data-size="standard"] {
+  --h: 44px; --stroke: 3px; --radius: 6px; --font-size: 38px; --text-stroke: 1px;
+  --icon: 38px; --icon-stroke: 1.9; --outline: 1.95px;
+}
+[data-size="supreme"] {
+  --h: 60px; --stroke: 3px; --radius: 6px; --font-size: 52px; --text-stroke: 1px;
+  --icon: 52px; --icon-stroke: 1.9; --outline: 1.95px;
+}
+[data-size="compact"] {
+  --h: 28px; --stroke: 2px; --radius: 4px; --font-size: 24px; --text-stroke: .5px;
+  --icon: 24px; --icon-stroke: 2; --outline: 1.3px;
+}
+[data-size="mini"] {
+  --h: 20px; --stroke: 1.5px; --radius: 3px; --font-size: 17.5px; --text-stroke: .4px;
+  --icon: 17.5px; --icon-stroke: 1.6; --outline: .975px;
+}
+[data-size="micro"], .sv-micro {
+  --h: 12px; --stroke: 1px; --radius: 2px; --font-size: 10px; --text-stroke: .4px;
+  --icon: 10px; --icon-stroke: 1.5; --outline: .65px;
+}
+
+/* Type contract: Inter 1000, uppercase, -0.02em, line-height 1, clip (never ellipsis). */
+.sv-ctrl, .sv-grid, .sv-text {
+  font-family: var(--font); font-weight: 1000; font-size: var(--font-size);
+  line-height: 1; letter-spacing: -.02em; text-transform: uppercase;
+  -webkit-text-stroke: var(--text-stroke) currentColor;
+  color: #000; box-sizing: border-box;
+}
+.sv-text { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+
+/* Shell */
+.sv-ctrl {
+  display: flex; align-items: stretch; width: 100%; max-width: 100%;
+  height: var(--h); border: var(--stroke) solid #000; border-radius: var(--radius);
+  overflow: hidden; background: #fff; user-select: none;
+}
+.sv-ctrl--auto { display: inline-flex; width: auto; }
+.sv-ctrl--tall { height: auto; }               /* content-driven (two-line / stacks): register as an exception */
+.sv-ctrl button { font: inherit; color: inherit; -webkit-text-stroke: inherit; letter-spacing: inherit; text-transform: inherit; }
+
+/* Face */
+.sv-face {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--pair-a); color: #000; white-space: nowrap; overflow: hidden; text-overflow: clip;
+  border: 0; padding: 0 .15em; cursor: default;
+}
+.sv-face--field {                       /* three-layer field: black outer + always-on primary inset + focus outline */
+  background: var(--mix50); color: var(--pair-a); justify-content: flex-start;
+  box-shadow: inset 0 0 0 var(--stroke) var(--pair-a); caret-color: var(--pair-a);
+}
+.sv-face--field:focus-within, .sv-face--field:focus {
+  background: var(--mix15); color: #000; outline: var(--outline) solid var(--pair-b); outline-offset: 0;
+}
+.sv-face--ghost { background: var(--mix15); }
+.sv-face--white { background: #fff; }
+.sv-face--black { background: #000; color: var(--pair-a); }
+.sv-face.is-selected { background: var(--pair-b); }
+.sv-face[role="button"], button.sv-face { cursor: pointer; }
+
+/* Rail: square, secondary fill, black divider on the inside edge */
+.sv-rail {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  height: 100%; width: calc(var(--h) - var(--stroke)); box-sizing: border-box;
+  background: var(--pair-b); color: #000; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: 0;
+}
+.sv-rail--start { border-right: var(--stroke) solid #000; }
+.sv-rail--end   { border-left:  var(--stroke) solid #000; }
+.sv-rail--hollow { background: #fff; }
+.sv-rail--primary { background: var(--pair-a); }
+.sv-rail:active { background: var(--pair-a); }              /* role swap, no movement */
+.sv-rail.is-selected { background: var(--pair-a); }
+.sv-rail:focus-visible { outline: var(--outline) solid #000; outline-offset: calc(var(--outline) * -1); }
+.sv-rail[disabled], .sv-rail.is-disabled { background: #fff; cursor: not-allowed; }
+.sv-rail[disabled] .sv-ico, .sv-rail.is-disabled .sv-ico { stroke: color-mix(in srgb, white 50%, #000 50%); }
+
+/* Icons: 24×24 viewBox line icons, black, tier-scaled */
+.sv-ico {
+  width: calc(var(--icon) * .74); height: calc(var(--icon) * .74);
+  fill: none; stroke: #000; stroke-width: var(--icon-stroke);
+  stroke-linecap: square; stroke-linejoin: miter; flex: none;
+}
+.sv-ico .fill { fill: #000; stroke: none; }
+
+/* Component grid: shared borders, gap = stroke, equal cells */
+.sv-grid {
+  display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: var(--stroke); background: #000; border: var(--stroke) solid #000;
+  border-radius: var(--radius); overflow: hidden; width: 100%;
+}
+.sv-grid--square { border-radius: 0; }
+.sv-cell {
+  display: flex; align-items: center; justify-content: center; min-width: 0;
+  min-height: calc(var(--h) - var(--stroke) * 2); background: var(--pair-a); color: #000;
+  white-space: nowrap; overflow: hidden; text-overflow: clip; border: 0; padding: 0 .15em;
+  font: inherit; -webkit-text-stroke: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.sv-cell--rail { background: var(--pair-b); cursor: pointer; }
+.sv-cell--white { background: #fff; }
+.sv-cell--black { background: #000; color: var(--pair-a); }
+.sv-cell--mix { background: var(--mix50); }
+.sv-cell.is-selected { background: var(--pair-b); }
+button.sv-cell { cursor: pointer; }
+
+/* Layout helpers: external gaps are multiples of 4px */
+.sv-stack { display: flex; flex-direction: column; gap: var(--space); width: 100%; }
+.sv-row   { display: flex; flex-direction: row; gap: var(--space); align-items: center; width: 100%; }
+.sv-row > * { flex: 1 1 0; min-width: 0; }
+
+/* Bars (bar-toggle logic): empty = 50% mix + border, full = black */
+.sv-bars { display: flex; gap: var(--space); align-items: stretch; flex: 1 1 0; min-width: 0; padding: var(--stroke); background: #fff; }
+.sv-bar { flex: 1 1 0; min-width: 0; border: calc(var(--stroke) * .66) solid #000; border-radius: 2px; background: var(--mix50); box-sizing: border-box; padding: 0; cursor: pointer; }
+.sv-bar.is-on { background: #000; }
+
+/* LED: square status lamp */
+.sv-led { display: inline-block; width: .6em; height: .6em; border: max(1px, calc(var(--stroke) * .66)) solid #000; background: var(--pair-b); box-sizing: border-box; flex: none; }
+.sv-led.is-on { background: var(--pair-a); }
+
+/* Extras: left-aligned faces, mix faces, button shells, inputs */
+.sv-face--left { justify-content: flex-start; padding-left: .2em; }
+.sv-face--mix { background: var(--mix50); }
+button.sv-ctrl { padding: 0; cursor: pointer; text-align: left; }
+.sv-ctrl.is-selected > .sv-face { background: var(--pair-b); }
+.sv-ctrl:focus-visible, .sv-cell:focus-visible { outline: var(--outline) solid var(--pair-b); outline-offset: 0; }
+input.sv-face { font: inherit; -webkit-text-stroke: inherit; text-transform: inherit; letter-spacing: inherit; border: 0; border-radius: 0; margin: 0; cursor: text; }
+input.sv-face::placeholder { color: var(--pair-a); opacity: 1; }
+/* two-line title: clips (no ellipsis), half type size is set by the caller */
+.sv-t2 { display: block; min-width: 0; white-space: normal; overflow: hidden; max-height: 2.3em; line-height: 1.15; overflow-wrap: anywhere; text-align: left; -webkit-text-stroke: calc(var(--text-stroke) * .5) currentColor; }
+/* 16px spectrum-style tag (fixed size, like the catalog rows) */
+.sv-tag { display: inline-flex; align-items: center; height: 16px; padding: 0 4px; box-sizing: border-box; border: 2px solid #000; border-radius: 3px; background: color-mix(in srgb, white 50%, var(--tc, var(--pair-a)) 50%); color: #000; font: 1000 11px/1 var(--font); letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; -webkit-text-stroke: 0; }
+
+/* 16:9 THUMBNAIL CELL: registered exception to the 1:1 icon rail (height = inner height, width = 16:9) */
+.sv-thumb { flex: none; display: block; box-sizing: content-box; height: 100%; aspect-ratio: 16 / 9; border-right: var(--stroke) solid #000; overflow: hidden; background: #fff; }
+.sv-thumb svg { display: block; width: 100%; height: 100%; }
+.sv-thumb--wide { width: 100%; height: auto; border-right: 0; border-bottom: var(--stroke) solid #000; }
+
+/* Open dropdown menu surface: primary fill, padding 4, row gap 3, menu gap 8 */
+.sv-menu { display: flex; flex-direction: column; gap: 3px; width: 100%; box-sizing: border-box; margin-top: 8px; padding: 4px; background: var(--pair-a); border: var(--stroke) solid #000; border-radius: var(--radius); }
+
+@media (prefers-reduced-motion: reduce) { .sv-ctrl *, .sv-grid * { animation: none !important; transition: none !important; } }
+
+
+body{margin:0;background:#fff;color:#000;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.pg{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;font-size:28px;line-height:1;margin:0 0 6px}
+.sub{font-size:13px;color:#333;margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:3px solid #000;border-radius:6px;padding:8px;margin:0 0 12px;position:sticky;top:0;background:#fff;z-index:5}
+.bar b{font-weight:1000;text-transform:uppercase;font-size:11px;letter-spacing:-.02em}
+.sw{width:28px;height:28px;border:3px solid #000;border-radius:4px;padding:0;cursor:pointer;background:var(--s)}
+.sw[aria-pressed="true"]{outline:3px solid #000;outline-offset:2px}
+.tb{font:inherit;font-weight:1000;text-transform:uppercase;font-size:12px;letter-spacing:-.02em;border:3px solid #000;border-radius:4px;padding:4px 8px;background:#fff;cursor:pointer}
+.tb[aria-pressed="true"]{background:#000;color:#fff}
+.pairname{font-size:12px;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em}
+table.sum{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:13px}
+table.sum th,table.sum td{border:2px solid #000;padding:6px 8px;text-align:left;vertical-align:top}
+table.sum th{background:#000;color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
+.card{border:3px solid #000;border-radius:6px;overflow:hidden;background:#fff}
+.card h2{margin:0;padding:8px 10px;font-size:18px;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;border-bottom:3px solid #000;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;border:2px solid #000;border-radius:3px;padding:1px 5px;background:#fff}
+.tag.prov{background:#000;color:#fff}
+.stagewrap{background:#f1f1f4;padding:16px;border-bottom:3px solid #000;overflow-x:auto}
+.stage{width:100%;max-width:420px;margin:0 auto}
+.meta{padding:8px 10px;font-size:12.5px;line-height:1.4}
+.meta p{margin:0 0 5px}.meta b{font-weight:1000;text-transform:uppercase;font-size:10.5px;letter-spacing:-.02em}
+.untested{display:none;margin:0 0 5px;font-weight:1000;font-size:11px;text-transform:uppercase}
+.card.ut .untested{display:block}
+
+/*/SPECIMEN-CHROME*/</style>
+<style>/*VARIANT-CSS:v1*/
+
+.vl-mod{border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;overflow:hidden;width:100%;font-family:var(--font);font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1;color:#000}
+.vl-in{border:calc(var(--stroke)*.66) solid #000;border-radius:var(--radius);background:var(--mix15);padding:calc(var(--h)*.18);display:flex;flex-direction:column;gap:var(--space)}
+.vl-lbl{font-size:max(9px,calc(var(--font-size)*.3));font-weight:1000;line-height:1}
+.vl-sp{height:var(--space)}
+
+.vl-mh{display:flex;height:var(--h);background:var(--pair-a);border-bottom:var(--stroke) solid #000;align-items:stretch}
+.vl-mh.is-shut{border-bottom:0}
+.vl-ttl{flex:1;min-width:0;display:flex;align-items:center;gap:var(--space);padding:0 .3em;font-size:calc(var(--font-size)*.6);-webkit-text-stroke:var(--text-stroke) currentColor;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.vl-bd{display:inline-flex;align-items:center;height:calc(var(--h)*.5);padding:0 .35em;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:#fff;font-size:calc(var(--font-size)*.4);-webkit-text-stroke:0}
+.vl-mb{padding:var(--space);display:flex;flex-direction:column;gap:var(--space)}
+.vl-sw{flex:none;width:calc((var(--h) - var(--stroke)*2)*1.6);background:#fff;display:flex;align-items:center;justify-content:flex-start;padding:calc(var(--stroke)*.7);box-sizing:border-box;cursor:pointer;border:0}
+.vl-sw--l{border-right:var(--stroke) solid #000}.vl-sw--r{border-left:var(--stroke) solid #000}
+.vl-sw i{display:block;height:100%;aspect-ratio:1;background:#000;border-radius:2px}
+[aria-checked="true"] > .vl-sw{background:var(--pair-b);justify-content:flex-end}
+.vl-trk{flex:1;min-width:0;background:var(--mix50);position:relative}
+.vl-trk i{display:block;height:100%;background:var(--pair-b)}
+.vl-val{flex:none;display:flex;align-items:center;justify-content:center;min-width:calc((var(--h) - var(--stroke)*2)*1.6);background:var(--pair-b);border-left:var(--stroke) solid #000;padding:0 .2em}
+.vl-val--a{background:var(--pair-a)}
+
+.vl-pg{flex:1;min-width:0;display:flex;background:var(--mix50)}
+.vl-pg i{display:block;height:100%;background:var(--pair-b);border-right:var(--stroke) solid #000;box-sizing:border-box}
+.vl-pg i[style*="width:0%"],.vl-pg i[style*="width:0;"]{border-right:0}
+.vl-lbl2{font-size:max(9px,calc(var(--font-size)*.45));-webkit-text-stroke:0}
+.vl-dz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space);min-height:calc(var(--h)*3);background:var(--pair-b);border:var(--stroke) solid #000;border-radius:var(--radius);text-align:center;padding:var(--space);cursor:pointer;font-size:calc(var(--font-size)*.4)}
+.vl-dz.is-over{background:var(--pair-a)}
+.vl-disc{width:calc(var(--h)*1.1);height:calc(var(--h)*1.1);border:var(--stroke) solid #000;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.vl-disc .sv-ico{width:55%;height:55%}
+
+.vl-am{--hc:var(--pair-a);--ic2:var(--pair-b);border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;overflow:hidden;display:flex;flex-direction:column;width:100%;font-family:var(--font);font-weight:1000;text-transform:uppercase;letter-spacing:-.02em;line-height:1;color:#000}
+.vl-am.is-selected{outline:calc(var(--stroke)) solid #000;outline-offset:2px}
+.vl-ah{display:flex;height:calc(var(--h)*.7);background:var(--hc);border-bottom:var(--stroke) solid #000}
+.vl-ah .sv-rail{width:calc(var(--h)*.7 - var(--stroke))}
+.vl-ah .sv-rail--start{background:var(--ic2)}
+.vl-at{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:calc(var(--font-size)*.4);padding:0 .5em;color:#000;text-transform:uppercase;-webkit-text-stroke:0}
+.vl-at:focus{box-shadow:inset 0 0 0 var(--stroke) #000}
+.vl-media{position:relative;aspect-ratio:16/9;background:var(--mix50);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vl-media--sq{aspect-ratio:1}
+.vl-media svg.vl-art{position:absolute;inset:0;width:100%;height:100%}
+.vl-rib{position:absolute;left:var(--space);bottom:var(--space);display:inline-flex;align-items:center;height:calc(var(--h)*.45);padding:0 .35em;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:var(--rc,#fff);font-size:calc(var(--font-size)*.32);-webkit-text-stroke:0}
+.vl-rib--r{left:auto;right:var(--space)}
+.vl-play{position:absolute;left:50%;top:50%;margin-left:calc(var(--h)*-.5);margin-top:calc(var(--h)*-.35);width:var(--h);height:calc(var(--h)*.7);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--c3);display:flex;align-items:center;justify-content:center}
+.vl-play .sv-ico{width:55%;height:55%}
+.vl-tp{background:var(--mix50);padding:var(--space);display:flex;flex-wrap:wrap;gap:var(--space);border-top:var(--stroke) solid #000;align-items:flex-start;min-height:calc(var(--h)*.7)}
+.vl-tg{--tc:var(--pair-a);display:inline-flex;align-items:center;height:calc(var(--h)*.45);padding:0 .35em;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:color-mix(in srgb,white 50%,var(--tc) 50%);font-size:calc(var(--font-size)*.3);-webkit-text-stroke:0;white-space:nowrap}
+.vl-tg--ai{border-style:dashed}
+.vl-add{width:calc(var(--h)*.45);height:calc(var(--h)*.45);border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:var(--c5);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.vl-add .sv-ico{width:75%;height:75%}
+.vl-np{position:relative;border-top:var(--stroke) solid #000;background:#fff}
+.vl-np textarea{display:block;width:100%;border:0;outline:0;resize:none;height:calc(var(--h)*1.4);padding:var(--space);padding-bottom:calc(var(--h)*.5);font:inherit;font-size:calc(var(--font-size)*.3);line-height:1.2;text-transform:uppercase;letter-spacing:-.02em;background:#fff;color:#000;box-sizing:border-box;-webkit-text-stroke:0}
+.vl-np textarea:focus{box-shadow:inset 0 0 0 var(--stroke) var(--pair-b)}
+.vl-save{position:absolute;right:var(--space);bottom:var(--space);height:calc(var(--h)*.45);padding:0 .5em;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:var(--pair-b);font:inherit;font-size:calc(var(--font-size)*.3);cursor:pointer;color:#000;-webkit-text-stroke:0}
+.vl-np:not(.is-dirty) .vl-save{display:none}
+.vl-chips{display:flex;gap:var(--space);padding:var(--space);flex-wrap:wrap;border-top:var(--stroke) solid #000;background:#fff}
+.vl-chip{display:inline-flex;gap:2px;align-items:center;height:calc(var(--h)*.4);padding:0 .3em;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:var(--mix15);font-size:calc(var(--font-size)*.28);-webkit-text-stroke:0}
+.vl-chip .sv-ico{width:calc(var(--h)*.3);height:calc(var(--h)*.3)}
+.vl-tall{display:flex}.vl-tl{flex:1;min-width:0;display:flex;flex-direction:column}
+.vl-tr{width:38%;flex:none;border-left:var(--stroke) solid #000;position:relative;background:var(--mix50);aspect-ratio:1;overflow:hidden}
+.vl-tctl{display:flex;gap:var(--space);align-items:center;padding:var(--space)}
+.vl-half{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--h)*2)}
+.vl-hp{border-left:var(--stroke) solid #000;background:var(--hc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space);padding:var(--space)}
+.vl-hp .sv-ico{width:calc(var(--h)*.8);height:calc(var(--h)*.8)}
+.vl-wave{display:flex;gap:2px;align-items:center;height:calc(var(--h)*.7)}.vl-wave i{display:block;width:3px;background:#000}
+
+.vl-kpi{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--stroke);background:#000;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
+.vl-kc{background:var(--mix15);padding:var(--space) calc(var(--space)*2);display:flex;flex-direction:column;gap:var(--space)}
+.vl-kc b{font-size:calc(var(--font-size)*.7)}.vl-kc span{font-size:calc(var(--font-size)*.28)}
+.vl-spec{display:grid;grid-template-columns:repeat(12,1fr);height:calc(var(--h)*.5);border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
+.vl-spec i{display:block;cursor:pointer}
+.vl-fo{display:flex;gap:var(--space);align-items:center;padding:0 var(--space);height:calc(var(--h)*.8);border:calc(var(--stroke)*.66) solid #000;border-radius:2px;background:#fff;font-size:calc(var(--font-size)*.4);cursor:pointer}
+.vl-fo.is-on{background:var(--mix50)}.vl-fo.is-drop{background:var(--pair-a)}
+.vl-dot{width:calc(var(--h)*.3);height:calc(var(--h)*.3);border:calc(var(--stroke)*.66) solid #000;border-radius:2px;flex:none}
+.vl-lr{display:flex;gap:var(--space);align-items:center;border:calc(var(--stroke)*.66) solid #000;border-radius:var(--radius);padding:var(--space);background:#fff;font-size:calc(var(--font-size)*.4)}
+.vl-lr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden}.vl-lr .sv-ico{width:calc(var(--h)*.5);height:calc(var(--h)*.5)}
+.vl-kn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space)}
+.vl-kcol{border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;min-height:calc(var(--h)*2);overflow:hidden}
+.vl-kcol h4{height:calc(var(--h)*.6);display:flex;align-items:center;padding:0 var(--space);border-bottom:var(--stroke) solid #000;background:var(--hc);font:inherit;font-size:calc(var(--font-size)*.35)}
+.vl-kcol.is-drop{background:var(--mix15)}
+.vl-kb{padding:var(--space);display:flex;flex-direction:column;gap:var(--space)}
+.vl-sb{display:flex;gap:var(--space);overflow:hidden}
+.vl-sbc{flex:1;min-width:0;border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;overflow:hidden}
+.vl-sbn{display:flex;align-items:center;gap:var(--space);padding:var(--space);border-bottom:var(--stroke) solid #000;background:var(--pair-a);font-size:calc(var(--font-size)*.35)}
+.vl-sl{display:grid;grid-template-columns:5em 1fr 2.5em;align-items:center;gap:var(--space);font-size:calc(var(--font-size)*.3)}
+.vl-rng{height:calc(var(--h)*.6);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--mix50);position:relative;cursor:pointer;overflow:hidden}
+.vl-rng i{position:absolute;left:0;top:0;bottom:0;background:var(--pair-b);border-right:var(--stroke) solid #000;width:50%}
+.vl-ql{display:grid;grid-template-columns:1fr 1fr;gap:var(--space)}
+.vl-pv{border:var(--stroke) solid #000;border-radius:var(--radius);background:#000;min-height:calc(var(--h)*3);position:relative;overflow:hidden}
+.vl-toast{display:flex;align-items:center;gap:var(--space);background:var(--c8);border:var(--stroke) solid #000;border-radius:var(--radius);padding:var(--space) calc(var(--space)*2);font-size:calc(var(--font-size)*.4);width:100%;box-sizing:border-box}
+.vl-toast span.f{flex:1}
+.vl-bulk{display:flex;flex-wrap:wrap;gap:var(--space);align-items:center;background:#fff;border:var(--stroke) solid #000;border-radius:var(--radius);padding:var(--space)}
+.vl-hdr{display:flex;height:calc(var(--h)*1.3);background:var(--c0);border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
+.vl-hdr .sv-rail{background:var(--c4);width:calc(var(--h)*1.3 - var(--stroke))}
+.vl-hdr h1{flex:1;display:flex;align-items:center;gap:var(--space);padding:0 .3em;font:inherit;font-size:calc(var(--font-size)*.7);min-width:0;overflow:hidden;white-space:nowrap;-webkit-text-stroke:var(--text-stroke) currentColor}
+.vl-hdr .acts{display:flex;align-items:center;gap:var(--space);padding-right:var(--space)}
+.vl-hint{display:flex;flex-wrap:wrap;gap:var(--space) calc(var(--space)*3);align-items:center;padding:var(--space) calc(var(--space)*2);background:#fff;border:var(--stroke) solid #000;border-radius:var(--radius);font-size:calc(var(--font-size)*.28)}
+.vl-kbd{display:inline-block;border:calc(var(--stroke)*.66) solid #000;border-radius:2px;padding:2px 4px;background:var(--c3);margin-right:3px}
+.vl-empty{border:var(--stroke) dashed #000;border-radius:var(--radius);padding:calc(var(--space)*4);display:flex;flex-direction:column;gap:var(--space);align-items:center;text-align:center;font-size:calc(var(--font-size)*.4)}
+.vl-sw12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space)}
+.vl-pk{aspect-ratio:1;border:var(--stroke) solid #000;border-radius:var(--radius);padding:0;cursor:pointer;background:var(--s)}
+.vl-pk[aria-pressed="true"]{outline:var(--stroke) solid #000;outline-offset:2px}
+.vl-grp{border:calc(var(--stroke)*.66) solid #000;border-radius:var(--radius);padding:var(--space);display:flex;flex-direction:column;gap:var(--space);background:#fff}
+.vl-grp.is-drop{background:var(--pair-a)}
+.vl-rq{display:flex;gap:var(--space);align-items:center;flex-wrap:wrap;border:calc(var(--stroke)*.66) solid #000;border-radius:var(--radius);padding:var(--space);background:#fff;font-size:calc(var(--font-size)*.35)}
+.sv-ctrl--danger{--pair-a:var(--c1);--pair-b:var(--c0)}
+.vl-mb .sv-ctrl,[data-seg] .sv-ctrl{font-size:calc(var(--font-size)*.6)}
+.vl-mod[hidden],.vl-mb[hidden]{display:none}
+
+/*/VARIANT-CSS*/</style>
+</head><body><div class="pg"><!--SPECIMEN-CHROME-->
+<h1>Vault Studio Component Library</h1>
+<p class="sub">Subject: Vault components missing from the Studio Primitive Library · Dial S1 · 25 variants · specimen layer (sv-*), not production code · tokens follow tokens.ts</p>
+<div class="bar"><b>Pair</b>
+<button class="sw" style="--s:var(--c0)" data-i="0" aria-label="Rose with Teal" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c1)" data-i="1" aria-label="Coral with Cyan" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c2)" data-i="2" aria-label="Orange with Royal" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c3)" data-i="3" aria-label="Yellow with Purple" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c4)" data-i="4" aria-label="Lime with Magenta" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c5)" data-i="5" aria-label="Green with Pink" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c6)" data-i="6" aria-label="Teal with Rose" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c7)" data-i="7" aria-label="Cyan with Coral" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c8)" data-i="8" aria-label="Royal with Orange" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c9)" data-i="9" aria-label="Purple with Yellow" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c10)" data-i="10" aria-label="Magenta with Lime" aria-pressed="false"></button>
+<button class="sw" style="--s:var(--c11)" data-i="11" aria-label="Pink with Green" aria-pressed="false"></button>
+<span class="pairname" id="pairname"></span><b style="margin-left:8px">Tier</b>
+<button class="tb" data-t="supreme" aria-pressed="false">supreme</button>
+<button class="tb" data-t="standard" aria-pressed="false">standard</button>
+<button class="tb" data-t="compact" aria-pressed="false">compact</button>
+<button class="tb" data-t="mini" aria-pressed="false">mini</button>
+<button class="tb" data-t="micro" aria-pressed="false">micro</button>
+</div>
+<table class="sum"><tr><th>#</th><th>Name</th><th>Distance</th><th>Status</th><th>Moves</th><th>Pitch</th></tr>
+<tr><td>1</td><td>Split Switch Row</td><td>close</td><td>EXTENDED</td><td>R13, P09</td><td>The settings row: a rectangular switch rail fused to the left edge, an icon rail, and a label face. Same job as StudioSwitch, one shell, no floating knob row. GAP: StudioSwitch has no rail-fused rectangle track variant (library has StudioSwitchFourSkinRows only).</td></tr>
+<tr><td>2</td><td>Settings Panel</td><td>mid</td><td>CONFIRMED-PARTS</td><td>R05, M12</td><td>Settings as a collapsed-by-default module: split switch rows, a counter row, a tier segmented control. Starts closed so it never covers the vault.</td></tr>
+<tr><td>3</td><td>Progress Bar</td><td>mid</td><td>PROVISIONAL</td><td>V03, R02</td><td>Read-only progress. Smooth fill with a percent cell, or a segmented bar row. Used for uploads and the health meters. Fill is secondary, remainder is the 50% field mix, value cell is a rail. GAP: No progress or meter primitive exists in the library export list (166 Studio names scanned).</td></tr>
+<tr><td>4</td><td>Health Meter Row</td><td>mid</td><td>PROVISIONAL</td><td>R07, F04</td><td>One metric per row: LED rail, label, ten-bar meter, count cell. The LED shows pass (primary) or attention (secondary). GAP: No meter value encoding with an LED rail in the library.</td></tr>
+<tr><td>5</td><td>Health Toolbox</td><td>far</td><td>CONFIRMED-PARTS</td><td>M12, R07</td><td>The whole Health module: header, five meter rows, one progress line for overall score. Starts closed.</td></tr>
+<tr><td>6</td><td>Drop Zone With Progress</td><td>mid</td><td>EXTENDED</td><td>R01</td><td>Upload frame with the circle disc lead, a secondary-filled drop surface that flips to primary on drag-over, and the progress bar plus skipped count beneath.</td></tr>
+<tr><td>7</td><td>Asset Module 16:9</td><td>mid</td><td>PROVISIONAL</td><td>M01, R03</td><td>The Vault asset card. Header: icon rail, editable title face, check rail. Then 16:9 media with lifecycle and lock ribbons, tag panel with add cell, note panel whose Save cell appears on edit, and a meta chips row. GAP: No asset-card anatomy exists in the library (no Asset/Card/Ribbon names).</td></tr>
+<tr><td>8</td><td>Asset Module 1:1</td><td>close</td><td>PROVISIONAL</td><td>R03</td><td>Square media variant for thumbnails and posters. Same header, panels and chips.</td></tr>
+<tr><td>9</td><td>Asset Module Tall</td><td>mid</td><td>PROVISIONAL</td><td>M07, R10</td><td>Portrait asset layout: controls, tags and note on the left, thumbnail on the right, and the title face runs full width underneath.</td></tr>
+<tr><td>10</td><td>Asset Module Half</td><td>mid</td><td>PROVISIONAL</td><td>M07, R10</td><td>Audio, doc, script and archive cards: no 16:9 media, a narrow preview column carries the type icon and a waveform.</td></tr>
+<tr><td>11</td><td>Sub-Toolbox Module</td><td>close</td><td>EXTENDED</td><td>M12, P01</td><td>The sub-toolbox itself: start rail with the toolbox icon, title with count badge, optional action rails, end chevron rail. Header is the only click target. Closed modules lose their bottom stroke. Nests inside itself. GAP: Library modules have the split header but no badge slot and no closed-border rule.</td></tr>
+<tr><td>12</td><td>Sub-Toolbox KPI Grid</td><td>close</td><td>CONFIRMED-PARTS</td><td>R12</td><td>Command module stats: equal cells, shared strokes, big number over a micro label.</td></tr>
+<tr><td>13</td><td>Spectrum Strip And Tag Group</td><td>mid</td><td>EXTENDED</td><td>R04</td><td>A 12-cell spectrum strip jumps to the first tag of that hue. Tag groups are drop targets: drag a tag in, drag it out, rename or delete the group (assets never change).</td></tr>
+<tr><td>14</td><td>Folder Tree Row</td><td>mid</td><td>PROVISIONAL</td><td>P10</td><td>Nested folder rows with a color dot, count and a drop state. Selected row takes the 50% mix; drop target takes primary. A breadcrumb row sits above.</td></tr>
+<tr><td>15</td><td>Library List Row</td><td>close</td><td>EXTENDED</td><td>R12</td><td>One-line asset row for list view: select check, type icon, name, lifecycle chip, tags, size, star.</td></tr>
+<tr><td>16</td><td>Lifecycle Column</td><td>mid</td><td>PROVISIONAL</td><td>M07</td><td>Kanban board for Raw, Edit, Review, Final, Archived. Cards are drag sources, columns are drop targets, locked assets refuse the drop.</td></tr>
+<tr><td>17</td><td>Storyboard Reel</td><td>mid</td><td>PROVISIONAL</td><td>M07</td><td>Numbered beat cards in a reel: number strip on top, 16:9 thumb, move arrows. Beats reorder by drag or arrows.</td></tr>
+<tr><td>18</td><td>Image Workbench Sliders</td><td>mid</td><td>EXTENDED</td><td>R13</td><td>Seven adjustment rows (brightness to noise): word label, slider track, value cell. Crop presets use the segmented control above.</td></tr>
+<tr><td>19</td><td>Quick Look Panel</td><td>far</td><td>PROVISIONAL</td><td>P01</td><td>Overlay inspector: preview well beside editable title, lifecycle pipeline, lock switch, tags, AI suggestions with evidence, note, and prev/next rails in the header.</td></tr>
+<tr><td>20</td><td>Toast And Bulk Bar</td><td>mid</td><td>EXTENDED</td><td>R05</td><td>Undo toast (flat, blue, with an undo rail) and the floating bulk action bar that appears when assets are selected.</td></tr>
+<tr><td>21</td><td>App Header And Hint Bar</td><td>mid</td><td>CONFIRMED-PARTS</td><td>R08</td><td>Page header (icon rail, title, action buttons with count) and the keyboard hint bar with key caps.</td></tr>
+<tr><td>22</td><td>Filter Bar And Natural Query Readout</td><td>far</td><td>EXTENDED</td><td>R01</td><td>Search field that also takes plain questions. Applied filters, confidence and clear are printed under it. Smart-collection chips and saved filters sit on the second row.</td></tr>
+<tr><td>23</td><td>Empty State</td><td>close</td><td>EXTENDED</td><td>R05</td><td>Dashed frame, one sentence, one primary action. Used for empty vault, empty search and empty review queue.</td></tr>
+<tr><td>24</td><td>Sub-Toolbox Maker</td><td>far</td><td>PROVISIONAL</td><td>R06</td><td>Build a custom sub-toolbox: name, color pair (12 swatches, secondary follows automatically), width, function (library, storyboard, notes).</td></tr>
+<tr><td>25</td><td>Review Queue Row</td><td>mid</td><td>EXTENDED</td><td>R05</td><td>AI tag suggestion row: dashed proposal tag, confidence, evidence, accept and reject rails. Proposals only; nothing applies by itself.</td></tr>
+</table><!--/SPECIMEN-CHROME--><!--SPECIMEN-CHROME--><h1 style="font-size:20px;margin:16px 0 6px">Coverage: Vault part vs Primitive Library</h1><p class="sub">Library scan: 166 distinct Studio export names in libraryx_2.html. Status is by name and anatomy, not verified in the repo.</p><table class="sum"><tr><th>Vault part</th><th>Library primitive</th><th>Status</th><th>Specimen</th></tr><tr><td>Button, split button, icon rail</td><td>StudioButton, StudioSplitLeftButton, StudioSquareIconButton</td><td>Reused</td><td>all</td></tr><tr><td>Text field, search</td><td>StudioTextInput, StudioSplitLeftTextInput</td><td>Reused</td><td>v22, v24</td></tr><tr><td>Counter (columns)</td><td>StudioCounter, StudioLeftWordCounter</td><td>Reused</td><td>v2</td></tr><tr><td>Segmented control (view, stage, crop)</td><td>StudioSegmentedButton</td><td>Reused</td><td>v2, v18, v19</td></tr><tr><td>Dropdown (sort, folder)</td><td>StudioDropdown</td><td>Reused</td><td>v22</td></tr><tr><td>Spectrum tag</td><td>StudioSpectrumTag, StudioCloseableBadge, StudioTagEditor</td><td>Reused + dashed AI variant</td><td>v7, v13, v25</td></tr><tr><td>Slider</td><td>StudioSlider, StudioLeftWordSlider</td><td>Extended (value cell, centered range)</td><td>v18</td></tr><tr><td>Switch</td><td>StudioSwitch (StudioSwitchFourSkinRows)</td><td>Extended (rail-fused rectangle track)</td><td>v1, v2</td></tr><tr><td>Collapsing module</td><td>StudioCollapsingSplitModule, StudioInterModule</td><td>Extended (badge slot, closed border rule)</td><td>v11</td></tr><tr><td>KPI stats</td><td>StudioComponentGrid + SubToolboxKpiCard</td><td>Reused</td><td>v12</td></tr><tr><td>Upload frame</td><td>StudioUploadFrame</td><td>Extended (progress, skipped, retry)</td><td>v6</td></tr><tr><td>Toast</td><td>StudioToastStack</td><td>Extended (undo rail)</td><td>v20</td></tr><tr><td>Modal / quick look</td><td>StudioModal</td><td>Extended (inspector layout)</td><td>v19</td></tr><tr><td>Progress bar, segmented progress</td><td>none in library</td><td>Gap: PROVISIONAL</td><td>v3</td></tr><tr><td>Health meter row (LED, bars, count)</td><td>none (LedBadgeTab, BarToggle are parts)</td><td>Gap: PROVISIONAL</td><td>v4, v5</td></tr><tr><td>Asset module (16:9, 1:1, tall, half)</td><td>none</td><td>Gap: PROVISIONAL</td><td>v7, v8, v9, v10</td></tr><tr><td>Lifecycle ribbons, meta chips, tag panel, note panel with Save</td><td>none</td><td>Gap: PROVISIONAL (parts of v7)</td><td>v7</td></tr><tr><td>Folder tree row, breadcrumb</td><td>none (TreeView named in building blocks only)</td><td>Gap: PROVISIONAL</td><td>v14</td></tr><tr><td>Kanban lifecycle column</td><td>none</td><td>Gap: PROVISIONAL</td><td>v16</td></tr><tr><td>Storyboard reel</td><td>none</td><td>Gap: PROVISIONAL</td><td>v17</td></tr><tr><td>Sub-toolbox maker (pair picker)</td><td>StudioLayoutBuilder (partial)</td><td>Gap: PROVISIONAL</td><td>v24</td></tr></table><!--/SPECIMEN-CHROME--><div class="cards">
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini,supreme"><h2>1. Split Switch Row<span class="tag">close</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v1--><div id="v1"><div class="sv-stack"><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="true" aria-label="Show hints" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Show hints</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span></div><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="true" aria-label="Confirm before delete" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Confirm before delete</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span></div><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="false" aria-label="Auto-tag by type" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Auto-tag by type</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span></div><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="false" aria-label="Compact cards" data-sw><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span class="sv-face sv-face--left">Compact cards</span><span class="vl-sw vl-sw--r"><i></i></span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini,supreme</p>
+<p><b>Moves</b> R13, P09</p>
+<p><b>Pitch</b> The settings row: a rectangular switch rail fused to the left edge, an icon rail, and a label face. Same job as StudioSwitch, one shell, no floating knob row. GAP: StudioSwitch has no rail-fused rectangle track variant (library has StudioSwitchFourSkinRows only).</p>
+<p><b>Contract</b> checked:boolean in, onChange(checked) out; Space/Enter toggles; role=switch</p>
+<p><b>Tiers</b> standard, compact, mini, supreme</p>
+<p><b>What would break it</b> Micro: the rectangle track drops below a readable knob. Long labels clip, never wrap.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>2. Settings Panel<span class="tag">mid</span><span class="tag" title="built only from real primitives">CONFIRMED-PARTS</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v2--><div id="v2"><div class="vl-mod"><div class="vl-mh"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></span><span class="vl-ttl">Settings<span class="vl-bd">4</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div><div class="vl-mb"><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="true" aria-label="Show hints" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Show hints</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg></span></div><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="true" aria-label="Protect finals" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Protect finals</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div><div class="sv-ctrl" role="spinbutton" aria-valuenow="3" aria-label="Columns" data-cnt><button type="button" class="sv-rail sv-rail--start" data-d="-1" aria-label="Less"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="sv-face sv-face--left">Columns</span><span class="sv-face" data-v style="flex:none;min-width:2em">3</span><button type="button" class="sv-rail sv-rail--end" data-d="1" aria-label="More"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div data-seg><div class="sv-row" style="gap:0"><button type="button" class="sv-ctrl is-selected" style="margin-left:0" aria-pressed="true"><span class="sv-face">Mini</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Compact</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Standard</span></button></div></div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R05, M12</p>
+<p><b>Pitch</b> Settings as a collapsed-by-default module: split switch rows, a counter row, a tier segmented control. Starts closed so it never covers the vault.</p>
+<p><b>Contract</b> settings object in, onChange(key,value) out; module open state is local</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: header badge and rail glyphs collide.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini,supreme"><h2>3. Progress Bar<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v3--><div id="v3"><div class="sv-stack" data-pg><div class="sv-ctrl" role="progressbar" aria-valuenow="62" aria-label="Upload"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><span class="vl-pg"><i style="width:62%"></i></span><span class="vl-val">62%</span></div><div class="sv-ctrl" role="progressbar" aria-valuenow="30" aria-label="Segmented"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val">30%</span></div><div class="sv-ctrl" role="progressbar" aria-valuenow="100" aria-label="Done"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl-pg"><i style="width:100%"></i></span><span class="vl-val">DONE</span></div><div class="sv-ctrl" role="progressbar" aria-valuenow="0" aria-label="Queued"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span class="vl-pg"><i style="width:0%"></i></span><span class="vl-val">0%</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini,supreme</p>
+<p><b>Moves</b> V03, R02</p>
+<p><b>Pitch</b> Read-only progress. Smooth fill with a percent cell, or a segmented bar row. Used for uploads and the health meters. Fill is secondary, remainder is the 50% field mix, value cell is a rail. GAP: No progress or meter primitive exists in the library export list (166 Studio names scanned).</p>
+<p><b>Contract</b> value:0-100 in, no events out; role=progressbar with aria-valuenow</p>
+<p><b>Tiers</b> standard, compact, mini, supreme</p>
+<p><b>What would break it</b> Micro: the value cell eats the track. Indeterminate state is not designed.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>4. Health Meter Row<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v4--><div id="v4"><div class="sv-stack"><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9" aria-label="Tagged"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Tagged</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">9/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7" aria-label="Foldered"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Foldered</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">7/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3" aria-label="Alt text"><span class="sv-rail sv-rail--start"><span class="sv-led"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Alt text</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">3/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="8" aria-label="Unique"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Unique</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">8/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" aria-label="Protected"><span class="sv-rail sv-rail--start"><span class="sv-led"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Protected</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">2/10</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R07, F04</p>
+<p><b>Pitch</b> One metric per row: LED rail, label, ten-bar meter, count cell. The LED shows pass (primary) or attention (secondary). GAP: No meter value encoding with an LED rail in the library.</p>
+<p><b>Contract</b> value,total in; read-only; role=meter</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: ten bars need at least 80px. Counts over 999 clip.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>5. Health Toolbox<span class="tag">far</span><span class="tag" title="built only from real primitives">CONFIRMED-PARTS</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v5--><div id="v5"><div class="vl-mod"><div class="vl-mh"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="vl-ttl">Health<span class="vl-bd">5</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div><div class="vl-mb"><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9" aria-label="Tagged"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Tagged</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">9/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7" aria-label="Foldered"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Foldered</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">7/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="3" aria-label="Alt text"><span class="sv-rail sv-rail--start"><span class="sv-led"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Alt text</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">3/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="8" aria-label="Unique"><span class="sv-rail sv-rail--start"><span class="sv-led is-on"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Unique</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">8/10</span></div><div class="sv-ctrl" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="2" aria-label="Protected"><span class="sv-rail sv-rail--start"><span class="sv-led"></span></span><span class="sv-face sv-face--left" style="flex:none;width:6em;font-size:calc(var(--font-size)*.6)">Protected</span><span class="sv-bars"><i class="sv-bar is-on"></i><i class="sv-bar is-on"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i><i class="sv-bar"></i></span><span class="vl-val vl-val--a">2/10</span></div><div class="sv-ctrl" role="progressbar" aria-valuenow="58" aria-label="Score"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="vl-pg"><i style="width:58%"></i></span><span class="vl-val">SCORE 58</span></div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M12, R07</p>
+<p><b>Pitch</b> The whole Health module: header, five meter rows, one progress line for overall score. Starts closed.</p>
+<p><b>Contract</b> metrics[] in, none out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: header badge clips.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>6. Drop Zone With Progress<span class="tag">mid</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v6--><div id="v6"><div class="sv-stack"><div class="vl-dz" data-dz><span class="vl-disc"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><span>Drop files, folders or zips</span></div><div class="sv-ctrl" role="progressbar" aria-valuenow="40" aria-label="Upload"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><span class="vl-pg"><i style="width:40%"></i></span><span class="vl-val">4/10</span></div><div class="sv-ctrl"><span class="sv-face sv-face--left">Skipped 2</span><button type="button" class="sv-rail sv-rail--end" aria-label="Retry"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></button></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R01</p>
+<p><b>Pitch</b> Upload frame with the circle disc lead, a secondary-filled drop surface that flips to primary on drag-over, and the progress bar plus skipped count beneath.</p>
+<p><b>Contract</b> files in, onFiles(File[]) out; folder drops keep paths</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: disc and caption cannot both fit.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>7. Asset Module 16:9<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v7--><div id="v7"><div class="vl-am" style="--hc:var(--c7);--ic2:var(--c1)"><div class="vl-ah"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><input class="vl-at" value="Battle map flyover" aria-label="Title"><button type="button" class="sv-rail sv-rail--end" aria-pressed="false" aria-label="Select" data-ck></button></div><div class="vl-media"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c8)"/><rect y="52" width="160" height="38" fill="var(--c2)"/><circle cx="118" cy="26" r="13" fill="var(--c3)"/><path d="M0 52l34-28 28 28 24-18 32 18z" fill="var(--c0)"/></svg><span class="vl-play"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span><span class="vl-rib" style="--rc:var(--c3)">Review</span><span class="vl-rib vl-rib--r" style="--rc:#fff">Locked</span></div><div class="vl-tp"><span class="vl-tg" style="--tc:var(--c1)">B-Roll</span><span class="vl-tg" style="--tc:var(--c6)">Napoleon</span><span class="vl-tg" style="--tc:var(--c3)">Hook</span><button type="button" class="vl-add" aria-label="Add tag"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div class="vl-np"><textarea aria-label="Note">Flyover for the cold open.</textarea><button type="button" class="vl-save">Save</button></div><div class="vl-chips"><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Prot</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Local</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>Used 2</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>320 MB</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>4K</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M01, R03</p>
+<p><b>Pitch</b> The Vault asset card. Header: icon rail, editable title face, check rail. Then 16:9 media with lifecycle and lock ribbons, tag panel with add cell, note panel whose Save cell appears on edit, and a meta chips row. GAP: No asset-card anatomy exists in the library (no Asset/Card/Ribbon names).</p>
+<p><b>Contract</b> asset in; onTitle, onSelect, onTag, onNote, onOpen out; Save only when dirty</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: chips row and ribbons collide. Card radius follows the tier, not the 10px of the production module.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>8. Asset Module 1:1<span class="tag">close</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v8--><div id="v8"><div class="vl-am" style="--hc:var(--c9);--ic2:var(--c3)"><div class="vl-ah"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><input class="vl-at" value="Portrait poster" aria-label="Title"><button type="button" class="sv-rail sv-rail--end" aria-pressed="false" aria-label="Select" data-ck></button></div><div class="vl-media vl-media--sq"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c9)"/><circle cx="80" cy="45" r="24" fill="var(--c3)"/><rect x="0" y="66" width="160" height="24" fill="var(--c3)"/></svg><span class="vl-rib" style="--rc:var(--c4)">Final</span></div><div class="vl-tp"><span class="vl-tg" style="--tc:var(--c9)">Thumbnail</span><span class="vl-tg" style="--tc:var(--c4)">Shorts</span><button type="button" class="vl-add" aria-label="Add tag"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div class="vl-np"><textarea aria-label="Note"></textarea><button type="button" class="vl-save">Save</button></div><div class="vl-chips"><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>PNG</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>1.1 MB</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R03</p>
+<p><b>Pitch</b> Square media variant for thumbnails and posters. Same header, panels and chips.</p>
+<p><b>Contract</b> same as v7</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Tall titles clip.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>9. Asset Module Tall<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v9--><div id="v9"><div class="vl-am" style="--hc:var(--c3);--ic2:var(--c9)"><div class="vl-tall"><div class="vl-tl"><div class="vl-tctl"><button type="button" class="sv-ctrl sv-ctrl--auto"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="sv-face">Star</span></button><button type="button" class="sv-ctrl sv-ctrl--auto"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span class="sv-face">Lock</span></button></div><div class="vl-tp"><span class="vl-tg" style="--tc:var(--c4)">Shorts</span><span class="vl-tg" style="--tc:var(--c3)">Hook</span><button type="button" class="vl-add" aria-label="Add tag"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div class="vl-np"><textarea aria-label="Note">Vertical cut.</textarea><button type="button" class="vl-save">Save</button></div></div><div class="vl-tr"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c3)"/><circle cx="80" cy="45" r="24" fill="var(--c3)"/><rect x="0" y="66" width="160" height="24" fill="var(--c9)"/></svg><span class="vl-rib" style="--rc:var(--c3)">Edit</span></div></div><div class="vl-ah" style="border-top:var(--stroke) solid #000;border-bottom:0"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><input class="vl-at" value="Vertical hook 9x16" aria-label="Title"><button type="button" class="sv-rail sv-rail--end" aria-label="Select" data-ck></button></div><div class="vl-chips"><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>1080x1920</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>48 MB</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M07, R10</p>
+<p><b>Pitch</b> Portrait asset layout: controls, tags and note on the left, thumbnail on the right, and the title face runs full width underneath.</p>
+<p><b>Contract</b> same as v7</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Below 220px wide the thumbnail column crowds the tag panel.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>10. Asset Module Half<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v10--><div id="v10"><div class="vl-am" style="--hc:var(--c6);--ic2:var(--c0)"><div class="vl-ah"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><input class="vl-at" value="Drum loop 90bpm" aria-label="Title"><button type="button" class="sv-rail sv-rail--end" aria-pressed="false" aria-label="Select" data-ck></button></div><div class="vl-half"><div><div class="vl-tp"><span class="vl-tg" style="--tc:var(--c6)">Music</span><span class="vl-tg" style="--tc:var(--c5)">Loop</span><button type="button" class="vl-add" aria-label="Add tag"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div><div class="vl-np"><textarea aria-label="Note"></textarea><button type="button" class="vl-save">Save</button></div></div><div class="vl-hp"><div class="vl-wave"><i style="height:30%"></i><i style="height:60%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i><i style="height:55%"></i></div><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div></div><div class="vl-chips"><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>0:32</span><span class="vl-chip"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>1.8 MB</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M07, R10</p>
+<p><b>Pitch</b> Audio, doc, script and archive cards: no 16:9 media, a narrow preview column carries the type icon and a waveform.</p>
+<p><b>Contract</b> same as v7</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Waveform bars are static art; no playback is wired.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini,supreme"><h2>11. Sub-Toolbox Module<span class="tag">close</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v11--><div id="v11"><div class="sv-stack"><div class="vl-mod"><div class="vl-mh"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="vl-ttl">Library Organizer<span class="vl-bd">4</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div><div class="vl-mb"><div class="vl-mod"><div class="vl-mh"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span><span class="vl-ttl">Tag Wall<span class="vl-bd">14</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div><div class="vl-mb"><span class="sv-row"><span class="vl-tg" style="--tc:var(--c3)">Hook</span><span class="vl-tg" style="--tc:var(--c1)">Cavalry</span><span class="vl-tg" style="--tc:var(--c6)">Music</span></span></div></div></div></div><div class="vl-mod"><div class="vl-mh is-shut"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="vl-ttl">Trash<span class="vl-bd">2</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></div><div class="vl-mb" hidden>Hidden body</div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini,supreme</p>
+<p><b>Moves</b> M12, P01</p>
+<p><b>Pitch</b> The sub-toolbox itself: start rail with the toolbox icon, title with count badge, optional action rails, end chevron rail. Header is the only click target. Closed modules lose their bottom stroke. Nests inside itself. GAP: Library modules have the split header but no badge slot and no closed-border rule.</p>
+<p><b>Contract</b> title, icon, badge, open:boolean; onToggle</p>
+<p><b>Tiers</b> standard, compact, mini, supreme</p>
+<p><b>What would break it</b> Micro: title and badge cannot share the header. Nesting more than two levels crushes the body padding.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>12. Sub-Toolbox KPI Grid<span class="tag">close</span><span class="tag" title="built only from real primitives">CONFIRMED-PARTS</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v12--><div id="v12"><div class="vl-kpi" style="--cols:3"><div class="vl-kc"><b>10</b><span>Assets</span></div><div class="vl-kc"><b>3</b><span>Starred</span></div><div class="vl-kc"><b>4</b><span>Folders</span></div><div class="vl-kc"><b>14</b><span>Tags</span></div><div class="vl-kc"><b>2.2 GB</b><span>Total</span></div><div class="vl-kc"><b>5</b><span>Attention</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R12</p>
+<p><b>Pitch</b> Command module stats: equal cells, shared strokes, big number over a micro label.</p>
+<p><b>Contract</b> stats[] in, none out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: numbers clip.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>13. Spectrum Strip And Tag Group<span class="tag">mid</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v13--><div id="v13"><div class="sv-stack"><div class="vl-spec"><i style="background:var(--c0)"></i><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i><i style="background:var(--c7)"></i><i style="background:var(--c8)"></i><i style="background:var(--c9)"></i><i style="background:var(--c10)"></i><i style="background:var(--c11)"></i></div><div class="vl-grp"><span class="vl-lbl">Footage</span><span class="sv-row"><span class="vl-tg" style="--tc:var(--c1)">B-Roll</span><span class="vl-tg" style="--tc:var(--c7)">Drone</span></span></div><div class="vl-grp is-drop"><span class="vl-lbl">Drop tag here</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R04</p>
+<p><b>Pitch</b> A 12-cell spectrum strip jumps to the first tag of that hue. Tag groups are drop targets: drag a tag in, drag it out, rename or delete the group (assets never change).</p>
+<p><b>Contract</b> tags[], groups[] in; onJump(hue), onGroup(tag,group) out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: strip cells below 6px lose the hue boundary.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>14. Folder Tree Row<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v14--><div id="v14"><div class="sv-stack"><span class="vl-lbl">Vault / Napoleon / Cavalry</span><div class="vl-fo is-on"><span class="vl-dot" style="background:var(--c1)"></span>Napoleon<span style="margin-left:auto">6</span></div><div class="vl-fo" style="margin-left:calc(var(--h)*.4)"><span class="vl-dot" style="background:var(--c7)"></span>Cavalry<span style="margin-left:auto">3</span></div><div class="vl-fo is-drop" style="margin-left:calc(var(--h)*.4)"><span class="vl-dot" style="background:var(--c4)"></span>Thumbnails<span style="margin-left:auto">2</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> P10</p>
+<p><b>Pitch</b> Nested folder rows with a color dot, count and a drop state. Selected row takes the 50% mix; drop target takes primary. A breadcrumb row sits above.</p>
+<p><b>Contract</b> folders[] in; onSelect, onDropAssets out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Depth over 4 clips the label.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>15. Library List Row<span class="tag">close</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v15--><div id="v15"><div class="vl-lr"><span class="sv-ico" style="display:none"></span><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><span class="nm">Battle map.mp4</span><span class="vl-tg" style="--tc:var(--c3)">Review</span><span class="vl-tg" style="--tc:var(--c3)">Hook</span><span class="vl-chip">320 MB</span><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R12</p>
+<p><b>Pitch</b> One-line asset row for list view: select check, type icon, name, lifecycle chip, tags, size, star.</p>
+<p><b>Contract</b> asset in; onSelect, onOpen, onStar out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: only the name survives.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>16. Lifecycle Column<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v16--><div id="v16"><div class="vl-kn"><div class="vl-kcol" style="--hc:var(--c0)"><h4>Raw 2</h4><div class="vl-kb"><div class="vl-lr"><span class="nm">Intro.mp4</span></div></div></div><div class="vl-kcol is-drop" style="--hc:var(--c3)"><h4>Edit 1</h4><div class="vl-kb"><div class="vl-lr"><span class="nm">Charge.mp4</span></div></div></div><div class="vl-kcol" style="--hc:var(--c5)"><h4>Final 1</h4><div class="vl-kb"></div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M07</p>
+<p><b>Pitch</b> Kanban board for Raw, Edit, Review, Final, Archived. Cards are drag sources, columns are drop targets, locked assets refuse the drop.</p>
+<p><b>Contract</b> assets[] by stage in; onMove(id,stage) out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Five columns need 600px; narrower scrolls horizontally.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>17. Storyboard Reel<span class="tag">mid</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v17--><div id="v17"><div class="vl-sb"><div class="vl-sbc"><div class="vl-sbn"><span class="vl-bd">1</span>Beat</div><div class="vl-media"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c8)"/><rect y="52" width="160" height="38" fill="var(--c2)"/><circle cx="118" cy="26" r="13" fill="var(--c3)"/><path d="M0 52l34-28 28 28 24-18 32 18z" fill="var(--c0)"/></svg></div></div><div class="vl-sbc"><div class="vl-sbn"><span class="vl-bd">2</span>Beat</div><div class="vl-media"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c1)"/><rect y="52" width="160" height="38" fill="var(--c7)"/><circle cx="118" cy="26" r="13" fill="var(--c3)"/><path d="M0 52l34-28 28 28 24-18 32 18z" fill="var(--c5)"/></svg></div></div><div class="vl-sbc"><div class="vl-sbn"><span class="vl-bd">3</span>Beat</div><div class="vl-media"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c5)"/><rect y="52" width="160" height="38" fill="var(--c11)"/><circle cx="118" cy="26" r="13" fill="var(--c3)"/><path d="M0 52l34-28 28 28 24-18 32 18z" fill="var(--c9)"/></svg></div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> M07</p>
+<p><b>Pitch</b> Numbered beat cards in a reel: number strip on top, 16:9 thumb, move arrows. Beats reorder by drag or arrows.</p>
+<p><b>Contract</b> beats[] in; onReorder out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> More than five beats scroll.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>18. Image Workbench Sliders<span class="tag">mid</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v18--><div id="v18"><div class="sv-stack"><div data-seg><div class="sv-row" style="gap:0"><button type="button" class="sv-ctrl " style="margin-left:0" aria-pressed="false"><span class="sv-face">Free</span></button><button type="button" class="sv-ctrl is-selected" style="margin-left:calc(var(--stroke)*-1)" aria-pressed="true"><span class="sv-face">16:9</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">1:1</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">9:16</span></button></div></div><div class="vl-sl"><span>Bright</span><div class="vl-rng" data-rng><i style="width:50%"></i></div><span data-o>0</span></div><div class="vl-sl"><span>Contrast</span><div class="vl-rng" data-rng><i style="width:60%"></i></div><span data-o>20</span></div><div class="vl-sl"><span>Saturate</span><div class="vl-rng" data-rng><i style="width:45%"></i></div><span data-o>-10</span></div><div class="vl-sl"><span>Warmth</span><div class="vl-rng" data-rng><i style="width:50%"></i></div><span data-o>0</span></div><div class="vl-sl"><span>Sharpen</span><div class="vl-rng" data-rng><i style="width:65%"></i></div><span data-o>30</span></div><div class="sv-row"><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5"/></svg></span><span class="sv-face">Rotate</span></button><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 20v2M12 14v2M12 8v2M12 2v2"/></svg></span><span class="sv-face">Flip</span></button><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></span><span class="sv-face">Reset</span></button></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R13</p>
+<p><b>Pitch</b> Seven adjustment rows (brightness to noise): word label, slider track, value cell. Crop presets use the segmented control above.</p>
+<p><b>Contract</b> value:-100..100 per key in; onChange(key,value) out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: label column eats the track.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>19. Quick Look Panel<span class="tag">far</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v19--><div id="v19"><div class="vl-mod"><div class="vl-mh"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><span class="vl-ttl">Quick Look<span class="vl-bd">2/10</span></span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div><div class="vl-mb"><div class="vl-ql"><div class="vl-pv"><svg class="vl-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill="var(--c8)"/><rect y="52" width="160" height="38" fill="var(--c2)"/><circle cx="118" cy="26" r="13" fill="var(--c3)"/><path d="M0 52l34-28 28 28 24-18 32 18z" fill="var(--c0)"/></svg></div><div class="sv-stack"><div class="sv-ctrl"><span class="sv-face sv-face--field sv-face--left">Battle map</span></div><div data-seg><div class="sv-row" style="gap:0"><button type="button" class="sv-ctrl " style="margin-left:0" aria-pressed="false"><span class="sv-face">Raw</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Edit</span></button><button type="button" class="sv-ctrl is-selected" style="margin-left:calc(var(--stroke)*-1)" aria-pressed="true"><span class="sv-face">Review</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Final</span></button></div></div><div class="sv-ctrl" role="switch" tabindex="0" aria-checked="true" aria-label="Protected" data-sw><span class="vl-sw vl-sw--l"><i></i></span><span class="sv-face sv-face--left">Protected</span><span class="sv-rail sv-rail--end"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div></div></div></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> P01</p>
+<p><b>Pitch</b> Overlay inspector: preview well beside editable title, lifecycle pipeline, lock switch, tags, AI suggestions with evidence, note, and prev/next rails in the header.</p>
+<p><b>Contract</b> asset in; any field edit out; arrows and 1-5 shortcuts</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Under 560px the two columns stack.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>20. Toast And Bulk Bar<span class="tag">mid</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v20--><div id="v20"><div class="sv-stack"><div class="vl-toast"><span class="f">3 moved to trash</span><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg></span><span class="sv-face">Undo</span></button></div><div class="vl-bulk"><span class="vl-bd" style="background:var(--c3)">3 selected</span><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></svg></span><span class="sv-face">Tag</span></button><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18M15 3v18"/></svg></span><span class="sv-face">Stage</span></button><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span><span class="sv-face">Move</span></button><button type="button" class="sv-ctrl sv-ctrl--auto sv-ctrl--danger"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="sv-face">Trash</span></button></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R05</p>
+<p><b>Pitch</b> Undo toast (flat, blue, with an undo rail) and the floating bulk action bar that appears when assets are selected.</p>
+<p><b>Contract</b> message,undoFn in; onUndo out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: bar wraps to three rows.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>21. App Header And Hint Bar<span class="tag">mid</span><span class="tag" title="built only from real primitives">CONFIRMED-PARTS</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v21--><div id="v21"><div class="sv-stack"><div class="vl-hdr"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v8M8 12h8"/></svg></span><h1>ViewTube Vault<span class="vl-bd">Studio</span></h1><span class="acts"><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span class="sv-face">Attention 5</span></button><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><span class="sv-face">Upload</span></button></span></div><div class="vl-hint"><span><span class="vl-kbd">Ctrl K</span>Search</span><span><span class="vl-kbd">Space</span>Quick look</span><span><span class="vl-kbd">S</span>Star</span><span><span class="vl-kbd">1-5</span>Stage</span></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R08</p>
+<p><b>Pitch</b> Page header (icon rail, title, action buttons with count) and the keyboard hint bar with key caps.</p>
+<p><b>Contract</b> none</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: actions hide.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>22. Filter Bar And Natural Query Readout<span class="tag">far</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v22--><div id="v22"><div class="sv-stack"><div class="sv-row"><div class="sv-ctrl"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input class="sv-face sv-face--field sv-face--left" value="unedited videos tagged hook" aria-label="Search"></div><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span><span class="sv-face">Filters</span></button></div><div class="sv-row" style="flex-wrap:wrap"><span class="vl-tg" style="--tc:var(--c1)">Unedited B-Roll</span><span class="vl-tg" style="--tc:var(--c5)">Final cuts</span><span class="vl-tg" style="--tc:var(--c3)">Starred</span><span class="vl-tg" style="--tc:var(--c8)">Unfiled</span></div><div class="vl-rq"><svg class="sv-ico" style="width:calc(var(--h)*.5);height:calc(var(--h)*.5)" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>Applied: type video + tag Hook + stage raw &middot; confidence high<button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sv-face">Clear</span></button></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R01</p>
+<p><b>Pitch</b> Search field that also takes plain questions. Applied filters, confidence and clear are printed under it. Smart-collection chips and saved filters sit on the second row.</p>
+<p><b>Contract</b> query in; filters[] + confidence out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Long queries clip at the field edge.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>23. Empty State<span class="tag">close</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v23--><div id="v23"><div class="vl-empty"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Nothing matches these filters</span><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="sv-face">Clear filters</span></button></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R05</p>
+<p><b>Pitch</b> Dashed frame, one sentence, one primary action. Used for empty vault, empty search and empty review queue.</p>
+<p><b>Contract</b> reason in; onAction out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: action only.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>24. Sub-Toolbox Maker<span class="tag">far</span><span class="tag prov" title="new primitive or convention-breaking; not existing">PROVISIONAL</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v24--><div id="v24"><div class="sv-stack"><div class="sv-ctrl"><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></span><input class="sv-face sv-face--field sv-face--left" value="Hook ideas" aria-label="Name"></div><div class="vl-sw12" data-pk><button type="button" class="vl-pk" style="--s:var(--c0)" aria-pressed="false" aria-label="Pair 0"></button><button type="button" class="vl-pk" style="--s:var(--c1)" aria-pressed="false" aria-label="Pair 1"></button><button type="button" class="vl-pk" style="--s:var(--c2)" aria-pressed="false" aria-label="Pair 2"></button><button type="button" class="vl-pk" style="--s:var(--c3)" aria-pressed="false" aria-label="Pair 3"></button><button type="button" class="vl-pk" style="--s:var(--c4)" aria-pressed="false" aria-label="Pair 4"></button><button type="button" class="vl-pk" style="--s:var(--c5)" aria-pressed="false" aria-label="Pair 5"></button><button type="button" class="vl-pk" style="--s:var(--c6)" aria-pressed="false" aria-label="Pair 6"></button><button type="button" class="vl-pk" style="--s:var(--c7)" aria-pressed="true" aria-label="Pair 7"></button><button type="button" class="vl-pk" style="--s:var(--c8)" aria-pressed="false" aria-label="Pair 8"></button><button type="button" class="vl-pk" style="--s:var(--c9)" aria-pressed="false" aria-label="Pair 9"></button><button type="button" class="vl-pk" style="--s:var(--c10)" aria-pressed="false" aria-label="Pair 10"></button><button type="button" class="vl-pk" style="--s:var(--c11)" aria-pressed="false" aria-label="Pair 11"></button></div><div data-seg><div class="sv-row" style="gap:0"><button type="button" class="sv-ctrl is-selected" style="margin-left:0" aria-pressed="true"><span class="sv-face">Half</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Full</span></button></div></div><div data-seg><div class="sv-row" style="gap:0"><button type="button" class="sv-ctrl is-selected" style="margin-left:0" aria-pressed="true"><span class="sv-face">Library</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Storyboard</span></button><button type="button" class="sv-ctrl " style="margin-left:calc(var(--stroke)*-1)" aria-pressed="false"><span class="sv-face">Notes</span></button></div></div><button type="button" class="sv-ctrl sv-ctrl--auto "><span class="sv-rail sv-rail--start"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="sv-face">Create</span></button></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R06</p>
+<p><b>Pitch</b> Build a custom sub-toolbox: name, color pair (12 swatches, secondary follows automatically), width, function (library, storyboard, notes).</p>
+<p><b>Contract</b> config in; toolbox out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Micro: swatches below 8px.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+<!--SPECIMEN-CHROME--><section class="card" data-tiers="standard,compact,mini"><h2>25. Review Queue Row<span class="tag">mid</span><span class="tag" title="a real primitive with a new variant/prop">EXTENDED</span></h2><div class="stagewrap"><div class="stage" data-size-root data-size="compact"><!--/SPECIMEN-CHROME-->
+<!--VARIANT:v25--><div id="v25"><div class="sv-stack"><div class="vl-rq"><span class="vl-tg vl-tg--ai" style="--tc:var(--c6)">Napoleon</span><span>85% filename names the project</span><button type="button" class="sv-ctrl sv-ctrl--auto " aria-label="Accept"><span class="sv-rail sv-rail--start" style="border-right:0"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button type="button" class="sv-ctrl sv-ctrl--auto sv-ctrl--danger" aria-label="Reject"><span class="sv-rail sv-rail--start" style="border-right:0"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button></div><div class="vl-rq"><span class="vl-tg vl-tg--ai" style="--tc:var(--c4)">Shorts</span><span>60% portrait aspect ratio</span><button type="button" class="sv-ctrl sv-ctrl--auto " aria-label="Accept"><span class="sv-rail sv-rail--start" style="border-right:0"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button type="button" class="sv-ctrl sv-ctrl--auto sv-ctrl--danger" aria-label="Reject"><span class="sv-rail sv-rail--start" style="border-right:0"><svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span></button></div></div></div><!--/VARIANT-->
+<!--SPECIMEN-CHROME--></div></div><div class="meta"><p class="untested">Untested at this tier: designed for standard,compact,mini</p>
+<p><b>Moves</b> R05</p>
+<p><b>Pitch</b> AI tag suggestion row: dashed proposal tag, confidence, evidence, accept and reject rails. Proposals only; nothing applies by itself.</p>
+<p><b>Contract</b> suggestion in; onAccept, onReject out</p>
+<p><b>Tiers</b> standard, compact, mini</p>
+<p><b>What would break it</b> Evidence text clips.</p>
+</div></section><!--/SPECIMEN-CHROME-->
+</div></div>
+<script>/*SPECIMEN-CHROME*/
+(function(){
+  var doc=document.documentElement, names=["Rose", "Coral", "Orange", "Yellow", "Lime", "Green", "Teal", "Cyan", "Royal", "Purple", "Magenta", "Pink"];
+  function setPair(i){
+    doc.style.setProperty('--pair-a','var(--c'+i+')');
+    doc.style.setProperty('--pair-b','var(--c'+((i+6)%12)+')');
+    document.querySelectorAll('.sw').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.i==i)});
+    document.getElementById('pairname').textContent=names[i]+' / '+names[(i+6)%12];
+  }
+  function setTier(t){
+    document.querySelectorAll('.stagewrap [data-size-root]').forEach(function(s){s.setAttribute('data-size',t)});
+    document.querySelectorAll('.tb').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t==t)});
+    document.querySelectorAll('.card').forEach(function(c){
+      var ok=(c.dataset.tiers||'').split(',').indexOf(t)>-1; c.classList.toggle('ut',!ok);
+    });
+  }
+  document.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){setPair(+b.dataset.i)}});
+  document.querySelectorAll('.tb').forEach(function(b){b.onclick=function(){setTier(b.dataset.t)}});
+  setPair(7); setTier('compact');
+})();
+/*/SPECIMEN-CHROME*/</script>
+<script>/*VARIANT-JS:v1*/(function(root){
+root.querySelectorAll('[data-sw]').forEach(function(el){function t(){el.setAttribute('aria-checked',el.getAttribute('aria-checked')==='true'?'false':'true')}el.onclick=t;el.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});
+})(document.getElementById("v1"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v2*/(function(root){
+root.querySelectorAll('[data-sw]').forEach(function(el){function t(){el.setAttribute('aria-checked',el.getAttribute('aria-checked')==='true'?'false':'true')}el.onclick=t;el.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});root.querySelectorAll('[data-cnt]').forEach(function(c){var v=+c.getAttribute('aria-valuenow'),o=c.querySelector('[data-v]');c.querySelectorAll('button').forEach(function(b){b.onclick=function(){v=Math.max(2,Math.min(5,v+ +b.dataset.d));o.textContent=v;c.setAttribute('aria-valuenow',v)}})});root.querySelectorAll('[data-seg]').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('is-selected',x===b);x.setAttribute('aria-pressed',x===b)})}})});
+})(document.getElementById("v2"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v3*/(function(root){
+var f=root.querySelector('.vl-pg i'),v=root.querySelector('.vl-val'),p=62;setInterval(function(){p=(p+3)%101;f.style.width=p+'%';v.textContent=p+'%'},400);
+})(document.getElementById("v3"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v6*/(function(root){
+var z=root.querySelector('[data-dz]');z.ondragover=function(e){e.preventDefault();z.classList.add('is-over')};z.ondragleave=z.ondrop=function(e){e.preventDefault();z.classList.remove('is-over')};
+})(document.getElementById("v6"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v7*/(function(root){
+var CK='<svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';root.querySelectorAll('[data-ck]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('is-selected',on);b.innerHTML=on?CK:'';b.closest('.vl-am').classList.toggle('is-selected',on)}});root.querySelectorAll('.vl-np textarea').forEach(function(t){t.oninput=function(){t.parentNode.classList.add('is-dirty')}});root.querySelectorAll('.vl-save').forEach(function(s){s.onclick=function(){s.parentNode.classList.remove('is-dirty')}});
+})(document.getElementById("v7"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v8*/(function(root){
+var CK='<svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';root.querySelectorAll('[data-ck]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('is-selected',on);b.innerHTML=on?CK:'';b.closest('.vl-am').classList.toggle('is-selected',on)}});root.querySelectorAll('.vl-np textarea').forEach(function(t){t.oninput=function(){t.parentNode.classList.add('is-dirty')}});root.querySelectorAll('.vl-save').forEach(function(s){s.onclick=function(){s.parentNode.classList.remove('is-dirty')}});
+})(document.getElementById("v8"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v9*/(function(root){
+var CK='<svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';root.querySelectorAll('[data-ck]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('is-selected',on);b.innerHTML=on?CK:'';b.closest('.vl-am').classList.toggle('is-selected',on)}});root.querySelectorAll('.vl-np textarea').forEach(function(t){t.oninput=function(){t.parentNode.classList.add('is-dirty')}});root.querySelectorAll('.vl-save').forEach(function(s){s.onclick=function(){s.parentNode.classList.remove('is-dirty')}});
+})(document.getElementById("v9"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v10*/(function(root){
+var CK='<svg class="sv-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';root.querySelectorAll('[data-ck]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('is-selected',on);b.innerHTML=on?CK:'';b.closest('.vl-am').classList.toggle('is-selected',on)}});root.querySelectorAll('.vl-np textarea').forEach(function(t){t.oninput=function(){t.parentNode.classList.add('is-dirty')}});root.querySelectorAll('.vl-save').forEach(function(s){s.onclick=function(){s.parentNode.classList.remove('is-dirty')}});
+})(document.getElementById("v10"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v11*/(function(root){
+root.querySelectorAll('.vl-mh').forEach(function(h){h.onclick=function(){var m=h.parentNode,b=m.querySelector('.vl-mb'),s=!h.classList.contains('is-shut');h.classList.toggle('is-shut',s);b.hidden=s;var r=h.querySelector('.sv-rail--end .sv-ico');r.style.transform=s?'none':'rotate(180deg)'}});root.querySelectorAll('.vl-mh:not(.is-shut) .sv-rail--end .sv-ico').forEach(function(i){i.style.transform='rotate(180deg)'});
+})(document.getElementById("v11"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v18*/(function(root){
+root.querySelectorAll('[data-rng]').forEach(function(r){r.onclick=function(e){var b=r.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));r.firstChild.style.width=(p*100)+'%';r.parentNode.querySelector('[data-o]').textContent=Math.round(p*200-100)}});root.querySelectorAll('[data-cnt]').forEach(function(c){var v=+c.getAttribute('aria-valuenow'),o=c.querySelector('[data-v]');c.querySelectorAll('button').forEach(function(b){b.onclick=function(){v=Math.max(2,Math.min(5,v+ +b.dataset.d));o.textContent=v;c.setAttribute('aria-valuenow',v)}})});root.querySelectorAll('[data-seg]').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('is-selected',x===b);x.setAttribute('aria-pressed',x===b)})}})});
+})(document.getElementById("v18"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v19*/(function(root){
+root.querySelectorAll('[data-sw]').forEach(function(el){function t(){el.setAttribute('aria-checked',el.getAttribute('aria-checked')==='true'?'false':'true')}el.onclick=t;el.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});root.querySelectorAll('[data-cnt]').forEach(function(c){var v=+c.getAttribute('aria-valuenow'),o=c.querySelector('[data-v]');c.querySelectorAll('button').forEach(function(b){b.onclick=function(){v=Math.max(2,Math.min(5,v+ +b.dataset.d));o.textContent=v;c.setAttribute('aria-valuenow',v)}})});root.querySelectorAll('[data-seg]').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('is-selected',x===b);x.setAttribute('aria-pressed',x===b)})}})});
+})(document.getElementById("v19"));/*/VARIANT-JS*/</script>
+<script>/*VARIANT-JS:v24*/(function(root){
+root.querySelectorAll('[data-cnt]').forEach(function(c){var v=+c.getAttribute('aria-valuenow'),o=c.querySelector('[data-v]');c.querySelectorAll('button').forEach(function(b){b.onclick=function(){v=Math.max(2,Math.min(5,v+ +b.dataset.d));o.textContent=v;c.setAttribute('aria-valuenow',v)}})});root.querySelectorAll('[data-seg]').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.classList.toggle('is-selected',x===b);x.setAttribute('aria-pressed',x===b)})}})});root.querySelectorAll('.vl-pk').forEach(function(b){b.onclick=function(){root.querySelectorAll('.vl-pk').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+})(document.getElementById("v24"));/*/VARIANT-JS*/</script>
+</body></html>
