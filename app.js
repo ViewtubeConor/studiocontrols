@@ -342,7 +342,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
       aria-pressed="${index===0}" aria-label="${option.label}">
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
-  const headerArtwork = window.StudioThumbnailArtwork.createPlaceholder(2, "sc-thumbnail-module-head-artwork");
+  const headerArtwork = window.StudioThumbnailArtwork.createDetailedPlaceholder(2, "sc-thumbnail-module-head-artwork sc-thumbnail-module-head-artwork--detailed");
   const header = headerVariant === "text-input"
     ? inputField(`${id}-header`, "simple", "double")
         .replace("<label class=", "<summary class=")
@@ -365,7 +365,7 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
           <div class="sc-thumbnail-module-preview" role="img" aria-label="Mountain and sun thumbnail preview, 16 by 9">
-            ${window.StudioThumbnailArtwork.createPlaceholder(4, "sc-thumbnail-module-preview-artwork")}
+            ${window.StudioThumbnailArtwork.createDetailedPlaceholder(4, "sc-thumbnail-module-preview-artwork sc-thumbnail-module-preview-artwork--detailed")}
           </div>
           <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
             data-geometry="shared-split" data-vt-studio-control="true"
