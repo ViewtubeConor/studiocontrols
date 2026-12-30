@@ -110,3 +110,14 @@ test("both directions are catalogued inside the StudioRailElements gallery, not 
   assert.ok(source.includes('section.dataset.subgroupTitle = "Rail Elements"'));
   assert.ok(source.includes('button.addEventListener("pointerdown"'));
 });
+
+test("double-chevron specimen rail receives a definite square box before its 100% button", () => {
+  const railBox = styles.match(/\.sc-rail-element-square > \.sc-chevron-button-rail\[data-orientation="single"\]\s*\{[^}]+\}/)?.[0] || "";
+  const buttonBox = styles.match(/\.sc-rail-element-square > \.sc-chevron-button-rail\[data-orientation="single"\] > \.sc-rail-element--double-chevron\s*\{[^}]+\}/)?.[0] || "";
+  assert.match(railBox, /display:grid/);
+  assert.match(railBox, /width:100%/);
+  assert.match(railBox, /height:100%/);
+  assert.match(buttonBox, /width:100%/);
+  assert.match(buttonBox, /height:100%/);
+  assert.match(buttonBox, /flex:1 1 auto/);
+});
