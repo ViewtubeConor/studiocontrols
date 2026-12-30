@@ -20,10 +20,10 @@ test("A10 split rails reuse the shared Studio icon rail source", () => {
 });
 
 test("A10 inherits global tier geometry and palette tokens", () => {
-  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-primary", "--sc-secondary"]) {
+  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-primary", "--sc-secondary", "--sc-focus"]) {
     assert.ok(css.includes(token), "missing "+token);
   }
-  assert.match(source, /dataSizeTierScope = "specimen"/);
+  assert.match(source, /sizeTierScope = "specimen"/);
   assert.match(css, /var\(--sc-height\)/);
 });
 
