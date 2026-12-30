@@ -5,7 +5,7 @@ Ported from the ViewTube dashboard development icon registry in `src/views/dashb
 
 ## Variants
 - **Global Spectrum:** saturated spectrum surface, black glyph, no perimeter. Footprint, radius and glyph size inherit the selected global Studio tier.
-- **Monochromatic Spectrum:** Spectrum Tags unselected-mode construction: 35% spectrum / 65% white surface, darker same-family glyph, and a border blended equally from the darker tone and light surface. Border width and radius inherit global tier tokens.
+- **Monochromatic Spectrum:** exact Spectrum Tags unselected-mode color construction: 35% spectrum / 65% white surface, the unmodified full-strength spectrum color for the glyph, and a border blended equally from that full-strength spectrum color and the light surface. No darkening or black blending is permitted. Border width and radius inherit global tier tokens.
 
 Both variants share the same tier footprint. No new size tier or Vault Spectrum Tag geometry exception is introduced.
 
