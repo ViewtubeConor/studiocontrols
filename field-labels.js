@@ -20,12 +20,13 @@
   const FAMILY_COMPONENTS = { single: [{value:"input",label:"TEXT INPUT"},{value:"button",label:"BUTTON"}], multiline: [{value:"textarea",label:"TEXT AREA"},{value:"text-box",label:"TEXT BOX"},{value:"container",label:"CONTAINER"}] };
 
   const parse = (html) => new DOMParser().parseFromString(`<body>${html}</body>`, "text/html").body.firstElementChild;
-  const createState = (component) => ({ component, design: "fixed", position: "top-start", split: "none", sideVariant: "colored" });
+  const createState = (component) => ({ component, design: "fixed", appearance: "border", position: "top-start", split: "none", sideVariant: "colored" });
   const selected = (options, value) => options.find((option) => option.value === value) || options[0];
   const DESIGN_OPTIONS = [
-    { value: "FLOATING LABEL", label: "FLOATING LABEL" },
-    { value: "FIXED FLOATING LABEL", label: "FIXED FLOATING LABEL" },
-    { value: "FIXED LABEL", label: "FIXED LABEL" },
+    { value: "BORDER LABEL · FIXED", label: "BORDER LABEL · FIXED" },
+    { value: "BORDER LABEL · FLOATING", label: "BORDER LABEL · FLOATING" },
+    { value: "OPEN LABEL · FIXED", label: "OPEN LABEL · FIXED" },
+    { value: "OPEN LABEL · FLOATING", label: "OPEN LABEL · FLOATING" },
     { value: "SIDE LABEL", label: "SIDE LABEL" },
   ];
   const POSITION_WORDS = [
@@ -34,11 +35,13 @@
   ];
   const positionOptions = POSITION_WORDS.map(([value, label]) => label);
   const designValue = (word) => ({
-    "FLOATING LABEL": "floating",
-    "FIXED FLOATING LABEL": "fixed-floating",
-    "FIXED LABEL": "fixed",
+    "BORDER LABEL · FIXED": "fixed",
+    "BORDER LABEL · FLOATING": "floating",
+    "OPEN LABEL · FIXED": "fixed",
+    "OPEN LABEL · FLOATING": "floating",
     "SIDE LABEL": "side",
   })[word] || "fixed";
+  const appearanceValue = (word) => word.startsWith("OPEN LABEL") ? "open" : "border";
   const positionValue = (word) => POSITION_WORDS.find(([, label]) => label === word)?.[0] || "top-start";
   const componentValue = (word) => ({
     "TEXT INPUT": "input", BUTTON: "button", "TEXT AREA": "textarea", "TEXT BOX": "text-box", CONTAINER: "container"
@@ -59,10 +62,11 @@
     host.replaceWith(node);
   };
 
-  const fieldHost = ({ kind, placement, split, control, node, text }) => {
+  const fieldHost = ({ kind, appearance = state.appearance, placement, split, control, node, text }) => {
     const wrapper = document.createElement("div");
     wrapper.className = "sc-fl";
     wrapper.dataset.labelKind = kind;
+    wrapper.dataset.labelAppearance = appearance;
     wrapper.dataset.labelControl = control;
     wrapper.dataset.split = split;
     const editable = node.matches("label") ? node.querySelector(".sc-input") : node.matches(".sc-textarea") ? node : null;
@@ -176,10 +180,10 @@
       ? pickerMarkup("component", "COMPONENT", componentOptions, state.component)
       : doubleSideMarkup("sc-fl-single-control");
     const designOptions = family === "multiline" ? DESIGN_OPTIONS.map(({label}) => label) : DESIGN_OPTIONS.slice(0,3).map(({label}) => label);
-    const designLabel = ({floating:"FLOATING LABEL","fixed-floating":"FIXED FLOATING LABEL",fixed:"FIXED LABEL",side:"SIDE LABEL"})[state.design] || "FIXED LABEL";
+    const designLabel = state.design === "side" ? "SIDE LABEL" : `${state.appearance === "open" ? "OPEN" : "BORDER"} LABEL · ${state.design.toUpperCase()}`;
     const labelConfig = doubleSideConfig({
       id: "sc-fl-label-design", centerLabel: "LABEL", centerSecondaryLabel: "POSITION",
-      leftLabel: "Label design", leftOptions: designOptions, leftValue: designLabel,
+      leftLabel: "Label appearance + behaviour", leftOptions: designOptions, leftValue: designLabel,
       rightLabel: "Label position", rightOptions: positionOptions,
       rightValue: POSITION_WORDS.find(([value]) => value === state.position)?.[1] || "TOP LEFT"
     });
@@ -191,7 +195,7 @@
     section.querySelector("[data-fl-settings]").innerHTML = componentPicker + labelRow + sideStyle;
     if (componentToggle) mountDoubleSideToggle(section, "sc-fl-single-control", componentToggle);
     mountDoubleSideToggle(section, "sc-fl-label-design", labelConfig);
-    section.dataset.flStyle = state.design === "fixed-floating" ? "floating" : "current";
+    section.dataset.flStyle = "independent";
     renderPreview(section.querySelector("[data-fl-preview]"));
   };
 
@@ -250,6 +254,7 @@
     } else if (controlId.includes("label-design")) {
       if (isLeft) {
         state.design = designValue(value);
+        state.appearance = appearanceValue(value);
         if (section.dataset.flFamily === "single" && state.design === "side") state.design = "fixed";
       } else {
         state.position = positionValue(value);
