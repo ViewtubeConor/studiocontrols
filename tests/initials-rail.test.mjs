@@ -29,7 +29,7 @@ test("C4 inherits canonical global size, typography, pair and geometry tokens", 
   for (const tier of ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"]) {
     assert.ok(tokens.includes('--sc-' + tier + '-height'), "missing global tier " + tier);
   }
-  assert.match(source, /dataset\.size="standard"/);
+  assert.match(source, /dataset\.size\s*=\s*"standard"/);
   assert.match(css, /var\(--sc-height\)/);
   assert.match(source, /sc-control sc-button sc-initials-rail/);
   assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
