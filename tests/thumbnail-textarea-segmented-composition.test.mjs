@@ -17,19 +17,20 @@ test("composition is registered in Compositions and cross-linked from Modules", 
 test("composition uses a Standard outer header and a Medium-reference interior", async () => {
   const js = await read("../thumbnail-textarea-segmented-composition.js");
   assert.ok(js.includes('header.dataset.size = "standard"'));
+  assert.ok(js.includes('querySelector(".sc-split-label")'));
   assert.ok(js.includes('composition.dataset.sizeTierBase = "medium"'));
   assert.ok(js.includes('composition.dataset.sizeTierPolicy = "preserve-ratios"'));
   for (const section of ['key: "thumbnail"', 'key: "textarea"', 'key: "segmented"']) assert.ok(js.includes(section));
-  assert.ok(js.includes("StudioThumbnailArtwork.createDetailed"));
+  assert.ok(js.includes("artwork.createDetailed"));
   assert.ok(js.includes("sc-module-body-textarea"));
-  assert.ok(js.includes("sc-segmented-group"));
+  assert.ok(js.includes(".sc-thumbnail-module-segments"));
 });
 
 test("title editor is disguised at rest and revealed by hover or explicit title activation", async () => {
   const js = await read("../thumbnail-textarea-segmented-composition.js");
   const css = await read("../thumbnail-textarea-segmented-composition.css");
   assert.ok(js.includes('titleInput.dataset.disguisedTitleInput = "true"'));
-  assert.ok(js.includes('aria-label", "Composition title"'));
+  assert.ok(js.includes('setAttribute("aria-label", "Composition title")'));
   assert.ok(css.includes(":hover"));
   assert.ok(css.includes(".sc-title-editing"));
   assert.ok(css.includes("@media (hover:none)"));
@@ -44,4 +45,22 @@ test("composition script parses and loads after dependencies and before library 
   assert.ok(html.indexOf("./studio-thumbnail-container.js") < html.indexOf("./thumbnail-textarea-segmented-composition.js"));
   assert.ok(html.indexOf("./thumbnail-textarea-segmented-composition.js") < html.indexOf("./library-groups.js"));
   assert.ok(html.includes("./thumbnail-textarea-segmented-composition.css"));
+});
+
+test("composition uses native inner-section disclosures and canonical rails, not hand-built multi-section rails", async () => {
+  const js = await read("../thumbnail-textarea-segmented-composition.js");
+  assert.match(js, /createElement\("details"\)/);
+  assert.ok(js.includes('className = "sc-inner-section sc-composition-inner-section"'));
+  assert.ok(js.includes("icons.innerRail"));
+  assert.doesNotMatch(js, /cloneNode\(true\)[\s\S]{0,180}sc-composition-section-rail/);
+  assert.doesNotMatch(js, /addEventListener\("click", \(event\) => \{[\s\S]*?sectionHeader/);
+});
+
+test("composition CSS has no invalid trailing-comma selector lists and leaves child geometry canonical", async () => {
+  const css = await read("../thumbnail-textarea-segmented-composition.css");
+  assert.doesNotMatch(css, /,\s*\n\s*\}/);
+  assert.doesNotMatch(css, /,\s*\n\s*\n\s*\}/);
+  assert.doesNotMatch(css, /\.sc-composition-section-rail/);
+  assert.doesNotMatch(css, /^\s*height:\s*var\(--sc-medium-height\)/m);
+  assert.match(css, /\.sc-inner-section/);
 });

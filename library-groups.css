@@ -417,3 +417,71 @@
     max-height:2.16em;
   }
 }
+
+
+/* Recovery: keep split rails inside the complete, potentially two-line header row.
+   The title may grow vertically; both rails stretch with it and their glyphs stay
+   bounded by the square rail face instead of retaining a separate Supreme size. */
+.vt-studio-inter-module__head {
+  box-sizing:border-box;
+  grid-template-columns:var(--vt-im-rail) minmax(0,1fr) var(--vt-im-rail);
+  align-items:stretch;
+  height:auto;
+  min-height:var(--vt-im-face);
+  max-height:none;
+  overflow:hidden;
+}
+.vt-studio-inter-module__rail {
+  align-self:stretch;
+  height:auto;
+  min-height:0;
+  max-height:none;
+}
+.vt-studio-inter-module__rail > svg {
+  --vt-im-icon-size:calc(var(--vt-im-face) * .56);
+  width:min(var(--vt-im-icon-size),90%);
+  height:min(var(--vt-im-icon-size),90%);
+  max-width:calc(var(--vt-im-face) * .56);
+  max-height:calc(var(--vt-im-face) * .56);
+}
+.vt-studio-inter-module__title {
+  box-sizing:border-box;
+  min-height:var(--vt-im-face);
+  max-height:none;
+  overflow:hidden;
+}
+
+/* Recovery: subgroup summary rails are fixed square faces inside one shared
+   row. The label can wrap, but rails never create an implicit extra row. */
+.sc-library-subgroup > .sc-inner-section-head {
+  grid-template-columns:var(--sc-standard-height) minmax(0,1fr) var(--sc-standard-height);
+  align-items:stretch;
+  height:auto;
+  min-height:var(--sc-standard-height);
+  max-height:none;
+  overflow:hidden;
+}
+.sc-library-subgroup .sc-inner-section-rail {
+  align-self:stretch;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  overflow:hidden;
+}
+.sc-library-subgroup .sc-inner-section-rail > .sc-icon {
+  display:block;
+  width:min(calc(var(--sc-standard-height) * .56),90%);
+  height:min(calc(var(--sc-standard-height) * .56),90%);
+  max-width:calc(var(--sc-standard-height) * .56);
+  max-height:calc(var(--sc-standard-height) * .56);
+}
+.sc-library-subgroup .sc-inner-section-rail > .sc-chevron {
+  width:var(--sc-rail-glyph-size);
+  height:var(--sc-rail-glyph-size);
+  max-width:calc(var(--sc-standard-height) * .56);
+  max-height:calc(var(--sc-standard-height) * .56);
+}
+.sc-library-subgroup-body {
+  min-height:0;
+  overflow:hidden;
+}
