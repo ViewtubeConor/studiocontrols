@@ -136,15 +136,15 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [ ] Begin production integration only after specimen approval.
 
 
-## CI result for draft PR #424
+## CI results for draft PR #424
 
-The repository's `npm test` command ran in the Primitive Contract Tests workflow.
+The repository's `npm test` command was run by both GitHub Actions workflows on the latest tested PR head, `6d2e8ea5e17eb3cd86e05f4a3e0e7fb3b0838dfd`.
 
 - Main baseline commit `af33bce55b570c07530d8f8cf4b94adad2434b68`: 760 tests, 715 passed, 45 failed.
-- Reconstruction PR head `6c5002c4caaf4e42147018836e0bbdad74d5405e`: 766 tests, 721 passed, 45 failed.
-- The 45 failing test names are identical between the baseline and PR run; no new failure was introduced by this PR.
-- All six newly added Kanban reconstruction tests passed.
-- The Visual Parity Regression workflow also ran 766 tests: 721 passed and 45 failed. Its failure set matches the same observed repository baseline list.
-- These baseline failures remain open repository issues and are not fixed or hidden by this reconstruction work.
+- Latest tested PR head: 781 tests, 736 passed, 45 failed.
+- The Primitive Contract Tests and Visual Parity Regression workflows produced the same 45 failing test names as the baseline.
+- All ten Kanban reconstruction contract tests passed, including the separate A8/A10/A12 boundaries, C1 eight-tier composition scaling and C5 child-tier scaling.
+- No new test failure was introduced. The 45 pre-existing repository failures remain visible and are not masked or changed by this PR.
+- Inline JavaScript syntax and source-contract checks pass. Browser-based visual review across all eight tiers remains outstanding.
 
-Latest tested code head `51e957dd80b1ab38cc4f492efe6ed678688941fc`: 781 tests, 736 passed and 45 failed. All nine Kanban reconstruction tests passed, including C1 card child-tier scaling and C5 Stat Grid source/tier contracts. The 45 failing test names match the same 45 failures from the prior main-baseline comparison; no new failures were introduced. The inline JavaScript parses successfully under V8. A subsequent documentation-only update does not change the tested code or tests. Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
+The PR remains draft and unmerged. No production primitive, component, library registration or global token file has been changed. Production integration remains gated on visual specimen review and approval.
