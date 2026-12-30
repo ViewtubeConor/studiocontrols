@@ -29,7 +29,7 @@ test("thumbnail event chip inherits global tier geometry and uses solid global p
   assert.ok(css.includes("background:var(--sc-primary)"));
   assert.ok(css.includes("aspect-ratio:16 / 9"));
   assert.ok(css.includes("height:100%"));
-  assert.ok(css.includes("width:auto"));
+  assert.ok(css.includes("width:calc(var(--sc-height) * 16 / 9)"));
   assert.doesNotMatch(css, /color-mix\([^;]*var\(--sc-primary/);
   assert.doesNotMatch(css, /aspect-ratio:\s*1\s*\/\s*1/);
 });
