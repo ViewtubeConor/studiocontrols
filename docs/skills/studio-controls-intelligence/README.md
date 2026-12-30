@@ -12,6 +12,10 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
 - ../../studio-controls-design-system-foundation.md and ../../studio-controls-global-defaults-and-exception-index.md — compatibility pointers retained for existing links; not separate authorities.
 
+## Current feature contracts
+- [C4 Initials Rail](../../initials-rail.md) — square owner-identity badge; inherits global height, typography, text formatting, border and pair defaults.
+- [A10 Divided Cell Buttons](../../divided-cell-buttons.md) — five-cell default and none/left/right/double split variants.
+- [C5 Stat Grid](../../stat-grid.md) — four coordinated stat badges arranged as a responsive grid.
 ## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
 - references/capability-map.md — 80-capability reference router.

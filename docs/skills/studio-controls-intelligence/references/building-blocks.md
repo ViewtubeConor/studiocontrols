@@ -2,6 +2,12 @@
 
 Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For system taxonomy and authoring, see docs/studio-controls-design-system-foundation.md and docs/studio-controls-authoring-guide.md. Elements, primitives, component families, modules and Compositions are distinct levels; do not create a duplicate merely to obtain a different presentation.
 
+## Badge family references
+
+- **C4 Initials Rail:** a non-interactive owner-identity badge, not an Element. The square footprint is tier-aware; height, typography, text formatting, stroke, radius and pair colors inherit the canonical global badge/button defaults. See [C4 contract](../../../initials-rail.md).
+- **C5 Stat Grid:** a responsive composition of four stat badges. Each stat badge inherits the global tier defaults; the grid owns only arrangement and responsive layout. See [C5 contract](../../../stat-grid.md).
+- **A10 Divided Cell Buttons:** a button-family design, not a badge. See [A10 contract](../../../divided-cell-buttons.md).
+
 ## Direct primitive family
 
 The README and current app.js describe these core direct primitives:
@@ -34,7 +40,7 @@ The current app.js may not expose every newer family or variant listed elsewhere
 | Component grid | component-grid.js, studio-component-grid.css | Composition/catalog grid; not a control primitive by itself |
 | Text boxes/modules/upload frames | text-box-controls.css, module-controls.css, module-body-typography.css, upload-frame.css, module-header-geometry.css | Find current JS/markup consumers before editing |
 
-## Composition note
+## Reusable Elements\n\n- **StudioInitialsRail (C4):** non-interactive square owner marker with one to three uppercase initials; uses the global secondary pair, border, radius, height and typography. See [C4 contract](../../../initials-rail.md).\n\n## Composition note
 
 Compositions coordinate existing primitives, components and Elements; they own layout/orchestration while children retain internal geometry and interaction. Use the composition reference index and specialist references for explicit reference tiers, immutable child origins, opt-in scaling policies, property ownership and canonical resolution. Interactive Checklist is a worked example, not a universal composition template.
 

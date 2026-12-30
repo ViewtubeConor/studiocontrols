@@ -44,7 +44,7 @@
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
-      ]
+      ],
     },
     {
       id: "unique-designs",
@@ -160,7 +160,9 @@
       specimens: [
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="studio-split-badges"]',
-        '[data-primitive-family="badge-switch-composition"]'
+        '[data-primitive-family="badge-switch-composition"]',
+        '[data-primitive="StudioInitialsRail"]',
+        '[data-primitive="StudioStatGrid"]'
       ]
     },
     {

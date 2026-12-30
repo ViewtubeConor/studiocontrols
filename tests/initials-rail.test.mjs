@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const source = readFileSync(new URL("../initials-rail.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../initials-rail.css", import.meta.url), "utf8");
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
+const tokens = readFileSync(new URL("../tokens.css", import.meta.url), "utf8");
+
+test("C4 Initials Rail is a semantic, non-interactive owner marker", () => {
+  assert.match(source, /role["']?,\s*["']img["']/);
+  assert.match(source, /aria-label/);
+  assert.match(source, /Owner/);
+  assert.doesNotMatch(source, /createElement\(["']button["']\)/);
+});
+
+test("C4 accepts one to three initials and normalizes their display", () => {
+  assert.match(source, /MAX_INITIALS\s*=\s*3/);
+  assert.match(source, /trim\(\)/);
+  assert.match(source, /toUpperCase\(\)/);
+  assert.match(source, /Array\.from\(initials\)\.length/);
+});
+
+test("C4 inherits canonical global size, typography, pair and geometry tokens", () => {
+  for (const token of ["--sc-height"]) {
+    assert.ok(css.includes(token), "missing " + token);
+  }
+  for (const tier of ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"]) {
+    assert.ok(tokens.includes('--sc-' + tier + '-height'), "missing global tier " + tier);
+  }
+  assert.match(source, /dataset\.size="standard"/);
+  assert.match(css, /var\(--sc-height\)/);
+  assert.match(source, /sc-control sc-button sc-initials-rail/);
+  assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
+});
+
+test("C4 is registered in the Badges library group and loaded before library grouping", () => {
+  assert.ok(html.indexOf("initials-rail.js") < html.indexOf("library-groups.js"));
+  assert.ok(html.includes("initials-rail.css"));
+  assert.match(groups, /StudioInitialsRail/);
+  const badges = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
+  assert.match(badges, /StudioInitialsRail/);
+  const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"'));
+  assert.doesNotMatch(elements.split("specimenTitles:")[0], /StudioInitialsRail/);
+});
+
+test("C4 inherits global typography and pair coloring without local overrides", () => {
+  assert.match(source, /sc-control sc-button/);
+  assert.doesNotMatch(css, /data-zone|--c[0-9]|data-owner-color|--sc-secondary|--sc-primary/);
+});
