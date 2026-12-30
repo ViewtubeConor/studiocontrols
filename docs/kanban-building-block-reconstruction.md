@@ -44,11 +44,11 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 
 These are independent designs even when they share lower-level primitives:
 
-- **A8 is a new tag-editor composition.** Its enclosing box is a Top Split Module. Its contents are built from canonical closeable tags and square icon buttons. The existing Tag Editor implementation is explicitly excluded; do not import or mount `tag-editor.js` or its CSS as A8.
+- **A8 is a new tag-editor composition.** Its enclosing box is a Top Split Module. Its contents are built from canonical closeable tags and the square icon-button contract represented by `StudioRailElements.createIconButton` in `studio-rail-elements.js`. The standalone specimen mirrors the canonical square rail face and focus/disabled states; production integration must call the shared factory rather than create a parallel rail primitive. Closeable tag child tiers scale from immutable Compact origin against a Standard composition reference tier. The existing Tag Editor implementation is explicitly excluded; do not import or mount `tag-editor.js` or its CSS as A8.
 - **A10 is a new editable divided-section primitive.** Reconstruct the source's separated-section silhouette with canonical Studio geometry: tier-driven height, stroke, radius, internal dividers, pair colors, focus and selected states. It is not `barToggle`, `StudioBarToggle`, or a wrapper around their cells.
 - **B6 is the read-only presentation of that new divided-section primitive.** It uses inert elements, not disabled buttons; expose a meaningful accessible image label and no tab stops.
 - **C2 is the vertical read-only orientation of the A10/B6 divided-section primitive.**
-- **A12 is a new and completely separate Kanban checklist composition.** It is not the existing Interactive Checklist. Build its own row and add-item interaction from shared Studio primitives; do not import, mount, wrap or inherit the existing Interactive Checklist composition.
+- **A12 is a new and completely separate Kanban checklist composition.** It is not the existing Interactive Checklist. Build its own row and add-item interaction from shared Studio primitives; do not import, mount, wrap or inherit the existing Interactive Checklist composition. Its check and remove controls have immutable Compact origin tiers and resolve against the selected composition tier and Standard reference tier, using canonical tier outputs only.
 - Sharing a primitive (for example, the Top Split Module, closeable tag, square icon button, split rail or text input) does not make the consuming compositions the same design. Composition identity and source ownership remain separate.
 
 `interactive-checklist.js` and its tests may remain untouched as a separate library composition. They are not evidence that A12 is already implemented.
@@ -93,6 +93,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - All 13 selected IDs appear exactly once in the standalone selected inventory.
 - All eight canonical tiers are available in the standalone selector.
 - Primitive geometry and typography change with the tier; outer-container-only scaling is insufficient.
+- Composition child tiers are derived from immutable origin tiers and the composition's immutable reference tier; resolve to canonical tier names only and never scale from a previously resolved value.
 - Pair A/B, strokes, alignment, focus, hover, selected and disabled states follow the global source of truth.
 - All shared rails, chevrons, X/check marks, inputs and button faces come from canonical imports.
 - A10 and B6 share only the new divided-section geometry while keeping editable and read-only semantics separate; neither uses Bar Toggle or its cells.
@@ -116,6 +117,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Run repository tests through GitHub Actions on the draft PR.
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
+- [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
 
