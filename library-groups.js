@@ -175,8 +175,10 @@
         '[data-primitive="StudioVaultImportComposition"]',
         '[data-primitive-family="vault-asset-grid"]',
         '[data-primitive="StudioInteractiveChecklist"]',
+        '[data-primitive="StudioKanbanComposition"]',
         "#component-grid"
-      ]
+      ],
+      specimenTitles: { StudioKanbanComposition: "Kanban" }
     }
   ];
 

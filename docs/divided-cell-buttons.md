@@ -1,6 +1,6 @@
 # A10 — Divided Cell Buttons
 
-**Status:** Initial production implementation on feature branch; CI and browser verification pending.
+**Status:** Merged via PR #439. Kanban integration adds a reusable delegated binding API; browser verification across all tiers remains open.
 **Source reconstruction:** `reference-html/studio-controls-kanban-reconstruction.html`, pinned source commit `d808dab03bd29a203b180081e67e8774de31f946`, specimen A10.
 **Library placement:** Buttons → Divided Cell Buttons.
 
@@ -43,11 +43,13 @@ Do not add a local tier table or hard-code tier-specific dimensions in A10. The 
 - Home / End move to the first / last cell and commit the value.
 - The group accessible name reports the current value and maximum.
 - A bubbling `studio:change` event reports `{ value, max }`.
+- `StudioDividedCellButtons.bind(root)` delegates pointer and keyboard behavior for any descendant A10 control, including controls composed outside the standalone specimen.
+- `create({ split, cellCount, value, label, size, sizeTierOrigin, sizeTierScaling })` emits canonical size metadata. Use `follow-base` for a badge/control shell that follows its composition, or `preserve-ratio` with an immutable origin tier for a proportionally scaled child.
 - Read-only division displays are separate presentations and must not be implemented by disabling the interactive A10 control.
 
 ## Canonical source files
 
-- `divided-cell-buttons.js` — factory, mount, interaction and keyboard contract.
+- `divided-cell-buttons.js` — factory, reusable delegated binding, mount, interaction and keyboard contract.
 - `divided-cell-buttons.css` — A10 layout and cell treatment, consuming global tokens.
 - `index.html` — asset loading.
 - `library-groups.js` — Buttons subgroup registration.

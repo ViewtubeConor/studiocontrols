@@ -5,8 +5,12 @@ Use this as a reuse index, not proof that an API or variant is currently impleme
 ## Badge family references
 
 - **C4 Initials Rail:** a non-interactive owner-identity badge, not an Element. The square footprint is tier-aware; height, typography, text formatting, stroke, radius and pair colors inherit the canonical global badge/button defaults. See [C4 contract](../../../initials-rail.md).
-- **C5 Stat Grid:** a responsive composition of four stat badges. Each stat badge inherits the global tier defaults; the grid owns only arrangement and responsive layout. See [C5 contract](../../../stat-grid.md).
+- **C5 Stat Grid:** a responsive composition of four stat badges. Badge shells follow the composition tier; value and label retain immutable Compact and Micro origins and resolve through the global tier system. See [C5 contract](../../../stat-grid.md).
 - **A10 Divided Cell Buttons:** a button-family design, not a badge. See [A10 contract](../../../divided-cell-buttons.md).
+
+## Integrated compositions
+
+- **StudioKanbanComposition:** consumes A10 Divided Cell Buttons for card priority, C4 Initials Rail for owner identity, and C5 Stat Grid for live pipeline metrics. It owns board columns, card layout, responsive scrolling and movement interactions. See [Kanban contract](../../../kanban-composition.md).
 
 ## Direct primitive family
 
