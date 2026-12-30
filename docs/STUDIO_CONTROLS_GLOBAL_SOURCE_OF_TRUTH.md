@@ -344,7 +344,7 @@ The system supports one shared 12-color palette for both Pair A and Pair B. The 
 | Magenta | `#F55EFC` |
 | Pink | `#FF7AC8` |
 
-The current default Pair A is Cyan (`#36E0F6`); Pair B is Coral (`#FF7F6B`). The executable picker list is `GLOBAL_SETTING_COLORS` in `app.js`; `tokens.css` supplies the CSS fallbacks. The separate `PALETTE` array in `app.js` currently repeats the same values in a different order for randomization. Treat that as a known duplicate-source cleanup item: consolidate both consumers onto one canonical palette array before changing palette membership or values. Do not reproduce or fork the palette list in component CSS.
+The current default Pair A is Cyan (`#36E0F6`); Pair B is Coral (`#FF7F6B`). `GLOBAL_SETTING_COLORS` in `app.js` is the sole canonical named palette and picker source; `GLOBAL_PALETTE_HEX` is a frozen hex-only projection derived from it for consumers that need indexed color values (such as thumbnail spectrum assignment and random Pair A/B selection). `tokens.css` supplies CSS fallbacks only. Do not define another palette array or reproduce palette values in component CSS.
 
 ### 4.2 Typography
 
@@ -1142,7 +1142,7 @@ This document intentionally distinguishes what the source currently does from wh
 | Topic | Evidence status | Current understanding | Required handling |
 |---|---|---|---|
 | Eight tier metrics, icon stroke, chevrons and scale ratios | **Verified** | Read from `tokens.css` on the reviewed branch | Keep this table synchronized with token changes |
-| Palette arrays in global settings | **Drift / cleanup** | `app.js` currently defines the same 12 palette hex values in both `GLOBAL_SETTING_COLORS` and `PALETTE`, with different array order | Keep `GLOBAL_SETTING_COLORS` as the canonical named palette and derive randomization values from it in a separately tested implementation change; do not add another palette copy |
+| Palette source and consumers | **Verified after consolidation** | `GLOBAL_SETTING_COLORS` is the sole named/value source; `GLOBAL_PALETTE_HEX` is a frozen projection derived from it for indexed consumers | Add palette values only to `GLOBAL_SETTING_COLORS`; keep the projection derived and test uniqueness, membership and consumer usage |
 | Global settings and group navigation | **Verified** | `app.js` owns current settings controls, values and library-group navigation; `index.html` supplies the compatibility controls/default values | Keep the index in §9 synchronized with the executable owner; group pickers navigate specimens and are not design-setting registries |
 | Root import/load graph | **Verified** | `index.html` is the root CSS/script list; `studio-controls.css` imports `tokens.css` first; scripts use ordered `defer` loading | Preserve the explicit load order and audit provider-before-consumer dependencies before changing imports |
 | Rail face and split track formulas | **Verified** | `--sc-rail-size` and `--sc-split-rail-track` derive from selected height/stroke | Consumers use the tokens, not local arithmetic |
