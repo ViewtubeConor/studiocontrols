@@ -10,11 +10,11 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 5. Repository history intelligence — master skill Git workflow; inspect actual history for each task.
 
 ## 6–10 Design-system foundations
-6. Global design-default reference — docs/studio-controls-design-system-foundation.md + docs/studio-controls-global-defaults-and-exception-index.md; global-defaults.md routes here.
-7. Design-token intelligence — tokens.css, defaults index and unified-source-architecture.md.
-8. Geometry and proportion system — defaults index, building-blocks.md and composition specialist references.
-9. Typography and text-format system — foundation/defaults index; verify source.
-10. Color-pairing intelligence — foundation/defaults index and creative-moves-catalog.md.
+6. Global design-default reference — `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`; `global-defaults.md` is a navigation router only.
+7. Design-token intelligence — `tokens.css`, Global Source of Truth and unified-source-architecture.md.
+8. Geometry and proportion system — Global Source of Truth, building-blocks.md and composition specialist references.
+9. Typography and text-format system — Global Source of Truth and `tokens.css`; verify the owning family source.
+10. Color-pairing intelligence — Global Source of Truth, `tokens.css` and creative-moves-catalog.md.
 
 ## 11–15 Primitive engineering
 11. Primitive anatomy reference — primitive-engineering.md and building-blocks.md.
