@@ -103,7 +103,12 @@
         const wrap = document.createElement("div");
         wrap.className = "sc-composition-segmented-content";
         if (sourceSegments) wrap.append(sourceSegments.cloneNode(true));
-        if (sourcePanels) wrap.append(sourcePanels.cloneNode(true));
+        if (sourcePanels) {
+          const panels = sourcePanels.cloneNode(true);
+          panels.removeAttribute("id");
+          panels.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+          wrap.append(panels);
+        }
         return wrap;
       }
     }
