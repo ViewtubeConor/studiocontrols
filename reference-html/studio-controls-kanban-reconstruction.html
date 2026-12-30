@@ -229,7 +229,7 @@ button.sv-tag{cursor:pointer}
 .sv-card[data-selected=true]{outline:calc(var(--stroke)*.65) solid #000;outline-offset:1px}
 
 /* ---- tier-aware Kanban card spectrum tags ---- */
-.sv-card-tag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;max-width:100%;height:var(--h);padding:0 calc(var(--h)*.18);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--tc);color:#000;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:calc(var(--fs)*.5);font-weight:1000;line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.sv-tag-tier{height:var(--h);padding:0 calc(var(--h)*.18);border:var(--stroke) solid #000;border-radius:var(--radius);font-size:calc(var(--fs)*.5);font-weight:1000;line-height:1;letter-spacing:-.02em;color:#000}
 
 /* ---- board composition ---- */
 
@@ -370,7 +370,8 @@ function area(o){const{placeholder='',value='',size='compact',label='',attrs=''}
 function wordToggle({options,value,size='compact',label='',zone}){
  return `<div class="sv-t sv-wt" role="group" aria-label="${esc(label)}" data-size="${size}" ${zs(zone)}>${options.map(o=>`<button type="button" class="sv-txt" aria-pressed="${o.id===value}" data-v="${o.id}">${esc(o.label)}</button>`).join('')}</div>`;}
 function wireWordToggle(root,onChange){root.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;$$('button',root).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));onChange&&onChange(b.dataset.v);});}
-function tag(label,o={}){const{size=16,solid=false,selected=false,key,as='span',attrs=''}=o;const c=spectrum(key||label);
+function tag(label,o={}){const{size=16,solid=false,selected=false,key,as='span',attrs='',tier}=o;const c=spectrum(key||label);
+ if(tier){const cls=`sv-t sv-tag sv-tag-tier${solid?' is-solid':''}${selected?' is-selected':''}`;return as==='button'?`<button type="button" class="${cls}" data-size="${tier}" style="--tc:${c}" aria-pressed="${selected}" ${attrs}>${esc(label)}</button>`:`<span class="${cls}" data-size="${tier}" style="--tc:${c}" ${attrs}>${esc(label)}</span>`;}
  const cls=`sv-tag${size===20?' is-20':''}${solid?' is-solid':''}${selected?' is-selected':''}`;
  return as==='button'?`<button type="button" class="${cls}" style="--tc:${c}" aria-pressed="${selected}" ${attrs}>${esc(label)}</button>`:`<span class="${cls}" style="--tc:${c}" ${attrs}>${esc(label)}</span>`;}
 function closeable(label,o={}){const{size='compact',solid=false,hue,zone,i}=o;
@@ -502,12 +503,11 @@ const SEED=()=>[
  mkCard('The First Special Effects Shot Ever','review','long',2,'CB',1,['History'],'Final review before thumbnail and title lock.',[{t:'Cut locked',d:true},{t:'Thumbnail A/B set',d:true},{t:'Title options ranked',d:false}]),
  mkCard('Ep. 10: Birth of the Close-Up','published','long',1,'CB',-9,['History'],'',[{t:'Cut locked',d:true},{t:'Uploaded',d:true},{t:'Community post',d:true}])];
 
-function cardTag(label,{key,size='mini'}={}){const hue=spectrum(key||label);return `<span class="sv-t sv-card-tag" data-size="${size}" style="--tc:${hue}">${esc(label)}</span>`;}
 function cardHTML(c,o={}){
  const compositionTier=o.compositionTier||'standard',referenceTier=o.referenceTier||'standard';
  const childTier=scaledTier('mini',compositionTier,referenceTier);
  const f=FORMATS[c.type]||FORMATS.long,due=dueInfo(c),tot=(c.checklist||[]).length,done=(c.checklist||[]).filter(i=>i.d).length;
- const tags=[cardTag(f.label,{size:childTier,key:f.key}),...(c.tags||[]).map(t=>cardTag(t,{size:childTier}))].join('');
+ const tags=[tag(f.label,{tier:childTier,solid:true,key:f.key}),...(c.tags||[]).map(t=>tag(t,{tier:childTier,solid:true}))].join('');
  const meta=[];
  if(c.owner)meta.push(avatar(c.owner,childTier));
  if(due)meta.push(badge({icon:'cal',label:due.label,size:childTier,zone:due.zone,attrs:`aria-label="Due ${due.label}, ${due.state}"`}));
