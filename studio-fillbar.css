@@ -82,7 +82,7 @@
 }
 .sc-fillbar-value-rail[data-rail="start"] {
   grid-column: 1;
-  border-right: 0;
+  border-right: var(--sc-stroke) solid var(--sc-border);
   border-left: 0;
 }
 .sc-fillbar-value-rail[data-rail="end"] {
