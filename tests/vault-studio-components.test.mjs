@@ -12,7 +12,7 @@ const docs=readFileSync(new URL("../docs/vault-studio-components.md",import.meta
 test("Vault component renderer loads before library grouping",()=>{
  assert.ok(html.indexOf("./vault-studio-components.js")<html.indexOf("./library-groups.js"));
  assert.ok(html.includes("./vault-studio-components.css"));
- assert.match(groups,/secondaryReferences:\s*\[[^\]]*Workbench Slider Bars/s);
+ assert.doesNotMatch(groups,/secondaryReferences:\s*\[[^\]]*Workbench Slider Bars/s);
 });
 test("all requested source designs have independent canonical specimen identities",()=>{
  for(const id of ["progress-","color-picker-row","spectrum-strip","drop-zone-element","aspect-ratio-segmented","storyboard-thumbnail","import-dropzone-layout","storyboard-reel"]) assert.ok(app.includes('"'+id+'"'),"missing "+id);
@@ -94,7 +94,8 @@ test("Workbench Bar is one canonical design with tier-height and a split-value v
 test("Vault-specific designs are grouped under Unique Designs with a Color Components subgroup",()=>{
  assert.match(groups,/id:\s*"unique-designs"[\s\S]*?title:\s*"Unique Designs"/);
  assert.match(groups,/id:\s*"unique-designs"[\s\S]*?StudioVaultElements[\s\S]*?StudioVaultColorComponents/);
- assert.doesNotMatch(groups,/id:\s*"elements"[\s\S]*?StudioVaultElements/);
+ const elementsGroup=groups.match(/id:\s*"elements"[\s\S]*?specimens:\s*\[([\s\S]*?)\]/)?.[1]||"";
+ assert.doesNotMatch(elementsGroup,/StudioVaultElements/);
  assert.match(app,/section\("StudioVaultColorComponents"/);
  assert.match(app,/row\(colorComponents,"color-picker-row"/);
  assert.match(app,/row\(colorComponents,"spectrum-strip"/);
