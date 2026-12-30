@@ -23,7 +23,7 @@ This change extracts the following source designs into reusable Studio Controls 
 
 - `StudioVaultComponents.createProgressBar(kind, value, label)` is the canonical Progress Bar factory. Import uses the same factory; it must not fork its track or value rendering.
 - The Drop Zone surface is a standalone element and is reused in the Import composition. The import workflow owns orchestration, selected-file summary, skipped count and retry behavior.
-- Workbench Slider Bars are individual range controls. The five adjustment rows are one specimen using those controls, not five independent implementations.
+- Workbench Slider Bars are five individually catalogued range-bar elements (`Brightness`, `Contrast`, `Saturate`, `Warmth`, `Sharpen`) built by one canonical `createWorkbenchSlider` factory.
 - The aspect-ratio selector is a new visual variant. It must not alter the existing text, split-left, multi-select or icon-only segmented families.
 - A Storyboard Thumbnail is a module. The reel only arranges thumbnail modules and owns horizontal overflow/reordering if that behavior is added.
 - Color Picker Row and Spectrum Strip are intentionally distinct: the picker has separated square hit targets and one selected swatch; the spectrum is a continuous strip with flush adjoining cells.
