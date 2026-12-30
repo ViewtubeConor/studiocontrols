@@ -150,8 +150,8 @@
         const cardsInStage = visibleCards(stage.id);
         return '<div class="sc-kanban-column" data-stage="' + stage.id + '">' +
           '<section class="sc-module" data-size="' + columnTier + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" style="--sc-kanban-zone-primary:' + palette[stage.zone] + ';--sc-kanban-zone-secondary:' + palette[(stage.zone + 6) % palette.length] + '" aria-label="' + stage.label + '">' +
-          '<div class="sc-module-head">' + window.StudioIcon.rail(stage.icon,"start") + '<span class="sc-module-title">' + stage.label + '</span>' +
-          '<span class="sc-kanban-count" aria-label="' + cardsInStage.length + ' cards">' + cardsInStage.length + '</span></div>' +
+          '<div class="sc-module-head sc-split-control" data-split="double">' + window.StudioIcon.rail(stage.icon,"start") + '<span class="sc-module-title">' + stage.label + '</span>' +
+          '<span class="sc-rail sc-kanban-count" data-rail="end" aria-label="' + cardsInStage.length + ' cards">' + cardsInStage.length + '</span></div>' +
           '<div class="sc-kanban-column-list" data-stage-list="' + stage.id + '">' +
           (cardsInStage.length ? cardsInStage.map(card => cardMarkup(card,compositionTier)).join("") : '<div class="sc-kanban-empty" role="presentation">DROP HERE</div>') +
           '</div></section></div>';

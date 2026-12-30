@@ -1,13 +1,29 @@
-/* C4 Initials Rail badge — only the square footprint is specialized.
-   Height, typography, stroke, radius, text formatting, and state inherit globally. */
+/* C4 Initials Rail badge — content owns width; the active tier owns height and typography. */
 .sc-initials-rail {
-  width:var(--sc-height);
-  min-width:var(--sc-height);
-  max-width:var(--sc-height);
-  flex:0 0 var(--sc-height);
+  box-sizing:border-box;
+  width:max-content;
+  min-width:var(--sc-rail-size);
+  max-width:100%;
+  flex:0 0 auto;
+  grid-template-columns:max-content;
+  padding-inline:calc(var(--sc-height)*.181818);
   text-align:center;
+  white-space:nowrap;
   user-select:none;
 }
+.sc-initials-rail .sc-button-face {
+  position:relative;
+  inset:auto;
+  display:flex;
+  width:max-content;
+  min-width:0;
+  max-width:none;
+  padding:0;
+  overflow:visible;
+  white-space:nowrap;
+}
+.sc-initials-rail[data-shape="rounded"] { border-radius:var(--sc-radius); }
+.sc-initials-rail[data-shape="pill"] { border-radius:1000px; }
 .sc-initials-rail-variants {
   display:flex;
   flex-wrap:wrap;

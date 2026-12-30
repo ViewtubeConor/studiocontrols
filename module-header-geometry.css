@@ -34,3 +34,33 @@
   max-height: none;
 }
 :root .sc-multi-section .sc-ms-header > .sc-ms-label { height: 100%; }
+
+
+/* Shared double-split module header geometry (e.g. Kanban stage headers).
+   Header face is the inner rail size; each end track is the square face plus one
+   shared divider, matching the canonical double split control geometry. */
+:root .sc-module-head.sc-split-control {
+  box-sizing:border-box;
+  height:var(--sc-split-rail-track);
+  min-height:var(--sc-split-rail-track);
+  max-height:var(--sc-split-rail-track);
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
+}
+:root .sc-module-head.sc-split-control > .sc-rail {
+  box-sizing:border-box;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:auto;
+}
+:root .sc-module-head.sc-split-control > .sc-rail[data-rail="start"] {
+  grid-column:1;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+:root .sc-module-head.sc-split-control > .sc-rail[data-rail="end"] {
+  grid-column:3;
+  border-left:var(--sc-stroke) solid var(--sc-border);
+}

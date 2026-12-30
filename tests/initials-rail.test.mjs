@@ -32,7 +32,8 @@ test("C4 inherits canonical global size, typography, pair and geometry tokens", 
   assert.match(source, /dataset\.size\s*=\s*"standard"/);
   assert.match(css, /var\(--sc-height\)/);
   assert.match(source, /sc-control sc-button sc-initials-rail/);
-  assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
+  const baseRule=css.match(/\.sc-initials-rail\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.doesNotMatch(baseRule,/font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
 });
 
 test("C4 is registered in the Badges library group and loaded before library grouping", () => {
@@ -48,4 +49,14 @@ test("C4 is registered in the Badges library group and loaded before library gro
 test("C4 inherits global typography and pair coloring without local overrides", () => {
   assert.match(source, /sc-control sc-button/);
   assert.doesNotMatch(css, /data-zone|--c[0-9]|data-owner-color|--sc-secondary|--sc-primary/);
+});
+
+test("C4 badges size to their content and expose rounded and pill variants",()=>{
+  assert.match(source,/shape\s*=\s*["']rounded["']/);
+  assert.ok(source.includes("marker.dataset.shape = shape"));
+  assert.match(css,/width:\s*max-content/);
+  assert.match(css,/min-width:\s*var\(--sc-rail-size\)/);
+  assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
+  assert.match(css,/data-shape=["']rounded["']/);
+  assert.match(css,/\.sc-initials-rail \.sc-button-face\s*\{[^}]*position:\s*relative[^}]*width:\s*max-content/s);
 });
