@@ -18,8 +18,8 @@ test("mountain artwork is self-contained, scenic, and fills the media split with
   const source = await read("calendar-thumbnail-event-chip.js");
   const css = await read("calendar-thumbnail-event-chip.css");
   assert.match(source, /<svg[^>]+viewBox="0 0 160 90"/);
-  assert.match(source, /<circle[^>]+class="[^"]*moon/);
-  assert.match(source, /<path[^>]+class="[^"]*mountain/);
+  assert.match(source, /<circle cx="124" cy="24" r="10" fill="#C0F240"/);
+  assert.match(source, /M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z/);
   assert.doesNotMatch(source, /StudioThumbnailContainer\?\.createPlaceholder/);
   assert.doesNotMatch(source, /viewBox="0 0 32 32"/);
   assert.match(css, /\.sc-calendar-thumbnail-event-chip__mountain-art[\s\S]*?width:\s*100%[\s\S]*?height:\s*100%/);
