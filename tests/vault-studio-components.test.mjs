@@ -88,7 +88,7 @@ test("Workbench Bar is one canonical design with tier-height and a split-value v
  assert.doesNotMatch(app,/workbench-slider-(brightness|contrast|saturate|warmth|sharpen)/);
  assert.match(css,/\.sc-vault-slider\s*\{[^}]*height:var\(--sc-height\)/);
  assert.ok(app.includes("sc-number-face sc-vault-slider__value"));
- assert.ok(app.includes('data-workbench-variant'));
+ assert.ok(app.includes("dataset.workbenchVariant=variant"));
 });
 
 test("Vault-specific designs are grouped under Unique Designs with a Color Components subgroup",()=>{
