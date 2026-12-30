@@ -1,0 +1,51 @@
+(() => {
+  "use strict";
+
+  const MAX_INITIALS = 3;
+
+  function normalizeInitials(value) {
+    const initials = String(value ?? "").trim().replace(/\s+/g, "").toUpperCase();
+    const length = Array.from(initials).length;
+    if (length < 1 || length > MAX_INITIALS) {
+      throw new RangeError("Initials Rail requires one to three initials.");
+    }
+    return initials;
+  }
+
+  function create({ initials = "CB", ownerLabel = "Owner" } = {}) {
+    const normalized = normalizeInitials(initials);
+    const marker = document.createElement("span");
+    marker.className = "sc-control sc-initials-rail";
+    marker.dataset.vtStudioControl = "true";
+    marker.dataset.initialsRail = "true";
+    marker.dataset.size = "standard";
+    marker.setAttribute("role", "img");
+    marker.setAttribute("aria-label", String(ownerLabel).trim() + " " + normalized);
+    marker.textContent = normalized;
+    return marker;
+  }
+
+  function mount() {
+    const host = document.querySelector("#direct-primitives");
+    if (!host || host.querySelector('[data-primitive="StudioInitialsRail"]')) return;
+
+    const section = document.createElement("section");
+    section.className = "sc-section sc-tier-scope";
+    section.dataset.size = "standard";
+    section.dataset.sizeTierScope = "specimen";
+    section.dataset.sizeTierPolicy = "largest";
+    section.dataset.primitive = "StudioInitialsRail";
+    section.innerHTML =
+      '<div class="sc-section-head"><h2>C4 / Initials rail</h2><p>StudioInitialsRail · 1–3 initials · canonical square rail</p></div>' +
+      '<div class="sc-initials-rail-variants" aria-label="Initials rail examples"></div>';
+
+    const examples = section.querySelector(".sc-initials-rail-variants");
+    ["CB", "JM", "AMY", "Q"].forEach(initials => examples.append(create({ initials })));
+    host.append(section);
+  }
+
+  window.StudioInitialsRail = Object.freeze({ create, mount, maxInitials: MAX_INITIALS });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
+  else mount();
+})();
