@@ -43,3 +43,40 @@ A composition is not a uniformly resized collection of controls. When proportion
 - Validate both calculations and actual rendered output at all eight tiers.
 
 For the detailed normative rules, the Design & Scaling System is authoritative. For existing implementation facts, inspect the current target branch and canonical source files; these documents do not imply that every proposed runtime feature is already implemented.
+
+
+## Building-block assembly and relationship model
+
+Composition design starts with **existing, identified building blocks**. “Building block” describes the role an existing design plays when reused; it is not a new hierarchy layer and does not replace the Element, primitive, component, family, module, or composition taxonomy. Start with [Building Blocks](./building-blocks.md) for the crosswalk and reuse scan, then return here to select the composition-specific contracts.
+
+A composition blueprint should make the following relationships explicit where applicable:
+
+- **Contains / arranged-with:** structural parent-child membership and layout order.
+- **Consumes:** a composition uses a building block's documented API or source contract.
+- **Pairs / compound:** two existing same-tier components are directly connected and share one continuous outer perimeter. Use the strict qualification rules in building-blocks.md; this is an assembly pattern, not a generic synonym for composition.
+- **Depends-on:** tokens, factories, family metrics, shared elements, or other canonical sources required for the composition.
+- **Owns:** the composition-owned layout/perimeter/divider properties versus child-owned geometry, typography, state, and semantics.
+- **Supersedes / version-of / variant-of:** design lineage and supported configuration; these are not interchangeable relationship labels.
+
+### Keep layout relationships separate from tier scaling
+
+The composition may declare layout behavior such as fixed placement, alignment, grouping, responsive reflow, or adaptive arrangement. These are layout/structural concerns. They do not create new tier-scaling policies or alter the existing resolver. For size behavior, use only the established composition policies and metadata in [Design & Scaling System](./composition-design-and-scaling-system.md): follow-base, preserve-ratio, or fixed/property-scoped behavior. Original child metrics remain immutable, and all resolved targets remain canonical Studio tiers.
+
+### Reference-tier identity
+
+Choose the composition reference tier to express the intended structural identity of the whole arrangement. A Standard module can remain a Standard composition while containing a Supreme checkbox and a Compact subtitle. Never derive the parent tier from the maximum child tier, a dominant control, or the current rendered dimensions. The composition blueprint and existing sizing resolver remain the only scaling authority.
+
+### Route by concern
+
+| Concern | Authority |
+|---|---|
+| Taxonomy, building-block eligibility, compound qualification, reuse terminology | [Building Blocks](./building-blocks.md) and the design-system foundation |
+| Primitive admission and control contract | [Primitive Engineering](./primitive-engineering.md) |
+| Component family boundaries and shared behavior | [Component Family Engineering](./component-family-engineering.md) |
+| Element source and consumer contracts | [Element Architecture](./element-architecture.md) and its authoring reference |
+| Composition blueprint, reference tier, and size policies | [Design & Scaling System](./composition-design-and-scaling-system.md) |
+| Perimeter, divider, and property ownership | [Ownership, Structure & Layout](./composition-ownership-and-layout.md) |
+| Deterministic tier calculation | [Sizing Resolver](./composition-sizing-resolver.md) |
+| Evidence and certification | [Composition Testing & Visual QA](./composition-testing-and-visual-qa.md) |
+
+This index routes work; specialist references own their detailed rules. Do not duplicate the resolver, invent parallel scaling metadata, or promote a specimen into a production building block without source and evidence checks.
