@@ -66,11 +66,27 @@ const inputField = (id, variant, split) => {
   return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" data-input-split="${split}">${left}${content}${right}</label>`;
 };
 
+const editableBadgeInputField = (id, split) => {
+  const left = split === "left" || split === "double" ? rail("search", "start") : "";
+  const right = split === "right" || split === "double" ? rail("scan-search", "end") : "";
+  return `<label class="sc-control sc-split-shell sc-split-control sc-input-shell sc-editable-badge-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" data-input-split="${split}" data-variant-group="editable-badge">
+    ${left}<span class="sc-split-field sc-input-face"><input id="${id}" class="sc-input sc-editable-badge-input" data-vt-studio-control="true" data-size="standard" data-editable-badge-input aria-label="STUDIO UI" value="STUDIO UI" autocomplete="off" spellcheck="false"></span>${right}
+  </label>`;
+};
+
 const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
-    <div class="sc-family-versions">NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT</div>
-    <div class="sc-input-variants">
-      ${SPLITS.map((split) => `<div class="sc-input-row">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
+    <div class="sc-input-variant-group" data-variant-group="standard-input">
+      <div class="sc-family-versions">STANDARD TEXT INPUT · NONE · LEFT · RIGHT · DOUBLE</div>
+      <div class="sc-input-variants">
+        ${SPLITS.map((split) => `<div class="sc-input-row">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
+      </div>
+    </div>
+    <div class="sc-input-variant-group" data-variant-group="editable-badge">
+      <div class="sc-family-versions">EDITABLE BADGE · NONE · LEFT · RIGHT · DOUBLE</div>
+      <div class="sc-input-variants">
+        ${SPLITS.map((split) => `<div class="sc-input-row">${editableBadgeInputField(`${id}-editable-badge-${split}`, split)}</div>`).join("")}
+      </div>
     </div>
   </div>`;
 
@@ -993,6 +1009,22 @@ document.addEventListener("keydown", (event) => {
   }
 });
 document.querySelectorAll(".sc-collapsing").forEach((details) => details.addEventListener("toggle", () => { details.dataset.open = String(details.open); }));
+document.addEventListener("focusin", (event) => {
+  const field = event.target.closest("[data-editable-badge-input]");
+  if (field) field.closest(".sc-editable-badge-shell")?.setAttribute("data-editing", "true");
+});
+document.addEventListener("focusout", (event) => {
+  const field = event.target.closest("[data-editable-badge-input]");
+  if (field) field.closest(".sc-editable-badge-shell")?.removeAttribute("data-editing");
+});
+document.addEventListener("keydown", (event) => {
+  const field = event.target.closest("[data-editable-badge-input]");
+  if (!field || event.key !== "Enter") return;
+  event.preventDefault();
+  field.value = field.value.trim();
+  field.blur();
+});
+
 
 /** Read-only display surface ported from ViewTube StudioTextBox. */
 const StudioTextBox = () => `
