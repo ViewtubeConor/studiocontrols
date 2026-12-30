@@ -107,3 +107,5 @@ The library inventory is organized by primary interaction family rather than by 
 12. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
 
 A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
+
+- `thumbnail-artwork.js` — one shared mountain-and-sun SVG factory consumed by thumbnail modules, Video Catalog, calendar chips and storyboard cards
