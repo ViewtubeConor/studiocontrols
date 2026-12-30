@@ -106,6 +106,8 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - A8 is a distinct composition built from closeable tags, square icon buttons and a Top Split Module container; it does not use the existing Tag Editor.
 - A12 is a distinct checklist composition and does not use the existing Interactive Checklist.
 - C1/C5 composition-owned layout is separated from child-owned geometry and typography.
+- C1 card child controls (including spectrum tags, priority rail, title, owner, due badge and meter) resolve from immutable Mini-origin tiers against the Standard composition reference tier.
+- C5 value and label text resolve from immutable Compact and Micro origins respectively; grid spacing follows the selected composition tier.
 - Every composition declares an immutable reference tier and explicit scaling policy.
 - No duplicate primitives, per-component hardcoded global defaults or broad `!important` overrides.
 - Keyboard interaction, accessible names and reduced-motion behavior are verified.
@@ -124,6 +126,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
+- [x] Add immutable Mini-origin scaling for C1 card child controls, including the spectrum tags and vertical priority rail.
 - [x] Align closeable-tag size metrics with all eight canonical Studio tier metrics.
 - [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
 - [x] Label A12's accessible module count as tasks rather than the generic card count.
