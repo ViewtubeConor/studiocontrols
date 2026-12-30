@@ -663,3 +663,12 @@
     animation:none;
   }
 }
+
+
+/* Rail Elements subgroup: preserve the original individually framed specimen
+   sections while keeping the canonical element controls and their animations. */
+.sc-rail-elements-gallery .sc-reusable-element {
+  box-sizing:border-box;
+  padding:var(--sc-space);
+  border:var(--sc-stroke) solid var(--sc-border);
+}
