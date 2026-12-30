@@ -870,7 +870,7 @@
 .sc-split-rail-icon-grid {
   display:grid;
   grid-template-columns:var(--sc-split-rail-track) repeat(4,max-content);
-  grid-template-rows:var(--sc-rail-size) repeat(3,var(--sc-height));
+  grid-template-rows:calc(var(--sc-rail-size) + var(--sc-stroke)) repeat(3,var(--sc-height));
   width:max-content;
   max-width:100%;
   min-width:0;
@@ -893,9 +893,9 @@
 }
 .sc-split-rail-icon-grid__icon {
   display:grid;
-  place-items:stretch;
+  place-items:start;
   width:var(--sc-split-rail-track);
-  height:var(--sc-rail-size);
+  height:calc(var(--sc-rail-size) + var(--sc-stroke));
   padding:0;
   border-right:0;
   background:var(--sc-secondary);
@@ -914,7 +914,7 @@
   align-items:center;
   justify-content:center;
   width:max-content;
-  height:var(--sc-rail-size);
+  height:calc(var(--sc-rail-size) + var(--sc-stroke));
   padding:0 calc(var(--sc-height)*.181818);
   background:var(--sc-primary);
   color:#000;
