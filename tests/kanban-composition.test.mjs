@@ -6,36 +6,47 @@ const source=readFileSync(new URL("../kanban-composition.js",import.meta.url),"u
 const css=readFileSync(new URL("../kanban-composition.css",import.meta.url),"utf8");
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const groups=readFileSync(new URL("../library-groups.js",import.meta.url),"utf8");
+const app=readFileSync(new URL("../app.js",import.meta.url),"utf8");
 const a10=readFileSync(new URL("../divided-cell-buttons.js",import.meta.url),"utf8");
 const c4=readFileSync(new URL("../initials-rail.js",import.meta.url),"utf8");
 const c5=readFileSync(new URL("../stat-grid.js",import.meta.url),"utf8");
 
 test("Kanban composition uses the immutable Standard preserve-ratios contract",()=>{
-  assert.match(source,/data-size-tier-scope|sizeTierScope/);
-  assert.match(source,/sizeTierBase|size-tier-base/);
-  assert.match(source,/preserve-ratios/);
   assert.match(source,/dataset\.primitive\s*=\s*"StudioKanbanComposition"/);
+  assert.match(source,/dataset\.sizeTierScope\s*=\s*"composition"/);
+  assert.match(source,/dataset\.sizeTierBase\s*=\s*"standard"/);
+  assert.match(source,/dataset\.sizeTierPolicy\s*=\s*"preserve-ratios"/);
 });
 
-test("Kanban uses the canonical C5 stats, C4 owner badges and A10 priority controls",()=>{
+test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls",()=>{
   assert.match(source,/StudioStatGrid\.create/);
   assert.match(source,/StudioInitialsRail\.create/);
   assert.match(source,/StudioDividedCellButtons\.create/);
-  assert.match(source,/data-size-tier-origin/);
-  assert.match(source,/data-size-tier-scaling/);
+  assert.match(source,/sizeTierOrigin:"compact"/);
+  assert.match(source,/badge\.dataset\.sizeTierOrigin = "mini"/);
+  assert.match(source,/statsFor\(state\.cards\)/);
+  assert.match(source,/cellCount:5/);
   assert.match(source,/StudioDividedCellButtons\.bind/);
+  assert.match(c4,/function create\(/);
+  assert.match(c5,/dataset\.sizeTierOrigin="compact"/);
+  assert.match(c5,/dataset\.sizeTierOrigin="micro"/);
 });
 
-test("A10 exposes reusable delegated binding for controls outside its own specimen",()=>{
+test("A10 exposes reusable delegated binding with tier metadata and safe labels",()=>{
   assert.match(a10,/function bind\(root\)/);
   assert.match(a10,/\bbind,/);
   assert.match(a10,/studio:change/);
   assert.match(a10,/ArrowRight/);
   assert.match(a10,/data-size-tier-origin/);
-  assert.match(a10,/escapeAttribute\\(label\\)/);
-  assert.match(c4,/StudioInitialsRail/);
-  assert.match(c5,/dataset\\.sizeTierOrigin="compact"/);
-  assert.match(c5,/dataset\\.sizeTierOrigin="micro"/);
+  assert.match(a10,/escapeAttribute\(label\)/);
+});
+
+test("Kanban uses the global immutable-origin tier resolver for child controls",()=>{
+  assert.match(app,/const originTier = node\.dataset\.sizeTierOrigin/);
+  assert.match(app,/resolveChildTier\(originTier, owner\.dataset\.size \|\| selected\)/);
+  assert.match(source,/event\.altKey/);
+  assert.match(source,/ArrowLeft/);
+  assert.match(source,/ArrowRight/);
 });
 
 test("Kanban is registered under Compositions and loads after all three donors",()=>{
