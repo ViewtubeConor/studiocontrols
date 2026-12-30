@@ -109,7 +109,3 @@
 .sc-vault-color-picker-shell[data-split="left"]>.sc-vault-color-picker__viewport{
   grid-column:2;
 }
-
-.sc-vault-story-art{position:relative;overflow:hidden;background:transparent}
-.sc-vault-story-artwork{display:block;width:100%;height:100%;object-fit:cover}
-.sc-vault-story-art>.sc-vault-sun,.sc-vault-story-art>.sc-vault-hill{display:none}

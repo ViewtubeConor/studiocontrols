@@ -342,30 +342,36 @@ const StudioThumbnailSegmentedModule = (id, headerVariant = "standard") => {
       aria-pressed="${index===0}" aria-label="${option.label}">
       <span class="sc-segment-label">${option.label}</span>
     </button>`).join("");
-  const headerArtwork = window.StudioThumbnailArtwork.createPlaceholder(2, "sc-thumbnail-module-head-artwork");
   const header = headerVariant === "text-input"
     ? inputField(`${id}-header`, "simple", "double")
         .replace("<label class=", "<summary class=")
         .replace("</label>", "</summary>")
-        .replace('class="sc-control sc-split-shell sc-split-control sc-input-shell"', 'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"')
-        .replace('value="STUDIO UI"', 'value="THUMBNAIL TITLE"')
+        .replace(
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell"',
+          'class="sc-control sc-split-shell sc-split-control sc-input-shell sc-module-head sc-module-head-input sc-thumbnail-module-head"'
+        )
+        .replace(
+          'value="STUDIO UI"',
+          'value="THUMBNAIL TITLE"'
+        )
         .replace('class="sc-input"', 'class="sc-input" data-thumbnail-title-input')
         .replace('aria-label="STUDIO UI"', 'aria-label="Thumbnail title"')
-        .replace(rail("scan-search", "end"), '<button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox is-color-swap" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off"><svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg></button>')
-        .replace(/(<summary\\b[^>]*>)/, '$1<span class="sc-thumbnail-module-head-art" aria-hidden="true">' + headerArtwork + '</span>')
-    : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head sc-thumbnail-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard" data-thumbnail-header-ratio="16:9"><span class="sc-thumbnail-module-head-art" aria-hidden="true">${headerArtwork}</span><span class="sc-thumbnail-module-head-title">THUMBNAIL</span>${rail("chevron","end", 'data-chevron-rail="true"')}</summary>`;
+        .replace(
+          rail("scan-search", "end"),
+          '<button class="sc-rail sc-split-rail sc-binary-choice is-x-checkbox is-color-swap" type="button" data-vt-studio-split-rail data-vt-split-icon-section data-rail="end" data-thumbnail-x-checkbox role="checkbox" aria-checked="false" aria-label="Select thumbnail" data-state="off"><svg class="sc-binary-mark" viewBox="0 0 50 50" aria-hidden="true" focusable="false"><path class="sc-binary-mark-arm sc-binary-mark-arm-a" pathLength="100" d="M 10 10 L 40 40"/><path class="sc-binary-mark-arm sc-binary-mark-arm-b" pathLength="100" d="M 40 10 L 10 40"/></svg></button>'
+        )
+    : `<summary class="sc-control sc-split-shell sc-split-control sc-module-head" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="double" data-split="double" data-size="standard">${rail("layout-dashboard","start")}<span class="sc-module-title">THUMBNAIL</span>${rail("panel-top","end")}</summary>`;
   return `
     <details class="sc-module sc-collapsing sc-thumbnail-module" open
       data-vt-studio-control="true" data-vt-studio-thumbnail-segmented-module="true"
       data-thumbnail-header-variant="${headerVariant}"
-      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioSegmentedCollapsibleModule"}"
-      data-geometry-exception="thumbnail-header-16:9"
+      data-vt-library-component="${headerVariant === "text-input" ? "StudioThumbnailTextInputHeaderModule" : "StudioThumbnailSegmentedModule"}"
       data-size="standard" data-tone="default" data-open="true">
       ${header}
       <div class="sc-module-body">
         <div class="sc-thumbnail-module-content">
-          <div class="sc-thumbnail-module-preview" role="img" aria-label="Mountain and sun thumbnail preview, 16 by 9">
-            ${window.StudioThumbnailArtwork.createPlaceholder(4, "sc-thumbnail-module-preview-artwork")}
+          <div class="sc-thumbnail-module-preview" role="img" aria-label="Detailed mountain and sun thumbnail artwork, 16 by 9">
+            ${window.StudioThumbnailArtwork.createDetailed(4, "sc-thumbnail-module-preview-artwork")}
           </div>
           <div class="sc-control sc-split-shell sc-segmented-group sc-thumbnail-module-segments"
             data-geometry="shared-split" data-vt-studio-control="true"

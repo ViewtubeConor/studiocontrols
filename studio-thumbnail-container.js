@@ -2,9 +2,24 @@
   "use strict";
 
   const RATIOS = Object.freeze({ "16:9": "16 / 9", "1:1": "1 / 1", "9:16": "9 / 16" });
-  // All empty-thumbnail surfaces delegate to the shared mountain-and-sun artwork.
+  const PALETTE = Object.freeze([
+    "#FA618A", "#FF7F6B", "#FFA85C", "#FFDA47",
+    "#C0F240", "#3FEE56", "#4EE4BE", "#36E0F6",
+    "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
+  ]);
+
+  // One authoritative mountain-and-sun thumbnail stand-in, shared with Video Catalog.
   function createPlaceholder(tone = 0) {
-    return window.StudioThumbnailArtwork.createPlaceholder(tone, "sc-thumbnail-container__placeholder-art");
+    const index = ((Math.trunc(Number(tone) || 0) % PALETTE.length) + PALETTE.length) % PALETTE.length;
+    const base = PALETTE[index];
+    const accent = PALETTE[(index + 4) % PALETTE.length];
+    return '<svg class="sc-thumbnail-container__placeholder-art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      '<rect width="160" height="90" fill="' + base + '"/>' +
+      '<circle cx="124" cy="24" r="10" fill="' + accent + '"/>' +
+      '<path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="' + accent + '"/>' +
+      '<circle cx="80" cy="45" r="17" fill="#fff"/>' +
+      '<path d="M75 37 L90 45 L75 53 Z" fill="#000"/>' +
+      '</svg>';
   }
 
   function create({ src = "", alt = "Thumbnail preview", aspectRatio = "16:9", placeholderTone = 0 } = {}) {

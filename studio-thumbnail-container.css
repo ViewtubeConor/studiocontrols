@@ -201,3 +201,7 @@
 .sc-thumbnail-container-module-variant .sc-module-body > .sc-thumbnail-container-module-preview::after {
   border-radius:0 0 max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke))) max(0px,calc(var(--sc-radius) - 2 * var(--sc-stroke)));
 }
+
+
+/* Detailed 16:9 artwork fills the existing thumbnail preview without changing its shell or border. */
+.sc-thumbnail-module-preview-artwork{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
