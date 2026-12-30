@@ -89,8 +89,11 @@ test("Fill Bar previews use shared visible specimen foundations", () => {
     ["sc-fillbar-specimen-label", "sc-label-base"],
     ["sc-fillbar-stage", "sc-stage-base"]
   ]) {
-    assert.match(script, new RegExp('class="[^"]*\\\\b' + base + '\\\\b[^"]*\\\\b' + hook + '\\\\b'));
-    assert.match(css, new RegExp('\\\\.' + base + '\\\\s*\\\\{'));
+    assert.ok(script.includes('class="' + base + " " + hook + '"'));
+    assert.ok(sharedCss.includes("." + base + " {"));
   }
-  assert.match(sharedCss, /\.sc-card-base[^{]*\\{[^}]*padding:\\s*10px/s);
+  assert.match(sharedCss, /\.sc-card-base[^}]*padding:\s*10px/s);
+  assert.match(sharedCss, /\.sc-label-base[^}]*margin-bottom:\s*10px/s);
+  assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
+  assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
 });
