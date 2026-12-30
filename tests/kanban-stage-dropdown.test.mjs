@@ -29,7 +29,7 @@ test("A9 builds its trigger from the existing StudioDropdown factory", () => {
 test("A9 menu and option rows inherit the global open-menu perimeter and row defaults", () => {
   assert.match(js, /\.sc-menu/);
   assert.match(js, /sc-option sc-kanban-stage-option/);
-  assert.match(css, /grid-template-columns:\s*var\(--tagdd-check\) minmax\(0,1fr\)/);
+  assert.match(css, /grid-template-columns:\s*var\(--tagdd-check\) minmax\(0,\s*1fr\)/);
   assert.doesNotMatch(css, /\.sc-kanban-stage-dropdown\s+\.sc-menu\s*\{/);
   assert.doesNotMatch(css, /\.sc-kanban-stage-dropdown\s+\.sc-option\s*\{[^}]*background:/s);
   const global = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
