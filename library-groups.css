@@ -326,7 +326,7 @@
   display:-webkit-box;
   flex:1 1 auto;
   min-width:0;
-  max-height:calc(var(--vt-im-title-size) * 2.16);
+  max-height:2.16em;
   overflow:hidden;
   overflow-wrap:anywhere;
   white-space:normal;
@@ -373,7 +373,7 @@
   display:-webkit-box;
   flex:1 1 auto;
   min-width:0;
-  max-height:calc(clamp(10px,calc(var(--sc-standard-font) * .52),14px) * 2.16);
+  max-height:2.16em;
   overflow:hidden;
   overflow-wrap:anywhere;
   white-space:normal;
@@ -393,6 +393,7 @@
     --vt-im-title-size:clamp(10px,3.15vw,13px);
   }
   .vt-studio-inter-module__title {
+    font-size:var(--vt-im-title-size);
     padding-inline:6px;
     padding-block:5px;
   }
@@ -404,6 +405,7 @@
     grid-template-columns:var(--sc-standard-height) minmax(0,1fr) var(--sc-standard-height);
   }
   .sc-library-subgroup .sc-inner-section-title {
+    font-size:clamp(10px,2.9vw,12px);
     padding-inline:6px;
     padding-block:5px;
     font-size:clamp(10px,2.9vw,12px);
@@ -413,6 +415,6 @@
     font-size:9px;
   }
   .sc-library-subgroup-title {
-    max-height:calc(clamp(10px,2.9vw,12px) * 2.16);
+    max-height:2.16em;
   }
 }
