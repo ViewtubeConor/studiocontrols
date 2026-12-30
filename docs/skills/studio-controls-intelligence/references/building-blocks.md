@@ -2,6 +2,12 @@
 
 Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For system taxonomy and authoring, see docs/studio-controls-design-system-foundation.md and docs/studio-controls-authoring-guide.md. Elements, primitives, component families, modules and Compositions are distinct levels; do not create a duplicate merely to obtain a different presentation.
 
+## Badge family references
+
+- **C4 Initials Rail:** a non-interactive owner-identity badge, not an Element. The square footprint is tier-aware; height, typography, text formatting, stroke, radius and pair colors inherit the canonical global badge/button defaults. See [C4 contract](../../../initials-rail.md).
+- **C5 Stat Grid:** a responsive composition of four stat badges. Each stat badge inherits the global tier defaults; the grid owns only arrangement and responsive layout. See [C5 contract](../../../stat-grid.md).
+- **A10 Divided Cell Buttons:** a button-family design, not a badge. See [A10 contract](../../../divided-cell-buttons.md).
+
 ## Direct primitive family
 
 The README and current app.js describe these core direct primitives:
