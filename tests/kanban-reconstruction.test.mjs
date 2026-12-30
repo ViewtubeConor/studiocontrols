@@ -163,3 +163,12 @@ test("C1 Kanban card resolves its child primitives from immutable Mini origins a
   assert.doesNotMatch(card, /class="sv-prio"|class="sv-card-top"[^>]*>\s*<div class="sv-prio"/);
   assert.doesNotMatch(html, /\.sv-card\{[^}]*border:2px[^}]*border-radius:4px/);
 });
+
+test("A12 preserves keyboard focus when a checklist item is checked or removed", () => {
+  const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
+  assert.match(composition, /typeof focus==='string'/);
+  assert.match(composition, /draw\(focusTarget\)/);
+  assert.match(composition, /const focusTarget=items\.length\?/);
+  assert.match(composition, /\.sv-kcl-row\[data-i=/);
+  assert.match(composition, /\.sv-kcl-add input/);
+});
