@@ -24,11 +24,11 @@ test("standalone specimen uses the canonical eight global size tiers", () => {
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
   const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("add({id:'A13'"));
   assert.match(a12, /new standalone Kanban checklist composition/i);
-  assert.doesNotMatch(a12, /interactive-checklist\\.js|interactive-checklist\\.css/i);
+  assert.doesNotMatch(a12, /interactive-checklist\.js|interactive-checklist\\.css/i);
   assert.match(a12, /initKanbanChecklist/);
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /sv-kcl-row/);
-  assert.match(composition, /module\\(/);
+  assert.match(composition, /module\(/);
 });
 
 test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
@@ -36,10 +36,10 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   assert.match(a8, /new composition/i);
   assert.match(a8, /initKanbanTagEditor/);
   const editor = html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist"));
-  assert.match(editor, /module\\(/);
+  assert.match(editor, /module\(/);
   assert.match(editor, /closeable\\(/);
   assert.match(editor, /sv-kte-add/);
-  assert.doesNotMatch(a8, /initTagEditor|tag-editor\\.js/i);
+  assert.doesNotMatch(a8, /initTagEditor|tag-editor\.js/i);
 });
 
 test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cells", () => {
@@ -48,7 +48,7 @@ test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cel
   assert.match(a10, /studioDivision/);
   assert.match(b6, /studioDivision/);
   assert.doesNotMatch(a10 + b6, /barToggle|StudioBarToggle|data-v=/i);
-  assert.match(html, /function studioDivision\\(/);
+  assert.match(html, /function studioDivision\(/);
   assert.match(html, /\.sv-division-segment/);
 });
 
@@ -57,14 +57,6 @@ test("standalone specimen is self-contained and keeps the system demo separate f
   assert.doesNotMatch(html, /<script[^>]+src=/);
   assert.match(html, /System integration demo/);
   assert.match(html, /selected A\/B\/C designs/);
-});
-
-test("A10 and B6 are separate semantics over one segmented-bar design language", () => {
-  const a10 = html.slice(html.indexOf("add({id:'A10'"), html.indexOf("add({id:'A11'"));
-  const b6 = html.slice(html.indexOf("add({id:'B6'"), html.indexOf("add({id:'B7'"));
-  assert.match(a10, /barToggle\(\{value:2,size:s,label:'Priority'\}\)/);
-  assert.match(b6, /editable:false/);
-  assert.match(b6, /barToggle/);
 });
 
 test("C3 is a read-only segmented meter and C7 preserves keyboard movement", () => {
