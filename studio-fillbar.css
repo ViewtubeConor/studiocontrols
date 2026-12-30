@@ -76,6 +76,9 @@
 .sc-fillbar-control.sc-slider-control > .sc-fillbar-track {
   grid-column: 2;
 }
+.sc-fillbar-control.sc-slider-control[data-layout="right"] > .sc-fillbar-track {
+  background: #fff;
+}
 .sc-fillbar-control > .sc-fillbar-track:focus-visible {
   outline: var(--sc-focus) solid var(--sc-secondary);
   outline-offset: calc(var(--sc-focus) * -1);
