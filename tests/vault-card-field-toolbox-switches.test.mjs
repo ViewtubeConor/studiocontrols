@@ -29,7 +29,7 @@ test("Vault settings composition reuses the canonical round Studio switch factor
   assert.ok(binary.includes("createSwitch({"));
   assert.ok(binary.includes('shape: "round"'));
   assert.ok(source.includes("window.StudioBinaryControls.createSwitch"));
-  assert.ok(source.includes('role="group"'));
+  assert.ok(source.includes('setAttribute("role", "group")'));
   assert.ok(source.includes("aria-labelledby"));
 });
 
