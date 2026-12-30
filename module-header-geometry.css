@@ -77,3 +77,10 @@
 :root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-rail="start"] { grid-column:1; grid-row:1; }
 :root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-vt-split-right="true"] { grid-column:-3 / -2; grid-row:1; }
 :root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-chevron-rail="true"] { grid-column:-2 / -1; grid-row:1; }
+
+/* The header face occupies only the free middle track, so its centred text sits between the rails
+   instead of running underneath them (split-right plus chevron leaves two rails on the right). */
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="none"] > .sc-face { grid-column:1; grid-row:1; }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="left"] > .sc-face { grid-column:2; grid-row:1; }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="right"] > .sc-face { grid-column:1; grid-row:1; }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="double"] > .sc-face { grid-column:2; grid-row:1; }

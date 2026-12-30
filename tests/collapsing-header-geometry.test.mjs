@@ -40,3 +40,12 @@ test("collapsing header rails are placed by role so two end rails never share a 
   assert.match(app, /data-vt-split-right="true"/);
   assert.match(app, /data-chevron-rail="true"/);
 });
+
+test("collapsing header face stays in the free middle track between the rails", async () => {
+  const geometry = await read("../module-header-geometry.css");
+  const head = ':root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"]';
+  assert.ok(geometry.includes(`${head}[data-split="none"] > .sc-face { grid-column:1; grid-row:1; }`));
+  assert.ok(geometry.includes(`${head}[data-split="left"] > .sc-face { grid-column:2; grid-row:1; }`));
+  assert.ok(geometry.includes(`${head}[data-split="right"] > .sc-face { grid-column:1; grid-row:1; }`));
+  assert.ok(geometry.includes(`${head}[data-split="double"] > .sc-face { grid-column:2; grid-row:1; }`));
+});
