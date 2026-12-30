@@ -240,6 +240,7 @@
     className="sc-rail-element sc-rail-element--icon-button sc-rail-element--download"
   }={}) {
     let animationTimer;
+    let completedArrowAnimations = 0;
     const iconMarkup = '<svg class="sc-rail-download__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
       '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>' +
       '<path data-download-arrow d="m7 10 5 5 5-5"/><path data-download-arrow d="M12 15V3"/>' +
@@ -247,14 +248,28 @@
     const button = createIconButton({
       label, disabled, className, iconMarkup,
       onActivate: (event, control) => {
-        control.dataset.animating = "true";
         if (animationTimer !== undefined) window.clearTimeout(animationTimer);
-        animationTimer = window.setTimeout(() => {
-          delete control.dataset.animating;
-          animationTimer = undefined;
-        }, 3000);
+        completedArrowAnimations = 0;
+        control.dataset.animating = "false";
+        void control.offsetWidth;
+        control.dataset.animating = "true";
+        animationTimer = window.setTimeout(() => finishAnimation(control), 4500);
         onActivate?.(event, control);
       }
+    });
+    const finishAnimation = control => {
+      if (animationTimer !== undefined) window.clearTimeout(animationTimer);
+      animationTimer = undefined;
+      completedArrowAnimations = 0;
+      delete control.dataset.animating;
+    };
+    const arrowCount = button.querySelectorAll("[data-download-arrow]").length;
+    button.addEventListener("animationend", event => {
+      if (event.animationName !== "sc-download-arrow-cycle" ||
+          !button.dataset.animating ||
+          !event.target.matches?.("[data-download-arrow]")) return;
+      completedArrowAnimations += 1;
+      if (completedArrowAnimations >= arrowCount) finishAnimation(button);
     });
     button.dataset.railElement = "download";
     return button;
