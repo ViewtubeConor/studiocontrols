@@ -1,0 +1,38 @@
+<!doctype html>
+<!--
+  Design purpose: V4 Marquis marquee, extracted unchanged in behaviour from the "V4 marquee" section of
+  viewtube-studio-redesigns 2.html (repository root). Hard-coded 328x44 geometry is the source design;
+  the production component (studio-marquee.js / studio-marquee.css) replaces it with global tier tokens.
+  Created: 2026-12-30. Status: exploratory reference, not production.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V4 marquee (source reference)</title>
+<style>
+:root{--c1:#FF7F6B;--c5:#3FEE56;--c11:#FF7AC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:1000 14px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;padding:16px}
+h2{font-size:18px;line-height:1;margin-bottom:8px}
+section{--a:var(--c11);--b:var(--c5)}
+svg{width:28px;height:28px;flex:none;fill:none;stroke:#000;stroke-width:2.6}
+.s{border:3px solid;border-radius:6px;overflow:hidden;display:flex;height:44px;width:328px;background:#fff;font-size:24px;color:#000;text-decoration:none}
+.s>*{height:100%;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.s>*+*{border-left:3px solid}
+.r{width:38px;flex:none;background:var(--b)}
+.f{flex:1;background:var(--a);padding:0 8px}
+.mq{justify-content:flex-start!important;background:var(--a)}
+.mq span{display:inline-block;padding-right:16px;animation:mq 6s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.s:hover .mq span,.s:focus .mq span{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<section>
+<h2>V4 marquee</h2>
+<a class="s" href="#" aria-label="Open" onclick="return false"><span class="f mq" aria-hidden="true" style="padding:0"><span>Open ✦ Open ✦ Open ✦ Open ✦</span><span>Open ✦ Open ✦ Open ✦ Open ✦</span></span><span class="r" style="border-left:3px solid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</section>
+</body>
+</html>
