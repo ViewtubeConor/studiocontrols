@@ -84,6 +84,9 @@
         '[data-primitive-family="bar-toggle"]',
         '[data-primitive-family="sliders"]',
         '[data-primitive-family="slider-input"]'
+      ],
+      secondaryReferences: [
+        { href: "#sc-specimen-studiovaultelements", label: "Workbench Slider Bars", note: "Elements source" }
       ]
     },
     {
