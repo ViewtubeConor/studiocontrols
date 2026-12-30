@@ -12,6 +12,7 @@
   composition.dataset.primitive = "StudioThumbnailTextAreaSegmentedComposition";
   composition.dataset.vtLibraryComponent = "StudioThumbnailTextAreaSegmentedComposition";
   composition.dataset.size = "medium";
+  composition.dataset.librarySecondaryGroups = "modules";
   composition.dataset.sizeTierScope = "composition";
   composition.dataset.sizeTierBase = "medium";
   composition.dataset.sizeTierPolicy = "preserve-ratios";
@@ -22,6 +23,10 @@
   const header = composition.querySelector(":scope > summary");
   const titleFace = header?.querySelector(".sc-split-label, .sc-module-title");
   if (!header || !titleFace) return;
+  header.dataset.size = "standard";
+  header.dataset.sizeTierOrigin = "standard";
+  header.dataset.sizeTierScaling = "follow-base";
+  titleFace.setAttribute("tabindex", "0");
   titleFace.classList.add("sc-composition-title-face");
   titleFace.dataset.titleDisplay = "true";
   titleFace.textContent = "THUMBNAIL / TEXT AREA / SEGMENTED";
@@ -162,6 +167,14 @@
   });
   body.replaceChildren(multi);
   host.append(composition);
+  titleFace.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      composition.classList.add("sc-title-editing");
+      titleInput.focus();
+      titleInput.select();
+    }
+  });
   composition.addEventListener("click", (event) => {
     const display = event.target.closest("[data-title-display]");
     if (display) {
