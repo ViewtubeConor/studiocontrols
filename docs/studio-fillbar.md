@@ -6,7 +6,7 @@
 
 ## Anatomy
 
-StudioFillBar replaces the center text face of StudioSplitButton with a progress track. The track has no internal divider: its left fill is 100% `var(--sc-primary)`, and its unfilled right side is `var(--sc-primary)` at 25% opacity. The outer perimeter and any split-rail boundaries continue to inherit the shared Studio split-button geometry.
+StudioFillBar replaces the center text face of StudioSplitButton with a progress track. The track has no internal divider: its filled segment is 100% `var(--sc-primary)`, while the empty segment remains white so the two states are visibly distinct. The outer perimeter and any split-rail boundaries continue to inherit the shared Studio split-button geometry.
 
 Every specimen starts at 50%. Activating a standard specimen resets it to empty and transitions the fill to 100% over 3000ms. The progress track exposes `role="progressbar"`, minimum, maximum and current values.
 
