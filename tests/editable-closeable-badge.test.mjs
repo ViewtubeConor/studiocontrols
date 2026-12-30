@@ -34,7 +34,7 @@ test("pencil and X share the exact canonical close button class and geometry", (
 
 test("X icon matches ViewTube badge glyph ratio and heavier stroke", () => {
   assert.match(baseCss, /--cb-close:\s*calc\(var\(--cb-rail\)\s*\*\s*\.8\)/);
-  assert.match(baseCss, /\.sc-closeable-badge__close svg\s*\{[^}]*width:\s*75%[^}]*height:\s*75%/s);
+  assert.match(baseCss, /--cb-icon:\s*calc\(var\(--cb-close\)\s*\*\s*\.75\)/);
   assert.match(baseCss, /\.sc-closeable-badge__close svg line\s*\{[^}]*stroke-width:\s*2\.34/s);
   assert.match(baseJs, /viewBox="0 0 12 12"[^>]*><line x1="2\.5" y1="2\.5" x2="9\.5" y2="9\.5"/);
 });
