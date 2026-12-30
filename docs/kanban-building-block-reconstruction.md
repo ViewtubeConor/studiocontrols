@@ -118,6 +118,8 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
+- [x] Align closeable-tag size metrics with all eight canonical Studio tier metrics.
+- [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
 
@@ -133,4 +135,4 @@ The repository's `npm test` command ran in the Primitive Contract Tests workflow
 - The Visual Parity Regression workflow also ran 766 tests: 721 passed and 45 failed. Its failure set matches the same observed repository baseline list.
 - These baseline failures remain open repository issues and are not fixed or hidden by this reconstruction work.
 
-Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
+Latest refinement commit `35ba25776a3df21e06d7c416b9aea58005331789` adds tests for eight-tier metrics, child-tier scaling, A8 square icon add interaction, A10 collection-based segment selection and read-only semantics. The inline JavaScript parses successfully under V8. GitHub Actions checks for the latest branch head were queued at the time of this update; results are not yet verified. Browser-based visual review of the standalone specimen is still outstanding. The draft PR remains unmerged.
