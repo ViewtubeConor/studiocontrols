@@ -18,24 +18,24 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 
 ## 11–15 Primitive engineering
 11. Primitive anatomy reference — primitive-engineering.md and building-blocks.md.
-12. Building-block composition engine — primitive-engineering.md and composition-architecture.md.
-13. Primitive-versus-component decision framework — primitive-engineering.md.
-14. Variant architecture — primitive-engineering.md, system-dna-and-creative-moves.md and variance-protocol.md.
+12. Building-block discovery and assembly — building-blocks.md, primitive-engineering.md and composition-architecture.md; distinguish reusable role from taxonomy type and use the existing composition blueprint/resolver.
+13. Taxonomy and primitive-versus-component decisions — building-blocks.md and primitive-engineering.md; preserve Element, primitive, component, family, module, composition and specimen boundaries.
+14. Version, variant, state and tier distinctions — building-blocks.md, primitive-engineering.md, system-dna-and-creative-moves.md and variance-protocol.md.
 15. Primitive compatibility matrix — component-family-engineering.md; build from current source evidence.
 
 ## 16–20 Component-family design
-16. Component-family methodology — component-family-engineering.md.
+16. Component-family methodology and Compound qualification — component-family-engineering.md and building-blocks.md; group by shared contract and use the strict two-component shared-perimeter definition.
 17. Canonical component inheritance — unified-source-architecture.md and component-family-engineering.md.
 18. Component behavior specification — primitive-engineering.md and production-promotion.md.
 19. Interaction-pattern library — component-family-engineering.md and creative-moves-catalog.md.
 20. Component duplication detector — unified-source-architecture.md and component-family-engineering.md.
 
 ## 21–25 Composition and module design
-21. Composition-first methodology — composition-architecture.md plus composition-design-and-scaling-system.md.
+21. Composition-first methodology and reuse scan — building-blocks.md, composition-architecture.md and composition-design-and-scaling-system.md.
 22. Split-module architecture — composition-ownership-and-layout.md and css-ownership-map.md.
 23. Header/body composition — composition-ownership-and-layout.md.
-24. Complex nested compositions — composition-design-and-scaling-system.md, composition-ownership-and-layout.md and creative-moves-catalog.md.
-25. Composition templates — composition references and templates/
+24. Complex nested/mixed-tier compositions — composition-architecture.md, composition-design-and-scaling-system.md, composition-ownership-and-layout.md and composition-sizing-resolver.md.
+25. Composition blueprints and relationship metadata — composition-design-and-scaling-system.md, source-registry-template.md and templates/
 
 ## 26–30 CSS engineering and maintenance
 26. CSS change-impact protocol — css-audit-and-change-control.md and css-ownership-map.md.
@@ -54,7 +54,7 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 ## 36–40 CPL and governance
 36. Confirmed Primitive Library governance — production-promotion.md.
 37. Direct-import verification — production-promotion.md; inspect real source.
-38. Component taxonomy and naming — building-blocks.md.
+38. Taxonomy, naming and reuse-role crosswalk — building-blocks.md and the Global Source of Truth.
 39. Design-system coverage auditing — unified-source-architecture.md and repository tests.
 40. Deprecation and migration — legacy-migration-map.md and unified-source-architecture.md.
 
@@ -73,16 +73,16 @@ This is a capability inventory and reference router, not an 80-step checklist. A
 50. Continuous skill improvement — adaptive-rule-governance.md and legacy-migration-map.md.
 
 ## 51–60 Unified architecture
-51. Single Source of Truth Architecture — unified-source-architecture.md.
+51. Single Source of Truth and relationship ownership — unified-source-architecture.md, source-registry-template.md and building-blocks.md.
 52. Unified Import Governance — unified-source-architecture.md.
 53. Shared Style Consolidation — css-ownership-map.md.
 54. Shared Configuration Architecture — unified-source-architecture.md.
-55. Dependency and Import Graph — unified-source-architecture.md.
+55. Dependency, consumer and composition relationship graph — unified-source-architecture.md and source-registry-template.md.
 56. Duplicate Definition Detection — unified-source-architecture.md.
 57. Shared Behavior Architecture — unified-source-architecture.md.
 58. Import Consistency Auditing — unified-source-architecture.md.
 59. Safe Source Migration — legacy-migration-map.md.
-60. Canonical Source Change Management — unified-source-architecture.md.
+60. Canonical source and building-block lifecycle management — unified-source-architecture.md, source-registry-template.md and variance-protocol.md.
 
 ## 61–80 Adaptive design intelligence
 61. Adaptive rule governance — adaptive-rule-governance.md.
