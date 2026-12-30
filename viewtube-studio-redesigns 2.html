@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViewTube Studio: ten redesigns</title>
+<style>
+:root{--c0:#FA618A;--c1:#FF7F6B;--c2:#FFA85C;--c3:#FFDA47;--c4:#C0F240;--c5:#3FEE56;--c6:#4EE4BE;--c7:#36E0F6;--c8:#528FFA;--c9:#A467F4;--c10:#F55EFC;--c11:#FF7AC8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:1000 14px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.02em;padding:16px}
+h1{font-size:30px;margin-bottom:16px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,328px),1fr));gap:24px;align-items:start}
+section{display:grid;gap:8px;justify-items:start;--a:var(--c7);--b:var(--c1);min-width:0}
+section>*{max-width:100%}
+h2{font-size:18px;line-height:1;white-space:nowrap;overflow:hidden}
+button,a.l{font:inherit;text-transform:uppercase;letter-spacing:-.02em;color:#000;border:0;background:var(--a);cursor:pointer;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+svg{width:28px;height:28px;flex:none;fill:none;stroke:#000;stroke-width:2.6}
+.s{border:3px solid;border-radius:6px;overflow:hidden;display:flex;height:44px;width:328px;background:#fff;font-size:24px}
+.s>*{height:100%;min-width:0;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.s>*+*{border-left:3px solid}
+.r{width:38px;flex:none;background:var(--b)}
+.f{flex:1;background:var(--a);padding:0 8px}
+.sq{width:44px}
+.m{border:3px solid;border-radius:6px;width:328px;overflow:hidden;background:#fff}
+.m>*+*{border-top:3px solid}
+.hd{display:flex;height:44px;font-size:22px}
+.hd>.f,.hd>.r{display:flex;align-items:center;white-space:nowrap}
+.hd>.r{justify-content:center;border-right:3px solid}
+.cells{display:flex;height:28px}
+.cells>*{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;white-space:nowrap}
+.cells>*+*{border-left:2px solid}
+.on{background:var(--b)!important}
+/* film */
+.film{position:relative;width:328px;height:60px;touch-action:none}
+.frames{display:flex;height:100%;border:3px solid;border-radius:6px;overflow:hidden}
+.frames i{flex:1;background:var(--h);position:relative}
+.frames i+i{border-left:2px solid}
+.frames i:after{content:"";position:absolute;left:25%;right:25%;bottom:0;height:var(--t);background:#000}
+.frames i.off{background:color-mix(in srgb,#fff 50%,var(--a) 50%)}
+.frames i.off:after{display:none}
+.film button{position:absolute;top:0;width:20px;height:60px;margin-left:-10px;background:var(--b);border:3px solid;border-radius:3px;cursor:ew-resize}
+.film button:after{content:"";width:3px;height:24px;background:#000}
+/* pressed group */
+.press{width:148px}
+.press button{width:100%;height:44px;justify-content:flex-start;padding:0 8px;font-size:24px}
+.press button.on{border-top:6px solid;border-left:6px solid;padding-left:12px}
+/* scroll */
+.strip{display:flex;gap:8px;width:328px;overflow-x:auto;scrollbar-width:none}
+.strip i{flex:none;width:92px;height:52px;border:3px solid;border-radius:6px;background:var(--h);font-style:normal;display:grid;place-items:center;font-size:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:100%;background:#000;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:80px;height:38px;background:var(--b);border:3px solid #000}
+input[type=range]::-moz-range-thumb{width:80px;height:38px;background:var(--b);border:3px solid #000;border-radius:0}
+/* vault */
+.pic{background:var(--h);position:relative;display:grid;place-items:center;min-width:0}
+.pic svg{width:38px;height:38px;fill:#000}
+.info{display:flex;flex-direction:column}
+.info>*{flex:1;display:flex;align-items:center;padding:0 8px;min-height:28px;white-space:nowrap;overflow:hidden}
+.info>*+*{border-top:2px solid}
+.big{font-size:52px;background:var(--a)}
+/* marquee */
+.mq{justify-content:flex-start!important;background:var(--a)}
+.mq span{display:inline-block;padding-right:16px;animation:mq 6s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.s:hover .mq span,.s:focus .mq span{animation-play-state:paused}
+a.s{color:#000;text-decoration:none}
+/* knob */
+.knob svg{width:100%;height:100%;stroke:none}
+/* download */
+.dl{width:44px;height:44px;border:3px solid;border-radius:6px}
+.dl.go svg{animation:drop .4s steps(3) 3}
+@keyframes drop{from{transform:translateY(-8px)}to{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* menu */
+.menu{width:220px;border:3px solid;border-radius:6px;background:var(--a);padding:4px;display:grid;gap:3px}
+.menu[hidden]{display:none}
+.menu button{height:36px;justify-content:flex-start;gap:8px;background:#fff;padding:0 6px;font-size:20px;border:2px solid;border-radius:4px}
+.menu button:hover,.menu button:focus-visible{background:var(--b)}
+</style>
+</head>
+<body>
+<h1>Studio redesigns</h1>
+<main id="main"></main>
+<script>
+const P={down:'M12 3v12M6 10l6 6 6-6M4 21h16',go:'M7 17 17 7M8 7h9v9',ok:'m4 12 5 5L20 6',left:'M15 4 7 12l8 8',right:'m9 4 8 8-8 8',minus:'M5 12h14',plus:'M5 12h14M12 5v14',more:'M4 6h16M4 12h16M4 18h16',box:'M4 5h16v14H4z',x:'M5 5l14 14M19 5 5 19',play:'M7 4v16l13-8z',chev:'m5 9 7 7 7-7',pen:'M4 20h4L20 8l-4-4L4 16z'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const V=[['Original','Sep 21','0:35',7],['Cropped','Sep 22','0:35',3],['Retouched','Sep 29','0:34',11],['Final','Oct 3','0:33',5]];
+function add(title,a,b,html){const s=document.createElement('section');s.style.cssText=`--a:var(--c${a});--b:var(--c${b})`;s.innerHTML=`<h2>${title}</h2>`+html;main.append(s);return s}
+const $=(s,q)=>s.querySelector(q),$$=(s,q)=>[...s.querySelectorAll(q)];
+const head=(t,i='box')=>`<div class="hd"><span class="r">${ic(i)}</span><span class="f">${t}</span></div>`;
+
+/* 1 trim film */
+{const s=add('V2 trim film slider',7,1,`<div class="film"><div class="frames">${[0,1,2,3,4,5,6,7].map(k=>`<i style="--h:var(--c${k+1});--t:${[40,70,55,80,45,65,75,50][k]}%"></i>`).join('')}</div>${['Trim start','Trim end'].map(l=>`<button role="slider" aria-label="${l}" aria-valuemin="0" aria-valuemax="250"></button>`).join('')}</div><div class="s"><span class="f"></span><span class="r" style="width:52px">to</span><span class="f"></span></div>`);
+const v=[30,175],h=$$(s,'[role=slider]'),film=$(s,'.film'),t=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+const set=(i,x)=>{v[i]=Math.max(i?v[0]+10:0,Math.min(i?250:v[1]-10,Math.round(x)));draw()};
+const draw=()=>{h.forEach((e,i)=>{e.style.left=`clamp(10px,${v[i]/2.5}%,calc(100% - 10px))`;e.setAttribute('aria-valuenow',v[i]);e.setAttribute('aria-valuetext',t(v[i]));$$(s,'.s .f')[i].textContent=t(v[i])});$$(s,'.frames i').forEach((e,k)=>{const c=(k+.5)*31.25;e.classList.toggle('off',c<v[0]||c>v[1])})};
+h.forEach((e,i)=>{e.onkeydown=ev=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,Home:-250,End:250}[ev.key];if(d){ev.preventDefault();set(i,v[i]+d)}};e.onpointerdown=ev=>e.setPointerCapture(ev.pointerId);e.onpointermove=ev=>{if(!e.hasPointerCapture(ev.pointerId))return;const r=film.getBoundingClientRect();set(i,(ev.clientX-r.left)/r.width*250)}});draw()}
+
+/* 2 pressed in */
+{const s=add('V3 pressed in button group',3,9,`<div class="m press" role="radiogroup" aria-label="Range">${['Day','Week','Month'].map((x,i)=>`<button role="radio" aria-checked="${!i}" class="${i?'':'on'}">${x}</button>`).join('')}</div>`);
+const b=$$(s,'button'),pick=n=>b.forEach((e,i)=>{e.classList.toggle('on',i==n);e.setAttribute('aria-checked',i==n);e.tabIndex=i==n?0:-1});
+b.forEach((e,i)=>{e.onclick=()=>pick(i);e.onkeydown=ev=>{const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[ev.key];if(d){ev.preventDefault();const n=(i+d+3)%3;pick(n);b[n].focus()}}});pick(0)}
+
+/* 3 scrollbar */
+{const s=add('75 horizontal scrollbar',8,2,`<div class="strip">${[1,2,3,4,5,6,7,8].map(n=>`<i style="--h:var(--c${n})">${n}</i>`).join('')}</div><div class="s"><button class="r" aria-label="Scroll left">${ic('left')}</button><span style="flex:1"><input type="range" min="0" max="100" value="0" aria-label="Scroll position"></span><button class="r" aria-label="Scroll right">${ic('right')}</button></div>`);
+const w=$(s,'.strip'),r=$(s,'input'),max=()=>w.scrollWidth-w.clientWidth;r.oninput=()=>w.scrollLeft=r.value/100*max();w.onscroll=()=>r.value=w.scrollLeft/max()*100;$$(s,'button').forEach((b,i)=>b.onclick=()=>w.scrollLeft+=i?100:-100)}
+
+/* 4 micro rail vault */
+{const s=add('V1 micro rail vault asset module',4,10,`<div class="m">${head('Napoleon_asset_01')}<div style="display:flex;height:236px"><div role="group" aria-label="Versions" style="width:38px;border-right:3px solid;display:flex;flex-direction:column">${V.map((v,i)=>`<button aria-label="Version ${i+1}" style="flex:1;font-size:24px;${i?'border-top:3px solid':''}">${i+1}</button>`).join('')}</div><div class="pic" style="width:140px;border-right:3px solid">${ic('play')}</div><div class="info" style="flex:1;min-width:0"><b class="big"></b><b></b><span></span><span></span><span>2 tags</span></div></div></div>`);
+const b=$$(s,'[role=group] button'),pick=n=>{b.forEach((e,i)=>{e.classList.toggle('on',i==n);e.setAttribute('aria-pressed',i==n)});const c=$(s,'.info').children;['V'+(n+1),V[n][0],V[n][1],V[n][2]].forEach((t,i)=>c[i].textContent=t);$(s,'.pic').style.setProperty('--h',`var(--c${V[n][3]})`)};b.forEach((e,i)=>e.onclick=()=>pick(i));pick(0)}
+
+/* 5 version module */
+{const s=add('V1 version module',9,3,`<div class="m">${head('Napoleon_asset_01')}<div style="display:flex;height:112px"><div class="pic" style="width:170px;border-right:3px solid">${ic('play')}</div><div class="info" style="flex:1;min-width:0"><b style="background:var(--a)">Image</b><span></span><span></span><span>2 tags</span></div></div><div class="cells"><span style="background:var(--a)">History</span><span style="background:var(--b)">Napoleon</span></div><button class="hd" style="width:100%" aria-expanded="false" aria-label="Choose version"><span class="r" style="height:100%;border:0;border-right:3px solid">3</span><span class="f" style="height:100%" data-v></span><span class="r" style="height:100%;border:0;border-left:3px solid">${ic('chev')}</span></button><div hidden>${V.slice(0,3).map((v,i)=>`<button data-o style="width:100%;height:36px;justify-content:flex-start;padding:0 8px;${i?'border-top:2px solid':''}">V${i+1} ${v[0]}</button>`).join('')}</div></div>`);
+const t=$(s,'[aria-expanded]'),list=t.nextSibling,o=$$(s,'[data-o]');const open=x=>{list.hidden=!x;t.setAttribute('aria-expanded',x)};
+const pick=n=>{o.forEach((e,i)=>{e.style.background=i==n?'var(--b)':'#fff';e.setAttribute('aria-pressed',i==n)});$(s,'[data-v]').textContent=`V${n+1} ${V[n][0]}`;const c=$(s,'.info').children;c[1].textContent=V[n][0];c[2].textContent=V[n][1];$(s,'.pic').style.setProperty('--h',`var(--c${V[n][3]})`)};
+t.onclick=()=>open(list.hidden);o.forEach((e,i)=>e.onclick=()=>{pick(i);open(false);t.focus()});s.onkeydown=e=>{if(e.key=='Escape'){open(false);t.focus()}};pick(0)}
+
+/* 6 marquee */
+add('V4 marquee',11,5,`<a class="s" href="#" aria-label="Open" onclick="return false"><span class="f mq" aria-hidden="true" style="padding:0"><span>Open ✦ Open ✦ Open ✦ Open ✦</span><span>Open ✦ Open ✦ Open ✦ Open ✦</span></span><span class="r" style="border-left:3px solid">${ic('go')}</span></a>`);
+
+/* 7 status badge */
+{const s=add('32 status badge',2,8,`<div class="s" style="width:220px"><button class="r" aria-label="Show next demo status"></button><span class="f" role="status"></span></div>`);
+const S=[['Ready',5,'ok'],['Busy',3,'more'],['Failed',0,'x'],['Offline',-1,'minus']],b=$(s,'button'),f=$(s,'.f');let n=0;const draw=()=>{const[t,c,i]=S[n];f.textContent=t;b.innerHTML=ic(i);b.style.background=c<0?'#fff':`var(--c${c})`};b.onclick=()=>{n=(n+1)%4;draw()};draw()}
+
+/* 8 knob */
+{const s=add('38 knob dial',7,1,`<div class="m"><div class="hd"><span class="f">Value</span></div><div class="knob" role="slider" tabindex="0" aria-label="Dial value" aria-valuemin="0" aria-valuemax="100" style="height:168px;padding:8px;touch-action:none;cursor:ns-resize"></div><div class="s" style="border:0;border-top:3px solid;border-radius:0;width:100%"><button class="r" aria-label="Decrease">${ic('minus')}</button><span class="f" style="font-size:38px"></span><button class="r" aria-label="Increase">${ic('plus')}</button></div></div>`);
+const k=$(s,'.knob'),out=$(s,'.s .f');let v=72,y;const set=x=>{v=Math.max(0,Math.min(100,Math.round(x)));out.textContent=v;k.setAttribute('aria-valuenow',v);
+const seg=Array.from({length:11},(_,i)=>`<rect x="-6" y="-74" width="12" height="20" transform="rotate(${-135+i*27})" fill="${v>0&&i<=v/10?'var(--b)':'#fff'}" stroke="#000" stroke-width="3"/>`).join('');
+k.innerHTML=`<svg viewBox="-80 -80 160 150">${seg}<circle r="44" fill="var(--a)" stroke="#000" stroke-width="4"/><rect x="-4" y="-42" width="8" height="28" transform="rotate(${-135+v*2.7})"/></svg>`};
+$$(s,'button').forEach((b,i)=>b.onclick=()=>set(v+(i?1:-1)));
+k.onkeydown=e=>{const d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:10,PageDown:-10,Home:-100,End:100}[e.key];if(d){e.preventDefault();set(v+d)}};
+k.onpointerdown=e=>{y=e.clientY;k.setPointerCapture(e.pointerId)};k.onpointermove=e=>{if(k.hasPointerCapture(e.pointerId)&&Math.abs(y-e.clientY)>=2){set(v+(y-e.clientY)/2);y=e.clientY}};set(v)}
+
+/* 9 download drop */
+{const s=add('V13 download drop',4,10,`<button class="dl" aria-label="Download">${ic('down')}</button><span role="status">Ready</span>`);
+const b=$(s,'button'),o=$(s,'[role=status]');let busy;b.onclick=()=>{if(busy)return;busy=1;b.classList.add('go');o.textContent='Downloading (demo)';setTimeout(()=>{b.classList.remove('go');b.classList.add('on');b.innerHTML=ic('ok');o.textContent='Done (demo)';setTimeout(()=>{b.classList.remove('on');b.innerHTML=ic('down');o.textContent='Ready';busy=0},1500)},1200)}}
+
+/* 10 context menu */
+{const s=add('12 context menu',6,0,`<div class="s" style="width:220px"><span class="f">Asset 01</span><button class="r" aria-haspopup="menu" aria-expanded="false" aria-label="Asset actions">${ic('more')}</button></div><div class="menu" role="menu" hidden>${[['pen','Rename'],['box','Duplicate'],['down','Download'],['x','Delete']].map(([i,t])=>`<button role="menuitem">${ic(i)}${t}</button>`).join('')}</div><span role="status">No action yet</span>`);
+const bar=$(s,'.s'),t=$(s,'[aria-haspopup]'),m=$(s,'.menu'),it=$$(s,'[role=menuitem]');const open=x=>{m.hidden=!x;t.setAttribute('aria-expanded',x);if(x)it[0].focus()};
+t.onclick=()=>open(m.hidden);bar.oncontextmenu=e=>{e.preventDefault();open(true)};
+it.forEach(b=>b.onclick=()=>{$(s,'[role=status]').textContent=b.textContent+' chosen (demo)';open(false);t.focus()});
+m.onkeydown=e=>{const i=it.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();it[(i+d+4)%4].focus()}if(e.key=='Escape'||e.key=='Tab'){open(false);if(e.key=='Escape')t.focus()}};
+document.addEventListener('pointerdown',e=>{if(!s.contains(e.target))open(false)})}
+</script>
+</body>
+</html>
