@@ -1,7 +1,7 @@
 # Vault Studio Components — Source Reconstruction
 
 **Status:** Implementation specification and source-mapped reconstruction.  
-**Source donor:** \`reference-html/vault-studio-components.html\` (repository root source specimen, sections 3, 6, 13, 17, 18 and 24).  
+**Source donor:** `reference-html/vault-studio-components.html` (repository root source specimen, sections 3, 6, 13, 17, 18 and 24).  
 **Global authority:** [Studio Controls Global Source of Truth](./STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md).
 
 ## Scope
@@ -21,7 +21,7 @@ This change extracts the following source designs into reusable Studio Controls 
 
 ## Ownership and reuse
 
-- \`StudioVaultComponents.createProgressBar(kind, value, label)\` is the canonical Progress Bar factory. Import uses the same factory; it must not fork its track or value rendering.
+- `StudioVaultComponents.createProgressBar(kind, value, label)` is the canonical Progress Bar factory. Import uses the same factory; it must not fork its track or value rendering.
 - The Drop Zone surface is a standalone element and is reused in the Import composition. The import workflow owns orchestration, selected-file summary, skipped count and retry behavior.
 - Workbench Slider Bars are individual range controls. The five adjustment rows are one specimen using those controls, not five independent implementations.
 - The aspect-ratio selector is a new visual variant. It must not alter the existing text, split-left, multi-select or icon-only segmented families.
@@ -31,14 +31,14 @@ This change extracts the following source designs into reusable Studio Controls 
 
 ## Global system inheritance
 
-All production surfaces inherit the canonical eight named tiers and tokens from \`tokens.css\`, shared geometry from \`studio-controls.css\`, and the global source-of-truth document. No new tier values or parallel palette tokens are permitted.
+All production surfaces inherit the canonical eight named tiers and tokens from `tokens.css`, shared geometry from `studio-controls.css`, and the global source-of-truth document. No new tier values or parallel palette tokens are permitted.
 
 Component-specific limits must be declared, not silently clamped. The current donor specimens are shown at Compact/Standard-like dimensions; implementation must be verified at Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. Composition sizing follows the immutable reference-tier and explicit scaling-policy rules. Child source tiers remain immutable.
 
 ## Interaction contracts
 
 ### Progress Bar
-Inputs: \`kind: upload | segmented | done | queued\`, \`value: 0..100\`, optional accessible label. Output: progressbar with min/max/now and a visible status. The completed state is 100/DONE; queued is 0/0%; segmented is a discrete 12-cell representation. Values must be clamped to the valid range.
+Inputs: `kind: upload | segmented | done | queued`, `value: 0..100`, optional accessible label. Output: progressbar with min/max/now and a visible status. The completed state is 100/DONE; queued is 0/0%; segmented is a discrete 12-cell representation. Values must be clamped to the valid range.
 
 ### Drop Zone
 Supports keyboard activation, file selection and drag/drop feedback. File/folder/ZIP acceptance must be wired to the consuming upload workflow; browsers may expose folder paths only when the user explicitly selects a directory using supported directory-picker behavior. Do not claim recursive folder import unless implemented and tested. Drag/drop must not navigate away from the page.
@@ -47,7 +47,7 @@ Supports keyboard activation, file selection and drag/drop feedback. File/folder
 Range input, -100..100, step 1, value output synchronized on input. The label and output remain legible at supported tiers. Micro behavior requires an explicit compact label strategy if the label column would consume the track.
 
 ### Aspect-Ratio Segmented Buttons
-Exclusive values: \`free\`, \`16:9\`, \`1:1\`, \`9:16\`. Use native buttons and \`aria-pressed\`. Keep shared vertical separators and rounded individual segment perimeters. Do not overlap borders with negative margins or introduce double-thickness dividers. Preserve the existing segmented component family and its keyboard behavior.
+Exclusive values: `free`, `16:9`, `1:1`, `9:16`. Use native buttons and `aria-pressed`. Keep shared vertical separators and rounded individual segment perimeters. Do not overlap borders with negative margins or introduce double-thickness dividers. Preserve the existing segmented component family and its keyboard behavior.
 
 ### Storyboard Thumbnail
 Inputs: beat number, media content/URL, optional label. The media window is always 16:9. The module does not own reel layout. The reel may arrange multiple modules and scroll horizontally on narrow screens.
@@ -68,5 +68,5 @@ Exactly twelve ordered spectrum cells, one continuous horizontal strip. Keep cel
 6. Keyboard and screen-reader state is exposed for interactive controls.
 7. Library placement is Elements, Buttons, Modules and Compositions as mapped above.
 8. Source specimen is preserved; new reference HTML is independently openable and indexed.
-9. Add source-contract tests and run \`npm test\` (Node 18+).
+9. Add source-contract tests and run `npm test` (Node 18+).
 10. Do not claim production parity until browser-level behavior and all-tier geometry have been verified.
