@@ -13,11 +13,13 @@
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioFillBar"]',
         '[data-primitive="StudioSegmentedControls"]',
+        '[data-primitive="StudioDividedCellButtons"]',
         '[data-primitive="StudioPagination"]',
         '[data-primitive="StudioVaultAspectRatioButtons"]',
       ],
       specimenTitles: {
-        StudioPagination: "Pagination"
+        StudioPagination: "Pagination",
+        StudioDividedCellButtons: "Divided Cell Buttons"
       }
     },
     {
