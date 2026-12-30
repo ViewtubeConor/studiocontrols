@@ -489,13 +489,7 @@
       createIconButton({ label: "Search", iconMarkup: searchIcon })
     );
 
-    addElement(
-      "download-arrow-rail-button",
-      "Download Arrow Rail Button",
-      "A canonical square icon-action button that reuses the Fill Bar download glyph and its three-position up/center/down arrow cycle while activated.",
-      createDownloadButton({ label: "Download" }),
-      { motion: "download-arrow-cycle-3000ms", tierSupport: "all-eight" }
-    );
+
 
     addElement(
       "toolbox-transform-rail-button",
@@ -505,13 +499,7 @@
       { motion: "toolbox-spin-fade-600ms", tierSupport: "all-eight" }
     );
 
-    addElement(
-      "toolbox-transform-spin-rail-button",
-      "Rotating Four-Arrow Rail Button",
-      "A continuously rotating four-arrow rail button. The outward and inward arrow forms cross-fade through one full rotation cycle.",
-      createToolboxTransformSpinButton(),
-      { motion: "toolbox-spin-fade-loop-1200ms", tierSupport: "all-eight" }
-    );
+
 
     list.append(fragment);
     host.append(section);
