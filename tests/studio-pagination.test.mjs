@@ -79,6 +79,15 @@ test("Pagination CSS inherits global typography and tier geometry without local 
   assert.doesNotMatch(css, /font-size:\s*\d+(?:px|rem)/);
 });
 
+test("numbered page sections expand to fit every digit while navigation rails stay square", () => {
+  const pageRule = css.match(/\.sc-pagination__page\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(pageRule, /width:\s*auto/);
+  assert.match(pageRule, /min-width:\s*var\(--sc-rail-size\)/);
+  assert.match(pageRule, /padding-inline:\s*[^;]+/);
+  assert.match(pageRule, /white-space:\s*nowrap/);
+  assert.match(css, /\.sc-pagination__button\s*\{[^}]*width:\s*var\(--sc-rail-size\)/s);
+});
+
 test("standalone Pagination reference is indexed under Buttons", () => {
   assert.match(referenceIndex, /buttons\/studio-pagination-control-v2\.html/);
 });
