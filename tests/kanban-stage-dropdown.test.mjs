@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { Script } from "node:vm";
 
 const js = readFileSync(new URL("../kanban-stage-dropdown.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../kanban-stage-dropdown.css", import.meta.url), "utf8");
@@ -57,4 +58,8 @@ test("A9 preserves the seven Kanban stages and uses the shared dropdown interact
   assert.match(js, /data-dropdown-trigger/);
   assert.match(app, /StudioDropdownLayer\?\.open\(menu\)/);
   assert.match(js, /studio-dropdown-change/);
+});
+
+test("A9 browser module parses as valid JavaScript", () => {
+  assert.doesNotThrow(() => new Script(js));
 });
