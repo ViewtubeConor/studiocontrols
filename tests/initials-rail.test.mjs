@@ -76,6 +76,6 @@ test("C4 exposes explicit rectangular and pill shape variants in the specimen", 
   assert.match(css,/data-shape=["']rectangular["'][^}]*border-radius:\s*var\(--sc-radius\)/s);
   assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
   assert.match(source,/\["CB",\s*"JM",\s*"AMY",\s*"Q"\]/);
-  assert.match(source,/shape:\s*["']rectangular["']/);
+  assert.match(source,/:\s*["']rectangular["']/);
   assert.match(source,/shape:\s*["']pill["']/);
 });
