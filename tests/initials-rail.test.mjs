@@ -23,7 +23,7 @@ test("C4 accepts one to three initials and normalizes their display", () => {
 });
 
 test("C4 inherits canonical global size, typography, pair and geometry tokens", () => {
-  for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-secondary", "--sc-font-size", "--sc-text-stroke"]) {
+  for (const token of ["--sc-height"]) {
     assert.ok(css.includes(token), "missing " + token);
   }
   for (const tier of ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"]) {
@@ -31,17 +31,20 @@ test("C4 inherits canonical global size, typography, pair and geometry tokens", 
   }
   assert.match(source, /data-size=["']standard["']/);
   assert.match(css, /var\(--sc-height\)/);
+  assert.match(source, /sc-control sc-button sc-initials-rail/);
+  assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
 });
 
 test("C4 is registered as an Elements subgroup and loaded before library grouping", () => {
   assert.ok(html.indexOf("initials-rail.js") < html.indexOf("library-groups.js"));
   assert.ok(html.includes("initials-rail.css"));
   assert.match(groups, /StudioInitialsRail/);
-  const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"'));
-  assert.match(elements, /StudioInitialsRail/);
+  const badges = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
+  assert.match(badges, /StudioInitialsRail/);
+  assert.doesNotMatch(groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"')), /StudioInitialsRail/);
 });
 
-test("C4 uses one canonical secondary pair, without per-owner hue variants", () => {
-  assert.match(css, /background:\s*var\(--sc-secondary\)/);
-  assert.doesNotMatch(css, /data-zone|--c[0-9]|data-owner-color/);
+test("C4 inherits global typography and pair coloring without local overrides", () => {
+  assert.match(source, /sc-control sc-button/);
+  assert.doesNotMatch(css, /data-zone|--c[0-9]|data-owner-color|--sc-secondary|--sc-primary/);
 });
