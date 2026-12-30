@@ -57,6 +57,7 @@ test("each setting box contains its label and its own independent accessible swi
   assert.ok(source.includes("data-setting-key"));
   assert.ok(source.includes("data-setting-group"));
   assert.ok(source.includes("checked: true"));
+  assert.ok(source.includes('size: "medium"'), "round switches use the next smaller tier from the Standard composition reference");
   assert.ok(binary.includes("disabled"));
 });
 
@@ -105,11 +106,12 @@ test("Vault browser scripts parse as JavaScript", async () => {
   assert.doesNotThrow(() => new Script(binary));
 });
 
-test("setting boxes preserve the source wrapping width and 900-weight label treatment", async () => {
+test("setting labels inherit global font weight and use the tier font size matching the switch height", async () => {
   const css = await read("../vault-card-field-toolbox-switches.css");
   assert.ok(css.includes("width: max-content"));
-  assert.ok(css.includes("font-weight: 900"));
-  assert.ok(css.includes("calc(var(--sc-font-size) * .315789)"));
-  assert.ok(css.includes("var(--sc-micro-font)"));
+  assert.ok(css.includes("font-weight: var(--sc-weight)"));
+  assert.ok(css.includes("font-size: calc(var(--sc-font-size) * .789474)"));
+  assert.ok(!css.includes("font-weight: 900"));
+  assert.ok(!css.includes(".315789"));
   assert.ok(!css.includes("min-width: calc(var(--sc-height) * 3.4)"));
 });

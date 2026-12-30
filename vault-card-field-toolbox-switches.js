@@ -63,7 +63,7 @@
       id,
       label,
       checked: true,
-      size: "standard"
+      size: "medium"
     });
     switchControl.setAttribute("aria-labelledby", labelNode.id);
     switchControl.setAttribute("data-setting-group", group);
