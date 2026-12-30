@@ -27,7 +27,7 @@
     badge.style.setProperty("--sc-secondary",palette[(stat.zone+6)%palette.length]);
     const rail=document.createRange().createContextualFragment(window.StudioIcon.rail(stat.icon,"start"));
     const face=document.createElement("span");
-    face.className="sc-stat-badge-face";
+    face.className="sc-button-face sc-stat-badge-face";
     const valueNode=document.createElement("span");
     valueNode.className="sc-stat-badge-value";
     valueNode.textContent=value;
