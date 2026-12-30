@@ -139,6 +139,7 @@ button.sv-tag{cursor:pointer}
 .sv-kte input::placeholder{color:var(--pair-a);opacity:1}
 .sv-kte-add{display:grid;place-items:center;flex:none;width:var(--h);height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--pair-b);color:#000;cursor:pointer;padding:0}
 .sv-kte-add:hover{background:var(--pair-a)}
+.sv-kte .sv-cb-x{width:calc(var(--h)*.72);height:calc(var(--h)*.72);border:var(--stroke) solid #000;border-radius:var(--radius)}
 .sv-kte-add svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 
 /* ---- A12: independent Kanban checklist composition ---- */
@@ -373,6 +374,7 @@ function barToggle({value=1,max=3,size='compact',label='Priority',editable=true,
  const cells=[...Array(max)].map((_,i)=>editable?`<button type="button" data-v="${i+1}" data-full="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`:`<span data-full="${i<value}"></span>`).join('');
  return `<div class="sv-t sv-bar" data-size="${size}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${editable?'':value+' of '+max}" ${zs(zone)}>${cells}</div>`;}
 function wireBar(root,onChange){root.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const v=+b.dataset.v;$$('button',root).forEach((x,i)=>{x.dataset.full=String(i<v);x.setAttribute('aria-pressed',String(i+1===v));});onChange&&onChange(v);});}
+function wireDivision(root,onChange){root.addEventListener('click',e=>{const button=e.target.closest('.sv-division-segment[aria-pressed]');if(!button||!root.contains(button))return;const buttons=$('.sv-division-segment[aria-pressed]',root);const value=buttons.indexOf(button)+1;buttons.forEach((b,i)=>{b.dataset.active=String(i<value);b.setAttribute('aria-pressed',String(i+1===value));});onChange&&onChange(value);});}
 function module({title,icon,count,size='compact',zone,body,split}){const sp=split||(count!=null?'double':'left');
  return `<section class="sv-t sv-mod" data-size="${size}" ${zs(zone)}><div class="sv-mod-head" data-split="${sp}">${sp!=='right'?`<span class="sv-mod-rail">${ico(icon)}</span>`:''}<h3 class="sv-mod-title sv-txt">${esc(title)}</h3>${count!=null?`<span class="sv-mod-rail sv-txt sv-count${String(count).length>2?' sv-count-s':''}" aria-label="${count} cards">${count}</span>`:''}</div>${body!=null?`<div class="sv-mod-body">${body}</div>`:''}</section>`;}
 function meter(done,total,{size='mini',zone}={}){const N=Math.max(1,Math.min(total,10));let f=total?Math.round(done/total*N):0;if(done>0&&f===0)f=1;if(total&&done>=total)f=N;
@@ -613,7 +615,7 @@ add({id:'A8',g:'A',name:'Tag editor',status:'EXTENDED',lib:'New Kanban tag-edito
 add({id:'A9',g:'A',name:'Dropdown',status:'CONFIRMED-PARTS',lib:'StudioDropdown',replaces:'Seven stage buttons in the modal',contract:'Use the Spectrum Rail / Spectrum Checklist Dropdown as donor references; preserve exact trigger/menu width, canonical chevron rails, keyboard navigation, focus and menu layering.',tiers:ALL,def:'standard',full:true,
  render:s=>dropdownHTML(s),init:(el,s)=>initDropdown($('.sv-dd',el),{options:STAGES.map(x=>({id:x.id,label:x.name,zone:x.zone})),value:'script',label:'Stage',size:s})});
 add({id:'A10',g:'A',name:'Priority divisions (editable)',status:'EXTENDED',lib:'New Studio divided-section primitive',replaces:'LOW / MED / HIGH segmented buttons with colour dots',contract:'New divided-section primitive reconstructed from the source silhouette using canonical Studio tier height, border, radius, dividers and pair colors. Independent of Bar Toggle and its cells.',tiers:ALL,def:'standard',row:true,
- render:s=>studioDivision({value:2,size:s,label:'Priority',editable:true})});
+ render:s=>studioDivision({value:2,size:s,label:'Priority',editable:true}),init:el=>wireDivision($('.sv-division',el))});
 add({id:'A11',g:'A',name:'Text fields',status:'CONFIRMED-PARTS',lib:'StudioTextInput / StudioTextArea',replaces:'Title, owner and notes inputs',contract:'Black border + always-on primary inset stroke. Multiline uses its own smaller size.',tiers:['standard','compact'],def:'compact',full:true,
  render:s=>field({placeholder:'Untitled video idea',label:'Title',size:s})+field({icon:'user',placeholder:'Initials',label:'Owner',max:3,size:s})+area({placeholder:'Hook idea, references, links',label:'Notes',size:s})});
 add({id:'A12',g:'A',name:'Kanban checklist composition',status:'EXTENDED',lib:'New standalone Kanban checklist composition; independent from Interactive Checklist',replaces:'Custom checklist rows + add-task input',contract:'Separate design and composition. Build its own rows and add-task interaction around canonical Studio module, split rails, square check controls and text input primitives. Do not reuse or import interactive-checklist.',tiers:ALL,def:'standard',full:true,
