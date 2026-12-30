@@ -269,7 +269,7 @@ Source: `reference-html/studio-controls-kanban-reconstruction.html` at `d808dab0
 |---|---|---|---|
 | P1 | A10 Divided Cell Buttons | Buttons → Divided Cell Buttons | Promote the five-cell default and none/left/right/double split variants. Verify shared rail geometry, all eight global tiers, keyboard selection and accessible state. |
 | P1 | C4 Initials Rail | Elements | Promote the square 1–3 initial display using canonical rail geometry, global typography and pair colors. No per-person hue or circular avatar treatment. |
-| P1 | C5 Stat Grid | Compositions | Add the four-cell composition with independent pair zones, square icon rails and value/label faces. Standard immutable reference tier; preserve-ratios scaling from immutable child origins. |
+| P1 | C5 Stat Grid | Badges | Implemented on `feat/kanban-c5-stat-grid-2026-12-29` as four coordinated stat badges; run tests and verify global tier/text-format inheritance before merge. |
 | P2 | Kanban composition | Compositions | Integrate promoted A10, C4 and C5 only after their independent contracts and tier behavior are verified. |
 
 A10 implementation is tracked in `docs/divided-cell-buttons.md`. C4 and C5 remain planned; do not mark them implemented until their production sources, library registrations, tests and visual QA exist.
