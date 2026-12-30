@@ -16,8 +16,8 @@ test("Elements exposes one dedicated Attention & Animation subgroup for the two 
   assert.match(attention, /section.dataset.primitive = "StudioAttentionElements"/);
   assert.match(attention, /section.dataset.subgroup = "04"/);
   assert.match(attention, /Attention & Animation/);
-  assert.match(attention, /StudioRailElements\.createDownloadButton/);
-  assert.match(attention, /StudioRailElements\.createToolboxTransformSpinButton/);
+  assert.match(attention, /rail\.createDownloadButton/);
+  assert.match(attention, /rail\.createToolboxTransformSpinButton/);
   assert.match(html, /studio-attention-elements\.js/);
   assert.ok(html.indexOf("studio-rail-elements.js") < html.indexOf("studio-attention-elements.js"));
   assert.ok(html.indexOf("studio-attention-elements.js") < html.indexOf("library-groups.js"));
