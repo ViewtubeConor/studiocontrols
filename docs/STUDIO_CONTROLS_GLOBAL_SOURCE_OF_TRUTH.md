@@ -108,7 +108,7 @@ A missing value is not permission to guess. Mark unknown or pending verification
 
 There are exactly eight global tiers. They are discrete named tiers, not a continuously adjustable range.
 
-| Tier | Height | Border/stroke | Radius | Text/icon size | Text stroke | Icon stroke | Focus outline | Chevron size | Chevron stroke |
+| Tier | Height | Border/stroke | Radius | Text/icon size | Text stroke | Icon stroke (SVG units) | Focus outline | Chevron size | Chevron stroke |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Micro | 12px | 1px | 2px | 10px | 0.4px | 1.5 | 0.65px | 8px | 0.714286px |
 | Mini | 20px | 1.5px | 3px | 17.5px | 0.4px | 1.6 | 0.975px | 14px | 1.25px |
@@ -775,63 +775,34 @@ The case study's complete blueprint, policies and test expectations belong in th
 
 ## 8. Exception register and individual component exceptions
 
-### 8.1 Registered family-level exceptions
+### 8.1 Canonical family-level exception register
 
-The following are global contract exceptions or constraints that must be preserved. Where a detail is not yet confirmed in the active source, the status is a required verification item rather than an assertion of implementation.
+This is the single family-level exception register. The IDs below are the canonical index; specialist references may expand implementation details but must link back here and must not create a second global/family exception list. **Verified** means the cited source was inspected; **drift** means source and intended behavior disagree; **policy** means the rule needs implementation/verification before being treated as existing behavior.
 
-| Owner | Target | Property | Inherited default | Exception / constraint | Scope |
+| ID | Owner / target | Property | Inherited default | Exception or constraint | Scope / evidence |
 |---|---|---|---|---|---|
-| Text Fields | Single-line text inputs | Content alignment | General action content is centered | Editable value is left-aligned | Single-line editable value only |
-| Text Fields | Text areas | Internal typography/height | Global tier typography and control height | Multiline writing uses the textarea-specific typography and minimum-height contract from canonical tokens/family source | Textarea content only |
-| Text Fields | Text boxes/containers | Perimeter | Shared shell perimeter | Container boundary may remain permanently visible | Named text-box/container variants only |
-| Text Fields | Text areas | Focus outline | Shared focus outline | Some textarea variants use focus-only outline treatment | Only the variants explicitly registered by the field-label/field renderer |
-| Text Fields / Elements | Field labels | Placement | No universal label placement | Floating and side-label variants are available only to compatible field anatomies | Text areas, text boxes and containers where supported |
-| Buttons / Text Fields | Single-row input and button | Side labels | Field label element may support side placement | Side-label treatments are not supported on single-row inputs or buttons | These anatomies only |
-| Buttons / Dropdowns / Badges / Modules | Split variants | Rail geometry | Shared split-shell geometry | No family-specific rail dimensions; reuse canonical shared rail contract | Supported split variants |
-| Elements | Directional rails | Divider construction | Shared rail element | Direction-specific divider rules may differ and must follow the canonical directional element | Named directional variants |
-| Number Controls | Slider and slider-input | Track/value geometry | Global shell geometry | Slider track, thumb and value-cell geometry are family-owned and source-defined | Slider family only |
-| Modules | Header tone | Surface color | Primary/secondary pair roles | Named accent header tone may use the dedicated accent token | Explicit accent module variant |
-| Dropdowns | Publisher Bar | Inventory placement | One primary placement per specimen | Dropdowns is primary; Compositions is secondary | Same specimen/source, never a duplicate |
-| Tags & Badges | Spectrum tag | Color identity and geometry | Pair-based ordinary control styling | Deterministic alphabetical spectrum palette and tag-specific geometry | Spectrum tag family only |
-| Compositions | Scaled composition | Child sizing | Child retains its own original tier | Explicit opt-in policy may resolve child tier from immutable origin | Only compositions with declared metadata |
-
-
-### 8.1.1 Detailed family exception register (F1–F15)
-
-The following IDs preserve the more specific exception taxonomy from the alternate PR version. They are subordinate to the inheritance rules above. **Verified** means the cited source was inspected; **drift** means source and intended behavior disagree; **policy** means the rule needs implementation/verification before being treated as an existing behavior.
-
-| ID | Family / variant | Property | Inherited default | Exception or constraint | Scope / evidence |
-|---|---|---|---|---|---|
-| F1 | Text Fields / editable content | Text alignment | General action content is centered | Editable values and multiline content are left-aligned | Text-field family contract |
-| F2 | Text Fields / textarea | Typography and dimensions | General tier text and control height | Tier-derived textarea font, half text-stroke, line-height 0.85 and tier-derived minimum height | Verified in `tokens.css` |
-| F3 | Text Fields / text box | Rest boundary | Shared shell boundary | Black perimeter plus primary inset boundary remain visible at rest | Verified in `text-box-controls.css` |
-| F4 | Text Fields / textarea | Focus outline | Shared focus outline | Focus-only treatment applies only to variants whose renderer/source explicitly implements it | Variant-level verification required |
-| F5 | Text Fields / `.sc-text-box` | Outline at rest | Focus-only outline expectation | **Drift:** `text-box-controls.css` sets `outline: var(--sc-focus) solid var(--sc-secondary)` on the base `.sc-text-box` selector and repeats it in focus selectors. The current text box therefore has a resting outline; do not claim focus-only behavior until implementation is reconciled. | Verified source drift; not changed by this document |
-| F6 | Field Labels / side label | Placement | Floating/fixed label choices | Side labels only on compatible multiline/text-box/container anatomies; excluded from single-row inputs and buttons | Family compatibility rule |
-| F7 | Side Labels / named treatments | Color treatment | Pair-based label styling | L7 SPINE uses secondary; L24 EDGE TAPE uses black with white text | Variant-level exception; verify against active label source before editing |
-| F8 | Tags & Badges / split badge | Geometry | Badge-specific shape | Reuse the shared split-button shell and rails | Shared geometry contract |
-| F9 | Tags / spectrum tag | Color and geometry | Pair colors and global tier | Deterministic alphabetical color identity and tag-specific geometry | Specialist spectrum-tag source owns exact palette/geometry |
-| F10 | Dropdowns / Publisher Bar | Catalog placement | One primary specimen placement | Primary under Dropdowns; secondary reference under Compositions; both point to the same source/specimen | Inventory exception |
-| F11 | Number Controls / sliders | Track and thumb | Shared shell geometry | Track/thumb are slider-family owned; slider rail sections use shared divider-inclusive rail track | Verified in `slider-geometry.css` |
-| F12 | Feedback / alerts and toasts | Color semantics | Pair fills | Named red/green/yellow two-tone status treatments remain semantic exceptions | Family/variant source verification required |
-| F13 | Switches & Toggles / RectSwitch and word toggles | Layout variants | No universal split enum | Their own named layout variants; do not expose unsupported split arrangements | Family-owned anatomy |
-| F14 | Closeable Tags & Badges | Close control | Square rail | Circular 1:1 close action | Variant-level exception |
-| F15 | Upload frame / video catalog | Inner layout | Shared outer perimeter and tier | Drop-target and catalog internals remain family/composition-owned | Family-specific layout; do not clone global shell |
+| F1 | Text Fields / editable content | Text alignment | General action content is centered | Editable values and multiline writing are left-aligned | Field content only; family contract |
+| F2 | Text Fields / textarea | Typography and dimensions | General tier typography and control height | Tier-derived textarea font, half text-stroke, line-height 0.85 and tier-derived minimum height | Verified in `tokens.css` |
+| F3 | Text Fields / text box | Rest boundary | Shared shell boundary | Black perimeter plus primary inset boundary remain visible at rest | Named text-box variants; verified in `text-box-controls.css` |
+| F4 | Text Fields / textarea | Focus outline | Shared focus outline | Focus-only treatment applies only to variants whose renderer/source explicitly implements it | Variant-level contract; verify renderer |
+| F5 | Text Fields / `.sc-text-box` | Outline at rest | Focus-only outline expectation | **Drift:** `text-box-controls.css` declares a secondary outline on the base `.sc-text-box` selector as well as focus selectors; do not describe current behavior as focus-only until reconciled | Verified source drift; not changed by this document |
+| F6 | Field Labels / side label | Placement | No universal label placement | Floating and side-label treatments are available only to compatible multiline/text-box/container anatomies; excluded from single-row inputs and buttons | Field-label compatibility rule |
+| F7 | Side Labels / named treatments | Color treatment | Pair-based label styling | L7 SPINE uses secondary; L24 EDGE TAPE uses black with white text | Named variants; verify active side-label source before editing |
+| F8 | Buttons, Dropdowns, Badges, Modules / supported split variants | Rail and perimeter geometry | Shared shell and rail contract | All supported split forms reuse the canonical shared split shell; no family-specific rail dimensions and no universal split enum | Supported split variants only; §3.3 |
+| F9 | Elements / directional rails | Divider construction | Shared rail element | Direction-specific divider rules may differ and must follow the canonical directional element | Named directional variants; specialist rail source |
+| F10 | Tags / spectrum tag | Color identity and geometry | Pair palette and global tier | Deterministic alphabetical color identity and tag-specific geometry; not a generic pair-colored badge | Specialist spectrum-tag source owns exact palette/geometry |
+| F11 | Dropdowns / Publisher Bar | Inventory placement | One primary placement per specimen | Dropdowns is primary; Compositions is secondary; both point to the same source/specimen | Same specimen/source, never a duplicate |
+| F12 | Number Controls / sliders | Track and thumb geometry | Shared shell geometry | Track/thumb remain slider-family owned; rail sections use the shared divider-inclusive rail track | Verified in `slider-geometry.css` |
+| F13 | Modules / accent header | Header surface color | Primary/secondary pair roles | Named accent tone uses the dedicated yellow accent token; it is not a third pair role | Explicit accent module variant |
+| F14 | Overlays & Feedback / alerts and toasts | Semantic color | Pair fills | Named red/green/yellow two-tone status treatments remain semantic exceptions | Family/variant source verification required |
+| F15 | Switches & Toggles / RectSwitch and Word Controls | Layout variants | No universal split enum | Each family uses its own named layout variants; do not expose unsupported split arrangements | Family-owned anatomy |
+| F16 | Tags & Badges / closeable tag or badge | Close-control shape | Square action rail | Close action is circular with a 1:1 footprint | Named closeable variants |
+| F17 | Upload frame / video catalog | Inner layout | Shared outer perimeter and tier | Drop-target and catalog internals remain family/composition-owned | Family-specific layout; do not clone global shell |
+| F18 | Compositions / scaled composition child | Child tier | Child retains immutable original tier | Explicit opt-in policy resolves from immutable origin to a canonical tier; fixed exceptions name only the exact child property | Declared composition metadata only; §7 |
 
 ### 8.2 Individual component exception records
 
-Individual exceptions must be recorded at the narrowest level. Examples of valid records include:
-
-| Target | Property | Inherited rule | Permitted exception | Required record |
-|---|---|---|---|---|
-| Fixed square icon button | Aspect ratio / footprint | Flexible full-row control width | Inner icon-button face remains square while its shell follows its parent layout | Component name, exact dimension property, supported tiers |
-| Specific badge | Label placement | Family label alignment | One badge may use a fixed label placement | Badge variant, placement property, reason |
-| Checklist spectrum tag | Size tier | Child may follow composition sizing policy | Remains Mini/20px | Child identity, tier property, composition scope |
-| Specific composition child | One or more named dimensions | Child family owns internal geometry | Only explicitly delegated property may be composition-controlled | Child, property list, origin, target and policy |
-| Named field-label variant | Placement | Field-label family supported placements | Fixed floating or side placement | Field anatomy compatibility and placement property |
-
-These are examples of record shapes, not permission to add an exception without checking the actual component and source.
-
+Individual exceptions are maintained in the I1–I8 register below, not in a second illustrative index. New records must follow the property-scoped contract in §1.5 and identify the exact component, property, inherited rule, override, reason, scope, evidence and dependencies. The examples in the register are not permission to add an exception without inspecting the active source.
 
 ### 8.2.1 Detailed individual exception register (I1–I8)
 
@@ -848,26 +819,7 @@ These are examples of record shapes, not permission to add an exception without 
 
 ### 8.3 Global settings and their ownership
 
-The global settings interface may expose the following shared controls. Each setting must have one canonical state/token owner and a clearly defined set of consumers.
-
-- **GLOBAL SIZE** — selects one of the eight canonical tiers.
-- **TEXT FORMAT** — selects a supported shared text layout/format.
-- **Pair A / Primary** — controls primary palette role.
-- **Pair B / Secondary** — controls secondary palette role.
-- **Focus Mode** — controls the shared focus treatment according to its documented modes.
-- **Stroke** — controls the shared stroke adjustment through the canonical stroke mechanism.
-- **Module Header Tone** — controls module header tone, including the named accent option.
-- **Buttons** — family-level supported button settings.
-- **Text Fields** — family-level field settings and compatible label choices.
-- **Elements** — shared element settings.
-- **Modules** — module-family settings.
-- **Number Controls** — number-control family settings.
-- **Switches & Toggles** — binary/word-toggle family settings.
-- **Dropdowns** — dropdown-family settings.
-- **Tags & Badges** — tag/badge family settings.
-- **Compositions** — composition-owned layout and declared sizing settings.
-
-A setting is not a second source of truth. It is a user-facing control that writes to the canonical owner. Family settings may expose only the options that family supports. Do not invent a setting mode or default value where the canonical setting implementation has not defined one; record the missing contract and resolve it centrally.
+The canonical global settings index, exact supported values, defaults, owners and library navigation groups are maintained in §9. Do not maintain a second abbreviated settings list here or in the Global Defaults router. A setting is a user-facing control that writes to one canonical owner; it does not create a new authority level or independent registry.
 
 ### 8.4 Exception quality gates
 
