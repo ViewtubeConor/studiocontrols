@@ -72,12 +72,13 @@ test("AM/PM rail changes exactly one selected value and respects disabled state"
     constructor(type, options = {}) { this.type = type; this.detail = options.detail; this.bubbles = options.bubbles; }
   }
   const sandbox = {
+    window: {},
     document: { createElement: tag => new FakeElement(tag) },
     CustomEvent: FakeCustomEvent
   };
   runInNewContext(railJs, sandbox);
   const changes = [];
-  const rail = sandbox.StudioRailElements.createAmPmToggleRail({
+  const rail = sandbox.window.StudioRailElements.createAmPmToggleRail({
     value: "AM", onChange: value => changes.push(value)
   });
   const [am, pm] = rail.children;
