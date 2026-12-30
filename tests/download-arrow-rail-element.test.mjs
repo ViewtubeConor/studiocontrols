@@ -5,9 +5,8 @@ import { readFile } from "node:fs/promises";
 const railSource = await readFile(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const railStyles = await readFile(new URL("../studio-rail-elements.css", import.meta.url), "utf8");
 const fillbarSource = await readFile(new URL("../studio-fillbar.js", import.meta.url), "utf8");
-const fillbarStyles = await readFile(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const librarySource = await readFile(new URL("../library-groups.js", import.meta.url), "utf8");
-const docs = await readFile(new URL("../docs/studio-rail-elements.md", import.meta.url), "utf8");
+const docs = await readFile(new URL("../docs/studio-download-arrow-rail-element.md", import.meta.url), "utf8");
 
 test("Download Arrow is a reusable button built on the canonical icon-button foundation", () => {
   assert.match(railSource, /function createDownloadButton/);
@@ -19,7 +18,7 @@ test("Download Arrow is a reusable button built on the canonical icon-button fou
 test("Download Arrow reuses the Fill Bar arrow paths and three-position cycle timing", () => {
   assert.match(railSource, /data-download-arrow/);
   assert.match(railSource, /translateY\(-3px\)/);
-  assert.match(railStyles, /@keyframes sc-rail-download-arrow-cycle/);
+  assert.match(railStyles, /@keyframes sc-download-arrow-cycle/);
   assert.match(railStyles, /3s linear/);
   assert.match(railStyles, /prefers-reduced-motion:\s*reduce/);
   assert.match(fillbarSource, /M12 15V3/);
