@@ -30,7 +30,7 @@
 
 1. Standard square type badge over a short, wide pin strip.
 2. Supreme-origin X checkbox.
-3. Thumbnail, 16:9 by default, with an index marker; 1:1 is selectable.
+3. Thumbnail, fixed at 16:9, with an index marker.
 4. Two-line title and Video Catalog metadata badges; JS fits the title track to the longest title while preserving the two-line limit.
 5. Three vertically stacked 16px spectrum tags.
 6. Source label.
