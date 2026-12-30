@@ -5,13 +5,12 @@ import { readFileSync } from "node:fs";
 const source = readFileSync(new URL("../divided-cell-buttons.js", import.meta.url), "utf8");
 const railSource = readFileSync(new URL("../studio-rail-elements.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../divided-cell-buttons.css", import.meta.url), "utf8");
-const css = readFileSync(new URL("../divided-cell-buttons.css", import.meta.url), "utf8");
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 
 test("A10 defaults to five cells and exposes the four split variants", () => {
   assert.match(source, /DEFAULT_CELL_COUNT\s*=\s*5/);
-  for (const split of ["none", "left", "right", "double"]) assert.ok(source.includes('"'+split+'"'));
+  for (const split of ["none", "left", "right", "double", "double-step"]) assert.ok(source.includes('"'+split+'"'));
   assert.match(source, /dataset\.primitive = "StudioDividedCellButtons"/);
 });
 
@@ -63,6 +62,8 @@ test("A10 double-step variant imports shared plus-minus rails and adjusts filled
   assert.ok(source.includes("StudioRailElements.popChevron"));
   assert.match(source,/Math\.max\(0,Math\.min\(cells\.length,value\s*\+\s*delta\)\)/);
   assert.match(railSource,/function plusMinusRailMarkup/);
+  assert.doesNotMatch(railSource,/data-rail-element="plus-minus" aria-hidden="true"/);
+  assert.match(railSource,/stroke-width="var\(--sc-rail-chevron-stroke\)"/);
   assert.match(railSource,/function popChevron/);
   assert.match(railSource,/plusMinusRailMarkup,/);
 });
