@@ -1,0 +1,65 @@
+/* C5 Stat Grid — composition owns arrangement; each cell is a canonical badge. */
+.sc-stat-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--sc-stroke);
+  width:100%;
+  min-width:0;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:var(--sc-radius);
+  background:var(--sc-border);
+  overflow:hidden;
+}
+.sc-stat-badge {
+  display:grid;
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+  background:var(--sc-primary);
+}
+.sc-stat-badge > .sc-rail {
+  grid-row:1;
+  grid-column:1;
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
+  height:100%;
+  border-right:var(--sc-stroke) solid var(--sc-border);
+}
+.sc-stat-badge-face {
+  position:relative;
+  inset:auto;
+  z-index:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:0;
+  grid-row:1;
+  grid-column:2;
+  min-width:0;
+  padding:0 calc(var(--sc-height)*.181818);
+  text-align:center;
+  pointer-events:none;
+}
+.sc-stat-badge-value,
+.sc-stat-badge-label {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:clip;
+  font:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  -webkit-text-stroke:inherit;
+}
+@media(max-width:720px) {
+  .sc-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:360px) {
+  .sc-stat-grid { grid-template-columns:minmax(0,1fr); }
+}
