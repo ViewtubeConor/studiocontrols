@@ -32,6 +32,7 @@ test("thumbnail module keeps its original split header and horizontal border", a
   assert.match(app, /createDetailed\(4,\s*"sc-thumbnail-module-preview-artwork"\)/);
   assert.doesNotMatch(css, /\.sc-thumbnail-module-head\s*\{/);
   assert.doesNotMatch(css, /\.sc-thumbnail-module-preview\s*\{[^}]*border:\s*0/s);
+  assert.match(artworkCss, /\.sc-thumbnail-module-preview-artwork\s*\{/);
 });
 
 test("large thumbnail artwork scales the original composition without dark mountain recoloring", async () => {
