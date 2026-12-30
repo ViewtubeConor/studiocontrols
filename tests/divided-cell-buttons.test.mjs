@@ -39,3 +39,13 @@ test("A10 cells expose selection semantics and keyboard navigation", () => {
   assert.match(source, /item\.tabIndex = index \+ 1 === value \? 0 : -1/);
   for (const key of ["ArrowLeft", "ArrowRight", "Home", "End"]) assert.ok(source.includes(key));
 });
+
+test("A10 exposes reusable delegated binding and immutable tier metadata", () => {
+  assert.match(source, /function bind\\(root\\)/);
+  assert.match(source, /\\bbind,/);
+  assert.match(source, /boundRoots/);
+  assert.match(source, /sizeTierOrigin = size/);
+  assert.match(source, /data-size-tier-origin/);
+  assert.match(source, /data-size-tier-scaling/);
+  assert.match(source, /escapeAttribute\\(label\\)/);
+});
