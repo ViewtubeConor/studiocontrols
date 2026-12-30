@@ -79,7 +79,7 @@
   function createControl(variant) {
     const control = document.createElement("div");
     const isSliderSplit = variant.sliderLayout === "left" || variant.sliderLayout === "right";
-    control.className = "sc-control sc-fillbar-control" + (isSliderSplit ? " sc-slider-control" : "");
+    control.className = "sc-control sc-split-shell sc-split-control sc-button sc-fillbar-control" + (isSliderSplit ? " sc-slider-control" : "");
     control.dataset.vtStudioControl = "true";
     control.dataset.vtStudioSplit = variant.split;
     control.dataset.split = variant.split;
