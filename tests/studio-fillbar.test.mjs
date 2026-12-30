@@ -8,6 +8,7 @@ const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "u
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
+const geometryCss = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
@@ -86,17 +87,38 @@ test("mount hydrates an existing heading-only StudioFillBar specimen instead of 
   assert.doesNotMatch(mount, /if\s*\(!host\s*\|\|\s*host\.querySelector\(/);
 });
 
-test("Fill Bar previews use shared visible specimen foundations", () => {
-  for (const [hook, base] of [
-    ["sc-fillbar-specimen-card", "sc-card-base"],
-    ["sc-fillbar-specimen-label", "sc-label-base"],
-    ["sc-fillbar-stage", "sc-stage-base"]
-  ]) {
-    assert.ok(script.includes('class="' + base + " " + hook + '"'));
-    assert.ok(sharedCss.includes("." + base + " {"));
-  }
-  assert.match(sharedCss, /\.sc-card-base[^}]*padding:\s*10px/s);
-  assert.match(sharedCss, /\.sc-label-base[^}]*margin-bottom:\s*10px/s);
-  assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
-  assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
+test("Fill Bar previews use unboxed labels and full-width stages", () => {
+  assert.ok(script.includes('class="sc-label-base sc-fillbar-specimen-label"'));
+  assert.ok(script.includes('class="sc-stage-base sc-fillbar-stage"'));
+  assert.doesNotMatch(script, /sc-card-base/);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*background:\s*transparent/s);
+  assert.match(css, /\.sc-fillbar-stage\s*\{[^}]*width:\s*100%/s);
+});
+
+test("Fill Bar value rails reuse the Slider numeric readout Element contract", () => {
+  assert.match(script, /document\.createElement\(["']output["']\)/);
+  assert.match(script, /className\s*=\s*["']sc-slider-readout sc-fillbar-value-rail["']/);
+  assert.match(script, /dataset\.studioElement\s*=\s*["']slider-value-readout["']/);
+  assert.match(script, /dataset\.geometryException\s*=\s*["']wide-readout-1-75["']/);
+  assert.doesNotMatch(script, /sc-number-face sc-fillbar-value-rail/);
+});
+
+test("Fill Bar split columns use Slider split-track and wide-readout geometry", () => {
+  assert.match(geometryCss, /--sc-slider-readout-width:\s*calc\(var\(--sc-height\)\s*\*\s*1\.75\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)\s+var\(--sc-slider-readout-width\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-slider-readout-width\)\s+minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*var\(--sc-split-rail-track\)\s+minmax\(0,1fr\)/);
+  assert.match(geometryCss, /grid-template-columns:\s*minmax\(0,1fr\)\s+var\(--sc-split-rail-track\)/);
+});
+
+test("Fill Bar specimens do not render individual bordered cards", () => {
+  assert.match(script, /class="sc-fillbar-specimen-card"/);
+  assert.doesNotMatch(script, /class="sc-card-base sc-fillbar-specimen-card"/);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*border:\s*0/s);
+  assert.match(css, /\.sc-fillbar-specimen-card\s*\{[^}]*background:\s*transparent/s);
+});
+
+test("Fill Bar controls inherit the global size tier instead of pinning Standard", () => {
+  assert.doesNotMatch(script, /dataset\.size\s*=\s*["']standard["']/);
 });

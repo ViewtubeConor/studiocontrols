@@ -11,22 +11,8 @@
   isolation: isolate;
   cursor: pointer;
 }
-.sc-fillbar-control[data-fillbar-layout="icon-value"],
-.sc-fillbar-control[data-fillbar-layout="value-icon"] {
-  grid-template-columns: var(--sc-rail-size) minmax(0, 1fr) var(--sc-rail-size);
-}
-.sc-fillbar-control[data-fillbar-layout="icon-left"] {
-  grid-template-columns: var(--sc-rail-size) minmax(0, 1fr);
-}
-.sc-fillbar-control[data-fillbar-layout="icon-right"] {
-  grid-template-columns: minmax(0, 1fr) var(--sc-rail-size);
-}
 .sc-fillbar-control > .sc-rail {
   grid-row: 1;
-  width: var(--sc-rail-size);
-  min-width: var(--sc-rail-size);
-  max-width: var(--sc-rail-size);
-  height: 100%;
 }
 .sc-fillbar-control > .sc-rail[data-rail="start"] {
   grid-column: 1;
@@ -77,34 +63,18 @@
 .sc-fillbar-value-rail {
   position: relative;
   z-index: 1;
-  display: flex;
   grid-row: 1;
-  align-items: center;
-  justify-content: center;
-  width: var(--sc-rail-size);
-  min-width: var(--sc-rail-size);
-  max-width: var(--sc-rail-size);
-  height: 100%;
-  padding: 0 2px;
   overflow: hidden;
-  background: var(--sc-field-rest);
-  color: var(--sc-primary);
-  font-family: var(--sc-font);
-  font-size: calc(var(--sc-font-size) * .46);
-  font-weight: var(--sc-weight);
-  line-height: 1;
-  letter-spacing: var(--sc-tracking);
-  text-align: center;
-  -webkit-text-stroke: calc(var(--sc-text-stroke) * .46) currentColor;
-  white-space: nowrap;
 }
 .sc-fillbar-value-rail[data-rail="start"] {
   grid-column: 1;
   border-right: var(--sc-stroke) solid var(--sc-border);
+  border-left: 0;
 }
 .sc-fillbar-value-rail[data-rail="end"] {
   grid-column: -2 / -1;
   border-left: var(--sc-stroke) solid var(--sc-border);
+  border-right: 0;
 }
 .sc-fillbar-label {
   position: absolute;
@@ -140,4 +110,19 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-fillbar-progress { transition: none; }
+}
+
+/* Specimen labels sit directly above each design; individual cards are intentionally unboxed. */
+.sc-fillbar-specimen-card {
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.sc-fillbar-specimen-label {
+  margin:0 0 8px;
+}
+.sc-fillbar-stage {
+  width:100%;
+  min-width:0;
 }

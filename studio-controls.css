@@ -2019,7 +2019,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border-left:var(--sc-stroke) solid var(--sc-border);
 }
 
-.sc-slider-control > .sc-slider-readout {
+.sc-slider-control > .sc-slider-readout,
+.sc-fillbar-control > .sc-slider-readout {
   display:grid;
   grid-column:3;
   place-items:center;

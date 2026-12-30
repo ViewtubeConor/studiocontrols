@@ -84,3 +84,38 @@
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
+
+/* Fill Bar split anatomy deliberately consumes the same tier-scaled columns
+   and wide numeric Element footprint as Slider Split Left/Right. */
+.sc-fillbar-control {
+  --sc-slider-readout-width:calc(var(--sc-height) * 1.75);
+}
+.sc-fillbar-control[data-fillbar-layout="icon-value"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-slider-readout-width);
+}
+.sc-fillbar-control[data-fillbar-layout="value-icon"] {
+  grid-template-columns:var(--sc-slider-readout-width) minmax(0,1fr) var(--sc-split-rail-track);
+}
+.sc-fillbar-control[data-fillbar-layout="icon-left"],
+.sc-fillbar-control[data-fillbar-layout="download"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
+}
+.sc-fillbar-control[data-fillbar-layout="icon-right"] {
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track);
+}
+.sc-fillbar-control > .sc-rail {
+  box-sizing:border-box;
+  width:var(--sc-split-rail-track);
+  min-width:var(--sc-split-rail-track);
+  max-width:var(--sc-split-rail-track);
+  height:100%;
+  min-height:0;
+}
+.sc-fillbar-control > .sc-slider-readout {
+  box-sizing:border-box;
+  width:var(--sc-slider-readout-width);
+  min-width:var(--sc-slider-readout-width);
+  max-width:var(--sc-slider-readout-width);
+  height:100%;
+  min-height:0;
+}

@@ -95,7 +95,7 @@ test("slider center field stays fully primary while the unfilled range uses a 50
 });
 
 test("slider value readout uses complete global tier typography and its dedicated wide Element geometry", () => {
-  const readout = css.match(/\.sc-slider-control > \.sc-slider-readout\s*\{([^}]*)\}/)?.[1] ?? "";
+  const readout = css.match(/\.sc-slider-control > \.sc-slider-readout,\s*\.sc-fillbar-control > \.sc-slider-readout\s*\{([^}]*)\}/)?.[1] ?? "";
   for (const declaration of [
     "font-size:var(--sc-font-size)",
     "font-weight:var(--sc-weight)",
@@ -104,6 +104,7 @@ test("slider value readout uses complete global tier typography and its dedicate
     "text-transform:var(--sc-case)",
     "-webkit-text-stroke:var(--sc-text-stroke) currentColor"
   ]) assert.ok(readout.includes(declaration), "missing global readout typography: " + declaration);
+  assert.ok(css.includes(".sc-slider-control > .sc-slider-readout,\n.sc-fillbar-control > .sc-slider-readout"));
   assert.ok(!readout.includes("*.72"));
   assert.ok(!readout.includes("-.055em"));
   assert.ok(app.includes('readout.dataset.studioElement = "slider-value-readout"'));

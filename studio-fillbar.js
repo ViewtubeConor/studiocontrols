@@ -33,7 +33,17 @@
   }
 
   function valueRail(side) {
-    return '<span class="sc-number-face sc-fillbar-value-rail" data-rail="' + side + '" data-fillbar-value aria-hidden="true">' + DEFAULT_PROGRESS + '%</span>';
+    // Match the exact native output Element contract used by Slider Split Left/Right.
+    const readout = document.createElement("output");
+    readout.className = "sc-slider-readout sc-fillbar-value-rail";
+    readout.setAttribute("aria-live", "off");
+    readout.setAttribute("aria-label", "Progress current value");
+    readout.dataset.studioElement = "slider-value-readout";
+    readout.dataset.geometryException = "wide-readout-1-75";
+    readout.dataset.rail = side;
+    readout.dataset.fillbarValue = "";
+    readout.textContent = DEFAULT_PROGRESS + "%";
+    return readout;
   }
 
   function progressTrack({ download = false } = {}) {
@@ -51,7 +61,6 @@
     button.dataset.vtStudioButton = "true";
     button.dataset.vtStudioSplit = variant.split;
     button.dataset.split = variant.split;
-    button.dataset.size = "standard";
     button.setAttribute("data-fillbar-variant", variant.id);
     button.setAttribute("data-fillbar-layout", variant.layout);
     button.dataset.progress = String(DEFAULT_PROGRESS);
@@ -73,7 +82,10 @@
       pieces.push(iconRail(variant.icon, "end"));
     }
 
-    button.innerHTML = pieces.join("");
+    pieces.forEach(piece => {
+      if (typeof piece === "string") button.insertAdjacentHTML("beforeend", piece);
+      else button.append(piece);
+    });
     button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
     return button;
   }
@@ -143,7 +155,7 @@
       '<div class="sc-section-head"><h2>STUDIO FILL BAR</h2><p>PROGRESS BAR · SHARED SPLIT-BUTTON FOUNDATION · EIGHT GLOBAL SIZE TIERS</p></div>' +
       '<div class="sc-variants sc-fillbar-variants">' +
       VARIANTS.map(variant =>
-        '<div class="sc-card-base sc-fillbar-specimen-card" data-fillbar-specimen="' + escapeHTML(variant.id) + '">' +
+        '<div class="sc-fillbar-specimen-card" data-fillbar-specimen="' + escapeHTML(variant.id) + '">' +
           '<div class="sc-label-base sc-fillbar-specimen-label">' + escapeHTML(variant.title) + '</div>' +
           '<div class="sc-stage-base sc-fillbar-stage" data-fillbar-stage="' + escapeHTML(variant.id) + '"></div>' +
         '</div>'
