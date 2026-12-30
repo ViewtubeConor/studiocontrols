@@ -22,3 +22,10 @@ test("thumbnail composition is a segmented collapsible module with a 16:9 mounta
  assert.ok(css.includes(".sc-thumbnail-module-preview-artwork"));
  assert.doesNotMatch(app,/YOUR THUMBNAIL|sc-thumbnail-module-play/);
 });
+test("shared thumbnail artwork matches the Thumbnail Strip silhouette and contains no playback overlay", async () => {
+ const art=await read("thumbnail-artwork.js");
+ assert.ok(art.includes('cx="124" cy="24" r="10"'));
+ assert.ok(art.includes('M0 90V66L34 38 62 62 92 34 160 80V90Z'));
+ assert.doesNotMatch(art, /<circle[^>]+r="17"|play|triangle|<path[^>]+75 37 L90 45/);
+ assert.doesNotMatch(art, /opacity="\.78"/);
+});
