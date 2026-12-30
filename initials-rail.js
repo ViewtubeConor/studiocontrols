@@ -15,7 +15,7 @@
   function create({ initials = "CB", ownerLabel = "Owner" } = {}) {
     const normalized = normalizeInitials(initials);
     const marker = document.createElement("span");
-    marker.className = "sc-control sc-initials-rail";
+    marker.className = "sc-control sc-button sc-initials-rail";
     marker.dataset.vtStudioControl = "true";
     marker.dataset.initialsRail = "true";
     marker.dataset.size = "standard";
