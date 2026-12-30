@@ -18,8 +18,8 @@ test("X action uses the canonical chevron stroke and has three negative flashes"
   assert.match(railCss, /stroke-width:var\(--sc-rail-chevron-stroke\)/);
   assert.match(railCss, /sc-rail-x-negative-flash 900ms/);
   assert.match(railCss, /8%, 18%, 48%, 58%, 88%, 96%/);
-  assert.match(app, /data-rail-square="x"/);
-  assert.match(app, /createXButton\(/);
+  assert.match(railJs, /addElement\(\s*"x-rail-button"/);
+  assert.match(railJs, /createXButton\(/);
 });
 
 test("number controls and sliders share the canonical reset factory", () => {
