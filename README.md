@@ -67,9 +67,9 @@ npm test
 - `reference-html/vault/vault-card-field-toolbox-switches.html` — standalone source-backed Card Fields and Toolboxes composition reference
 - `docs/vault-studio-components.md` — Vault component source mapping, ownership, interaction contracts and acceptance gates
 - `reference-html/vault/vault-studio-components-reconstruction.html` — standalone exploratory Vault component reconstruction
-- `closeable-badges.js` / `closeable-badges.css` — canonical closeable tag specimen; the source of truth for its pill and circular X action
-- `editable-closeable-badges.js` / `editable-closeable-badges.css` — clones the canonical Tags subgroup 2 badge and inserts a pencil button using the exact same circular close-button class and geometry
-- `docs/editable-closeable-badge.md` — editable tag anatomy, source reuse, API and verification contract
+- `closeable-badges.js` / `closeable-badges.css` — canonical VIDEO badge specimen; X circle/glyph ratios and 2.34 stroke match the ViewTube application
+- `editable-closeable-badges.js` / `editable-closeable-badges.css` — VIDEO editable/ranked variants; pencil glyph is slightly larger with a subtly lighter stroke, and five rank samples use the official rank-color resolver
+- `docs/editable-closeable-badge.md` — VIDEO badge anatomy, ViewTube X parity, pencil refinement, rank variants, source reuse, API and verification contract
 - `docs/studio-spectrum-tag-system.md` — source contract, alphabetical interpolation and exception geometry
 - `docs/studio-badge-system.md` — badge primitives, split layouts and badge-switch composition
 - `docs/interactive-checklist-composition.md` — checklist anatomy, source references and exact component size tiers
