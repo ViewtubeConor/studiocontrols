@@ -317,6 +317,8 @@
     return root;
   }
 
+  window.StudioSlider = Object.freeze({ create: createStudioSlider, createValueSplit: createSliderValueSplit });
+
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='sliders']")) return;
   const section = document.createElement("section");
@@ -340,5 +342,4 @@
     examples.append(specimen);
   });
   host.append(section);
-  window.StudioSlider = Object.freeze({ create: createStudioSlider, createValueSplit: createSliderValueSplit });
 })();
