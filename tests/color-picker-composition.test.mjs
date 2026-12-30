@@ -9,7 +9,7 @@ const docs = readFileSync(new URL("../docs/vault-studio-components.md", import.m
 test("Color Components includes standard and split-left picker shell designs", () => {
   assert.match(app, /color-picker-composition/);
   assert.match(app, /color-picker-composition-split-left/);
-  assert.match(app, /data-split.*left|dataset\.split\s*=\s*"left"/);
+  assert.match(app, /split==="left"/);
   assert.match(app, /StudioIcon\.rail\("eyedropper",\s*"start"\)/);
 });
 
