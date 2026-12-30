@@ -3,7 +3,7 @@
 This file routes task classes to concise playbooks. It does not require every task to use every reference.
 
 ## Create a primitive
-Read: docs/studio-controls-design-system-foundation.md, docs/studio-controls-authoring-guide.md, docs/studio-controls-global-defaults-and-exception-index.md, primitive-engineering.md, building-blocks.md, global-defaults.md, unified-source-architecture.md.
+Read: `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`, `docs/studio-controls-authoring-guide.md`, `agent-operating-manual.md`, `design-classification-decision-tree.md`, `primitive-engineering.md`, `building-blocks.md`, `global-defaults.md`, and `unified-source-architecture.md`.
 1. Define task, purpose, contract and states.
 2. Search for existing primitive/variant/composition.
 3. Identify canonical shared sources and family owner.
@@ -23,7 +23,7 @@ Read: primitive-engineering.md, component-family-engineering.md, variance-protoc
 6. Document the public variant contract.
 
 ## Create a module or nested composition
-Read: docs/studio-controls-design-system-foundation.md, docs/studio-controls-authoring-guide.md, composition-architecture.md, composition-design-and-scaling-system.md, composition-ownership-and-layout.md, building-blocks.md, css-ownership-map.md.
+Read: `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`, `docs/studio-controls-authoring-guide.md`, `agent-operating-manual.md`, `design-classification-decision-tree.md`, `composition-architecture.md`, `composition-design-and-scaling-system.md`, `composition-ownership-and-layout.md`, `building-blocks.md`, and `css-ownership-map.md`.
 1. Identify child primitives and composition responsibility.
 2. Assign perimeter, divider and interaction ownership.
 3. Define header/body/footer and open/closed states.
@@ -100,4 +100,29 @@ Read: pr-reconciliation.md and templates/pr-reconciliation-record.md.
 9. Verify final PR status and report unresolved work.
 
 ## Documentation-only work
-Read the Foundation for architecture/taxonomy, the Global Defaults & Exception Index for values/exceptions, and the Authoring Guide for process. Load specialist references only for the concern they own. Inspect current source for factual claims, update related navigation and registries, reconcile duplicate or stale guidance, check links, and avoid presenting historical notes as current authority.
+Read the Global Source of Truth for global rules, the Agent Operating Manual for the workflow, the classification decision tree for taxonomy, and the Authoring Guide for repository-specific conventions. Load specialist references only for the concern they own. Inspect current source for factual claims, update related navigation and registries, reconcile duplicate or stale guidance, check links, and avoid presenting historical notes as current authority.
+
+
+## Create a compound assembly
+
+Read: `building-blocks.md`, `component-family-engineering.md`, `composition-ownership-and-layout.md`, and both component owners.
+1. Confirm that exactly two independently existing components participate.
+2. Verify that both use the same canonical tier in the reference configuration.
+3. Confirm they connect directly and share one continuous outer perimeter.
+4. Assign the shared perimeter and seam/divider to one owner.
+5. Preserve each component's semantics, value/state, accessibility, and internal geometry.
+6. If any qualification fails, classify the result as a composition or other appropriate structure instead.
+
+## Discover and assemble building blocks
+
+Use this route when a request introduces a new design, combines existing controls, proposes a compound, or asks whether something should become an Element, primitive, component, module, or composition.
+
+1. Read [Building Blocks](./building-blocks.md) and perform a source/test reuse scan before proposing a new identity.
+2. Classify the design using the existing taxonomy. Treat “building block” only as a reuse role; do not create a new hierarchy layer.
+3. Check whether an existing Element, primitive, component, family variant, module, or composition already satisfies the task.
+4. Apply the strict Compound test only to exactly two existing same-tier components that connect and share one continuous outer perimeter. Otherwise use the actual module/composition structure.
+5. For compositions, define the structural reference tier independently from child tiers, preserve immutable child origins, and use only the existing sizing policies/resolver.
+6. Record canonical source, parent/consumer relationships, dependencies, ownership, exceptions, versions/variants/states, tests, and evidence in the source registry.
+7. Update only the specialist documents that own changed facts, then update the capability/README routes when navigation changes.
+
+**Verification:** confirm no duplicate canonical source was introduced; every relationship points to a real source or is explicitly marked unverified; compound perimeter ownership is singular; mixed-tier composition metadata remains deterministic; all affected links resolve.
