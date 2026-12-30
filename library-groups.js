@@ -17,8 +17,7 @@
         '[data-primitive="StudioVaultAspectRatioButtons"]',
       ],
       specimenTitles: {
-        StudioPagination: "Pagination",
-        StudioFillBar: "Studio Fill Bar"
+        StudioPagination: "Pagination"
       }
     },
     {
