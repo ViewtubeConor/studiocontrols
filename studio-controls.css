@@ -2832,8 +2832,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   content:"";
   position:absolute;
   z-index:2;
-  top:var(--sc-radius);
-  bottom:var(--sc-radius);
+  inset-block:var(--sc-radius);
   right:calc(0px - var(--sc-stroke));
   width:var(--sc-stroke);
   background:var(--sc-border);
