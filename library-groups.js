@@ -162,6 +162,7 @@
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="studio-split-badges"]',
         '[data-primitive-family="badge-switch-composition"]',
+        '[data-primitive-family="video-catalog-icon-badges"]',
         '[data-primitive="StudioInitialsRail"]',
         '[data-primitive="StudioStatGrid"]'
       ],
