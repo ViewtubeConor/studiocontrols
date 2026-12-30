@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -51,4 +52,15 @@ test("the eight-tier token system remains the only sizing authority",()=>{
 });
 test("documentation records ownership, source mapping and acceptance gates",()=>{
  for(const phrase of ["Progress Bar","Import composition","Spectrum Strip","eight named tiers","Acceptance gates"]) assert.ok(docs.includes(phrase));
+});
+
+test("Vault component renderer parses as browser JavaScript",()=>{
+ const result=spawnSync(process.execPath,["--check",new URL("../vault-studio-components.js",import.meta.url).pathname],{encoding:"utf8"});
+ assert.equal(result.status,0,result.stderr);
+});
+test("Vault component stylesheet has balanced rule blocks",()=>{
+ assert.equal((css.match(/\\{/g)||[]).length,(css.match(/\\}/g)||[]).length);
+});
+test("Vault renderer loads after the canonical spectrum palette provider",()=>{
+ assert.ok(html.indexOf("./spectrum-tags.js")<html.indexOf("./vault-studio-components.js"));
 });
