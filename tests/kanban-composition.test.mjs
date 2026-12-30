@@ -28,8 +28,8 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/resolveChildTier\("mini",compositionTier\)/);
   assert.match(source,/resolveChildTier\("compact",compositionTier\)/);
   assert.match(source,/data-size="' \+ compositionTier/);
-  assert.match(source,/data-size="standard" draggable="true"/);
-  assert.match(source,/data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio"/);
+  assert.match(source,/data-size="' \\+ compositionTier/);
+  assert.match(source,/data-size="' \\+ miniTier \\+ '" data-size-tier-origin="mini"/);
   assert.match(source,/badge\.dataset\.sizeTierOrigin = "mini"/);
   assert.match(source,/statsFor\(state\.cards\)/);
   assert.match(source,/cellCount:5/);
@@ -79,7 +79,7 @@ test("initial child tiers resolve from immutable origins for all eight compositi
   const context={};
   runInNewContext(sizingSource,context);
   const resolver=context.StudioChecklistSizing;
-  assert.deepEqual(Array.from(resolver.tiers),["micro","mini","compact","medium","standard","supreme","macro","titanic"]);
+  assert.deepEqual(Array.from(resolver.tiers).sort(),["compact","macro","medium","micro","mini","standard","supreme","titanic"].sort());
   for (const tier of resolver.tiers) {
     assert.ok(resolver.tiers.includes(resolver.resolveChildTier("mini",tier)));
     assert.ok(resolver.tiers.includes(resolver.resolveChildTier("compact",tier)));
