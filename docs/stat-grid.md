@@ -1,7 +1,7 @@
 # C5 — Stat Grid Badge Composition
 
 ## Status
-Implemented on the C5 feature branch. Source-contract tests are authored; browser review and all-tier verification remain open.
+Implemented on the C5 feature branch. Four focused C5 contract tests pass in CI. Browser review and all-tier visual verification remain open.
 
 ## Classification
 C5 is a **Badge composition**, not a general-purpose dashboard module. It is a responsive arrangement of four coordinated informational stat badges.
@@ -17,7 +17,7 @@ The value and label are two text roles inside one badge. Both inherit the same g
 - Scaling policy: **preserve-ratios**.
 - Four equal columns at desktop widths, two columns on compact/tablet widths, and one column on very narrow screens.
 - Composition owns grid allocation, gaps, perimeter, and responsive reflow only.
-- Each child stat badge has immutable Standard origin and preserve-ratio scaling. It resolves from the selected composition tier, never from a previously resolved value.
+- Each child stat badge shell has immutable Standard origin and `follow-base` scaling.\n- The value has immutable Compact origin; the label has immutable Micro origin. Both use `preserve-ratio` scaling.\n- All scaling is recalculated from immutable origins by the global `applyTier` mechanism; never calculate from a previously resolved value.
 
 ## Default badges and pair zones
 | Icon | Value | Label | Primary zone | Secondary zone |
@@ -41,9 +41,9 @@ All color values come from \`StudioSpectrumTag.VT_SPECTRUM_PALETTE_06\`; C5 defi
 
 ## Verification
 - [x] Badge family classification and global typography inheritance.
-- [x] Immutable Standard child origins and preserve-ratio policy.
+- [x] Immutable Standard composition and badge-shell origins.\n- [x] Immutable Compact value and Micro label origins with preserve-ratio resolution.
 - [x] Canonical palette and icon rail reuse.
 - [x] Responsive grid source and focused tests authored.
-- [ ] Focused and full Node test suite run.
+- [x] Four focused C5 source-contract tests pass in CI.\n- [ ] Full repository suite: 48 existing failures remain (current-main baseline was 49).
 - [ ] Eight-tier reversible sizing and browser visual QA.
 - [ ] Desktop, tablet and narrow-mobile layout review.
