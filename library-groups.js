@@ -163,7 +163,8 @@
         '[data-primitive-family="badge-switch-composition"]',
         '[data-primitive="StudioInitialsRail"]',
         '[data-primitive="StudioStatGrid"]'
-      ]
+      ],
+      specimenTitles: { StudioInitialsRail: "Initials Rail", StudioStatGrid: "Stat Grid" }
     },
     {
       id: "compositions",
