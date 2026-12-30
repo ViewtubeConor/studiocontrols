@@ -59,7 +59,7 @@ test("Vault component renderer parses as browser JavaScript",()=>{
  assert.equal(result.status,0,result.stderr);
 });
 test("Vault component stylesheet has balanced rule blocks",()=>{
- assert.equal((css.match(/\\{/g)||[]).length,(css.match(/\\}/g)||[]).length);
+ assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length);
 });
 test("Vault renderer loads after the canonical spectrum palette provider",()=>{
  assert.ok(html.indexOf("./spectrum-tags.js")<html.indexOf("./vault-studio-components.js"));
