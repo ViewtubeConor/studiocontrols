@@ -20,7 +20,7 @@
   composition.dataset.size = "standard";
   composition.dataset.sizeTierScope = "composition";
   composition.dataset.sizeTierBase = "standard";
-  composition.dataset.sizeTierPolicy = "standard";
+  composition.dataset.sizeTierPolicy = "preserve-ratios";
   composition.dataset.sizeTierOrigin = "standard";
   composition.dataset.sizeTierScaling = "follow-base";
   composition.open = true;
