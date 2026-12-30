@@ -2,7 +2,7 @@
 
 Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For global rules, see `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`; for authoring workflow, see `docs/studio-controls-authoring-guide.md` and `references/agent-operating-manual.md`. Elements, primitives, implementation components, component families, modules and compositions have distinct responsibilities; do not create a duplicate merely to obtain a different presentation.
 
-## Direct primitive family
+## Direct browser-entry controls and modules
 
 The README and current app.js describe these core direct primitives:
 
