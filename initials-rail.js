@@ -12,8 +12,8 @@
     return initials;
   }
 
-  function create({ initials = "CB", ownerLabel = "Owner", shape = "rounded" } = {}) {
-    if (shape !== "rounded" && shape !== "pill") throw new TypeError("Initials Rail shape must be rounded or pill.");
+  function create({ initials = "CB", ownerLabel = "Owner", shape = "rectangular" } = {}) {
+    if (shape !== "rectangular" && shape !== "rounded" && shape !== "pill") throw new TypeError("Initials Rail shape must be rectangular or pill.");
     const normalized = normalizeInitials(initials);
     const marker = document.createElement("span");
     marker.className = "sc-control sc-button sc-initials-rail";
@@ -41,17 +41,17 @@
     section.dataset.sizeTierPolicy = "largest";
     section.dataset.primitive = "StudioInitialsRail";
     section.innerHTML =
-      '<div class="sc-section-head"><h2>C4 / Initials rail</h2><p>StudioInitialsRail · content-width initials · rounded / pill</p></div>' +
+      '<div class="sc-section-head"><h2>C4 / Initials rail</h2><p>StudioInitialsRail · content-width initials · rectangular / pill</p></div>' +
       '<div class="sc-initials-rail-variants" aria-label="Initials rail examples"></div>';
 
     const examples = section.querySelector(".sc-initials-rail-variants");
     ["CB", "JM", "AMY", "Q"].forEach((initials,index) => {
-      examples.append(create({ initials, shape:index % 2 ? "pill" : "rounded" }));
+      examples.append(create({ initials, shape:index % 2 ? "pill" : "rectangular" }));
     });
     host.append(section);
   }
 
-  window.StudioInitialsRail = Object.freeze({ create, mount, maxInitials: MAX_INITIALS, shapes: Object.freeze(["rounded","pill"]) });
+  window.StudioInitialsRail = Object.freeze({ create, mount, maxInitials: MAX_INITIALS, shapes: Object.freeze(["rectangular","pill"]) });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
   else mount();
