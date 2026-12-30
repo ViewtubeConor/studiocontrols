@@ -27,4 +27,5 @@ test("Rail Elements subgroup keeps the newer download and four-arrow specimens",
 test("Rail Elements subgroup uses complete individual borders for every specimen", () => {
   assert.match(railCss, /\.sc-rail-elements-gallery \.sc-reusable-element\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(railCss, /\.sc-rail-elements-gallery \.sc-reusable-element\s*\{[^}]*padding:\s*var\(--sc-space\)/s);
+  assert.match(railCss, /\.sc-rail-elements-gallery \.sc-reusable-element\s*\{[^}]*border-radius:\s*0/s);
 });
