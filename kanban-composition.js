@@ -67,7 +67,7 @@
   function priorityMarkup(card) {
     return window.StudioDividedCellButtons.create({
       split:"none", cellCount:5, value:card.priority, label:"Priority",
-      size:"compact", sizeTierOrigin:"compact", sizeTierScaling:"preserve-ratio"
+      size:"mini", sizeTierOrigin:"mini", sizeTierScaling:"preserve-ratio"
     });
   }
 
@@ -83,16 +83,16 @@
   }
 
   function cardMarkup(card) {
-    const tags = card.tags.map(tag => '<span class="sc-kanban-tag">' + escapeHTML(tag) + '</span>').join("");
+    const tags = card.tags.map(tag => '<span class="sc-kanban-tag" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(tag) + '</span>').join("");
     return '<article class="sc-kanban-card" data-card-id="' + escapeHTML(card.id) +
-      '" data-size="compact" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" draggable="true" tabindex="0" role="group" aria-label="' +
+      '" data-size="standard" draggable="true" tabindex="0" role="group" aria-label="' +
       escapeHTML(card.title + ". " + card.format + ". Priority " + card.priority + " of 5.") + '">' +
-      '<div class="sc-kanban-card-head"><span class="sc-kanban-format">' + escapeHTML(card.format) +
+      '<div class="sc-kanban-card-head"><span class="sc-kanban-format" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.format) +
       '</span><h3 class="sc-kanban-card-title">' + escapeHTML(card.title) + '</h3></div>' +
       '<div class="sc-kanban-priority">' + priorityMarkup(card) + '</div>' +
       '<div class="sc-kanban-card-foot">' + ownerBadge(card) +
       '<div class="sc-kanban-tags">' + tags + '</div>' +
-      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue">OVERDUE</span>' : "") +
+      (card.overdue && card.stage !== "published" ? '<span class="sc-kanban-overdue" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">OVERDUE</span>' : "") +
       '</div></article>';
   }
 
