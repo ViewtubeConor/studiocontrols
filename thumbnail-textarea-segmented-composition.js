@@ -14,13 +14,20 @@
   const composition = template.content.firstElementChild;
   if (!composition) return;
 
+  const shell = document.createElement("div");
+  shell.className = "sc-thumbnail-textarea-segmented-shell";
+  shell.dataset.primitive = "StudioThumbnailTextAreaSegmentedComposition";
+  shell.dataset.vtLibraryComponent = "StudioThumbnailTextAreaSegmentedComposition";
+  shell.dataset.size = "standard";
+  shell.dataset.sizeTierScope = "composition";
+  shell.dataset.sizeTierBase = "standard";
+  shell.dataset.sizeTierPolicy = "preserve-ratios";
+  shell.dataset.sizeTierOrigin = "standard";
+  shell.dataset.sizeTierScaling = "follow-base";
+  shell.append(composition);
+
   composition.classList.add("sc-thumbnail-textarea-segmented-composition");
-  composition.dataset.primitive = "StudioThumbnailTextAreaSegmentedComposition";
-  composition.dataset.vtLibraryComponent = "StudioThumbnailTextAreaSegmentedComposition";
   composition.dataset.size = "standard";
-  composition.dataset.sizeTierScope = "composition";
-  composition.dataset.sizeTierBase = "standard";
-  composition.dataset.sizeTierPolicy = "preserve-ratios";
   composition.dataset.sizeTierOrigin = "standard";
   composition.dataset.sizeTierScaling = "follow-base";
   composition.open = true;
@@ -48,7 +55,7 @@
   titleInput.dataset.sizeTierOrigin = "standard";
   titleInput.dataset.sizeTierScaling = "follow-base";
   titleInput.setAttribute("aria-label", "Composition title");
-  composition.insertBefore(titleInput, body);
+  shell.insertBefore(titleInput, composition);
 
   const sourceThumbnail = host.querySelector('[data-primitive="StudioThumbnailSegmentedModule"] .sc-thumbnail-module-preview');
   const sourceSegments = host.querySelector('[data-primitive="StudioThumbnailSegmentedModule"] .sc-thumbnail-module-segments');
@@ -108,11 +115,11 @@
       node.dataset.sizeTierScaling = "follow-base";
     });
   };
-  setStandardSizeTree(composition);
-  composition.dataset.sizeTierBase = "standard";
-  composition.dataset.sizeTierPolicy = "preserve-ratios";
+  setStandardSizeTree(shell);
+  shell.dataset.sizeTierBase = "standard";
+  shell.dataset.sizeTierPolicy = "preserve-ratios";
 
-  host.append(composition);
+  host.append(shell);
 
   const beginTitleEdit = (event) => {
     event?.preventDefault();
