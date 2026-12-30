@@ -179,7 +179,7 @@
     const componentPicker = family === "multiline"
       ? pickerMarkup("component", "COMPONENT", componentOptions, state.component)
       : doubleSideMarkup("sc-fl-single-control");
-    const designOptions = family === "multiline" ? DESIGN_OPTIONS.map(({label}) => label) : DESIGN_OPTIONS.slice(0,3).map(({label}) => label);
+    const designOptions = family === "multiline" ? DESIGN_OPTIONS.map(({label}) => label) : DESIGN_OPTIONS.slice(0,4).map(({label}) => label);
     const designLabel = state.design === "side" ? "SIDE LABEL" : `${state.appearance === "open" ? "OPEN" : "BORDER"} LABEL · ${state.design.toUpperCase()}`;
     const labelConfig = doubleSideConfig({
       id: "sc-fl-label-design", centerLabel: "LABEL", centerSecondaryLabel: "POSITION",
