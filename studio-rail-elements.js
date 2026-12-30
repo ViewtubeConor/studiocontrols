@@ -98,7 +98,7 @@
       ? '<path d="M12 5v14M5 12h14"/>'
       : '<path d="M5 12h14"/>';
     const accessibleLabel = label || (action === "increase" ? "Add filled cell" : "Remove filled cell");
-    return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-rail-element="plus-minus" role="group" aria-label="' + accessibleLabel + '">' +
+    return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-rail-element="plus-minus">' +
       '<button type="button" class="sc-rail-chevron sc-rail-chevron--full sc-value-arrow sc-rail-element--plus-minus" data-chevron-button="true" data-chevron-stack="full" data-divided-step="' + (action === "increase" ? "1" : "-1") + '" aria-label="' + accessibleLabel.replace(/[&<>"]/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[character])) + '" ' + extra + '>' +
       '<svg class="sc-rail-chevron__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-rail-chevron-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + sign + '</svg></button></span>';
   }
