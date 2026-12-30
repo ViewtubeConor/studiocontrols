@@ -29,7 +29,6 @@
     copy.innerHTML='<h3>'+title+'</h3><p>'+description+'</p>';
     const stage=document.createElement("div");
     stage.className="sc-vault-design__stage";
-    stage.dataset.size="standard";
     stage.append(content);
     article.append(copy,stage);
     host.append(article);
@@ -142,7 +141,7 @@
   importProgress.querySelector(".sc-vault-progress__value").textContent="4/10";
   importProgress.setAttribute("aria-valuenow","40");
   const skipped=document.createElement("div");skipped.className="sc-vault-skipped";skipped.innerHTML='<span>SKIPPED 2</span><button type="button" aria-label="Retry skipped files">'+icon("retry")+'</button>';
-  importLayout.append(importDrop,importProgress,skipped);
+  importLayout.append(importDrop,importStatus,importProgress,skipped);
   row(compositions,"import-dropzone-layout","Import Drop Zone Layout","Drop surface, shared Progress Bar, skipped count and retry action assembled as one import composition.",importLayout,{category:"import"});
 
   const reel=document.createElement("div");reel.className="sc-vault-story-reel";
