@@ -76,8 +76,8 @@ test("StudioFillBar stylesheet has balanced rule blocks", () => {
 
 test("mount hydrates an existing heading-only StudioFillBar specimen instead of skipping it", () => {
   const mount = script.slice(script.indexOf("function mount()"), script.indexOf("globalThis.StudioFillBar"));
-  assert.match(mount, /let section\\s*=\\s*host\\.querySelector\\(/);
-  assert.match(mount, /if\\s*\\(!section\\)\\s*\\{/);
-  assert.match(mount, /stage\\.append\\(createControl\\(variant\\)\\)/);
-  assert.doesNotMatch(mount, /if\\s*\\(!host\\s*\\|\\|\\s*host\\.querySelector\\(/);
+  assert.match(mount, /let section\s*=\s*host\.querySelector\(/);
+  assert.match(mount, /if\s*\(!section\)\s*\{/);
+  assert.match(mount, /stage\.append\(createControl\(variant\)\)/);
+  assert.doesNotMatch(mount, /if\s*\(!host\s*\|\|\s*host\.querySelector\(/);
 });
