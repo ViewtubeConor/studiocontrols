@@ -45,3 +45,12 @@ This means two labels between palette stops receive smoothly interpolated colors
 - `spectrum-tags.js` — palette, alphabetical resolver, tag markup, and interactive specimen.
 - `spectrum-tags.css` — donor geometry and isolated specimen layout.
 - `tests/spectrum-tags.test.mjs` — palette, interpolation, markup, accessibility, and geometry contracts.
+
+## Library specimens
+
+The direct primitive catalog presents the complete 50-label alphabetical set twice:
+
+- **16px default** — the original dense metadata bracket.
+- **20px expanded** — the ViewTube expanded bracket, using 20px height, 16px type, 2px border, 5px radius, and 4px horizontal padding.
+
+Both rows use the same normalized label and spectrum identity, the same 12-color interpolation, and the same independent selectable state. Selecting a tag fills it with its full spectrum color and switches the text to black; toggling it off restores the 35%-white tint. The 20px version is a named Spectrum Tag size variant, not the global Mini tier applied to a generic badge.
