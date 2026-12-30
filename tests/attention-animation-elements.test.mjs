@@ -10,7 +10,7 @@ test("Download and four-arrow specimens are registered inside Elements > 03 Rail
   const html = await read("index.html");
   const reusableCss = await read("studio-reusable-elements.css");
 
-  const elements = groups.match(/id: "elements",[\s\S]*?specimens: \[([\s\S]*?)\]/)?.[1] || "";
+  const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"'));
   assert.match(elements, /StudioRailElements/);
   assert.doesNotMatch(elements, /StudioAttentionElements/);
   assert.doesNotMatch(groups, /StudioAttentionElements\?\.mountGallery/);
