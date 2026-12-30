@@ -8,7 +8,7 @@
     "#528FFA", "#A467F4", "#F55EFC", "#FF7AC8"
   ]);
 
-  // One authoritative mountain-and-sun thumbnail stand-in, shared with Video Catalog.
+  // Exact Studio thumbnail-strip artwork: paired palette colors, one sun dot and the original two-peak silhouette. Shared with Video Catalog; no playback overlay.
   function createPlaceholder(tone = 0) {
     const index = ((Math.trunc(Number(tone) || 0) % PALETTE.length) + PALETTE.length) % PALETTE.length;
     const base = PALETTE[index];
@@ -17,8 +17,6 @@
       '<rect width="160" height="90" fill="' + base + '"/>' +
       '<circle cx="124" cy="24" r="10" fill="' + accent + '"/>' +
       '<path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill="' + accent + '"/>' +
-      '<circle cx="80" cy="45" r="17" fill="#fff"/>' +
-      '<path d="M75 37 L90 45 L75 53 Z" fill="#000"/>' +
       '</svg>';
   }
 
