@@ -11,22 +11,8 @@
   isolation: isolate;
   cursor: pointer;
 }
-.sc-fillbar-control[data-fillbar-layout="icon-value"],
-.sc-fillbar-control[data-fillbar-layout="value-icon"] {
-  grid-template-columns: var(--sc-rail-size) minmax(0, 1fr) var(--sc-rail-size);
-}
-.sc-fillbar-control[data-fillbar-layout="icon-left"] {
-  grid-template-columns: var(--sc-rail-size) minmax(0, 1fr);
-}
-.sc-fillbar-control[data-fillbar-layout="icon-right"] {
-  grid-template-columns: minmax(0, 1fr) var(--sc-rail-size);
-}
 .sc-fillbar-control > .sc-rail {
   grid-row: 1;
-  width: var(--sc-rail-size);
-  min-width: var(--sc-rail-size);
-  max-width: var(--sc-rail-size);
-  height: 100%;
 }
 .sc-fillbar-control > .sc-rail[data-rail="start"] {
   grid-column: 1;
