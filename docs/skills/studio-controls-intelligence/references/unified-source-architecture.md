@@ -1,5 +1,8 @@
 # Unified source architecture
 
+> **Authority:** The [Studio Controls Global Source of Truth](../../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md) §11 is the normative contract for canonical ownership, import/load-graph rules and dependency direction. This reference supplies the detailed audit workflow and relationship-record practices; it must not create a competing token, settings, import or exception registry.
+
+
 ## Governing principle
 
 **One authoritative source, many consumers.**
