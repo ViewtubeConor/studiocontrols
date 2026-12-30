@@ -671,4 +671,5 @@
   box-sizing:border-box;
   padding:var(--sc-space);
   border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
 }
