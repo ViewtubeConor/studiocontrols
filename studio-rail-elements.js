@@ -386,11 +386,12 @@
   function mountRailElementsGallery() {
     if (typeof document.querySelector !== "function") return;
     const host = document.querySelector("#direct-primitives");
-    if (!host || host.querySelector('[data-primitive="StudioRailElements"]')) return;
+    if (!host || host.querySelector("[data-rail-elements-gallery]")) return;
 
     const section = document.createElement("section");
     section.className = "sc-section sc-reusable-elements sc-rail-elements-gallery";
     section.dataset.primitive = "StudioRailElements";
+    section.dataset.railElementsGallery = "true";
     section.dataset.subgroup = "03";
     section.dataset.subgroupTitle = "Rail Elements";
     section.innerHTML = `
@@ -459,6 +460,18 @@
         })
       );
     });
+
+    addElement(
+      "vertical-chevron-rail-actions",
+      "Vertical Chevron Rail Actions",
+      "A stacked up/down pair presented as one vertical action group, using the canonical shared chevron rail factory.",
+      createChevronRail({
+        side: "start",
+        directions: ["up", "down"],
+        railLabel: "Vertical chevron actions"
+      }),
+      { tierSupport: "all-eight" }
+    );
 
     ["left", "right"].forEach(direction => {
       const firstLast = direction === "left" ? "First" : "Last";
