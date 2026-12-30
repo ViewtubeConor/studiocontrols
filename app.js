@@ -424,6 +424,7 @@ const StudioUploadFrameVariants = (id) => [
   '<div class="sc-upload-variant-grid">',
   '<div class="sc-upload-variant"><div class="sc-upload-variant-label">STANDARD</div>' + StudioUploadFrame(id, "default") + '</div>',
   '<div class="sc-upload-variant"><div class="sc-upload-variant-label">PUBLISHER</div>' + StudioUploadFrame(id + "-publisher", "publisher") + '</div>',
+  '<div class="sc-upload-variant"><div class="sc-upload-variant-label">TIGHT REVEAL · METADATA</div>' + StudioUploadFrame(id + "-metadata", "metadata") + '</div>',
   '</div>'
 ].join("");
 const VIDEO_CATALOG_SAMPLE = [
