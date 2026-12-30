@@ -35,7 +35,7 @@ button.sc-calendar-thumbnail-event-chip {
   flex:0 0 auto;
   align-self:stretch;
   place-items:center;
-  width:auto;
+  width:calc(var(--sc-height) * 16 / 9);
   height:100%;
   min-width:0;
   overflow:hidden;
