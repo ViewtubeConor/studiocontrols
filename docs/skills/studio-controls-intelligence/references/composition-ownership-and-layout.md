@@ -76,3 +76,16 @@ Use `minmax(0, 1fr)`, `min-width: 0`, and overflow rules deliberately. Responsiv
 - Shared geometry is inherited from canonical component sources.
 - All child controls retain their own semantics and behavior.
 - Composition layout accommodates child sizing rather than overriding it.
+
+## Shared-perimeter Compound assemblies
+
+A **Compound** is the specific two-component assembly defined in [Building Blocks](./building-blocks.md): two existing components at the same canonical tier, directly connected and sharing one continuous outer perimeter. This is narrower than a general split arrangement or composition.
+
+For a qualifying Compound:
+- Each component retains its own semantics, value, internal geometry, focus, disabled/selected state, accessibility, and interaction unless a documented shared contract delegates a named property.
+- The assembly has exactly one perimeter owner. The shared edge/seam is rendered once; children must not stack duplicate borders or create a doubled stroke.
+- The perimeter owner is explicit in the assembly contract. Do not simulate ownership with consumer-specific negative offsets, transforms, or arbitrary overlap.
+- If a divider is required, identify whether it belongs to the assembly shell or one child. It must not be emitted by both.
+- Coordinated cross-child state or orchestration is composition-owned behavior; it does not absorb child semantics.
+
+If the design fails any Compound condition, use the ordinary component, module, or composition ownership model.
