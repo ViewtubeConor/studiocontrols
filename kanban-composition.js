@@ -88,7 +88,7 @@
       '" data-size="standard" draggable="true" tabindex="0" role="group" aria-label="' +
       escapeHTML(card.title + ". " + card.format + ". Priority " + card.priority + " of 5.") + '">' +
       '<div class="sc-kanban-card-head"><span class="sc-kanban-format" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.format) +
-      '</span><h3 class="sc-kanban-card-title">' + escapeHTML(card.title) + '</h3></div>' +
+      '</span><h3 class="sc-kanban-card-title" data-size="mini" data-size-tier-origin="mini" data-size-tier-scaling="preserve-ratio">' + escapeHTML(card.title) + '</h3></div>' +
       '<div class="sc-kanban-priority">' + priorityMarkup(card) + '</div>' +
       '<div class="sc-kanban-card-foot">' + ownerBadge(card) +
       '<div class="sc-kanban-tags">' + tags + '</div>' +
