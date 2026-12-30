@@ -110,13 +110,13 @@ test("FillBar value split reuses the Slider Split Left and Right factories", () 
   assert.match(script, /window\.StudioSlider\.createValueSplit\(/);
   assert.match(script, /data-layout.*left|layout:\s*"left"/s);
   assert.match(script, /data-layout.*right|layout:\s*"right"/s);
-  assert.match(script, /\.sc-slider-readout/);
+  assert.match(slider, /readout\.className = "sc-slider-readout"/);
   assert.match(script, /\.sc-word-rail/);
   assert.doesNotMatch(script, /sc-fillbar-value-rail/);
 });
 
 test("FillBar split-left and split-right use the slider geometry contract", () => {
-  assert.match(script, /className\s*=\s*"[^"]*sc-slider-control[^"]*sc-fillbar-control/);
+  assert.match(script, /className\s*=\s*"sc-control sc-fillbar-control"\s*\+\s*\(isSliderSplit\s*\?\s*" sc-slider-control"/);
   assert.match(script, /dataset\.layout\s*=\s*variant\.sliderLayout/);
   assert.match(css, /\.sc-fillbar-control\.sc-slider-control/);
   assert.doesNotMatch(css, /\.sc-fillbar-value-rail/);
