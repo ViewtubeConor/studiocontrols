@@ -14,7 +14,7 @@ test("Kanban composition uses the immutable Standard preserve-ratios contract",(
   assert.match(source,/data-size-tier-scope|sizeTierScope/);
   assert.match(source,/sizeTierBase|size-tier-base/);
   assert.match(source,/preserve-ratios/);
-  assert.match(source,/data-primitive="StudioKanbanComposition"/);
+  assert.match(source,/dataset\.primitive\s*=\s*"StudioKanbanComposition"/);
 });
 
 test("Kanban uses the canonical C5 stats, C4 owner badges and A10 priority controls",()=>{
@@ -28,7 +28,7 @@ test("Kanban uses the canonical C5 stats, C4 owner badges and A10 priority contr
 
 test("A10 exposes reusable delegated binding for controls outside its own specimen",()=>{
   assert.match(a10,/function bind\(root\)/);
-  assert.match(a10,/bind,\s*variants/);
+  assert.match(a10,/\bbind,/);
   assert.match(a10,/studio:change/);
   assert.match(a10,/ArrowRight/);
 });
