@@ -44,3 +44,11 @@ test("grid cells are empty and row and column boundaries follow shared split geo
   assert.match(css, /border-bottom:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
   assert.match(css, /border-right:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
 });
+
+
+test("grid header row equals module header face plus one seam stroke", async () => {
+  const css = await read("../module-controls.css");
+  assert.match(css, /grid-template-rows:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)\s+repeat\(3,var\(--sc-height\)\)/);
+  assert.match(css, /__heading\s*\{[^}]*height:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+  assert.match(css, /__icon\s*\{[^}]*height:\s*calc\(var\(--sc-rail-size\)\s*\+\s*var\(--sc-stroke\)\)/);
+});
