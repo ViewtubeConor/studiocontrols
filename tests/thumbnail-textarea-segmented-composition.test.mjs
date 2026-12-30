@@ -21,7 +21,7 @@ test("composition uses a Standard outer header and a Medium-reference interior",
   assert.ok(js.includes('composition.dataset.sizeTierBase = "medium"'));
   assert.ok(js.includes('composition.dataset.sizeTierPolicy = "preserve-ratios"'));
   for (const section of ['key: "thumbnail"', 'key: "textarea"', 'key: "segmented"']) assert.ok(js.includes(section));
-  assert.ok(js.includes("StudioThumbnailArtwork.createDetailed"));
+  assert.ok(js.includes("artwork.createDetailed"));
   assert.ok(js.includes("sc-module-body-textarea"));
   assert.ok(js.includes(".sc-thumbnail-module-segments"));
 });
