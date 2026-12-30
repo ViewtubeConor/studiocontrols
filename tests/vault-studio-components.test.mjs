@@ -72,3 +72,21 @@ test("Vault component stylesheet has balanced rule blocks",()=>{
 test("Vault renderer loads after the canonical spectrum palette provider",()=>{
  assert.ok(html.indexOf("./spectrum-tags.js")<html.indexOf("./vault-studio-components.js"));
 });
+
+test("Spectrum Strip is a continuous color surface without internal strokes",()=>{
+ assert.match(css,/\.sc-vault-spectrum button\s*\{[^}]*background:var\(--swatch\)/);
+ assert.doesNotMatch(css,/\.sc-vault-spectrum button\+button/);
+ assert.doesNotMatch(css,/\.sc-vault-spectrum button[^}]*border-left/);
+ assert.doesNotMatch(css,/\.sc-vault-spectrum button\[aria-pressed=true\]/);
+});
+test("Color Picker selection uses a tier-width white inset stroke",()=>{
+ assert.match(css,/\.sc-vault-swatch\[aria-pressed=true\]\s*\{[^}]*inset 0 0 0 var\(--sc-stroke\) #fff/s);
+ assert.doesNotMatch(css,/\.sc-vault-swatch\[aria-pressed=true\][^}]*outline:/);
+});
+test("Workbench Bar is one canonical design with tier-height and a split-value variant",()=>{
+ assert.ok(app.includes('"workbench-slider"'));
+ assert.doesNotMatch(app,/workbench-slider-(brightness|contrast|saturate|warmth|sharpen)/);
+ assert.match(css,/\.sc-vault-slider\s*\{[^}]*height:var\(--sc-height\)/);
+ assert.match(css,/\.sc-vault-slider__value\s*\{[^}]*sc-number-face/s);
+ assert.ok(app.includes('data-workbench-variant'));
+});
