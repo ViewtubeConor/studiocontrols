@@ -76,20 +76,27 @@
     row(elements,"progress-"+kind,names[i],"Canonical Progress Bar family · "+kind+" variant.",progress(kind,values[i]),{category:"progress"});
   });
 
-  const createWorkbenchSlider=(label,value)=>{
+  const createWorkbenchSlider=(label,value,variant="standard")=>{
     const line=document.createElement("label");
     line.className="sc-vault-slider";
-    const name=document.createElement("span");name.textContent=label;
+    line.dataset.workbenchVariant=variant;
+    const name=document.createElement("span");name.className="sc-vault-slider__label";name.textContent=label;
     const input=document.createElement("input");input.type="range";input.min="-100";input.max="100";input.step="1";input.value=String(value);input.setAttribute("aria-label",label);
-    const output=document.createElement("output");output.value=String(value);output.textContent=String(value);
+    const output=document.createElement("output");output.className="sc-number-face sc-vault-slider__value"+(variant==="split-rail"?" sc-vault-slider__value--rail":"");output.value=String(value);output.textContent=String(value);output.setAttribute("aria-label",label+" value");
     input.style.setProperty("--fill",((value+100)/200*100)+"%");
     input.addEventListener("input",()=>{output.value=input.value;output.textContent=input.value;input.style.setProperty("--fill",((Number(input.value)+100)/200*100)+"%");});
     line.append(name,input,output);
     return line;
   };
-  [["Brightness",0],["Contrast",20],["Saturate",-10],["Warmth",0],["Sharpen",30]].forEach(([label,value])=>{
-    row(elements,"workbench-slider-"+label.toLowerCase(),"Workbench "+label+" Bar","Standalone image-adjustment slider bar from source section 18.",createWorkbenchSlider(label,value),{category:"number-controls"});
-  });
+  const workbench=document.createElement("div");workbench.className="sc-vault-slider-list";
+  [["Brightness",0],["Contrast",20],["Saturate",-10],["Warmth",0],["Sharpen",30]].forEach(([label,value])=>workbench.append(createWorkbenchSlider(label,value)));
+  const splitWorkbench=document.createElement("div");splitWorkbench.className="sc-vault-slider-list sc-vault-slider-list--split";
+  splitWorkbench.append(createWorkbenchSlider("Brightness",0,"split-rail"));
+  const workbenchVariants=document.createElement("div");workbenchVariants.className="sc-vault-workbench-variants";
+  const standardVariant=document.createElement("div");standardVariant.className="sc-vault-workbench-variant";standardVariant.dataset.workbenchVariant="standard";standardVariant.append(workbench);
+  const splitVariant=document.createElement("div");splitVariant.className="sc-vault-workbench-variant";splitVariant.dataset.workbenchVariant="split-rail";splitVariant.append(splitWorkbench);
+  workbenchVariants.append(standardVariant,splitVariant);
+  row(elements,"workbench-slider","Workbench Slider Bar","One canonical tier-height adjustment bar, with a split-rail value variant using the shared Number Control value face.",workbenchVariants,{category:"number-controls"});
 
   const picker=document.createElement("div");picker.className="sc-vault-color-row";picker.setAttribute("role","group");picker.setAttribute("aria-label","Color picker");
   COLORS.forEach((color,i)=>{
