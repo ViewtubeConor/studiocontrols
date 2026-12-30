@@ -22,7 +22,7 @@
     const labelTier=sizing.resolveChildTier("micro",selectedTier);
     const badge=document.createElement("div");
     badge.className="sc-control sc-button sc-stat-badge sc-scope";
-    badge.dataset.size="standard";
+    badge.dataset.size=selectedTier;
     badge.dataset.sizeTierOrigin="standard";
     badge.dataset.sizeTierScaling="follow-base";
     badge.setAttribute("role","group");
