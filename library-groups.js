@@ -44,6 +44,19 @@
       ]
     },
     {
+      id: "unique-designs",
+      title: "Unique Designs",
+      icon: "shapes",
+      specimens: [
+        '[data-primitive="StudioVaultElements"]',
+        '[data-primitive="StudioVaultColorComponents"]'
+      ],
+      specimenTitles: {
+        StudioVaultElements: "Specialized Designs",
+        StudioVaultColorComponents: "Color Components"
+      }
+    },
+    {
       id: "overlays-feedback",
       title: "Overlays & Feedback",
       icon: "layers",
