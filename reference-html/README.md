@@ -102,6 +102,7 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Buttons
 
 - `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
+- `buttons/rounded-section-segmented-button-group.html` — standalone eight-tier specimen for individually rounded button sections with shared, radius-inset vertical seams; exploratory reference created 2026-12-30.
 - Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
 
 
