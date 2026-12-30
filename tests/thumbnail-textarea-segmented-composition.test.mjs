@@ -50,13 +50,18 @@ test("composition script parses and loads after dependencies and before library 
   assert.ok(html.includes("./thumbnail-textarea-segmented-composition.css"));
 });
 
-test("composition uses native inner-section disclosures and canonical rails, not hand-built multi-section rails", async () => {
+test("interior is the canonical StudioMultiSectionModule with a StudioTopSplitTextAreaModule section body", async () => {
   const js = await read("../thumbnail-textarea-segmented-composition.js");
-  assert.match(js, /createElement\("details"\)/);
-  assert.ok(js.includes('className = "sc-inner-section sc-composition-inner-section"'));
-  assert.ok(js.includes("icons.innerRail"));
-  assert.doesNotMatch(js, /cloneNode\(true\)[\s\S]{0,180}sc-composition-section-rail/);
-  assert.doesNotMatch(js, /addEventListener\("click", \(event\) => \{[\s\S]*?sectionHeader/);
+  const app = await read("../app.js");
+  assert.ok(js.includes("factory.multiSection"));
+  assert.ok(js.includes("factory.topSplitTextArea"));
+  assert.ok(js.includes('key:"textarea"'));
+  assert.ok(app.includes("multiSection: StudioMultiSectionModule"));
+  assert.ok(app.includes("topSplitTextArea: StudioTopSplitTextAreaModule"));
+  assert.ok(app.includes("section.content"));
+  assert.ok(app.includes('data-vt-library-component="StudioMultiSectionModule"'));
+  assert.doesNotMatch(js, /createElement\("details"\)/);
+  assert.doesNotMatch(js, /sc-inner-section/);
 });
 
 test("composition CSS has no invalid trailing-comma selector lists and leaves child geometry canonical", async () => {
@@ -85,7 +90,9 @@ test("all composition descendants are explicitly normalized to Standard without 
   const css = await read("../thumbnail-textarea-segmented-composition.css");
   assert.ok(js.includes('node.dataset.size = "standard"'));
   assert.ok(js.includes('node.dataset.sizeTierOrigin = "standard"'));
-  assert.ok(css.includes("var(--sc-standard-height)"));
+  assert.ok(css.includes("var(--sc-standard-focus)"));
+  const tokens = await read("../tokens.css");
+  assert.ok(tokens.includes('[data-size="standard"]'));
   assert.ok(css.includes("aspect-ratio:16 / 9"));
   assert.doesNotMatch(css, /--sc-medium-(?:height|stroke|radius|font|text-stroke|icon-stroke)/);
 });
