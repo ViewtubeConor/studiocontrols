@@ -34,9 +34,9 @@ A tool is organized around helping a user complete a meaningful task and may con
 - **Yes:** classify the overall experience as a **Tool**. Classify its internal parts separately.
 - **No:** continue.
 
-### Question 3 — Is it a coordinated arrangement of multiple existing or newly defined building blocks?
+### Question 3 — Is it a coordinated arrangement of multiple building blocks at the composition level?
 
-A composition coordinates two or more Elements, primitives, components, modules, or compounds into an intentional layout or experience.
+A composition coordinates two or more independently meaningful Elements, primitives, components, modules, or compounds into an intentional layout or experience. Do not classify the internal anatomy of one complete control as a composition merely because that control is built from several Elements or DOM parts.
 
 - **Yes:** classify the arrangement as a **Composition**. Its children may have different canonical tiers. Give the composition its own reference tier based on the structure's identity, not its largest child. Continue to the compound test only if the arrangement is exactly a two-component shared-perimeter assembly.
 - **No:** continue.
