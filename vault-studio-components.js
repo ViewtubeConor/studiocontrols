@@ -57,7 +57,7 @@
     }
     const output=document.createElement("span");
     output.className="sc-vault-progress__value";
-    output.textContent=kind==="done"?"DONE":kind==="segmented"?"30%":value+"%";
+    output.textContent=kind==="done"?"DONE":value+"%";
     el.append(rail,track,output);
     return el;
   };
@@ -78,7 +78,8 @@
     const name=document.createElement("span");name.textContent=label;
     const input=document.createElement("input");input.type="range";input.min="-100";input.max="100";input.value=String(value);input.setAttribute("aria-label",label);
     const output=document.createElement("output");output.value=String(value);output.textContent=String(value);
-    input.addEventListener("input",()=>{output.value=input.value;output.textContent=input.value;});
+    input.style.setProperty("--fill",((value+100)/200*100)+"%");
+    input.addEventListener("input",()=>{output.value=input.value;output.textContent=input.value;input.style.setProperty("--fill",((Number(input.value)+100)/200*100)+"%");});
     line.append(name,input,output);sliderHost.append(line);
   });
   row(elements,"workbench-slider-bars","Workbench Slider Bars","Five individually reusable adjustment tracks. Range values remain independently editable.",sliderHost,{category:"number-controls"});
@@ -153,6 +154,7 @@
   importProgress.querySelector(".sc-vault-progress__value").textContent="4/10";
   importProgress.setAttribute("aria-valuenow","40");
   const skipped=document.createElement("div");skipped.className="sc-vault-skipped";skipped.innerHTML='<span>SKIPPED 2</span><button type="button" aria-label="Retry skipped files">'+icon("retry")+'</button>';
+  skipped.querySelector("button").addEventListener("click",()=>{importStatus.textContent="Retry requested; the consuming importer handles the retry workflow.";importLayout.dispatchEvent(new CustomEvent("studiovault:retry-skipped",{bubbles:true}));});
   importLayout.append(importDrop,importStatus,importProgress,skipped);
   row(compositions,"import-dropzone-layout","Import Drop Zone Layout","Drop surface, shared Progress Bar, skipped count and retry action assembled as one import composition.",importLayout,{category:"import"});
 
