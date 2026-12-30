@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const source=readFileSync(new URL("../kanban-composition.js",import.meta.url),"utf8");
+const css=readFileSync(new URL("../kanban-composition.css",import.meta.url),"utf8");
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const groups=readFileSync(new URL("../library-groups.js",import.meta.url),"utf8");
+const a10=readFileSync(new URL("../divided-cell-buttons.js",import.meta.url),"utf8");
+const c4=readFileSync(new URL("../initials-rail.js",import.meta.url),"utf8");
+const c5=readFileSync(new URL("../stat-grid.js",import.meta.url),"utf8");
+
+test("Kanban composition uses the immutable Standard preserve-ratios contract",()=>{
+  assert.match(source,/data-size-tier-scope|sizeTierScope/);
+  assert.match(source,/sizeTierBase|size-tier-base/);
+  assert.match(source,/preserve-ratios/);
+  assert.match(source,/data-primitive="StudioKanbanComposition"/);
+});
+
+test("Kanban uses the canonical C5 stats, C4 owner badges and A10 priority controls",()=>{
+  assert.match(source,/StudioStatGrid\.create/);
+  assert.match(source,/StudioInitialsRail\.create/);
+  assert.match(source,/StudioDividedCellButtons\.create/);
+  assert.match(source,/data-size-tier-origin/);
+  assert.match(source,/data-size-tier-scaling/);
+  assert.match(source,/StudioDividedCellButtons\.bind/);
+});
+
+test("A10 exposes reusable delegated binding for controls outside its own specimen",()=>{
+  assert.match(a10,/function bind\(root\)/);
+  assert.match(a10,/bind,\s*variants/);
+  assert.match(a10,/studio:change/);
+  assert.match(a10,/ArrowRight/);
+});
+
+test("Kanban is registered under Compositions and loads after all three donors",()=>{
+  const compositions=groups.slice(groups.indexOf('id: "compositions"'));
+  assert.match(compositions,/StudioKanbanComposition/);
+  assert.ok(html.indexOf("divided-cell-buttons.js")<html.indexOf("kanban-composition.js"));
+  assert.ok(html.indexOf("initials-rail.js")<html.indexOf("kanban-composition.js"));
+  assert.ok(html.indexOf("stat-grid.js")<html.indexOf("kanban-composition.js"));
+  assert.ok(html.indexOf("kanban-composition.js")<html.indexOf("library-groups.js"));
+  assert.ok(html.includes("kanban-composition.css"));
+});
+
+test("Kanban layout owns board structure but inherits global geometry and text tokens",()=>{
+  assert.match(css,/grid-template-columns/);
+  assert.match(css,/var\(--sc-height\)/);
+  assert.match(css,/var\(--sc-stroke\)/);
+  assert.match(css,/var\(--sc-radius\)/);
+  assert.doesNotMatch(css,/font-size\s*:\s*\d/);
+  assert.doesNotMatch(css,/height\s*:\s*\d+px/);
+});
