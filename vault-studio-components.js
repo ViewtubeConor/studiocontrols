@@ -35,6 +35,7 @@
     return article;
   };
   const progress=(kind,value,label)=>{
+    value=Math.max(0,Math.min(100,Number(value)||0));
     const names={upload:"Upload",segmented:"Segmented",done:"Done",queued:"Queued"};
     const el=document.createElement("div");
     el.className="sc-vault-progress";
@@ -137,6 +138,17 @@
   const importDrop=dropZone.cloneNode(true);
   importDrop.querySelector("input").value="";
   importDrop.querySelector("strong").textContent="DROP FILES, FOLDERS OR ZIPS";
+  const importInput=importDrop.querySelector("input");
+  const importStatus=document.createElement("output");
+  importStatus.className="sc-vault-file-status";
+  importStatus.setAttribute("aria-live","polite");
+  importDrop.addEventListener("click",e=>{if(e.target!==importInput)importInput.click();});
+  importDrop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();importInput.click();}});
+  ["dragenter","dragover"].forEach(type=>importDrop.addEventListener(type,e=>{e.preventDefault();importDrop.classList.add("is-over");}));
+  ["dragleave","drop"].forEach(type=>importDrop.addEventListener(type,e=>{e.preventDefault();importDrop.classList.remove("is-over");}));
+  const reportImportFiles=files=>{importStatus.textContent=files.length?files.length+" item(s) ready to import":"";};
+  importInput.addEventListener("change",()=>reportImportFiles(importInput.files));
+  importDrop.addEventListener("drop",e=>{if(e.dataTransfer?.files?.length)reportImportFiles(e.dataTransfer.files);});
   const importProgress=progress("upload",40,"Upload");
   importProgress.querySelector(".sc-vault-progress__value").textContent="4/10";
   importProgress.setAttribute("aria-valuenow","40");
