@@ -28,8 +28,8 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--sc-height)*.24);
+  justify-content: flex-start;
+  gap: calc(var(--sc-height)*.2);
   min-width: 0;
   min-height: calc(var(--sc-height)*1.45);
   padding: calc(var(--sc-height)*.2) calc(var(--sc-height)*.24);
