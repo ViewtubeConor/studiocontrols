@@ -52,13 +52,13 @@
     button.dataset.vtStudioSplit = variant.split;
     button.dataset.split = variant.split;
     button.dataset.size = "standard";
-    button.dataset.fillbarVariant = variant.id;
-    button.dataset.fillbarLayout = variant.layout;
+    button.setAttribute("data-fillbar-variant", variant.id);
+    button.setAttribute("data-fillbar-layout", variant.layout);
     button.dataset.progress = String(DEFAULT_PROGRESS);
     button.setAttribute("aria-label", variant.download
       ? "Download. Activate to start downloading."
       : variant.title + ", 50 percent. Activate to fill.");
-    if (variant.download) button.dataset.fillbarDownload = "true";
+    if (variant.download) button.setAttribute("data-fillbar-download", "true");
 
     const pieces = [];
     if (variant.layout === "icon-value" || variant.layout === "icon-left" || variant.layout === "download") {
@@ -125,7 +125,7 @@
 
     const section = document.createElement("section");
     section.className = "sc-section sc-studio-fillbar-specimen";
-    section.dataset.primitive = "StudioFillBar";
+    section.setAttribute("data-primitive", "StudioFillBar");
     section.innerHTML =
       '<div class="sc-section-head"><h2>STUDIO FILL BAR</h2><p>PROGRESS BAR · SHARED SPLIT-BUTTON FOUNDATION · EIGHT GLOBAL SIZE TIERS</p></div>' +
       '<div class="sc-variants sc-fillbar-variants">' +
