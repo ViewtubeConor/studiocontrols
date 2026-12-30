@@ -22,6 +22,9 @@
     .replace(/"/g, "&quot;");
 
   function iconRail(icon, side) {
+    if (icon === "download") {
+      return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-fillbar-icon="download" aria-hidden="true"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path data-fillbar-arrow d="m7 10 5 5 5-5"/><path data-fillbar-arrow d="M12 15V3"/></svg></span>';
+    }
     if (globalThis.StudioIcon?.rail) return globalThis.StudioIcon.rail(icon, side, 'data-fillbar-icon="' + icon + '"');
     const fallback = {
       chart: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/>',
@@ -42,7 +45,7 @@
     readout.dataset.geometryException = "wide-readout-1-75";
     readout.dataset.rail = side;
     readout.dataset.fillbarValue = "";
-    readout.textContent = DEFAULT_PROGRESS + "%";
+    readout.textContent = String(DEFAULT_PROGRESS);
     return readout;
   }
 
@@ -97,11 +100,11 @@
     const label = button.querySelector("[data-fillbar-label]");
     if (!track || !fill) return;
 
-    if (button._fillbarTimer !== undefined) window.clearTimeout(button._fillbarTimer);
+    if (button._fillbarFrame !== undefined) window.cancelAnimationFrame(button._fillbarFrame);
     button.dataset.animating = "true";
     button.dataset.progress = "0";
     track.setAttribute("aria-valuenow", "0");
-    if (value) value.textContent = "0%";
+    if (value) value.textContent = "0";
     if (download && label) {
       label.textContent = "DOWNLOADING…";
       button.setAttribute("aria-label", "Downloading");
@@ -109,26 +112,33 @@
 
     fill.style.transition = "none";
     fill.style.width = "0%";
-    // Force the empty state to paint before the three-second transition begins.
+    // Paint the empty state before beginning the synchronized fill/value motion.
     void fill.offsetWidth;
+    const startedAt = performance.now();
     window.requestAnimationFrame(() => {
       fill.style.transition = "";
       fill.style.width = "100%";
-    });
+      const updateProgress = timestamp => {
+        const progress = Math.min(100, Math.round(((timestamp - startedAt) / DURATION_MS) * 100));
+        button.dataset.progress = String(progress);
+        track.setAttribute("aria-valuenow", String(progress));
+        if (value) value.textContent = String(progress);
+        if (progress < 100) {
+          button._fillbarFrame = window.requestAnimationFrame(updateProgress);
+          return;
+        }
 
-    button._fillbarTimer = window.setTimeout(() => {
-      track.setAttribute("aria-valuenow", "100");
-      button.dataset.progress = "100";
-      if (value) value.textContent = "100%";
-      delete button.dataset.animating;
-      if (download && label) {
-        label.textContent = "DOWNLOADED";
-        button.setAttribute("aria-label", "Downloaded");
-      } else {
-        button.setAttribute("aria-label", button.dataset.fillbarVariant + ", 100 percent. Activate to fill again.");
-      }
-      button._fillbarTimer = undefined;
-    }, DURATION_MS);
+        delete button.dataset.animating;
+        button._fillbarFrame = undefined;
+        if (download && label) {
+          label.textContent = "DOWNLOADED";
+          button.setAttribute("aria-label", "Downloaded");
+        } else {
+          button.setAttribute("aria-label", button.dataset.fillbarVariant + ", 100. Activate to fill again.");
+        }
+      };
+      button._fillbarFrame = window.requestAnimationFrame(updateProgress);
+    });
   }
 
   function mount() {
