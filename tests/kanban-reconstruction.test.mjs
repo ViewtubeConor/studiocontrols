@@ -85,6 +85,20 @@ test("standalone specimen is self-contained and keeps the system demo separate f
   assert.match(html, /selected A\/B\/C designs/);
 });
 
+test("C5 stat grid is new and scales its value and label from immutable child tiers", () => {
+  const c5 = html.slice(html.indexOf("add({id:'C5'"), html.indexOf("add({id:'C6'"));
+  const grid = html.slice(html.indexOf("function statGrid("), html.indexOf("function slot("));
+  assert.match(c5, /New four-cell Stat Grid composition|Stat Grid/i);
+  assert.match(grid, /scaledTier\('compact',size\)/);
+  assert.match(grid, /scaledTier\('micro',size\)/);
+  assert.match(grid, /data-size="\$\{valueTier\}"/);
+  assert.match(grid, /data-size="\$\{labelTier\}"/);
+  assert.match(html, /\.sv-stat-face\{[^}]*gap:calc\(var\(--h\)\*\.04\);padding:0 var\(--pad\)/);
+  assert.match(html, /\.sv-statgrid\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(html, /@media\(max-width:720px\)\{\.sv-statgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}\}/);
+  assert.doesNotMatch(html.slice(html.indexOf(".sv-statgrid{"), html.indexOf("/* ---- PROVISIONAL: segment meter")), /font-size:10px/);
+});
+
 test("C3 is a read-only segmented meter and C7 preserves keyboard movement", () => {
   const c3 = html.slice(html.indexOf("add({id:'C3'"), html.indexOf("add({id:'C4'"));
   const c7 = html.slice(html.indexOf("add({id:'C7'"), html.indexOf("add({id:'C8'"));
