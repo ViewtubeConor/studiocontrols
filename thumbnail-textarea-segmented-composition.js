@@ -217,7 +217,4 @@
   });
   titleInput.addEventListener("click", event => event.stopPropagation());
   titleInput.addEventListener("pointerdown", event => event.stopPropagation());
-  multi.addEventListener("click", event => {
-    if (event.target.closest(".sc-composition-section-header,[data-composition-segment]")) event.stopPropagation();
-  });
 })();
