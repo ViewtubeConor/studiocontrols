@@ -48,7 +48,7 @@ These are independent designs even when they share lower-level primitives:
 - **A10 is a new editable divided-section primitive.** Reconstruct the source's separated-section silhouette with canonical Studio geometry: tier-driven height, stroke, radius, internal dividers, focus and selected states. Preserve the donor's fill semantics: active sections are black; empty sections are a 50% primary mix. It is not `barToggle`, `StudioBarToggle`, or a wrapper around their cells.
 - **B6 is the read-only presentation of that new divided-section primitive.** It uses inert elements, not disabled buttons; expose a meaningful accessible image label and no tab stops. It preserves the same black-filled / 50%-primary-mix appearance.
 - **C2 is the vertical read-only orientation of the A10/B6 divided-section primitive.**
-- **A12 is a new and completely separate Kanban checklist composition.** It is not the existing Interactive Checklist. Build its own row and add-item interaction from shared Studio primitives; do not import, mount, wrap or inherit the existing Interactive Checklist composition. Its check and remove controls have immutable Compact origin tiers and resolve against the selected composition tier and Standard reference tier, using canonical tier outputs only.
+- **A12 is a new and completely separate Kanban checklist composition.** It is not the existing Interactive Checklist. Build its own row and add-item interaction from shared Studio primitives; do not import, mount, wrap or inherit the existing Interactive Checklist composition. Its check and remove controls use the shared square icon-button building block, have immutable Compact origin tiers, and resolve against the selected composition tier and Standard reference tier using canonical tier outputs only.
 - Sharing a primitive (for example, the Top Split Module, closeable tag, square icon button, split rail or text input) does not make the consuming compositions the same design. Composition identity and source ownership remain separate.
 
 `interactive-checklist.js` and its tests may remain untouched as a separate library composition. They are not evidence that A12 is already implemented.
@@ -121,6 +121,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Align closeable-tag size metrics with all eight canonical Studio tier metrics.
 - [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
 - [x] Label A12's accessible module count as tasks rather than the generic card count.
+- [x] Reuse the square icon-button building block for A12's compact-origin check and remove controls.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
 
