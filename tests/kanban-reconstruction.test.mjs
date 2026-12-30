@@ -28,6 +28,7 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("add({id:'A13'"));
   assert.match(a12, /new standalone Kanban checklist composition/i);
   assert.doesNotMatch(a12, /interactive-checklist\.js|interactive-checklist\.css/i);
+  assert.match(a12, /status:'PROVISIONAL'/);
   assert.match(a12, /initKanbanChecklist/);
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /sv-kcl-row/);
@@ -47,6 +48,7 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
 test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
   const a8 = html.slice(html.indexOf("add({id:'A8'"), html.indexOf("add({id:'A9'"));
   assert.match(a8, /New Kanban tag-editor composition/i);
+  assert.match(a8, /status:'PROVISIONAL'/);
   assert.match(a8, /initKanbanTagEditor/);
   const editor = html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist"));
   assert.match(editor, /module\(/);
@@ -65,6 +67,7 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
 test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cells", () => {
   const a10 = html.slice(html.indexOf("add({id:'A10'"), html.indexOf("add({id:'A11'"));
   const b6 = html.slice(html.indexOf("add({id:'B6'"), html.indexOf("add({id:'B7'"));
+  assert.match(a10, /status:'PROVISIONAL'/);
   assert.match(a10, /studioDivision/);
   assert.match(a10, /wireDivision/);
   assert.match(b6, /studioDivision/);
