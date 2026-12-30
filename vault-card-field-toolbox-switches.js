@@ -41,7 +41,7 @@
     return label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
   }
 
-  function createSetting(label, group, index) {
+  function createSetting(label, group) {
     const key = settingKey(label);
     const id = "vault-setting-" + group + "-" + key;
     const setting = document.createElement("div");
@@ -77,7 +77,7 @@
 
   function fillRow(group, labels) {
     const row = section.querySelector('[data-settings-row="' + group + '"]');
-    labels.forEach((label, index) => row.append(createSetting(label, group, index)));
+    labels.forEach((label) => row.append(createSetting(label, group)));
   }
 
   fillRow("card-fields", CARD_FIELDS);
