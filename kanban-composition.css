@@ -204,7 +204,7 @@
   padding:0 calc(var(--sc-height)*.136364);
   border:var(--sc-stroke) solid var(--sc-border);
   border-radius:var(--sc-radius);
-  background:var(--sc-secondary);
+  background:color-mix(in srgb,var(--sc-kanban-tag-color,var(--sc-secondary)) 35%,white);
   color:#000;
   font-size:var(--sc-font-size);
   font-weight:var(--sc-weight);
@@ -213,7 +213,7 @@
   text-transform:var(--sc-case);
 }
 .sc-kanban-overdue {
-  background:var(--sc-primary);
+  background:var(--sc-kanban-tag-color,var(--sc-primary));
 }
 .sc-kanban-empty {
   display:grid;
