@@ -489,8 +489,6 @@
       createIconButton({ label: "Search", iconMarkup: searchIcon })
     );
 
-
-
     addElement(
       "toolbox-transform-rail-button",
       "Toolbox Transform Rail Button",
@@ -498,8 +496,6 @@
       createToolboxTransformButton({ expanded: false, label: "Toggle toolbox expansion" }),
       { motion: "toolbox-spin-fade-600ms", tierSupport: "all-eight" }
     );
-
-
 
     list.append(fragment);
     host.append(section);
