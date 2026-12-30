@@ -162,7 +162,8 @@
         '[data-primitive-family="studio-split-badges"]',
         '[data-primitive-family="badge-switch-composition"]',
         '[data-primitive="StudioStatGrid"]'
-      ]
+      ],
+      specimenTitles: { StudioStatGrid: "Stat Grid" }
     },
     {
       id: "compositions",
