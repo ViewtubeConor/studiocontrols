@@ -2848,3 +2848,40 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   z-index:4;
   outline-offset:var(--sc-focus-offset);
 }
+
+
+/* Editable badge split input: badge appearance at rest, canonical input treatment
+   on hover/focus. The enclosing split shell and its rails retain global geometry. */
+.sc-input-variant-group { display:grid; gap:8px; min-width:0; }
+.sc-input-variant-group + .sc-input-variant-group { margin-top:14px; }
+.sc-input-variant-group .sc-input-variants { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; min-width:0; }
+.sc-input-variant-group .sc-input-row { min-width:0; }
+.sc-editable-badge-input {
+  background:var(--sc-primary)!important;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  -webkit-text-stroke:var(--sc-text-stroke) #000!important;
+  text-align:left!important;
+  cursor:text;
+  transition:background-color var(--sc-focus-fade) ease-out,color var(--sc-focus-fade) ease-out;
+}
+.sc-editable-badge-input:hover {
+  background:var(--sc-field-rest)!important;
+  color:var(--sc-primary)!important;
+  -webkit-text-fill-color:var(--sc-primary)!important;
+  -webkit-text-stroke-color:var(--sc-primary)!important;
+}
+.sc-editable-badge-input:focus,
+.sc-editable-badge-input:focus-visible {
+  background:var(--sc-field-focus)!important;
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  -webkit-text-stroke-color:#000!important;
+  text-align:left!important;
+}
+.sc-editable-badge-shell[data-editing="true"] .sc-editable-badge-input {
+  background:var(--sc-field-focus)!important;
+}
+@media(max-width:700px) {
+  .sc-input-variant-group .sc-input-variants { grid-template-columns:1fr; }
+}
