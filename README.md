@@ -107,3 +107,10 @@ The library inventory is organized by primary interaction family rather than by 
 12. **Compositions** — multi-primitive layouts and end-to-end composed workflows.
 
 A specimen has one primary inventory placement. A composition may also carry a secondary classification when its interaction contract belongs to another family. Publisher Bar is the explicit exception: its primary placement is **Dropdowns** because it is an anchored, expandable menu; it is also a **Composition** because its date/time scheduling surface composes several primitives. The Compositions group links to the same Publisher Bar specimen instead of mounting a duplicate. The `data-library-secondary-groups` attribute records this cross-classification for future inventory tooling.
+
+
+## VueTube source controls
+
+- `vue-tube-source-controls.js` / `vue-tube-source-controls.css` — active VueTube `StudioSplitAccordion`, `StudioCheckboxCard`, and `StudioResourceSplitButton` reconstructions, registered in their primary inventory groups and adapted to all eight global tiers.
+- `docs/vue-tube-source-controls.md` — source mapping, behavior, ownership and tier adaptation contract.
+- `tests/vue-tube-source-controls.test.mjs` — integration and source-contract tests for the three controls.
