@@ -19,8 +19,9 @@ For material design-system work:
 3. Read `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` for global defaults, tier metrics, geometry, appearance, states, inheritance, and exceptions.
 4. Read `docs/studio-controls-authoring-guide.md` for repository workflow.
 5. Classify the requested design with `design-classification-decision-tree.md`.
-6. Read only the specialist references that own the design's anatomy, implementation, scaling, behavior, or QA.
-7. Inspect the actual target-branch source, imports, consumers, tests, specimens, and active work before editing.
+6. For a material new design or contract change, use `../templates/design-specification.md` to record identity, ownership, dependencies, tiers, behavior, and verification needs.
+7. Read only the specialist references that own the design's anatomy, implementation, scaling, behavior, or QA.
+8. Inspect the actual target-branch source, imports, consumers, tests, specimens, and active work before editing.
 
 Do not read every reference indiscriminately. Do not skip a source that owns a property being changed. If a referenced file is missing, stale, or inconsistent, verify the repository and report the gap; do not invent its contents.
 
@@ -85,7 +86,7 @@ Choose reuse, configuration, extension, composition, or a genuinely new design. 
 
 ### Gate E — Specify ownership and contract
 
-Before a material implementation change, complete the applicable design specification using `design-specification-template.md`.
+Before a material implementation change, complete the applicable design specification using [`../templates/design-specification.md`](../templates/design-specification.md).
 
 Identify:
 - Canonical source owner.
@@ -126,7 +127,7 @@ For any newly created, redesigned, reconstructed, or materially revised HTML spe
 
 ### Gate H — Verify
 
-Use `verification-gates.md`. Select checks based on the actual change and its consumers. Distinguish source checks, automated tests, runtime behavior, visual inspection, responsive checks, accessibility checks, and CI.
+Use [`verification-gates.md`](verification-gates.md). Select checks based on the actual change and its consumers. Distinguish source checks, automated tests, runtime behavior, visual inspection, responsive checks, accessibility checks, and CI.
 
 A test passing is not visual certification. A screenshot is evidence only for the state and viewport shown. A prototype is not production confirmation.
 
@@ -186,7 +187,7 @@ Use isolated specimens and explicit provisional status. Compare meaningful alter
 
 - One authoritative source per owned value, geometry rule, API, or behavior.
 - Reuse relationships do not change the identity or ownership of the reused design.
-- The canonical global tier ladder is exactly: **Micro, Mini, Compact, Standard, Medium, Macro, Supreme, Titanic**. Consult `tokens.css` and the Global Source of Truth for exact metrics.
+- The canonical global tier ladder is exactly: **Micro, Mini, Compact, Medium, Standard, Supreme, Macro, Titanic**. Consult `tokens.css` and the Global Source of Truth for exact metrics.
 - Never infer a composition's reference tier from its largest child.
 - A composition reference tier is immutable design metadata; child original tiers are immutable origins.
 - Proportional sizing resolves from original child metrics and the composition reference tier, never from a previous resolved result.
