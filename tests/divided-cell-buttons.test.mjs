@@ -23,7 +23,7 @@ test("A10 inherits global tier geometry and palette tokens", () => {
   for (const token of ["--sc-height", "--sc-stroke", "--sc-radius", "--sc-font-size", "--sc-primary", "--sc-secondary"]) {
     assert.ok(css.includes(token), "missing "+token);
   }
-  assert.match(css, /data-size-tier-scope="specimen"/);
+  assert.match(source, /dataSizeTierScope = "specimen"/);
   assert.match(css, /var\(--sc-height\)/);
 });
 
