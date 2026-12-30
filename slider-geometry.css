@@ -96,7 +96,8 @@
 .sc-fillbar-control[data-fillbar-layout="value-icon"] {
   grid-template-columns:var(--sc-slider-readout-width) minmax(0,1fr) var(--sc-split-rail-track);
 }
-.sc-fillbar-control[data-fillbar-layout="icon-left"] {
+.sc-fillbar-control[data-fillbar-layout="icon-left"],
+.sc-fillbar-control[data-fillbar-layout="download"] {
   grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
 }
 .sc-fillbar-control[data-fillbar-layout="icon-right"] {
