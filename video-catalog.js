@@ -71,7 +71,31 @@
   };
 
   const standIn = (tone) => window.StudioThumbnailContainer.createPlaceholder(tone);
-  const tag = (iconKind, label, ariaLabel) => '<span class="vt-studio-split-left-spectrum-tag" role="img" aria-label="' + ariaLabel + '"><span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">' + icon(iconKind) + '</span><span class="vt-studio-split-left-spectrum-tag__text" aria-hidden="true">' + label + '</span></span>';
+  const tag = (iconKind, label, ariaLabel, size = "16px") => {
+    const expanded = size === "20px";
+    const classes = "vt-studio-split-left-spectrum-tag" + (expanded ? " is-20px" : "");
+    return '<span class="' + classes + '" role="img" aria-label="' + ariaLabel + '"><span class="vt-studio-split-left-spectrum-tag__icon" aria-hidden="true">' + icon(iconKind) + '</span><span class="vt-studio-split-left-spectrum-tag__text" aria-hidden="true">' + label + '</span></span>';
+  };
+
+  const createTagSizeSpecimen = () => {
+    const specimen = document.createElement("div");
+    specimen.className = "sc-video-catalog-tag-size-specimen";
+    specimen.innerHTML =
+      '<div class="sc-video-catalog-tag-size-specimen__heading">VIDEO CATALOG TAG SIZES</div>' +
+      '<div class="sc-video-catalog-tag-size-specimen__label">16PX · COMPACT METADATA</div>' +
+      '<div class="sc-video-catalog-option__tags sc-video-catalog-tag-size-row" data-video-catalog-tag-size="16px">' +
+        tag("eye", "128K", "128K views") +
+        tag("clock", "12:48", "Length 12:48") +
+        tag("calendar", "12/18/26", "Published 12/18/26") +
+      '</div>' +
+      '<div class="sc-video-catalog-tag-size-specimen__label">20PX · EXPANDED METADATA</div>' +
+      '<div class="sc-video-catalog-option__tags sc-video-catalog-tag-size-row" data-video-catalog-tag-size="20px">' +
+        tag("eye", "128K", "128K views", "20px") +
+        tag("clock", "12:48", "Length 12:48", "20px") +
+        tag("calendar", "12/18/26", "Published 12/18/26", "20px") +
+      '</div>';
+    return specimen;
+  };
 
   // Fixed double-split search input: X (clear) on the left rail, magnifier on the right rail.
   const searchField = (id) => inputField(id, "simple", "double")
@@ -332,7 +356,9 @@
 
   const legacy = document.querySelector('[data-vt-library-component="StudioVideoCatalogDropdown"]');
   if (legacy) {
-    legacy.replaceWith(create());
+    const catalog = create();
+    legacy.replaceWith(catalog);
+    catalog.after(createTagSizeSpecimen());
   } else {
     const host = document.querySelector("#direct-primitives");
     if (!host) return;
@@ -340,6 +366,7 @@
     section.className = "sc-section";
     section.innerHTML = '<div class="sc-section-head"><h2>VIDEO CATALOG DROPDOWN</h2><p>StudioVideoCatalogDropdown</p></div>';
     section.append(create());
+    section.append(createTagSizeSpecimen());
     host.append(section);
   }
 })();
