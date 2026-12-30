@@ -195,9 +195,8 @@ button.sv-tag{cursor:pointer}
 .sv-statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--stroke);background:#000;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden}
 .sv-stat{display:grid;grid-template-columns:var(--ri) minmax(0,1fr);background:var(--pair-a);color:#000;height:var(--ri)}
 .sv-stat .sv-rail{border-right:var(--stroke) solid #000}
-.sv-stat-face{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8px;min-width:0}
-.sv-stat-n{font-size:calc(var(--fs)*.6)}
-.sv-stat-l{font-size:10px;-webkit-text-stroke-width:.3px}
+.sv-stat-face{display:flex;flex-direction:column;justify-content:center;gap:calc(var(--h)*.04);padding:0 var(--pad);min-width:0}
+.sv-stat-l{-webkit-text-stroke-width:calc(var(--ts)*.3)}
 @media(max-width:720px){.sv-statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---- PROVISIONAL: segment meter ---- */
@@ -385,7 +384,7 @@ function module({title,icon,count,countLabel='cards',size='compact',zone,body,sp
 function meter(done,total,{size='mini',zone}={}){const N=Math.max(1,Math.min(total,10));let f=total?Math.round(done/total*N):0;if(done>0&&f===0)f=1;if(total&&done>=total)f=N;
  return `<div class="sv-t sv-meter" data-size="${size}" role="img" aria-label="${done} of ${total} tasks done" ${zs(zone)}><div class="sv-meter-seg">${[...Array(N)].map((_,i)=>`<i data-full="${i<f}"></i>`).join('')}</div><div class="sv-meter-n sv-txt">${done}/${total}</div></div>`;}
 function avatar(txt,size='mini',zone){return `<span class="sv-t sv-av sv-txt" data-size="${size}" role="img" aria-label="Owner ${esc(txt)}" ${zs(zone)}>${esc(txt)}</span>`;}
-function statGrid(stats,size='standard'){return `<div class="sv-t sv-statgrid" data-size="${size}">${stats.map(s=>`<div class="sv-stat" style="${zoneStyle(s.zone)}"><span class="sv-rail">${ico(s.icon)}</span><div class="sv-stat-face"><span class="sv-stat-n sv-txt">${s.n}</span><span class="sv-stat-l sv-txt">${esc(s.label)}</span></div></div>`).join('')}</div>`;}
+function statGrid(stats,size='standard'){const valueTier=scaledTier('compact',size),labelTier=scaledTier('micro',size);return `<div class="sv-t sv-statgrid" data-size="${size}">${stats.map(s=>`<div class="sv-stat" style="${zoneStyle(s.zone)}"><span class="sv-rail">${ico(s.icon)}</span><div class="sv-stat-face"><span class="sv-t sv-stat-n sv-txt" data-size="${valueTier}">${s.n}</span><span class="sv-t sv-stat-l sv-txt" data-size="${labelTier}">${esc(s.label)}</span></div></div>`).join('')}</div>`;}
 function slot(label='Drop here',over=false,size='compact'){return `<div class="sv-t sv-slot sv-txt" data-size="${size}" ${over?'data-over="true"':''} role="presentation"><span style="font-size:calc(var(--fs)*.6)">${esc(label)}</span></div>`;}
 
 /* ---------- dropdown ---------- */
