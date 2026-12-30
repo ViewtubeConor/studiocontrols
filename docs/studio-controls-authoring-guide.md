@@ -249,3 +249,21 @@ A complete delivery states:
 - docs/skills/studio-controls-intelligence/SKILL.md
 - docs/skills/studio-controls-stabilization/SKILL.md
 - docs/interactive-checklist-composition.md
+
+
+## 13. Taxonomy, building blocks and assembly
+
+Before creating or combining a design, use `docs/skills/studio-controls-intelligence/references/building-blocks.md` as the taxonomy and reuse crosswalk. **Building block** is a reuse role, not an additional taxonomy level. Preserve the existing classifications for Elements, primitives, components, component families, modules, compositions, and task-oriented tools. A specimen is an inspection artifact, not a production classification.
+
+Use the narrowest existing contract:
+- **Element:** recurring reusable feature intended to be consumed inside larger controls or layouts; not a complete task-oriented control.
+- **Primitive/component:** complete semantic control and its stable implementation/API.
+- **Component family:** related controls sharing task, interaction, anatomy, or canonical source ownership.
+- **Module:** reusable functional grouping with a module-level contract.
+- **Composition:** two or more building blocks arranged/orchestrated into an intentional design; child tiers may differ.
+- **Compound:** only the strict pattern of exactly two existing components at the same canonical tier, directly connected and sharing one continuous outer perimeter. Preserve both component contracts and give the shared perimeter/seam one owner.
+- **Tool:** a task-oriented user experience, usually assembled from modules/compositions.
+
+Keep **version** (redesign lineage), **variant** (supported configuration), **state** (runtime condition), **tier** (canonical size assignment), and **composition reference tier** (the structural baseline of the whole arrangement) separate. Choose a composition reference tier from the composition's structural identity, never from its largest child. Child original tiers remain immutable; use only the existing opt-in sizing policies and canonical resolver. Layout/reflow relationships do not create another scaling engine.
+
+Record reuse relationships by linking stable design identities to canonical sources, parents/consumers, dependencies, ownership, exceptions, tests, and evidence. Extend the existing source registry rather than duplicating API, token, CSS, or resolver values. The Intelligence references own the detailed crosswalk and composition-specific rules.
