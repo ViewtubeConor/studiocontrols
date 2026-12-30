@@ -12,7 +12,7 @@ This change extracts the following source designs into reusable Studio Controls 
 |---|---|---|
 | 3 | Progress Bar family: upload, segmented, completed, queued | Elements |
 | 6 | Drop Zone element and Import composition | Elements / Compositions |
-| 18 | Workbench adjustment slider bars | Elements; cross-classified Number Controls |
+| 18 | Workbench adjustment slider bars | Elements; cross-referenced from Number Controls |
 | 18 | Rounded aspect-ratio segmented button group | Buttons |
 | 17 | Individual numbered 16:9 storyboard thumbnail | Modules |
 | 17 | Multi-thumbnail storyboard reel | Compositions |
