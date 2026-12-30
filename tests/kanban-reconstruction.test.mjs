@@ -94,3 +94,16 @@ test("C3 is a read-only segmented meter and C7 preserves keyboard movement", () 
   assert.match(c7, /Alt\+Left\/Right/);
   assert.match(c7, /shells must not move|Shells must not move/i);
 });
+
+test("C1 Kanban card resolves its child primitives from immutable Mini origins across all eight composition tiers", () => {
+  const c1 = html.slice(html.indexOf("add({id:'C1'"), html.indexOf("add({id:'C2'"));
+  const card = html.slice(html.indexOf("function cardHTML("), html.indexOf("const KB="));
+  assert.match(c1, /tiers:ALL/);
+  assert.match(c1, /render:s=>/);
+  assert.match(c1, /compositionTier:s/);
+  assert.match(card, /scaledTier\('mini',compositionTier\)/);
+  assert.match(card, /studioDivision\(\{value:c\.prio/);
+  assert.match(card, /data-size="\$\{compositionTier\}"/);
+  assert.doesNotMatch(card, /class="sv-prio"|class="sv-card-top"[^>]*>\s*<div class="sv-prio"/);
+  assert.doesNotMatch(html, /\.sv-card\{[^}]*border:2px[^}]*border-radius:4px/);
+});
