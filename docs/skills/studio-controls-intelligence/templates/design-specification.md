@@ -6,7 +6,7 @@
 
 - **Name:**
 - **Stable identifier:**
-- **Primary classification:** Primitive / Element / Compound / Component implementation / Family / Module / Composition / Tool
+- **Primary classification:** Primitive / Element / Compound / Component implementation / Component Family / Module / Composition / Tool
 - **Reuse role:** Standalone / Building block / Both
 - **Status:** Proposed / PROVISIONAL / Approved design / Production / Deprecated
 - **Version lineage:**
