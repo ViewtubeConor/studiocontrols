@@ -11,13 +11,14 @@ The integration follows the pinned reconstruction at `reference-html/studio-cont
 - Immutable composition reference: **Standard**.
 - Tier policy: **preserve-ratios**.
 - Board structure, column widths, scrolling, card layout and responsive behavior belong to the composition.
+- Kanban card shells follow the selected composition tier; card child controls preserve immutable Mini origins.
 - A10, C4 and C5 remain the authoritative implementations for priority cells, owner identity badges and statistics.
 - All child tiers resolve from immutable origins using the shared global `applyTier` mechanism.
 
 ## Promoted building blocks
 | Design | Kanban role | Tier contract |
 |---|---|---|
-| A10 Divided Cell Buttons | Five-cell interactive priority control on each card | Compact origin, preserve-ratio |
+| A10 Divided Cell Buttons | Five-cell interactive priority control on each card | Mini origin, preserve-ratio |
 | C4 Initials Rail | Non-interactive owner identity badge | Mini origin, preserve-ratio |
 | C5 Stat Grid | Live totals, in-production, overdue and published metrics | Nested Standard-reference badge composition; value Compact and label Micro origins |
 
