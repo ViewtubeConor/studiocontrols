@@ -81,3 +81,15 @@ test("mount hydrates an existing heading-only StudioFillBar specimen instead of 
   assert.match(mount, /stage\.append\(createControl\(variant\)\)/);
   assert.doesNotMatch(mount, /if\s*\(!host\s*\|\|\s*host\.querySelector\(/);
 });
+
+test("Fill Bar previews use shared visible specimen foundations", () => {
+  for (const [hook, base] of [
+    ["sc-fillbar-specimen-card", "sc-card-base"],
+    ["sc-fillbar-specimen-label", "sc-label-base"],
+    ["sc-fillbar-stage", "sc-stage-base"]
+  ]) {
+    assert.match(script, new RegExp('class="[^"]*\\\\b' + base + '\\\\b[^"]*\\\\b' + hook + '\\\\b'));
+    assert.match(css, new RegExp('\\\\.' + base + '\\\\s*\\\\{'));
+  }
+  assert.match(sharedCss, /\.sc-card-base[^{]*\\{[^}]*padding:\\s*10px/s);
+});
