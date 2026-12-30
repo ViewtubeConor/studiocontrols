@@ -482,7 +482,8 @@
     disclosureRailMarkup,
     chevronSvg,
     doubleChevronSvg,
-    xSvg
+    xSvg,
+    mountGallery: mountRailElementsGallery
   });
 
   if (document.readyState === "loading") {
