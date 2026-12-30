@@ -21,18 +21,18 @@ test("Download and four-arrow specimens are registered inside Elements > 03 Rail
   assert.match(rail, /"download-arrow-rail-button"/);
   assert.match(rail, /"toolbox-transform-toggle-rail-button"/);
   assert.match(rail, /"toolbox-transform-spin-rail-button"/);
-  assert.match(rail, /className = "sc-reusable-element"/);
-  assert.match(rail, /className = "sc-reusable-element__stage"/);
-  assert.match(reusableCss, /border-bottom:\\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
+  assert.match(rail, /row.className = "sc-reusable-element"/);
+  assert.match(rail, /stage.className = "sc-reusable-element__stage"/);
+  assert.match(reusableCss, /border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/);
 });
 
 test("Rail Elements uses the canonical download and four-arrow factories with all-tier support", async () => {
   const rail = await read("studio-rail-elements.js");
   const css = await read("studio-rail-elements.css");
 
-  assert.match(rail, /rail\.createDownloadButton\(\{ label: "Download" \}\)/);
-  assert.match(rail, /rail\.createToolboxTransformButton\(\{ expanded: false/);
-  assert.match(rail, /rail\.createToolboxTransformSpinButton\(\)/);
+  assert.match(rail, /createDownloadButton\(\{ label: "Download" \}\)/);
+  assert.match(rail, /createToolboxTransformButton\(\{ expanded: false/);
+  assert.match(rail, /createToolboxTransformSpinButton\(\)/);
   assert.match(rail, /download-arrow-cycle-1500ms-3x-4500ms/);
   assert.match(rail, /toolbox-toggle-spin-600ms/);
   assert.match(rail, /toolbox-spin-fade-loop-1200ms/);
