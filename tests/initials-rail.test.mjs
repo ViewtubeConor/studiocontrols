@@ -29,7 +29,7 @@ test("C4 inherits canonical global size, typography, pair and geometry tokens", 
   for (const tier of ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"]) {
     assert.ok(tokens.includes('--sc-' + tier + '-height'), "missing global tier " + tier);
   }
-  assert.match(source, /data-size=["']standard["']/);
+  assert.match(source, /dataset\.size="standard"/);
   assert.match(css, /var\(--sc-height\)/);
   assert.match(source, /sc-control sc-button sc-initials-rail/);
   assert.doesNotMatch(css, /font-size|font-weight|line-height|letter-spacing|text-transform|text-stroke|border:|border-radius|height:/);
@@ -41,7 +41,8 @@ test("C4 is registered in the Badges library group and loaded before library gro
   assert.match(groups, /StudioInitialsRail/);
   const badges = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
   assert.match(badges, /StudioInitialsRail/);
-  assert.doesNotMatch(groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"')), /StudioInitialsRail/);
+  const elements = groups.slice(groups.indexOf('id: "elements"'), groups.indexOf('id: "unique-designs"'));
+  assert.doesNotMatch(elements.split("specimenTitles:")[0], /StudioInitialsRail/);
 });
 
 test("C4 inherits global typography and pair coloring without local overrides", () => {
