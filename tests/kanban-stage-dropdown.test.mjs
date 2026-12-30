@@ -53,6 +53,7 @@ test("A9 preserves the seven Kanban stages and uses the shared dropdown interact
   assert.match(js, /role="option"/);
   assert.match(js, /aria-selected/);
   assert.match(js, /data-value/);
-  assert.match(js, /StudioDropdownLayer/);
+  assert.match(js, /data-dropdown-trigger/);
+  assert.match(app, /StudioDropdownLayer\?\.open\(menu\)/);
   assert.match(js, /studio-dropdown-change/);
 });
