@@ -26,6 +26,7 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/StudioDividedCellButtons\.create/);
   assert.ok(source.includes("VT_SPECTRUM_PALETTE_06"));
   assert.ok(source.includes("palette[stage.zone]"));
+  assert.ok(source.includes("getAlphabeticalSpectrumColor(tag)"));
   assert.match(source,/sizeTierOrigin:"mini"/);
   assert.match(source,/resolveChildTier\("mini",compositionTier\)/);
   assert.match(source,/resolveChildTier\("compact",compositionTier\)/);
