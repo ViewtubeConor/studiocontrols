@@ -10,14 +10,14 @@ This change extracts the following source designs into reusable Studio Controls 
 
 | Donor section | Output | Primary inventory |
 |---|---|---|
-| 3 | Progress Bar family: upload, segmented, completed, queued | Elements |
-| 6 | Drop Zone element and Import composition | Elements / Compositions |
-| 18 | Workbench adjustment slider bars | Elements; cross-referenced from Number Controls |
+| 3 | Progress Bar family: upload, segmented, completed, queued | Unique Designs |
+| 6 | Drop Zone and Import composition | Unique Designs / Compositions |
+| 18 | Workbench adjustment slider bars | Unique Designs; cross-referenced from Number Controls |
 | 18 | Rounded aspect-ratio segmented button group | Buttons |
 | 17 | Individual numbered 16:9 storyboard thumbnail | Modules |
 | 17 | Multi-thumbnail storyboard reel | Compositions |
-| 24 | Twelve-choice horizontal Color Picker Row | Elements |
-| 13 | Twelve-cell continuous Spectrum Strip only | Elements |
+| 24 | Twelve-choice horizontal Color Picker Row | Unique Designs → Color Components |
+| 13 | Twelve-cell continuous Spectrum Strip only | Unique Designs → Color Components |
 
 ## Ownership and reuse
 
