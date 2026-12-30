@@ -43,6 +43,7 @@
    Its outer diameter and stroke inherit the active global tier; the top/bottom
    frame edges become visible from the circle's right-hand tangent. */
 .sc-initials-rail[data-avatar="true"] {
+  overflow:visible;
   padding-left:calc(var(--sc-height)*.5 + var(--sc-height)*.181818);
   border-left-color:transparent;
 }
