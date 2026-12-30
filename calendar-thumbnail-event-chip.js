@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const PLACEHOLDER = '<svg class="sc-calendar-thumbnail-event-chip__placeholder-art" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="26" height="22" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="12" r="2.5" fill="currentColor"/><path d="M5 24l7-7 5 5 4-4 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>';
+  const PLACEHOLDER = window.StudioThumbnailArtwork.createPlaceholder(0, "sc-calendar-thumbnail-event-chip__placeholder-art");
 
   function create({
     label = "CALENDAR EVENT",
