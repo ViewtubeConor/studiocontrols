@@ -41,11 +41,15 @@ The Intelligence System already indexes substantial foundation material. Treat t
 |---|---|
 | `STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` | Normative global defaults, tiers, geometry, states, family defaults, and exceptions |
 | `studio-controls-authoring-guide.md` | Source-first authoring and maintenance workflow |
+| `references/agent-operating-manual.md` | Required end-to-end agent workflow and authority resolution |
+| `references/design-classification-decision-tree.md` | Classification boundaries and design routing |
+| `templates/design-specification.md` | Reusable design-contract template |
+| `references/verification-gates.md` | Observable acceptance and evidence-reporting gates |
 | `references/adaptive-rule-governance.md` | Rule authority and adaptive guidance |
 | `references/capability-map.md` | Capability routing |
 | `references/unified-source-architecture.md` | Canonical sources and consumers |
 | `references/source-registry-template.md` | Source ownership register |
-| `references/global-defaults.md` | Global foundation navigation summary |
+| `references/global-defaults.md` | Navigation router to the Global Source of Truth and executable owners; no duplicate global values |
 | `references/building-blocks.md` | Component and family reuse index |
 | `references/system-dna-and-creative-moves.md` | System DNA and controlled creative direction |
 | `references/creative-moves-catalog.md` | Creative move catalog |
@@ -90,8 +94,8 @@ Elements need a clear taxonomy and implementation contract, separate from full i
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P1.1 | Elements system overview and taxonomy | Create | Defines elements versus primitives, components, modules, and compositions; identifies canonical element registry |
-| P1.2 | Element authoring and change guide | Create | Covers admission, reuse, variants, sizing, source ownership, accessibility, and tests |
+| P1.1 | Elements system overview and taxonomy | Extend `element-architecture.md` and `elements-design-and-authoring-system.md` | Reconcile existing taxonomy, source registry, and cross-links; do not create a competing overview or duplicate registry |
+| P1.2 | Element authoring and change guide | Extend `elements-design-and-authoring-system.md` | Keep admission, reuse, variants, sizing, source ownership, accessibility, tests, and maintenance in the existing specialist authority |
 | P1.3 | Element geometry and tier contract | Create or extend | Elements use canonical tier metrics and documented scoped exceptions |
 | P1.4 | Field-label system reference | Extend existing label work | Floating, fixed, side, and inline label variants; compatibility by control type; spacing and alignment |
 | P1.5 | Chevron rail reference | Create or extend | Up/down/left/right anatomy, divider rules, shared geometry, states, and usage |
@@ -107,7 +111,7 @@ Complete the specialist coverage without duplicating the primitive and family en
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P2.1 | Primitive inventory and source map | Extend building-blocks/source registry | Each primitive has one canonical source, family, dependencies, and test location |
+| P2.1 | Primitive inventory and source map | Extend `building-blocks.md` and `source-registry-template.md` | Each primitive has one canonical source, family, dependencies, test location, and linked parent/consumer relationships; building-block is a reuse role, not a taxonomy class |
 | P2.2 | Primitive sizing and geometry catalog | Extend | Every primitive's tier behavior and geometry are sourced from canonical metrics |
 | P2.3 | Buttons family reference | Create or extend | Standard, split, icon, and relevant special button variants documented |
 | P2.4 | Text-fields family reference | Create or extend | Single-line inputs, textareas, textboxes, containers, and label compatibility |
@@ -188,16 +192,20 @@ The composition sizing system and Interactive Checklist case study already exist
 
 | Item | Deliverable | Action | Acceptance criteria |
 |---|---|---|---|
-| P7.1 | Repository reconnaissance playbook | Extend task routing | Agent inspects branch, source files, dependencies, tests, and current work before edits |
+| P7.1 | Repository reconnaissance playbook | Extend task routing, PR reconciliation, and the Agent Operating Manual | Agent inspects branch, source files, dependencies, tests, current work, and design relationships before edits |
 | P7.2 | Element editing playbook | Create | Safe edit workflow with impact analysis and verification |
 | P7.3 | Primitive editing playbook | Extend primitive engineering | Safe primitive changes with family-wide regression |
 | P7.4 | Family editing playbook | Create | Variant-level work with shared-source and dependency checks |
-| P7.5 | Composition editing playbook | Extend composition routing | Composition blueprint, ownership, sizing, state, and all-tier validation |
+| P7.5 | Composition editing playbook | Extend composition routing and building-block crosswalk | Composition blueprint, child identity, ownership, sizing, state, parent/consumer relationships, and all-tier validation |
 | P7.6 | HTML-to-production workflow | Extend promotion guide | Prototype, review, approve, implement, compare, test, and promote gates |
 | P7.7 | Source-conflict resolution protocol | Create or extend adaptive governance | Resolves conflicts among user requirements, canonical docs, source, HTML, and legacy behavior |
 | P7.8 | Design decision record template/process | Create or extend templates | Captures decision, alternatives, rationale, scope, source, and migration impact |
 | P7.9 | Documentation maintenance contract | Create | Every system change updates affected references, indexes, examples, and tests |
 | P7.10 | Skill benchmark expansion | Extend benchmarks | Exercises audits, edits, new designs, migrations, composition scaling, and HTML parity |
+
+### P7 operating-system consolidation status
+
+The shared agent operating layer is now present in this consolidation branch: `agent-operating-manual.md`, `design-classification-decision-tree.md`, `templates/design-specification.md`, and `verification-gates.md`. The Intelligence README and master skill route to these references. This establishes the common workflow and quality gates; it does not mark every specialist playbook or benchmark as complete. Element-, primitive-, family-, and composition-specific task depth remains governed by the specialist references and the remaining P7 backlog.
 
 ## 5. Recommended delivery sequence
 
