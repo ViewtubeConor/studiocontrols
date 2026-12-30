@@ -2,6 +2,10 @@
 
 Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For system taxonomy and authoring, see docs/studio-controls-design-system-foundation.md and docs/studio-controls-authoring-guide.md. Elements, primitives, component families, modules and Compositions are distinct levels; do not create a duplicate merely to obtain a different presentation.
 
+## Badge family references
+
+- **C5 Stat Grid:** a responsive composition of four stat badges. Each cell uses the canonical badge shell and inherits global tier typography, dimensions, geometry and pair defaults; the grid owns arrangement only. See [C5 contract](../../../stat-grid.md).
+
 ## Direct primitive family
 
 The README and current app.js describe these core direct primitives:
