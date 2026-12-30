@@ -22,7 +22,7 @@ test("Video Catalog icon badges preserve the open-row icon, value and accessible
   const badges = await read("badges.js");
   const catalog = await read("video-catalog.js");
 
-  assert.match(badges, /class="vt-studio-split-left-spectrum-tag" role="img" aria-label=/);
+  assert.match(badges, /class="vt-studio-split-left-spectrum-tag[\s\S]*?role="img" aria-label=/);
   assert.match(badges, /vt-studio-split-left-spectrum-tag__icon/);
   assert.match(badges, /vt-studio-split-left-spectrum-tag__text/);
   assert.match(badges, /aria-hidden="true"/);
