@@ -6,8 +6,7 @@
 
   const factory = window.StudioModuleCompositions;
   const artwork = window.StudioThumbnailArtwork;
-  const icons = window.StudioIcon;
-  if (!factory?.collapsingTopSplit || !artwork?.createDetailed || !icons?.innerRail) return;
+  if (!factory?.collapsingTopSplit || !factory?.multiSection || !factory?.topSplitTextArea || !artwork?.createDetailed) return;
 
   const id = "studio-thumbnail-textarea-segmented";
   const template = document.createElement("template");
@@ -15,14 +14,21 @@
   const composition = template.content.firstElementChild;
   if (!composition) return;
 
+  const shell = document.createElement("div");
+  shell.className = "sc-thumbnail-textarea-segmented-shell";
+  shell.dataset.primitive = "StudioThumbnailTextAreaSegmentedComposition";
+  shell.dataset.vtLibraryComponent = "StudioThumbnailTextAreaSegmentedComposition";
+  shell.dataset.size = "standard";
+  shell.dataset.sizeTierScope = "composition";
+  shell.dataset.sizeTierBase = "standard";
+  shell.dataset.sizeTierPolicy = "preserve-ratios";
+  shell.dataset.sizeTierOrigin = "standard";
+  shell.dataset.sizeTierScaling = "follow-base";
+  shell.append(composition);
+
   composition.classList.add("sc-thumbnail-textarea-segmented-composition");
-  composition.dataset.primitive = "StudioThumbnailTextAreaSegmentedComposition";
-  composition.dataset.vtLibraryComponent = "StudioThumbnailTextAreaSegmentedComposition";
-  composition.dataset.size = "medium";
-  composition.dataset.sizeTierScope = "composition";
-  composition.dataset.sizeTierBase = "medium";
-  composition.dataset.sizeTierPolicy = "preserve-ratios";
-  composition.dataset.sizeTierOrigin = "medium";
+  composition.dataset.size = "standard";
+  composition.dataset.sizeTierOrigin = "standard";
   composition.dataset.sizeTierScaling = "follow-base";
   composition.open = true;
 
@@ -49,102 +55,71 @@
   titleInput.dataset.sizeTierOrigin = "standard";
   titleInput.dataset.sizeTierScaling = "follow-base";
   titleInput.setAttribute("aria-label", "Composition title");
-  composition.insertBefore(titleInput, body);
+  shell.insertBefore(titleInput, composition);
 
   const sourceThumbnail = host.querySelector('[data-primitive="StudioThumbnailSegmentedModule"] .sc-thumbnail-module-preview');
-  const sourceTextArea = host.querySelector('[data-primitive="StudioTextArea"] textarea, [data-primitive="StudioTextArea"] .sc-textarea');
   const sourceSegments = host.querySelector('[data-primitive="StudioThumbnailSegmentedModule"] .sc-thumbnail-module-segments');
   const sourcePanels = host.querySelector('[data-primitive="StudioThumbnailSegmentedModule"] .sc-thumbnail-module-detail');
 
-  const interior = document.createElement("div");
-  interior.className = "sc-composition-interior";
-  interior.dataset.size = "medium";
-  interior.dataset.sizeTierOrigin = "medium";
-  interior.dataset.sizeTierScaling = "follow-base";
-  interior.setAttribute("role", "region");
-  interior.setAttribute("aria-label", "Thumbnail, text area and segmented sections");
+  const serialize = (node) => {
+    const wrapper = document.createElement("div");
+    if (node) wrapper.append(node.cloneNode(true));
+    return wrapper.innerHTML;
+  };
+
+  const thumbnailMarkup = sourceThumbnail
+    ? serialize(sourceThumbnail)
+    : '<div class="sc-thumbnail-module-preview" role="img" aria-label="Detailed mountain and sun thumbnail artwork">' +
+      artwork.createDetailed(4, "sc-thumbnail-module-preview-artwork") + '</div>';
+
+  const segmentedWrap = document.createElement("div");
+  segmentedWrap.className = "sc-composition-segmented-content";
+  if (sourceSegments) segmentedWrap.append(sourceSegments.cloneNode(true));
+  if (sourcePanels) {
+    const panels = sourcePanels.cloneNode(true);
+    panels.removeAttribute("id");
+    panels.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+    segmentedWrap.append(panels);
+  }
 
   const sections = [
+    { key:"thumbnail", label:"THUMBNAIL", icon:"layers", defaultOpen:true, content:thumbnailMarkup },
     {
-      key: "thumbnail",
-      label: "THUMBNAIL",
-      content() {
-        if (sourceThumbnail) return sourceThumbnail.cloneNode(true);
-        const preview = document.createElement("div");
-        preview.className = "sc-thumbnail-module-preview";
-        preview.innerHTML = artwork.createDetailed(4, "sc-thumbnail-module-preview-artwork");
-        return preview;
-      }
+      key:"textarea",
+      label:"TEXT AREA",
+      icon:"calendar",
+      defaultOpen:false,
+      content:factory.topSplitTextArea("double", id + "-textarea")
     },
-    {
-      key: "textarea",
-      label: "TEXT AREA",
-      content() {
-        if (sourceTextArea) {
-          const field = sourceTextArea.cloneNode(true);
-          field.removeAttribute("id");
-          field.value = "";
-          field.placeholder = "TYPE HERE";
-          field.setAttribute("aria-label", "Composition text area");
-          return field;
-        }
-        const field = document.createElement("textarea");
-        field.className = "sc-textarea sc-module-body-textarea";
-        field.rows = 4;
-        field.placeholder = "TYPE HERE";
-        field.setAttribute("aria-label", "Composition text area");
-        return field;
-      }
-    },
-    {
-      key: "segmented",
-      label: "SEGMENTED",
-      content() {
-        const wrap = document.createElement("div");
-        wrap.className = "sc-composition-segmented-content";
-        if (sourceSegments) wrap.append(sourceSegments.cloneNode(true));
-        if (sourcePanels) {
-          const panels = sourcePanels.cloneNode(true);
-          panels.removeAttribute("id");
-          panels.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
-          wrap.append(panels);
-        }
-        return wrap;
-      }
-    }
+    { key:"segmented", label:"SEGMENTED", icon:"database", defaultOpen:false, content:serialize(segmentedWrap) }
   ];
 
-  sections.forEach((item, index) => {
-    const section = document.createElement("details");
-    section.className = "sc-inner-section sc-composition-inner-section";
-    section.dataset.vtStudioInnerSection = "true";
-    section.dataset.sectionKind = item.key;
-    section.dataset.size = "medium";
-    section.dataset.sizeTierOrigin = "medium";
-    section.dataset.sizeTierScaling = "follow-base";
-    section.open = index === 0;
-
-    const summary = document.createElement("summary");
-    summary.className = "sc-inner-section-head";
-    summary.append(document.createRange().createContextualFragment(icons.innerRail("layers", "start")));
-
-    const label = document.createElement("span");
-    label.className = "sc-inner-section-title";
-    label.textContent = item.label;
-    summary.append(label, document.createRange().createContextualFragment(icons.innerRail("chevron", "end")));
-    summary.setAttribute("aria-controls", id + "-panel-" + item.key);
-
-    const panel = document.createElement("div");
-    panel.className = "sc-inner-section-body sc-composition-inner-panel";
-    panel.id = id + "-panel-" + item.key;
-    panel.append(item.content());
-
-    section.append(summary, panel);
-    interior.append(section);
-  });
-
+  const multiTemplate = document.createElement("template");
+  multiTemplate.innerHTML = factory.multiSection(id, sections).trim();
+  const interior = multiTemplate.content.firstElementChild;
+  if (!interior) return;
+  interior.classList.add("sc-composition-interior");
+  interior.setAttribute("aria-label", "Thumbnail, text area and segmented sections");
   body.replaceChildren(interior);
-  host.append(composition);
+
+  const setStandardSizeTree = (root) => {
+    const selector = [
+      "[data-size]", "[data-vt-studio-control]", ".sc-ms-section", ".sc-ms-header",
+      ".sc-ms-rail", ".sc-ms-label", ".sc-ms-panel", ".sc-ms-panel-inner",
+      ".sc-module", ".sc-module-head", ".sc-module-body", ".sc-thumbnail-module-preview",
+      ".sc-thumbnail-module-segments", ".sc-thumbnail-module-detail", ".sc-composition-segmented-content", ".sc-thumbnail-module-panel", ".sc-thumbnail-asset-info", ".sc-segment-rows", ".sc-segmented-row", ".sc-rail", ".sc-split-label", ".sc-textarea", ".sc-input"
+    ].join(",");
+    [root, ...root.querySelectorAll(selector)].forEach((node) => {
+      node.dataset.size = "standard";
+      node.dataset.sizeTierOrigin = "standard";
+      node.dataset.sizeTierScaling = "follow-base";
+    });
+  };
+  setStandardSizeTree(shell);
+  shell.dataset.sizeTierBase = "standard";
+  shell.dataset.sizeTierPolicy = "preserve-ratios";
+
+  host.append(shell);
 
   const beginTitleEdit = (event) => {
     event?.preventDefault();

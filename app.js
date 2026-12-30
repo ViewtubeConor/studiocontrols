@@ -215,32 +215,44 @@ const StudioCollapsingTopSplitModule = (split) => {
     </details>`;
 };
 
-window.StudioModuleCompositions = Object.freeze({
-  topSplit: StudioTopSplitModule,
-  collapsingTopSplit: StudioCollapsingTopSplitModule
-});
 
 
 
 
 
-const StudioMultiSectionModule = (id) => {
-  const sections = [
+
+const StudioMultiSectionModule = (id, customSections) => {
+  const defaultSections = [
     { key:"overview", label:"OVERVIEW", icon:"layers", body:"OVERVIEW CONTENT\nA persistent section header with an independently expanding content area." },
     { key:"schedule", label:"SCHEDULE", icon:"calendar", body:"SCHEDULE CONTENT\nEach section can remain open while another section is expanded." },
     { key:"metadata", label:"METADATA", icon:"database", body:"METADATA CONTENT\nThe section list stays visible in both open and collapsed states." }
   ];
-  return `<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-studio-control-family="module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">
-    ${sections.map((section,index)=>`<section class="sc-ms-section" data-open="${index===0}" data-section-index="${index}">
-      <button class="sc-ms-header" type="button" aria-expanded="${index===0}" aria-controls="${id}-panel-${section.key}" id="${id}-header-${section.key}">
-        <span class="sc-ms-rail" aria-hidden="true">${icon(section.icon)}</span><span class="sc-ms-label">${section.label}</span>
-      </button>
-      <div class="sc-ms-panel" id="${id}-panel-${section.key}" role="region" aria-labelledby="${id}-header-${section.key}" aria-hidden="${index!==0}">
-        <div class="sc-ms-panel-inner"><div class="sc-module-body-content"><strong class="sc-module-body-title">${section.label} CONTENT</strong><p class="sc-module-body-subtitle">${section.body.split("\n")[1] || section.body}</p></div></div>
-      </div>
-    </section>`).join("")}
-  </div>`;
+  const sections = Array.isArray(customSections) && customSections.length ? customSections : defaultSections;
+  const renderSection = (section,index) => {
+    const key = String(section.key || index);
+    const label = String(section.label || "SECTION");
+    const open = section.defaultOpen === false ? false : (index === 0 || section.defaultOpen === true);
+    return '<section class="sc-ms-section" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" data-open="' + String(open) + '" data-section-index="' + index + '">' +
+      '<button class="sc-ms-header" data-size="standard" data-size-tier-origin="standard" data-size-tier-scaling="follow-base" type="button" aria-expanded="' + String(open) + '" aria-controls="' + id + '-panel-' + key + '" id="' + id + '-header-' + key + '">' +
+        '<span class="sc-ms-rail" data-size="standard" aria-hidden="true">' + icon(section.icon || "layers") + '</span><span class="sc-ms-label" data-size="standard">' + label + '</span>' +
+      '</button><div class="sc-ms-panel" data-size="standard" id="' + id + '-panel-' + key + '" role="region" aria-labelledby="' + id + '-header-' + key + '" aria-hidden="' + String(!open) + '">' +
+        '<div class="sc-ms-panel-inner" data-size="standard">' + (section.content ?? (
+          '<div class="sc-module-body-content"><strong class="sc-module-body-title">' +
+          label + ' CONTENT</strong><p class="sc-module-body-subtitle">' +
+          String(section.body || "").split("\\n")[1] + '</p></div>'
+        )) + '</div>' +
+      '</div></section>';
+  };
+  return '<div class="sc-multi-section" data-vt-studio-control="true" data-vt-studio-control-kind="studio-multi-section-module" data-vt-studio-control-family="module" data-vt-library-component="StudioMultiSectionModule" data-size="standard" role="region" aria-label="Multi section module">' +
+    sections.map(renderSection).join("") + '</div>';
 };
+
+window.StudioModuleCompositions = Object.freeze({
+  topSplit: StudioTopSplitModule,
+  collapsingTopSplit: StudioCollapsingTopSplitModule,
+  topSplitTextArea: StudioTopSplitTextAreaModule,
+  multiSection: StudioMultiSectionModule
+});
 
 const StudioSquareIconButton = ({icon:kind,label,variant="v1",effect="standard",preset=kind,badge="",tooltip="",counter=false}) => `
   <button class="sc-control sc-button sc-square-icon-button" type="button"
