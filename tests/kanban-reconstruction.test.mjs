@@ -40,7 +40,7 @@ test("immutable child-origin tiers resolve to canonical Studio tiers across all 
   }
   assert.match(html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist")), /scaledTier\('compact',size(?:,referenceTier)?\)/);
   assert.match(html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor")), /scaledTier\('compact',size(?:,referenceTier)?\)/);
-  assert.match(html.slice(html.indexOf("function statGrid("), html.indexOf("function slot(")), /scaledTier\('compact',size(?:,referenceTier)?\).*scaledTier\('micro',size\)/);
+  assert.match(html.slice(html.indexOf("function statGrid("), html.indexOf("function slot(")), /scaledTier\('compact',size(?:,referenceTier)?\).*scaledTier\('micro',size(?:,referenceTier)?\)/);
 });
 
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
@@ -133,7 +133,7 @@ test("C5 stat grid is new and scales its value and label from immutable child ti
   assert.match(c5, /compositionRefTier:'standard',scalingPolicy:'preserve-ratios'/);
   assert.doesNotMatch(c5, /Audit SubToolboxKpiCard/);
   assert.match(grid, /scaledTier\('compact',size(?:,referenceTier)?\)/);
-  assert.match(grid, /scaledTier\('micro',size\)/);
+  assert.match(grid, /scaledTier\('micro',size(?:,referenceTier)?\)/);
   assert.match(grid, /data-size="\$\{valueTier\}"/);
   assert.match(grid, /data-size="\$\{labelTier\}"/);
   assert.match(html, /\.sv-stat-face\{[^}]*gap:calc\(var\(--h\)\*\.04\);padding:0 var\(--pad\)/);
