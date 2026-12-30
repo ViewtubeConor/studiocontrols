@@ -206,6 +206,7 @@
       composition.querySelectorAll("[data-composition-panel]").forEach(panel => { panel.hidden = panel.dataset.compositionPanel !== key; });
     }
   });
+  titleInput.addEventListener("focus", () => composition.classList.add("sc-title-editing"));
   titleInput.addEventListener("input", () => { titleFace.textContent = titleInput.value || "UNTITLED COMPOSITION"; });
   titleInput.addEventListener("blur", () => {
     composition.classList.remove("sc-title-editing");
