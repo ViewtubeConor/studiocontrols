@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const groups=readFileSync(new URL("../library-groups.js",import.meta.url),"utf8");
+const app=readFileSync(new URL("../vault-studio-components.js",import.meta.url),"utf8");
+const css=readFileSync(new URL("../vault-studio-components.css",import.meta.url),"utf8");
+const docs=readFileSync(new URL("../docs/vault-studio-components.md",import.meta.url),"utf8");
+
+test("Vault component renderer loads before library grouping",()=>{
+ assert.ok(html.indexOf("./vault-studio-components.js")<html.indexOf("./library-groups.js"));
+ assert.ok(html.includes("./vault-studio-components.css"));
+});
+test("all requested source designs have independent canonical specimen identities",()=>{
+ for(const id of ["progress-upload","progress-segmented","progress-done","progress-queued","workbench-slider-bars","color-picker-row","spectrum-strip","drop-zone-element","aspect-ratio-segmented","storyboard-thumbnail","import-dropzone-layout","storyboard-reel"]) assert.ok(app.includes('"'+id+'"'),"missing "+id);
+});
+test("Progress Bar variants share one factory and expose progress semantics",()=>{
+ assert.ok(app.includes("const progress="));
+ assert.ok(app.includes('setAttribute("role","progressbar")'));
+ assert.ok(app.includes('setAttribute("aria-valuenow"'));
+ assert.ok(app.includes('["upload","segmented","done","queued"]'));
+ assert.ok(app.includes('const importProgress=progress("upload",40,"Upload")'));
+});
+test("color picker and spectrum strip remain separate single-row elements",()=>{
+ assert.ok(app.includes('className="sc-vault-color-row"'));
+ assert.ok(app.includes('className="sc-vault-spectrum"'));
+ assert.match(css,/\.sc-vault-color-row\s*\{[^}]*repeat\(12/);
+ assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*repeat\(12/);
+});
+test("aspect ratio variant uses the four requested exclusive choices",()=>{
+ for(const label of ["Free","16:9","1:1","9:16"]) assert.ok(app.includes('"'+label+'"'));
+ assert.ok(app.includes('setAttribute("aria-pressed"'));
+ assert.match(css,/\.sc-vault-aspect-group button\[aria-pressed=true\]/);
+});
+test("storyboard thumbnail owns 16:9 media while reel composes repeated modules",()=>{
+ assert.match(css,/\.sc-vault-story-art\s*\{[^}]*aspect-ratio:16\/9/);
+ assert.ok(app.includes("createStoryboardThumbnail"));
+ assert.ok(app.includes("reel.append(thumbnail"));
+});
+test("the eight-tier token system remains the only sizing authority",()=>{
+ assert.match(css,/var\(--sc-height\)/);
+ assert.match(css,/var\(--sc-stroke\)/);
+ assert.match(css,/var\(--sc-radius\)/);
+ assert.doesNotMatch(css,/--sc-(micro|mini|compact|medium|standard|supreme|macro|titanic)-(height|stroke)\s*:/);
+});
+test("documentation records ownership, source mapping and acceptance gates",()=>{
+ for(const phrase of ["Progress Bar","Import composition","Spectrum Strip","eight named tiers","Acceptance gates"]) assert.ok(docs.includes(phrase));
+});
