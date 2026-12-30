@@ -4,18 +4,25 @@ This reference defines the structural and property-ownership rules used when com
 
 ## Composition principle
 
-Compose stable primitives to create larger controls and modules. The composition owns arrangement and orchestration; child primitives retain their own semantic, behavioral, accessibility, and geometry contracts.
+Compose existing Elements and complete primitives/components into modules and compositions. The parent owns arrangement and orchestration; child designs retain their semantic, behavioral, accessibility, and internal-geometry contracts.
 
-## Design hierarchy
+## Design identities and assembly relationships
 
-1. **Primitive:** smallest reusable interaction/control.
-2. **Element:** reusable visual or structural detail such as a rail, label, icon, or indicator.
-3. **Component:** complete reusable control such as a button, input, dropdown, or checkbox.
-4. **Module:** bounded functional section, often with header/body/footer or disclosure behavior.
-5. **Composition:** coordinated arrangement of modules, components, elements, and primitives.
-6. **Page/specimen:** organizes compositions and settings for inspection.
+These terms describe different responsibilities rather than a strict inheritance ladder:
 
-Do not create a new primitive for a layout-only grouping. Do not turn a meaningful reusable interaction into anonymous markup solely to avoid naming it.
+| Term | Responsibility | Boundary |
+|---|---|---|
+| Element | Reusable visual, structural, informational, or interaction feature | Not automatically a complete task-oriented control |
+| Primitive | Complete semantic control with its own purpose, value/state, interaction, and accessibility contract | May be assembled from Elements |
+| Component | Stable implementation unit/API, markup, lifecycle, or behavior contract | May implement a primitive, Element, module, or composition |
+| Component family | Related components sharing task, interaction model, anatomy, or canonical source ownership | Not a visual-only grouping |
+| Compound | Exactly two existing same-tier components directly connected under one continuous shared perimeter | One perimeter/seam owner; preserve both component contracts |
+| Module | Bounded functional section, often with header/body/footer or disclosure behavior | Has a module-level contract and may be reused in a composition |
+| Composition | Coordinated arrangement of two or more independently meaningful building blocks | Not merely the internal anatomy of one control |
+| Tool | Task-oriented user experience assembled from system parts | Not a component or size tier |
+| Specimen | Page or artifact used to inspect or demonstrate a design | Does not establish production ownership |
+
+A page may display specimens and settings, but that presentation role does not create a new control classification. Do not create a primitive for a layout-only grouping or turn a complete control's internal anatomy into a composition. Do not leave a genuinely reusable Element as anonymous markup merely to avoid defining its owner.
 
 ## Ownership contract
 
@@ -76,3 +83,17 @@ Use `minmax(0, 1fr)`, `min-width: 0`, and overflow rules deliberately. Responsiv
 - Shared geometry is inherited from canonical component sources.
 - All child controls retain their own semantics and behavior.
 - Composition layout accommodates child sizing rather than overriding it.
+
+
+## Shared-perimeter compounds
+
+A **Compound** is the specific two-component assembly described in [Building Blocks](./building-blocks.md): two existing components at the same canonical tier, directly connected and sharing one continuous outer perimeter. This is narrower than a general split arrangement or composition.
+
+For a qualifying compound:
+- Each component remains responsible for its own semantics, value, internal geometry, focus, disabled/selected state, and interaction unless a documented shared contract says otherwise.
+- The assembly has exactly one perimeter owner. The shared edge/seam is rendered once; adjacent children must not stack duplicate borders or create a doubled stroke.
+- The perimeter owner is explicit in the assembly contract. Do not solve the shared edge with consumer-specific negative offsets, transforms, or arbitrary overlap.
+- If a divider is required, define whether it belongs to the compound shell or one child; it must not be emitted by both.
+- If the children need coordinated state or orchestration, describe that separately as composition-owned behavior without absorbing child semantics.
+
+If the design is not exactly two same-tier components with a shared continuous perimeter, do not label it a Compound. Apply the ordinary composition/module ownership model instead.
