@@ -12,6 +12,12 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
 - ../../studio-controls-design-system-foundation.md and ../../studio-controls-global-defaults-and-exception-index.md — compatibility pointers retained for existing links; not separate authorities.
 
+## Agent operating system
+- references/agent-operating-manual.md — required end-to-end workflow, authority resolution, source discovery, implementation, verification and delivery.
+- references/design-classification-decision-tree.md — classify Elements, primitives, components, compounds, families, modules, compositions, tools and specimens before choosing an architecture.
+- templates/design-specification.md — reusable design contract for material new designs or changes.
+- references/verification-gates.md — observable acceptance criteria and evidence reporting.
+
 ## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
 - references/capability-map.md — 80-capability reference router.
@@ -19,7 +25,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/source-registry-template.md — living canonical ownership register.
 
 ## Design and creative system
-- references/global-defaults.md — concise navigation summary of the Foundation and Defaults Index.
+- references/global-defaults.md — concise router to the Global Source of Truth and executable owners; it does not duplicate global values.
 - references/building-blocks.md — taxonomy crosswalk, building-block reuse role, strict compound qualification, version/variant/state distinctions, and component/family reuse index.
 - references/system-dna-and-creative-moves.md — DNA card, creative dial, move process, distance ladder.
 - references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
