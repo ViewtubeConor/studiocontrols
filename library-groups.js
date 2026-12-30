@@ -41,7 +41,6 @@
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioReusableElements"]',
         '[data-primitive="StudioRailElements"]',
-        '[data-primitive="StudioInitialsRail"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
@@ -162,7 +161,9 @@
       specimens: [
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="studio-split-badges"]',
-        '[data-primitive-family="badge-switch-composition"]'
+        '[data-primitive-family="badge-switch-composition"]',
+        '[data-primitive="StudioInitialsRail"]',
+        '[data-primitive="StudioStatGrid"]'
       ]
     },
     {
