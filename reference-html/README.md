@@ -116,3 +116,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Binary Controls reference
 
 - [Eight-tier Binary Controls](./binary-controls/eight-tier-binary-controls.html) — interactive standalone comparison of round/rectangular switches, radio, checkbox and X checkbox across Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The specimen keeps all 20 controls while changing density from four to two to one skin variants per row. Reference-only tier selector; production remains governed by GLOBAL SIZE and `tokens.css`.
+
+
+## Vault Studio Components
+
+- `vault/vault-studio-components-reconstruction.html` — self-contained exploratory reconstruction of donor sections 3, 6, 13, 17, 18 and 24: Progress Bar variants, Import Drop Zone, Workbench Slider Bars, rounded aspect-ratio segmented buttons, Storyboard thumbnails/reel, Color Picker Row and Spectrum Strip. Production renderers and source-contract tests are maintained separately.
