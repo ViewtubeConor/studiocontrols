@@ -1,50 +1,55 @@
-# Global Defaults — Intelligence Router
+# Global System Contract — Intelligence Router
 
-**Normative system documents:**
-- [Studio Controls Design System Foundation](../../../studio-controls-design-system-foundation.md)
-- [Global Defaults & Exception Index](../../../studio-controls-global-defaults-and-exception-index.md)
-- [Studio Controls Authoring Guide](../../../studio-controls-authoring-guide.md)
+**Normative authority:** [Studio Controls Global Source of Truth](../../../STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md)  
+**Executable authorities:** `tokens.css` and the canonical source that owns the relevant markup, behavior, family styling, composition, or load order.  
+**Role of this file:** Navigation and conflict-routing only. It is not a second register of token values, tier metrics, palette stops, family defaults, or exceptions.
 
-**Executable authority:** `tokens.css` for shared tokens and the eight global tiers; current family JavaScript/CSS and tests for actual supported behavior. This file is a concise skill router, not a second token registry.
+## Start here
 
-## Current shared identity
+Use the Global Source of Truth whenever a task may affect a shared design rule. It is the single normative contract for global identity, inheritance, size tiers, geometry, appearance, interaction states, family defaults, composition ownership, and registered exceptions.
 
-- Standalone HTML/CSS/JavaScript library; no ViewTube runtime dependency.
-- Inter, weight 1000, uppercase control labels, zero tracking and single-line line-height 1.
-- Pair A / primary and Pair B / secondary are supplied by the global pair controls.
-- Black is an intentional Studio Controls perimeter, divider, text/glyph and named family treatment. Do not apply a blanket no-black rule.
-- White page/module-body surfaces; primary control faces; secondary split rails; named yellow module accent.
-- Full-row width is the default where family anatomy permits it; editable values and writing content are left-aligned.
-- Split shells use flush shared geometry; internal gap is zero and external spacing uses the 4px unit.
-- Focus outline uses the secondary pair, tier focus width and zero offset in the base token contract.
-- Field rest/focus fills are 50% white / 50% primary and 70% white / 30% primary respectively.
+| Concern | Global Source of Truth |
+|---|---|
+| Authority, inheritance, source ownership, conflict handling | §1 Source-of-truth hierarchy |
+| Canonical tier ladder, tier meaning and metrics | §2 Global size-tier defaults |
+| Width, shell, stroke, corners, split geometry, rails, modules, overflow | §3 Global geometry defaults |
+| Color roles, typography, surfaces, icons, alignment | §4 Global appearance defaults |
+| Focus, hover, pressed, selected, disabled, menus, motion, semantics | §5 Global interaction and state defaults |
+| Family-level defaults by library group | §6 Component-family global defaults |
+| Composition ownership, reference metadata, immutable origins, fixed exceptions | §7 Composition-owned settings and exceptions |
+| Registered family and individual exceptions | §8 Exception register |
+| Evidence, policy, known drift and documentation maintenance | Evidence, policy and known drift ledger; Implementation and documentation rules |
 
-## Eight canonical global tiers
+## Authority model
 
-Smallest to largest: Micro (12px), Mini (20px), Compact (28px), Medium (36px), Standard (44px), Supreme (60px), Macro (76px), Titanic (92px).
+1. **User requirements and protected decisions** define the requested outcome and constraints.
+2. **The Global Source of Truth** defines the normative global design contract.
+3. **Executable canonical sources** define what currently runs: tokens, shared styles, factories, family stylesheets, composition sources, and the active load graph.
+4. **Specialist references** define narrower anatomy, APIs, workflows, scaling, testing, and evidence.
+5. **Specimens and examples** demonstrate a design; they do not independently establish global defaults or production status.
+6. **Historical material** supplies provenance only. It must not silently override current authority.
 
-The full height, stroke, radius, type, text-stroke, icon-stroke and focus dimensions are in the Global Defaults & Exception Index and `tokens.css`. Standard is the reference ratio (1.0). Do not duplicate those metrics or infer that every family supports every tier.
+The source that runs and the contract that should govern it are not interchangeable. If they disagree, record the drift, identify the owner, and reconcile the narrowest responsible source. Do not treat accidental implementation drift as an approved design exception.
 
-## Source and exception rules
+## Related routes
 
-- `tokens.css` owns shared values and global tier mappings.
-- `studio-controls.css` and the owning family stylesheets define the cascade and family visual behavior.
-- JavaScript factories own markup/state/interaction; `index.html` owns asset inclusion and load order.
-- Family-specific exceptions must be explicit, narrow and source-backed.
-- Spectrum tags, close controls, word toggles, switches, text areas and overlays retain distinct anatomy where documented.
-- Composition sizing is opt-in. Use the specialist composition reference set; never infer reference tier from children, overwrite immutable origin tiers, or resolve from prior resolved values.
+- [Studio Controls Authoring Guide](../../../studio-controls-authoring-guide.md) — repository workflow and implementation conventions.
+- [Building Blocks](./building-blocks.md) — taxonomy, reuse role, Compound qualification, and relationship terminology.
+- [Unified Source Architecture](./unified-source-architecture.md) — canonical source ownership and dependency consolidation.
+- [Composition Architecture](./composition-architecture.md) — composition-specific reference map and routing.
+- [Variance Protocol](./variance-protocol.md) — versions, variants, states, tiers, experiments, and promotion.
+- [Verification Gates](./verification-gates.md) — evidence and acceptance checks.
 
-## Palette
-
-The 12-stop local palette observed in `app.js` and `index.html` is Rose #FA618A, Coral #FF7F6B, Orange #FFA85C, Yellow #FFDA47, Lime #C0F240, Green #3FEE56, Teal #4EE4BE, Cyan #36E0F6, Royal #528FFA, Purple #A467F4, Magenta #F55EFC and Pink #FF7AC8. Confirm current source before changing it.
+The old Foundation and Global Defaults & Exception Index paths are compatibility pointers. They are not parallel authorities. Do not add new global rules to those pointer files or copy their former contents into another summary.
 
 ## Update procedure
 
-1. Inspect current `tokens.css`, `index.html`, family sources and tests.
-2. Change the canonical owner, not this reference, when production behavior changes.
-3. Update consumers through existing inheritance/import paths.
-4. Update the Defaults & Exception Index and Foundation only when their documented contracts change.
-5. Update this router, README and affected specialist references so links and authority remain coherent.
-6. Run relevant tests and report source, behavior, visual, responsive and accessibility evidence separately.
+1. Confirm the exact rule and its owner in the Global Source of Truth.
+2. Inspect the current target-branch executable source and affected consumers.
+3. Change the canonical implementation owner when runtime behavior or appearance must change.
+4. Update the Global Source of Truth only when the normative global contract or registered exception changes.
+5. Update the specialist reference only when its local contract or workflow changes.
+6. Update this router only when navigation or authority changes.
+7. Verify links, source claims, affected tests, and consumer coverage.
 
-Do not treat README's historical five-tier prose or legacy upstream documentation as current authority.
+**Do not store duplicated metrics here.** When a value is needed, link to the canonical section and executable token/source.
