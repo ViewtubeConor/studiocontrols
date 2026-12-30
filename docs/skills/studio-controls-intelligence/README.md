@@ -24,8 +24,8 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/source-registry-template.md — living canonical ownership register.
 
 ## Design and creative system
-- references/global-defaults.md — concise navigation summary of the Foundation and Defaults Index.
-- references/building-blocks.md — repository component/family reuse index.
+- references/global-defaults.md — navigation router to the single Global Source of Truth; no duplicate metrics or exceptions.
+- references/building-blocks.md — taxonomy crosswalk, building-block reuse role, Compound qualification, relationship metadata, and component/family reuse index.
 - references/system-dna-and-creative-moves.md — DNA card, creative dial, move process, distance ladder.
 - references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
 - references/variance-protocol.md — controlled variance, provisional status and system-lock rules.
@@ -33,6 +33,12 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 ## Current feature contracts
 - ../../divided-cell-buttons.md — A10 Divided Cell Buttons anatomy, split variants, global-tier inheritance, keyboard and event contract.
 - ../../kanban-composition.md — Kanban composition structure, child-tier contracts, data API and interactions.
+
+## Agent workflow and verification
+- references/agent-operating-manual.md — end-to-end operating sequence for repository-grounded design and engineering work.
+- references/design-classification-decision-tree.md — classification before implementation.
+- references/verification-gates.md — risk-based acceptance and evidence gates.
+- templates/design-specification.md — reusable contract template for material design changes.
 
 ## Engineering references
 - references/element-architecture.md — Elements system reference index and task router.
@@ -44,7 +50,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/element-testing-and-visual-qa.md — element source tests, consumer regression, tier coverage and visual/accessibility QA.
 - references/primitive-engineering.md — primitive admission, anatomy, variants and test contracts.
 - references/component-family-engineering.md — family inventory, inheritance and regression.
-- references/composition-architecture.md — composition reference index and task router.
+- references/composition-architecture.md — composition reference index, building-block assembly model, relationship metadata, and task router.
 - references/composition-design-and-scaling-system.md — authoritative composition blueprint, reference tiers, policies, metadata, and migration rules.
 - references/composition-ownership-and-layout.md — property ownership, module/split anatomy, borders/dividers, and responsive structure.
 - references/composition-sizing-resolver.md — pure proportional resolver, canonical tier selection, and reversibility.
@@ -76,3 +82,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 
 ## Authority reminder
 These references are guidance, not a checklist to execute wholesale. Follow explicit user instructions and protected contracts. Use discretion to skip or adapt flexible guidance when it is irrelevant or counterproductive. Never skip a canonical source that owns the concern being changed.
+
+## Taxonomy and assembly navigation
+
+Start with `references/building-blocks.md` before classifying or combining designs. It defines the cross-cutting building-block reuse role and routes to primitive, Element, family, and composition authorities. The composition index and specialist references own composition blueprints, property ownership, canonical scaling, and QA; the source registry connects designs without duplicating implementation values.
