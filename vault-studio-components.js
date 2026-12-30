@@ -214,7 +214,7 @@
     const card=document.createElement("article");card.className="sc-vault-story-card";
     const head=document.createElement("header");head.innerHTML='<span class="sc-vault-story-number">'+n+'</span><span>BEAT</span>';
     const art=document.createElement("div");art.className="sc-vault-story-art";art.style.setProperty("--sky",colors[0]);art.style.setProperty("--ground",colors[1]);art.style.setProperty("--hill",colors[2]);
-    art.innerHTML=window.StudioThumbnailArtwork.createPlaceholder(n-1,"sc-vault-story-artwork");
+    art.innerHTML='<span class="sc-vault-sun"></span><span class="sc-vault-hill"></span>';
     card.append(head,art);return card;
   };
   row(modules,"storyboard-thumbnail","Storyboard Thumbnail","One numbered thumbnail module with a source-faithful 16:9 media window.",thumbnail(1,["#528FFA","#FFDA47","#3FEE56"]),{category:"storyboard"});
