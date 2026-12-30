@@ -6,7 +6,7 @@
 .sc-spectrum-icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--sc-height),1fr));gap:var(--sc-space);align-items:center;min-width:0}
 .sc-spectrum-icon{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;width:var(--sc-height);height:var(--sc-height);min-width:var(--sc-height);min-height:var(--sc-height);padding:0;overflow:hidden;border-radius:var(--sc-radius);background:var(--sc-spectrum-icon-hue);color:#000}
 .sc-spectrum-icon--global{border:0}
-.sc-spectrum-icon--monochrome{--sc-spectrum-icon-fill:color-mix(in srgb,white 65%,var(--sc-spectrum-icon-hue) 35%);--sc-spectrum-icon-tone:color-mix(in srgb,var(--sc-spectrum-icon-hue) 65%,black 35%);--sc-spectrum-icon-border:color-mix(in srgb,var(--sc-spectrum-icon-tone) 50%,var(--sc-spectrum-icon-fill) 50%);border:var(--sc-stroke) solid var(--sc-spectrum-icon-border);background:var(--sc-spectrum-icon-fill);color:var(--sc-spectrum-icon-tone)}
+.sc-spectrum-icon--monochrome{--sc-spectrum-icon-fill:color-mix(in srgb,var(--sc-spectrum-icon-hue) 35%,white);--sc-spectrum-icon-border:color-mix(in srgb,var(--sc-spectrum-icon-hue) 50%,var(--sc-spectrum-icon-fill) 50%);border:var(--sc-stroke) solid var(--sc-spectrum-icon-border);background:var(--sc-spectrum-icon-fill);color:var(--sc-spectrum-icon-hue)}
 .sc-spectrum-icon__glyph{display:grid;place-items:center;width:min(var(--sc-icon-size),var(--sc-height));height:min(var(--sc-icon-size),var(--sc-height));min-width:0;min-height:0;line-height:0}
 .sc-spectrum-icon__glyph svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;stroke:currentColor;stroke-width:var(--sc-icon-stroke);fill:none}
 .sc-spectrum-icon-collection .sc-spectrum-icon-grid--mono{margin-top:2px}
