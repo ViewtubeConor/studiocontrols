@@ -13,9 +13,9 @@ test("small thumbnail graphics retain their original independent designs", async
 
   assert.match(container, /const PALETTE = Object\.freeze\(/);
   assert.match(container, /circle cx="80" cy="45" r="17" fill="#fff"/);
-  assert.match(calendar, /viewBox="0 0 32 32"/);
-  assert.match(calendarCss, /width:\s*42%/);
-  assert.match(calendarCss, /height:\s*42%/);
+  assert.match(calendar, /StudioThumbnailContainer\.createPlaceholder\(0\)/);
+  assert.match(calendarCss, /\.sc-calendar-thumbnail-event-chip__mountain-art/);
+  assert.match(calendarCss, /width:\s*100%/);
   assert.match(vault, /sc-vault-sun/);
   assert.match(vault, /sc-vault-hill/);
   assert.match(vaultCss, /\.sc-vault-hill\s*\{/);
