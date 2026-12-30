@@ -182,6 +182,7 @@
   // Ensure the rail gallery exists before taking the one-time specimen snapshot.
   // This makes registration deterministic even if script loading order changes.
   window.StudioRailElements?.mountGallery?.();
+  window.StudioFillBar?.mount?.();
 
   const originalSections = [...host.children].filter((node) => node.matches(".sc-section"));
   const claimed = new Set();
