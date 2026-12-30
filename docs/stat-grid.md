@@ -20,7 +20,7 @@ The global `applyTier` mechanism recalculates each text role from its immutable 
 - Immutable reference tier: **Standard**.
 - Scaling policy: **preserve-ratios**.
 - Four equal columns at desktop widths, two columns at compact/tablet widths, and one column on very narrow screens.
-- Composition owns grid allocation, its single outer perimeter, shared internal divider lines, and responsive reflow only. The grid has zero gap; child badges do not draw their own perimeters. Each internal divider is rendered once, with the final row and column sharing the outer composition edge.
+- Composition owns grid allocation, its single outer perimeter, shared internal divider lines, and responsive reflow only. The grid has zero gap; child badges do not draw their own perimeters and use the derived inner rail height. Each icon rail uses the shared split-rail track (square inner face plus one divider). Each internal divider is rendered once, with the final row and column sharing the outer composition edge.
 - Child badge shells follow the composition base; child text roles retain their own immutable origins.
 
 ## Default badges and pair zones
