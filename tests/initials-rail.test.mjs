@@ -75,7 +75,9 @@ test("C4 exposes explicit rectangular and pill shape variants in the specimen", 
   assert.ok(source.includes('shapes: Object.freeze(["rectangular","pill"])'));
   assert.match(css,/data-shape=["']rectangular["'][^}]*border-radius:\s*var\(--sc-radius\)/s);
   assert.match(css,/data-shape=["']pill["'][^}]*border-radius:\s*1000px/s);
-  assert.match(source,/\["CB",\s*"JM",\s*"AMY",\s*"Q"\]/);
+  assert.match(source,/create\(\{ initials:"AMY", shape:"rectangular", avatarSrc:demoAvatar/);
+  assert.match(source,/create\(\{ initials:"AMY", shape:"pill", avatarSrc:demoAvatar/);
+  assert.doesNotMatch(source,/initials:"Q"/);
   assert.match(source,/:\s*["']rectangular["']/);
   assert.match(source,/shape:\s*["']pill["']/);
 });
@@ -103,4 +105,18 @@ test("C4 profile-image badge keeps initials content clear of the overlapping ava
   assert.match(css,/data-avatar=["']true["'][^}]*padding-left:\s*calc\(var\(--sc-height\)\s*\*\s*\.5\s*\+/s);
   assert.match(source,/image\.alt\s*=\s*accessibleAvatar/);
   assert.match(source,/image\.src\s*=\s*String\(avatarSrc\)/);
+});
+
+
+test("C4 profile avatar is included in the badge's outer layout footprint", () => {
+  const avatarBadgeRule=css.match(/\.sc-initials-rail\[data-avatar="true"\]\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(avatarBadgeRule,/margin-inline-start:\s*calc\(var\(--sc-height\)\s*\*\s*\.5\)/);
+  assert.match(avatarBadgeRule,/padding-left:\s*calc\(var\(--sc-height\)\s*\*\s*\.5\s*\+/);
+  assert.match(css,/\.sc-initials-rail-variants\s*\{[^}]*display:\s*flex[^}]*gap:\s*8px/s);
+});
+
+test("C4 rectangular avatar badge keeps top and bottom rails starting at the circle's top and bottom tips", () => {
+  const rule=css.match(/\.sc-initials-rail\[data-avatar="true"\]\[data-shape="rectangular"\][\s\S]*?\{([^}]*)\}/)?.[1] || "";
+  assert.match(rule,/border-top-left-radius:\s*0/);
+  assert.match(rule,/border-bottom-left-radius:\s*0/);
 });

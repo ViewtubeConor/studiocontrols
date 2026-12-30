@@ -61,7 +61,7 @@
       create({ initials:"CB", shape:"rectangular" }),
       create({ initials:"JM", shape:"pill" }),
       create({ initials:"AMY", shape:"rectangular", avatarSrc:demoAvatar, avatarAlt:"Sample profile picture" }),
-      create({ initials:"Q", shape:"pill", avatarSrc:demoAvatar, avatarAlt:"Sample profile picture" })
+      create({ initials:"AMY", shape:"pill", avatarSrc:demoAvatar, avatarAlt:"Sample profile picture" })
     ].forEach(badge => examples.append(badge));
     host.append(section);
   }

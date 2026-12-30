@@ -43,9 +43,17 @@
    Its outer diameter and stroke inherit the active global tier; the top/bottom
    frame edges become visible from the circle's right-hand tangent. */
 .sc-initials-rail[data-avatar="true"] {
+  /* Reserve the avatar's left half in the layout box so flex/grid gaps and
+     neighboring margins measure from the circle's outer edge, not the rail. */
+  margin-inline-start:calc(var(--sc-height)*.5);
   overflow:visible;
   padding-left:calc(var(--sc-height)*.5 + var(--sc-height)*.181818);
   border-left-color:transparent;
+}
+.sc-initials-rail[data-avatar="true"][data-shape="rectangular"],
+.sc-initials-rail[data-avatar="true"][data-shape="rounded"] {
+  border-top-left-radius:0;
+  border-bottom-left-radius:0;
 }
 .sc-initials-rail-avatar {
   position:absolute;
