@@ -132,9 +132,9 @@ test("tapping a spectrum tag selects it and tapping again restores its default s
 
 test("the direct primitive specimen exposes both 16px and 20px spectrum tag variants", () => {
   const family = sandbox.StudioSpectrumTag.mountStudioSpectrumTagFamily;
-  const specimenSource = script.match(/family\\.innerHTML = `([\\s\\S]*?)`;/)?.[1] ?? "";
+  const specimenSource = script.match(/family\.innerHTML = `([\s\S]*?)`;/)?.[1] ?? "";
   assert.match(specimenSource, /data-spectrum-size="16px"/);
   assert.match(specimenSource, /data-spectrum-size="20px"/);
-  assert.match(specimenSource, /size:\\s*"20px"/);
+  assert.match(specimenSource, /size:\s*"20px"/);
   assert.equal(typeof family, "function");
 });
