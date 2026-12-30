@@ -28,14 +28,22 @@ test("Progress Bar variants share one factory and expose progress semantics",()=
 test("color picker and spectrum strip remain separate single-row elements",()=>{
  assert.ok(app.includes('window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06'));
  assert.ok(app.includes('className="sc-vault-color-row"'));
+ assert.ok(app.includes('className="sc-control sc-button sc-square-icon-button sc-vault-swatch"'));
+ assert.ok(app.includes('className="sc-control sc-vault-spectrum"'));
  assert.ok(app.includes('className="sc-vault-spectrum"'));
- assert.match(css,/\.sc-vault-color-row\s*\{[^}]*repeat\(12/);
+ assert.match(css,/\.sc-vault-color-row\s*\{[^}]*display:flex/);
+ assert.match(css,/\.sc-vault-color-row\s*\{[^}]*overflow-x:auto/);
  assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*repeat\(12/);
+ assert.match(css,/\.sc-vault-spectrum\s*\{[^}]*height:var\(--sc-height\)/);
+ assert.match(css,/\.sc-vault-swatch\s*\{[^}]*width:var\(--sc-height\)/);
 });
 test("aspect ratio variant uses the four requested exclusive choices",()=>{
  for(const label of ["Free","16:9","1:1","9:16"]) assert.ok(app.includes('"'+label+'"'));
  assert.ok(app.includes('setAttribute("aria-pressed"'));
- assert.match(css,/\.sc-vault-aspect-group button\[aria-pressed=true\]/);
+ assert.ok(app.includes('className="sc-control sc-split-shell sc-split-control sc-segmented-group"'));
+ assert.ok(app.includes('dataset.segmentVariant="rounded-shared-divider"'));
+ assert.match(css,/\.sc-segmented-group\[data-segment-variant="rounded-shared-divider"\].*border-radius/s);
+ assert.doesNotMatch(css,/\.sc-vault-aspect-group/);
 });
 test("storyboard thumbnail owns 16:9 media while reel composes repeated modules",()=>{
  assert.match(css,/\.sc-vault-story-art\s*\{[^}]*aspect-ratio:16\/9/);
