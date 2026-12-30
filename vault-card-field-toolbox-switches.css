@@ -15,7 +15,7 @@
   color: #000;
   font-family: var(--sc-font);
   font-size: max(var(--sc-micro-font), calc(var(--sc-font-size) * .263158));
-  font-weight: 1000;
+  font-weight: 900;
   line-height: 1;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -38,7 +38,6 @@
   justify-content: flex-start;
   gap: calc(var(--sc-height) * .181818);
   width: max-content;
-  min-width: calc(var(--sc-height) * 3.4);
   max-width: 100%;
   min-height: calc(var(--sc-height) + (var(--sc-stroke) * 2) + (var(--sc-height) * .181818));
   margin: 0;
@@ -61,20 +60,13 @@
   color: #000;
   font-family: var(--sc-font);
   font-size: max(var(--sc-micro-font), calc(var(--sc-font-size) * .315789));
-  font-weight: 1000;
+  font-weight: 900;
   line-height: 1;
   letter-spacing: 0;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
   text-overflow: clip;
-}
-
-@media (max-width: 560px) {
-  .sc-vault-setting {
-    flex: 1 1 calc(50% - (var(--sc-height) * .068182));
-    width: auto;
-  }
 }
 
 @media (max-width: 340px) {
