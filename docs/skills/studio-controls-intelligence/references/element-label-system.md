@@ -1,7 +1,7 @@
 # Element Label System — Field Labels
 
 **Status:** Implemented settings-driven Field Labels specimen; source behavior inspected 2026-12-28.  
-**Canonical sources:** field-labels.js, field-labels.css, side-labels.js, side-labels.css.
+**Canonical sources:** field-labels.js, field-labels.css, side-labels.js, side-labels.css, open-label.js, open-label.css.
 
 ## 1. Purpose and boundary
 
@@ -89,6 +89,18 @@ Side labels are vertically oriented treatment wrappers around multiline/containe
 - Do not add a second independent outer border around the same surface.
 - The sample words NOTES and SCRIPT are specimen content, not element names.
 
+### 4.5 Open Label wrap treatments
+
+The open label design is also published as a standalone Element, **Open Label** (`StudioOpenLabel`), documented in docs/open-label.md. It is the same chip and the same floating behaviour, with three wrap treatments owned by field-labels.css through `data-label-wrap`:
+
+| Value | Treatment |
+|---|---|
+| none | Borderless, primary-filled chip. The canonical open label. |
+| border | The black component stroke wraps the label box, sharing the field's top border as one stroke. |
+| border-focus | As border, and the focus ring also wraps the label box on focus. |
+
+The wrap treatment changes only the relationship between the component's stroke and the label box. It never changes type, fill, placement or the floating transition, and it does not create a second label design inside the Field Labels composition.
+
 ## 5. Placement vocabulary
 
 The six supported placements are:
@@ -146,6 +158,7 @@ The sources are loaded after their required shared factories. side-labels.js loa
 - Side labels are an explicit multiline/container-only variant.
 - Single-row split options remain **None / Left / Right / Double**.
 - The side-label treatment is not a standalone Elements catalog entry.
+- Open Label is a standalone Elements catalog entry and a deliberate exception to the rule that label designs are not rebuilt as separate specimens, because the open label is a complete design with its own stroke and focus-ring relationship to the component. The Field Labels composition stays the owner of label configuration; see docs/open-label.md.
 - L7 SPINE and L24 EDGE TAPE are named treatment identities; do not rename them based on specimen copy.
 - The label style menu must show only options valid for the selected family.
 - Text Box and Container label semantics must remain consistent with their actual read-only/container implementation; do not make them editable merely to obtain a native label.

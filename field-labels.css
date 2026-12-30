@@ -196,3 +196,66 @@
 .sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement$="center"] { left: var(--sc-fl-rail-start); right: var(--sc-fl-rail-end); margin-inline: auto; }
 .sc-fl[data-label-kind="floating"]:focus-within > .sc-fl-tag[data-placement$="end"],
 .sc-fl[data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag[data-placement$="end"] { left: auto; right: var(--sc-fl-end); }
+
+/* Open Label wrap treatments. Wrapping the label box is a treatment of the open appearance,
+   not a second label design: the chip keeps its primary fill and black type and gains the
+   component's stroke. The stroke is shared and never doubled, so the chip's bottom border
+   lands on the field's top border and one stroke draws both edges. Scoped to the fixed kind
+   and to the raised floating state; the resting floating label stays plain text in the field. */
+.sc-fl[data-label-wrap="border"][data-label-kind="fixed"] > .sc-fl-tag,
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="fixed"] > .sc-fl-tag,
+.sc-fl[data-label-wrap="border"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag,
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag {
+  padding: 0 var(--sc-fl-pad);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  background: var(--sc-primary);
+  color: #000;
+}
+
+/* Seat the wrapped chip on the shared stroke. The open chip overlaps the field edge by two
+   strokes; a wrapped chip gives one of those strokes back so its bottom border can coincide
+   with the field's top border. That one-stroke offset is the only geometric difference
+   between the borderless and the wrapped variants. */
+.sc-fl[data-label-wrap="border"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"],
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"],
+.sc-fl[data-label-wrap="border"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag[data-placement^="top"],
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag[data-placement^="top"] {
+  top: var(--sc-stroke);
+  bottom: auto;
+  translate: 0 -100%;
+}
+.sc-fl[data-label-wrap="border"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"],
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"],
+.sc-fl[data-label-wrap="border"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag[data-placement^="bottom"],
+.sc-fl[data-label-wrap="border-focus"][data-label-kind="floating"]:is(:focus-within, :has(:is(.sc-input, .sc-textarea):not(:placeholder-shown))) > .sc-fl-tag[data-placement^="bottom"] {
+  top: auto;
+  bottom: var(--sc-stroke);
+  translate: 0 100%;
+}
+
+/* The focus ring may follow the label box. The ring is its own layer so its seam can be
+   clipped at the field's top edge, letting the ring's side segments meet the field's ring
+   instead of drawing a line across the join. */
+.sc-fl[data-label-wrap="border-focus"] > .sc-fl-tag { overflow: visible; }
+.sc-fl[data-label-wrap="border-focus"] > .sc-fl-tag::after {
+  content: "";
+  position: absolute;
+  inset: calc((var(--sc-focus) + var(--sc-stroke)) * -1);
+  border: var(--sc-focus) solid var(--sc-secondary);
+  border-radius: calc(var(--sc-radius) + var(--sc-focus));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sc-focus-fade) ease-out;
+}
+.sc-fl[data-label-wrap="border-focus"] > .sc-fl-tag[data-placement^="top"]::after {
+  clip-path: inset(0 0 calc(var(--sc-focus) + var(--sc-stroke) * 2) 0);
+}
+.sc-fl[data-label-wrap="border-focus"] > .sc-fl-tag[data-placement^="bottom"]::after {
+  clip-path: inset(calc(var(--sc-focus) + var(--sc-stroke) * 2) 0 0 0);
+}
+.sc-fl[data-label-wrap="border-focus"]:focus-within > .sc-fl-tag::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-fl[data-label-wrap="border-focus"] > .sc-fl-tag::after { transition: none; }
+}
