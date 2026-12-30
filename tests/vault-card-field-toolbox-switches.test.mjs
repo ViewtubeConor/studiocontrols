@@ -53,6 +53,7 @@ test("each setting box contains its label and its own independent accessible swi
   const binary = await read("../binary-controls.js");
   assert.ok(binary.includes("aria-checked"));
   assert.ok(binary.includes("switchchange"));
+  assert.ok(binary.includes("setChecked = (next) => set(next, true)"));
   assert.ok(source.includes("data-setting-key"));
   assert.ok(source.includes("data-setting-group"));
   assert.ok(source.includes("checked: true"));
