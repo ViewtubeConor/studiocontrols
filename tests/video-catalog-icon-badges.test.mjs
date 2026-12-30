@@ -44,7 +44,7 @@ test("Video Catalog icon badge specimens expose the 16px and 20px brackets", asy
   assert.match(styles, /--vt-sl-tag-font:16px/);
   assert.match(styles, /--vt-sl-tag-icon:12\.5px/);
   assert.match(styles, /--vt-sl-tag-icon:14px/);
-  assert.match(styles, /\.sc-badge-video-catalog-tags > \.vt-studio-split-left-spectrum-tag:nth-child\(2\)[\s\S]*?--vt-spectrum-tag-color:var\(--sc-secondary\)/);
+  assert.match(styles, /\.sc-badge-video-catalog-tags__row \.vt-studio-split-left-spectrum-tag:nth-child\(2\)[\s\S]*?--vt-spectrum-tag-color:var\(--sc-secondary\)/);
   assert.match(catalogStyles, /--vt-sl-tag-h: 16px/);
   assert.match(catalogStyles, /--vt-sl-tag-icon-stroke: 2\.75/);
   assert.match(catalogStyles, /\.is-20px[\s\S]*--vt-sl-tag-h: 20px[\s\S]*--vt-sl-tag-font: 16px[\s\S]*--vt-sl-tag-icon: 14px/);
