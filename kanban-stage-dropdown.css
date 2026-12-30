@@ -1,0 +1,33 @@
+/* A9 Kanban stage dropdown.
+   The menu perimeter, surface, row borders, selected fill, focus, spacing and
+   tier metrics intentionally remain owned by .sc-menu / .sc-option. */
+.sc-kanban-stage-dropdown {
+  --tagdd-check: calc(var(--sc-height) * .62);
+  --tagdd-check-stroke: max(1.5px, calc(var(--sc-stroke) * .75));
+  width: 100%;
+  min-width: 0;
+}
+.sc-kanban-stage-dropdown .sc-option {
+  --tagdd-c: var(--vt-spectrum-tag-color, #888);
+  --tagdd-fill: color-mix(in srgb, var(--tagdd-c) 35%, white);
+  --tagdd-border: color-mix(in srgb, var(--tagdd-c) 50%, var(--tagdd-fill));
+  grid-template-columns: var(--tagdd-check) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--sc-height) * .181818);
+  padding: 0 calc(var(--sc-height) * .181818);
+  text-align: left;
+}
+.sc-kanban-stage-dropdown .sc-option-label {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+.sc-kanban-stage-dropdown .sc-option[aria-selected="true"] .sc-tagdd-check {
+  background: var(--tagdd-c);
+  border-color: color-mix(in srgb, #000 50%, var(--tagdd-c));
+}
+.sc-kanban-stage-dropdown .sc-option[aria-selected="true"] .sc-tagdd-check svg {
+  opacity: 1;
+}
