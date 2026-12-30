@@ -34,7 +34,8 @@
       ["StudioDividedCellButtons", window.StudioDividedCellButtons?.create && window.StudioDividedCellButtons?.bind],
       ["StudioInitialsRail", window.StudioInitialsRail?.create],
       ["StudioStatGrid", window.StudioStatGrid?.create],
-      ["StudioChecklistSizing", window.StudioChecklistSizing?.resolveCompositionTier && window.StudioChecklistSizing?.resolveChildTier]
+      ["StudioChecklistSizing", window.StudioChecklistSizing?.resolveCompositionTier && window.StudioChecklistSizing?.resolveChildTier],
+      ["StudioSpectrumTag", Array.isArray(window.StudioSpectrumTag?.VT_SPECTRUM_PALETTE_06) && window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06.length === 12]
     ].filter(([, ready]) => !ready).map(([name]) => name);
     if (missing.length) throw new Error("Kanban composition requires canonical donors: " + missing.join(", "));
   }
@@ -130,6 +131,7 @@
     composition.querySelector(".sc-kanban-stats").append(stats);
 
     const board = composition.querySelector(".sc-kanban-board");
+    const palette = window.StudioSpectrumTag.VT_SPECTRUM_PALETTE_06;
 
     function visibleCards(stageId) {
       const query = state.search.toLowerCase();
@@ -143,7 +145,7 @@
       board.innerHTML = STAGES.map(stage => {
         const cardsInStage = visibleCards(stage.id);
         return '<div class="sc-kanban-column" data-stage="' + stage.id + '">' +
-          '<section class="sc-module" data-size="' + columnTier + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" aria-label="' + stage.label + '">' +
+          '<section class="sc-module" data-size="' + columnTier + '" data-size-tier-origin="compact" data-size-tier-scaling="preserve-ratio" style="--sc-kanban-zone-primary:' + palette[stage.zone] + ';--sc-kanban-zone-secondary:' + palette[(stage.zone + 6) % palette.length] + '" aria-label="' + stage.label + '">' +
           '<div class="sc-module-head"><span class="sc-module-title">' + stage.label + '</span>' +
           '<span class="sc-kanban-count" aria-label="' + cardsInStage.length + ' cards">' + cardsInStage.length + '</span></div>' +
           '<div class="sc-kanban-column-list" data-stage-list="' + stage.id + '">' +
