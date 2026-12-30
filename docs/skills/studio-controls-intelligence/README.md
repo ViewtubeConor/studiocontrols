@@ -25,7 +25,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - references/creative-moves-catalog.md — migrated legacy move IDs, categories and recipes.
 - references/variance-protocol.md — controlled variance, provisional status and system-lock rules.
 
-## Engineering references
+## Current feature contracts\n- ../../divided-cell-buttons.md — A10 Divided Cell Buttons anatomy, split variants, global-tier inheritance, keyboard and event contract.\n\n## Engineering references
 - references/element-architecture.md — Elements system reference index and task router.
 - references/elements-design-and-authoring-system.md — element taxonomy, source ownership, inheritance, authoring and maintenance contract.
 - references/element-label-system.md — Field Labels settings, supported treatments, component compatibility and accessibility.
