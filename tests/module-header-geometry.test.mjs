@@ -49,5 +49,6 @@ test("double-split module headers reuse the inner-square header and shared end-t
   assert.match(geometry,/:root \.sc-module-head\.sc-split-control > \.sc-rail\[data-rail="start"\]\s*\{[^}]*border-right:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(geometry,/:root \.sc-module-head\.sc-split-control > \.sc-rail\[data-rail="end"\]\s*\{[^}]*border-left:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.doesNotMatch(kanban,/\.sc-kanban-column \.sc-module-head\.sc-split-control\s*\{[^}]*grid-template-columns/s);
+  assert.doesNotMatch(kanban,/\.sc-kanban-column \.sc-module-head\.sc-split-control > \.sc-rail\s*\{/s);
   assert.doesNotMatch(kanban,/\.sc-kanban-count\s*\{[^}]*width:\s*var\(--sc-split-rail-track\)/s);
 });
