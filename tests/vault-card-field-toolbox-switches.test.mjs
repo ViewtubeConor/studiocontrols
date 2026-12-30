@@ -71,7 +71,10 @@ test("Vault settings styling respects Studio focus, disabled, reduced-motion and
 
 test("the composition is classified in the Compositions library group", async () => {
   const groups = await read("../library-groups.js");
-  const compositionGroup = groups.match(/id: "compositions"[\s\S]*?specimens: \[([\s\S]*?)\]/)?.[1] || "";
+  const start = groups.indexOf('id: "compositions"');
+  const end = groups.indexOf('id: "', start + 1);
+  const compositionGroup = groups.slice(start, end < 0 ? undefined : end);
+  assert.ok(start >= 0);
   assert.ok(compositionGroup.includes('StudioVaultCardFieldToolboxSwitches'));
 });
 
