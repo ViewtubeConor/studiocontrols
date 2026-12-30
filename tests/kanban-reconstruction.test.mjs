@@ -19,6 +19,9 @@ test("standalone specimen uses the canonical eight global size tiers", () => {
     assert.match(html, new RegExp("data-size=" + tier));
   }
   assert.doesNotMatch(html, /const ALL=\['supreme','standard','compact','mini','micro'\]/);
+  assert.match(html, /const TIER_METRICS=Object\.freeze/);
+  assert.match(html, /function scaledTier\(childOriginTier,compositionTier,referenceTier='standard'\)/);
+  for (const [tier,px] of Object.entries({micro:12,mini:20,compact:28,medium:36,standard:44,supreme:60,macro:76,titanic:92})) assert.match(html,new RegExp(tier+":"+px));
 });
 
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
@@ -61,6 +64,8 @@ test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cel
   assert.match(html, /function studioDivision\(/);
   assert.match(html, /function wireDivision\(/);
   assert.match(html, /\.sv-division-segment/);
+  assert.match(html, /const buttons=\$\$\('\.sv-division-segment\[aria-pressed\]',root\)/);
+  assert.match(html, /role=\"\$\{editable\?'group':'img'\}\"/);
 });
 
 test("standalone specimen is self-contained and keeps the system demo separate from the selected inventory", () => {
