@@ -7,6 +7,7 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
+const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
