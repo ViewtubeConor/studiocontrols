@@ -62,6 +62,7 @@ test("Kanban is registered under Compositions and loads after all three donors",
   assert.ok(html.indexOf("divided-cell-buttons.js")<html.indexOf("kanban-composition.js"));
   assert.ok(html.indexOf("initials-rail.js")<html.indexOf("kanban-composition.js"));
   assert.ok(html.indexOf("stat-grid.js")<html.indexOf("kanban-composition.js"));
+  assert.ok(html.indexOf("interactive-checklist-sizing.js")<html.indexOf("kanban-composition.js"));
   assert.ok(html.indexOf("kanban-composition.js")<html.indexOf("library-groups.js"));
   assert.ok(html.includes("kanban-composition.css"));
 });
@@ -86,4 +87,12 @@ test("initial child tiers resolve from immutable origins for all eight compositi
   }
   assert.equal(resolver.resolveChildTier("mini","standard"),"mini");
   assert.equal(resolver.resolveChildTier("compact","standard"),"compact");
+});
+
+test("Kanban and donor JavaScript parse without syntax errors",async()=>{
+  const { Script } = await import("node:vm");
+  assert.doesNotThrow(()=>new Script(source));
+  assert.doesNotThrow(()=>new Script(a10));
+  assert.doesNotThrow(()=>new Script(c4));
+  assert.doesNotThrow(()=>new Script(c5));
 });
