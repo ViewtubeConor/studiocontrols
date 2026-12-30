@@ -11,9 +11,9 @@ test("Badges exposes a dedicated Video Catalog Icon Badges subgroup", async () =
   assert.match(badges, /section\.dataset\.primitiveFamily = family/);
   assert.match(badges, /"video-catalog-icon-badges"/);
   assert.match(badges, /"Video Catalog Icon Badges"/);
-  assert.match(badges, /videoCatalogIconBadge\("eye", "128K", "128K views"\)/);
-  assert.match(badges, /videoCatalogIconBadge\("clock", "12:48", "Length 12:48"\)/);
-  assert.match(badges, /videoCatalogIconBadge\("calendar", "12\/18\/26", "Published 12\/18\/26"\)/);
+  assert.match(badges, /\["eye", "128K", "128K views"\]/);
+  assert.match(badges, /\["clock", "12:48", "Length 12:48"\]/);
+  assert.match(badges, /\["calendar", "12\/18\/26", "Published 12\/18\/26"\]/);
   const badgesGroup = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
   assert.match(badgesGroup, /\\[data-primitive-family="video-catalog-icon-badges"\\]/);
 });
@@ -35,8 +35,8 @@ test("Video Catalog icon badge specimens expose the 16px and 20px brackets", asy
   const styles = await read("badges.css");
   const catalogStyles = await read("video-catalog-dropdown.css");
 
-  assert.match(badges, /catalogBadgeRow\\("16px"\\)/);
-  assert.match(badges, /catalogBadgeRow\\("20px"\\)/);
+  assert.match(badges, /catalogBadgeRow\("16px"\)/);
+  assert.match(badges, /catalogBadgeRow\("20px"\)/);
   assert.match(badges, /is-20px/);
   assert.match(styles, /--vt-sl-tag-h:16px/);
   assert.match(styles, /--vt-sl-tag-h:20px/);
