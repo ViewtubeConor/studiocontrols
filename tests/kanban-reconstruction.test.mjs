@@ -24,7 +24,7 @@ test("standalone specimen uses the canonical eight global size tiers", () => {
 test("A12 is a separate Kanban checklist composition, not the existing Interactive Checklist", () => {
   const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("add({id:'A13'"));
   assert.match(a12, /new standalone Kanban checklist composition/i);
-  assert.doesNotMatch(a12, /interactive-checklist\.js|interactive-checklist\\.css/i);
+  assert.doesNotMatch(a12, /interactive-checklist\.js|interactive-checklist\.css/i);
   assert.match(a12, /initKanbanChecklist/);
   const composition = html.slice(html.indexOf("function initKanbanChecklist"), html.indexOf("function initTagEditor"));
   assert.match(composition, /sv-kcl-row/);
@@ -33,11 +33,11 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
 
 test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
   const a8 = html.slice(html.indexOf("add({id:'A8'"), html.indexOf("add({id:'A9'"));
-  assert.match(a8, /new composition/i);
+  assert.match(a8, /New Kanban tag-editor composition/i);
   assert.match(a8, /initKanbanTagEditor/);
   const editor = html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist"));
   assert.match(editor, /module\(/);
-  assert.match(editor, /closeable\\(/);
+  assert.match(editor, /closeable\(/);
   assert.match(editor, /sv-kte-add/);
   assert.doesNotMatch(a8, /initTagEditor|tag-editor\.js/i);
 });
