@@ -34,7 +34,7 @@ The current app.js may not expose every newer family or variant listed elsewhere
 | Component grid | component-grid.js, studio-component-grid.css | Composition/catalog grid; not a control primitive by itself |
 | Text boxes/modules/upload frames | text-box-controls.css, module-controls.css, module-body-typography.css, upload-frame.css, module-header-geometry.css | Find current JS/markup consumers before editing |
 
-## Composition note
+## Reusable Elements\n\n- **StudioInitialsRail (C4):** non-interactive square owner marker with one to three uppercase initials; uses the global secondary pair, border, radius, height and typography. See [C4 contract](../../../initials-rail.md).\n\n## Composition note
 
 Compositions coordinate existing primitives, components and Elements; they own layout/orchestration while children retain internal geometry and interaction. Use the composition reference index and specialist references for explicit reference tiers, immutable child origins, opt-in scaling policies, property ownership and canonical resolution. Interactive Checklist is a worked example, not a universal composition template.
 
