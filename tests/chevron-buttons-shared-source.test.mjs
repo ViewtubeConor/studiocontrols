@@ -9,11 +9,12 @@ test("Chevron rails remain part of the combined Rail element buttons subgroup", 
   const js = await read("../studio-rail-elements.js");
   const css = await read("../studio-controls.css");
   const railCss = await read("../studio-rail-elements.css");
-  assert.ok(app.includes('["StudioRailElements", "Rail element buttons"'));
+  const chevronAdapter = await read("../chevron-buttons.js");
+  assert.ok(js.includes('section.dataset.primitive = "StudioRailElements"'));
   assert.ok(groups.includes('[data-primitive="StudioRailElements"]'));
   assert.ok(!groups.includes('[data-primitive="StudioChevronButtons"]'));
-  assert.ok(app.includes('directions = orientation === "vertical" ? ["up","down"] : [orientation]'));
-  assert.ok(app.includes("window.StudioRailElements.createChevronRail"));
+  assert.ok(js.includes('directions: ["up", "down"]'));
+  assert.ok(chevronAdapter.includes("StudioRailElements.createChevronRail"));
   assert.ok(js.includes("function createChevronRail("));
   assert.ok((css + railCss).includes(".sc-chevron-button-square") || (css + railCss).includes(".sc-rail-element-square"));
   assert.ok((css + railCss).includes("aspect-ratio:1 / 1") || (css + railCss).includes("aspect-ratio: 1 / 1"));

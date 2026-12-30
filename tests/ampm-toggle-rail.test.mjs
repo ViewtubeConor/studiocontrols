@@ -26,9 +26,9 @@ test("AM/PM rail uses shared tier geometry and selected-state styling", () => {
 });
 
 test("Rail Elements inventory includes AM/PM inside the canonical Elements specimen", () => {
-  assert.match(appJs, /data-rail-square="ampm"/);
-  assert.match(appJs, /createAmPmToggleRail/);
-  assert.match(appJs, /AM\/PM TOGGLE/);
+  assert.match(railJs, /"ampm-toggle-rail-button"/);
+  assert.match(railJs, /createAmPmToggleRail\(\{ value: "AM" \}\)/);
+  assert.match(railJs, /"AM\/PM Toggle"/);
   assert.doesNotMatch(index, /studio-rail-elements-specimen\.js/);
 });
 

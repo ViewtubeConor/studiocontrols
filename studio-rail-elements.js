@@ -518,6 +518,13 @@
     );
 
     addElement(
+      "ampm-toggle-rail-button",
+      "AM/PM Toggle",
+      "A canonical two-option AM/PM rail with one exclusive selected state and the shared outer border.",
+      createAmPmToggleRail({ value: "AM" })
+    );
+
+    addElement(
       "download-arrow-rail-button",
       "Download Split Icon & Animation",
       "A reusable download split-icon element using the canonical download glyph and three-position arrow motion.",

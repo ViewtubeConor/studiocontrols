@@ -23,11 +23,10 @@ test("double-chevron actions share canonical chevron rail button and glyph styli
 });
 
 test("both double-chevron buttons are mounted in the visible Rail Elements specimen", () => {
-  assert.match(appSource, /data-chevron-square="double-left"/);
-  assert.match(appSource, /data-chevron-square="double-right"/);
-  assert.match(appSource, /orientation\.startsWith\("double-"\)/);
-  assert.match(appSource, /createDoubleChevronRail\(\{/);
-  assert.match(appSource, /railElements\.querySelectorAll\("\[data-chevron-square\]"\)/);
+  assert.match(railSource, /"double-chevron-" \+ direction \+ "-rail-action"/);
+  assert.match(railSource, /createDoubleChevronRail\(\{\s*direction,/);
+  assert.match(railSource, /\["left", "right"\]\.forEach\(direction => \{/);
+  assert.match(railSource, /list\.append\(fragment\);\s*host\.append\(section\)/);
 });
 
 test("Rail Elements remains the third specimen in the Elements library group", () => {

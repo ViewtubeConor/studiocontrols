@@ -33,8 +33,8 @@ test("word controls and counters delegate directional rail creation to the canon
   const slider = await read("slider-controls.js");
   assert.match(chevrons, /StudioRailElements\.createChevronRail/);
   assert.match(app, /StudioRailElements\.iconRailMarkup/);
-  assert.match(app, /createDisclosureButton/);
-  assert.match(app, /createIconButton/);
+  assert.match(source, /createDisclosureButton\(\{ label: "Expand section"/);
+  assert.match(source, /createIconButton\(\{ label: "Search"/);
   assert.match(slider, /StudioRailElements\.createResetButton/);
 });
 
