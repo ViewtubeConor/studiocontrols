@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
+const slider = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
@@ -99,4 +100,24 @@ test("Fill Bar previews use shared visible specimen foundations", () => {
   assert.match(sharedCss, /\.sc-label-base[^}]*margin-bottom:\s*10px/s);
   assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
   assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
+});
+
+test("FillBar value split reuses the Slider Split Left and Right factories", () => {
+  assert.match(slider, /function createSliderValueSplit\s*\(/);
+  assert.match(slider, /function createSliderValueRail\s*\(/);
+  assert.match(slider, /function createSliderValueReadout\s*\(/);
+  assert.match(slider, /createValueSplit:\s*createSliderValueSplit/);
+  assert.match(script, /window\.StudioSlider\.createValueSplit\(/);
+  assert.match(script, /data-layout.*left|layout:\s*"left"/s);
+  assert.match(script, /data-layout.*right|layout:\s*"right"/s);
+  assert.match(script, /\.sc-slider-readout/);
+  assert.match(script, /\.sc-word-rail/);
+  assert.doesNotMatch(script, /sc-fillbar-value-rail/);
+});
+
+test("FillBar split-left and split-right use the slider geometry contract", () => {
+  assert.match(script, /className\s*=\s*"[^"]*sc-slider-control[^"]*sc-fillbar-control/);
+  assert.match(script, /dataset\.layout\s*=\s*variant\.sliderLayout/);
+  assert.match(css, /\.sc-fillbar-control\.sc-slider-control/);
+  assert.doesNotMatch(css, /\.sc-fillbar-value-rail/);
 });
