@@ -13,6 +13,10 @@ test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.indexOf("./studio-fillbar.js") < html.indexOf("./library-groups.js"));
 });
 
+test("library mounts StudioFillBar before taking the one-time subgroup inventory", () => {
+  assert.match(groups, /window\.StudioFillBar\?\.mount\?\.\(\)/);
+});
+
 test("StudioFillBar is registered exactly once under Buttons", () => {
   const buttons = groups.match(/id: "buttons",[\s\S]*?\n    },/)?.[0] || "";
   assert.ok(buttons.includes('[data-primitive="StudioFillBar"]'));
