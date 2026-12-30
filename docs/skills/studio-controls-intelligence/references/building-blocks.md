@@ -22,7 +22,8 @@ The current app.js may not expose every newer family or variant listed elsewhere
 | Word and bar toggles | word-toggles.js, studio-controls.css | Preserve established state transitions and shared rail behavior |
 | Number controls | number-controls.js | Inspect current API and tests before reuse |
 | Binary controls | binary-controls.js | Radio, checkbox, X-checkbox and switch specimens; four skins; radio build/orbit/spiral motions |
-| Segmented controls | segmented-controls.js | Text and icon groups, selection, measured row packing and keyboard behavior |\n| **A10 Divided Cell Buttons** | divided-cell-buttons.js, divided-cell-buttons.css | Five-cell default; none/left/right/double split rails; ordered selection; eight-tier global token inheritance. See [A10 contract](../../divided-cell-buttons.md). |
+| Segmented controls | segmented-controls.js | Text and icon groups, selection, measured row packing and keyboard behavior |
+| **A10 Divided Cell Buttons** | divided-cell-buttons.js, divided-cell-buttons.css | Five-cell default; none/left/right/double split rails; ordered selection; eight-tier global token inheritance. See [A10 contract](../../divided-cell-buttons.md). |
 | Slider controls | slider-controls.js | Inspect current implementation and tier support; do not infer from filename |
 | Spectrum tags | spectrum-tags.js, spectrum-tags.css | Alphabetical spectrum resolver and tag state; 16px/20px named exception |
 | Spectrum tag dropdowns | spectrum-tag-dropdowns.js, spectrum-tag-dropdowns.css | Separate family; inspect multi-select and menu behavior |
