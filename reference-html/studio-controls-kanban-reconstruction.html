@@ -412,7 +412,7 @@ function initDropdown(root,{options,value,onChange,label='Select',size=root.data
  return{get value(){return val},set value(v){val=v;draw();}};}
 
 /* ---------- tag editor (closeable tags) ---------- */
-function squareIconButton({icon,label,size='standard',disabled=false}={}){return `<button type="button" class="sv-t sv-square-icon-button" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${disabled?'disabled':''}>${ico(icon)}</button>`;}
+function squareIconButton({icon,label,size='standard',disabled=false,cls=''}={}){return `<button type="button" class="sv-t sv-square-icon-button ${cls}" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${disabled?'disabled':''}>${ico(icon)}</button>`;}
 function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal'}={}){
  const cells=[...Array(max)].map((_,i)=>editable
   ?`<button type="button" class="sv-division-segment" data-active="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`
@@ -420,7 +420,7 @@ function studioDivision({value=1,max=3,size='compact',label='Priority',editable=
  return `<div class="sv-t sv-division" data-size="${size}" data-editable="${editable}" data-orientation="${orientation}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${value} of ${max}" ${zs(zone)}>${cells}</div>`;
 }
 function initKanbanTagEditor(root,{tags,onChange,size='standard',title='Tags'}={}){
- const draw=(focus=false)=>{root.innerHTML=module({title,icon:'tag',size,split:'left',body:`<div class="sv-kte" role="group" aria-label="Kanban tags" data-kte-inner>${tags.map((t,i)=>closeable(t,{size:scaledTier('compact',size),solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="ADD TAG" aria-label="Add tag">${squareIconButton({icon:'plus',label:'Add tag',size})}</div>`});if(focus)$('input',root).focus();};
+ const draw=(focus=false)=>{root.innerHTML=module({title,icon:'tag',size,split:'left',body:`<div class="sv-kte" role="group" aria-label="Kanban tags" data-kte-inner>${tags.map((t,i)=>closeable(t,{size:scaledTier('compact',size),solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="ADD TAG" aria-label="Add tag">${squareIconButton({icon:'plus',label:'Add tag',size,cls:'sv-kte-add'})}</div>`});if(focus)$('input',root).focus();};
  const add=()=>{const input=$('input',root);const v=input.value.trim().toUpperCase().slice(0,32);if(!v){input.focus();return;}if(!tags.includes(v)){tags.push(v);onChange&&onChange(tags);}draw(true);};
  root.addEventListener('click',e=>{const x=e.target.closest('.sv-cb-x');if(x&&root.contains(x)){tags.splice(+x.dataset.i,1);onChange&&onChange(tags);draw(true);return;}if(e.target.closest('.sv-kte-add'))add();});
  root.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'||!root.contains(e.target))return;if(e.key==='Enter'){e.preventDefault();add();}else if(e.key==='Backspace'&&!e.target.value&&tags.length){tags.pop();onChange&&onChange(tags);draw(true);}});
