@@ -20,10 +20,17 @@ test("C5 is classified as a four-badge composition with immutable Standard refer
 test("every stat cell uses the canonical global badge shell and same-tier typography",()=>{
   assert.match(source,/sc-control sc-button sc-stat-badge/);
   assert.match(source,/dataset\.sizeTierOrigin="standard"/);
+  assert.match(source,/dataset\.sizeTierOrigin="compact"/);
+  assert.match(source,/dataset\.sizeTierOrigin="micro"/);
   assert.match(source,/dataset\.sizeTierScaling="preserve-ratio"/);
+  assert.match(source,/StudioChecklistSizing/);
+  assert.match(source,/resolveChildTier\("compact",selectedTier\)/);
+  assert.match(source,/resolveChildTier\("micro",selectedTier\)/);
   assert.match(base,/\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(base,/\.sc-button\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
-  assert.match(css,/font:inherit/);
+  assert.match(css,/font-size:var\(--sc-font-size\)/);
+  assert.match(css,/font-weight:var\(--sc-weight\)/);
+  assert.match(css,/-webkit-text-stroke:var\(--sc-text-stroke\) currentColor/);
   const badgeRule=css.match(/\.sc-stat-badge\s*\{([^}]*)\}/s)?.[1] || "";
   assert.doesNotMatch(badgeRule,/font-size\s*:|font-weight\s*:|height\s*:|min-height\s*:|border-radius\s*:/);
 });
