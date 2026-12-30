@@ -49,6 +49,7 @@ test("A8 builds a fresh tag editor from closeable tags, square icon buttons and 
   const editor = html.slice(html.indexOf("function initKanbanTagEditor"), html.indexOf("function initKanbanChecklist"));
   assert.match(editor, /module\(/);
   assert.match(editor, /closeable\(/);
+  assert.match(html, /class="sv-t sv-cb" data-size="\$\{size\}"/);
   assert.match(editor, /sv-kte-add/);
   assert.match(editor, /cls:'sv-kte-add'/);
   assert.match(editor, /closest\('\.sv-kte-add'\)/);
