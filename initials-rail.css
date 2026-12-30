@@ -38,3 +38,27 @@
   gap:8px;
   min-width:0;
 }
+
+/* Profile-image variant: the avatar's center sits on the badge's left border.
+   Its outer diameter and stroke inherit the active global tier; the top/bottom
+   frame edges become visible from the circle's right-hand tangent. */
+.sc-initials-rail[data-avatar="true"] {
+  padding-left:calc(var(--sc-height)*.5 + var(--sc-height)*.181818);
+  border-left-color:transparent;
+}
+.sc-initials-rail-avatar {
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:calc(var(--sc-height)*-.5);
+  display:block;
+  box-sizing:border-box;
+  width:var(--sc-height);
+  height:var(--sc-height);
+  margin:0;
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:50%;
+  background:var(--sc-face);
+  object-fit:cover;
+  transform:translateY(-50%);
+}
