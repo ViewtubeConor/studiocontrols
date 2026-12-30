@@ -114,23 +114,31 @@
   .sc-fl[data-label-kind="floating"] > .sc-fl-tag { transition: none; }
 }
 
-/* FLOATING-BASED fixed labels: the raised floating-label chip (filled, borderless, 3px radius) hung on the inset stroke. */
-.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] {
+/* Open Label appearance is independent of fixed/floating behaviour. Restores the original
+   borderless, filled, 3px-radius design and inset-stroke placement. */
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] {
   margin-block: calc(var(--sc-fl-height) - var(--sc-stroke) * 2 + 2px);
 }
-.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag {
+.sc-fl[data-label-appearance="open"] > .sc-fl-tag {
   padding: 0 4.5px;
   border: 0;
   border-radius: 3px;
   background: var(--sc-primary);
 }
-.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"] {
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"] {
   top: calc(var(--sc-stroke) * 2);
   translate: 0 -100%;
 }
-.sc-section[data-fl-style="floating"] .sc-fl[data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"] {
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"] {
   bottom: calc(var(--sc-stroke) * 2);
   translate: 0 100%;
+}
+.sc-fl[data-label-appearance="open"][data-label-kind="floating"]:focus-within > .sc-fl-tag,
+.sc-fl[data-label-appearance="open"][data-label-kind="floating"]:has(:is(.sc-input, .sc-textarea):not(:placeholder-shown)) > .sc-fl-tag {
+  border: 0;
+  border-radius: 3px;
+  background: var(--sc-primary);
+  color: var(--sc-secondary);
 }
 
 
