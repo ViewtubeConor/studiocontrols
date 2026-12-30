@@ -214,21 +214,19 @@ button.sv-tag{cursor:pointer}
 .sv-slot[data-over=true]{background:var(--pair-b)}
 
 /* ---- PROVISIONAL: kanban card ---- */
-.sv-card{display:flex;flex-direction:column;border:2px solid #000;border-radius:4px;background:#fff;color:#000;overflow:hidden;cursor:grab;text-align:left;width:100%}
-.sv-card-top{display:grid;grid-template-columns:20px minmax(0,1fr);border-bottom:2px solid #000}
-.sv-prio{display:grid;grid-template-rows:repeat(3,1fr);background:#000;border-right:2px solid #000}
-.sv-prio i{background:color-mix(in srgb,#fff 50%,var(--pair-a));border-top:1.5px solid #000}
-.sv-prio i:first-child{border-top:0}
-.sv-prio i[data-full=true]{background:#000}
-.sv-card-title{display:block;padding:4px 6px;background:var(--pair-a);font-size:17.5px;line-height:1;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;letter-spacing:-.02em;text-transform:uppercase;-webkit-text-stroke:.4px currentColor}
-.sv-clip{display:block;white-space:normal;overflow:hidden;max-height:35px;overflow-wrap:anywhere;text-overflow:clip}
+.sv-card{display:flex;flex-direction:column;border:var(--stroke) solid #000;border-radius:var(--radius);background:#fff;color:#000;overflow:hidden;cursor:grab;text-align:left;width:100%;min-width:0}
+.sv-card-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;border-bottom:var(--stroke) solid #000}
+.sv-card-priority{box-sizing:border-box;align-self:stretch;width:var(--h);height:calc(var(--h)*3);border:0;border-right:var(--stroke) solid #000;border-radius:0}
+.sv-card-title{display:flex;align-items:center;min-width:0;min-height:calc(var(--h)*3);padding:var(--pad);background:var(--pair-a)}
+.sv-card-title .sv-clip{font-size:var(--fs);line-height:1;-webkit-text-stroke:var(--ts) currentColor}
+.sv-clip{display:block;white-space:normal;overflow:hidden;max-height:calc(var(--fs)*2);overflow-wrap:anywhere;text-overflow:clip}
 .sv-card:hover .sv-card-title{background:var(--pair-b)}
-.sv-card-tags{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-bottom:2px solid #000}
-.sv-card-meta{display:flex;align-items:center;gap:4px;padding:4px;min-width:0}
+.sv-card-tags{display:flex;flex-wrap:wrap;gap:calc(var(--h)*.1);padding:calc(var(--h)*.1);border-bottom:var(--stroke) solid #000}
+.sv-card-meta{display:flex;align-items:center;gap:calc(var(--h)*.1);padding:calc(var(--h)*.1);min-width:0}
 .sv-card-meta .sv-meter{flex:1 1 60px;min-width:calc(var(--h)*4)}
 .sv-card[data-dragging=true]{background:color-mix(in srgb,#fff 85%,var(--pair-a))}
 .sv-card[data-dragging=true] .sv-card-title{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
-.sv-card[data-selected=true]{outline:3px solid #000;outline-offset:1px}
+.sv-card[data-selected=true]{outline:calc(var(--stroke)*.65) solid #000;outline-offset:1px}
 
 /* ---- board composition ---- */
 .sv-frame{border:3px solid #000;border-radius:6px;background:#fff;overflow:hidden}
@@ -410,11 +408,11 @@ function initDropdown(root,{options,value,onChange,label='Select',size=root.data
 
 /* ---------- tag editor (closeable tags) ---------- */
 function squareIconButton({icon,label,size='standard',disabled=false,cls='',role,checked}={}){const semantics=role==='checkbox'?`role="checkbox" aria-checked="${Boolean(checked)}"`:'';return `<button type="button" class="sv-t sv-square-icon-button ${cls}" data-size="${size}" aria-label="${esc(label||icon||'Icon action')}" ${semantics} ${disabled?'disabled':''}>${ico(icon)}</button>`;}
-function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal'}={}){
+function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal',cls=''}={}){
  const cells=[...Array(max)].map((_,i)=>editable
   ?`<button type="button" class="sv-division-segment" data-active="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`
   :`<span class="sv-division-segment" data-active="${i<value}" aria-hidden="true"></span>`).join('');
- return `<div class="sv-t sv-division" data-size="${size}" data-editable="${editable}" data-orientation="${orientation}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${value} of ${max}" ${zs(zone)}>${cells}</div>`;
+ return `<div class="sv-t sv-division ${cls}" data-size="${size}" data-editable="${editable}" data-orientation="${orientation}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${value} of ${max}" ${zs(zone)}>${cells}</div>`;
 }
 function initKanbanTagEditor(root,{tags,onChange,size='standard',title='Tags'}={}){
  const draw=(focus=false)=>{root.innerHTML=module({title,icon:'tag',size,split:'left',body:`<div class="sv-kte" role="group" aria-label="Kanban tags" data-kte-inner>${tags.map((t,i)=>closeable(t,{size:scaledTier('compact',size),solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="ADD TAG" aria-label="Add tag">${squareIconButton({icon:'plus',label:'Add tag',size,cls:'sv-kte-add'})}</div>`});if(focus)$('input',root).focus();};
@@ -501,15 +499,17 @@ const SEED=()=>[
  mkCard('Ep. 10: Birth of the Close-Up','published','long',1,'CB',-9,['History'],'',[{t:'Cut locked',d:true},{t:'Uploaded',d:true},{t:'Community post',d:true}])];
 
 function cardHTML(c,o={}){
+ const compositionTier=o.compositionTier||'standard';
+ const childTier=scaledTier('mini',compositionTier);
  const f=FORMATS[c.type]||FORMATS.long,due=dueInfo(c),tot=(c.checklist||[]).length,done=(c.checklist||[]).filter(i=>i.d).length;
  const tags=[tag(f.label,{size:20,solid:true,key:f.key}),...(c.tags||[]).map(t=>tag(t,{size:16,solid:true}))].join('');
  const meta=[];
- if(c.owner)meta.push(avatar(c.owner,'mini'));
- if(due)meta.push(badge({icon:'cal',label:due.label,size:'mini',zone:due.zone,attrs:`aria-label="Due ${due.label}, ${due.state}"`}));
- if(tot)meta.push(meter(done,tot,{size:'mini'}));
+ if(c.owner)meta.push(avatar(c.owner,childTier));
+ if(due)meta.push(badge({icon:'cal',label:due.label,size:childTier,zone:due.zone,attrs:`aria-label="Due ${due.label}, ${due.state}"`}));
+ if(tot)meta.push(meter(done,tot,{size:childTier}));
  const label=`${c.title||'Untitled'}. ${f.label}. Priority ${PRIO[c.prio]}.${due?' Due '+due.label+(due.zone===0?' overdue':'')+'.':''}${tot?` ${done} of ${tot} tasks done.`:''} Enter to edit, Alt plus arrow keys to change stage.`;
- return `<article class="sv-card" ${o.static?'':'draggable="true" tabindex="0"'} data-id="${c.id}" ${o.dragging?'data-dragging="true"':''} role="group" aria-roledescription="card" aria-label="${esc(label)}">
- <div class="sv-card-top"><div class="sv-prio" aria-hidden="true">${[3,2,1].map(n=>`<i data-full="${c.prio>=n}"></i>`).join('')}</div><div class="sv-card-title" title="${esc(c.title)}"><span class="sv-clip">${esc(c.title)||'Untitled'}</span></div></div>
+ return `<article class="sv-t sv-card" data-size="${compositionTier}" ${o.static?'':'draggable="true" tabindex="0"'} data-id="${c.id}" ${o.dragging?'data-dragging="true"':''} role="group" aria-roledescription="card" aria-label="${esc(label)}">
+ <div class="sv-card-top">${studioDivision({value:c.prio,size:childTier,editable:false,orientation:'vertical',label:'Priority',cls:'sv-card-priority'})}<div class="sv-t sv-card-title" data-size="${childTier}" title="${esc(c.title)}"><span class="sv-txt sv-clip">${esc(c.title)||'Untitled'}</span></div></div>
  <div class="sv-card-tags">${tags}</div>${meta.length?`<div class="sv-card-meta">${meta.join('')}</div>`:''}</article>`;}
 
 const KB={cards:SEED(),search:'',fmt:'all',root:null};
@@ -656,9 +656,8 @@ add({id:'B7',g:'B',name:'Filled field value',status:'EXTENDED',lib:'StudioTextIn
 const sampleCards=()=>({a:mkCard('How Montage Theory Was Invented','storyboard','long',3,'CB',6,['History','Hook'],'',[{t:'a',d:true},{t:'b',d:false}]),
  b:mkCard('Ep. 11: Sound Design Before Sound','editing','long',2,'CB',-2,['History'],'',[{t:'a',d:true},{t:'b',d:true},{t:'c',d:false},{t:'d',d:false}]),
  c:mkCard('Q&A Live','script','live',1,'',null,['Community'],'',[])});
-add({id:'C1',g:'C',name:'Kanban card',status:'PROVISIONAL',lib:'New composition assembled from existing Studio elements and primitives',replaces:'The whole card',gap:'Compose from priority rail, canonical title face/Text Input typography, spectrum tags, initials rail, due badge and segment meter. Composition reference tier and child-origin scaling policy must be explicit.',contract:'Focusable group. Enter edits, Alt+Left/Right moves stage. Draggable. Full title in tooltip and modal. No child primitive is independently redrawn.',tiers:[],def:'standard',wide:true,row:true,
- render:()=>{const c=sampleCards();const w=h=>`<div style="width:264px;${zoneStyle(3)}">${h}</div>`;return w(cardHTML(c.a,{static:true}))+`<div style="width:264px;${zoneStyle(7)}">${cardHTML(c.b,{static:true})}</div>`+`<div style="width:264px;${zoneStyle(2)}">${cardHTML(c.c,{static:true})}</div>`}});
-add({id:'C2',g:'C',name:'Priority rail',status:'PROVISIONAL',lib:'Vertical read-only variant of the new Studio divided-section primitive (A10/B6)',replaces:'Left colour stripe (red / yellow / green)',gap:'A vertical three-segment display uses the new divided-section primitive and canonical Studio rail geometry. No third accent color.',contract:'Read-only vertical orientation of the A10/B6 divided-section primitive; priority is also spoken in the containing card label.',tiers:ALL,def:'standard',row:true,
+add({id:'C1',g:'C',name:'Kanban card',status:'PROVISIONAL',lib:'New composition assembled from existing Studio elements and primitives',replaces:'The whole card',gap:'Compose from the A10/B6/C2 divided-section priority rail, canonical title face/Text Input typography, spectrum tags, initials rail, due badge and segment meter. Standard is the immutable composition reference tier; child controls resolve from immutable Mini origins.',contract:'Focusable group. Enter edits, Alt+Left/Right moves stage. Draggable. Full title in tooltip and modal. The card shell owns border, radius and spacing; child primitives retain their own resolved tiers.',tiers:ALL,def:'standard',wide:true,row:true,
+ render:s=>{const c=sampleCards(),scale=TIER_METRICS[s]/TIER_METRICS.standard,w=264*scale;const wrap=(card,zone)=>`<div style="width:${w}px;${zoneStyle(zone)}">${cardHTML(card,{static:true,compositionTier:s})}</div>`;return wrap(c.a,3)+wrap(c.b,7)+wrap(c.c,2)}});add({id:'C2',g:'C',name:'Priority rail',status:'PROVISIONAL',lib:'Vertical read-only variant of the new Studio divided-section primitive (A10/B6)',replaces:'Left colour stripe (red / yellow / green)',gap:'A vertical three-segment display uses the new divided-section primitive and canonical Studio rail geometry. No third accent color.',contract:'Read-only vertical orientation of the A10/B6 divided-section primitive; priority is also spoken in the containing card label.',tiers:ALL,def:'standard',row:true,
  render:s=>[1,2,3].map(v=>studioDivision({value:v,size:s,editable:false,label:'Priority',orientation:'vertical',zone:2})).join('')});
 add({id:'C3',g:'C',name:'Segment meter',status:'PROVISIONAL',lib:'New reusable Number Controls / Elements building block',replaces:'Checklist progress bar + 3/5 text',gap:'Equal segments with shared strokes plus a count face. Max 10 visual segments, scaled when there are more tasks. Filled = secondary, empty = 50% mix.',contract:'Read-only; role=img with "n of m tasks done". Reuse A10 segment language without sharing editable behavior.',tiers:ALL,def:'standard',row:true,
  render:s=>meter(0,5,{size:s})+meter(2,5,{size:s})+meter(5,5,{size:s})+meter(7,12,{size:s})});
