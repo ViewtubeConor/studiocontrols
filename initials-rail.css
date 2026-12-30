@@ -11,9 +11,14 @@
   user-select:none;
 }
 .sc-initials-rail .sc-button-face {
-  width:auto;
+  position:relative;
+  inset:auto;
+  display:flex;
+  width:max-content;
   min-width:0;
   max-width:none;
+  padding:0;
+  overflow:visible;
   white-space:nowrap;
 }
 .sc-initials-rail[data-shape="rounded"] { border-radius:var(--sc-radius); }
