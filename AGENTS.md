@@ -1,5 +1,20 @@
 # Agent instructions
 
+## Required Studio Controls operating route
+
+For any task that creates, edits, designs, audits, repairs, or reorganizes a Studio Controls primitive, Element, Compound, component, family, module, composition, tool, token, or reference specimen:
+
+1. Read this file and `docs/skills/studio-controls-intelligence/SKILL.md`.
+2. Follow `docs/skills/studio-controls-intelligence/references/agent-operating-manual.md` for the end-to-end working sequence.
+3. Use `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` as the single normative authority for global design rules; use `tokens.css` as the executable token authority.
+4. Use `docs/studio-controls-authoring-guide.md` for repository workflow.
+5. Classify the design with `docs/skills/studio-controls-intelligence/references/design-classification-decision-tree.md`.
+6. Load only the relevant specialist references, but always consult the canonical owner for every property or behavior being changed.
+7. Use `docs/skills/studio-controls-intelligence/references/verification-gates.md` to select and report evidence.
+
+The operating manual routes work; it does not replace the Global Source of Truth, executable source files, or specialist contracts. If authoritative sources conflict, stop the affected change and report the exact conflict rather than guessing or adding an override.
+
+
 ## Studio Controls HTML reference artifacts
 
 Whenever you create, redesign, reconstruct, or materially revise an HTML page or UI specimen using the Studio Controls visual system, preserve the standalone HTML artifact in this repository in addition to any production implementation.
