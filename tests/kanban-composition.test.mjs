@@ -24,6 +24,8 @@ test("Kanban uses canonical C5 stats, C4 owner badges and A10 priority controls"
   assert.match(source,/StudioStatGrid\.create/);
   assert.match(source,/StudioInitialsRail\.create/);
   assert.match(source,/StudioDividedCellButtons\.create/);
+  assert.ok(source.includes("VT_SPECTRUM_PALETTE_06"));
+  assert.ok(source.includes("palette[stage.zone]"));
   assert.match(source,/sizeTierOrigin:"mini"/);
   assert.match(source,/resolveChildTier\("mini",compositionTier\)/);
   assert.match(source,/resolveChildTier\("compact",compositionTier\)/);
@@ -72,6 +74,8 @@ test("Kanban layout owns board structure but inherits global geometry and text t
   assert.match(css,/var\(--sc-height\)/);
   assert.match(css,/var\(--sc-stroke\)/);
   assert.match(css,/var\(--sc-radius\)/);
+  assert.ok(css.includes("--sc-kanban-zone-primary"));
+  assert.ok(css.includes("--sc-kanban-zone-secondary"));
   assert.doesNotMatch(css,/font-size\s*:\s*\d/);
   assert.doesNotMatch(css,/height\s*:\s*\d+px/);
 });
