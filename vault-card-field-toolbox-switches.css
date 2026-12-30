@@ -59,8 +59,8 @@
   overflow: hidden;
   color: #000;
   font-family: var(--sc-font);
-  font-size: max(var(--sc-micro-font), calc(var(--sc-font-size) * .315789));
-  font-weight: 900;
+  font-size: calc(var(--sc-font-size) * .789474);
+  font-weight: var(--sc-weight);
   line-height: 1;
   letter-spacing: 0;
   text-align: left;
