@@ -41,13 +41,18 @@ test("Toolbox transform is catalogued only in the dedicated Rail Elements subgro
   const groups = await read("../library-groups.js");
   assert.match(groups, /id: "elements"[\s\S]*?StudioRailElements/);
   assert.match(rail, /createToolboxTransformButton/);
-  assert.match(rail, /toolbox-transform-rail-button/);
-  assert.match(rail, /Toolbox Transform Rail Button/);
-  assert.match(rail, /motion: "toolbox-spin-fade-600ms"/);
+  assert.match(rail, /toolbox-transform-toggle-rail-button/);
+  assert.match(rail, /Four-Arrow Attention Toggle/);
+  assert.match(rail, /motion: "toolbox-toggle-spin-600ms"/);
+  assert.match(rail, /toolbox-transform-spin-rail-button/);
+  assert.match(rail, /Four-Arrow Continuous Animation/);
+  assert.match(rail, /motion: "toolbox-spin-fade-loop-1200ms"/);
   assert.doesNotMatch(reusable, /toolbox-transform-rail-button/);
   assert.doesNotMatch(reusable, /split-icon-rail-cell/);
-  assert.match(architecture, /Toolbox Transform Rail Button/);
-  assert.match(authoring, /toolbox-transform-rail-button/);
+  assert.match(architecture, /Four-Arrow Attention Toggle/);
+  assert.match(architecture, /Four-Arrow Continuous Animation/);
+  assert.match(authoring, /toolbox-transform-toggle-rail-button/);
+  assert.match(authoring, /toolbox-transform-spin-rail-button/);
   assert.match(railContract, /createToolboxTransformButton/);
 });
 
