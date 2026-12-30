@@ -23,10 +23,10 @@ This change extracts the following source designs into reusable Studio Controls 
 
 - `StudioVaultComponents.createProgressBar(kind, value, label)` is the canonical Progress Bar factory. Import uses the same factory; it must not fork its track or value rendering.
 - The Drop Zone surface is a standalone element and is reused in the Import composition. The import workflow owns orchestration, selected-file summary, skipped count and retry behavior.
-- Workbench Slider Bars are five individually catalogued range-bar elements (`Brightness`, `Contrast`, `Saturate`, `Warmth`, `Sharpen`) built by one canonical `createWorkbenchSlider` factory.
+- Workbench Slider Bar is one canonical library design. Its five named adjustments are instances within one specimen, not separate library entries. The same design exposes a standard value face and a split-rail value variant; both reuse the `.sc-number-face` value element.
 - The aspect-ratio selector reuses the exact existing `.sc-segmented-group` / `.sc-segmented-row` / `.sc-segment-option` structure, global typography, selected/focus states, shared divider borders, responsive row packing and keyboard behavior. Its only visual exception is `data-segment-variant="rounded-shared-divider"`, which applies the canonical inset corner radius to every segment. Do not create a second segmented-control implementation.
 - A Storyboard Thumbnail is a module. The reel only arranges thumbnail modules and owns horizontal overflow/reordering if that behavior is added.
-- Color Picker Row and Spectrum Strip are intentionally distinct: each picker choice reuses the canonical `.sc-square-icon-button` square shell and active-tier dimensions; the row scrolls horizontally rather than shrinking the buttons. The Spectrum Strip reuses the full-width `.sc-control` perimeter and exact `var(--sc-height)` control height, with flush adjoining cells inside.
+- Color Picker Row and Spectrum Strip are intentionally distinct: each picker choice reuses the canonical `.sc-square-icon-button` square shell and active-tier dimensions; the row scrolls horizontally rather than shrinking the buttons. The Spectrum Strip reuses the full-width `.sc-control` perimeter and exact `var(--sc-height)` control height, with flush adjoining cells inside. Each cell is filled directly from the twelve-color palette; there are no internal dividers, gray default fills or selected-cell outlines.
 - The Spectrum Strip excludes tag groups and drop-tag surfaces from donor section 13.
 
 ## Global system inheritance
@@ -44,7 +44,7 @@ Inputs: `kind: upload | segmented | done | queued`, `value: 0..100`, optional ac
 Supports keyboard activation, file selection and drag/drop feedback. File/folder/ZIP acceptance must be wired to the consuming upload workflow; browsers may expose folder paths only when the user explicitly selects a directory using supported directory-picker behavior. Do not claim recursive folder import unless implemented and tested. Drag/drop must not navigate away from the page.
 
 ### Workbench Slider Bar
-Range input, -100..100, step 1, value output synchronized on input. The label and output remain legible at supported tiers. Micro behavior requires an explicit compact label strategy if the label column would consume the track.
+One canonical tier-height bar design, with the five named adjustments shown as instances inside the single specimen. The outer control height is exactly `var(--sc-height)`. Standard variant uses label, range track and value face. Split-rail variant moves the value face into the end rail. Both variants reuse the `.sc-number-face` element and inherit canonical tier stroke, radius, typography and geometry. Range is -100..100, step 1, and the displayed value synchronizes on input.
 
 ### Aspect-Ratio Segmented Buttons
 Exclusive values: `free`, `16:9`, `1:1`, `9:16`. Use native buttons and `aria-pressed`. Reuse the existing segmented-control DOM and behavior exactly. Keep its shared vertical separators and apply only the rounded individual segment corner treatment. Do not overlap borders with negative margins or introduce double-thickness dividers. Preserve global tier sizing, selected/focus states, responsive packing and keyboard behavior.
