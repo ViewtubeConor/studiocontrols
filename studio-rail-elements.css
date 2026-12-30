@@ -280,7 +280,9 @@
   .sc-rail[data-chevron-rail="true"] > svg,
   .sc-inner-section-rail .sc-chevron,
   .sc-rail-chevron > svg,
-  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon,
+  .sc-rail-element--reset[data-spin="true"] .sc-rail-element__reset-icon svg,
+  .sc-rail-element--reset[data-spin="true"] .vt-studio-side-counter__reset-icon svg,
+  .sc-rail-element--x[data-flash-negative="true"],
   .sc-square-icon-button,
   .sc-square-icon-button *,
   .sc-chevron-button-rail > button[data-chevron-pop="true"] svg {
