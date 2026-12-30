@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { Script } from "node:vm";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
@@ -93,4 +94,20 @@ test("the design contract records source provenance and composition ownership", 
   assert.ok(doc.includes("reference tier"));
   assert.ok(doc.includes("TAGS"));
   assert.ok(doc.includes("SETTINGS"));
+});
+
+test("Vault browser scripts parse as JavaScript", async () => {
+  const composition = await read("../vault-card-field-toolbox-switches.js");
+  const binary = await read("../binary-controls.js");
+  assert.doesNotThrow(() => new Script(composition));
+  assert.doesNotThrow(() => new Script(binary));
+});
+
+test("setting boxes preserve the source wrapping width and 900-weight label treatment", async () => {
+  const css = await read("../vault-card-field-toolbox-switches.css");
+  assert.ok(css.includes("width: max-content"));
+  assert.ok(css.includes("font-weight: 900"));
+  assert.ok(css.includes("calc(var(--sc-font-size) * .315789)"));
+  assert.ok(css.includes("var(--sc-micro-font)"));
+  assert.ok(!css.includes("min-width: calc(var(--sc-height) * 3.4)"));
 });
