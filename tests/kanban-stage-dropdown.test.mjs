@@ -20,15 +20,15 @@ test("A9 loads as a dedicated library specimen after the Studio dropdown and Spe
 
 test("A9 builds its trigger from the existing StudioDropdown factory", () => {
   assert.match(app, /window\.StudioDropdownPrimitive\s*=\s*Object\.freeze/);
-  assert.match(js, /StudioDropdownPrimitive\.create/);
-  assert.match(app, /createStudioDropdownMarkup/);
-  assert.match(app, /StudioDropdown\s*=\s*\(split, id\)\s*=>\s*createStudioDropdownMarkup/);
+  assert.match(js, /DD\.create/);
+  assert.match(app, /const StudioDropdown = \(split, id\) => \{/);
+  assert.match(app, /create:\s*\(split = "right", id = "studio-dropdown-menu"\)\s*=>\s*StudioDropdown\(split, id\)/);
   assert.match(js, /classList\.add\("sc-kanban-stage-dropdown"\)/);
 });
 
 test("A9 menu and option rows inherit the global open-menu perimeter and row defaults", () => {
   assert.match(js, /\.sc-menu/);
-  assert.match(js, /\.sc-option/);
+  assert.match(js, /sc-option sc-kanban-stage-option/);
   assert.match(css, /grid-template-columns:\s*var\(--tagdd-check\) minmax\(0,1fr\)/);
   assert.doesNotMatch(css, /\.sc-kanban-stage-dropdown\s+\.sc-menu\s*\{/);
   assert.doesNotMatch(css, /\.sc-kanban-stage-dropdown\s+\.sc-option\s*\{[^}]*background:/s);
@@ -39,7 +39,8 @@ test("A9 menu and option rows inherit the global open-menu perimeter and row def
 
 test("A9 reuses the Spectrum Checklist X checkbox square markup and spectrum color resolver", () => {
   assert.match(spectrum, /checkboxMarkup/);
-  assert.match(js, /StudioSpectrumTagDropdowns\.checkboxMarkup/);
+  assert.match(js, /CHECKLIST\.checkboxMarkup/);
+  assert.match(spectrum, /checkboxMarkup:\s*\(\)\s*=>\s*CHECK_X/);
   assert.match(js, /getAlphabeticalSpectrumColor/);
   assert.match(js, /sc-tagdd-check/);
   assert.match(css, /\.sc-tagdd-check\s*\{/);
@@ -50,9 +51,9 @@ test("A9 preserves the seven Kanban stages and uses the shared dropdown interact
   for (const stage of ["Ideas", "Scripting", "Storyboard", "Filming", "Editing", "Review", "Published"]) {
     assert.ok(js.includes(stage), stage);
   }
-  assert.match(js, /role="option"/);
+  assert.match(js, /setAttribute\("role", "option"\)/);
   assert.match(js, /aria-selected/);
-  assert.match(js, /data-value/);
+  assert.match(js, /dataset\.value = stage\.value/);
   assert.match(js, /data-dropdown-trigger/);
   assert.match(app, /StudioDropdownLayer\?\.open\(menu\)/);
   assert.match(js, /studio-dropdown-change/);
