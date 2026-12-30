@@ -38,7 +38,6 @@ test("pin strip, two-line titles and 16:9 default", async () => {
   const [js, css] = await Promise.all([read("../vault-split-grid.js"), read("../vault-split-grid.css")]);
   assert.match(js, /PIN_PATH = "M21 9v6l-7-1-3 3V7l3 3 7-1zM11 12H3"/);
   assert.match(js, /ratio: "16:9"/);
-  assert.match(js, /data-ratio="16:9" aria-pressed="true"/);
   assert.match(css, /-webkit-line-clamp: 2/);
   assert.match(css, /\.vsg__pin\[aria-pressed="true"\][^{]*\{ background: #000; color: #fff/);
   assert.match(js, /--vsg-col-title/);
@@ -75,4 +74,25 @@ test("the previous Vault Asset Grid source remains separate and is not replaced"
   assert.match(css, /\.vault-assets/);
   assert.match(index, /href="\.\/vault-asset-grid\.css"/);
   assert.match(index, /src="\.\/vault-asset-grid\.js"/);
+});
+
+
+test("library composition removes the toolbar and retains the fixed 16:9 thumbnail ratio", async () => {
+  const [js, css] = await Promise.all([read("../vault-split-grid.js"), read("../vault-split-grid.css")]);
+  for (const token of ["vsg__toolbar", "vsg__ratio", "vsg__count"]) {
+    assert.doesNotMatch(js, new RegExp(token));
+    assert.doesNotMatch(css, new RegExp(token));
+  }
+  assert.match(js, /ratio: "16:9"/);
+  assert.match(js, /root\.dataset\.ratio = state\.ratio/);
+  assert.doesNotMatch(css, /\.vsg\[data-ratio="1:1"\]/);
+});
+
+test("title fitting waits until the grid is rendered and visibility changes schedule refitting", async () => {
+  const js = await read("../vault-split-grid.js");
+  const fit = js.match(/const fitTitleColumn = \(\) => \{([\s\S]*?)\n\};/);
+  assert.ok(fit, "fitTitleColumn exists");
+  assert.match(fit[1], /^\s*if \(!grid\.getClientRects\(\)\.length\) return;/);
+  assert.match(js, /new ResizeObserver\(\(\) => \{[\s\S]*?scheduleMetrics\(\);[\s\S]*?\}\)\.observe\(root\)/);
+  assert.match(js, /addEventListener\("toggle",[\s\S]*?e\.target\.contains\?\.\(root\)[\s\S]*?scheduleMetrics\(\)/);
 });

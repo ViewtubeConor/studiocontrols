@@ -124,4 +124,4 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 
 ## Vault Split Rail Grid
 
-- [Vault Asset Grid v4 — Split Rail Icon Grid](./vault/vault-asset-grid-split-rail-v4.html) — user-provided standalone exploratory prototype; created 2026-12-30. CSS subgrid layout, mixed-tier type badge/checkbox columns, thumbnail ratio control, fitted two-line titles, pin ordering and shift-range selection. Production composition: `vault-split-grid.js` / `vault-split-grid.css`; contract: `docs/vault-split-grid.md`.
+- [Vault Asset Grid v4 — Split Rail Icon Grid](./vault/vault-asset-grid-split-rail-v4.html) — user-provided standalone exploratory prototype; created 2026-12-30. CSS subgrid layout, mixed-tier type badge/checkbox columns, thumbnail ratio control, fitted two-line titles, pin ordering and shift-range selection. The standalone prototype retains its toolbar; the library composition removes the toolbar and ratio toggle and uses a fixed 16:9 thumbnail ratio. Production composition: `vault-split-grid.js` / `vault-split-grid.css`; contract: `docs/vault-split-grid.md`.

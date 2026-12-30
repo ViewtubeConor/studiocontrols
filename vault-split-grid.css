@@ -10,14 +10,7 @@
   --vsg-glyph-stroke: 2.3;
   width: 100%; min-width: 0;
 }
-.vsg[data-ratio="1:1"] { --vsg-thumb: var(--vsg-face); }
 .vsg__frame { border: var(--sc-stroke) solid var(--sc-border); border-radius: var(--sc-radius); overflow: hidden; background: #fff; }
-.vsg__toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--sc-space, 4px); padding: calc(var(--sc-standard-height) * .18); border-bottom: var(--sc-stroke) solid var(--sc-border); background: #fff; }
-.vsg__ratio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: var(--sc-standard-stroke) solid #000; border-radius: var(--sc-standard-radius); }
-.vsg__ratio .sc-control { min-width: calc(var(--sc-standard-height) * 1.25); border: 0; border-radius: 0; }
-.vsg__ratio .sc-control + .sc-control { border-left: var(--sc-standard-stroke) solid #000; }
-.vsg__ratio .sc-control[aria-pressed="true"] { background: var(--sc-secondary); }
-.vsg__count { min-width: 0; color: #000; font: 1000 max(9px, calc(var(--sc-standard-font) * .5))/1 var(--sc-font); text-align: right; text-transform: uppercase; }
 .vsg__viewport { overflow-x: auto; overscroll-behavior-x: contain; }
 .vsg__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -98,4 +91,3 @@
 .vsg__cell--source { display: grid; place-items: center; background: #fff; color: #000; font: 1000 calc(var(--sc-font-size) * .58)/1 var(--sc-font); text-transform: uppercase; -webkit-text-stroke: .5px currentColor; }
 
 @media (prefers-reduced-motion: reduce) { .vsg__pin, .vsg__pin-glyph { transition: none; } }
-@media (max-width: 700px) { .vsg__toolbar { flex-wrap: wrap; } .vsg__count { flex: 1 1 auto; } }
