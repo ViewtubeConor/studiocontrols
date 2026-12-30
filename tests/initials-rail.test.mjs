@@ -19,7 +19,7 @@ test("C4 accepts one to three initials and normalizes their display", () => {
   assert.match(source, /MAX_INITIALS\s*=\s*3/);
   assert.match(source, /trim\(\)/);
   assert.match(source, /toUpperCase\(\)/);
-  assert.match(source, /initials\.length/);
+  assert.match(source, /Array\.from\(initials\)\.length/);
 });
 
 test("C4 inherits canonical global size, typography, pair and geometry tokens", () => {
