@@ -246,8 +246,11 @@ A complete delivery states:
 
 ## Related documents
 
-- docs/studio-controls-design-system-foundation.md
-- docs/studio-controls-global-defaults-and-exception-index.md
+- docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md
+- docs/skills/studio-controls-intelligence/references/agent-operating-manual.md
+- docs/skills/studio-controls-intelligence/references/design-classification-decision-tree.md
+- docs/skills/studio-controls-intelligence/templates/design-specification.md
+- docs/skills/studio-controls-intelligence/references/verification-gates.md
 - docs/skills/studio-controls-intelligence/SKILL.md
 - docs/skills/studio-controls-stabilization/SKILL.md
 - docs/interactive-checklist-composition.md
