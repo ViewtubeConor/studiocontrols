@@ -1,8 +1,12 @@
 /* Composition arrangement only. All primitives retain their canonical
    Standard-tier geometry, typography, rails, focus and interaction rules. */
-.sc-thumbnail-textarea-segmented-composition {
+.sc-thumbnail-textarea-segmented-shell {
   position:relative;
   isolation:isolate;
+  width:100%;
+  min-width:0;
+}
+.sc-thumbnail-textarea-segmented-composition {
   width:100%;
   min-width:0;
 }
@@ -92,7 +96,7 @@
 
 /* The disguised title overlays only the center face of the Standard outer
    header. It remains separate from the native summary disclosure control. */
-.sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
+.sc-thumbnail-textarea-segmented-shell > .sc-composition-title-input {
   position:absolute;
   z-index:3;
   top:var(--sc-stroke);
@@ -108,30 +112,30 @@
   pointer-events:none;
   transition:opacity 100ms ease-out;
 }
-.sc-thumbnail-textarea-segmented-composition:hover > .sc-composition-title-input,
-.sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input {
+.sc-thumbnail-textarea-segmented-shell:hover > .sc-composition-title-input,
+.sc-thumbnail-textarea-segmented-shell.sc-title-editing > .sc-composition-title-input {
   opacity:1;
   pointer-events:auto;
 }
 .sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-split-label[data-title-display] {
   cursor:text;
 }
-.sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input:focus {
+.sc-thumbnail-textarea-segmented-shell > .sc-composition-title-input:focus {
   outline:var(--sc-standard-focus) solid var(--sc-secondary);
   outline-offset:0;
 }
 @media (hover:none) {
-  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
+  .sc-thumbnail-textarea-segmented-shell > .sc-composition-title-input {
     opacity:0;
     pointer-events:none;
   }
-  .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input {
+  .sc-thumbnail-textarea-segmented-shell.sc-title-editing > .sc-composition-title-input {
     opacity:1;
     pointer-events:auto;
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
+  .sc-thumbnail-textarea-segmented-shell > .sc-composition-title-input {
     transition:none;
   }
 }
