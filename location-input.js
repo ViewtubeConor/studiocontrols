@@ -26,7 +26,7 @@ export const locationDataset=LOCATIONS;
 
 export class StudioLocationInput {
   constructor(root,{provider=async query=>rankLocations(query),debounce=150}={}) {
-    this.root=root; this.provider=provider; this.debounce=debounce; this.timer=null; this.records=[]; this.active=-1; this.selected=null;
+    this.root=root; root.__studioLocationInput=this; this.provider=provider; this.debounce=debounce; this.timer=null; this.records=[]; this.active=-1; this.selected=null;
     this.input=root.querySelector("input"); this.menu=root.querySelector("[role=listbox]");
     this.input.setAttribute("role","combobox"); this.input.setAttribute("aria-autocomplete","list"); this.input.setAttribute("aria-expanded","false");
     this.menu.id ||= "sc-location-options-"+Math.random().toString(36).slice(2);
@@ -77,4 +77,4 @@ export class StudioLocationInput {
   setProvider(provider){if(typeof provider!=="function")throw new TypeError("Location provider must be a function");this.provider=provider;}
 }
 export function setProvider(root,provider){const instance=root.__studioLocationInput;if(!instance)throw new Error("Location input is not initialized");instance.setProvider(provider);}
-if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-studio-location-input]").forEach(root=>{if(!root.__studioLocationInput)root.__studioLocationInput=new StudioLocationInput(root);}));
+if(typeof document!=="undefined")document.addEventListener("DOMContentLoaded",()=>document.querySelectorAll("[data-studio-location-input]").forEach(root=>{if(!root.__studioLocationInput)root.__studioLocationInput=new StudioLocationInput(root);if(root.hasAttribute("data-open-on-load"))root.__studioLocationInput.search();}));
