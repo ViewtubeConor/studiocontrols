@@ -12,7 +12,7 @@ This is a modular, adaptive skill. Start with the master file, classify the assi
 - ../../studio-controls-authoring-guide.md — source-first authoring, extension, repair, consolidation and verification workflow.
 - ../../studio-controls-design-system-foundation.md and ../../studio-controls-global-defaults-and-exception-index.md — compatibility pointers retained for existing links; not separate authorities.
 
-## Core operating references
+## Current feature contracts\n- [C4 Initials Rail](../../initials-rail.md) — square, one-to-three-initial owner marker; canonical tier and pair-token inheritance.\n- [A10 Divided Cell Buttons](../../divided-cell-buttons.md) — five-cell default and none/left/right/double split variants.\n\n## Core operating references
 - references/adaptive-rule-governance.md — authority classes and permission to adapt/skip flexible guidance.
 - references/capability-map.md — 80-capability reference router.
 - references/unified-source-architecture.md — one authoritative source, many consumers.
