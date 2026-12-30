@@ -54,6 +54,7 @@
     const labelNode = document.createElement("span");
     labelNode.className = "sc-vault-setting__label";
     labelNode.id = id + "-label";
+    setting.setAttribute("aria-labelledby", labelNode.id);
     labelNode.textContent = label;
 
     // The switch remains a canonical Binary Controls primitive. The composition
