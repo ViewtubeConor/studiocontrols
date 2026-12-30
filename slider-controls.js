@@ -8,7 +8,12 @@
 
 
   function createSliderValueReadout(label = "Slider value") {
-    const readout = createSliderValueReadout(label);
+    const readout = document.createElement("output");
+    readout.className = "sc-slider-readout";
+    readout.setAttribute("aria-live", "off");
+    readout.setAttribute("aria-label", label + " current value");
+    readout.dataset.studioElement = "slider-value-readout";
+    readout.dataset.geometryException = "wide-readout-1-75";
     return readout;
   }
 
@@ -164,12 +169,7 @@
     track.dataset.vtStudioSplitField = "true";
     track.append(range);
 
-    const readout = document.createElement("output");
-    readout.className = "sc-slider-readout";
-    readout.setAttribute("aria-live", "off");
-    readout.setAttribute("aria-label", label + " current value");
-    readout.dataset.studioElement = "slider-value-readout";
-    readout.dataset.geometryException = "wide-readout-1-75";
+    const readout = createSliderValueReadout(label);
 
     // Canonical reset source: StudioRailElements.createResetButton (same as number controls).
     const resetRail = document.createElement("span");
