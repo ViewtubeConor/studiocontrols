@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const css=readFileSync(new URL("../spectrum-icons.css",import.meta.url),"utf8");
+const script=readFileSync(new URL("../spectrum-icons.js",import.meta.url),"utf8");
+const sandbox={};runInNewContext(script,sandbox);
+const {ICONS,PALETTE,renderIcon}=sandbox.StudioSpectrumIcons;
+test("inventory preserves 50 general and 12 metric identities",()=>{assert.equal(ICONS.filter(x=>x.kind==="general").length,50);assert.equal(ICONS.filter(x=>x.kind==="metric").length,12);assert.equal(new Set(ICONS.map(x=>x.name)).size,62);});
+test("palette reuses canonical ViewTube twelve-color order",()=>{assert.deepEqual(Array.from(PALETTE,x=>x.color),["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"]);});
+test("both variants preserve semantic identity and accessible naming",()=>{const item=ICONS[0];assert.match(renderIcon(item,"global"),/data-spectrum-variant="global"/);assert.match(renderIcon(item,"global"),/aria-label="ACTIVITY"/);assert.match(renderIcon(item,"monochrome"),/data-spectrum-variant="monochrome"/);assert.match(renderIcon(item,"monochrome"),/data-spectrum-icon="activity"/);});
+test("global variant is borderless and uses global tier dimensions",()=>{assert.match(css,/width:var\(--sc-height\)/);assert.match(css,/\.sc-spectrum-icon--global\{border:0\}/);assert.match(css,/var\(--sc-icon-size\)/);});
+test("monochromatic variant follows Spectrum Tag unselected fill and border recipe",()=>{assert.match(css,/white 65%,var\(--sc-spectrum-icon-hue\) 35%/);assert.match(css,/var\(--sc-spectrum-icon-hue\) 65%,black 35%/);assert.match(css,/var\(--sc-spectrum-icon-tone\) 50%,var\(--sc-spectrum-icon-fill\) 50%/);assert.match(css,/border:var\(--sc-stroke\) solid var\(--sc-spectrum-icon-border\)/);});
+test("spectrum icon assets load after shared icon source and before library grouping",()=>{assert.match(html,/spectrum-icons\.css/);assert.ok(html.indexOf('src="./app.js"')<html.indexOf('src="./spectrum-icons.js"'));assert.ok(html.indexOf('src="./spectrum-icons.js"')<html.indexOf('src="./library-groups.js"'));});
