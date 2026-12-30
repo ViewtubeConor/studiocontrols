@@ -18,39 +18,40 @@ test("film strip reel sits last in the primary search area, below the filters, a
 });
 
 test("reel thumbnails are flush: no padding, no white frame, only the selected one has the primary border", async () => {
-  const css = await read("../video-catalog-dropdown.css");
-  const frame = css.match(/\.sc-video-catalog-reel__frame\s*\{([^}]*)\}/s)?.[1] ?? "";
+  const css = await read("../studio-scroll-strip.css");
+  const frame = css.match(/\.sc-scroll-strip__frame\s*\{([^}]*)\}/s)?.[1] ?? "";
   assert.match(frame, /padding:\s*0/);
   assert.match(frame, /border:\s*0/);
   assert.match(frame, /background:\s*none/);
   assert.doesNotMatch(frame, /background:\s*#fff/);
-  assert.match(css, /\.sc-video-catalog-reel__frame\[data-selected="true"\]::after\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-primary\)/s);
-  assert.equal((css.match(/\.sc-video-catalog-reel__frame[^{]*::after/g) || []).length, 1, "the border exists only on the selected frame");
+  assert.match(css, /\.sc-scroll-strip__frame\[data-selected="true"\]::after\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-primary\)/s);
+  assert.equal((css.match(/\.sc-scroll-strip__frame[^{]*::after/g) || []).length, 1, "the border exists only on the selected frame");
 });
 
 test("reel scrolls natively on touch with scroll snap, and only a mouse drags by script", async () => {
-  const css = await read("../video-catalog-dropdown.css");
-  const js = await read("../video-catalog.js");
-  const track = css.match(/\.sc-video-catalog-reel__track\s*\{([^}]*)\}/s)?.[1] ?? "";
+  const css = await read("../studio-scroll-strip.css");
+  const js = await read("../studio-scroll-strip.js");
+  const track = css.match(/\.sc-scroll-strip__track\s*\{([^}]*)\}/s)?.[1] ?? "";
   assert.match(track, /overflow-x:\s*auto/);
   assert.match(track, /scroll-snap-type:\s*x mandatory/);
   assert.match(track, /touch-action:\s*pan-x pan-y/);
   assert.match(track, /overscroll-behavior-x:\s*contain/);
-  assert.match(css, /\.sc-video-catalog-reel__frame\s*\{[^}]*scroll-snap-align:\s*start/s);
+  assert.match(css, /\.sc-scroll-strip__frame\s*\{[^}]*scroll-snap-align:\s*start/s);
   assert.ok(js.includes('event.pointerType !== "mouse"'), "script drag is mouse only");
   assert.ok(js.includes("pointercancel"));
   assert.doesNotMatch(js, /addEventListener\(["']wheel["']/);
 });
 
-test("pin badge is the last badge on each row, capped at five, persisted, and keyboard reachable", async () => {
+test("pin badge is the last badge on each row, uncapped, persisted, and keyboard reachable", async () => {
   const js = await read("../video-catalog.js");
   const css = await read("../video-catalog-dropdown.css");
-  assert.ok(js.includes("const MAX_PINS = 5"));
+  assert.doesNotMatch(js, /MAX_PINS/);
+  assert.doesNotMatch(js, /UNPIN ONE FIRST/);
+  assert.ok(js.includes("PINNED"));
   assert.ok(js.includes("localStorage"));
   assert.ok(js.includes('data-vc-pin="'));
   assert.ok(js.indexOf('tag("calendar"') < js.indexOf('class="sc-video-catalog-pin"'), "pin follows the three icon tags");
   assert.match(css, /\.sc-video-catalog-pin\[aria-pressed="true"\]/);
-  assert.ok(js.includes("UNPIN ONE FIRST"));
   assert.ok(js.includes('event.key === "Enter" || event.key === " "'));
 });
 

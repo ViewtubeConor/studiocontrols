@@ -62,8 +62,10 @@ test("search area is primary filled, rows are divider-only with a thumbnail, ind
 
 test("catalog keeps filter, sort and search behaviour and does not leak clicks to the generic dropdown handlers", async () => {
   const js = await read("../video-catalog.js");
+  const strip = await read("../studio-scroll-strip.js");
   assert.ok(js.includes("event.stopPropagation()"));
-  for (const key of ["Escape", "ArrowDown", "ArrowUp", "pointerdown", "aria-expanded", "aria-selected"]) assert.ok(js.includes(key), "missing behavior " + key);
+  for (const key of ["Escape", "ArrowDown", "ArrowUp", "aria-expanded", "aria-selected"]) assert.ok(js.includes(key), "missing behavior " + key);
+  assert.ok(strip.includes("pointerdown"), "shared thumbnail strip owns reel pointer dragging");
   for (const sort of ["VIEWS", "LENGTH", "TITLE"]) assert.ok(js.includes('state.sort === "' + sort + '"'), "missing sort " + sort);
   assert.ok(js.includes('"SHORTS ONLY"') && js.includes('"LONG FORM ONLY"'));
 });
