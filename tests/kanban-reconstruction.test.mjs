@@ -119,7 +119,7 @@ test("C1 card is a Standard-reference composition with tiered Mini-origin child 
   assert.match(card, /const childTier=scaledTier\('mini',compositionTier\)/);
   assert.match(card, /tag\(f\.label,\{tier:childTier,solid:true,key:f\.key\}\)/);
   assert.match(card, /tag\(t,\{tier:childTier,solid:true\}\)/);
-  assert.doesNotMatch(card, /tag\(f\.label|size:20|size:16/);
+  assert.doesNotMatch(card, /size:20|size:16/);
   assert.match(html, /if\(tier\)\{const cls=`sv-t sv-tag sv-tag-tier/);
   assert.match(html, /\.sv-tag-tier\{height:var\(--h\)/);
   assert.match(html, /class="sv-t sv-division \$\{cls\}"/);
