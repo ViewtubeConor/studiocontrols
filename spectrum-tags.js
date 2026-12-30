@@ -178,15 +178,24 @@
       </div>
       <div class="sc-family-versions">50 ORDERED TAGS · TAP TO SELECT · TAP AGAIN TO RESET</div>
       <div class="sc-spectrum-tag-specimen">
-        <div class="sc-spectrum-tag-specimen__label">A–Z · ALPHABETICAL SPECTRUM</div>
-        <div class="sc-spectrum-tag-row" data-spectrum-size="16px" aria-label="50 selectable alphabetical spectrum tags">
+        <div class="sc-spectrum-tag-specimen__label">A–Z · ALPHABETICAL SPECTRUM · 16PX DEFAULT</div>
+        <div class="sc-spectrum-tag-row" data-spectrum-size="16px" aria-label="50 selectable 16px alphabetical spectrum tags">
           ${SPECTRUM_DEMO_LABELS.map((label) => createStudioSpectrumTag({
             label,
             interactive: true,
-            ariaLabel: `Toggle ${label} tag`,
+            ariaLabel: `Toggle ${label} 16px tag`,
           })).join("")}
         </div>
-        <p class="sc-spectrum-tag-note">Tap any tag to apply its fully saturated spectrum color with black text. Tap it again to restore the default 35%-white fill.</p>
+        <div class="sc-spectrum-tag-specimen__label">A–Z · ALPHABETICAL SPECTRUM · 20PX EXPANDED</div>
+        <div class="sc-spectrum-tag-row" data-spectrum-size="20px" aria-label="50 selectable 20px alphabetical spectrum tags">
+          ${SPECTRUM_DEMO_LABELS.map((label) => createStudioSpectrumTag({
+            label,
+            size: "20px",
+            interactive: true,
+            ariaLabel: `Toggle ${label} 20px tag`,
+          })).join("")}
+        </div>
+        <p class="sc-spectrum-tag-note">Tap any tag to apply its fully saturated spectrum color with black text. Tap it again to restore the default 35%-white fill. Both size variants share the same alphabetical spectrum identity and selection behavior.</p>
       </div>`;
 
     family.addEventListener("click", (event) => {
