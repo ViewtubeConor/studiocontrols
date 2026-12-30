@@ -26,6 +26,10 @@ This is an adaptive skill, not a rigid checklist. The agent chooses relevant ref
 
 Classify each assignment as one or more of: Create, Extend, Refine, Repair, Explore, Consolidate, Reorganize, Audit, Migrate, or Maintain. Do not force every task through every mode.
 
+## Agent operating manual
+
+For the required end-to-end sequence when creating, editing, designing, repairing, auditing, or composing Studio Controls, follow `references/agent-operating-manual.md`. Use `references/design-classification-decision-tree.md` before choosing an architecture, `templates/design-specification.md` to record material design contracts, and `references/verification-gates.md` to select and report evidence. This manual and its companion references route work; the Global Source of Truth and canonical implementation sources retain authority over design values and behavior.
+
 ## Authority and adaptive rules
 
 Classify instructions before applying them:
@@ -91,7 +95,7 @@ The repository's three design-system documents are the shared normative referenc
 - `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
 - `docs/studio-controls-design-system-foundation.md` and `docs/studio-controls-global-defaults-and-exception-index.md` — compatibility pointers to the consolidated source of truth; not separate authorities.
 
-Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
+Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers, in ascending order, are Micro, Mini, Compact, Standard, Medium, Macro, Supreme and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
 
 The foundation establishes the taxonomy: Elements are reusable design/interaction features; primitives are complete semantic controls; components implement stable contracts; families group related components; modules and Compositions coordinate children. The inventory has one primary placement per specimen, with secondary cross-classification pointing to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
 
