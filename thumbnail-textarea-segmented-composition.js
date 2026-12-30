@@ -100,7 +100,7 @@
       "[data-size]", "[data-vt-studio-control]", ".sc-ms-section", ".sc-ms-header",
       ".sc-ms-rail", ".sc-ms-label", ".sc-ms-panel", ".sc-ms-panel-inner",
       ".sc-module", ".sc-module-head", ".sc-module-body", ".sc-thumbnail-module-preview",
-      ".sc-thumbnail-module-segments", ".sc-thumbnail-module-detail", ".sc-textarea", ".sc-input"
+      ".sc-thumbnail-module-segments", ".sc-thumbnail-module-detail", ".sc-thumbnail-module-panel", ".sc-thumbnail-asset-info", ".sc-segment-rows", ".sc-segmented-row", ".sc-rail", ".sc-split-label", ".sc-textarea", ".sc-input"
     ].join(",");
     [root, ...root.querySelectorAll(selector)].forEach((node) => {
       node.dataset.size = "standard";
