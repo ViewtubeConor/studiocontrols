@@ -31,6 +31,11 @@ test("A10 exposes reusable delegated binding for controls outside its own specim
   assert.match(a10,/\bbind,/);
   assert.match(a10,/studio:change/);
   assert.match(a10,/ArrowRight/);
+  assert.match(a10,/data-size-tier-origin/);
+  assert.match(a10,/escapeAttribute\\(label\\)/);
+  assert.match(c4,/StudioInitialsRail/);
+  assert.match(c5,/dataset\\.sizeTierOrigin="compact"/);
+  assert.match(c5,/dataset\\.sizeTierOrigin="micro"/);
 });
 
 test("Kanban is registered under Compositions and loads after all three donors",()=>{
