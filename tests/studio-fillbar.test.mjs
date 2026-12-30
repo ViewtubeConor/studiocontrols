@@ -147,3 +147,13 @@ test("Download arrow cycles high, middle and low only while the progress bar is 
   assert.match(c, /data-animating="true"[^}]*animation:\s*sc-fillbar-arrow-cycle\s+3s\s+linear\s+infinite/s);
   assert.match(c, /prefers-reduced-motion:\s*reduce[\s\S]*sc-fillbar-arrow-cycle/);
 });
+
+
+test("Fill Bar consumes global Focus Mode outline and halo tokens", () => {
+  assert.match(css, /:root\[data-focus-mode\]\s+\.sc-fillbar-control:is\(:focus,:focus-visible,:focus-within,\[data-vt-interaction-focus="true"\]\)\s*\{[^}]*outline:\s*var\(--sc-focus-outline\)[^}]*outline-offset:\s*var\(--sc-focus-offset\)[^}]*box-shadow:\s*var\(--sc-focus-halo\)/s);
+});
+
+test("Fill Bar split rails stay secondary even when the button is selected", () => {
+  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-slider-readout\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+});
