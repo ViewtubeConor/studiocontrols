@@ -10,17 +10,17 @@ const tokens=readFileSync(new URL("../tokens.css",import.meta.url),"utf8");
 const base=readFileSync(new URL("../studio-controls.css",import.meta.url),"utf8");
 
 test("C5 is classified as a four-badge composition with immutable Standard reference",()=>{
-  assert.match(source,/dataSizeTierScope="composition"/);
-  assert.match(source,/dataSizeTierBase="standard"/);
-  assert.match(source,/dataSizeTierPolicy="preserve-ratios"/);
-  assert.match(source,/dataCompositionReferenceTier="standard"/);
+  assert.match(source,/dataset\.sizeTierScope="composition"/);
+  assert.match(source,/dataset\.sizeTierBase="standard"/);
+  assert.match(source,/dataset\.sizeTierPolicy="preserve-ratios"/);
+  assert.match(source,/dataset\.compositionReferenceTier="standard"/);
   assert.match(source,/DEFAULT_STATS[\s\S]*?Total cards[\s\S]*?In production[\s\S]*?Overdue[\s\S]*?Published/);
 });
 
 test("every stat cell uses the canonical global badge shell and same-tier typography",()=>{
   assert.match(source,/sc-control sc-button sc-stat-badge/);
-  assert.match(source,/dataSizeTierOrigin="standard"/);
-  assert.match(source,/dataSizeTierScaling="preserve-ratio"/);
+  assert.match(source,/dataset\.sizeTierOrigin="standard"/);
+  assert.match(source,/dataset\.sizeTierScaling="preserve-ratio"/);
   assert.match(base,/\.sc-control\s*\{[^}]*height:var\(--sc-height\)/s);
   assert.match(base,/\.sc-button\s*\{[^}]*font-size:var\(--sc-font-size\)/s);
   assert.match(css,/font:inherit/);
