@@ -16,7 +16,7 @@ test("Vault settings composition exposes the four card fields and twelve toolbox
   for (const label of ["COMMAND", "UPLOAD", "TAGS", "FOLDERS", "LIBRARY", "BULK", "AUTO", "HEALTH", "ASK", "BRIDGE", "EXPORT", "SETTINGS"]) {
     assert.ok(source.includes('"' + label + '"'), "missing toolbox setting " + label);
   }
-  assert.ok(source.includes('data-primitive="StudioVaultCardFieldToolboxSwitches"'));
+  assert.ok(source.includes('setAttribute("data-primitive", primitiveId)'));
   assert.ok(source.includes('data-setting-group="card-fields"'));
   assert.ok(source.includes('data-setting-group="toolboxes"'));
   assert.equal((source.match(/createSwitch\(/g) || []).length, 1, "the renderer should use one shared switch factory call site");
@@ -36,10 +36,10 @@ test("Vault settings composition reuses the canonical round Studio switch factor
 test("Vault settings composition inherits the eight-tier global composition scope", async () => {
   const source = await read("../vault-card-field-toolbox-switches.js");
   const css = await read("../vault-card-field-toolbox-switches.css");
-  assert.ok(source.includes('data-size-tier-scope="composition"'));
-  assert.ok(source.includes('data-size-tier-base="standard"'));
-  assert.ok(source.includes('data-size-tier-policy="dominant"'));
-  assert.ok(source.includes('data-size="standard"'));
+  assert.ok(source.includes('setAttribute("data-size-tier-scope", "composition")'));
+  assert.ok(source.includes('setAttribute("data-size-tier-base", "standard")'));
+  assert.ok(source.includes('setAttribute("data-size-tier-policy", "dominant")'));
+  assert.ok(source.includes('setAttribute("data-size", "standard")'));
   assert.ok(css.includes("var(--sc-height)"));
   assert.ok(css.includes("var(--sc-stroke)"));
   assert.ok(css.includes("var(--sc-radius)"));
