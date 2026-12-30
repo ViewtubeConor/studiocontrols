@@ -23,6 +23,10 @@ export function rankLocations(query, records=LOCATIONS, limit=8) {
   return ranked.slice(0,Math.max(0,limit)).map(item=>item.record);
 }
 export const locationDataset=LOCATIONS;
+export const NO_MATCHING_LOCATIONS="NO MATCHING LOCATIONS";
+export function moveLocationActiveIndex(key,active,count){if(count<=0)return -1;if(key==="Home")return 0;if(key==="End")return count-1;if(key==="ArrowDown")return (active+1)%count;if(key==="ArrowUp")return (active-1+count)%count;return active;}
+export function locationChangeDetail(record){return record?{id:record.id,name:record.name,secondary:record.secondary,type:record.type}:null;}
+export function replaceLocationProvider(target,provider){if(typeof provider!=="function")throw new TypeError("Location provider must be a function");if(!target||typeof target.setProvider!=="function")throw new TypeError("Expected a StudioLocationInput instance");target.setProvider(provider);return target;}
 
 export class StudioLocationInput {
   constructor(root,{provider=async query=>rankLocations(query),debounce=150}={}) {
@@ -40,7 +44,7 @@ export class StudioLocationInput {
     this.menu.addEventListener("studio-dropdown-dismiss",()=>this.close());
     globalThis.StudioDropdownLayer?.attach(this.input,this.menu);
   }
-  emit(record){this.root.dispatchEvent(new CustomEvent("locationchange",{bubbles:true,detail:record?{id:record.id,name:record.name,secondary:record.secondary,type:record.type}:null}));}
+  emit(record){this.root.dispatchEvent(new CustomEvent("locationchange",{bubbles:true,detail:locationChangeDetail(record)}));}
   close(){this.menu.hidden=true;this.menu.dataset.scLayerOpen="false";globalThis.StudioDropdownLayer?.close(this.menu);this.input.setAttribute("aria-expanded","false");this.active=-1;this.input.removeAttribute("aria-activedescendant");}
   show(){this.menu.hidden=false;this.menu.dataset.scLayerOpen="true";globalThis.StudioDropdownLayer?.open(this.menu);this.input.setAttribute("aria-expanded","true");}
   clear(){this.selected=null;this.records=[];this.close();this.emit(null);}
@@ -52,7 +56,7 @@ export class StudioLocationInput {
   }
   render(query){
     this.menu.replaceChildren();
-    if(!this.records.length){const empty=document.createElement("div");empty.className="sc-location-status";empty.textContent="NO MATCHING LOCATIONS";empty.setAttribute("aria-disabled","true");this.menu.append(empty);return;}
+    if(!this.records.length){const empty=document.createElement("div");empty.className="sc-location-status";empty.textContent=NO_MATCHING_LOCATIONS;empty.setAttribute("aria-disabled","true");this.menu.append(empty);return;}
     this.records.forEach((record,index)=>{
       const option=document.createElement("div");option.className="sc-option sc-location-option";option.setAttribute("role","option");option.setAttribute("aria-selected","false");option.dataset.index=String(index);
       const name=document.createElement("span");name.className="sc-location-name";
@@ -68,8 +72,8 @@ export class StudioLocationInput {
     if(event.key==="Tab"){this.close();return;}
     if(this.menu.hidden)return;
     const options=[...this.menu.querySelectorAll('[role="option"]')];
-    if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();if(!options.length)return;this.active=(this.active+(event.key==="ArrowDown"?1:-1)+options.length)%options.length;this.activate(options); }
-    else if(event.key==="Home"||event.key==="End"){event.preventDefault();if(!options.length)return;this.active=event.key==="Home"?0:options.length-1;this.activate(options);}
+    if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();if(!options.length)return;this.active=moveLocationActiveIndex(event.key,this.active,options.length);this.activate(options); }
+    else if(event.key==="Home"||event.key==="End"){event.preventDefault();if(!options.length)return;this.active=moveLocationActiveIndex(event.key,this.active,options.length);this.activate(options);}
     else if(event.key==="Enter"&&this.active>=0){event.preventDefault();this.choose(this.active);}
   }
   activate(options){options.forEach((option,index)=>{const active=index===this.active;option.setAttribute("aria-selected",String(active));option.classList.toggle("is-active",active);});const option=options[this.active];if(option){option.id=this.menu.id+"-"+this.active;this.input.setAttribute("aria-activedescendant",option.id);option.scrollIntoView({block:"nearest"});}}
