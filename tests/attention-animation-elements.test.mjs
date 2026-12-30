@@ -13,8 +13,8 @@ test("Elements exposes one dedicated Attention & Animation subgroup for the two 
   const elements = groups.match(/id: "elements",[\s\S]*?specimens: \[([\s\S]*?)\]/)?.[1] || "";
   assert.match(elements, /StudioAttentionElements/);
   assert.match(groups, /StudioAttentionElements\?\.mountGallery\?\.\(\)/);
-  assert.match(attention, /data-primitive = "StudioAttentionElements"/);
-  assert.match(attention, /data-subgroup = "04"/);
+  assert.match(attention, /section.dataset.primitive = "StudioAttentionElements"/);
+  assert.match(attention, /section.dataset.subgroup = "04"/);
   assert.match(attention, /Attention & Animation/);
   assert.match(attention, /StudioRailElements\.createDownloadButton/);
   assert.match(attention, /StudioRailElements\.createToolboxTransformSpinButton/);
