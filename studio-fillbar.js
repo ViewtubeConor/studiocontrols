@@ -153,7 +153,8 @@
     },
     variants: VARIANTS.map(({ id, title, split, layout }) => Object.freeze({ id, title, split, layout })),
     duration: DURATION_MS,
-    defaultProgress: DEFAULT_PROGRESS
+    defaultProgress: DEFAULT_PROGRESS,
+    mount
   });
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, { once: true });
