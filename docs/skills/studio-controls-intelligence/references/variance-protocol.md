@@ -57,3 +57,19 @@ System locks cannot be silently changed by a V2/V3 experiment. A radical concept
 ## Promotion test
 
 A concept is not promoted because it is original, attractive or rendered. It needs a defined contract, approved direction, correct production owner, impact analysis, implementation tests, responsive/interaction verification, accessibility review and documentation.
+
+
+## Version, variant, state, tier, and reuse role are separate dimensions
+
+Use these terms consistently across the design system:
+
+- **Version:** a redesign or implementation lineage that retains the same essential function. Record what changed, compatibility, migration, and supersession.
+- **Variant:** a supported configuration within one stable contract (for example a shape/version selector such as V1–V4, a colorway, or an allowed label treatment). A variant must be supported by its canonical owner; do not expose arbitrary combinations.
+- **State:** a runtime condition such as rest, hover, focus-visible, pressed, selected, disabled, expanded, error, or loading.
+- **Tier:** a canonical size assignment. It is not a version or variant.
+- **Composition reference tier:** the explicit structural size identity of the whole composition, independent of the largest child tier.
+- **Building-block role:** the contextual use of an existing design inside a larger design; it does not change that design's classification or lineage.
+
+A new visual treatment that retains the same function may be a version when it changes the design lineage, or a variant when it is an explicitly supported configuration of the same contract. Make the distinction from the actual compatibility/API decision, not from naming preference. Preserve the existing eight-tier ladder and composition resolver rules; never turn a tier or runtime state into a version record.
+
+For the taxonomy crosswalk and strict compound assembly definition, see building-blocks.md. Record version/variant relationships in the canonical source registry rather than creating duplicate implementation entries.
