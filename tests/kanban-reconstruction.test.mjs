@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../reference-html/studio-controls-kanban-reconstruction.html", import.meta.url), "utf8");
+
+test("Kanban reconstruction specimen contains exactly the requested A/B/C inventory", () => {
+  const ids = [...html.matchAll(/add\(\{id:'([ABC][0-9]+)'/g)].map((match) => match[1]);
+  const selected = ["A4", "A5", "A8", "A9", "A10", "A12", "B6", "C1", "C2", "C3", "C4", "C5", "C7"];
+  for (const id of selected) assert.ok(ids.includes(id), "missing selected design " + id);
+  assert.deepEqual(ids.sort(), selected.sort());
+});
+
+test("standalone specimen uses the canonical eight global size tiers", () => {
+  assert.match(html, /const ALL=\['micro','mini','compact','medium','standard','supreme','macro','titanic'\]/);
+  for (const tier of ["micro", "mini", "compact", "medium", "standard", "supreme", "macro", "titanic"]) {
+    assert.match(html, new RegExp("data-size=" + tier));
+  }
+  assert.doesNotMatch(html, /const ALL=\['supreme','standard','compact','mini','micro'\]/);
+});
+
+test("A12 explicitly defers to the existing canonical Interactive Checklist implementation", () => {
+  const a12 = html.slice(html.indexOf("add({id:'A12'"), html.indexOf("/* ===== B"));
+  assert.match(a12, /interactive-checklist\.js/);
+  assert.match(a12, /interactive-checklist\.css/);
+  assert.match(a12, /reconstruction audit/i);
+});
+
+test("standalone specimen is self-contained and keeps the system demo separate from the selected inventory", () => {
+  assert.doesNotMatch(html, /<link[^>]+stylesheet/);
+  assert.doesNotMatch(html, /<script[^>]+src=/);
+  assert.match(html, /System integration demo/);
+  assert.match(html, /selected A\/B\/C designs/);
+});
