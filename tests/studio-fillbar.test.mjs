@@ -6,11 +6,14 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const groups = readFileSync(new URL("../library-groups.js", import.meta.url), "utf8");
 const script = readFileSync(new URL("../studio-fillbar.js", import.meta.url), "utf8");
+const slider = readFileSync(new URL("../slider-controls.js", import.meta.url), "utf8");
+const sliderGeometry = readFileSync(new URL("../slider-geometry.css", import.meta.url), "utf8");
 const css = readFileSync(new URL("../studio-fillbar.css", import.meta.url), "utf8");
 const sharedCss = readFileSync(new URL("../studio-controls.css", import.meta.url), "utf8");
 
 test("StudioFillBar styles and renderer load before library grouping", () => {
   assert.ok(html.includes("./studio-fillbar.css"));
+  assert.ok(html.includes("./slider-geometry.css"));
   assert.ok(html.indexOf("./studio-fillbar.js") < html.indexOf("./library-groups.js"));
 });
 
@@ -41,7 +44,7 @@ test("one StudioFillBar family exposes five split layouts and one Download actio
 
 test("static previews start at 50 percent and expose accessible progress values", () => {
   assert.match(script, /DEFAULT_PROGRESS\s*=\s*50/);
-  assert.match(script, /role="progressbar"/);
+  assert.match(script, /setAttribute\("role",\s*"progressbar"\)/);
   assert.match(script, /aria-valuenow/);
   assert.match(script, /data-fillbar-progress/);
 });
@@ -60,7 +63,7 @@ test("Download action displays its pending label over the progress fill", () => 
 });
 
 test("progress fill is distinct from the empty track and download label is vertically centered", () => {
-  assert.match(css, /\.sc-fillbar-track[^{]*\{[^}]*background:\s*#fff/s);
+  assert.match(css, /\.sc-fillbar-control > \.sc-fillbar-track[^{]*\{[^}]*background:\s*#fff/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*background:\s*var\(--sc-primary\)/s);
   assert.match(css, /\.sc-fillbar-progress[^{]*\{[^}]*width:\s*50%/s);
   assert.match(css, /transition:\s*width\s+3000ms/);
@@ -99,4 +102,27 @@ test("Fill Bar previews use shared visible specimen foundations", () => {
   assert.match(sharedCss, /\.sc-label-base[^}]*margin-bottom:\s*10px/s);
   assert.match(sharedCss, /\.sc-stage-base[^}]*min-height:\s*var\(--sc-height\)/s);
   assert.doesNotMatch(css, /\.sc-(?:card|label|stage)-base/);
+});
+
+test("FillBar value split reuses the Slider Split Left and Right factories", () => {
+  assert.match(slider, /function createSliderValueSplit\s*\(/);
+  assert.match(slider, /function createSliderValueRail\s*\(/);
+  assert.match(slider, /function createSliderValueReadout\s*\(/);
+  assert.match(slider, /createValueSplit:\s*createSliderValueSplit/);
+  assert.match(script, /window\.StudioSlider\.createValueSplit\(/);
+  assert.match(script, /sliderLayout:\s*"left"/);
+  assert.match(script, /sliderLayout:\s*"right"/);
+  assert.match(slider, /readout\.className = "sc-slider-readout"/);
+  assert.match(slider, /StudioChevronButtons\.createRail\(/);
+  assert.match(slider, /sliderRail:\s*true/);
+  assert.doesNotMatch(script, /sc-fillbar-value-rail/);
+});
+
+test("FillBar split-left and split-right use the slider geometry contract", () => {
+  assert.match(script, /className\s*=\s*"sc-control sc-fillbar-control"\s*\+\s*\(isSliderSplit\s*\?\s*" sc-slider-control"/);
+  assert.match(script, /dataset\.layout\s*=\s*variant\.sliderLayout/);
+  assert.match(css, /\.sc-fillbar-control\.sc-slider-control\[data-layout="right"\] > \.sc-fillbar-track[^}]*background:\s*#fff/s);
+  assert.match(sliderGeometry, /\.sc-slider-control\[data-layout="left"\]/);
+  assert.match(sliderGeometry, /\.sc-slider-control\[data-layout="right"\]/);
+  assert.doesNotMatch(css, /\.sc-fillbar-value-rail/);
 });
