@@ -58,7 +58,8 @@ The returned element exposes `kanban.getCards()`, `kanban.refresh()` and `kanban
 - [x] A10 delegated event binding is reusable outside its specimen.
 - [x] C4 and C5 are reused through their public creation APIs.
 - [x] Composition registered under Compositions and scripts loaded after donors.
-- [ ] Focused and full repository tests.
+- [x] Eight focused Kanban source-contract tests pass in CI, including JavaScript syntax checks and all-eight-tier child-origin resolution.
+- [ ] Full repository suite: 48 pre-existing failures remain.
 - [ ] Eight-tier runtime sizing and reversible scaling.
 - [ ] Browser review at desktop, tablet and narrow-mobile widths.
 - [ ] Keyboard, drag/drop, search and priority-change interaction QA.
