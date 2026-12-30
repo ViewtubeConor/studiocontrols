@@ -21,7 +21,10 @@
     marker.dataset.size = "standard";
     marker.setAttribute("role", "img");
     marker.setAttribute("aria-label", String(ownerLabel).trim() + " " + normalized);
-    marker.textContent = normalized;
+    const face = document.createElement("span");
+    face.className = "sc-button-face";
+    face.textContent = normalized;
+    marker.append(face);
     return marker;
   }
 
