@@ -12,6 +12,7 @@ const a10=readFileSync(new URL("../divided-cell-buttons.js",import.meta.url),"ut
 const c4=readFileSync(new URL("../initials-rail.js",import.meta.url),"utf8");
 const c5=readFileSync(new URL("../stat-grid.js",import.meta.url),"utf8");
 const sizingSource=readFileSync(new URL("../interactive-checklist-sizing.js",import.meta.url),"utf8");
+const moduleGeometry=readFileSync(new URL("../module-header-geometry.css",import.meta.url),"utf8");
 
 test("Kanban composition uses the immutable Standard preserve-ratios contract",()=>{
   assert.match(source,/dataset\.primitive\s*=\s*"StudioKanbanComposition"/);
@@ -74,7 +75,8 @@ test("Kanban is registered under Compositions and loads after all three donors",
 });
 
 test("Kanban layout owns board structure but inherits global geometry and text tokens",()=>{
-  assert.match(css,/grid-template-columns/);
+  assert.match(css,/\.sc-kanban-board\s*\{[^}]*display:flex/s);
+  assert.match(moduleGeometry,/:root \.sc-module-head\.sc-split-control\s*\{[^}]*grid-template-columns:\s*var\(--sc-split-rail-track\) minmax\(0,1fr\) var\(--sc-split-rail-track\)/s);
   assert.match(css,/var\(--sc-height\)/);
   assert.match(css,/var\(--sc-stroke\)/);
   assert.match(css,/var\(--sc-radius\)/);
