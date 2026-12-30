@@ -57,7 +57,7 @@ The box uses canonical `--sc-height`, `--sc-stroke`, `--sc-radius`, `--sc-font`,
 - Each control exposes `aria-checked`, `aria-label` / `aria-labelledby`, and a native keyboard activation path.
 - Each setting begins enabled, matching the donor's initial state.
 - The canonical factory emits a bubbling `switchchange` event with `detail.checked` and the optional control ID.
-- `setChecked()` and `getChecked()` are available for programmatic consumers.
+- `setChecked()` and `getChecked()` are available for programmatic consumers; a changed programmatic value emits the same bubbling `switchchange` event as user activation.
 - Disabled and focus-visible states remain owned by Binary Controls.
 - Switch movement respects the existing reduced-motion treatment.
 
