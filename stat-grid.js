@@ -11,16 +11,20 @@
     if (!Array.isArray(palette) || palette.length !== 12) throw new Error("C5 requires the canonical Studio spectrum palette.");
     return palette;
   }
-  function createBadge(stat, palette) {
+  function createBadge(stat, palette, selectedTier) {
     if (!Number.isInteger(stat.zone) || stat.zone < 0 || stat.zone >= palette.length) throw new RangeError("C5 badge zone must be 0–11.");
     const value=String(stat.value ?? "").trim(), label=String(stat.label ?? "").trim();
     if (!value || !label) throw new TypeError("C5 badges require a value and label.");
     if (!window.StudioIcon?.rail) throw new Error("C5 requires the canonical Studio icon rail factory.");
+    const sizing=window.StudioChecklistSizing;
+    if (!sizing?.resolveChildTier) throw new Error("C5 requires the canonical composition sizing resolver.");
+    const valueTier=sizing.resolveChildTier("compact",selectedTier);
+    const labelTier=sizing.resolveChildTier("micro",selectedTier);
     const badge=document.createElement("div");
-    badge.className="sc-control sc-button sc-stat-badge";
+    badge.className="sc-control sc-button sc-stat-badge sc-scope";
     badge.dataset.size="standard";
     badge.dataset.sizeTierOrigin="standard";
-    badge.dataset.sizeTierScaling="preserve-ratio";
+    badge.dataset.sizeTierScaling="follow-base";
     badge.setAttribute("role","group");
     badge.setAttribute("aria-label",value+" "+label);
     badge.style.setProperty("--sc-primary",palette[stat.zone]);
@@ -29,22 +33,31 @@
     const face=document.createElement("span");
     face.className="sc-button-face sc-stat-badge-face";
     const valueNode=document.createElement("span");
-    valueNode.className="sc-stat-badge-value";
+    valueNode.className="sc-scope sc-stat-badge-value";
+    valueNode.dataset.size=valueTier;
+    valueNode.dataset.sizeTierOrigin="compact";
+    valueNode.dataset.sizeTierScaling="preserve-ratio";
     valueNode.textContent=value;
     const labelNode=document.createElement("span");
-    labelNode.className="sc-stat-badge-label";
+    labelNode.className="sc-scope sc-stat-badge-label";
+    labelNode.dataset.size=labelTier;
+    labelNode.dataset.sizeTierOrigin="micro";
+    labelNode.dataset.sizeTierScaling="preserve-ratio";
     labelNode.textContent=label;
     face.append(valueNode,labelNode);
     badge.append(rail,face);
     return badge;
   }
-  function create({stats=DEFAULT_STATS}={}) {
+  function create({stats=DEFAULT_STATS,size="standard"}={}) {
     if (!Array.isArray(stats)||stats.length!==4) throw new RangeError("C5 Stat Grid requires exactly four stat badges.");
+    const sizing=window.StudioChecklistSizing;
+    if (!sizing?.resolveCompositionTier) throw new Error("C5 requires the canonical composition sizing resolver.");
+    const selectedTier=sizing.resolveCompositionTier(size);
     const palette=paletteSource();
     const composition=document.createElement("section");
     composition.className="sc-section sc-tier-scope sc-stat-grid-composition";
     composition.dataset.primitive="StudioStatGrid";
-    composition.dataset.size="standard";
+    composition.dataset.size=selectedTier;
     composition.dataset.sizeTierScope="composition";
     composition.dataset.sizeTierBase="standard";
     composition.dataset.sizeTierPolicy="preserve-ratios";
@@ -52,7 +65,7 @@
     composition.setAttribute("aria-label","C5 Stat Grid badge composition");
     composition.innerHTML='<div class="sc-section-head"><h2>C5 / Stat grid</h2><p>BADGE COMPOSITION · STANDARD REFERENCE · GLOBAL TIER DEFAULTS</p></div><div class="sc-stat-grid" role="group" aria-label="Kanban overview statistics"></div>';
     const grid=composition.querySelector(".sc-stat-grid");
-    stats.forEach(stat=>grid.append(createBadge(stat,palette)));
+    stats.forEach(stat=>grid.append(createBadge(stat,palette,selectedTier)));
     return composition;
   }
   function mount() {
