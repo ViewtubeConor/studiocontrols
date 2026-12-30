@@ -317,7 +317,8 @@
     return root;
   }
 
-  window.StudioSlider = Object.freeze({ create: createStudioSlider, createValueSplit: createSliderValueSplit });
+  window.StudioSlider = Object.freeze({ create: createStudioSlider });
+  window.StudioSlider = Object.freeze({ ...window.StudioSlider, createValueSplit: createSliderValueSplit });
 
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='sliders']")) return;
