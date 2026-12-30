@@ -35,7 +35,10 @@ test("color picker and spectrum strip remain separate single-row elements",()=>{
 test("aspect ratio variant uses the four requested exclusive choices",()=>{
  for(const label of ["Free","16:9","1:1","9:16"]) assert.ok(app.includes('"'+label+'"'));
  assert.ok(app.includes('setAttribute("aria-pressed"'));
- assert.match(css,/\.sc-vault-aspect-group button\[aria-pressed=true\]/);
+ assert.ok(app.includes('className="sc-control sc-split-shell sc-split-control sc-segmented-group"'));
+ assert.ok(app.includes('dataset.segmentVariant="rounded-shared-divider"'));
+ assert.match(css,/\.sc-segmented-group\[data-segment-variant="rounded-shared-divider"\].*border-radius/s);
+ assert.doesNotMatch(css,/\.sc-vault-aspect-group/);
 });
 test("storyboard thumbnail owns 16:9 media while reel composes repeated modules",()=>{
  assert.match(css,/\.sc-vault-story-art\s*\{[^}]*aspect-ratio:16\/9/);
