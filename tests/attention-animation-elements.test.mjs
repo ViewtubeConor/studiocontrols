@@ -42,3 +42,28 @@ test("Attention & Animation specimens reuse canonical factories and preserve tie
   assert.match(css, /sc-download-arrow-cycle/);
   assert.match(css, /sc-toolbox-transform-spin-fade-stack/);
 });
+
+
+test("download animation runs three 1.5-second cycles without changing Fill Bar timing", async () => {
+  const rail = await read("studio-rail-elements.js");
+  const css = await read("studio-rail-elements.css");
+
+  assert.match(rail, /completedArrowAnimations/);
+  assert.match(rail, /event\.animationName !== "sc-download-arrow-cycle"/);
+  assert.match(rail, /}, 4500\);/);
+  assert.match(css, /\.sc-rail-element--download\[data-animating="true"\][\s\S]*?animation:sc-download-arrow-cycle 1\.5s linear 3;/);
+  assert.match(css, /\.sc-fillbar-control\[data-animating="true"\][\s\S]*?animation:sc-download-arrow-cycle 3s linear infinite;/);
+});
+
+test("four-arrow toggle reverses on click and continuous motion remains a separate specimen", async () => {
+  const attention = await read("studio-attention-elements.js");
+  const css = await read("studio-rail-elements.css");
+
+  assert.match(attention, /Four-Arrow Attention Toggle/);
+  assert.match(attention, /rail\.createToolboxTransformButton\(\{ expanded: false/);
+  assert.match(attention, /Four-Arrow Continuous Animation/);
+  assert.match(attention, /rail\.createToolboxTransformSpinButton\(\)/);
+  assert.match(css, /\.sc-toolbox-transform-icon--inward \{ opacity:0; transform:rotate\(-180deg\) scale\(\.75\); \}/);
+  assert.match(css, /\.sc-rail-element--toolbox-transform\[aria-expanded="true"\] \.sc-toolbox-transform-icon--outward \{[\s\S]*?transform:rotate\(180deg\) scale\(\.75\);/);
+  assert.match(css, /\.sc-rail-element--toolbox-transform\[aria-expanded="true"\] \.sc-toolbox-transform-icon--inward \{[\s\S]*?transform:rotate\(0deg\) scale\(1\);/);
+});
