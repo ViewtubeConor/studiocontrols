@@ -114,8 +114,7 @@
     fill.style.width = "0%";
     // Paint the empty state before beginning the synchronized fill/value motion.
     void fill.offsetWidth;
-    const startedAt = performance.now();
-    window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(startedAt => {
       fill.style.transition = "";
       fill.style.width = "100%";
       const updateProgress = timestamp => {
