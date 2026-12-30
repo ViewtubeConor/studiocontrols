@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const app = readFileSync(new URL("../vault-studio-components.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../vault-studio-components.css", import.meta.url), "utf8");
 const docs = readFileSync(new URL("../docs/vault-studio-components.md", import.meta.url), "utf8");
+const foundation = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 
 test("Color Components includes standard and split-left picker shell designs", () => {
   assert.match(app, /color-picker-composition/);
@@ -24,7 +25,7 @@ test("picker compositions reuse the original palette swatches in a scrollable st
 });
 
 test("eyedropper is registered as a local icon and the Color Components guide records both variants", () => {
-  assert.match(app, /eyedropper:/);
+  assert.match(foundation, /eyedropper:/);
   assert.match(docs, /Color Picker Composition/);
   assert.match(docs, /split-left/);
   assert.match(docs, /eyedropper/);
