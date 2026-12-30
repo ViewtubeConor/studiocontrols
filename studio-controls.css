@@ -1583,7 +1583,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   text-transform:uppercase;
 }
 
-/* Segmented controls follow ViewTube's natural-width row packing and per-option split-rail anatomy. */
+/* Every segment is an individually rounded button; shared dividers remain on the adjoining edges. */
 .sc-segmented-group.sc-control {
   display:flex;
   flex-direction:column;
@@ -1652,7 +1652,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   overflow:visible;
   border:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
-  border-radius:0;
+  border-radius:var(--sc-radius);
   background:var(--sc-primary);
   color:var(--sc-segment-muted);
   font-family:var(--sc-font);
@@ -1721,22 +1721,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:first-child {
-  border-top-left-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
-}
-.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:last-child {
-  border-top-right-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
-}
-.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:first-child {
-  border-bottom-left-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
-}
-.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:last-child {
-  border-bottom-right-radius:max(0px,calc(var(--sc-radius) - (var(--sc-stroke) * 1.5)));
-}
-.sc-segmented-row[data-segment-row="0"] > .sc-segment-option:first-child .sc-segment-icon-section {
+.sc-segmented-row > .sc-segment-option .sc-segment-icon-section {
   border-top-left-radius:inherit;
-}
-.sc-segmented-row[data-segment-last="true"] > .sc-segment-option:first-child .sc-segment-icon-section {
   border-bottom-left-radius:inherit;
 }
 .sc-segmented-row > .sc-segment-option:focus-visible {
