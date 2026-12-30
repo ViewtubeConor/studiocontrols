@@ -39,6 +39,8 @@ Resolve every design decision in this order, from broadest to narrowest:
 
 Composition-owned rules are applied at the level of the composition's own properties. They do not silently supersede child-owned component rules. Composition exceptions are not a parallel authority tier: they are scoped exceptions governed by the same property-level record contract as family and individual exceptions. A composition can own arrangement, spacing, grid, responsive layout and an explicitly opted-in sizing policy; a child continues to own its internal control geometry, typography, semantics and interaction unless a documented interface explicitly delegates a property.
 
+**Request precedence:** The user's explicit current instruction and protected decisions define the requested outcome and scope. They may require a task-specific deviation from a default, but that deviation does not become a permanent system default unless the user explicitly asks to change the system. For every property the request does not address, the global-to-narrow inheritance hierarchy remains in force.
+
 ### 1.2 Inheritance rule
 
 A lower level inherits every higher-level rule that it does not explicitly override.
@@ -1188,6 +1190,9 @@ This document intentionally distinguishes what the source currently does from wh
 | Topic | Evidence status | Current understanding | Required handling |
 |---|---|---|---|
 | Eight tier metrics, icon stroke, chevrons and scale ratios | **Verified** | Read from `tokens.css` on the reviewed branch | Keep this table synchronized with token changes |
+| Palette arrays in global settings | **Drift / cleanup** | `app.js` currently defines the same 12 palette hex values in both `GLOBAL_SETTING_COLORS` and `PALETTE`, with different array order | Keep `GLOBAL_SETTING_COLORS` as the canonical named palette and derive randomization values from it in a separately tested implementation change; do not add another palette copy |
+| Global settings and group navigation | **Verified** | `app.js` owns current settings controls, values and library-group navigation; `index.html` supplies the compatibility controls/default values | Keep the index in §9 synchronized with the executable owner; group pickers navigate specimens and are not design-setting registries |
+| Root import/load graph | **Verified** | `index.html` is the root CSS/script list; `studio-controls.css` imports `tokens.css` first; scripts use ordered `defer` loading | Preserve the explicit load order and audit provider-before-consumer dependencies before changing imports |
 | Rail face and split track formulas | **Verified** | `--sc-rail-size` and `--sc-split-rail-track` derive from selected height/stroke | Consumers use the tokens, not local arithmetic |
 | Field rest/focus mixes | **Verified** | Shared tokens define 50/50 rest and 70/30 focus mixes | Family CSS consumes tokens |
 | Text-box resting outline | **Drift** | Base `.sc-text-box` currently declares a secondary outline at rest | Decide intended behavior, change canonical source and add regression coverage before documenting focus-only behavior |
@@ -1198,7 +1203,7 @@ This document intentionally distinguishes what the source currently does from wh
 | Loading state | **Policy** | No single global loading appearance is established by the inspected sources | Family must declare it before use |
 | Reduced motion | **Accessibility requirement** | Nonessential motion must respect user preference | Verify in each animated family and regression suite |
 
-The evidence baseline for this revision is the repository's current `main` sources inspected on 2026-12-28, including `tokens.css`, `text-box-controls.css`, `slider-geometry.css`, `dropdown-layer.js` and `module-body-typography.css`. This is a source review, not a browser, visual, keyboard or accessibility audit. No claim of visual verification is made.
+The global tier, palette, setting and import-graph evidence for this revision was checked against `main` at commit `ba96e09ce59debfa97c60fa425f5ed14a9141d10` on 2026-12-30, including `tokens.css`, `app.js`, `index.html` and the opening import of `studio-controls.css`. The family-specific text-box, slider, dropdown and module typography drift notes retain their earlier 2026-12-28 source-review baseline unless a row states otherwise. This is a source review, not a browser, visual, keyboard or accessibility audit. No claim of visual verification is made.
 
 ## Implementation and documentation rules
 
