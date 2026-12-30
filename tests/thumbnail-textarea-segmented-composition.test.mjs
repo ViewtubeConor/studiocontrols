@@ -19,7 +19,7 @@ test("composition uses Standard size for every building block and module", async
   assert.ok(js.includes('header.dataset.size = "standard"'));
   assert.ok(js.includes('querySelector(".sc-split-label")'));
   assert.ok(js.includes('composition.dataset.sizeTierBase = "standard"'));
-  assert.ok(js.includes('composition.dataset.sizeTierPolicy = "standard"'));
+  assert.ok(js.includes('composition.dataset.sizeTierPolicy = "preserve-ratios"'));
   assert.ok(js.includes('setStandardSizeTree(composition)'));
   assert.ok(js.includes('factory.multiSection'));
   assert.ok(js.includes('factory.topSplitTextArea'));
