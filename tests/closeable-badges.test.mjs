@@ -11,8 +11,8 @@ test("the module and stylesheet are wired into the library page", () => {
   assert.ok(html.includes("./closeable-badges.js"));
 });
 
-test("exactly one CLOSEABLE badge is rendered and follows the selected global size", () => {
-  assert.match(js, /const LABEL = "CLOSEABLE"/);
+test("one canonical VIDEO badge is rendered and follows the selected global size", () => {
+  assert.match(js, /const LABEL = "VIDEO"/);
   assert.match(js, /data-size="standard"/);
   assert.match(js, /const specimenMarkup = \(\) => badgeMarkup\(\)/);
   assert.match(js, /\$\{specimenMarkup\(\)\}/);
@@ -42,14 +42,16 @@ test("label uses the global text tokens with no position nudge", () => {
   assert.doesNotMatch(rule, /translateY/);
 });
 
-test("close button follows the Library X2 ratios and colors", () => {
+test("close button matches ViewTube X action and glyph ratios and colors", () => {
   assert.match(css, /--cb-close:\s*calc\(var\(--cb-rail\) \* \.8\)/);
   assert.match(css, /--cb-gap:\s*calc\(var\(--cb-rail\) \* \.3\)/);
   assert.match(css, /--cb-inset:\s*calc\(var\(--cb-rail\) \* \.1\)/);
   assert.match(css, /border-radius:\s*50%/);
   assert.match(css, /background:\s*var\(--sc-secondary\);\s*color:\s*var\(--sc-primary\)/);
-  assert.match(css, /width:\s*60%;\s*height:\s*60%/);
-  assert.match(css, /stroke-width:\s*var\(--sc-icon-stroke\)/);
+  assert.match(css, /--cb-icon:\s*calc\(var\(--cb-close\) \* \.75\)/);
+  assert.match(css, /--cb-icon-stroke:\s*2\.34/);
+  assert.match(css, /width:\s*var\(--cb-icon\);\s*height:\s*var\(--cb-icon\)/);
+  assert.match(css, /stroke-width:\s*var\(--cb-icon-stroke\)/);
 });
 
 test("click swaps colors three times at 180ms, then fades for 1s and removes", () => {
@@ -66,7 +68,7 @@ test("close buttons are keyboard accessible with a named action and reduced-moti
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test("the single badge specimen contains no tier labels, multiple samples, or reset controls", () => {
+test("the base VIDEO badge specimen contains no tier labels or reset controls", () => {
   assert.match(js, /<span class="sc-closeable-badge__label">\$\{LABEL\}<\/span>/);
   assert.doesNotMatch(js, /sc-closeable-badges__label|sc-closeable-badges__reset|RESET BADGES|SUPREME · STANDARD/);
   assert.match(js, /class="sc-closeable-badge-row" data-size="standard"/);
