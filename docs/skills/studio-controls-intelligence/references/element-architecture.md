@@ -117,3 +117,10 @@ Do not add a parallel source, duplicate registry, wrapper, or compatibility alia
 ### Rail Elements library registration
 
 The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.
+
+
+## Building-block taxonomy boundary
+
+An Element is one reusable feature class in the system taxonomy. **Building block** is the role an existing Element, primitive, component, module, or composition plays when it is reused inside a larger design; it is not another layer. Elements are recurring features intended to be consumed within larger controls or layouts, not complete task-oriented controls merely because a gallery can display them independently. A gallery entry remains a specimen, not a new implementation or classification.
+
+For the full taxonomy crosswalk—including the strict two-component Compound assembly pattern, tools, specimens, version lineage, variants, states, and tier distinctions—route to [Building Blocks](./building-blocks.md). Preserve the Element-specific source, API, consumer, and admission contracts in [Elements Design & Authoring System](./elements-design-and-authoring-system.md). A complete interactive control remains a primitive/component; a coordinated arrangement remains a module/composition.
