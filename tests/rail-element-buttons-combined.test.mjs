@@ -26,9 +26,9 @@ test("rail gallery includes the four single directions and a combined vertical a
   const vertical = source.indexOf('"vertical-chevron-rail-actions"');
   const doubles = source.indexOf('["left", "right"].forEach', singles);
   assert.ok(singles >= 0 && vertical > singles && doubles > vertical);
+  assert.match(source, /"chevron-" \+ direction \+ "-rail-action"/);
+  assert.match(source, /directions:\s*\[direction\]/);
   for (const id of [
-    "chevron-up-rail-action", "chevron-down-rail-action",
-    "chevron-left-rail-action", "chevron-right-rail-action",
     "vertical-chevron-rail-actions", "download-arrow-rail-button",
     "toolbox-transform-toggle-rail-button", "toolbox-transform-spin-rail-button"
   ]) assert.ok(source.includes(id), id);
