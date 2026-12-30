@@ -120,6 +120,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
 - [x] Align closeable-tag size metrics with all eight canonical Studio tier metrics.
 - [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
+- [x] Label A12's accessible module count as tasks rather than the generic card count.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
 
