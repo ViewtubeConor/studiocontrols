@@ -17,7 +17,10 @@
     "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
     "M8 16H3v5"
   ];
+  const X_PATHS = ["M18 6 6 18", "m6 6 12 12"];
   const POP_MS = 220;
+  const RESET_SPIN_MS = 480;
+  const X_FLASH_MS = 900;
 
   function chevronSvg(direction, className = "sc-rail-chevron__glyph", { stacked = false } = {}) {
     if (!PATHS[direction]) throw new TypeError("Unsupported chevron direction: " + direction);
@@ -31,6 +34,11 @@
     if (!DOUBLE_PATHS[direction]) throw new TypeError("Unsupported double-chevron direction: " + direction);
     const paths = DOUBLE_PATHS[direction].map(path => '<path d="' + path + '"/>').join("");
     return '<svg class="' + className + '" data-double-chevron-direction="' + direction + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-rail-chevron-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';
+  }
+
+  function xSvg(className = "sc-rail-x__glyph") {
+    const paths = X_PATHS.map(path => '<path d="' + path + '"/>').join("");
+    return '<svg class="' + className + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-rail-chevron-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths + '</svg>';
   }
 
   function createDoubleChevronButton({
@@ -167,9 +175,40 @@
     button.setAttribute("data-vt-studio-counter-reset", "true");
     button.disabled = Boolean(disabled);
     button.innerHTML = '<span class="vt-studio-side-counter__reset-icon sc-rail-element__reset-icon" aria-hidden="true">' +
-      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.3))" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
+      '<svg class="lucide lucide-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-reset-icon-stroke, calc(var(--sc-icon-stroke) * 1.325))" stroke-linecap="round" stroke-linejoin="round" focusable="false">' +
       RESET_PATHS.map(path => '<path d="' + path + '"/>').join("") + '</svg></span>';
-    if (onActivate) button.addEventListener("click", event => onActivate(event, button));
+    button.addEventListener("click", event => {
+      if (button.disabled) return;
+      button.dataset.spin = "true";
+      if (button._spinTimer !== undefined) window.clearTimeout(button._spinTimer);
+      button._spinTimer = window.setTimeout(() => {
+        delete button.dataset.spin;
+        button._spinTimer = undefined;
+      }, RESET_SPIN_MS);
+      onActivate?.(event, button);
+    });
+    return button;
+  }
+
+  function createXButton({ label="Close", disabled=false, className="sc-rail-element sc-rail-element--x", onActivate }={}) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.dataset.railElement = "x";
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    button.disabled = Boolean(disabled);
+    button.innerHTML = '<span class="sc-rail-element__x-icon" aria-hidden="true">' + xSvg() + '</span>';
+    button.addEventListener("click", event => {
+      if (button.disabled) return;
+      button.dataset.flashNegative = "true";
+      if (button._flashTimer !== undefined) window.clearTimeout(button._flashTimer);
+      button._flashTimer = window.setTimeout(() => {
+        delete button.dataset.flashNegative;
+        button._flashTimer = undefined;
+      }, X_FLASH_MS);
+      onActivate?.(event, button);
+    });
     return button;
   }
 
@@ -378,8 +417,17 @@
     addElement(
       "reset-rail-button",
       "Reset Rail Button",
-      "One standalone reset-action button using the canonical reset icon, square rail face and disabled/focus states.",
-      createResetButton({ label: "Reset value" })
+      "One standalone reset-action button using the canonical reset icon, square rail face and disabled/focus states. Click spins the icon.",
+      createResetButton({ label: "Reset value" }),
+      { motion: "reset-spin-480ms" }
+    );
+
+    addElement(
+      "x-rail-button",
+      "X Rail Button",
+      "One standalone X-action button using the same square rail face and chevron stroke weight. Click flashes negative three times.",
+      createXButton({ label: "Close" }),
+      { motion: "x-negative-flash-3x-900ms", tierSupport: "all-eight" }
     );
 
     addElement(
@@ -407,13 +455,15 @@
     createDoubleChevronRail,
     createDisclosureButton,
     createResetButton,
+    createXButton,
     createIconButton,
     createToolboxTransformButton,
     createAmPmToggleRail,
     iconRailMarkup,
     disclosureRailMarkup,
     chevronSvg,
-    doubleChevronSvg
+    doubleChevronSvg,
+    xSvg
   });
 
   if (document.readyState === "loading") {
