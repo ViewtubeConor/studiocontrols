@@ -40,8 +40,8 @@ test("X icon matches ViewTube badge glyph ratio and heavier stroke", () => {
 });
 
 test("pencil is slightly larger with a subtly lighter stroke than the X", () => {
-  assert.match(editableCss, /button\[data-action="edit"\] svg\s*\{[^}]*width:\s*65%[^}]*height:\s*65%/s);
-  assert.match(editableCss, /button\[data-action="edit"\] svg path\s*\{[^}]*stroke-width:\s*1\.8/s);
+  assert.match(editableCss, /button\[data-action="edit"\] svg,[\s\S]*?width:\s*65%[^}]*height:\s*65%/);
+  assert.match(editableCss, /button\[data-action="edit"\] svg path,[\s\S]*?stroke-width:\s*1\.8/);
 });
 
 test("all three badge designs use VIDEO as their specimen label", () => {
