@@ -11,13 +11,11 @@ test("video catalog tag renderer supports both 16px and 20px icon-spectrum brack
   assert.match(script, /size === "20px"/);
 });
 
-test("video catalog tag specimen displays all three metadata tags at both sizes", () => {
-  assert.match(script, /VIDEO CATALOG TAG SIZES/);
-  assert.match(script, /data-video-catalog-tag-size="16px"/);
-  assert.match(script, /data-video-catalog-tag-size="20px"/);
-  assert.match(script, /tag\("eye", "128K", "128K views", "20px"\)/);
-  assert.match(script, /tag\("clock", "12:48", "Length 12:48", "20px"\)/);
-  assert.match(script, /tag\("calendar", "12\/18\/26", "Published 12\/18\/26", "20px"\)/);
+test("video catalog dropdown subgroup no longer mounts the tag sizes specimen", () => {
+  assert.doesNotMatch(script, /VIDEO CATALOG TAG SIZES/);
+  assert.doesNotMatch(script, /createTagSizeSpecimen/);
+  assert.doesNotMatch(script, /data-video-catalog-tag-size=/);
+  assert.doesNotMatch(css, /sc-video-catalog-tag-size-specimen/);
 });
 
 test("20px video catalog tags use the ViewTube icon, padding, gap and radius bracket", () => {

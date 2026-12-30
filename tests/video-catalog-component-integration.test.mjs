@@ -34,13 +34,13 @@ test("Video Catalog imports the primitive dependencies once and before its own m
   assert.equal(index.match(/<script defer src="\.\/studio-thumbnail-container\.js">/g)?.length, 1);
 });
 
-test("Video Catalog filmstrip displays five 16:9 thumbnail slots", async () => {
+test("Video Catalog filmstrip displays three 16:9 thumbnail slots so extra pins can scroll", async () => {
   const source = await read("video-catalog.js");
   const css = await read("video-catalog-dropdown.css");
   assert.ok(source.includes("const MAX_PINS = 5;"));
-  assert.ok(source.includes("const VISIBLE_PIN_SLOTS = 5;"));
+  assert.ok(source.includes("const VISIBLE_PIN_SLOTS = 3;"));
   assert.ok(source.includes("VISIBLE_PIN_SLOTS - pinned.length"));
-  assert.ok(css.includes("--sc-vc-per: 5;"));
+  assert.ok(css.includes("--sc-vc-per: 3;"));
   assert.ok(css.includes("flex: 0 0 calc((100% - (var(--sc-vc-per) - 1) * var(--sc-vc-gap)) / var(--sc-vc-per));"));
   assert.ok(css.includes("aspect-ratio: 16 / 9;"));
 });

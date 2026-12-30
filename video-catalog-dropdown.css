@@ -169,36 +169,6 @@
   --vt-sl-tag-gap: 4px;
 }
 
-/* Both catalog tag brackets are shown together as a reusable size reference below the dropdown. */
-.sc-video-catalog-tag-size-specimen {
-  display: grid;
-  gap: 8px;
-  box-sizing: border-box;
-  margin-top: 12px;
-  padding: 10px;
-  border: 1px solid #c7c7c2;
-  background: #f8f8f5;
-}
-.sc-video-catalog-tag-size-specimen__heading,
-.sc-video-catalog-tag-size-specimen__label {
-  font-size: 10px;
-  font-weight: 1000;
-  line-height: 1;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.sc-video-catalog-tag-size-specimen__label { color: #555; }
-.sc-video-catalog-tag-size-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-  min-height: 20px;
-  padding: 0;
-  overflow: visible;
-}
-
 /* Selected row: 25% primary tint. Hover on other rows stays the lighter 15% tint. No check mark. */
 .sc-video-catalog-option[data-selected="true"] { background: var(--sc-vc-row-selected); }
 .sc-video-catalog-option:hover { background: color-mix(in srgb, var(--sc-primary) 15%, white); }
@@ -217,7 +187,7 @@
 /* Film strip reel: full-bleed, flush 16:9 thumbnails on black dividers with no frames. Only the selected
    thumbnail shows the primary border. Touch and pen scroll natively with CSS scroll snap; a mouse drags. */
 .sc-video-catalog-reel {
-  --sc-vc-per: 5;
+  --sc-vc-per: 3;
   --sc-vc-gap: var(--sc-stroke);
   margin: var(--sc-dropdown-menu-padding) calc(-1 * var(--sc-dropdown-menu-padding)) calc(-1 * var(--sc-dropdown-menu-padding));
   border-top: var(--sc-stroke) solid #000;
@@ -256,8 +226,20 @@
   flex: 1 0 100%; display: grid; place-items: center; min-height: calc(var(--sc-height) * 1.2); background: #fff;
   font-size: calc(var(--sc-font-size) * .34); font-weight: 1000; text-transform: uppercase;
 }
-.sc-video-catalog-reel__bar { display: block; position: relative; height: calc(var(--sc-stroke) * 2.5); background: #fff; border-top: var(--sc-stroke) solid #000; }
-.sc-video-catalog-reel__bar > i { position: absolute; top: 0; bottom: 0; background: var(--sc-secondary); border-inline: 2px solid #000; }
+.sc-video-catalog-reel__bar { display: block; position: relative; height: calc(var(--sc-stroke) * 4); background: #fff; border-top: var(--sc-stroke) solid #000; cursor: pointer; touch-action: none; }
+.sc-video-catalog-reel__bar > i { position: absolute; top: 0; bottom: 0; background: var(--sc-secondary); border-inline: 2px solid #000; cursor: grab; }
+.sc-video-catalog-reel__bar:focus { outline: none; }
+.sc-video-catalog-reel__bar:focus-visible {
+  outline: calc(var(--sc-stroke) * var(--sc-focus-ratio, .65)) solid var(--sc-secondary);
+  outline-offset: calc(-1 * var(--sc-stroke) * var(--sc-focus-ratio, .65));
+}
+.sc-video-catalog-reel__bar[aria-disabled="true"],
+.sc-video-catalog-reel__bar[aria-disabled="true"] > i {
+  cursor: not-allowed;
+}
+.sc-video-catalog-reel__bar[aria-disabled="true"] > i {
+  background: var(--sc-rail-disabled-foreground);
+}
 
 /* Pin badge: last badge on each row's icon badge row. Up to five pinned videos are kept. */
 .sc-video-catalog-option__tags > .sc-video-catalog-pin {

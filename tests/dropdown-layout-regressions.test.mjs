@@ -48,14 +48,21 @@ test("video catalog reel contains pinned videos only and fills unused slots with
   assert.doesNotMatch(render, /const rows = visible\(\)/);
 });
 
-test("reel scrollbar stays visible under the pinned thumbnail row and tracks scroll position", async () => {
+test("reel scrollbar is an interactive control that stays synced with the pinned reel", async () => {
   const css = await read("../video-catalog-dropdown.css");
   const js = await read("../video-catalog.js");
   assert.match(js, /reel\.addEventListener\("scroll", updateBar, \{ passive: true \}\)/);
-  assert.match(js, /reel\.scrollLeft \/ maxScroll/);
-  assert.match(js, /reelBar\.parentElement/);
+  assert.match(js, /role="scrollbar"/);
+  assert.match(js, /data-vc-bar-track/);
+  assert.match(js, /scrollReelFromBarX/);
+  assert.match(js, /setPointerCapture/);
+  assert.match(js, /aria-disabled/);
+  assert.match(js, /clientWidth \/ Math\.max\(reel\.scrollWidth, 1\)/);
   assert.match(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*block/s);
+  assert.match(css, /\.sc-video-catalog-reel__bar\[aria-disabled="true"\] > i\s*\{[^}]*--sc-rail-disabled-foreground/s);
   assert.doesNotMatch(css, /\.sc-video-catalog-reel__bar\s*\{[^}]*display:\s*none/s);
+  assert.doesNotMatch(css, /!important/);
+  assert.doesNotMatch(js, /!important/);
 });
 
 test("empty pinned thumbnail cells use a black field and a centered white pin at three times the previous size", async () => {
