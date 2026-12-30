@@ -166,6 +166,10 @@
   const host = document.querySelector("#direct-primitives");
   if (!host || host.dataset.groupsMounted === "true") return;
 
+  // Ensure the rail gallery exists before taking the one-time specimen snapshot.
+  // This makes registration deterministic even if script loading order changes.
+  window.StudioRailElements?.mountGallery?.();
+
   const originalSections = [...host.children].filter((node) => node.matches(".sc-section"));
   const claimed = new Set();
   const resolved = GROUPS.map((group) => ({
