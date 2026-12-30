@@ -15,7 +15,7 @@ The standalone Studio Controls video catalog uses ViewTube's `StudioSplitLeftSpe
 | Icon/text gap | 3px | 4px |
 | Weight | 1000 | 1000 |
 
-The 16px bracket remains the default in live video-catalog option rows to preserve the existing dense three-metric layout. The specimen beneath the catalog displays all three metadata tags in both 16px and 20px sizes.
+The 16px bracket remains the default in live video-catalog option rows to preserve the existing dense three-metric layout. The 20px bracket remains a supported catalog tag variant and is shown in the Badges family specimens.
 
 ## Color and icon contract
 
@@ -27,8 +27,8 @@ The 16px bracket remains the default in live video-catalog option rows to preser
 
 ## Ownership
 
-- `video-catalog.js` owns the standalone renderer and the paired size specimen.
-- `video-catalog-dropdown.css` owns the catalog-local geometry and specimen layout.
+- `video-catalog.js` owns the standalone renderer.
+- `video-catalog-dropdown.css` owns the catalog-local geometry.
 - `tests/video-catalog-tags.test.mjs` protects both size brackets and the upstream 20px measurements.
 
 The 20px bracket is a named tag variant, not a global size-tier mapping. It does not change the global Studio Controls tier geometry or the existing 16px catalog rows.
