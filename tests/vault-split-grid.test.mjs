@@ -38,7 +38,6 @@ test("pin strip, two-line titles and 16:9 default", async () => {
   const [js, css] = await Promise.all([read("../vault-split-grid.js"), read("../vault-split-grid.css")]);
   assert.match(js, /PIN_PATH = "M21 9v6l-7-1-3 3V7l3 3 7-1zM11 12H3"/);
   assert.match(js, /ratio: "16:9"/);
-  assert.match(js, /ratio: "16:9"/);
   assert.match(css, /-webkit-line-clamp: 2/);
   assert.match(css, /\.vsg__pin\[aria-pressed="true"\][^{]*\{ background: #000; color: #fff/);
   assert.match(js, /--vsg-col-title/);
