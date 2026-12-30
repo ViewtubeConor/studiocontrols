@@ -38,13 +38,13 @@ The editable factory clones the actual `.sc-closeable-badge-slot` from that spec
 
 ```js
 const editable = StudioCloseableBadges.createEditableBadge({
-  label: "Napoleonic History",
+  label: "VIDEO",
   onLabelChange: (nextLabel, previousLabel) => {},
   onRemove: (label) => {}
 });
 
 container.append(editable.element);
-editable.setLabel("Military History");
+editable.setLabel("VIDEO");
 editable.edit(); // opens the split-right Tag Editor field
 ```
 
@@ -52,4 +52,4 @@ The base, editable and ranked samples are mounted directly into the existing bad
 
 ## Verification
 
-Run `npm test`. Run `npm test`. Visually inspect the VIDEO specimens at all eight global size tiers. Confirm the X circle/glyph ratios and 2.34 stroke match ViewTube, the pencil is slightly larger with a 1.8 stroke, all five rank color bands resolve from the ranking source, and the existing editor, Apply, Enter, Escape, blank-value rejection and X removal behavior remains intact.
+Run `npm test`. Visually inspect the VIDEO specimens at all eight global size tiers. Confirm the X circle/glyph ratios and 2.34 stroke match ViewTube, the pencil is slightly larger with a 1.8 stroke, all five rank color bands resolve from the ranking source, and the existing editor, Apply, Enter, Escape, blank-value rejection and X removal behavior remains intact.
