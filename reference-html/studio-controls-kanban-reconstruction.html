@@ -121,6 +121,40 @@ button.sv-tag{cursor:pointer}
 .sv-bar button:hover:not([data-full=true]){background:var(--pair-b)}
 .sv-bar button:focus-visible{outline-offset:calc(var(--stroke)*-1.3);outline-color:#000}
 
+/* ---- new divided-section primitive: canonical Studio geometry, not Bar Toggle ---- */
+.sv-division{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:calc(var(--h)*3);height:var(--h);min-width:0;border:var(--stroke) solid #000;border-radius:var(--radius);overflow:hidden;background:#000}
+.sv-division-segment{display:grid;place-items:center;min-width:0;min-height:0;border:0;border-right:var(--stroke) solid #000;background:color-mix(in srgb,#fff 50%,var(--pair-a));color:#000;padding:0;cursor:pointer}
+.sv-division-segment:last-child{border-right:0}
+.sv-division-segment[data-active=true]{background:var(--pair-b)}
+.sv-division-segment:hover:not([data-active=true]){background:var(--pair-a)}
+.sv-division-segment:focus-visible{outline:calc(var(--stroke)*.65) solid var(--pair-b);outline-offset:calc(var(--stroke)*-1.5);position:relative;z-index:2}
+.sv-division[data-editable=false] .sv-division-segment{cursor:default}
+.sv-division[data-orientation=vertical]{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr);grid-auto-columns:auto;width:var(--h);height:calc(var(--h)*3)}
+.sv-division[data-orientation=vertical] .sv-division-segment{border-right:0;border-bottom:var(--stroke) solid #000}
+.sv-division[data-orientation=vertical] .sv-division-segment:last-child{border-bottom:0}
+
+/* ---- A8: independent tag-editor composition in a Top Split Module container ---- */
+.sv-kte{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--h)*.12);min-height:var(--h);padding:calc(var(--h)*.12);border:var(--stroke) solid #000;border-radius:0;background:color-mix(in srgb,#fff 50%,var(--pair-a))}
+.sv-kte input{flex:1 1 calc(var(--h)*2);min-width:calc(var(--h)*1.5);height:var(--h);min-height:0;border:0;background:transparent;outline:0;padding:0 calc(var(--h)*.12);font:1000 calc(var(--fs)*.42)/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;color:#000}
+.sv-kte input::placeholder{color:var(--pair-a);opacity:1}
+.sv-kte-add{display:grid;place-items:center;flex:none;width:var(--h);height:var(--h);border:var(--stroke) solid #000;border-radius:var(--radius);background:var(--pair-b);color:#000;cursor:pointer;padding:0}
+.sv-kte-add:hover{background:var(--pair-a)}
+.sv-kte-add svg{width:55%;height:55%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+
+/* ---- A12: independent Kanban checklist composition ---- */
+.sv-kcl-list{display:flex;flex-direction:column;min-width:0}
+.sv-kcl-row{display:grid;grid-template-columns:var(--h) minmax(0,1fr) var(--h);min-height:var(--h);border-top:var(--stroke) solid #000}
+.sv-kcl-row:first-child{border-top:0}
+.sv-kcl-check,.sv-kcl-remove{display:grid;place-items:center;border:0;background:color-mix(in srgb,#fff 50%,var(--pair-a));color:#000;cursor:pointer;padding:0}
+.sv-kcl-check{border-right:var(--stroke) solid #000}
+.sv-kcl-remove{border-left:var(--stroke) solid #000}
+.sv-kcl-check[aria-checked=true]{background:var(--pair-b)}
+.sv-kcl-check svg{visibility:hidden}.sv-kcl-check[aria-checked=true] svg{visibility:visible}
+.sv-kcl-label{display:flex;align-items:center;min-width:0;padding:0 var(--pad);background:#fff;color:#000}
+.sv-kcl-row[data-done=true] .sv-kcl-label{background:color-mix(in srgb,#fff 85%,var(--pair-a))}
+.sv-kcl-add{border-top:var(--stroke) solid #000}
+.sv-kcl-add .sv-split{border:0;border-radius:0}
+
 /* ---- checklist module ---- */
 .sv-cl-row{display:grid;grid-template-columns:var(--h) minmax(0,1fr) var(--h);height:var(--h);border-top:var(--stroke) solid #000}
 .sv-cl-row:first-child{border-top:0}
@@ -369,6 +403,27 @@ function initDropdown(root,{options,value,onChange,label='Select',size=root.data
  return{get value(){return val},set value(v){val=v;draw();}};}
 
 /* ---------- tag editor (closeable tags) ---------- */
+function studioDivision({value=1,max=3,size='compact',label='Priority',editable=true,zone,orientation='horizontal'}={}){
+ const cells=[...Array(max)].map((_,i)=>editable
+  ?`<button type="button" class="sv-division-segment" data-active="${i<value}" aria-pressed="${i+1===value}" aria-label="${esc(label)} ${i+1} of ${max}"></button>`
+  :`<span class="sv-division-segment" data-active="${i<value}" aria-hidden="true"></span>`).join('');
+ return `<div class="sv-t sv-division" data-size="${size}" data-editable="${editable}" data-orientation="${orientation}" role="${editable?'group':'img'}" aria-label="${esc(label)} ${value} of ${max}" ${zs(zone)}>${cells}</div>`;
+}
+function initKanbanTagEditor(root,{tags,onChange,size='standard',title='Tags'}={}){
+ const draw=(focus=false)=>{root.innerHTML=module({title,icon:'tag',size,split:'left',body:`<div class="sv-kte" role="group" aria-label="Kanban tags" data-kte-inner>${tags.map((t,i)=>closeable(t,{size:'compact',solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="ADD TAG" aria-label="Add tag"><button type="button" class="sv-kte-add" aria-label="Add tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`});if(focus)$('input',root).focus();};
+ const add=()=>{const input=$('input',root);const v=input.value.trim().toUpperCase().slice(0,32);if(!v){input.focus();return;}if(!tags.includes(v)){tags.push(v);onChange&&onChange(tags);}draw(true);};
+ root.addEventListener('click',e=>{const x=e.target.closest('.sv-cb-x');if(x&&root.contains(x)){tags.splice(+x.dataset.i,1);onChange&&onChange(tags);draw(true);return;}if(e.target.closest('.sv-kte-add'))add();});
+ root.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'||!root.contains(e.target))return;if(e.key==='Enter'){e.preventDefault();add();}else if(e.key==='Backspace'&&!e.target.value&&tags.length){tags.pop();onChange&&onChange(tags);draw(true);}});
+ draw();
+}
+function initKanbanChecklist(root,{items,onChange,size='standard',title='Kanban checklist'}={}){
+ const draw=(focus=false)=>{const done=items.filter(x=>x.d).length;root.innerHTML=module({title,icon:'list-check',count:`${done}/${items.length}`,size,split:'double',body:`<div class="sv-kcl-list" role="list">${items.map((it,i)=>`<div class="sv-kcl-row" role="listitem" data-i="${i}" data-done="${!!it.d}"><button type="button" class="sv-kcl-check" role="checkbox" aria-checked="${!!it.d}" aria-label="Complete ${esc(it.t)}">${ico('check')}</button><div class="sv-kcl-label sv-txt">${esc(it.t)}</div><button type="button" class="sv-kcl-remove" aria-label="Remove ${esc(it.t)}">${ico('x')}</button></div>`).join('')}</div><div class="sv-kcl-add">${field({icon:'plus',split:'right',placeholder:'Add checklist item',label:'Add item',size,max:80})}</div>`});if(focus)$('.sv-kcl-add input',root).focus();};
+ const add=()=>{const input=$('.sv-kcl-add input',root);const value=input.value.trim();if(!value){input.focus();return;}items.push({t:value,d:false});onChange&&onChange(items);draw(true);};
+ root.addEventListener('click',e=>{const row=e.target.closest('.sv-kcl-row');if(row&&root.contains(row)){const i=+row.dataset.i;if(e.target.closest('.sv-kcl-check'))items[i].d=!items[i].d;else if(e.target.closest('.sv-kcl-remove'))items.splice(i,1);else return;onChange&&onChange(items);draw();return;}if(e.target.closest('.sv-kcl-add .sv-rail'))add();});
+ root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.sv-kcl-add')){e.preventDefault();add();}});
+ draw();
+}
+
 function initTagEditor(root,{tags,onChange,size='compact'}){
  function draw(focus){root.innerHTML=`<div class="sv-t sv-te" data-size="${size}" role="group" aria-label="Tags">${tags.map((t,i)=>closeable(t,{size:'compact',solid:true,hue:spectrum(t),i})).join('')}<input type="text" maxlength="32" placeholder="TAG NAME" aria-label="Add tag"><button type="button" class="sv-te-add" aria-label="Add tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>`;if(focus)$('input',root).focus();}
  function add(){const inp=$('input',root);const v=inp.value.trim().toUpperCase().slice(0,32);if(!v){inp.focus();return;}if(!tags.includes(v)){tags.push(v);onChange&&onChange(tags);}draw(true);}
@@ -553,16 +608,16 @@ add({id:'A6',g:'A',name:'Spectrum tags',status:'CONFIRMED-PARTS',lib:'StudioSpec
  render:()=>['Alpha','Echo','Item','Mike','Quebec','Uniform','Yankee'].map(l=>tag(l,{size:16})).join('')+['History','Hook','VFX','Script','Shorts'].map(l=>tag(l,{size:20})).join('')+tag('Selected',{size:20,selected:true,key:'History'})});
 add({id:'A7',g:'A',name:'Closeable badge',status:'CONFIRMED-PARTS',lib:'StudioCloseableBadge',replaces:'Tag pills with an x',contract:'Pill, no stroke. Library text is the primary at 50% on the primary: weak contrast (see B5).',tiers:[],def:'compact',row:true,
  render:()=>['standard','compact','mini','micro'].map(sz=>closeable('History',{size:sz})).join('')});
-add({id:'A8',g:'A',name:'Tag editor',status:'CONFIRMED-PARTS',lib:'StudioTagEditor',replaces:'Tag pills + prompt() "Add tag"',contract:'Reuse canonical spectrum and closeable badge elements, shared text-field geometry and all eight global tiers. Enter or + adds; Backspace on empty removes the last tag; 32-character limit.',tiers:ALL,def:'standard',full:true,
- render:s=>`<div data-te style="width:100%"></div>`,init:(el,s)=>initTagEditor($('[data-te]',el),{tags:['HISTORY','HOOK'],size:s})});
+add({id:'A8',g:'A',name:'Tag editor',status:'EXTENDED',lib:'New Kanban tag-editor composition built from closeable tags + square icon buttons inside a container module',replaces:'Tag pills + prompt() "Add tag"',contract:'Fresh composition. Reuse only the closeable tag and square icon-button building blocks; the Top Split Module is the enclosing box. Do not import or mount the existing Tag Editor.',tiers:ALL,def:'standard',full:true,
+ render:s=>`<div data-kte style="width:100%"></div>`,init:(el,s)=>initKanbanTagEditor($('[data-kte]',el),{tags:['HISTORY','HOOK'],size:s})});
 add({id:'A9',g:'A',name:'Dropdown',status:'CONFIRMED-PARTS',lib:'StudioDropdown',replaces:'Seven stage buttons in the modal',contract:'Use the Spectrum Rail / Spectrum Checklist Dropdown as donor references; preserve exact trigger/menu width, canonical chevron rails, keyboard navigation, focus and menu layering.',tiers:ALL,def:'standard',full:true,
  render:s=>dropdownHTML(s),init:(el,s)=>initDropdown($('.sv-dd',el),{options:STAGES.map(x=>({id:x.id,label:x.name,zone:x.zone})),value:'script',label:'Stage',size:s})});
-add({id:'A10',g:'A',name:'Priority bars (editable)',status:'CONFIRMED-PARTS',lib:'StudioBarToggle',replaces:'LOW / MED / HIGH segmented buttons with colour dots',contract:'Shared segmented-bar foundation for B6 and C2/C3; selected and unselected segments inherit global colors, strokes and size tiers.',tiers:ALL,def:'standard',row:true,
- render:s=>barToggle({value:2,size:s,label:'Priority'}),init:el=>wireBar($('.sv-bar',el))});
+add({id:'A10',g:'A',name:'Priority divisions (editable)',status:'EXTENDED',lib:'New Studio divided-section primitive',replaces:'LOW / MED / HIGH segmented buttons with colour dots',contract:'New divided-section primitive reconstructed from the source silhouette using canonical Studio tier height, border, radius, dividers and pair colors. Independent of Bar Toggle and its cells.',tiers:ALL,def:'standard',row:true,
+ render:s=>studioDivision({value:2,size:s,label:'Priority',editable:true})});
 add({id:'A11',g:'A',name:'Text fields',status:'CONFIRMED-PARTS',lib:'StudioTextInput / StudioTextArea',replaces:'Title, owner and notes inputs',contract:'Black border + always-on primary inset stroke. Multiline uses its own smaller size.',tiers:['standard','compact'],def:'compact',full:true,
  render:s=>field({placeholder:'Untitled video idea',label:'Title',size:s})+field({icon:'user',placeholder:'Initials',label:'Owner',max:3,size:s})+area({placeholder:'Hook idea, references, links',label:'Notes',size:s})});
-add({id:'A12',g:'A',name:'Checklist module',status:'CONFIRMED-PARTS',lib:'Existing canonical composition: interactive-checklist.js + interactive-checklist.css; audit/reuse, do not duplicate',replaces:'Custom checklist rows + add-task input',contract:'Reconstruction audit: verify canonical Top Split Module, Standard-origin X checkboxes, Medium-origin single-line Text Input, square-corner add field, shared rails and composition-owned scaling before any changes.',tiers:ALL,def:'standard',full:true,
- render:s=>`<div class="sv-t" data-size="${s}" data-cl style="width:100%"></div>`,init:(el,s)=>initChecklist($('[data-cl]',el),{items:[{t:'Pull reference clips',d:true},{t:'Outline 3-act structure',d:false},{t:'Draft narration',d:false}],size:s})});
+add({id:'A12',g:'A',name:'Kanban checklist composition',status:'EXTENDED',lib:'New standalone Kanban checklist composition; independent from Interactive Checklist',replaces:'Custom checklist rows + add-task input',contract:'Separate design and composition. Build its own rows and add-task interaction around canonical Studio module, split rails, square check controls and text input primitives. Do not reuse or import interactive-checklist.',tiers:ALL,def:'standard',full:true,
+ render:s=>`<div data-kcl style="width:100%"></div>`,init:(el,s)=>initKanbanChecklist($('[data-kcl]',el),{items:[{t:'Pull reference clips',d:true},{t:'Outline 3-act structure',d:false},{t:'Draft narration',d:false}],size:s})});
 add({id:'A13',g:'A',name:'Modal and danger confirm',status:'CONFIRMED-PARTS',lib:'StudioModal (Dialog)',replaces:'Card editor overlay and browser confirm()',contract:'Focus trapped, Esc closes, focus returns. Scrim is an opaque 15% mix (no alpha).',tiers:[],def:'compact',row:true,
  render:()=>btn({icon:'layout',label:'Open modal',fit:true,attrs:'data-m="a"'})+btn({icon:'alert',label:'Danger confirm',fit:true,zone:0,attrs:'data-m="d"'}),
  init:el=>{$('[data-m=a]',el).onclick=()=>openModal({title:'Edit card',zone:3,body:field({placeholder:'Untitled video idea',label:'Title'})+'<p class="sv-hint" style="font-size:14px;line-height:1.35">Dialog body. Tab cycles inside; Esc closes.</p>',foot:btn({icon:'check',label:'Save card'})});
@@ -582,8 +637,8 @@ add({id:'B4',g:'B',name:'Solid spectrum tag',status:'EXTENDED',lib:'StudioSpectr
  render:()=>Object.values(FORMATS).map(f=>tag(f.label,{size:20,key:f.key})).join('')+'<span style="width:100%"></span>'+Object.values(FORMATS).map(f=>tag(f.label,{size:20,key:f.key,solid:true})).join('')});
 add({id:'B5',g:'B',name:'Legible closeable badge',status:'EXTENDED',lib:'StudioCloseableBadge',replaces:'Tag pills in the editor',gap:'Adds data-text=solid (black text) and takes its hue from the tag label, so the editor tag matches the card tag.',contract:'Remove button has an accessible name per tag.',tiers:[],def:'compact',row:true,
  render:()=>closeable('Echo',{size:'compact'})+closeable('Echo',{size:'compact',solid:true,hue:spectrum('Echo')})+closeable('History',{size:'compact',solid:true,hue:spectrum('History')})+closeable('Quebec',{size:'compact',solid:true,hue:spectrum('Quebec')})});
-add({id:'B6',g:'B',name:'Read-only bar display',status:'EXTENDED',lib:'StudioBarToggle',replaces:'Priority colour stripe on the card',gap:'Display mode with no buttons (role=img). Used where the card shows priority outside the vertical rail.',contract:'Not focusable. Value is in the accessible name.',tiers:['compact','mini','micro'],def:'mini',row:true,
- render:s=>[1,2,3].map(v=>barToggle({value:v,size:s,editable:false,label:'Priority'})).join('')});
+add({id:'B6',g:'B',name:'Read-only priority divisions',status:'EXTENDED',lib:'New Studio divided-section primitive (read-only presentation)',replaces:'Priority colour stripe on the card',gap:'Static divided sections with no buttons or focus targets. Used where the card shows priority outside the vertical rail.',contract:'Shares only the new division geometry with A10; read-only role=img and value in accessible name. No Bar Toggle cells or disabled buttons.',tiers:['compact','mini','micro'],def:'mini',row:true,
+ render:s=>[1,2,3].map(v=>studioDivision({value:v,size:s,editable:false,label:'Priority'})).join('')});
 
 add({id:'B7',g:'B',name:'Filled field value',status:'EXTENDED',lib:'StudioTextInput / StudioTextArea',replaces:'Typed text in title, owner and notes',gap:'Library fields draw typed text in the primary on a 50% mix at rest, which is faint for content people read back. Adds a filled state: once a field has a value its text is black. Placeholder stays primary. Detected with :placeholder-shown; date fields are always black.',contract:'Focus look unchanged. No new colour.',tiers:['standard','compact'],def:'compact',full:true,
  render:s=>field({placeholder:'Untitled video idea',label:'Empty title',size:s})+field({placeholder:'Untitled video idea',label:'Filled title',size:s,value:'Ep. 12: Technicolor'})+area({placeholder:'Hook idea, references, links',label:'Notes',size:s,value:'First draft of narration; fact-check patent dates.'})});
@@ -594,7 +649,7 @@ const sampleCards=()=>({a:mkCard('How Montage Theory Was Invented','storyboard',
  c:mkCard('Q&A Live','script','live',1,'',null,['Community'],'',[])});
 add({id:'C1',g:'C',name:'Kanban card',status:'PROVISIONAL',lib:'New composition assembled from existing Studio elements and primitives',replaces:'The whole card',gap:'Compose from priority rail, canonical title face/Text Input typography, spectrum tags, initials rail, due badge and segment meter. Composition reference tier and child-origin scaling policy must be explicit.',contract:'Focusable group. Enter edits, Alt+Left/Right moves stage. Draggable. Full title in tooltip and modal. No child primitive is independently redrawn.',tiers:[],def:'standard',wide:true,row:true,
  render:()=>{const c=sampleCards();const w=h=>`<div style="width:264px;${zoneStyle(3)}">${h}</div>`;return w(cardHTML(c.a,{static:true}))+`<div style="width:264px;${zoneStyle(7)}">${cardHTML(c.b,{static:true})}</div>`+`<div style="width:264px;${zoneStyle(2)}">${cardHTML(c.c,{static:true})}</div>`}});
-add({id:'C2',g:'C',name:'Priority rail',status:'PROVISIONAL',lib:'Vertical variant derived from StudioBarToggle (A10) / read-only display (B6)',replaces:'Left colour stripe (red / yellow / green)',gap:'A vertical three-segment meter avoids introducing a third accent color. Use the same black and 50%-mix states as the horizontal bar.',contract:'Read-only visual element; priority is also spoken in the containing card label.',tiers:ALL,def:'standard',row:true,
+add({id:'C2',g:'C',name:'Priority rail',status:'PROVISIONAL',lib:'Vertical read-only variant of the new Studio divided-section primitive (A10/B6)',replaces:'Left colour stripe (red / yellow / green)',gap:'A vertical three-segment meter avoids introducing a third accent color. Use the same black and 50%-mix states as the horizontal bar.',contract:'Read-only visual element; priority is also spoken in the containing card label.',tiers:ALL,def:'standard',row:true,
  render:s=>[1,2,3].map(v=>`<div class="sv-t" data-size="${s}" style="width:calc(var(--h)*.5);height:var(--h);${zoneStyle(2)}"><div class="sv-prio" style="width:100%;height:100%;border:var(--stroke) solid #000">${[3,2,1].map(n=>`<i data-full="${v>=n}"></i>`).join('')}</div></div>`).join('')});
 add({id:'C3',g:'C',name:'Segment meter',status:'PROVISIONAL',lib:'New reusable Number Controls / Elements building block',replaces:'Checklist progress bar + 3/5 text',gap:'Equal segments with shared strokes plus a count face. Max 10 visual segments, scaled when there are more tasks. Filled = secondary, empty = 50% mix.',contract:'Read-only; role=img with "n of m tasks done". Reuse A10 segment language without sharing editable behavior.',tiers:ALL,def:'standard',row:true,
  render:s=>meter(0,5,{size:s})+meter(2,5,{size:s})+meter(5,5,{size:s})+meter(7,12,{size:s})});
