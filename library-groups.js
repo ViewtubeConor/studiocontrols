@@ -175,11 +175,12 @@
         '[data-primitive="StudioUploadFrame"]',
         '[data-primitive="StudioVaultImportComposition"]',
         '[data-primitive-family="vault-asset-grid"]',
+        '[data-primitive="StudioVaultSplitGrid"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioKanbanComposition"]',
         "#component-grid"
       ],
-      specimenTitles: { StudioKanbanComposition: "Kanban" }
+      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid" }
     }
   ];
 
