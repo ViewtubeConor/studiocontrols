@@ -37,7 +37,7 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 | C2 Priority Rail | A10 / B6 divided-section primitive; canonical rail geometry | Vertical read-only orientation of the new divided-section primitive. No third accent color. |
 | C3 Segment Meter | A10 segment language; `interactive-checklist.js` progress-bar element | New segmented meter. Keep it distinct from the existing continuous checklist completion bar. |
 | C4 Initials Rail | `studio-rail-elements.js`; global typography and pair tokens | New square rail element. No circular avatar geometry or per-person hue system. |
-| C5 Stat Grid | `component-grid.js`, `studio-component-grid.css`, `toolbox-modules.js` | New composition only if an existing KPI/sub-toolbox card is not suitable. No `SubToolboxKpiCard` implementation was confirmed in the inspected toolbox module; search the full repository before creating one. |
+| C5 Stat Grid | `component-grid.js`, `studio-component-grid.css`, `toolbox-modules.js`, `app.js`, `library-groups.js` | No `SubToolboxKpiCard` / KPI-card implementation was found in the inspected application, registry or toolbox sources. `StudioComponentGrid` is a two-column layout composition whose cells host existing controls; it is not a stat-card primitive. Build C5 as a new four-cell Stat Grid composition using canonical icon rails, per-cell pair zones, Compact-origin value text and Micro-origin label text. Do not duplicate or extend Component Grid into a KPI card. |
 | C7 Drag State Language | Kanban donor card and board drag/drop behavior | Interaction contract for C1 and the board system, not a freestanding visual primitive. Preserve the shell; no lift or layout shift. |
 
 ### Explicit design boundaries (user-confirmed)
@@ -56,6 +56,12 @@ These are independent designs even when they share lower-level primitives:
 `tag-editor.js` and its CSS may remain untouched as a separate library composition. They are not A8 sources.
 
 `barToggle` may remain available for its existing unrelated consumers. It is not an A10/B6 source and must not be introduced into either implementation.
+
+### C5 source audit
+
+The current `main` branch was checked in `app.js`, `library-groups.js`, `toolbox-modules.js`, `component-grid.js`, `studio-component-grid.css`, and the Component Grid reference document. No `SubToolboxKpiCard`, KPI-card, stat-card or stat-grid component was found in those sources. `StudioComponentGrid` owns a two-column 2×2/2×3 frame and lets each cell host an existing control; its current option registry contains buttons, inputs, dropdowns, sliders, word toggles, counters and Bar Toggle, but no stat-card content primitive. It is therefore a layout donor, not the C5 card implementation.
+
+C5 remains a new four-column desktop / two-column narrow-screen composition. Each cell owns a pair zone and square icon rail. Value text has immutable Compact origin; label text has immutable Micro origin. Both resolve against the composition's selected tier and Standard reference tier to canonical Studio tiers only. The four-cell composition owns grid placement, spacing and outer frame; child text and rail geometry remain independently tiered.
 ### Source drift / risks to reconcile
 
 1. `word-toggle-controls.js` contains an older five-tier allow-list. Do not use it as a size authority. Determine whether it is still active and whether it affects A10/B6 before changing it.
