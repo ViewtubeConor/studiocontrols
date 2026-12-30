@@ -1,7 +1,7 @@
 # Primitive engineering
 
 ## Primitive definition
-A primitive is the smallest independently meaningful, reusable control or structural building block with a stable contract. A composition is not automatically a primitive. A catalog specimen is not an API. A CSS treatment is not proof of a reusable control.
+A primitive is a complete, independently meaningful semantic control with its own task or purpose, value/state model, interaction behavior, and accessibility contract. It may be assembled from reusable Elements and may be implemented by one or more code components. A primitive is not merely a structural fragment, a CSS treatment, a component file, a composition, or a catalog specimen. A component describes an implementation unit/API; it does not by itself determine the design's taxonomy classification.
 
 ## Primitive admission test
 Create or promote a primitive only when it:
