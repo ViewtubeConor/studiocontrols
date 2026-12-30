@@ -42,11 +42,13 @@
         String(position === selectedValue) + '" tabindex="' + String(position === (selectedValue || 1) ? 0 : -1) + '" aria-label="' + escapeAttribute(label) + ' ' + position + ' of ' + cellCount +
         '"></button>';
     }).join("");
+    const startRail = stepLeftRail || leftRail;
+    const endRail = stepRightRail || rightRail;
     return '<div class="sc-control sc-divided-cell-shell" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-divided-cells="true" data-size="' + size +
       '" data-size-tier-origin="' + sizeTierOrigin + '" data-size-tier-scaling="' + sizeTierScaling + '" data-split="' +
       split + '" data-cell-count="' + cellCount + '" role="group" aria-label="' + escapeAttribute(label) + ', ' + selectedValue +
-      ' of ' + cellCount + '">' + leftRail + '<div class="sc-divided-cell-track" data-divided-cell-track>' +
-      cells + '</div>' + rightRail + '</div>';
+      ' of ' + cellCount + '">' + startRail + '<div class="sc-divided-cell-track" data-divided-cell-track>' +
+      cells + '</div>' + endRail + '</div>';
   }
 
   function bind(root) {
