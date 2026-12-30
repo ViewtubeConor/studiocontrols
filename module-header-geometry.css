@@ -37,13 +37,13 @@
 
 
 /* Shared double-split module header geometry (e.g. Kanban stage headers).
-   Header face is the inner rail size; each end track is the square face plus one
-   shared divider, matching the canonical double split control geometry. */
+   The header face is the inner rail height. Each end track includes one divider,
+   leaving a square inner rail face: split-track width minus stroke equals rail height. */
 :root .sc-module-head.sc-split-control {
   box-sizing:border-box;
-  height:var(--sc-split-rail-track);
-  min-height:var(--sc-split-rail-track);
-  max-height:var(--sc-split-rail-track);
+  height:var(--sc-rail-size);
+  min-height:var(--sc-rail-size);
+  max-height:var(--sc-rail-size);
   grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track);
 }
 :root .sc-module-head.sc-split-control > .sc-rail {
