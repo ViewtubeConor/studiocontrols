@@ -1,8 +1,8 @@
-# Editable Closeable Tag
+# Video Badge Variants
 
 ## Purpose
 
-Add one editable version of the existing closeable tag in **Tags → subgroup 02 (Closeable badges)**. This is an extension of the existing specimen, not a parallel badge design or a new subgroup.
+The Tags → subgroup 02 specimen demonstrates the base, editable and ranked-editable forms of the same closeable badge. Every displayed badge label reads **VIDEO**; “closeable” and “editable” remain implementation names, not specimen copy.
 
 ## Source of truth
 
@@ -16,11 +16,13 @@ The editable factory clones the actual `.sc-closeable-badge-slot` from that spec
 
 ## Visual contract
 
-- Preserve the original closeable tag's pill, label, typography, size-tier response, palette and spacing.
-- Insert a pencil action immediately to the left of the existing X action.
-- Both actions use the exact same `.sc-closeable-badge__close` class and therefore the same width, height, diameter, fill, foreground, border, icon box, focus treatment and hover/transition behavior.
-- Do not add a second circle geometry rule, separate edit/remove button token, rank indicator or independent badge composition.
-- The only new visual rules are the pencil glyph's stroke and the inline text input.
+- Preserve the original badge pill, label typography, size-tier response, palette and spacing.
+- Match ViewTube's close-action proportions: the action circle is 80% of the borderless badge height; the X glyph is 75% of the circle (60% of badge height), with a 2.34 SVG-unit stroke.
+- Insert the pencil action immediately to the left of the existing X action. Both actions retain the same canonical circle class and geometry.
+- The pencil glyph is 65% of its circle and uses a subtly lighter 1.8 SVG-unit stroke; this is a glyph-only exception and does not change the circle.
+- Ranked editable variants reuse the same badge and actions, adding the canonical rank circle after the X. The five displayed samples use ranks 8, 15, 25, 35 and 45 to represent all five official ranking color bands.
+- Rank colors come from `tag-rank-colors.js`, which mirrors ViewTube's `getTagRankColor()` bands; do not hardcode per-sample colors.
+- Do not add a second circle geometry rule, separate edit/remove button token or independent badge composition.
 
 ## Interaction
 
@@ -36,18 +38,18 @@ The editable factory clones the actual `.sc-closeable-badge-slot` from that spec
 
 ```js
 const editable = StudioCloseableBadges.createEditableBadge({
-  label: "Napoleonic History",
+  label: "VIDEO",
   onLabelChange: (nextLabel, previousLabel) => {},
   onRemove: (label) => {}
 });
 
 container.append(editable.element);
-editable.setLabel("Military History");
+editable.setLabel("VIDEO");
 editable.edit(); // opens the split-right Tag Editor field
 ```
 
-The library's specimen is mounted directly into the existing closeable badge row in Tags subgroup 02. It does not create another top-level specimen or alter the subgroup order.
+The base, editable and ranked samples are mounted directly into the existing badge row in Tags subgroup 02. The additional ranked samples are variants of the same ranked design, not separate top-level specimens or new subgroups.
 
 ## Verification
 
-Run `npm test`. Visually inspect the original and editable tags side by side at all eight global size tiers. Confirm the two circles are indistinguishable in diameter, fill, color, border and icon scale; verify the reduced inter-circle gap, in-place split-right editor transition, Apply, Enter, Escape, blank-value rejection and X removal.
+Run `npm test`. Visually inspect the VIDEO specimens at all eight global size tiers. Confirm the X circle/glyph ratios and 2.34 stroke match ViewTube, the pencil is slightly larger with a 1.8 stroke, all five rank color bands resolve from the ranking source, and the existing editor, Apply, Enter, Escape, blank-value rejection and X removal behavior remains intact.

@@ -8,7 +8,7 @@
  */
 (() => {
   if (typeof document === "undefined") return;
-  const LABEL = "CLOSEABLE";
+  const LABEL = "VIDEO";
   const X_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>';
 
   const badgeMarkup = () => `<span class="sc-closeable-badge-slot"><span class="sc-closeable-badge" data-badge="${LABEL}"><span class="sc-closeable-badge__label">${LABEL}</span><button class="sc-closeable-badge__close" type="button" aria-label="Remove ${LABEL}">${X_ICON}</button></span></span>`;
@@ -47,7 +47,7 @@
     section.dataset.primitive = "StudioCloseableBadge";
     section.innerHTML = `
       <div class="sc-section-head">
-        <h2>Closeable badges</h2>
+        <h2>Video badges</h2>
       </div>
       <div class="sc-closeable-badges__body">
         <div class="sc-closeable-badge-row" data-size="standard">${specimenMarkup()}</div>

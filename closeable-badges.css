@@ -7,6 +7,8 @@
   --cb-text-stroke:var(--sc-text-stroke);
   --cb-rail:calc(var(--cb-height) - (var(--cb-stroke) * 2));
   --cb-close:calc(var(--cb-rail) * .8);
+  --cb-icon:calc(var(--cb-close) * .75);
+  --cb-icon-stroke:2.34;
   --cb-gap:calc(var(--cb-rail) * .3);
   --cb-inset:calc(var(--cb-rail) * .1);
   --cb-text:color-mix(in srgb, var(--sc-primary) 50%, white);
@@ -47,8 +49,8 @@
   transition: background-color 60ms linear, color 60ms linear;
 }
 .sc-closeable-badge__close:focus-visible { outline:var(--sc-focus) solid #000; outline-offset: 1px; }
-.sc-closeable-badge__close svg { display: block; width: 60%; height: 60%; pointer-events: none; }
-.sc-closeable-badge__close svg line { fill: none; stroke: currentColor; stroke-width:var(--sc-icon-stroke); stroke-linecap: round; }
+.sc-closeable-badge__close svg { display: block; width: var(--cb-icon); height: var(--cb-icon); pointer-events: none; }
+.sc-closeable-badge__close svg line { fill: none; stroke: currentColor; stroke-width:var(--cb-icon-stroke); stroke-linecap: round; }
 .sc-closeable-badge__close[data-swapping="true"] { animation: sc-closeable-badge-swap 180ms linear 3; }
 @keyframes sc-closeable-badge-swap {
   0%, 100% { background: var(--sc-secondary); color: var(--sc-primary); }
