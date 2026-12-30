@@ -21,6 +21,10 @@
 .sc-pagination__ellipsis + .sc-pagination__button,
 .sc-pagination__button + .sc-pagination__ellipsis,
 .sc-pagination__button + .sc-pagination__button { border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-pagination__page {
+  width:auto; min-width:var(--sc-rail-size); padding-inline:.35em;
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
 .sc-pagination__button[aria-current="page"] { background:var(--sc-secondary); }
 .sc-pagination__button:disabled:not([aria-current="page"]) { color:var(--sc-rail-disabled-foreground); cursor:not-allowed; opacity:1; }
 .sc-pagination__button[data-held="true"]:not(:disabled) { background:var(--sc-secondary); }
