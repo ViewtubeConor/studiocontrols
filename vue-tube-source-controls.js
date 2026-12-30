@@ -36,8 +36,67 @@
     return '<svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || paths["panel-top"]) + '</svg>';
   }
 
+  function easeTrain(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return 1 - Math.pow(1 - Math.pow(t, 1.8), 4);
+  }
+
+  function easeTrainInverse(value) {
+    const target = Math.max(0, Math.min(1, value));
+    let low = 0, high = 1;
+    for (let i = 0; i < 24; i += 1) {
+      const mid = (low + high) / 2;
+      if (easeTrain(mid) < target) low = mid;
+      else high = mid;
+    }
+    return (low + high) / 2;
+  }
+
+  function iconPositions(widths, stroke) {
+    let cursor = 0;
+    return widths.map((width) => {
+      const position = cursor;
+      cursor += width + stroke;
+      return position;
+    });
+  }
+
+  function planTrain(fromWidths, toWidths, face, stroke, duration) {
+    const fromX = iconPositions(fromWidths, stroke);
+    const toX = iconPositions(toWidths, stroke);
+    const delays = fromX.map(() => 0);
+    const moving = fromX.map((_, index) => index).filter((index) => Math.abs(toX[index] - fromX[index]) > .5);
+    const leftward = moving.filter((index) => toX[index] < fromX[index]).sort((a, b) => a - b);
+    const rightward = moving.filter((index) => toX[index] > fromX[index]).sort((a, b) => b - a);
+    [leftward, rightward].forEach((group) => {
+      if (!group.length) return;
+      const leadDistance = Math.abs(toX[group[0]] - fromX[group[0]]);
+      let cumulative = 0;
+      group.forEach((index, order) => {
+        if (order > 0) {
+          const relativeStep = Math.min(.95, (2 * face * Math.pow(.5, order - 1)) / Math.max(1, leadDistance));
+          cumulative += easeTrainInverse(relativeStep) * duration;
+        }
+        delays[index] = cumulative;
+      });
+    });
+    return { fromX, toX, delays, totalDuration: Math.max(...delays, 0) + Math.max(1, duration) };
+  }
+
+  function trainWidthsAt(plan, elapsed, duration, face, stroke, trackWidth) {
+    const trip = Math.max(1, duration);
+    const positions = plan.fromX.map((from, index) => {
+      const progress = Math.max(0, Math.min(1, (elapsed - plan.delays[index]) / trip));
+      return from + (plan.toX[index] - from) * easeTrain(progress);
+    });
+    return positions.map((position, index) => {
+      const edge = index < positions.length - 1 ? positions[index + 1] - stroke : trackWidth;
+      return Math.max(face, edge - position);
+    });
+  }
+
   function makeAccordion(root, items, options = {}) {
-    const duration = Math.max(0, Number(options.duration) || 1000);
+    const duration = Math.max(1, Number(options.duration) || 1000);
     const hover = Boolean(options.hover);
     const id = root.id || ("sc-split-accordion-" + root.dataset.sourceControl);
     root.classList.add("sc-split-accordion");
@@ -49,7 +108,8 @@
         const panelId = id + "-panel-" + index;
         return '<div class="sc-split-accordion__item" data-index="' + index + '">' +
           '<button class="sc-split-accordion__trigger" type="button" role="tab" aria-label="' + escapeHtml(item.label) +
-          '" aria-selected="false" aria-expanded="false" aria-controls="' + panelId + '" tabindex="-1">' +
+          '" aria-selected="false" aria-expanded="false" aria-controls="' + panelId + '" tabindex="-1"' +
+          (item.disabled ? " disabled" : "") + '>' +
           '<span class="sc-split-accordion__icon">' + icon(item.icon) + '</span></button>' +
           '<div class="sc-split-accordion__content" id="' + panelId + '" role="tabpanel" aria-label="' + escapeHtml(item.label) + '">' +
           '<div class="sc-split-accordion__panel"><span class="sc-split-accordion__copy">' + escapeHtml(item.label) +
@@ -59,23 +119,41 @@
     const viewport = root.querySelector(".sc-split-accordion__viewport");
     const track = root.querySelector(".sc-split-accordion__track");
     const entries = [...root.querySelectorAll(".sc-split-accordion__item")];
-    let active = entries.length - 1;
+    const enabled = entries.map((entry, index) => ({ entry, index })).filter(({ entry }) => !entry.querySelector("button").disabled);
+    let active = enabled.length ? enabled[enabled.length - 1].index : -1;
     let hoverTimer = 0;
+    let frameId = null;
+    let currentWidths = [];
+    let labelSet = new Set();
+    let reducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
 
-    function measureAndApply(next, animate = true, previousIndex = active) {
+    function measure() {
       const styles = getComputedStyle(root);
       const face = parseFloat(styles.getPropertyValue("--sc-rail-size")) || 38;
       const stroke = parseFloat(styles.getPropertyValue("--sc-stroke")) || 3;
-      const inner = Math.max(0, root.clientWidth);
-      const panel = Math.max(0, inner - entries.length * face - Math.max(0, entries.length - 1) * stroke);
-      entries.forEach((entry, index) => {
-        const width = face + (index === next ? panel : 0);
-        entry.style.width = width + "px";
-        entry.style.transitionDuration = (animate ? duration : 0) + "ms";
-        entry.style.transitionDelay = (animate ? Math.min(180, Math.abs(index - previousIndex) * 35) : 0) + "ms";
+      return { face, stroke, inner: Math.max(0, root.clientWidth) };
+    }
+
+    function openPanelWidth(inner, count, face, stroke) {
+      return count > 0 ? Math.max(face, inner - count * face - Math.max(0, count - 1) * stroke) : 0;
+    }
+
+    function layoutForOpen(index) {
+      const { face, stroke, inner } = measure();
+      if (!entries.length) return { widths: [], scrollLeft: 0, labels: [] };
+      const panel = openPanelWidth(inner, entries.length, face, stroke);
+      const widths = entries.map((_, itemIndex) => face + (itemIndex === index ? panel : 0));
+      const total = widths.reduce((sum, width) => sum + width, 0) + Math.max(0, entries.length - 1) * stroke;
+      const center = widths.slice(0, index).reduce((sum, width) => sum + width, 0) + index * stroke + (widths[index] || face) / 2;
+      const scrollLeft = total <= inner ? 0 : Math.max(0, Math.min(total - inner, center - inner / 2));
+      return { widths, scrollLeft, labels: entries.map((_, itemIndex) => itemIndex === index) };
+    }
+
+    function setSemantics(index) {
+      entries.forEach((entry, itemIndex) => {
+        const selected = itemIndex === index;
         const trigger = entry.querySelector("button");
         const content = entry.querySelector(".sc-split-accordion__content");
-        const selected = index === next;
         entry.dataset.active = String(selected);
         trigger.setAttribute("aria-selected", String(selected));
         trigger.setAttribute("aria-expanded", String(selected));
@@ -83,19 +161,75 @@
         content.setAttribute("aria-hidden", String(!selected));
         content.inert = !selected;
       });
-      track.style.width = (entries.reduce((sum, entry) => sum + parseFloat(entry.style.width || face), 0) +
-        Math.max(0, entries.length - 1) * stroke) + "px";
-      if (animate && entries[next]) {
-        const target = entries[next].offsetLeft + entries[next].offsetWidth / 2 - viewport.clientWidth / 2;
-        viewport.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
-      } else viewport.scrollLeft = 0;
     }
 
-    function open(index, animate = true) {
+    function applyFrame(widths, scrollLeft, labels) {
+      currentWidths = [...widths];
+      entries.forEach((entry, index) => {
+        entry.style.width = Math.max(0, widths[index] || 0) + "px";
+        const content = entry.querySelector(".sc-split-accordion__content");
+        content.dataset.labelVisible = labels[index] ? "true" : "false";
+      });
+      const { stroke } = measure();
+      track.style.width = (widths.reduce((sum, width) => sum + width, 0) + Math.max(0, widths.length - 1) * stroke) + "px";
+      viewport.scrollLeft = scrollLeft;
+    }
+
+    function cancelAnimation() {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+    }
+
+    function snap(index) {
+      cancelAnimation();
+      active = index;
+      setSemantics(index);
+      const frame = layoutForOpen(index);
+      labelSet = new Set(frame.labels.flatMap((visible, itemIndex) => visible ? [itemIndex] : []));
+      applyFrame(frame.widths, frame.scrollLeft, frame.labels);
+    }
+
+    function open(index) {
       if (!entries[index] || entries[index].querySelector("button").disabled) return;
       const previous = active;
+      if (index === previous && frameId === null) return;
+      if (reducedMotion || duration <= 0 || previous < 0) {
+        snap(index);
+        return;
+      }
+      cancelAnimation();
+      const { face, stroke, inner } = measure();
+      const count = entries.length;
+      const panel = openPanelWidth(inner, count, face, stroke);
+      const canonicalFrom = entries.map((_, itemIndex) => face + (itemIndex === previous ? panel : 0));
+      const fromWidths = currentWidths.length === count ? currentWidths.map((width) => Math.max(face, width)) : canonicalFrom;
+      const toWidths = entries.map((_, itemIndex) => face + (itemIndex === index ? panel : 0));
+      const targetTrackWidth = toWidths.reduce((sum, width) => sum + width, 0) + Math.max(0, count - 1) * stroke;
+      const plan = planTrain(fromWidths, toWidths, face, stroke, duration);
+      const fromScroll = viewport.scrollLeft;
+      const targetScroll = layoutForOpen(index).scrollLeft;
+      const shown = new Set(labelSet);
+      shown.add(previous);
+      shown.add(index);
+      labelSet = shown;
       active = index;
-      measureAndApply(index, animate && previous !== index, previous);
+      setSemantics(index);
+      const startAt = performance.now();
+
+      const tick = (now) => {
+        const elapsed = now - startAt;
+        const widths = trainWidthsAt(plan, elapsed, duration, face, stroke, targetTrackWidth);
+        const progress = easeTrain(Math.min(1, elapsed / plan.totalDuration));
+        const scrollLeft = fromScroll + (targetScroll - fromScroll) * progress;
+        const labels = widths.map((width, itemIndex) => shown.has(itemIndex) || width > face + stroke + .5);
+        applyFrame(widths, scrollLeft, labels);
+        if (elapsed < plan.totalDuration) frameId = requestAnimationFrame(tick);
+        else {
+          frameId = null;
+          snap(index);
+        }
+      };
+      frameId = requestAnimationFrame(tick);
     }
 
     entries.forEach((entry, index) => {
@@ -126,14 +260,20 @@
       entries[available[target].index].querySelector("button").focus();
     });
 
+    let observer = null;
     if (typeof ResizeObserver !== "undefined") {
-      const observer = new ResizeObserver(() => measureAndApply(active, false));
+      observer = new ResizeObserver(() => { if (frameId === null) snap(active); });
       observer.observe(root);
     }
-    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (reducedMotion?.matches) root.dataset.reducedMotion = "true";
-    reducedMotion?.addEventListener?.("change", (event) => { root.dataset.reducedMotion = String(event.matches); });
-    open(active, false);
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    motionPreference?.addEventListener?.("change", (event) => {
+      reducedMotion = event.matches;
+      root.dataset.reducedMotion = String(reducedMotion);
+      if (reducedMotion) snap(active);
+    });
+    root.addEventListener("DOMNodeRemoved", () => { cancelAnimation(); observer?.disconnect(); window.clearTimeout(hoverTimer); }, { once: true });
+    if (reducedMotion) root.dataset.reducedMotion = "true";
+    if (active >= 0) snap(active);
   }
 
   const accordionSection = section("split-rail-accordion", "Modules / Split Rail Accordion", "VUE TUBE SOURCE · SECONDARY ICON RAILS · PRIMARY CONTENT PANELS", "Modules");
