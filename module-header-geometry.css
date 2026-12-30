@@ -64,3 +64,16 @@
   grid-column:3;
   border-left:var(--sc-stroke) solid var(--sc-border);
 }
+
+/* Collapsing module headers own their rail tracks.
+   The shared block above pins every end rail to column 3 of a three-track grid. A collapsing
+   header can carry a split-right rail AND the disclosure chevron (two end rails), so each split
+   mode gets explicit tracks and each rail role gets its own column. Only the column placement and
+   track list are set here; rail size, dividers and heights stay owned by the shared block. */
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="none"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track); }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="left"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track); }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="right"] { grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track); }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"][data-split="double"] { grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-split-rail-track) var(--sc-split-rail-track); }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-rail="start"] { grid-column:1; grid-row:1; }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-vt-split-right="true"] { grid-column:-3 / -2; grid-row:1; }
+:root .sc-collapsing > .sc-module-head.sc-split-control[data-geometry="shared-split"] > [data-chevron-rail="true"] { grid-column:-2 / -1; grid-row:1; }
