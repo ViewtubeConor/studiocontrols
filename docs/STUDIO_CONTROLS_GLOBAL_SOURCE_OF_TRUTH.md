@@ -922,3 +922,8 @@ The evidence baseline for this revision is the repository's current `main` sourc
 - `docs/studio-badge-system.md` — badge family contracts.
 - `docs/studio-spectrum-tag-system.md` — spectrum-tag exception and color identity.
 - `docs/studio-controls-authoring-guide.md` — source-first authoring and verification workflow.
+- `docs/skills/studio-controls-intelligence/references/agent-operating-manual.md` — agent workflow and authority resolution; it routes work without redefining global values.
+- `docs/skills/studio-controls-intelligence/references/building-blocks.md` — taxonomy crosswalk, reuse role, and compound qualification.
+- `docs/skills/studio-controls-intelligence/references/design-classification-decision-tree.md` — design identity classification before architecture selection.
+- `docs/skills/studio-controls-intelligence/templates/design-specification.md` — reusable contract template for material design work.
+- `docs/skills/studio-controls-intelligence/references/verification-gates.md` — risk-based acceptance checks and evidence reporting.
