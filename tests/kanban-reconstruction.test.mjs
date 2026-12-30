@@ -35,6 +35,7 @@ test("A12 is a separate Kanban checklist composition, not the existing Interacti
   assert.match(composition, /scaledTier\('compact',size\)/);
   assert.match(composition, /data-size="\$\{controlTier\}"/);
   assert.match(composition, /--kcl-control-h:/);
+  assert.match(composition, /countLabel:'tasks'/);
 });
 
 test("A8 builds a fresh tag editor from closeable tags, square icon buttons and a container module", () => {
