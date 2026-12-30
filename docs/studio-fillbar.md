@@ -28,7 +28,8 @@ The first five are the initial progress-bar layouts. Download is the additional 
 - Progress animation uses a three-second width transition from 0% to 100%.
 - Re-activating a standard specimen restarts the animation from empty.
 - Re-activating Download restarts its download state and progress.
-- Progress values are reflected in the progressbar `aria-valuenow` and in the exact shared `.sc-slider-readout` Element on slider-split variants.\n- Slider-split variants use the same `StudioChevronButtons.createRail` source, hold-repeat behavior, 1.75:1 readout Element, and `slider-geometry.css` left/right grid definitions as Slider Split Left and Slider Split Right. Chevron actions adjust the progress value; the center action animates it to full.
+- Progress values are reflected in the progressbar `aria-valuenow` and in the exact shared `.sc-slider-readout` Element on slider-split variants.
+- Slider-split variants use the same `StudioChevronButtons.createRail` source, hold-repeat behavior, 1.75:1 readout Element, and `slider-geometry.css` left/right grid definitions as Slider Split Left and Slider Split Right. Chevron actions adjust the progress value; the center action animates it to full.
 - The Download label remains layered above the progress fill.
 - Reduced-motion preferences disable the CSS transition while preserving the state change.
 - Controls use native buttons and retain the shared visible focus treatment.
@@ -40,7 +41,9 @@ The outer control declares the canonical `data-size="standard"` reference and in
 ## Sources
 
 - `studio-fillbar.js` — one renderer and variant registry.
-- `studio-fillbar.css` — progress track and icon-only split styling; numeric split geometry remains owned by the shared slider styles.\n- `slider-controls.js` — canonical slider value split/readout factory shared with FillBar.\n- `slider-geometry.css` — canonical left/right value split geometry.
+- `studio-fillbar.css` — progress track and icon-only split styling; numeric split geometry remains owned by the shared slider styles.
+- `slider-controls.js` — canonical slider value split/readout factory shared with FillBar.
+- `slider-geometry.css` — canonical left/right value split geometry.
 - `index.html` — stylesheet and renderer load order.
 - `library-groups.js` — Buttons subgroup placement.
 - `tests/studio-fillbar.test.mjs` — source-contract and syntax checks.
