@@ -17,7 +17,7 @@ test("Download Arrow is a reusable button built on the canonical icon-button fou
 
 test("Download Arrow reuses the Fill Bar arrow paths and three-position cycle timing", () => {
   assert.match(railSource, /data-download-arrow/);
-  assert.match(railSource, /translateY\(-3px\)/);
+  assert.match(railStyles, /translateY\(-3px\)/);
   assert.match(railStyles, /@keyframes sc-download-arrow-cycle/);
   assert.match(railStyles, /3s linear/);
   assert.match(railStyles, /prefers-reduced-motion:\s*reduce/);
