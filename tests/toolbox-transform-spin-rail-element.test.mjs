@@ -9,7 +9,7 @@ test("continuous four-arrow transform is a distinct subgroup 03 rail specimen", 
   assert.match(source, /function createToolboxTransformSpinButton/);
   assert.match(source, /button\.dataset\.spinning\s*=\s*["']true["']/);
   assert.match(source, /toolbox-transform-spin-rail-button/);
-  assert.match(source, /Rotating Four-Arrow Rail Button/);
+  assert.match(source, /Four-Arrow Continuous Animation/);
   assert.match(source, /createToolboxTransformSpinButton\(/);
   assert.match(source, /sc-rail-element--toolbox-transform-spin/);
   assert.match(source, /toolbox-spin-fade-loop-1200ms/);
