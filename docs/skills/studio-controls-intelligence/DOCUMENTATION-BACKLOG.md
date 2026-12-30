@@ -41,11 +41,15 @@ The Intelligence System already indexes substantial foundation material. Treat t
 |---|---|
 | `STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` | Normative global defaults, tiers, geometry, states, family defaults, and exceptions |
 | `studio-controls-authoring-guide.md` | Source-first authoring and maintenance workflow |
+| `references/agent-operating-manual.md` | Required end-to-end agent workflow and authority resolution |
+| `references/design-classification-decision-tree.md` | Classification boundaries and design routing |
+| `templates/design-specification.md` | Reusable design-contract template |
+| `references/verification-gates.md` | Observable acceptance and evidence-reporting gates |
 | `references/adaptive-rule-governance.md` | Rule authority and adaptive guidance |
 | `references/capability-map.md` | Capability routing |
 | `references/unified-source-architecture.md` | Canonical sources and consumers |
 | `references/source-registry-template.md` | Source ownership register |
-| `references/global-defaults.md` | Global foundation navigation summary |
+| `references/global-defaults.md` | Navigation router to the Global Source of Truth and executable owners; no duplicate global values |
 | `references/building-blocks.md` | Component and family reuse index |
 | `references/system-dna-and-creative-moves.md` | System DNA and controlled creative direction |
 | `references/creative-moves-catalog.md` | Creative move catalog |
@@ -198,6 +202,10 @@ The composition sizing system and Interactive Checklist case study already exist
 | P7.8 | Design decision record template/process | Create or extend templates | Captures decision, alternatives, rationale, scope, source, and migration impact |
 | P7.9 | Documentation maintenance contract | Create | Every system change updates affected references, indexes, examples, and tests |
 | P7.10 | Skill benchmark expansion | Extend benchmarks | Exercises audits, edits, new designs, migrations, composition scaling, and HTML parity |
+
+### P7 operating-system consolidation status
+
+The shared agent operating layer is now present in the current consolidation branch: `agent-operating-manual.md`, `design-classification-decision-tree.md`, `templates/design-specification.md`, and `verification-gates.md`. The Intelligence README and master skill route to these references. This establishes the common workflow and quality gates; it does not mark every specialist playbook or benchmark as complete. Element-, primitive-, family-, and composition-specific task depth remains governed by the specialist references and the remaining P7 backlog.
 
 ## 5. Recommended delivery sequence
 
