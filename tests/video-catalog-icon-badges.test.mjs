@@ -11,9 +11,9 @@ test("Badges exposes a dedicated Video Catalog Icon Badges subgroup", async () =
   assert.match(badges, /section\.dataset\.primitiveFamily = family/);
   assert.match(badges, /"video-catalog-icon-badges"/);
   assert.match(badges, /"Video Catalog Icon Badges"/);
-  assert.match(badges, /videoCatalogIconBadge\("eye", "128K", "128K views"\)/);
-  assert.match(badges, /videoCatalogIconBadge\("clock", "12:48", "Length 12:48"\)/);
-  assert.match(badges, /videoCatalogIconBadge\("calendar", "12\/18\/26", "Published 12\/18\/26"\)/);
+  assert.match(badges, /\["eye", "128K", "128K views"\]/);
+  assert.match(badges, /\["clock", "12:48", "Length 12:48"\]/);
+  assert.match(badges, /\["calendar", "12\/18\/26", "Published 12\/18\/26"\]/);
   const badgesGroup = groups.slice(groups.indexOf('id: "badges"'), groups.indexOf('id: "compositions"'));
   assert.match(badgesGroup, /\\[data-primitive-family="video-catalog-icon-badges"\\]/);
 });
@@ -22,7 +22,7 @@ test("Video Catalog icon badges preserve the open-row icon, value and accessible
   const badges = await read("badges.js");
   const catalog = await read("video-catalog.js");
 
-  assert.match(badges, /class="vt-studio-split-left-spectrum-tag" role="img" aria-label=/);
+  assert.match(badges, /class="vt-studio-split-left-spectrum-tag[\s\S]*?role="img" aria-label=/);
   assert.match(badges, /vt-studio-split-left-spectrum-tag__icon/);
   assert.match(badges, /vt-studio-split-left-spectrum-tag__text/);
   assert.match(badges, /aria-hidden="true"/);
@@ -30,26 +30,24 @@ test("Video Catalog icon badges preserve the open-row icon, value and accessible
   assert.match(catalog, /vt-studio-split-left-spectrum-tag__icon/);
 });
 
-test("Video Catalog icon badge styling retains the source 16px treatment and pair sequence", async () => {
+test("Video Catalog icon badge specimens expose the 16px and 20px brackets", async () => {
+  const badges = await read("badges.js");
   const styles = await read("badges.css");
   const catalogStyles = await read("video-catalog-dropdown.css");
 
-  for (const token of [
-    "--vt-sl-tag-h:20px",
-    "--vt-sl-tag-border:2px",
-    "--vt-sl-tag-radius:4px",
-    "--vt-sl-tag-font:10px",
-    "--vt-sl-tag-icon:10px",
-    "--vt-sl-tag-icon-stroke:2.75",
-    "--vt-sl-tag-pad:4px",
-    "--vt-sl-tag-gap:3px",
-    "--vt-spectrum-tag-color:var(--sc-primary)"
-  ]) assert.ok(styles.includes(token), "missing source treatment: " + token);
-
-  assert.match(styles, /\.sc-badge-video-catalog-tags > \.vt-studio-split-left-spectrum-tag:nth-child\(2\)[\s\S]*?--vt-spectrum-tag-color:var\(--sc-secondary\)/);
+  assert.match(badges, /catalogBadgeRow\("16px"\)/);
+  assert.match(badges, /catalogBadgeRow\("20px"\)/);
+  assert.match(badges, /is-20px/);
+  assert.match(styles, /--vt-sl-tag-h:16px/);
+  assert.match(styles, /--vt-sl-tag-h:20px/);
+  assert.match(styles, /--vt-sl-tag-font:10px/);
+  assert.match(styles, /--vt-sl-tag-font:16px/);
+  assert.match(styles, /--vt-sl-tag-icon:12\.5px/);
+  assert.match(styles, /--vt-sl-tag-icon:14px/);
+  assert.match(styles, /\.sc-badge-video-catalog-tags__row \.vt-studio-split-left-spectrum-tag:nth-child\(2\)[\s\S]*?--vt-spectrum-tag-color:var\(--sc-secondary\)/);
   assert.match(catalogStyles, /--vt-sl-tag-h: 16px/);
-  assert.match(catalogStyles, /--vt-sl-tag-border: 2px/);
   assert.match(catalogStyles, /--vt-sl-tag-icon-stroke: 2\.75/);
+  assert.match(catalogStyles, /\.is-20px[\s\S]*--vt-sl-tag-h: 20px[\s\S]*--vt-sl-tag-font: 16px[\s\S]*--vt-sl-tag-icon: 14px/);
 });
 
 test("Video Catalog icon badge source loads after the shared icon helper and before library grouping", async () => {
