@@ -122,6 +122,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
 - [x] Label A12's accessible module count as tasks rather than the generic card count.
 - [x] Reuse the square icon-button building block for A12's compact-origin check and remove controls.
+- [x] Make module header and body spacing follow the selected Studio tier instead of fixed pixel padding.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
 
