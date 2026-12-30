@@ -79,3 +79,27 @@ test("C4 exposes explicit rectangular and pill shape variants in the specimen", 
   assert.match(source,/:\s*["']rectangular["']/);
   assert.match(source,/shape:\s*["']pill["']/);
 });
+
+
+test("C4 supports profile-image badges with tier-matched circular geometry", () => {
+  assert.match(source, /avatarSrc/);
+  assert.match(source, /avatarAlt/);
+  assert.match(source, /sc-initials-rail-avatar/);
+  assert.match(source, /data-avatar/);
+  assert.match(css, /\.sc-initials-rail\[data-avatar=["']true["']\]/);
+  const avatarRule=css.match(/\.sc-initials-rail-avatar\s*\{([^}]*)\}/s)?.[1] || "";
+  assert.match(avatarRule,/width:\s*var\(--sc-height\)/);
+  assert.match(avatarRule,/height:\s*var\(--sc-height\)/);
+  assert.match(avatarRule,/border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
+  assert.match(avatarRule,/border-radius:\s*50%/);
+  assert.match(avatarRule,/left:\s*calc\(var\(--sc-height\)\s*\*\s*-.5\)/);
+  assert.match(avatarRule,/top:\s*50%/);
+  assert.match(avatarRule,/translateY\(-50%\)/);
+  assert.match(css,/data-avatar=["']true["'][^}]*border-left-color:\s*transparent/s);
+});
+
+test("C4 profile-image badge keeps initials content clear of the overlapping avatar", () => {
+  assert.match(css,/data-avatar=["']true["'][^}]*padding-left:\s*calc\(var\(--sc-height\)\s*\*\s*\.5\s*\+/s);
+  assert.match(source,/image\.alt\s*=\s*String\(avatarAlt\)/);
+  assert.match(source,/image\.src\s*=\s*String\(avatarSrc\)/);
+});
