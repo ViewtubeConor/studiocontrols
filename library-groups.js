@@ -45,7 +45,6 @@
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
       ],
-      specimenTitles: { StudioInitialsRail: "Initials Rail" }
     },
     {
       id: "unique-designs",
