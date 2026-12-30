@@ -262,7 +262,8 @@ Before creating or combining a design, use `docs/skills/studio-controls-intellig
 
 Use the narrowest existing contract:
 - **Element:** recurring reusable feature intended to be consumed inside larger controls or layouts; not a complete task-oriented control.
-- **Primitive/component:** complete semantic control and its stable implementation/API.
+- **Primitive:** complete, independently meaningful semantic control with its own task, value/state, interaction, and accessibility contract.
+- **Component:** implementation unit with a stable API, markup, lifecycle, or behavior contract. A component may implement a primitive, Element, module, or composition; implementation form does not redefine the design's classification.
 - **Component family:** related controls sharing task, interaction, anatomy, or canonical source ownership.
 - **Module:** reusable functional grouping with a module-level contract.
 - **Composition:** two or more building blocks arranged/orchestrated into an intentional design; child tiers may differ.
