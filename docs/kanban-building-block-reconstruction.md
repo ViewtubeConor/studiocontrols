@@ -28,31 +28,34 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 |---|---|---|
 | A4 Action Buttons | `app.js` — `StudioSplitButton`; `studio-controls.css`; `studio-rail-elements.js` | Reuse the canonical split-button, rail and shared split geometry. |
 | A5 Column Module | `app.js` — `StudioTopSplitModule`; `studio-controls.css`; module header geometry styles | Reuse the existing Top Split Module. The Kanban column is a composition around it, not a new module primitive. |
-| A8 Tag Editor | `tag-editor.js`, `tag-editor.css`, `spectrum-tags.js`, `closeable-badges.js` | Reuse the tag editor, spectrum tag and canonical closeable badge. Verify add/remove behavior and the supported tier contract. |
+| A8 Tag Editor | `closeable-badges.js`, square icon-button/rail elements, `StudioTopSplitModule` container | Build a new Kanban tag-editor composition from closeable tags and square icon buttons inside a Top Split Module used as the containing box. Do not import or mount `tag-editor.js` / `tag-editor.css`; the existing Tag Editor is not the A8 implementation. |
 | A9 Dropdown | `app.js` — `StudioDropdown`; `dropdown-layer.js`; `legend-multi.js`; `spectrum-tag-dropdowns.js` | Use the Spectrum Rail / Spectrum Checklist as visual and interaction donors where appropriate. Keep single-select and multi-select semantics distinct. |
-| A10 Editable Priority Bars | `word-toggles.js` — `barToggle`; `component-grid.js`; `studio-reusable-elements.js` | Reuse the canonical bar-toggle renderer and its eight-tier metrics. Verify how the editable 3-state variant maps to the existing percentage-based bar API. |
-| A12 Interactive Checklist | `interactive-checklist.js`, `interactive-checklist.css`, `interactive-checklist-sizing.js`, `tests/interactive-checklist.test.mjs`, `library-groups.js` | Already exists and is registered. Audit and reconcile; do not create a competing checklist. |
-| B6 Read-only Bar Display | `word-toggles.js` — `barToggle`; existing readout/element factories in `studio-reusable-elements.js` | Extend or compose a non-interactive read-only variant. Do not ship an interactive button group with pointer events merely disabled by styling. |
+| A10 Editable Priority Bars | Original Kanban segmented source silhouette + canonical Studio geometry from `tokens.css`, split rails and button primitives | Create a new editable divided-section primitive. Each section is its own equal segment with canonical tier height, border, radius, divider, pair colors, focus and selected states. Do not use `barToggle`, `StudioBarToggle` or its cell renderer. |
+| A12 Kanban Checklist Composition | `StudioTopSplitModule`, canonical split rails, square check controls and Studio Text Input | A distinct new Kanban checklist composition. It is not the existing Interactive Checklist and must not import, mount, wrap or inherit that composition. Build its own row and add-item interaction from shared Studio primitives. |
+| B6 Read-only Bar Display | New A10 divided-section primitive | Use the same divided-section geometry as A10 but render inert non-focusable segments with `role=img` and a meaningful accessible label. Do not reuse Bar Toggle or render disabled buttons. |
 | C1 Kanban Card | Existing split button, text input, tags, badge, module, checklist and meter sources | New composition. Declare a Standard reference tier and explicit child-origin/scaling policy before integration. |
-| C2 Priority Rail | A10 / B6 bar-toggle language; canonical rail geometry | New vertical read-only element derived from the horizontal segment language. No third accent color. |
+| C2 Priority Rail | A10 / B6 divided-section primitive; canonical rail geometry | Vertical read-only orientation of the new divided-section primitive. No third accent color. |
 | C3 Segment Meter | A10 segment language; `interactive-checklist.js` progress-bar element | New segmented meter. Keep it distinct from the existing continuous checklist completion bar. |
 | C4 Initials Rail | `studio-rail-elements.js`; global typography and pair tokens | New square rail element. No circular avatar geometry or per-person hue system. |
 | C5 Stat Grid | `component-grid.js`, `studio-component-grid.css`, `toolbox-modules.js` | New composition only if an existing KPI/sub-toolbox card is not suitable. No `SubToolboxKpiCard` implementation was confirmed in the inspected toolbox module; search the full repository before creating one. |
 | C7 Drag State Language | Kanban donor card and board drag/drop behavior | Interaction contract for C1 and the board system, not a freestanding visual primitive. Preserve the shell; no lift or layout shift. |
 
-### Important existing checklist contract
+### Explicit design boundaries (user-confirmed)
 
-The current A12 implementation already declares:
+These are independent designs even when they share lower-level primitives:
 
-- Standard composition reference tier.
-- `preserve-ratios` composition scaling policy.
-- Standard-origin X-checkboxes that follow the selected composition tier.
-- Medium-origin single-line subtitle Text Input that preserves its original ratio.
-- Canonical module and shared split-rail structure.
-- A separate completion-bar element registered in Elements and reused by the composition.
+- **A8 is a new tag-editor composition.** Its enclosing box is a Top Split Module. Its contents are built from canonical closeable tags and square icon buttons. The existing Tag Editor implementation is explicitly excluded; do not import or mount `tag-editor.js` or its CSS as A8.
+- **A10 is a new editable divided-section primitive.** Reconstruct the source's separated-section silhouette with canonical Studio geometry: tier-driven height, stroke, radius, internal dividers, pair colors, focus and selected states. It is not `barToggle`, `StudioBarToggle`, or a wrapper around their cells.
+- **B6 is the read-only presentation of that new divided-section primitive.** It uses inert elements, not disabled buttons; expose a meaningful accessible image label and no tab stops.
+- **C2 is the vertical read-only orientation of the A10/B6 divided-section primitive.**
+- **A12 is a new and completely separate Kanban checklist composition.** It is not the existing Interactive Checklist. Build its own row and add-item interaction from shared Studio primitives; do not import, mount, wrap or inherit the existing Interactive Checklist composition.
+- Sharing a primitive (for example, the Top Split Module, closeable tag, square icon button, split rail or text input) does not make the consuming compositions the same design. Composition identity and source ownership remain separate.
 
-The current test suite explicitly guards the canonical X-checkbox and Text Input imports, tier origins, dynamic task behavior and progress accessibility. Preserve these contracts. The user's requested square-corner add-task field is an explicit comparison item for the audit; do not silently change the global text-input radius.
+`interactive-checklist.js` and its tests may remain untouched as a separate library composition. They are not evidence that A12 is already implemented.
 
+`tag-editor.js` and its CSS may remain untouched as a separate library composition. They are not A8 sources.
+
+`barToggle` may remain available for its existing unrelated consumers. It is not an A10/B6 source and must not be introduced into either implementation.
 ### Source drift / risks to reconcile
 
 1. `word-toggle-controls.js` contains an older five-tier allow-list. Do not use it as a size authority. Determine whether it is still active and whether it affects A10/B6 before changing it.
@@ -71,20 +74,19 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - Includes the A/B/C identifiers and original status classification.
 - Replaces the legacy five-tier map with the exact eight-tier metrics from `tokens.css`.
 - Retains a separate board integration demo to exercise the source Kanban workflow; supporting donor parts may appear there without being promoted into the selected inventory.
-- A12 is labeled as an audit/reuse target pointing to the existing canonical implementation.
+- A8, A10, B6 and A12 are explicitly marked as new, independent designs with source-boundary tests.
 - Any design that does not yet scale correctly must be explicitly recorded as a fixed/reference-tier exception; do not imply that the tier selector proves child-level scaling by itself.
 
 ## Implementation sequence after specimen review
 
 1. **Audit exact imports and source ownership.** Confirm every donor path, exported factory, CSS owner, library registration and supported tier.
-2. **Normalize primitives.** A4 split buttons, A5 module, A9 dropdown, A10 editable bar and B6 read-only bar.
-3. **Normalize elements.** C2 vertical priority rail, C3 segment meter and C4 initials rail.
-4. **Reconcile A8 and A12.** Preserve existing canonical tag/checklist implementations; change only when a test proves a missing requirement.
-5. **Build compositions.** C5 stat grid after duplicate audit; C1 Kanban card after all child sources are stable.
-6. **Implement interaction system.** C7 pointer drag, insertion slot, target highlight and keyboard movement, without card-shell movement.
-7. **Register inventory.** One primary library placement per specimen, with secondary composition classification only when useful. Reuse the same specimen rather than mounting duplicates.
-8. **Document and test.** Update source maps, family contracts, composition tier manifests and source-contract tests.
-9. **Submit a reviewable PR.** Keep the feature branch separate; do not write directly to `main`.
+2. **Normalize primitives.** A4 split buttons, A5 module, A9 dropdown and the new A10/B6 divided-section primitive.
+3. **Normalize elements.** C2 vertical divided-section rail, C3 segment meter and C4 initials rail.
+4. **Build independent compositions.** A8 new tag editor, A12 new checklist, C5 stat grid after duplicate audit, and C1 Kanban card after child sources stabilize.
+5. **Implement interaction system.** C7 pointer drag, insertion slot, target highlight and keyboard movement, without card-shell movement.
+6. **Register inventory.** One primary library placement per specimen, with secondary composition classification only when useful. Reuse the same specimen rather than mounting duplicates.
+7. **Document and test.** Update source maps, family contracts, composition tier manifests and source-contract tests.
+8. **Submit a reviewable PR.** Keep the feature branch separate; do not write directly to `main`.
 
 ## Acceptance gates
 
@@ -93,8 +95,9 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - Primitive geometry and typography change with the tier; outer-container-only scaling is insufficient.
 - Pair A/B, strokes, alignment, focus, hover, selected and disabled states follow the global source of truth.
 - All shared rails, chevrons, X/check marks, inputs and button faces come from canonical imports.
-- A10 and B6 share one visual segment source while keeping editable and read-only semantics separate.
-- A12 remains the existing canonical composition and passes its existing tests.
+- A10 and B6 share only the new divided-section geometry while keeping editable and read-only semantics separate; neither uses Bar Toggle or its cells.
+- A8 is a distinct composition built from closeable tags, square icon buttons and a Top Split Module container; it does not use the existing Tag Editor.
+- A12 is a distinct checklist composition and does not use the existing Interactive Checklist.
 - C1/C5 composition-owned layout is separated from child-owned geometry and typography.
 - Every composition declares an immutable reference tier and explicit scaling policy.
 - No duplicate primitives, per-component hardcoded global defaults or broad `!important` overrides.
@@ -106,11 +109,12 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Inspect reference HTML registry and original donor contracts.
 - [x] Inspect README and global source-of-truth document.
 - [x] Verify current eight-tier token metrics.
-- [x] Identify existing A12 implementation and tests.
+- [x] Identify existing A12 implementation and tests as a separate composition, not the A12 design.
 - [x] Create feature branch.
 - [x] Add initial standalone reconstruction specimen.
 - [x] Add source-contract test for selected inventory and tier contract.
 - [x] Run repository tests through GitHub Actions on the draft PR.
+- [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
