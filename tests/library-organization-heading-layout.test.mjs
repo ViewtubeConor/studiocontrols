@@ -20,6 +20,6 @@ test("subgroup headings use the same non-clipping two-line title treatment", () 
 });
 
 test("mobile library headings reduce type size without clipping title text", () => {
-  assert.match(css, /@media\s*\(max-width:\s*700px\)[\s\S]*?\.vt-studio-inter-module__title[\s\S]*?font-size/);
-  assert.match(css, /@media\s*\(max-width:\s*700px\)[\s\S]*?\.sc-library-subgroup-title[\s\S]*?font-size/);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*?\.vt-studio-inter-module__title[\s\S]*?font-size/);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*?\.sc-library-subgroup \.sc-inner-section-title[\s\S]*?font-size/);
 });
