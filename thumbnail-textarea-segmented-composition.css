@@ -49,7 +49,7 @@
 }
 .sc-thumbnail-textarea-segmented-composition:hover > .sc-composition-title-input,
 .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input,
-.sc-thumbnail-textarea-segmented-composition:focus-within > .sc-composition-title-input { opacity:1; pointer-events:auto; }
+.sc-thumbnail-textarea-segmented-composition:has(.sc-composition-title-face:focus-visible) > .sc-composition-title-input { opacity:1; pointer-events:auto; }
 .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input { z-index:6; }
 .sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-composition-title-face { justify-content:center; width:100%; }
 .sc-thumbnail-textarea-segmented-composition > .sc-module-head .sc-composition-title-face[data-title-display] { pointer-events:auto; cursor:text; }
@@ -57,7 +57,7 @@
 @media (hover:none) {
   .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input { opacity:0; pointer-events:none; }
   .sc-thumbnail-textarea-segmented-composition.sc-title-editing > .sc-composition-title-input,
-  .sc-thumbnail-textarea-segmented-composition:focus-within > .sc-composition-title-input { opacity:1; pointer-events:auto; }
+  .sc-thumbnail-textarea-segmented-composition:has(.sc-composition-title-face:focus-visible) > .sc-composition-title-input { opacity:1; pointer-events:auto; }
 }
 @media (prefers-reduced-motion:reduce) {
   .sc-thumbnail-textarea-segmented-interior .sc-composition-section-panel,
