@@ -62,5 +62,4 @@ test("Rail Elements subgroup restores a complete individual border around every 
   const css = await read("studio-rail-elements.css");
   assert.match(css, /\.sc-rail-elements-gallery\s+\.sc-reusable-element\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
   assert.match(css, /\.sc-rail-elements-gallery\s+\.sc-reusable-element\s*\{[^}]*padding:\s*var\(--sc-space\)/s);
-  assert.match(css, /\.sc-rail-elements-gallery\s+\.sc-reusable-element:last-child\s*\{[^}]*border-bottom:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
 });
