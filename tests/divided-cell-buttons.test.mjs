@@ -41,11 +41,11 @@ test("A10 cells expose selection semantics and keyboard navigation", () => {
 });
 
 test("A10 exposes reusable delegated binding and immutable tier metadata", () => {
-  assert.match(source, /function bind\\(root\\)/);
-  assert.match(source, /\\bbind,/);
-  assert.match(source, /boundRoots/);
-  assert.match(source, /sizeTierOrigin = size/);
-  assert.match(source, /data-size-tier-origin/);
-  assert.match(source, /data-size-tier-scaling/);
-  assert.match(source, /escapeAttribute\\(label\\)/);
+  assert.ok(source.includes("function bind(root)"));
+  assert.ok(source.includes("bind,"));
+  assert.ok(source.includes("boundRoots"));
+  assert.ok(source.includes("sizeTierOrigin = size"));
+  assert.ok(source.includes("data-size-tier-origin"));
+  assert.ok(source.includes("data-size-tier-scaling"));
+  assert.ok(source.includes("escapeAttribute(label)"));
 });
