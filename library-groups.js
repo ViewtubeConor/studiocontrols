@@ -58,11 +58,13 @@
       icon: "shapes",
       specimens: [
         '[data-primitive="StudioVaultElements"]',
-        '[data-primitive="StudioVaultColorComponents"]'
+        '[data-primitive="StudioVaultColorComponents"]',
+        '[data-primitive="StudioMarquee"]'
       ],
       specimenTitles: {
         StudioVaultElements: "Specialized Designs",
-        StudioVaultColorComponents: "Color Components"
+        StudioVaultColorComponents: "Color Components",
+        StudioMarquee: "Marquee"
       }
     },
     {

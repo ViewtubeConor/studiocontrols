@@ -15,6 +15,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `binary-controls/` — five binary control designs, four skin treatments, and the eight-tier global sizing reference.
 - `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
 - `elements/` — reusable Element specimens, including `studio-thumbnail-strip-scrollbar-2026-12-30.html` for the shared thumbnail strip and scrollbar.
+- `unique-designs/` — one-off Unique Designs references, starting with the V4 Marquis marquee.
 - Add a domain folder when another product area accumulates reference HTML.
 
 ## Preservation rules
@@ -137,3 +138,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Vault Card Fields & Toolbox Switches
 
 - `vault/vault-card-field-toolbox-switches.html` — source-backed reconstruction of the `Sw()` setting box, the four Card Fields toggles and the twelve Toolbox toggles from `viewtube_vault_libraryx 3.html`. The switch reuses the canonical round Studio Binary Controls family. Status: composition reference; production implementation and tests are maintained separately.
+
+
+## Unique Designs
+
+- `unique-designs/viewtube-v4-marquis-source-2026-12-30.html` — standalone V4 marquee extracted from the "V4 marquee" section of `viewtube-studio-redesigns 2.html`; exploratory reference created 2026-12-30. Production component: `studio-marquee.js` / `studio-marquee.css` (Marquee subgroup of Unique Designs); contract: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
