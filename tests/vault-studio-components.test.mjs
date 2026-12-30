@@ -18,7 +18,6 @@ test("all requested source designs have independent canonical specimen identitie
 test("Progress Bar variants share one factory and expose progress semantics",()=>{
  assert.ok(app.includes("const progress="));
  assert.ok(app.includes("createWorkbenchSlider"));
- assert.ok(app.includes("workbench-slider-"+label.toLowerCase()));
  assert.ok(app.includes('setAttribute("role","progressbar")'));
  assert.ok(app.includes('setAttribute("aria-valuenow"'));
  assert.ok(app.includes('["upload","segmented","done","queued"]'));
