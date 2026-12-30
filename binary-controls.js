@@ -295,7 +295,7 @@
       control.addEventListener("click", () => {
         if (!control.disabled) set(!on, true);
       });
-      control.setChecked = (next) => set(next, false);
+      control.setChecked = (next) => set(next, true);
       control.getChecked = () => on;
       return control;
     }
