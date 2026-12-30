@@ -57,8 +57,8 @@ test("composition opts into the existing preserve-ratios resolver with immutable
   assert.match(js, /sizeTierBase: "standard"/);
   assert.match(js, /sizeTierReference: "standard"/);
   assert.match(js, /size: document\.querySelector\("#size-tier"\)\?\.value \|\| "standard"/);
-  assert.match(js, /data\.sizeTierOrigin = size/);
-  assert.match(js, /data\.sizeTierScaling = "preserve-ratio"/);
+  assert.match(js, /n\.dataset\.sizeTierOrigin = size/);
+  assert.match(js, /n\.dataset\.sizeTierScaling = "preserve-ratio"/);
   assert.match(js, /getPropertyValue\("--sc-height"\)/);
   assert.match(js, /setProperty\("--vsg-face", face\)/);
   assert.match(js, /setProperty\("--vsg-badge", badge\)/);
