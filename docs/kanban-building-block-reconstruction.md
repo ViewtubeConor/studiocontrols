@@ -33,7 +33,7 @@ The standalone reconstruction is the first design and interaction laboratory. Pr
 | A10 Editable Priority Bars | Original Kanban segmented source silhouette + canonical Studio geometry from `tokens.css`, split rails and button primitives | Create a new editable divided-section primitive. Each section is its own equal segment with canonical tier height, border, radius, divider, pair colors, focus and selected states. Do not use `barToggle`, `StudioBarToggle` or its cell renderer. |
 | A12 Kanban Checklist Composition | `StudioTopSplitModule`, canonical split rails, square check controls and Studio Text Input | A distinct new Kanban checklist composition. It is not the existing Interactive Checklist and must not import, mount, wrap or inherit that composition. Build its own row and add-item interaction from shared Studio primitives. |
 | B6 Read-only Bar Display | New A10 divided-section primitive | Use the same divided-section geometry as A10 but render inert non-focusable segments with `role=img` and a meaningful accessible label. Do not reuse Bar Toggle or render disabled buttons. |
-| C1 Kanban Card | Existing split button, text input, tags, badge, module, checklist and meter sources | New composition. Declare a Standard reference tier and explicit child-origin/scaling policy before integration. |
+| C1 Kanban Card | Existing split button, text input, tags, badge, module, checklist and meter sources | New composition. The standalone card now uses a Standard reference tier, Mini-origin child scaling, the tier-aware Spectrum Tag helper and the shared C2 priority rail. |
 | C2 Priority Rail | A10 / B6 divided-section primitive; canonical rail geometry | Vertical read-only orientation of the new divided-section primitive. No third accent color. |
 | C3 Segment Meter | A10 segment language; `interactive-checklist.js` progress-bar element | New segmented meter. Keep it distinct from the existing continuous checklist completion bar. |
 | C4 Initials Rail | `studio-rail-elements.js`; global typography and pair tokens | New square rail element. No circular avatar geometry or per-person hue system. |
@@ -123,7 +123,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Create feature branch.
 - [x] Add initial standalone reconstruction specimen.
 - [x] Add source-contract test for selected inventory and tier contract.
-- [x] Run repository tests through GitHub Actions on the draft PR; all seven Kanban source-contract tests pass on the latest tested code head.
+- [x] Run repository tests through GitHub Actions on the draft PR; all twelve Kanban reconstruction contract tests pass on the latest tested code head.
 - [x] Record user-confirmed exclusions for A8, A10, B6 and A12.
 - [ ] Complete exact source/import audit for every selected design.
 - [x] Add explicit immutable Compact-origin child-tier scaling for A8 closeable tags and A12 check/remove controls, resolved against the Standard composition reference tier.
@@ -133,6 +133,7 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 - [x] Fix A10 division selection to collect the full segment button set; the read-only B6/C2 variants remain inert.
 - [x] Label A12's accessible module count as tasks rather than the generic card count.
 - [x] Reuse the square icon-button building block for A12's compact-origin check and remove controls.
+- [x] Preserve A12 keyboard focus on the same checkbox after toggling, on the next available checkbox after removal, or on the add-item field when the list becomes empty.
 - [x] Make module header and body spacing follow the selected Studio tier instead of fixed pixel padding.
 - [ ] Review and correct standalone visual/tier behavior at all eight sizes.
 - [ ] Begin production integration only after specimen approval.
@@ -140,12 +141,12 @@ File: `reference-html/studio-controls-kanban-reconstruction.html`
 
 ## CI results for draft PR #424
 
-The repository's `npm test` command was run by both GitHub Actions workflows on the latest tested PR head, `6d2e8ea5e17eb3cd86e05f4a3e0e7fb3b0838dfd`.
+The repository's `npm test` command was run by both GitHub Actions workflows on the latest tested PR head, `d94d7d85a80c03bce5a1c93dc43964c0090cfa1b`.
 
 - Main baseline commit `af33bce55b570c07530d8f8cf4b94adad2434b68`: 760 tests, 715 passed, 45 failed.
-- Latest tested PR head: 781 tests, 736 passed, 45 failed.
+- Latest tested PR head: 783 tests, 738 passed, 45 failed.
 - The Primitive Contract Tests and Visual Parity Regression workflows produced the same 45 failing test names as the baseline.
-- All ten Kanban reconstruction contract tests passed, including the separate A8/A10/A12 boundaries, C1 eight-tier composition scaling and C5 child-tier scaling.
+- All twelve Kanban reconstruction contract tests passed, including the separate A8/A10/A12 boundaries, A12 keyboard-focus restoration, C1 eight-tier composition scaling and C5 child-tier scaling.
 - No new test failure was introduced. The 45 pre-existing repository failures remain visible and are not masked or changed by this PR.
 - Inline JavaScript syntax and source-contract checks pass. Browser-based visual review across all eight tiers remains outstanding.
 
