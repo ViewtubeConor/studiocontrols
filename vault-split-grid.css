@@ -1,0 +1,101 @@
+/* Studio Vault Split Rail Grid — composition only.
+   Foundation: Split Rail Icon Grid anatomy (module-controls.css). Building blocks keep their own faces:
+   StudioXCheckbox (Supreme), StudioSquareIconBadge (Standard), Video Catalog icon badges, StudioSpectrumTag,
+   StudioThumbnailContainer. This file owns layout, seams and the pin strip only. */
+.vsg {
+  --vsg-face: var(--sc-supreme-height, 60px);          /* Supreme row face; JS syncs from the tier-scoped checkbox */
+  --vsg-badge: var(--sc-standard-height, 44px);        /* Standard square badge; JS syncs from the tier-scoped badge */
+  --vsg-thumb: calc(var(--vsg-face) * 16 / 9);
+  --vsg-title-pad: 24px;
+  --vsg-glyph-stroke: 2.3;
+  width: 100%; min-width: 0;
+}
+.vsg[data-ratio="1:1"] { --vsg-thumb: var(--vsg-face); }
+.vsg__frame { border: var(--sc-stroke) solid var(--sc-border); border-radius: var(--sc-radius); overflow: hidden; background: #fff; }
+.vsg__toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--sc-space, 4px); padding: calc(var(--sc-standard-height) * .18); border-bottom: var(--sc-stroke) solid var(--sc-border); background: #fff; }
+.vsg__ratio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border: var(--sc-standard-stroke) solid #000; border-radius: var(--sc-standard-radius); }
+.vsg__ratio .sc-control { min-width: calc(var(--sc-standard-height) * 1.25); border: 0; border-radius: 0; }
+.vsg__ratio .sc-control + .sc-control { border-left: var(--sc-standard-stroke) solid #000; }
+.vsg__ratio .sc-control[aria-pressed="true"] { background: var(--sc-secondary); }
+.vsg__count { min-width: 0; color: #000; font: 1000 max(9px, calc(var(--sc-standard-font) * .5))/1 var(--sc-font); text-align: right; text-transform: uppercase; }
+.vsg__viewport { overflow-x: auto; overscroll-behavior-x: contain; }
+.vsg__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* One shared column track set; header and every row inherit it through subgrid. */
+.vsg__grid {
+  display: grid; width: 100%; min-width: max-content; background: #fff;
+  grid-template-columns:
+    calc(var(--vsg-badge) + var(--sc-stroke))
+    calc(var(--vsg-face) + var(--sc-stroke))
+    calc(var(--vsg-thumb) + var(--sc-stroke))
+    var(--vsg-col-title, max-content)
+    calc(var(--vsg-face) * 2.2)
+    calc(var(--vsg-face) * 2.9);
+}
+.vsg__head, .vsg__body, .vsg__row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: stretch; }
+.vsg__cell { box-sizing: border-box; min-width: 0; min-height: 0; overflow: hidden; border-right: var(--sc-stroke) solid var(--sc-border); border-bottom: var(--sc-stroke) solid var(--sc-border); }
+.vsg__row > .vsg__cell:last-child { border-right: 0; }
+
+/* Header: face = rail size, plus the seam stroke (same contract as the module header). */
+.vsg__head { height: calc(var(--sc-rail-size) + var(--sc-stroke)); background: var(--sc-primary); }
+.vsg__head-cell {
+  display: grid; place-items: center; height: calc(var(--sc-rail-size) + var(--sc-stroke)); padding: 0 calc(var(--sc-standard-height) * .27);
+  background: var(--sc-primary); color: #000; font: var(--sc-weight) var(--sc-font-size)/1 var(--sc-font);
+  text-transform: var(--sc-case, uppercase); white-space: nowrap; -webkit-text-stroke: var(--sc-text-stroke) currentColor;
+}
+.vsg__head-rail { padding: 0; place-items: start stretch; background: var(--sc-secondary); }
+.vsg .vsg__head-rail > .sc-rail { width: 100%; min-width: 0; max-width: none; height: var(--sc-rail-size); min-height: var(--sc-rail-size); max-height: var(--sc-rail-size); border-right: 0; }
+.vsg__head-select { padding: 0; }
+.vsg__head-glyph { padding: 0; }
+.vsg__head-glyph svg { width: min(var(--sc-icon-size, var(--sc-font-size)), 90%); height: min(var(--sc-icon-size, var(--sc-font-size)), 90%); fill: none; stroke: currentColor; stroke-width: var(--sc-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.vsg .vsg__head-select .vsg__checkbox { width: 100%; min-width: 100%; height: 100%; min-height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0; background: var(--sc-primary); }
+
+/* Body rows: Supreme face + one seam stroke. */
+.vsg__asset { height: calc(var(--vsg-face) + var(--sc-stroke)); background: #fff; will-change: transform; }
+.vsg__asset:last-child { height: var(--vsg-face); }
+.vsg__asset:last-child > .vsg__cell { border-bottom: 0; }
+.vsg__asset.is-selected > .vsg__cell--name, .vsg__asset.is-selected > .vsg__cell--source { background: color-mix(in srgb, var(--sc-primary) 25%, #fff); }
+
+/* Column 1: Standard square badge over a short, wide pin strip; together they equal the Supreme row face. */
+.vsg__cell--pt { display: grid; grid-template-rows: var(--vsg-badge) minmax(0, 1fr); background: #fff; }
+.vsg .vsg__cell--pt > .sc-control.sc-square-icon-badge { width: 100%; max-width: none; min-width: 0; height: 100%; min-height: 0; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--sc-primary); color: #000; }
+.vsg__pin { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-top: var(--sc-stroke) solid var(--sc-border); border-radius: 0; background: #fff; color: #000; cursor: pointer; transition: background-color 150ms ease; }
+.vsg__pin:hover { background: color-mix(in srgb, var(--sc-secondary) 35%, #fff); }
+.vsg__pin-glyph { display: block; width: 18px; height: 11px; max-height: 90%; fill: none; stroke: currentColor; stroke-width: var(--vsg-glyph-stroke); stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms cubic-bezier(.2,.8,.2,1), fill 150ms ease; }
+.vsg__pin[aria-pressed="true"], .vsg__pin[aria-pressed="true"]:hover { background: #000; color: #fff; }
+.vsg__pin[aria-pressed="true"] .vsg__pin-glyph { fill: currentColor; transform: scale(1.1); }
+.vsg__pin:focus-visible { outline: var(--sc-focus) solid var(--sc-secondary); outline-offset: calc(var(--sc-stroke) * -1); }
+
+/* Column 2: Supreme X checkbox fills its cell. */
+.vsg__cell--select { display: flex; }
+.vsg .vsg__checkbox.sc-binary-choice.is-x-checkbox { flex: 1 1 auto; align-self: stretch; width: 100%; min-width: 100%; height: 100%; min-height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--sc-primary); }
+.vsg .vsg__checkbox.sc-binary-choice.is-x-checkbox.is-on { background: var(--sc-secondary); }
+.vsg__checkbox:focus-visible { outline: var(--sc-focus) solid var(--sc-secondary); outline-offset: calc(var(--sc-stroke) * -1); }
+
+/* Column 3: thumbnail with the catalog index badge. */
+.vsg__cell--preview { position: relative; display: flex; padding: 0; }
+.vsg__thumbnail { display: block; flex: none; width: 100%; height: 100%; min-width: 0; min-height: 0; margin: 0; overflow: hidden; border: 0; border-radius: 0; aspect-ratio: auto; }
+.vsg__thumbnail.sc-thumbnail-container::after { border: 0; border-radius: 0; }
+.vsg__thumbnail .sc-thumbnail-container__media { position: absolute; inset: 0; }
+.vsg__index { position: absolute; top: 0; left: 0; z-index: 3; display: grid; place-items: center; min-width: 14px; height: 16px; padding: 0 3px; border-radius: 0 0 4px 0; background: #000; color: #fff; font: 1000 12px/1 var(--sc-font); pointer-events: none; }
+
+/* Column 4: two-line title plus Video Catalog icon badges. Width is fitted in JS to the longest title. */
+.vsg__cell--name { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; background: #fff; }
+.vsg__title {
+  align-self: end; min-width: 0; padding: 3px calc(var(--vsg-title-pad) / 2) 0; overflow: hidden;
+  color: #000; font: 1000 calc(var(--sc-font-size) * .42)/1 var(--sc-font); text-transform: uppercase; -webkit-text-stroke: .35px #000;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; text-wrap: balance;
+}
+.vsg__meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; width: max-content; min-width: 100%; padding: 2px calc(var(--vsg-title-pad) / 2) 3px; overflow: hidden; }
+
+/* Column 5: three stacked spectrum tags, radius removed. */
+.vsg__cell--tags { padding: 0; background: #fff; }
+.vsg__tags { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.vsg__tag-slot { display: flex; align-items: stretch; min-width: 0; min-height: 0; height: 100%; overflow: hidden; }
+.vsg .vt-studio-spectrum-tag.vsg__tag { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; max-width: none; height: 100%; min-height: 0; max-height: 100%; margin: 0; padding: 0 3px; overflow: hidden; border-radius: 0; box-sizing: border-box; line-height: 1; white-space: nowrap; }
+
+/* Column 6: source. */
+.vsg__cell--source { display: grid; place-items: center; background: #fff; color: #000; font: 1000 calc(var(--sc-font-size) * .58)/1 var(--sc-font); text-transform: uppercase; -webkit-text-stroke: .5px currentColor; }
+
+@media (prefers-reduced-motion: reduce) { .vsg__pin, .vsg__pin-glyph { transition: none; } }
+@media (max-width: 700px) { .vsg__toolbar { flex-wrap: wrap; } .vsg__count { flex: 1 1 auto; } }
