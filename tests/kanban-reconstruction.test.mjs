@@ -65,8 +65,8 @@ test("A10 and B6 use a new divided Studio primitive, never Bar Toggle or its cel
   assert.match(html, /function studioDivision\(/);
   assert.match(html, /function wireDivision\(/);
   assert.match(html, /\.sv-division-segment/);
-  assert.match(html, /\.sv-division-segment\\[data-active=true\\]\\{background:#000/);
-  assert.match(html, /background:color-mix\\(in srgb,#fff 50%,var\\(--pair-a\\)\\)/);
+  assert.match(html, /\.sv-division-segment\[data-active=true\]\{background:#000/);
+  assert.match(html, /background:color-mix\(in srgb,#fff 50%,var\(--pair-a\)\)/);
   assert.match(html, /const buttons=\$\$\('\.sv-division-segment\[aria-pressed\]',root\)/);
   assert.match(html, /role=\"\$\{editable\?'group':'img'\}\"/);
 });
