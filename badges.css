@@ -138,7 +138,7 @@
   max-width:100%;
   margin:0;
   padding:0 var(--vt-sl-tag-pad);
-  overflow:hidden;
+  overflow:visible;
   border:var(--vt-sl-tag-border) solid color-mix(in srgb,var(--vt-spectrum-tag-text) 50%,var(--vt-spectrum-tag-fill));
   border-radius:var(--vt-sl-tag-radius);
   background:var(--vt-spectrum-tag-fill);
