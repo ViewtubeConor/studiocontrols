@@ -6,6 +6,119 @@
     ? Math.min(8, Math.max(...[min, max, step].map(value => (String(value).split(".")[1] || "").length)))
     : Math.max(0, Math.min(8, Number(precision) || 0));
 
+
+  function createSliderValueReadout(label = "Slider value") {
+    const readout = document.createElement("output");
+    readout.className = "sc-slider-readout";
+    readout.setAttribute("aria-live", "off");
+    readout.setAttribute("aria-label", label + " current value");
+    readout.dataset.studioElement = "slider-value-readout";
+    readout.dataset.geometryException = "wide-readout-1-75";
+    return readout;
+  }
+
+  // Shared by Slider and StudioFillBar so the counter rail, hold-repeat
+  // behavior, and numeric readout remain one canonical implementation.
+  function createSliderValueRail({ side, disabled = false, min = 0, max = 100, step = 1, getValue, setValue }) {
+    return window.StudioChevronButtons.createRail({
+      side,
+      directions: ["up", "down"],
+      railLabel: "Slider value adjustment",
+      sliderRail: true,
+      disabled: direction => disabled || (direction === "up" ? getValue() >= max : getValue() <= min),
+      onStep: (delta, _event, button) => {
+        if (button._didRepeat) { button._didRepeat = false; return; }
+        setValue(getValue() + delta * step);
+      },
+      onButton: (button, _direction, delta) => {
+        const action = delta > 0 ? "increment" : "decrement";
+        button.dataset.action = action;
+        button.title = action === "increment" ? "Increase value" : "Decrease value";
+        let holdDelay = null, repeatTimer = null;
+        const stopHold = () => {
+          if (holdDelay !== null) window.clearTimeout(holdDelay);
+          if (repeatTimer !== null) window.clearInterval(repeatTimer);
+          holdDelay = null; repeatTimer = null;
+          button.dataset.pressHolding = "false";
+        };
+        button.stopHold = stopHold;
+        button.addEventListener("pointerdown", () => {
+          if (button.disabled) return;
+          button._didRepeat = false;
+          button.dataset.pressHolding = "true";
+          holdDelay = window.setTimeout(() => {
+            button._didRepeat = true;
+            setValue(getValue() + delta * step);
+            repeatTimer = window.setInterval(() => {
+              const current = getValue();
+              const atLimit = delta > 0 ? current >= max : current <= min;
+              if (atLimit) { stopHold(); return; }
+              setValue(current + delta * step);
+            }, 100);
+          }, 350);
+        });
+        ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(type => button.addEventListener(type, stopHold));
+      }
+    });
+  }
+
+  function createSliderValueSplit({
+    layout = "left", value = 50, min = 0, max = 100, step = 1,
+    precision = 0, label = "Progress", onChange = () => {}, disabled = false
+  } = {}) {
+    if (layout !== "left" && layout !== "right") {
+      throw new TypeError("Slider value split layout must be left or right");
+    }
+    min = Number.isFinite(Number(min)) ? Number(min) : 0;
+    max = Number.isFinite(Number(max)) ? Number(max) : 100;
+    if (max < min) [min, max] = [max, min];
+    step = Math.abs(Number(step)) || 1;
+    const decimals = precisionFor(min, max, step, precision);
+    const factor = 10 ** decimals;
+    const normalize = next => {
+      const numeric = Number(next);
+      const safe = Number.isFinite(numeric) ? numeric : min;
+      const stepped = min + Math.round((clamp(safe, min, max) - min) / step) * step;
+      return Math.round(clamp(stepped, min, max) * factor) / factor;
+    };
+    let current = normalize(value);
+    const readout = createSliderValueReadout(label);
+    const paint = () => {
+      const formatted = current.toFixed(decimals);
+      readout.textContent = formatted;
+      readout.value = formatted;
+      readout.setAttribute("aria-valuemin", String(min));
+      readout.setAttribute("aria-valuemax", String(max));
+      readout.setAttribute("aria-valuenow", String(current));
+      readout.title = formatted;
+    };
+    const setValue = next => {
+      if (disabled || !Number.isFinite(Number(next))) return false;
+      const previous = current;
+      current = normalize(next);
+      paint();
+      if (current !== previous) onChange(current, previous);
+      return true;
+    };
+    const rail = createSliderValueRail({
+      side: layout === "left" ? "start" : "end",
+      disabled,
+      min,
+      max,
+      step,
+      getValue: () => current,
+      setValue
+    });
+    paint();
+    return Object.freeze({
+      layout,
+      rail,
+      readout,
+      getValue: () => current,
+      setValue
+    });
+  }
+
   function createStudioSlider({
     id, label = "Slider value", value = 50, min = 0, max = 100, step = 1,
     precision, layout = "left", disabled = false, resetValue: configuredResetValue
@@ -56,12 +169,7 @@
     track.dataset.vtStudioSplitField = "true";
     track.append(range);
 
-    const readout = document.createElement("output");
-    readout.className = "sc-slider-readout";
-    readout.setAttribute("aria-live", "off");
-    readout.setAttribute("aria-label", label + " current value");
-    readout.dataset.studioElement = "slider-value-readout";
-    readout.dataset.geometryException = "wide-readout-1-75";
+    const readout = createSliderValueReadout(label);
 
     // Canonical reset source: StudioRailElements.createResetButton (same as number controls).
     const resetRail = document.createElement("span");
@@ -155,45 +263,15 @@
       return true;
     }
 
-    // Canonical up/down source: StudioChevronButtons.createRail → StudioRailElements.createChevronRail.
-    const makeRail = side => window.StudioChevronButtons.createRail({
+    // The canonical rail factory is also used by StudioFillBar.
+    const makeRail = side => createSliderValueRail({
       side,
-      directions: ["up", "down"],
-      railLabel: "Slider value adjustment",
-      sliderRail: true,
-      disabled: direction => disabled || (direction === "up" ? current >= max : current <= min),
-      onStep: (delta, _event, button) => {
-        if (button._didRepeat) { button._didRepeat = false; return; }
-        setValue(current + delta * step, true);
-      },
-      onButton: (button, direction, delta) => {
-        const action = delta > 0 ? "increment" : "decrement";
-        button.dataset.action = action;
-        button.title = action === "increment" ? "Increase value" : "Decrease value";
-        let holdDelay = null, repeatTimer = null;
-        const stopHold = () => {
-          if (holdDelay !== null) window.clearTimeout(holdDelay);
-          if (repeatTimer !== null) window.clearInterval(repeatTimer);
-          holdDelay = null; repeatTimer = null;
-          button.dataset.pressHolding = "false";
-        };
-        button.stopHold = stopHold;
-        button.addEventListener("pointerdown", () => {
-          if (button.disabled) return;
-          button._didRepeat = false;
-          button.dataset.pressHolding = "true";
-          holdDelay = window.setTimeout(() => {
-            button._didRepeat = true;
-            setValue(current + delta * step, true);
-            repeatTimer = window.setInterval(() => {
-              const atLimit = delta > 0 ? current >= max : current <= min;
-              if (atLimit) { stopHold(); return; }
-              setValue(current + delta * step, true);
-            }, 100);
-          }, 350);
-        });
-        ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"].forEach(type => button.addEventListener(type, stopHold));
-      }
+      disabled,
+      min,
+      max,
+      step,
+      getValue: () => current,
+      setValue: next => setValue(next, true)
     });
 
     if (layout === "right") root.append(readout, track, makeRail("end"));
@@ -239,6 +317,9 @@
     return root;
   }
 
+  window.StudioSlider = Object.freeze({ create: createStudioSlider });
+  window.StudioSlider = Object.freeze({ ...window.StudioSlider, createValueSplit: createSliderValueSplit });
+
   const host = document.querySelector("#direct-primitives");
   if (!host || host.querySelector("[data-primitive-family='sliders']")) return;
   const section = document.createElement("section");
@@ -262,5 +343,4 @@
     examples.append(specimen);
   });
   host.append(section);
-  window.StudioSlider = Object.freeze({ create: createStudioSlider });
 })();
