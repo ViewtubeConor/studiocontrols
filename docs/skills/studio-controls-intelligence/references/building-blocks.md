@@ -1,6 +1,6 @@
 # Building blocks and component families
 
-Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For system taxonomy and authoring, see docs/studio-controls-design-system-foundation.md and docs/studio-controls-authoring-guide.md. Elements, primitives, component families, modules and Compositions are distinct levels; do not create a duplicate merely to obtain a different presentation.
+Use this as a reuse index, not proof that an API or variant is currently implemented. Verify source and tests before claiming support. For global rules, see `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`; for authoring workflow, see `docs/studio-controls-authoring-guide.md` and `references/agent-operating-manual.md`. Elements, primitives, implementation components, component families, modules and compositions have distinct responsibilities; do not create a duplicate merely to obtain a different presentation.
 
 ## Direct primitive family
 
@@ -69,7 +69,7 @@ Unknowns remain unknown. Do not infer unsupported tiers or behavior from screens
 
 **Building block is a reuse role, not an additional taxonomy level.** An existing Element, primitive, component, module, or composition becomes a building block when it is deliberately reused as a part of a larger design. Reuse does not change the source object's identity, API, tier origin, ownership, or classification.
 
-Use the repository's design-system foundation as the authority for global taxonomy. This index supplies the practical crosswalk below; it does not create a competing hierarchy.
+Use this crosswalk with the Global Source of Truth and specialist contracts. It clarifies terminology and routes work; it does not create a second normative hierarchy.
 
 | Term | Classification or role | Working definition | Boundary |
 |---|---|---|---|
