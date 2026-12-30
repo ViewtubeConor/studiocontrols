@@ -20,8 +20,9 @@ StudioRailElements owns:
 - Disclosure rail markup and disclosure button creation.
 - Reset button creation.
 - Icon button creation.
-- Download Arrow Rail Button creation, reusing the canonical icon-button factory and shared Fill Bar download glyph/motion.
-- Toolbox Transform Rail Button creation, including paired outward/inward four-arrow glyphs and disclosure state.
+- Download Split Icon creation, reusing the canonical icon-button factory and shared download glyph/keyframes.
+- Four-Arrow Attention Toggle creation, including paired outward/inward glyphs and reversible disclosure state.
+- Four-Arrow Continuous Animation creation as a separate looping specimen.
 
 StudioChevronButtons is intentionally a thin adapter that delegates to StudioRailElements.createChevronRail. Do not add a second rail builder to it.
 
@@ -100,13 +101,13 @@ Decorative icon rail markup is aria-hidden; do not use it as the only accessible
 
 ### Download Arrow Rail Button
 
-`StudioRailElements.createDownloadButton(options)` returns a reusable native square icon-action button built on `createIconButton()`. It reuses the exact download tray and arrow paths used by the Fill Bar split-left Download action. Activation starts a three-second arrow cycle (3px up, center, 3px down) and restarts that window on re-activation. The button uses the canonical rail-element face, icon, focus and disabled tokens; it does not own a split-shell border or local tier sizing.
+`StudioRailElements.createDownloadButton(options)` returns a reusable native square icon-action button built on `createIconButton()`. It reuses the exact download tray and arrow paths used by the Fill Bar split-left Download action. Activation runs three 1.5-second cycles (4.5 seconds total; 3px up, center, 3px down) and restarts cleanly on re-activation. The button uses canonical rail-element face, icon, focus and disabled tokens; it does not own a split-shell border or local tier sizing.
 
-The Fill Bar and standalone Download Arrow consume one shared `sc-download-arrow-cycle` keyframe definition in `studio-rail-elements.css`. Reduced-motion preferences suppress the animation for both consumers. The gallery registers the standalone button in Elements → Rail Elements, subgroup 03, with all-eight-tier support.
+The Fill Bar and standalone Download Split Icon share the `sc-download-arrow-cycle` keyframe definition, but have independent timing: the standalone specimen runs 1.5s × 3, while Fill Bar retains its 3s infinite loop. Reduced-motion preferences suppress the animation for both consumers. The standalone button is registered in Elements → 03 Rail Elements with all-eight-tier support.
 
 See `docs/studio-download-arrow-rail-element.md` for the dedicated element contract.
  
-### Toolbox Transform Rail Button
+### Four-Arrow Attention Toggle
 
 `StudioRailElements.createToolboxTransformButton(options)` returns one native square rail-section disclosure button. It owns the four-arrow outward/inward glyph states and exposes `aria-expanded`, `getExpanded()`, `setExpanded(value)`, `setDisabled(value)`, and `onChange(expanded, event, button)`.
 
@@ -115,6 +116,10 @@ See `docs/studio-download-arrow-rail-element.md` for the dedicated element contr
 - The motion never changes the button's geometry.
 - Reduced-motion preferences remove transitions without changing the disclosure state.
 - The Elements gallery displays the button alone; the gallery does not create a mock split-rail composition or duplicate its styling.
+
+### Four-Arrow Continuous Animation
+
+`StudioRailElements.createToolboxTransformSpinButton()` returns the separate continuously looping four-arrow specimen used by O3 **Four-Arrow Continuous Animation**. Keep it explicitly labelled as continuous motion; it is not the default toggle and must not replace the stationary/reversible Attention Toggle specimen.
 
 ## 7. State and motion
 
@@ -168,4 +173,4 @@ These source tests verify the single factory, canonical token ratios, 1:1 square
 
 ### Rail Elements library registration
 
-The canonical rail factories also mount a dedicated direct-child section with `data-primitive="StudioRailElements"` inside `#direct-primitives`. The Elements group consumes that section as its own **Rail Elements** subgroup. Every gallery row is built from the shared rail factory and shows one standalone primitive in its own stage; do not place rail primitives in the general Reusable Elements gallery or wrap them in invented split-rail compositions. The Toolbox Transform Rail Button belongs here and is rendered by `createToolboxTransformButton`.
+The canonical rail factories mount a dedicated direct-child section with `data-primitive="StudioRailElements"` and `data-subgroup="03"` inside `#direct-primitives`. The Elements group consumes it as **03 Rail Elements**. Every specimen is a standalone row using the shared reusable-element copy/stage structure, canonical typography and spacing, and black border/separator treatment. The Download Split Icon, Four-Arrow Attention Toggle and Four-Arrow Continuous Animation belong here—not in the general Reusable Elements gallery or an invented split-rail composition.

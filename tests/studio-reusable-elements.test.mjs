@@ -68,7 +68,9 @@ test("canonical rail primitives are catalogued in the dedicated Rail Elements su
     "disclosure-rail-button",
     "reset-rail-button",
     "icon-rail-button",
-    "toolbox-transform-rail-button"
+    "download-arrow-rail-button",
+    "toolbox-transform-toggle-rail-button",
+    "toolbox-transform-spin-rail-button"
   ]) assert.ok(source.includes(id), "missing Rail Elements specimen: " + id);
   for (const factory of [
     "iconRailMarkup",

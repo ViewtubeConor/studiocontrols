@@ -16,7 +16,7 @@ test("StudioRailElements exposes one accessible disclosure button with outward a
   assert.match(source, /getExpanded/);
   assert.match(source, /setExpanded/);
   assert.match(source, /setDisabled/);
-  const factory = source.slice(source.indexOf("function createToolboxTransformButton"), source.indexOf("// Canonical two-section AM/PM split rail."));
+  const factory = source.slice(source.indexOf("function createToolboxTransformButton"), source.indexOf("function createToolboxTransformSpinButton"));
   assert.doesNotMatch(factory, /aria-pressed/);
 });
 
@@ -41,13 +41,18 @@ test("Toolbox transform is catalogued only in the dedicated Rail Elements subgro
   const groups = await read("../library-groups.js");
   assert.match(groups, /id: "elements"[\s\S]*?StudioRailElements/);
   assert.match(rail, /createToolboxTransformButton/);
-  assert.match(rail, /toolbox-transform-rail-button/);
-  assert.match(rail, /Toolbox Transform Rail Button/);
-  assert.match(rail, /motion: "toolbox-spin-fade-600ms"/);
+  assert.match(rail, /toolbox-transform-toggle-rail-button/);
+  assert.match(rail, /Four-Arrow Attention Toggle/);
+  assert.match(rail, /motion: "toolbox-toggle-spin-600ms"/);
+  assert.match(rail, /toolbox-transform-spin-rail-button/);
+  assert.match(rail, /Four-Arrow Continuous Animation/);
+  assert.match(rail, /motion: "toolbox-spin-fade-loop-1200ms"/);
   assert.doesNotMatch(reusable, /toolbox-transform-rail-button/);
   assert.doesNotMatch(reusable, /split-icon-rail-cell/);
-  assert.match(architecture, /Toolbox Transform Rail Button/);
-  assert.match(authoring, /toolbox-transform-rail-button/);
+  assert.match(architecture, /Four-Arrow Attention Toggle/);
+  assert.match(architecture, /Four-Arrow Continuous Animation/);
+  assert.match(authoring, /toolbox-transform-toggle-rail-button/);
+  assert.match(authoring, /toolbox-transform-spin-rail-button/);
   assert.match(railContract, /createToolboxTransformButton/);
 });
 
@@ -58,6 +63,14 @@ test("Elements group receives a dedicated Rail Elements subgroup with the standa
   assert.match(source, /section\.dataset\.primitive = "StudioRailElements"/);
   assert.match(source, /<h2>Rail Elements<\/h2>/);
   assert.match(source, /createToolboxTransformButton/);
-  assert.match(source, /toolbox-transform-rail-button/);
+  for (const id of [
+    "download-arrow-rail-button",
+    "toolbox-transform-toggle-rail-button",
+    "toolbox-transform-spin-rail-button"
+  ]) assert.match(source, new RegExp(id));
+  assert.match(source, /section\.dataset\.subgroup = "03"/);
+  assert.match(source, /section\.dataset\.subgroupTitle = "Rail Elements"/);
+  assert.match(source, /row\.className = "sc-reusable-element"/);
+  assert.match(source, /stage\.className = "sc-reusable-element__stage"/);
   assert.match(source, /preview\.dataset\.elementPreview = id/);
 });
