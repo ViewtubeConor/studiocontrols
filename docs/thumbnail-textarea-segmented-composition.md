@@ -22,7 +22,7 @@ A reusable three-section composition built from the canonical Standard StudioMul
 
 ## Interaction and accessibility
 - Native details/summary owns the outer disclosure.
-- The title editor is a sibling overlay, separate from the summary's disclosure activation.
+- The title editor is a sibling of the details element inside the composition shell, so it remains available while the outer module is collapsed and does not become an interactive descendant of the summary.
 - StudioMultiSectionModule owns the three section headers and their aria-expanded / aria-controls relationships.
 - The existing host delegate owns section toggling; the composition does not add a second toggle handler.
 - Segmented options retain their aria-pressed state and matching detail panels.
