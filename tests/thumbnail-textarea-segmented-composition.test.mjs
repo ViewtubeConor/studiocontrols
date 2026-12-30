@@ -34,7 +34,7 @@ test("title remains visually disguised until hover, focus, or touch activation",
   assert.match(js, /dataset\\.disguisedTitleInput = "true"/);
   assert.match(js, /aria-label="Composition title"/);
   assert.match(css, /:hover/);
-  assert.match(css, /:focus-visible/);
+  assert.ok(css.includes(".sc-title-editing"));
   assert.match(css, /@media\s*\(hover:\s*none\)/);
 });
 
