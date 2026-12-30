@@ -26,6 +26,10 @@ This is an adaptive skill, not a rigid checklist. The agent chooses relevant ref
 
 Classify each assignment as one or more of: Create, Extend, Refine, Repair, Explore, Consolidate, Reorganize, Audit, Migrate, or Maintain. Do not force every task through every mode.
 
+## Agent operating manual
+
+For the required end-to-end sequence when creating, editing, designing, repairing, auditing, composing, or documenting Studio Controls, follow [Agent Operating Manual](references/agent-operating-manual.md). Use [Design Classification Decision Tree](references/design-classification-decision-tree.md) before selecting an architecture, [Design Specification Template](templates/design-specification.md) for material design contracts, and [Verification Gates](references/verification-gates.md) to select and report evidence. These documents route work; the Global Source of Truth and canonical implementation sources retain authority over design values and behavior.
+
 ## Authority and adaptive rules
 
 Classify instructions before applying them:
@@ -43,6 +47,10 @@ Classify instructions before applying them:
 The agent may ignore a flexible rule or irrelevant reference without asking permission. For a material deviation, state the reason and consequences in the work record. Never use discretion to bypass explicit user constraints, hide risk, silently change a protected contract, or claim unperformed verification.
 
 Consult `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` before material design-system work; it is the single normative authority for global defaults, tier metrics, geometry, appearance, interaction states, family defaults and exceptions. `tokens.css` remains the executable token authority. Use `docs/studio-controls-authoring-guide.md` for implementation workflow and specialist references for narrower concerns. See references/adaptive-rule-governance.md. For component creation, read references/primitive-engineering.md and references/component-family-engineering.md; for larger controls and modules, start with references/composition-architecture.md, then load the relevant specialist references: references/composition-design-and-scaling-system.md, references/composition-ownership-and-layout.md, references/composition-sizing-resolver.md, references/composition-testing-and-visual-qa.md, and references/interactive-checklist-case-study.md when applicable.
+
+## Taxonomy and building-block discovery
+
+Before creating or combining designs, consult [Building Blocks](references/building-blocks.md) for the classification crosswalk, reuse-first scan, strict Compound criteria, and relationship terminology. Use the specialist Element, primitive, family, and composition references for detailed contracts; do not duplicate their rules in a new overview.
 
 ## Elements engineering
 
@@ -85,7 +93,7 @@ For behavior changes, use test-driven development: demonstrate the failing behav
 
 ## Design-system foundation and creative intelligence
 
-The repository's three design-system documents are the shared normative reference layer:
+The repository's shared design-system documentation has distinct roles:
 
 - `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` — the single normative authority for global defaults, eight tiers, geometry, appearance, interaction, family defaults and exceptions.
 - `docs/studio-controls-authoring-guide.md` — source-first workflow for authoring, extending, repairing, consolidating and verifying the standalone library.
@@ -93,7 +101,7 @@ The repository's three design-system documents are the shared normative referenc
 
 Use these documents together; they are complementary, not competing implementations. `tokens.css` remains the canonical executable token source. The current eight global tiers are Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. README and historical rebuild documents may contain five-tier snapshots; those are stale descriptions, not authority to restrict the current system. Do not duplicate tier values into another runtime registry or infer family support from the global ladder.
 
-The foundation establishes the taxonomy: Elements are reusable design/interaction features; primitives are complete semantic controls; components implement stable contracts; families group related components; modules and Compositions coordinate children. The inventory has one primary placement per specimen, with secondary cross-classification pointing to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
+The taxonomy and reuse crosswalk live in [Building Blocks](references/building-blocks.md), with Element-specific admission and source rules in [Element Architecture](references/element-architecture.md) and [Elements Design & Authoring System](references/elements-design-and-authoring-system.md). A building block is a reuse role, not another taxonomy level. Keep Elements, primitives, components, families, modules, compositions, tools, and specimens distinct. A specimen has one primary inventory placement; secondary classifications point to the same specimen. Publisher Bar remains Dropdowns-first and Composition-second.
 
 Migrate, do not discard, the earlier creative system:
 - DNA card and building-block reuse scan.
