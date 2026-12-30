@@ -24,9 +24,9 @@ This change extracts the following source designs into reusable Studio Controls 
 - `StudioVaultComponents.createProgressBar(kind, value, label)` is the canonical Progress Bar factory. Import uses the same factory; it must not fork its track or value rendering.
 - The Drop Zone surface is a standalone element and is reused in the Import composition. The import workflow owns orchestration, selected-file summary, skipped count and retry behavior.
 - Workbench Slider Bars are five individually catalogued range-bar elements (`Brightness`, `Contrast`, `Saturate`, `Warmth`, `Sharpen`) built by one canonical `createWorkbenchSlider` factory.
-- The aspect-ratio selector is a new visual variant. It must not alter the existing text, split-left, multi-select or icon-only segmented families.
+- The aspect-ratio selector reuses the exact existing `.sc-segmented-group` / `.sc-segmented-row` / `.sc-segment-option` structure, global typography, selected/focus states, shared divider borders, responsive row packing and keyboard behavior. Its only visual exception is `data-segment-variant="rounded-shared-divider"`, which applies the canonical inset corner radius to every segment. Do not create a second segmented-control implementation.
 - A Storyboard Thumbnail is a module. The reel only arranges thumbnail modules and owns horizontal overflow/reordering if that behavior is added.
-- Color Picker Row and Spectrum Strip are intentionally distinct: the picker has separated square hit targets and one selected swatch; the spectrum is a continuous strip with flush adjoining cells.
+- Color Picker Row and Spectrum Strip are intentionally distinct: each picker choice reuses the canonical `.sc-square-icon-button` square shell and active-tier dimensions; the row scrolls horizontally rather than shrinking the buttons. The Spectrum Strip reuses the full-width `.sc-control` perimeter and exact `var(--sc-height)` control height, with flush adjoining cells inside.
 - The Spectrum Strip excludes tag groups and drop-tag surfaces from donor section 13.
 
 ## Global system inheritance
@@ -47,7 +47,7 @@ Supports keyboard activation, file selection and drag/drop feedback. File/folder
 Range input, -100..100, step 1, value output synchronized on input. The label and output remain legible at supported tiers. Micro behavior requires an explicit compact label strategy if the label column would consume the track.
 
 ### Aspect-Ratio Segmented Buttons
-Exclusive values: `free`, `16:9`, `1:1`, `9:16`. Use native buttons and `aria-pressed`. Keep shared vertical separators and rounded individual segment perimeters. Do not overlap borders with negative margins or introduce double-thickness dividers. Preserve the existing segmented component family and its keyboard behavior.
+Exclusive values: `free`, `16:9`, `1:1`, `9:16`. Use native buttons and `aria-pressed`. Reuse the existing segmented-control DOM and behavior exactly. Keep its shared vertical separators and apply only the rounded individual segment corner treatment. Do not overlap borders with negative margins or introduce double-thickness dividers. Preserve global tier sizing, selected/focus states, responsive packing and keyboard behavior.
 
 ### Storyboard Thumbnail
 Inputs: beat number, media content/URL, optional label. The media window is always 16:9. The module does not own reel layout. The reel may arrange multiple modules and scroll horizontally on narrow screens.
