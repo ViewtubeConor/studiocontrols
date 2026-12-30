@@ -11,6 +11,7 @@ const docs=readFileSync(new URL("../docs/vault-studio-components.md",import.meta
 test("Vault component renderer loads before library grouping",()=>{
  assert.ok(html.indexOf("./vault-studio-components.js")<html.indexOf("./library-groups.js"));
  assert.ok(html.includes("./vault-studio-components.css"));
+ assert.match(groups,/secondaryReferences:\s*\[[^\]]*Workbench Slider Bars/s);
 });
 test("all requested source designs have independent canonical specimen identities",()=>{
  for(const id of ["progress-","color-picker-row","spectrum-strip","drop-zone-element","aspect-ratio-segmented","storyboard-thumbnail","import-dropzone-layout","storyboard-reel"]) assert.ok(app.includes('"'+id+'"'),"missing "+id);
