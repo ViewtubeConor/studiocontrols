@@ -72,8 +72,8 @@ button.sv-split:active{background:color-mix(in srgb,#fff 50%,var(--pair-a))}
 .sv-mod-rail{display:grid;place-items:center;background:var(--pair-b);color:#000;overflow:hidden;-webkit-text-stroke:0}
 .sv-mod-head[data-split=left]>.sv-mod-rail:first-child,.sv-mod-head[data-split=double]>.sv-mod-rail:first-child{border-right:var(--stroke) solid #000}
 .sv-mod-head[data-split=right]>.sv-mod-rail:last-child,.sv-mod-head[data-split=double]>.sv-mod-rail:last-child{border-left:var(--stroke) solid #000}
-.sv-mod-title{display:flex;align-items:center;padding:0 6px;min-width:0}
-.sv-mod-body{padding:8px;background:#fff;color:#000}
+.sv-mod-title{display:flex;align-items:center;padding:0 var(--pad);min-width:0}
+.sv-mod-body{padding:var(--pad);background:#fff;color:#000}
 .sv-count{font-size:calc(var(--fs)*.75);-webkit-text-stroke-width:calc(var(--ts)*.8)}
 
 /* ---- spectrum tag (library geometry) + legibility variant ---- */
