@@ -1,4 +1,4 @@
-/* C5 Stat Grid — composition owns grid layout; child tiers own their metrics. */
+/* C5 Stat Grid — composition owns arrangement; each cell is a canonical badge. */
 .sc-stat-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -10,57 +10,52 @@
   background:var(--sc-border);
   overflow:hidden;
 }
-.sc-stat-card {
+.sc-stat-badge {
   display:grid;
-  grid-template-columns:calc(var(--sc-height) - var(--sc-stroke) * 2) minmax(0,1fr);
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);
   align-items:stretch;
   width:100%;
   min-width:0;
-  height:calc(var(--sc-height) - var(--sc-stroke) * 2);
-  min-height:0;
   background:var(--sc-primary);
-  color:#000;
 }
-.sc-stat-card > .sc-stat-rail {
-  width:100%;
-  min-width:0;
+.sc-stat-badge > .sc-rail {
+  grid-row:1;
+  grid-column:1;
+  width:var(--sc-rail-size);
+  min-width:var(--sc-rail-size);
+  max-width:var(--sc-rail-size);
   height:100%;
-  min-height:0;
   border-right:var(--sc-stroke) solid var(--sc-border);
-  background:var(--sc-secondary);
 }
-.sc-stat-face {
+.sc-stat-badge-face {
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:calc(var(--sc-height) * .04);
+  align-items:center;
+  gap:0;
+  grid-row:1;
+  grid-column:2;
   min-width:0;
-  padding:0 calc(var(--sc-height) * .2);
-  color:#000;
+  padding:0 calc(var(--sc-height)*.181818);
+  text-align:center;
 }
-.sc-stat-value,
-.sc-stat-label {
+.sc-stat-badge-value,
+.sc-stat-badge-label {
   display:block;
   min-width:0;
-  margin:0;
-  padding:0;
-  font-family:var(--sc-font);
-  font-size:var(--sc-font-size);
-  font-weight:var(--sc-weight);
-  line-height:1;
-  letter-spacing:-.02em;
-  text-transform:uppercase;
-  white-space:nowrap;
+  max-width:100%;
   overflow:hidden;
+  white-space:nowrap;
   text-overflow:clip;
-  -webkit-text-stroke:var(--sc-text-stroke) currentColor;
+  font:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  -webkit-text-stroke:inherit;
 }
-.sc-stat-label {
-  -webkit-text-stroke-width:calc(var(--sc-text-stroke) * .3);
-}
-@media (max-width:720px) {
+@media(max-width:720px) {
   .sc-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-@media (max-width:360px) {
+@media(max-width:360px) {
   .sc-stat-grid { grid-template-columns:minmax(0,1fr); }
 }
