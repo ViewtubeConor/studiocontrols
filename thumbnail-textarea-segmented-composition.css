@@ -1,5 +1,5 @@
-/* Composition layout only. Header, disclosure rails, inner sections and children
-   retain their canonical Studio Controls contracts. */
+/* Composition arrangement only. All primitives retain their canonical
+   Standard-tier geometry, typography, rails, focus and interaction rules. */
 .sc-thumbnail-textarea-segmented-composition {
   position:relative;
   isolation:isolate;
@@ -16,50 +16,23 @@
   overflow:hidden;
 }
 .sc-thumbnail-textarea-segmented-composition > .sc-module-body > .sc-composition-interior {
-  --sc-height:var(--sc-medium-height);
-  --sc-stroke:var(--sc-medium-stroke);
-  --sc-radius:var(--sc-medium-radius);
-  --sc-font-size:var(--sc-medium-font);
-  --sc-text-stroke:var(--sc-medium-text-stroke);
-  --sc-icon-stroke:var(--sc-medium-icon-stroke);
-  --sc-inner-section-rail:var(--sc-medium-height);
-  --sc-module-body-inset:0px;
-  display:flex;
-  flex-direction:column;
+  display:block;
   width:100%;
   min-width:0;
   min-height:0;
   margin:0;
-  padding:0;
-  border:0;
-  gap:0;
 }
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section {
-  width:100%;
-  margin-inline:0;
-  flex:0 0 auto;
-  width:100%;
-  min-width:0;
-  margin:0;
-}
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel {
+
+/* The first multi-section body is a full-bleed 16:9 thumbnail. The module's
+   Standard section header and its shared top divider remain untouched. */
+.sc-thumbnail-textarea-segmented-composition .sc-ms-section[data-section-index="0"] > .sc-ms-panel > .sc-ms-panel-inner {
   box-sizing:border-box;
-  width:100%;
   min-width:0;
-  margin:0;
   padding:0;
-  border:0;
-  border:0;
-  background:#fff;
 }
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section:last-child > .sc-composition-inner-panel {
-  border-bottom:0;
-}
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-section + .sc-composition-inner-section > .sc-inner-section-head {
-  border-top:0;
-}
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-thumbnail-module-preview {
+.sc-thumbnail-textarea-segmented-composition .sc-composition-interior .sc-thumbnail-module-preview {
   display:block;
+  box-sizing:border-box;
   width:100%;
   min-width:0;
   height:auto;
@@ -67,35 +40,58 @@
   padding:0;
   aspect-ratio:16 / 9;
   overflow:hidden;
+  border:0;
+  border-bottom:var(--sc-stroke) solid var(--sc-border);
+  border-radius:0;
 }
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-textarea,
-.sc-thumbnail-textarea-segmented-composition .sc-composition-inner-panel > .sc-module-body-textarea {
-  display:block;
-  box-sizing:border-box;
+
+/* The second section uses the actual StudioTopSplitTextAreaModule body type:
+   a Standard double-split module header joined to the canonical writing field. */
+.sc-thumbnail-textarea-segmented-composition .sc-composition-interior .sc-top-split-textarea-module {
+  display:flex;
+  flex-direction:column;
   width:100%;
   min-width:0;
-  max-width:none;
   margin:0;
   border:0;
   border-radius:0;
 }
-.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content {
+.sc-thumbnail-textarea-segmented-composition .sc-composition-interior .sc-top-split-textarea-module > .sc-module-head {
+  width:100%;
+}
+.sc-thumbnail-textarea-segmented-composition .sc-composition-interior .sc-top-split-textarea-module > .sc-module-body-textarea {
   display:block;
+  box-sizing:border-box;
   width:100%;
   min-width:0;
+  min-height:var(--sc-textarea-min-height);
+  height:var(--sc-textarea-min-height);
   margin:0;
-  padding:0;
 }
+
+/* The final section reuses the canonical thumbnail segmented rail and panels. */
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content,
 .sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content > .sc-thumbnail-module-segments,
 .sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content > .sc-thumbnail-module-detail {
+  display:block;
+  box-sizing:border-box;
   width:100%;
   min-width:0;
   margin:0;
   border-radius:0;
 }
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content > .sc-thumbnail-module-segments {
+  display:flex;
+}
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content .sc-segment-rows,
+.sc-thumbnail-textarea-segmented-composition .sc-composition-segmented-content .sc-segmented-row {
+  width:100%;
+  min-width:0;
+  border-radius:0;
+}
 
-/* The editable title overlays only the center face of the Standard outer header.
-   It does not become a third grid row or alter the canonical header geometry. */
+/* The disguised title overlays only the center face of the Standard outer
+   header. It remains separate from the native summary disclosure control. */
 .sc-thumbnail-textarea-segmented-composition > .sc-composition-title-input {
   position:absolute;
   z-index:3;
