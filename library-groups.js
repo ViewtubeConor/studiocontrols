@@ -40,7 +40,7 @@
       specimens: [
         '[data-primitive="StudioFieldLabel"]',
         '[data-primitive="StudioReusableElements"]',
-        '[data-primitive="StudioRailElements"]',
+        '[data-primitive="StudioRailElements"]',\n        '[data-primitive="StudioInitialsRail"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
         '[data-primitive="StudioVaultElements"]'
