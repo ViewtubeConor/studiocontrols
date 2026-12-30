@@ -28,6 +28,7 @@ test("each boxed setting reuses the canonical round Studio binary switch", async
   const css = await read("vault-card-field-toolboxes.css");
   assert.ok(js.includes('"sc-binary-control sc-binary-switch is-round is-solid"'));
   assert.ok(js.includes("sc-binary-switch-handle"));
+  assert.ok(js.indexOf("sc-binary-switch is-round is-solid") < js.indexOf("sc-vault-setting-label"), "switch must precede its text label inside each box");
   assert.ok(js.includes('aria-checked'));
   assert.ok(js.includes('addEventListener("click"'));
   assert.ok(css.includes(".sc-vault-setting-card"));
