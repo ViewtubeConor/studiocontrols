@@ -20,7 +20,7 @@ test("picker compositions reuse the original palette swatches in a scrollable st
   assert.match(app, /data-geometry.*shared-split|dataset\.geometry\s*=\s*"shared-split"/);
   assert.match(css, /\.sc-vault-color-picker-shell[^}]*height:var\(--sc-height\)/);
   assert.match(css, /\.sc-vault-color-picker-shell[^}]*background:#fff/);
-  assert.match(css, /\.sc-vault-color-picker__viewport[^}]*overflow-x:auto/);
+  assert.match(css, /\.sc-vault-color-picker__viewport>\.sc-vault-color-row[^}]*overflow-x:auto/);
   assert.match(css, /\.sc-vault-color-picker-shell[^}]*var\(--sc-medium-height\)/);
 });
 
