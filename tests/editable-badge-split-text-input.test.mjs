@@ -15,8 +15,8 @@ test("text input subgroup includes editable badge variants for all four split co
   assert.match(family, /SPLITS\.map\(\(split\)/);
   assert.match(family, /data-split="\$\{split\}"/);
   assert.match(family, /editableBadgeInputField/);
-  assert.match(family, /data-editable-badge-input/);
-  assert.match(family, /aria-label="STUDIO UI"/);
+  assert.match(app, /data-editable-badge-input/);
+  assert.match(app, /aria-label="STUDIO UI"/);
 });
 
 test("editable badge input is left aligned and uses global primary fill with black resting text", async () => {
