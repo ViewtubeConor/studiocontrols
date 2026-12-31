@@ -102,7 +102,7 @@ const StudioGlossyEditableInput = (id) => {
   const door = (variant, suffix, title, hint, smoke = false) => `
     <div class="sc-input-variant-group sc-glossy-editable-input-group" data-variant-group="glossy-editable-input-${variant}">
       <div class="sc-family-versions">${title}</div>
-      <div class="sc-glass-input-shell sc-control sc-split-shell sc-split-control" data-glass-input-shell data-glass-input-variant="${variant}" data-glass-input-revealed="false" data-vt-studio-control="true" data-split="left">
+      <div class="sc-glass-input-shell sc-control sc-split-shell sc-split-control" data-geometry="shared-split" data-glass-input-shell data-glass-input-variant="${variant}" data-glass-input-revealed="false" data-vt-studio-control="true" data-split="left">
         ${innerRail("search","start")}
         <span class="sc-glass-input-underlay"><input id="${id}-${suffix}-field" class="sc-input" data-glass-editable-input data-vt-studio-control="true" aria-label="Editable glossy badge text" value="EDITABLE BADGE" autocomplete="off" spellcheck="false"></span>
         ${smoke ? '<span class="sc-glass-input-smoke" data-glass-input-smoke aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ""}
