@@ -808,7 +808,7 @@ function render() {
   const host = document.querySelector("#direct-primitives");
   host.innerHTML = designs.map(([name, title, make, versions], index) => {
     const compositionNames = new Set([
-      "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
+      "StudioGlossyFillBar", "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioContainer",
       "StudioMultiSectionModule", "StudioThumbnailSegmentedModule", "StudioThumbnailTextInputHeaderModule",
       "StudioPanelModule", "StudioSplitRailIconGrid", "StudioUploadFrame", "StudioVideoCatalogDropdown", "StudioSquareIconButton", "StudioSquareIconButtonEffects", "StudioRailElements", "StudioTooltips",
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
