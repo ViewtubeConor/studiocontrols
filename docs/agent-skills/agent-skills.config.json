@@ -5,9 +5,18 @@
   "source": {
     "repository": "https://github.com/mblode/agent-skills",
     "commit": "a9b041ecba47e8ee8aef5e65697a38f999d80b85",
-    "license": "MIT"
+    "license": "MIT",
+    "checkoutPath": "optional/agent-skills-upstream",
+    "skillEntrypointPattern": "optional/agent-skills-upstream/skills/{skill-name}/SKILL.md",
+    "checkoutType": "git-submodule"
   },
-  "modes": ["disabled", "catalog-only", "selective", "integrated", "isolated"],
+  "modes": [
+    "disabled",
+    "catalog-only",
+    "selective",
+    "integrated",
+    "isolated"
+  ],
   "autoLoad": false,
   "autoInstall": false,
   "autoExecuteScripts": false,
