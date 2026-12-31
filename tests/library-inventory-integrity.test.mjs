@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("every library selector is unique and each top-level group is explicitly registered", async () => {
   const source = await read("library-groups.js");
   const registry = source.slice(source.indexOf("const GROUPS = ["), source.indexOf("\n  ];"));
-  const ids = [...registry.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...registry.matchAll(/^\\s{6}id:\\s*"([^"]+)"/gm)].map((match) => match[1]);
   assert.equal(ids.length, 13);
   assert.equal(new Set(ids).size, ids.length, "group IDs must be unique");
 
