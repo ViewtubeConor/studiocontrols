@@ -1,69 +1,53 @@
-# StudioSplitButton — Glass Face Variants
+# StudioSplitButton — Vol IV Glass Variants
 
-**Status:** Implemented on `feature/studio-split-glass-button-variants`; PR review pending.  
-**Classification:** StudioSplitButton primitive family; ten visual variants of the existing button face.  
-**Primary library placement:** Buttons → Split button.  
-**Reference:** `reference-html/buttons/studio-split-glass-variants.html`, derived from the supplied ViewTube Editor Glass Component Library V3 Vol IV Base HTML, section 03 editor button designs and the Vol IV clip surface treatment.
+**Status:** Corrected on `feature/studio-split-glass-button-variants`; PR review pending.  
+**Classification:** Existing StudioSplitButton primitive; ten source-derived face treatments.  
+**Library placement:** Buttons → Split button.  
+**Visual source:** `ViewTube_Editor_Glass_Component_Library_V3_VOL4_BASE.html`, section 01 · 10 clip designs.
 
-## Purpose
+## Source fidelity
 
-Add ten named glossy face treatments to the existing StudioSplitButton without creating a second button primitive or changing the existing split-left, split-right, double-split or none geometry contract.
+The earlier implementation was not faithful: it invented face concepts, added a dark stroke to the gloss divide, and displayed the buttons inside card-like specimen containers. This correction replaces those choices with the actual ten Vol IV clip treatments:
 
-The family keeps one native button as the semantic and perimeter owner. The selected split arrangement continues to use the canonical rail factory and shared split-shell geometry. The ten variants change only the face's material/fill treatment.
+1. Vol IV Canon — cyan gradient, label, dark trim handles.
+2. Dark Trim Pro — purple gradient, duration metadata, dark trim handles.
+3. Spectrum Montage — full spectrum gradient and metadata rail.
+4. Audio Wave — pink gradient, MUSIC label and waveform.
+5. Chapter Clip — warm gradient, chapter number block and title.
+6. Thumbnail Clip — green gradient, thumbnail inset and title.
+7. Status Clip — rose gradient, status dot, approval label and duration.
+8. Range Clip — cyan gradient, in/out time labels and title.
+9. Keyframe Clip — purple gradient, title and keyframe diamonds.
+10. Minimal Glass — spectrum gradient with only trim handles and label.
 
-## Shared glass-face contract
+## Exact glass treatment
 
-Every variant inherits the same material anatomy:
+- One translucent white overlay across the upper 40% of the face.
+- Overlay fill: `rgba(255,255,255,.28)`.
+- The lower edge is a crisp, un-stroked horizontal edge: **no border, no border-bottom, no outline and no faux bevel**.
+- The face is clipped by the shared rounded shell.
+- Original 5px dark trim handles are preserved at the face edges.
+- The visual source's gradient palette and variant-specific content are retained.
+- The split action rail remains the existing Studio rail element, not an extra outline.
 
-- A translucent white highlight covers the upper 40% of the button face.
-- The lower edge of that highlight has one crisp, hard horizontal divide.
-- The highlight and divide are clipped by the existing tier-owned rounded perimeter.
-- The shell retains one canonical outer border; the highlight is not a second frame.
-- No white gap is introduced between the button face and its split rail.
-- The rail, divider, label, typography, focus, selected state and disabled semantics remain owned by the existing Studio Controls sources.
-- The upper highlight is decorative and does not intercept pointer or keyboard input.
+## Row layout
 
-The highlight proportions and opacity are derived from the supplied Vol IV `.clip .h1` / `.glass-btn:before` treatment. The face treatment is an explicitly scoped StudioSplitButton variant family, not a global surface change.
+- One standalone StudioSplitButton per row.
+- Full available row width.
+- No cards, specimen panels, bordered wrappers, background containers or nested stage containers around the buttons.
+- Variant label sits immediately above its button within the same transparent row.
+- No extra split-layout showcase row is appended to the family.
 
-## Variant inventory
+## Shared Studio contracts
 
-| Variant | Reference treatment | Face treatment |
-|---|---|---|
-| 01 · Plain Gloss | Plain Gloss | Primary-to-secondary diagonal gradient |
-| 02 · Left Dock | Left Dock | Dark left docking strip over the gradient |
-| 03 · Right Dock | Right Dock | Reversed diagonal gradient |
-| 04 · Split Action | Split Action | Dark left block and warm gradient action face |
-| 05 · Spectrum Key | Spectrum Key | Twelve-color horizontal spectrum |
-| 06 · Dark Glass | Dark Glass | Primary/secondary gradient with a translucent inset glass edge |
-| 07 · Frost Key | Frost Key | Frosted white-to-primary gradient |
-| 08 · Capsule | Capsule | Hard two-color horizontal face split; global tier radius is retained |
-| 09 · Inset Action | Inset Action | Dark face with a restrained inset lower shade |
-| 10 · Command Bar | Command Bar | Full-width horizontal spectrum gradient |
+The existing native button, split rail, eight global size tiers, shared radius, typography, focus handling and selected/disabled behavior remain inherited. The face has no private size tier or perimeter stroke. This remains one primitive family under Buttons → Split button, not ten separate primitives.
 
-## Ownership and inheritance
+## Ownership
 
-- `app.js` owns the existing `StudioSplitButton` markup factory and the ten named specimen configurations.
-- `studio-controls.css` owns the shared glass highlight, horizontal divide and variant fills.
-- `tokens.css` remains the only authority for the eight global size tiers, border stroke, radius, typography and focus metrics.
-- `StudioRailElements` remains the canonical owner for split icon rails.
-- `library-groups.js` continues to place the single StudioSplitButton specimen in Buttons; no duplicate inventory entry or new subgroup is created.
-- The selected state remains a native `aria-pressed` button state and keeps the existing event delegation.
+- `app.js`: source-derived variant content and standalone one-per-row rendering.
+- `studio-controls.css`: transparent gloss, no-stroke face, trim handles and source-derived face styling.
+- `reference-html/buttons/studio-split-glass-variants.html`: standalone visual comparison reference.
 
-The Capsule color treatment deliberately retains the canonical tier radius. It does not introduce a per-variant capsule-radius exception, because this request is for material/face variants rather than a new global geometry tier.
+## Verification
 
-## Tier and responsive behavior
-
-All eight canonical tiers remain inherited from the active global tier scope: Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The variants do not define private height, stroke, radius, font-size or rail dimensions. The ten-card specimen reflows from five columns to three and then two columns at narrower viewports. A separate four-item row retains the existing none, left, right and double split geometry demonstrations; the controls remain full-row within each specimen cell.
-
-## Verification contract
-
-Verify:
-- Ten unique variant IDs and labels are present.
-- All ten use the same 40% white translucent highlight and hard lower divide.
-- Each uses the existing StudioSplitButton native button, split-right rail and selected-state contract.
-- Global tier changes alter the button shell and rail through the canonical tokens.
-- Selected, keyboard focus and disabled states remain visible and operable.
-- The standalone HTML reference remains directly openable and is indexed.
-
-Automated source-contract tests: `tests/studio-split-glass-buttons.test.mjs`.  
-Visual browser inspection and CI status must be reported separately; a passing source test is not visual certification.
+The source-contract tests verify the ten original Vol IV labels, one standalone button per row, absence of showcase cards, the 40% translucent overlay, absence of a gloss stroke, and inherited shared split geometry. Browser visual inspection is reported separately from automated tests.
