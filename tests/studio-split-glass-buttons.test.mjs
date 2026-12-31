@@ -135,18 +135,21 @@ test("glossy editable input uses a sliding cover and restores the field on blur"
   assert.match(app, /data-glass-input-revealed/);
 });
 
-test("four glossy fill-bar designs expose accessible progress and reversible fill state", async () => {
+test("four glossy fill-bar finishes use the shared StudioFillBar progress engine", async () => {
   const app = await read("../app.js");
-  const css = await read("../studio-controls.css");
+  const renderer = await read("../studio-fillbar.js");
+  const css = await read("../studio-fillbar.css");
   for (const variant of ["prism","segmented","liquid","sweep"]) {
-    assert.ok(app.includes(`data-fillbar-variant="${variant}"`), `missing ${variant} fill bar`);
+    assert.ok(renderer.includes('"' + variant + '"'), "missing " + variant + " fill treatment");
+    assert.ok(css.includes('data-fillbar-treatment="' + variant + '"'), "missing " + variant + " finish");
   }
-  assert.match(app, /role="progressbar"/);
-  assert.match(app, /aria-valuenow/);
-  assert.match(app, /data-glossy-fillbar/);
-  assert.match(app, /fillBar\.dataset\.value/);
-  assert.match(css, /\.sc-glossy-fillbar__fill/);
-  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?sc-glossy-fillbar/);
+  assert.match(app, /data-glossy-fillbar-host/);
+  assert.match(renderer, /createGlossyControl/);
+  assert.match(renderer, /toggleGlossyProgress/);
+  assert.match(renderer, /aria-valuenow/);
+  assert.match(renderer, /DURATION_MS\\s*=\\s*3000/);
+  assert.match(css, /repeating-linear-gradient\\(135deg/);
+  assert.match(css, /prefers-reduced-motion/);
 });
 
 
