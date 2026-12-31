@@ -224,7 +224,7 @@
   animation:sc-fillbar-source-stripe .5s linear infinite;
 }
 @keyframes sc-fillbar-source-stripe {
-  to { background-position:24px 0; }
+  to { background-position:0 0,24px 0; }
 }
 
 /* Prism, Segmented, Liquid and Sweep only alter the fill finish—not the
