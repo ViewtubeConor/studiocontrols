@@ -35,11 +35,11 @@ Layout aliases are stable: A = none, B = left, C = right, D = double. The origin
 - Focus modes affect the outer shell only. They must not recolor the divider, replace the source perimeter, or erase the glossy 3D inset/cast shadows.
 - The glossy rail and text face continue to use the shared split geometry and active Studio size tier.
 
-## Glossy editable badge input
+## Glossy editable badge door
 
-StudioTextInput includes a new glossy badge-reveal variant. At rest, it looks like a glossy Vol IV badge. Activating the cover focuses the canonical Studio text input underneath and slides the cover left beneath the persistent icon rail, like a compact garage-door reveal. When focus leaves the field, the cover returns to its badge position.
+StudioTextInput includes two glossy badge-door variants: a clean reveal and a cartoon-smoke reveal. Both use the canonical `sc-control sc-split-shell sc-split-control` contract and inherit the active global size tier, stroke, radius, split-rail geometry, icon sizing/placement, and text defaults. They intentionally do not declare a local `data-size` or duplicate rail geometry.
 
-The reveal uses the shared `--sc-glass-motion` and `--sc-glass-motion-duration` tokens. Reduced-motion preferences disable the transition.
+On activation, a small LED flashes briefly while the door remains still for 220ms, then the glossy cover slides left over 760ms to reveal the canonical Studio input. The smoke variant releases five soft cartoon cloud puffs from beneath the opening cover. Blurring returns the door to its resting state. Reduced-motion preferences remove the spatial motion, LED flash, and smoke animation.
 
 ## Four glossy fill bars
 
