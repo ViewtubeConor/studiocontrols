@@ -1,19 +1,19 @@
 # Studio Controls — Confirmed Primitive Library Rebuild
 
 **Repository:** ViewtubeConor/studiocontrols  
-**Phase:** 1 — Direct Primitives only  
+**Phase:** 1 — Direct Primitives (first pass complete); 2 — Compositions (added 2026-12-30)  
 **Status:** Source research documented; first implementation and contract-test pass completed; browser parity verification remains open  
 **Upstream reference:** ViewtubeConor/Viewtube, branch `fix/studio-controls-regression-recovery-2026-10-31` (repository default at research time).  
 **Rule:** ViewTube is a visual/behavioral source reference. No upstream runtime dependency is added to this standalone project.
 
 ## Objective
 
-Reconstruct the source-backed Studio design system for exactly five Direct Primitive designs. Prefer the current production token and primitive contracts over old screenshots, historical notes, or the previous standalone prototype. Keep adjacent families and retired accordion patterns out of scope.
+Reconstruct the source-backed Studio design system for exactly five Direct Primitive designs (Phase 1). Prefer the current production token and primitive contracts over old screenshots, historical notes, or the previous standalone prototype. Keep adjacent families and retired accordion patterns out of Phase 1 scope; compositions are covered by Phase 2 below.
 
 ## Five designs and source-supported variants
 
 1. **StudioSplitButton** — one native button owns the single outer perimeter; shared split-face anatomy supports `none`, `left`, `right`, and `double`. This standalone API absorbs the old `StudioButton`/split-button naming family per D1; rails are decorative spans inside the button, never separate nested buttons.
-2. **StudioTextInput** — one native input family with `simple`, `floating-label`, and `fixed-label` presentations. It is not a generic split-rail input; `StudioSplitLeftTextInput` and SideTextCounter are adjacent source families and remain excluded.
+2. **StudioTextInput** — one native input family with `simple`, `floating-label`, and `fixed-label` presentations. It is not a generic split-rail input; `StudioSplitLeftTextInput` and SideTextCounter are adjacent source families and are outside Phase 1.
 3. **StudioDropdown** — one single-select listbox family. The standalone preview exposes four shared-shell rail arrangements: `none` (inline chevron), `left` (leading secondary icon rail + inline chevron), `right` (trailing chevron rail), and `double` (leading icon + trailing chevron rails). The upstream production API specifically names `default`, `simple`, and `split-left`; `split-left` is the double-rail icon/chevron composition. The other two preview arrangements are compositions of the same documented shell, not claims that the upstream API exports four split enum values.
 4. **StudioTopSplitModule** — non-collapsing header/body module with `none`, `left`, `right`, and `double` header layouts; `default` and `accent` header tones. Its body is a distinct white region.
 5. **StudioCollapsingTopSplitModule** — production collapsing counterpart, built with native `details/summary` semantics. The disclosure is a trailing secondary rail for `none` and `left`; `left` additionally has its leading icon rail. `right` has one trailing disclosure rail; `double` has leading and trailing rails. It is not the retired split-rail accordion.
@@ -94,6 +94,15 @@ Inspected from the ViewTube repository default branch at research time. File blo
 
 The canonical stylesheet is not a single file: `studio-control-entry.css` imports generated variables, shared system/core, split foundation, fields, refinements and final geometry layers. The standalone project intentionally condenses the behavior into one owned stylesheet but must not reproduce the upstream late-override cascade.
 
+## Phase 2 — Compositions
+
+Added 2026-12-30. Phase 2 admits compositions built from existing Studio Controls building blocks. It does not change the five Phase 1 primitives.
+
+- **StudioVaultSplitGrid (Vault Split Rail Grid)** — specified in [vault-split-grid.md](vault-split-grid.md); source in `vault-split-grid.js` and `vault-split-grid.css`.
+- **Modes:** the same composition replaces the Vault page designs in grid, masonry and list modes.
+- **Short-row list variant:** for list mode, rows are much shorter. The type badge and pin strip are hidden, and smaller checkboxes are used. Assets are still shown.
+- **Status:** planned. The list variant, reference HTML under `reference-html/vault/`, and inventory entry are pending. Browser verification at all global tiers remains open.
+
 ## Verification and acceptance
 
 - [ ] Five tiers render at exact dimensions, stroke, radius, type, icon and focus widths.
@@ -133,7 +142,7 @@ The source research is now part of the formal project report and remains availab
 
 ### Updated implementation sequence
 
-1. Preserve the five-design Direct Primitives boundary and use the research blueprint as the source-of-truth reference.
+1. Preserve the five-design Direct Primitives boundary for Phase 1 and use the research blueprint as the source-of-truth reference. Phase 2 compositions are added separately and do not alter the Phase 1 primitives.
 2. Complete browser comparisons at Supreme, Standard, Compact, Mini and Micro; include the requested Standard and Compact module layouts and accent tone.
 3. Correct measured differences in global geometry, pair colors, input field/focus states, split rail boundaries, dropdown/menu/chevron behavior and module body/header.
 4. Add or adjust contract tests for every source-backed correction; retain native input, button and details/summary semantics.
