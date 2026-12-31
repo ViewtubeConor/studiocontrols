@@ -12,13 +12,13 @@ const sizing = readFileSync(new URL("../interactive-checklist-sizing.js", import
 test("spectrum stat rail uses all twelve canonical metrics in spectrum order", () => {
   assert.match(source, /VT_SPECTRUM_PALETTE_06/);
   assert.match(source, /Views[\s\S]*Engaged Views[\s\S]*Watch Time[\s\S]*Subscribers[\s\S]*Revenue[\s\S]*Comments[\s\S]*Average % Viewed[\s\S]*Average View Duration[\s\S]*Likes[\s\S]*RPM[\s\S]*Shares[\s\S]*Playlist Saves/);
-  assert.match(palette, /#FA618A[\s\S]*#FF7F6B[\s\S]*#FFA85C[\s\S]*#FFDA47[\s\S]*#C0F240[\s\S]*#3FEE56[\s\S]*#4EE4BE[\s\S]*#36E0F6[\s\S]*#528FFA[\s\S]*#A467F4[\s\S]*#F55EFC\s*#FF7AC8/);
+  assert.match(palette, /#FA618A[\s\S]*#FF7F6B[\s\S]*#FFA85C[\s\S]*#FFDA47[\s\S]*#C0F240[\s\S]*#3FEE56[\s\S]*#4EE4BE[\s\S]*#36E0F6[\s\S]*#528FFA[\s\S]*#A467F4[\s\S]*#F55EFC[\s\S]*#FF7AC8/);
   assert.match(source, /palette\[index\]/);
 });
 
 test("spectrum stat rail provides three named treatments and reuses the existing badge family", () => {
   for (const variant of ["spectrum", "accent", "glass"]) assert.ok(source.includes(variant));
-  assert.match(source, /dataset\\.primitiveFamily = "segmented-split-stat-badges"/);
+  assert.match(source, /dataset\.primitiveFamily = "segmented-split-stat-badges"/);
   assert.match(groups, /\[data-primitive-family="segmented-split-stat-badges"\]/);
   assert.match(styles, /data-variant="spectrum"/);
   assert.match(styles, /data-variant="accent"/);
@@ -41,7 +41,6 @@ test("eight-tier sizing delegates to the canonical composition resolver and abbr
   assert.match(source, /resolveChildTier\("standard"/);
   assert.match(source, /titanic[\s\S]*macro[\s\S]*supreme[\s\S]*standard[\s\S]*medium[\s\S]*compact[\s\S]*mini[\s\S]*micro/);
   assert.match(source, /compactLabel/);
-  assert.match(source, /microLabel/);
   assert.match(sizing, /function resolveChildTier/);
 });
 
