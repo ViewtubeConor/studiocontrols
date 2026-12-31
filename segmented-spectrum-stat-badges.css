@@ -82,14 +82,18 @@
   gap: 0;
   min-width: 0;
   padding: 0 calc(var(--sc-height) * .12);
-  background: var(--sc-spectrum-stat-color);
+  background: transparent;
   color: #000;
   text-align: center;
   pointer-events: none;
 }
 .sc-spectrum-stat-label,
 .sc-spectrum-stat-value {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  width: 100%;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
@@ -103,7 +107,16 @@
   text-transform: uppercase;
   -webkit-text-stroke: calc(var(--sc-text-stroke) * .42) currentColor;
 }
-.sc-spectrum-stat-value { font-size: calc(var(--sc-font-size) * .42); }
+.sc-spectrum-stat-label {
+  background: var(--sc-spectrum-stat-color);
+  color: #000;
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+}
+.sc-spectrum-stat-value {
+  background: #fff;
+  color: #000;
+  font-size: calc(var(--sc-font-size) * .42);
+}
 .sc-spectrum-stat-segment[data-variant="spectrum"] { background: var(--sc-spectrum-stat-color); }
 .sc-spectrum-stat-family[data-spectrum-stat-variant="accent"] .sc-spectrum-stat-segment,
 .sc-spectrum-stat-segment[data-variant="accent"] {
@@ -114,8 +127,22 @@
   background: #000;
   color: var(--sc-spectrum-stat-color);
 }
-.sc-spectrum-stat-family[data-spectrum-stat-variant="glass"] .sc-spectrum-stat-face,
-.sc-spectrum-stat-segment[data-variant="glass"] .sc-spectrum-stat-face {
+.sc-spectrum-stat-family[data-spectrum-stat-variant="accent"] .sc-spectrum-stat-label,
+.sc-spectrum-stat-segment[data-variant="accent"] .sc-spectrum-stat-label {
+  background: #000;
+  color: var(--sc-spectrum-stat-color);
+}
+.sc-spectrum-stat-family[data-spectrum-stat-variant="accent"] .sc-spectrum-stat-value,
+.sc-spectrum-stat-segment[data-variant="accent"] .sc-spectrum-stat-value {
+  background: #000;
+  color: #fff;
+}
+.sc-spectrum-stat-family[data-spectrum-stat-variant="glass"] .sc-spectrum-stat-label,
+.sc-spectrum-stat-segment[data-variant="glass"] .sc-spectrum-stat-label {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sc-spectrum-stat-color) 84%, #fff), var(--sc-spectrum-stat-color));
+}
+.sc-spectrum-stat-family[data-spectrum-stat-variant="glass"] .sc-spectrum-stat-value,
+.sc-spectrum-stat-segment[data-variant="glass"] .sc-spectrum-stat-value {
   background: color-mix(in srgb, var(--sc-spectrum-stat-color) 18%, #fff);
   box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 80%, transparent);
 }
