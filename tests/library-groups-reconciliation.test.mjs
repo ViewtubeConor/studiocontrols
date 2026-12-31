@@ -38,7 +38,7 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all twelve groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all thirteen groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
