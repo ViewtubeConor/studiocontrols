@@ -53,16 +53,16 @@ globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const GLASS_BUTTON_VARIANTS = Object.freeze([
-  { id: "01", label: "01 · VOL IV CANON", content: '<span class="sc-glass-primary sc-face" data-text-base="INTRO.MP4">INTRO.MP4</span>' },
-  { id: "02", label: "02 · DARK TRIM PRO", content: '<span class="sc-glass-primary sc-face" data-text-base="B-ROLL">B-ROLL</span><small class="sc-glass-meta">00:08.4</small>' },
-  { id: "03", label: "03 · SPECTRUM MONTAGE", content: '<span class="sc-glass-primary sc-face" data-text-base="MONTAGE">MONTAGE</span><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
-  { id: "04", label: "04 · AUDIO WAVE", content: '<span class="sc-glass-primary sc-face sc-glass-top-label" data-text-base="MUSIC">MUSIC</span><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
-  { id: "05", label: "05 · CHAPTER CLIP", content: '<span class="sc-glass-chapter">03</span><span class="sc-glass-primary sc-face" data-text-base="PRATZEN HEIGHTS">PRATZEN HEIGHTS</span>' },
-  { id: "06", label: "06 · THUMBNAIL CLIP", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="PRIMARY SHOT">PRIMARY SHOT</span>' },
-  { id: "07", label: "07 · STATUS CLIP", content: '<span class="sc-glass-status" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="APPROVED">APPROVED</span><small class="sc-glass-meta">12.6s</small>' },
-  { id: "08", label: "08 · RANGE CLIP", content: '<small class="sc-glass-range">01:14</small><span class="sc-glass-primary sc-face" data-text-base="INTERVIEW">INTERVIEW</span><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
-  { id: "09", label: "09 · KEYFRAME CLIP", content: '<span class="sc-glass-primary sc-face" data-text-base="CAMERA MOVE">CAMERA MOVE</span><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
-  { id: "10", label: "10 · MINIMAL GLASS", content: '<span class="sc-glass-primary sc-face" data-text-base="MINIMAL">MINIMAL</span>' },
+  { id: "01", label: "01 · VOL IV CANON", ariaName: "INTRO.MP4", content: '<span class="sc-glass-primary sc-face" data-text-base="INTRO.MP4">INTRO.MP4</span>' },
+  { id: "02", label: "02 · DARK TRIM PRO", ariaName: "B-ROLL", content: '<span class="sc-glass-primary sc-face" data-text-base="B-ROLL">B-ROLL</span><small class="sc-glass-meta">00:08.4</small>' },
+  { id: "03", label: "03 · SPECTRUM MONTAGE", ariaName: "MONTAGE", content: '<span class="sc-glass-primary sc-face" data-text-base="MONTAGE">MONTAGE</span><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
+  { id: "04", label: "04 · AUDIO WAVE", ariaName: "MUSIC", content: '<span class="sc-glass-primary sc-face sc-glass-top-label" data-text-base="MUSIC">MUSIC</span><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
+  { id: "05", label: "05 · CHAPTER CLIP", ariaName: "PRATZEN HEIGHTS", content: '<span class="sc-glass-chapter">03</span><span class="sc-glass-primary sc-face" data-text-base="PRATZEN HEIGHTS">PRATZEN HEIGHTS</span>' },
+  { id: "06", label: "06 · THUMBNAIL CLIP", ariaName: "PRIMARY SHOT", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="PRIMARY SHOT">PRIMARY SHOT</span>' },
+  { id: "07", label: "07 · STATUS CLIP", ariaName: "APPROVED", content: '<span class="sc-glass-status" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="APPROVED">APPROVED</span><small class="sc-glass-meta">12.6s</small>' },
+  { id: "08", label: "08 · RANGE CLIP", ariaName: "INTERVIEW", content: '<small class="sc-glass-range">01:14</small><span class="sc-glass-primary sc-face" data-text-base="INTERVIEW">INTERVIEW</span><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
+  { id: "09", label: "09 · KEYFRAME CLIP", ariaName: "CAMERA MOVE", content: '<span class="sc-glass-primary sc-face" data-text-base="CAMERA MOVE">CAMERA MOVE</span><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
+  { id: "10", label: "10 · MINIMAL GLASS", ariaName: "MINIMAL", content: '<span class="sc-glass-primary sc-face" data-text-base="MINIMAL">MINIMAL</span>' },
 ]);
 
 const glassButtonFace = (glassVariant) => {
@@ -76,8 +76,8 @@ const StudioSplitButton = (split, glassVariant = null) => {
   const variant = glassVariant == null ? null : (GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0]);
   const face = variant ? glassButtonFace(variant.id) : splitLabel();
   const variantAttrs = variant ? ` data-glass-variant="${variant.id}" data-glass-name="${variant.label}"` : "";
-  const label = variant ? variant.label : `STUDIO SPLIT BUTTON · ${split.toUpperCase()}`;
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}"${variantAttrs} data-size="standard" aria-label="${label}" aria-pressed="false" data-selected="false">${left}${face}${right}</button>`;
+  const label = variant ? variant.ariaName : "STUDIO UI";
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}"${variantAttrs} data-size="standard" aria-label="${label}"${variant ? ` aria-description="${variant.label}"` : ""} aria-pressed="false" data-selected="false">${left}${face}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
