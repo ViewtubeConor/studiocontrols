@@ -410,7 +410,10 @@ test("every direct component specimen displays Studio UI copy", async () => {
 test("text-input icon sections inherit the shared split-button corner geometry", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  assert.match(app, /class="sc-rail sc-split-rail"[^>]*data-rail=/);
+  assert.match(app, /const innerRail = \(kind, side\) =>/);
+  assert.match(app, /const markup = rail\(kind, side\)/);
+  assert.match(app, /window\.StudioRailElements\.iconRailMarkup/);
+  assert.match(app, /sc-inner-section-rail/);
   assert.match(css, /\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*border-radius:calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) 0 0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\)/s);
   assert.match(css, /\.sc-split-rail\[data-rail="end"\]\s*\{[^}]*border-radius:0 calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) calc\(var\(--sc-radius\) - var\(--sc-stroke\)\) 0/s);
   assert.doesNotMatch(css, /\.sc-input-shell\.sc-split-control\s*>\s*\.sc-split-rail\[data-rail="start"\]\s*\{[^}]*border-radius:/s);

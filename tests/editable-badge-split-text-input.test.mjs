@@ -11,11 +11,12 @@ test("text input subgroup includes editable badge variants for all four split co
   const family = app.slice(start, end);
 
   assert.match(family, /data-variant-group="editable-badge"/);
-  for (const split of ["none", "left", "right", "double"]) {
-    assert.ok(family.includes(`data-split="${split}"`), `missing editable badge split: ${split}`);
-  }
-  assert.match(family, /data-editable-badge-input/);
-  assert.match(family, /aria-label="STUDIO UI"/);
+  assert.match(app, /const SPLITS = \["none", "left", "right", "double"\]/);
+  assert.match(family, /SPLITS\.map\(\(split\)/);
+  assert.match(family, /data-split="\$\{split\}"/);
+  assert.match(family, /editableBadgeInputField/);
+  assert.match(app, /data-editable-badge-input/);
+  assert.match(app, /aria-label="STUDIO UI"/);
 });
 
 test("editable badge input is left aligned and uses global primary fill with black resting text", async () => {

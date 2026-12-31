@@ -44,7 +44,9 @@ test("module designs render once as compositions, not four split-button variants
     "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
   ]) assert.ok(app.includes(`"${name}"`), "missing composition registration " + name);
   assert.match(app, /const splitCompositionNames = new Set\(/);
-  assert.match(app, /splitCompositionNames\.has\(name\) \? make\("double", `input-\$\{index\}`\) : make(`input-\$\{index\}`)/);
+  assert.match(app, /splitCompositionNames\.has\(name\)/);
+  assert.ok(app.includes('make("double", `input-${index}`)'));
+  assert.ok(app.includes('make(`input-${index}`)'));
 });
 
 

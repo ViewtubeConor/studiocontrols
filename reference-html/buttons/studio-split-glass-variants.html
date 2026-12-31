@@ -41,10 +41,12 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .status{position:relative;z-index:2;width:9px;height:9px;margin-right:6px;border:2px solid #000;border-radius:50%;background:#3FEE56;box-shadow:inset 0 1px 0 #fff,0 1px 0 #0003}
 .range{position:relative;z-index:2;font:700 6px ui-monospace,monospace;-webkit-text-stroke:0}
 .keys{position:relative;z-index:2;display:flex;gap:12px;margin-left:auto}.keys i{width:8px;height:8px;background:#fff;border:2px solid #000;transform:rotate(45deg);box-shadow:1px 1px 0 #0003}
-.glossy .rail{background:var(--fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.18)}
+.glossy .rail{background:var(--secondary);border-color:#000!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.18)}
+.glossy .button[data-variant="03"] .rail,.glossy .button[data-variant="10"] .rail{background:var(--fill)}
+.glossy .rail.left{border-right:2px solid #000!important}.glossy .rail.right{border-left:2px solid #000!important}
 .glossy .rail:before{content:"";position:absolute;inset:0 0 auto;height:40%;background:rgba(255,255,255,.28);pointer-events:none}
 .glossy .rail svg{position:relative;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}
-.button:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+.button:focus-visible{outline:3px solid var(--secondary);outline-offset:3px;box-shadow:2px 2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16)}
 .button[aria-pressed="true"]{filter:saturate(1.12) brightness(.96)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -52,7 +54,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 <body>
 <main>
 <h1>StudioSplitButton · Canonical + Vol IV Glass</h1>
-<p class="note">The original four Studio split arrangements are restored first. Below them, each of the ten Vol IV clip designs is explored with none, left, right and double split rails. The experiments inherit the global text treatment and use the source clip's perimeter, gloss, trim and subtle dimensional edge effects.</p>
+<p class="note">The original four Studio split arrangements are restored first. Below them, the fourteen selected combinations are shown using A = none, B = left, C = right and D = double rails. The experiments inherit the global text treatment and use the source clip's perimeter, gloss, trim and subtle dimensional edge effects.</p>
 <section class="base">
 <h2>01 · Original StudioSplitButton designs</h2>
 <p class="sub">Canonical Studio geometry, global typography, standard border, radius and palette. No experimental face styling.</p>
@@ -60,12 +62,14 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 </section>
 <section class="glossy">
 <h2>02 · Vol IV glossy split experiments</h2>
-<p class="sub">Ten clip-face treatments × four split arrangements. Two-pixel source perimeter, rounded corners, crisp translucent 40% top shelf, matching glossy rails, inset edge lighting and a restrained 2px cast shadow.</p>
+<p class="sub">Fourteen selected clip-face/layout combinations. Two-pixel source perimeter, rounded corners, crisp translucent 40% top shelf, matching glossy rails, inset edge lighting and a restrained 2px cast shadow.</p>
 <div class="rows" id="glassRows"></div>
 </section>
 </main>
 <script>
 const layouts=["none","left","right","double"];
+const layoutCodes={A:"none",B:"left",C:"right",D:"double"};
+const selected=["1B","2B","3A","3B","3D","4B","5B","6B","7B","8D","9A","10A","10B","10D"];
 const variants=[
 {id:"01",name:"VOL IV CANON",fill:"linear-gradient(135deg,#36E0F6,#528FFA)",primary:"INTRO.MP4"},
 {id:"02",name:"DARK TRIM PRO",fill:"linear-gradient(135deg,#A467F4,#528FFA)",primary:"B-ROLL",meta:"00:08.4"},
@@ -105,7 +109,7 @@ function makeButton(split,variant=null){
 const base=document.querySelector("#baseRows");
 for(const split of layouts){const row=document.createElement("div");row.className="row";const label=document.createElement("div");label.className="label";label.textContent="ORIGINAL · "+split.toUpperCase();row.append(label,makeButton(split));base.append(row)}
 const glass=document.querySelector("#glassRows");
-for(const variant of variants)for(const split of layouts){const row=document.createElement("div");row.className="row";const label=document.createElement("div");label.className="label";label.textContent=variant.id+" · "+variant.name+" · "+split.toUpperCase();row.append(label,makeButton(split,variant));glass.append(row)}
+for(const code of selected){const variantId=code.slice(0,-1).padStart(2,"0");const split=layoutCodes[code.slice(-1)];const variant=variants.find(item=>item.id===variantId);const row=document.createElement("div");row.className="row";const label=document.createElement("div");label.className="label";label.textContent=code+" · "+variant.name+" · "+split.toUpperCase();row.append(label,makeButton(split,variant));glass.append(row)}
 </script>
 </body>
 </html>
