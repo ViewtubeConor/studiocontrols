@@ -142,7 +142,8 @@ test("Fill Bar controls inherit the global size tier instead of pinning Standard
 
 
 test("Fill Bar numeric readouts show plain 0-100 values and track the animated progress", () => {
-  assert.match(f, /readout\.textContent\s*=\s*String\(DEFAULT_PROGRESS\)/);
+  assert.match(f, /function valueRail\(side, value = DEFAULT_PROGRESS\)/);
+  assert.match(f, /readout\.textContent\s*=\s*String\(value\)/);
   assert.match(f, /value\.textContent\s*=\s*String\(progress\)/);
   assert.match(f, /aria-valuenow/);
   assert.doesNotMatch(f, /value\.textContent\s*=\s*["'`]\d+%/);
@@ -169,6 +170,5 @@ test("Fill Bar consumes global Focus Mode outline and halo tokens", () => {
 });
 
 test("Fill Bar split rails stay secondary even when the button is selected", () => {
-  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-slider-readout\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-rail,\s*\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-slider-readout\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
 });
