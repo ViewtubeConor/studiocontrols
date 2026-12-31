@@ -101,7 +101,7 @@ const editableBadgeInputField = (id, split) => {
 const StudioGlossyEditableInput = (id) => `
   <div class="sc-input-variant-group sc-glossy-editable-input-group" data-variant-group="glossy-editable-input">
     <div class="sc-family-versions">GLOSSY BADGE REVEAL · TAP TO EDIT</div>
-    <div class="sc-glass-input-shell" data-glass-input-shell data-vt-studio-control="true" data-size="standard" data-split="left">
+    <div class="sc-glass-input-shell" data-glass-input-shell data-glass-input-revealed="false" data-vt-studio-control="true" data-size="standard" data-split="left">
       ${innerRail("search","start")}
       <span class="sc-glass-input-underlay"><input id="${id}-field" class="sc-input" data-glass-editable-input data-vt-studio-control="true" data-size="standard" aria-label="Editable glossy badge text" value="EDITABLE BADGE" autocomplete="off" spellcheck="false"></span>
       <button class="sc-glass-input-cover" type="button" data-glass-input-cover aria-label="Reveal text field to edit">
