@@ -32,6 +32,8 @@ test("glass variants preserve tier geometry, accessible selected state, and all 
   assert.match(app, /data-size="standard"/);
   assert.match(app, /aria-pressed="false" data-selected="false"/);
   assert.match(css, /data-glass-variant\]\[data-selected="true"\]/);
+  assert.match(css, /\.sc-button\[data-glass-variant="03"\]\s*>\s*\.sc-rail\s*\{[^}]*background:\s*#111/s);
+  assert.match(css, /\.sc-split-glass-grid\s*\{\s*grid-template-columns:1fr/s);
   assert.match(index, /studio-controls\.css/);
   assert.match(doc, /Micro.*Mini.*Compact.*Medium.*Standard.*Supreme.*Macro.*Titanic/s);
   assert.match(htmlIndex, /studio-split-glass-variants\.html/);
