@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const source = readFileSync(new URL("../segmented-spectrum-stat-badges.js", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../segmented-spectrum-stat-badges.css", import.meta.url), "utf8");
@@ -50,4 +51,9 @@ test("reference and production assets are loaded and documented in the Badges in
   assert.ok(html.indexOf("spectrum-tags.js") < html.indexOf("segmented-spectrum-stat-badges.js"));
   assert.ok(html.indexOf("interactive-checklist-sizing.js") < html.indexOf("segmented-spectrum-stat-badges.js"));
   assert.match(groups, /id: "badges"/);
+});
+
+test("spectrum stat rail production script parses as a classic browser script", () => {
+  assert.doesNotThrow(() => new vm.Script(source, { filename: "segmented-spectrum-stat-badges.js" }));
+  assert.doesNotMatch(source, /#[0-9A-Fa-f]{6}/, "metric colors must come from the canonical palette source");
 });
