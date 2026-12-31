@@ -1,0 +1,62 @@
+/* Studio Split Accordion (ported from ViewtubeConor/Viewtube StudioSplitAccordion): secondary icon rails, primary text panels.
+   Every dimension and text value comes from the global tier tokens, so it follows all eight size tiers.
+   Icons travel as a compounding train (planTrain in studio-split-accordion.js); the space that opens between travelling icons is the border colour. */
+.sc-split-accordion{
+  --sc-sa-face:calc(var(--sc-height) - var(--sc-stroke)*2);
+  --sc-sa-border:var(--sc-border,#000);
+  --sc-sa-pad:0px;
+  box-sizing:border-box;display:block;width:100%;min-width:0;height:calc(var(--sc-height) + var(--sc-sa-pad)*2);
+  border:var(--sc-stroke) solid var(--sc-sa-border);border-radius:var(--sc-radius);overflow:hidden;background:transparent;color:#000;font-family:var(--sc-font);
+}
+.sc-split-accordion[data-border="white"]{--sc-sa-border:#fff}
+.sc-split-accordion[data-border="transparent"]{--sc-sa-border:transparent}
+.sc-split-accordion *,.sc-split-accordion *::before,.sc-split-accordion *::after{box-sizing:border-box}
+.sc-split-accordion__viewport{width:100%;height:100%;padding-block:var(--sc-sa-pad);overflow-x:auto;overflow-y:hidden;touch-action:pan-y;scrollbar-width:none;background:var(--sc-sa-border)}
+.sc-split-accordion__viewport::-webkit-scrollbar{display:none}
+.sc-split-accordion__track{display:flex;flex-flow:row nowrap;align-items:stretch;gap:var(--sc-stroke);background:var(--sc-sa-border);height:100%;min-width:100%;width:max-content;will-change:width}
+.sc-split-accordion__item{--sc-sa-p:var(--sc-primary);--sc-sa-s:var(--sc-secondary);position:relative;display:flex;flex:0 0 auto;flex-direction:row;align-items:stretch;height:100%;min-width:0;overflow:hidden;border:0}
+.sc-split-accordion__trigger{display:grid;place-items:center;flex:0 0 var(--sc-sa-face);width:var(--sc-sa-face);min-width:var(--sc-sa-face);max-width:var(--sc-sa-face);height:100%;margin:0;padding:0;border:0;border-radius:0;background:var(--sc-sa-s);color:#000;cursor:pointer;overflow:hidden}
+.sc-split-accordion__trigger:disabled{opacity:.45;cursor:not-allowed}
+.sc-split-accordion__trigger:focus-visible{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--sc-sa-s);outline-offset:calc(var(--sc-stroke)*-1);z-index:2}
+.sc-split-accordion__face{display:grid;place-items:center;flex:0 0 var(--sc-font-size);width:var(--sc-font-size);height:var(--sc-font-size);pointer-events:none;color:inherit;font-size:var(--sc-font-size);line-height:1}
+.sc-split-accordion__face>*{max-width:100%;max-height:100%}
+.sc-split-accordion__face svg{display:block;width:100%;height:100%;color:currentColor;stroke:currentColor}
+.sc-split-accordion__face svg *{stroke:currentColor}
+.sc-split-accordion__content{display:flex;align-items:stretch;flex:1 1 auto;min-width:0;height:100%;overflow:hidden;background:var(--sc-sa-border);color:#000}
+.sc-split-accordion__panel{display:flex;flex:none;align-items:center;justify-content:center;height:100%;margin-left:var(--sc-stroke);width:max(0px,calc(100% - var(--sc-stroke)));overflow:hidden;background:var(--sc-sa-p);color:#000}
+.sc-split-accordion__content:not([data-label-visible="true"]) .sc-split-accordion__content-inner{visibility:hidden}
+.sc-split-accordion__content-inner{display:flex;flex:0 0 auto;align-items:center;justify-content:center;width:max-content;min-width:max-content;max-width:none;height:100%;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:clip;font-family:var(--sc-font);font-size:var(--sc-font-size);font-weight:var(--sc-weight);line-height:var(--sc-line);letter-spacing:var(--sc-tracking);text-align:center;text-transform:var(--sc-case);-webkit-text-stroke:var(--sc-text-stroke) currentColor}
+.sc-split-accordion:focus-within{outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--sc-secondary);outline-offset:0}
+.sc-split-accordion[data-variant="inset"] .sc-split-accordion__panel,.sc-split-accordion[data-variant="soft"] .sc-split-accordion__panel{background:color-mix(in srgb,var(--sc-sa-p) 50%,transparent);box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-p)}
+.sc-split-accordion[data-variant="soft"] .sc-split-accordion__trigger{background:color-mix(in srgb,var(--sc-sa-s) 50%,transparent);box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-s)}
+.sc-split-accordion[data-variant="soft"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__trigger{background:var(--sc-sa-s)}
+.sc-split-accordion[data-variant="soft"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__panel{background:var(--sc-sa-p)}
+.sc-split-accordion[data-variant="black"] .sc-split-accordion__trigger,.sc-split-accordion[data-variant="blackInset"] .sc-split-accordion__trigger{background:#000;color:var(--sc-sa-s)}
+.sc-split-accordion[data-variant="black"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__trigger{background:var(--sc-sa-s);color:#000}
+.sc-split-accordion[data-variant="black"] .sc-split-accordion__panel,.sc-split-accordion[data-variant="blackInset"] .sc-split-accordion__panel{background:#000;color:var(--sc-sa-p);box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-p)}
+.sc-split-accordion[data-variant="blackInset"] .sc-split-accordion__trigger{color:var(--sc-sa-p)}
+.sc-split-accordion[data-variant="blackInset"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__trigger{box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-s)}
+.sc-split-accordion[data-variant="blackInset"] .sc-split-accordion__panel{color:var(--sc-sa-s);box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-s)}
+.sc-split-accordion[data-variant="reversed"] .sc-split-accordion__trigger{background:var(--sc-sa-p)}
+.sc-split-accordion[data-variant="reversed"] .sc-split-accordion__panel{background:var(--sc-sa-s)}
+.sc-split-accordion[data-variant="tinted"] .sc-split-accordion__item[data-active="false"] .sc-split-accordion__trigger{color:color-mix(in srgb,var(--sc-sa-s) 50%,#fff)}
+.sc-split-accordion[data-variant="glow"]{--sc-sa-pad:calc(var(--sc-height)*.3)}
+.sc-split-accordion[data-variant="glow"] .sc-split-accordion__item[data-active="true"]{z-index:1;border-radius:var(--sc-radius);outline:calc(var(--sc-stroke)*.7) solid var(--sc-sa-s);outline-offset:calc(var(--sc-stroke)*.7);box-shadow:0 0 calc(var(--sc-height)*.32) calc(var(--sc-stroke)*.4) var(--sc-sa-s)}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__trigger{background:#000;color:var(--sc-sa-s)}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__trigger{background:var(--sc-sa-s);color:#000}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__panel{background:#000;color:var(--sc-sa-p);box-shadow:inset 0 0 0 var(--sc-stroke) var(--sc-sa-p)}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__panel{background:var(--sc-sa-p);color:#000;box-shadow:none}
+.sc-split-accordion[data-variant="hover"]{--sc-sa-pop-ease:cubic-bezier(.2,.9,.3,1.35);--sc-sa-pop-ms:220ms}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__face,.sc-split-accordion[data-variant="hover"] .sc-split-accordion__content-inner{transition:transform var(--sc-sa-pop-ms) var(--sc-sa-pop-ease),color 160ms ease-out;transform-origin:center}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__trigger:not(:disabled):hover .sc-split-accordion__face{transform:scale(1.16)}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__trigger:not(:disabled):active .sc-split-accordion__face{transform:scale(.92);transition-duration:90ms}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__face{animation:sc-sa-pop 340ms var(--sc-sa-pop-ease)}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__item[data-active="true"] .sc-split-accordion__content-inner{animation:sc-sa-text-pop 380ms var(--sc-sa-pop-ease) 120ms backwards}
+.sc-split-accordion[data-variant="hover"] .sc-split-accordion__content-inner:hover{transform:scale(1.04)}
+@keyframes sc-sa-pop{0%{transform:scale(1)}45%{transform:scale(1.24)}100%{transform:scale(1)}}
+@keyframes sc-sa-text-pop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+.sc-split-accordion-specimens{display:grid;gap:calc(var(--sc-space,4px)*4)}
+@media (prefers-reduced-motion: reduce){
+  .sc-split-accordion__track{will-change:auto}
+  .sc-split-accordion[data-variant="hover"] .sc-split-accordion__face,.sc-split-accordion[data-variant="hover"] .sc-split-accordion__content-inner{transition:none;animation:none!important;transform:none!important}
+}

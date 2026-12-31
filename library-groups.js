@@ -98,10 +98,14 @@
         '[data-primitive="StudioTopSplitInputModule"]',
         '[data-primitive="StudioTopSplitTextAreaModule"]',
         '[data-primitive="StudioCollapsingTopSplitModule"]',
+        '[data-primitive="StudioSplitAccordion"]',
         '[data-primitive-family="ai-tanks"]',
         '[data-primitive-family="ai-settings"]',
         '[data-primitive-family="ai-admin"]'
       ],
+      specimenTitles: {
+        StudioSplitAccordion: "Split accordion"
+      },
       secondaryReferences: [
         { href: "#compositions", label: "Thumbnail + Text Area + Segmented", note: "Composition" }
       ]
