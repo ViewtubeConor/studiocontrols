@@ -16,7 +16,6 @@
     Object.freeze({ id:"playlist-saves", label:"Playlist Saves", shortLabel:"Saves", compactLabel:"SAV", icon:"folder", value:"1.4K" })
   ]);
   const VARIANTS = Object.freeze(["spectrum", "accent", "glass"]);
-  const TIER_ORDER = Object.freeze(["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]);
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
@@ -39,8 +38,10 @@
   }
 
   function labelForTier(metric, tier) {
-    if (tier === "titanic" || tier === "macro" || tier === "supreme" || tier === "standard") return metric.label;
-    if (tier === "medium" || tier === "compact") return metric.shortLabel;
+    const tiers = window.StudioChecklistSizing?.tiers;
+    const index = Array.isArray(tiers) ? tiers.indexOf(tier) : -1;
+    if (index >= 0 && index <= 3) return metric.label;
+    if (index >= 0 && index <= 5) return metric.shortLabel;
     return metric.compactLabel;
   }
 
