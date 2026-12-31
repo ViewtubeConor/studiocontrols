@@ -98,18 +98,27 @@ const editableBadgeInputField = (id, split) => {
   </label>`;
 };
 
-const StudioGlossyEditableInput = (id) => `
-  <div class="sc-input-variant-group sc-glossy-editable-input-group" data-variant-group="glossy-editable-input">
-    <div class="sc-family-versions">GLOSSY BADGE REVEAL · TAP TO EDIT</div>
-    <div class="sc-glass-input-shell" data-glass-input-shell data-glass-input-revealed="false" data-vt-studio-control="true" data-size="standard" data-split="left">
-      ${innerRail("search","start")}
-      <span class="sc-glass-input-underlay"><input id="${id}-field" class="sc-input" data-glass-editable-input data-vt-studio-control="true" data-size="standard" aria-label="Editable glossy badge text" value="EDITABLE BADGE" autocomplete="off" spellcheck="false"></span>
-      <button class="sc-glass-input-cover" type="button" data-glass-input-cover aria-label="Reveal text field to edit">
-        <span class="sc-glass-input-cover-face" data-text-base="EDITABLE BADGE">EDITABLE BADGE</span>
-      </button>
-    </div>
-    <div class="sc-family-versions sc-glass-input-hint">THE GLOSSY FACE SLIDES INTO THE LEFT ICON RAIL; THE STUDIO INPUT IS REVEALED BELOW.</div>
-  </div>`;
+const StudioGlossyEditableInput = (id) => {
+  const door = (variant, suffix, title, hint, smoke = false) => `
+    <div class="sc-input-variant-group sc-glossy-editable-input-group" data-variant-group="glossy-editable-input-${variant}">
+      <div class="sc-family-versions">${title}</div>
+      <div class="sc-glass-input-shell sc-control sc-split-shell sc-split-control" data-geometry="shared-split" data-glass-input-shell data-glass-input-variant="${variant}" data-glass-input-revealed="false" data-vt-studio-control="true" data-split="left">
+        ${innerRail("search","start")}
+        <span class="sc-glass-input-underlay"><input id="${id}-${suffix}-field" class="sc-input" data-glass-editable-input data-vt-studio-control="true" aria-label="Editable glossy badge text" value="EDITABLE BADGE" autocomplete="off" spellcheck="false"></span>
+        ${smoke ? '<span class="sc-glass-input-smoke" data-glass-input-smoke aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ""}
+        <span class="sc-glass-input-led" data-glass-input-led aria-hidden="true"></span>
+        <button class="sc-glass-input-cover" type="button" data-glass-input-cover aria-label="Reveal text field to edit">
+          <span class="sc-glass-input-cover-face" data-text-base="EDITABLE BADGE">EDITABLE BADGE</span>
+        </button>
+      </div>
+      <div class="sc-family-versions sc-glass-input-hint">${hint}</div>
+    </div>`;
+  return `
+    <div class="sc-glossy-editable-input-family">
+      ${door("standard", "standard", "GLOSSY BADGE REVEAL · TAP TO EDIT", "THE GLOSSY DOOR PAUSES, FLASHES ITS LED, THEN SLIDES OPEN TO REVEAL THE STUDIO INPUT.")}
+      ${door("smoke", "smoke", "GLOSSY BADGE REVEAL · CARTOON SMOKE", "A SECOND DOOR VARIANT RELEASES SOFT CARTOON SMOKE CLOUDS FROM UNDER THE OPENING DOOR.", true)}
+    </div>`;
+};
 
 const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
