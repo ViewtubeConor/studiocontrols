@@ -1315,7 +1315,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-legend-trigger,
   .sc-option,
   .sc-control
-):not(.sc-module-head):not(.sc-button[data-glass-variant]):is(:focus,:focus-visible,:focus-within,[data-vt-interaction-focus="true"]) {
+):not(.sc-module-head):is(:focus,:focus-visible,:focus-within,[data-vt-interaction-focus="true"]) {
   outline:var(--sc-focus-outline);
   outline-offset:var(--sc-focus-offset);
   box-shadow:var(--sc-focus-halo);
