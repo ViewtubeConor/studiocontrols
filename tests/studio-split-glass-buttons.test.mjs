@@ -33,7 +33,8 @@ test("glossy faces and rails retain global typography, alignment, border, radius
   assert.match(face, /letter-spacing:\s*var\(--sc-tracking\)/);
   assert.match(face, /text-align:\s*center/);
   assert.match(face, /justify-content:\s*center/);
-  assert.match(css, /\.sc-button\[data-glass-variant\]\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\s*\{[^}]*border:\s*2px solid #000/s);
+  assert.match(css, /border-radius:\s*7px/);
   assert.match(css, /box-shadow:\s*2px 2px 0/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail::before/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail\s*\{[^}]*box-shadow:/s);
