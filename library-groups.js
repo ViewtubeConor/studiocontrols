@@ -15,13 +15,15 @@
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive="StudioDividedCellButtons"]',
         '[data-primitive="StudioPressedButtonGroup"]',
+        '[data-primitive="StudioPressedIconButtonGroup"]',
         '[data-primitive="StudioPagination"]',
         '[data-primitive="StudioVaultAspectRatioButtons"]',
       ],
       specimenTitles: {
         StudioPagination: "Pagination",
         StudioDividedCellButtons: "Divided Cell Buttons",
-        StudioPressedButtonGroup: "Pressed-in button group"
+        StudioPressedButtonGroup: "Pressed-in button group",
+        StudioPressedIconButtonGroup: "Split-left pressed-in icon button group"
       }
     },
     {

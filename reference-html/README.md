@@ -106,6 +106,7 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 - `buttons/studio-split-glass-variants.html` — ten StudioSplitButton glossy face treatments with a 40% translucent white upper highlight, hard horizontal divide, split action rail and eight-tier visual selector; production source: `app.js` / `studio-controls.css`; see `buttons/README.md`.
 - `buttons/studio-pagination-button-group.html` — self-contained interactive pagination reference, including beginning, middle, end and compact-range examples.
 - `buttons/rounded-section-segmented-button-group.html` — standalone eight-tier specimen for individually rounded button sections with shared, radius-inset vertical seams; exploratory reference created 2026-12-30.
+- `buttons/split-left-pressed-in-icon-button-group.html` — standalone interactive specimen combining the canonical pressed-in row treatment with the shared split-left icon rail.
 - Status: reference reconstruction for the Pagination Button Group feature; production integration and automated tests are maintained separately.
 
 
