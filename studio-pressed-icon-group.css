@@ -1,0 +1,7 @@
+/* Split-left icon rows extend the canonical pressed-in group. */
+.sc-pressed-icon-group{min-width:calc(var(--sc-height)*3.363636)}
+.sc-pressed-icon-row{display:grid;grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr);padding:0}
+.sc-pressed-icon-section{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;align-self:stretch;width:var(--sc-split-rail-track);height:100%;min-width:var(--sc-split-rail-track);border-right:var(--sc-stroke) solid var(--sc-border,#000);color:var(--sc-border,#000);background:var(--sc-secondary)}
+.sc-pressed-icon-section .sc-icon{display:block;width:var(--sc-icon-size);height:var(--sc-icon-size);max-width:82%;max-height:82%;stroke:currentColor;stroke-width:var(--sc-icon-stroke);fill:none}
+.sc-pressed-icon-row .sc-pressed-label{min-width:0;padding:0 calc(var(--sc-height)*.181818);overflow:hidden;white-space:nowrap}
+.sc-pressed-icon-row:focus-visible{z-index:3;outline:calc(var(--sc-stroke)*var(--sc-focus-ratio,.65)) solid var(--sc-secondary);outline-offset:calc(var(--sc-stroke)*-1)}
