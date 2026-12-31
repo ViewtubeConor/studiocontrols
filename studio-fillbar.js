@@ -261,6 +261,17 @@
       });
     }
 
+    host.querySelectorAll("[data-glossy-fillbar-host]").forEach(target => {
+      if (target.dataset.glossyFillbarMounted === "true") return;
+      target.innerHTML = GLOSSY_TREATMENTS.map(treatment =>
+        '<div class="sc-fillbar-specimen-card" data-fillbar-specimen="glossy-' + treatment + '">' +
+          '<div class="sc-label-base sc-fillbar-specimen-label">' + treatment.replace(/^./, value => value.toUpperCase()) + '</div>' +
+          '<div class="sc-stage-base sc-fillbar-stage">' + createGlossyControl(treatment).outerHTML + '</div>' +
+        '</div>'
+      ).join("");
+      target.dataset.glossyFillbarMounted = "true";
+    });
+
     // Reuse an existing specimen shell, but do not mistake a heading-only
     // placeholder for a mounted gallery. This is important when another
     // initializer has created the section before this renderer runs.
