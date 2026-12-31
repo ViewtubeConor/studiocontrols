@@ -16,16 +16,17 @@ test("the four original canonical split-button layouts render first without glas
   assert.match(app, /const variantAttrs = variant \?[^;]*data-glass-variant/);
 });
 
-test("all ten source-derived clip faces are rendered in all four split arrangements", async () => {
+test("all ten source-derived clip faces remain defined while only fourteen selected layouts render", async () => {
   const app = await read("../app.js");
-  const gallery = app.slice(app.indexOf("GLOSSY CLIP VARIANTS · EXPERIMENTAL"));
-  assert.match(gallery, /GLASS_BUTTON_VARIANTS\.flatMap/);
-  assert.match(gallery, /SPLITS\.map\(\(split\) =>[\s\S]*?make\(split, variant\.id\)/);
+  const gallery = app.slice(app.indexOf("SELECTED GLOSSY CLIP VARIANTS"));
+  assert.match(gallery, /GLASS_BUTTON_SELECTION\.map/);
+  assert.doesNotMatch(gallery, /GLASS_BUTTON_VARIANTS\.flatMap/);
   for (const label of [
     "VOL IV CANON", "DARK TRIM PRO", "SPECTRUM MONTAGE", "AUDIO WAVE",
     "CHAPTER CLIP", "THUMBNAIL CLIP", "STATUS CLIP", "RANGE CLIP",
     "KEYFRAME CLIP", "MINIMAL GLASS"
-  ]) assert.ok(app.includes(label), `missing ${label}`);
+  ]) assert.ok(app.includes(label), `missing source face ${label}`);
+  assert.match(app, /FOURTEEN SELECTED GLOSSY COMBINATIONS/);
 });
 
 test("canonical and glossy primary labels use global typography and text-format tokens", async () => {
