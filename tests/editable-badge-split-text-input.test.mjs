@@ -50,13 +50,13 @@ test("glossy door reveal inherits canonical Studio tier geometry and icon metric
 
   assert.match(doorMarkup, /sc-control sc-split-shell sc-split-control/);
   assert.doesNotMatch(doorMarkup, /data-size="standard"/);
-  assert.doesNotMatch(doorStyles, /border:\\s*2px solid #000/);
-  assert.doesNotMatch(doorStyles, /border-right:\\s*2px solid/);
-  assert.doesNotMatch(doorStyles, /border-radius:\\s*7px/);
-  assert.doesNotMatch(doorStyles, /width:\\s*17px/);
-  assert.match(doorStyles, /var\\(--sc-stroke\\)/);
-  assert.match(doorMarkup, /innerRail\\("search","start"\\)/);
-  assert.doesNotMatch(doorStyles, /--sc-icon-size\\s*:/);
+  assert.doesNotMatch(doorStyles, /border:\s*2px solid #000/);
+  assert.doesNotMatch(doorStyles, /border-right:\s*2px solid/);
+  assert.doesNotMatch(doorStyles, /border-radius:\s*7px/);
+  assert.doesNotMatch(doorStyles, /width:\s*17px/);
+  assert.match(doorStyles, /var\(--sc-stroke\)/);
+  assert.match(doorMarkup, /innerRail\("search","start"\)/);
+  assert.doesNotMatch(doorStyles, /--sc-icon-size\s*:/);
 });
 
 test("glossy door has a still pre-open beat, LED cue, slower travel and smoke variant", async () => {
@@ -66,12 +66,12 @@ test("glossy door has a still pre-open beat, LED cue, slower travel and smoke va
   const end = css.indexOf("/* Four reversible glossy progress", start);
   const doorStyles = css.slice(start, end);
 
-  assert.match(app, /door\\("smoke", "smoke"/);
+  assert.match(app, /door\("smoke", "smoke"/);
   assert.match(app, /data-glass-input-led/);
   assert.match(app, /data-glass-input-smoke/);
-  assert.match(doorStyles, /--sc-glass-door-duration:\\s*760ms/);
-  assert.match(doorStyles, /--sc-glass-door-delay:\\s*220ms/);
+  assert.match(doorStyles, /--sc-glass-door-duration:\s*760ms/);
+  assert.match(doorStyles, /--sc-glass-door-delay:\s*220ms/);
   assert.match(doorStyles, /sc-door-led-preflash/);
   assert.match(doorStyles, /sc-door-smoke-rise/);
-  assert.match(doorStyles, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(doorStyles, /prefers-reduced-motion:\s*reduce/);
 });
