@@ -14,12 +14,13 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .rows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 .label{font-size:9px;font-weight:1000;letter-spacing:.04em;text-transform:uppercase}
-.button{position:relative;display:grid;align-items:stretch;width:100%;height:var(--height);min-height:var(--height);max-height:var(--height);margin:0;padding:0;overflow:hidden;border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--primary);color:#000;box-shadow:none;cursor:pointer;font:900 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-align:center;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}
+.button{position:relative;display:grid;align-items:stretch;width:100%;height:var(--height);min-height:var(--height);max-height:var(--height);margin:0;padding:0;overflow:hidden;border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--primary);color:#000;box-shadow:none;cursor:pointer;font:1000 38px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-align:center;text-transform:uppercase;-webkit-text-stroke:1px currentColor}
 .button[data-split="none"]{grid-template-columns:minmax(0,1fr)}
 .button[data-split="left"]{grid-template-columns:var(--rail) minmax(0,1fr)}
 .button[data-split="right"]{grid-template-columns:minmax(0,1fr) var(--rail)}
 .button[data-split="double"]{grid-template-columns:var(--rail) minmax(0,1fr) var(--rail)}
-.face{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;grid-row:1;grid-column:1/-1;min-width:0;width:100%;height:100%;padding:0 9px;overflow:hidden;white-space:nowrap;text-align:center}
+.face{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;grid-row:1;grid-column:1;min-width:0;width:100%;height:100%;padding:0 9px;overflow:hidden;white-space:nowrap;text-align:center}
+.button[data-split="left"] .face,.button[data-split="double"] .face{grid-column:2}
 .rail{position:relative;z-index:2;display:grid;place-items:center;grid-row:1;width:var(--rail);height:100%;background:var(--secondary);border:0}
 .rail.left{grid-column:1;border-right:var(--stroke) solid var(--border)}
 .rail.right{grid-column:-2;border-left:var(--stroke) solid var(--border)}
@@ -31,6 +32,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .trim{position:absolute;z-index:4;top:0;bottom:0;width:5px;background:rgba(0,0,0,.5)}
 .trim.start{left:0}.trim.end{right:0}
 .primary{position:relative;z-index:2;font:inherit;letter-spacing:inherit;text-align:inherit;-webkit-text-stroke:inherit}
+.audio-label{position:absolute;top:4px;left:9px;right:9px;text-align:center;font:700 6px/1 ui-monospace,monospace;letter-spacing:0;-webkit-text-stroke:0}
 .meta{position:absolute;z-index:2;right:9px;bottom:5px;font:700 6px/1 ui-monospace,monospace;letter-spacing:0;-webkit-text-stroke:0;opacity:.72}
 .wave{position:absolute;z-index:2;left:10px;right:10px;bottom:5px;height:58%;display:flex;align-items:center;gap:1px}
 .wave i{flex:1;height:var(--h);background:#000;opacity:.45}
@@ -80,13 +82,14 @@ const icon=(side)=>side==="left"?'<svg viewBox="0 0 24 24" aria-hidden="true"><p
 function makeButton(split,variant=null){
  const b=document.createElement("button");b.type="button";b.className="button";b.dataset.split=split;b.setAttribute("aria-pressed","false");
  if(variant){b.classList.add("glass");b.dataset.variant=variant.id;b.style.setProperty("--fill",variant.fill)}
+ b.setAttribute("aria-label",variant?variant.primary:"STUDIO UI");if(variant)b.setAttribute("aria-description",variant.name);
  const face=document.createElement("span");face.className="face";
  if(variant){
   if(variant.chapter){const x=document.createElement("span");x.className="chapter";x.textContent=variant.chapter;face.append(x)}
   if(variant.thumb){const x=document.createElement("span");x.className="thumb";x.setAttribute("aria-hidden","true");face.append(x)}
   if(variant.status){const x=document.createElement("span");x.className="status";x.setAttribute("aria-hidden","true");face.append(x)}
   if(variant.range){const x=document.createElement("small");x.className="range";x.textContent=variant.range[0];face.append(x)}
-  const p=document.createElement("span");p.className="primary";p.textContent=variant.primary;face.append(p);
+  const p=document.createElement("span");p.className="primary"+(variant.wave?" audio-label":"");p.textContent=variant.primary;face.append(p);
   if(variant.range){const x=document.createElement("small");x.className="range";x.style.marginLeft="auto";x.textContent=variant.range[1];face.append(x)}
   if(variant.meta){const x=document.createElement("small");x.className="meta";x.textContent=variant.meta;face.append(x)}
   if(variant.wave){const x=document.createElement("span");x.className="wave";x.setAttribute("aria-hidden","true");for(let i=0;i<42;i++){const bar=document.createElement("i");bar.style.setProperty("--h",[41,68,86,28][i%4]+"%");x.append(bar)}face.append(x)}
