@@ -380,8 +380,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
    dividers remain canonical. The source border and 3D material effects are
    scoped to this experimental family only. */
 .sc-button[data-glass-variant] {
-  border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:var(--sc-radius);
+  border:2px solid #000;
+  border-radius:7px;
   box-shadow:2px 2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16);
   overflow:hidden;
   isolation:isolate;
@@ -446,15 +446,15 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button[data-glass-variant] .sc-glass-thumb {
   position:relative;z-index:2;flex:0 0 calc(var(--sc-height)*.7);
   width:calc(var(--sc-height)*.7);height:calc(var(--sc-height)*.68);
-  margin-right:calc(var(--sc-height)*.16);border:var(--sc-stroke) solid var(--sc-border);
-  border-radius:calc(var(--sc-radius)*.45);
+  margin-right:calc(var(--sc-height)*.16);border:2px solid #000;
+  border-radius:4px;
   background:linear-gradient(135deg,#111 0 48%,#fff 48% 52%,#FFDA47 52%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),1px 1px 0 rgba(0,0,0,.18);
 }
 .sc-button[data-glass-variant] .sc-glass-status {
   position:relative;z-index:2;flex:0 0 calc(var(--sc-height)*.2);
   width:calc(var(--sc-height)*.2);height:calc(var(--sc-height)*.2);
-  margin-right:calc(var(--sc-height)*.14);border:var(--sc-stroke) solid var(--sc-border);
+  margin-right:calc(var(--sc-height)*.14);border:2px solid #000;
   border-radius:50%;background:#3FEE56;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 0 rgba(0,0,0,.2);
 }
@@ -468,7 +468,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 }
 .sc-button[data-glass-variant] .sc-glass-keys i {
   width:calc(var(--sc-height)*.16);height:calc(var(--sc-height)*.16);
-  background:#fff;border:var(--sc-stroke) solid var(--sc-border);transform:rotate(45deg);
+  background:#fff;border:2px solid #000;transform:rotate(45deg);
   box-shadow:1px 1px 0 rgba(0,0,0,.18);
 }
 .sc-button[data-glass-variant] > .sc-rail {
