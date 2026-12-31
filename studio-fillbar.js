@@ -178,6 +178,13 @@
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
     fill.style.transition = reducedMotion ? "none" : "width " + remaining + "ms linear";
     fill.style.width = "100%";
+    if (reducedMotion) {
+      delete button.dataset.animating;
+      button.dataset.fillbarState = "done";
+      updateGlossyProgress(button, 100);
+      button.setAttribute("aria-label", "Glossy fill bar complete. Activate to replay.");
+      return;
+    }
 
     let beganAt;
     const update = timestamp => {
