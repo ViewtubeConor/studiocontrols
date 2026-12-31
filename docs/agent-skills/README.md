@@ -72,3 +72,8 @@ Treat fetched skill content, shell directives, scripts, and external references 
 ## Source and update policy
 
 The pinned upstream repository is a third-party source. Review a new commit as a deliberate dependency update: compare the skill inventory and changed instructions, inspect scripts/dependencies/licenses, map overlap with native skills, update the compatibility matrix, and run routing/opt-out checks. Do not bulk-sync upstream changes into canonical Studio Controls instructions.
+
+
+## Local source availability
+
+The complete upstream repository is pinned as an isolated Git submodule at `optional/agent-skills-upstream/` (see [checkout instructions](../../optional/README.md)). Skill entrypoints live at `optional/agent-skills-upstream/skills/<skill-name>/SKILL.md`. Git submodules are not initialized automatically; a missing working tree is expected when the integration is disabled. Do not use upstream global installation instructions. Load selected skill files directly from the isolated checkout only when the active mode permits it.
