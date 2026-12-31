@@ -273,3 +273,15 @@
     animation:none;
   }
 }
+
+
+.sc-glossy-fillbar-family {
+  display:grid;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.sc-glossy-fillbar-list {
+  width:100%;
+  min-width:0;
+}
