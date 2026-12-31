@@ -3164,6 +3164,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   border-color:#000!important;
 }
 .sc-button[data-glass-variant]:is(:focus,:focus-visible,:focus-within) {
+  border-color:#000;
   outline:var(--sc-focus-outline);
   outline-offset:var(--sc-focus-offset);
   z-index:4;
