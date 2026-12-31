@@ -46,7 +46,6 @@
         '[data-primitive="StudioRailElements"]',
         '[data-primitive="StudioTooltips"]',
         '[data-primitive="StudioChecklistProgressBar"]',
-        '[data-primitive="StudioVaultElements"]',
         '[data-primitive="StudioThumbnailStrip"]',
         '[data-primitive="StudioScrollbar"]'
       ],
