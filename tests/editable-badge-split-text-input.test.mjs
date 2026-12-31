@@ -11,9 +11,9 @@ test("text input subgroup includes editable badge variants for all four split co
   const family = app.slice(start, end);
 
   assert.match(family, /data-variant-group="editable-badge"/);
-  assert.match(app, /const SPLITS = \\["none", "left", "right", "double"\\]/);
-  assert.match(family, /SPLITS\\.map\\(\\(split\\)/);
-  assert.match(family, /data-split="\\$\\{split\\}"/);
+  assert.match(app, /const SPLITS = \["none", "left", "right", "double"\]/);
+  assert.match(family, /SPLITS\.map\(\(split\)/);
+  assert.match(family, /data-split="\$\{split\}"/);
   assert.match(family, /editableBadgeInputField/);
   assert.match(family, /data-editable-badge-input/);
   assert.match(family, /aria-label="STUDIO UI"/);
