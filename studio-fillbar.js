@@ -121,13 +121,14 @@
   }
 
   const GLOSSY_TREATMENTS = Object.freeze(["prism", "segmented", "liquid", "sweep"]);
+  const GLOSSY_TREATMENT_LABELS = Object.freeze({ prism:"Prism", segmented:"Segmented", liquid:"Liquid Glass", sweep:"Sweep" });
 
   function createGlossyControl(treatment, bindEvents = true) {
     const id = String(treatment || "").toLowerCase();
     if (!GLOSSY_TREATMENTS.includes(id)) throw new TypeError("Unsupported glossy fill-bar treatment: " + id);
     return createControl({
       id: "glossy-" + id,
-      title: id.toUpperCase() + " GLOSSY FILL BAR",
+      title: GLOSSY_TREATMENT_LABELS[id].toUpperCase() + " GLOSSY FILL BAR",
       layout: "icon-value",
       split: "double",
       glossy: true,
@@ -272,7 +273,7 @@
       if (target.dataset.glossyFillbarMounted === "true") return;
       target.innerHTML = GLOSSY_TREATMENTS.map(treatment =>
         '<div class="sc-fillbar-specimen-card" data-fillbar-specimen="glossy-' + treatment + '">' +
-          '<div class="sc-label-base sc-fillbar-specimen-label">' + treatment.replace(/^./, value => value.toUpperCase()) + '</div>' +
+          '<div class="sc-label-base sc-fillbar-specimen-label">' + GLOSSY_TREATMENT_LABELS[treatment] + '</div>' +
           '<div class="sc-stage-base sc-fillbar-stage">' + createGlossyControl(treatment, false).outerHTML + '</div>' +
         '</div>'
       ).join("");
