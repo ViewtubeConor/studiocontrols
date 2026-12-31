@@ -115,9 +115,7 @@
       if (typeof piece === "string") button.insertAdjacentHTML("beforeend", piece);
       else button.append(piece);
     });
-    button.addEventListener("click", () => variant.glossy
-      ? toggleGlossyProgress(button)
-      : animateProgress(button, Boolean(variant.download)));
+    if (!variant.glossy) button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
     return button;
   }
 
@@ -176,7 +174,8 @@
     fill.style.transition = "none";
     fill.style.width = start + "%";
     void fill.offsetWidth;
-    fill.style.transition = "width " + remaining + "ms linear";
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+    fill.style.transition = reducedMotion ? "none" : "width " + remaining + "ms linear";
     fill.style.width = "100%";
 
     let beganAt;
