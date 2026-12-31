@@ -117,3 +117,8 @@ A specimen has one primary inventory placement. A composition may also carry a s
 - `vue-tube-source-controls.js` / `vue-tube-source-controls.css` — active VueTube `StudioSplitAccordion`, `StudioCheckboxCard`, and `StudioResourceSplitButton` reconstructions, registered in their primary inventory groups and adapted to all eight global tiers.
 - `docs/vue-tube-source-controls.md` — source mapping, behavior, ownership and tier adaptation contract.
 - `tests/vue-tube-source-controls.test.mjs` — integration and source-contract tests for the three controls.
+
+
+## Optional external Agent Skills
+
+The repository includes an independently managed, opt-in integration for [mblode/agent-skills](https://github.com/mblode/agent-skills), pinned to `a9b041ecba47e8ee8aef5e65697a38f999d80b85`. It is disabled by default and is not a runtime or workflow dependency. See [integration policy](docs/agent-skills/README.md), [skill catalogue and compatibility map](docs/agent-skills/skill-catalog.md), [mode configuration](docs/agent-skills/agent-skills.config.json), and the [native Intelligence bridge](docs/skills/studio-controls-intelligence/references/external-agent-skills-bridge.md). The optional upstream checkout instructions are in [optional/README.md](optional/README.md).
