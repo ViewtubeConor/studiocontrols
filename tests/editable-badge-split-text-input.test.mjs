@@ -66,7 +66,7 @@ test("glossy door has a still pre-open beat, LED cue, slower travel and smoke va
   const end = css.indexOf("/* Four reversible glossy progress", start);
   const doorStyles = css.slice(start, end);
 
-  assert.match(app, /data-glass-input-variant="smoke"/);
+  assert.match(app, /door\\("smoke", "smoke"/);
   assert.match(app, /data-glass-input-led/);
   assert.match(app, /data-glass-input-smoke/);
   assert.match(doorStyles, /--sc-glass-door-duration:\\s*760ms/);
