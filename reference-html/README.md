@@ -143,3 +143,4 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Unique Designs
 
 - `unique-designs/viewtube-v4-marquis-source-2026-12-30.html` — standalone V4 marquee extracted from the "V4 marquee" section of `viewtube-studio-redesigns 2.html`; exploratory reference created 2026-12-30. Production component: `studio-marquee.js` / `studio-marquee.css` (Marquee subgroup of Unique Designs); contract: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
+- `unique-designs/marquee-style-sections-stacked-mini-2026-12-30.html` — standalone exploratory reference for five snap-accordion-inspired scene treatments and the Standard-over-Mini stacked marquee with faster Mini text. Production implementation: `studio-marquee.js` / `studio-marquee.css`; tests: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
