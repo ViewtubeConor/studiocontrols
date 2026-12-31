@@ -77,3 +77,39 @@ test("glossy door has a still pre-open beat, LED cue, slower travel and smoke va
   assert.match(doorStyles, /sc-door-smoke-rise/);
   assert.match(doorStyles, /prefers-reduced-motion:\s*reduce/);
 });
+
+
+test("glossy door uses compact mobile copy and slides behind the persistent start rail", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+  const markupStart = app.indexOf("const StudioGlossyEditableInput");
+  const markupEnd = app.indexOf("const StudioTextInput", markupStart);
+  const markup = app.slice(markupStart, markupEnd);
+
+  assert.match(markup, /data-text-base="EDIT"/);
+  assert.match(markup, />EDIT<\\/span>/);
+  assert.doesNotMatch(markup, /EDITABLE BADGE/);
+  assert.match(doorStyles, /\.sc-glass-input-cover\\s*\\{[^}]*z-index:\\s*1/s);
+  assert.match(doorStyles, /\.sc-glass-input-underlay\\s*\\{[^}]*z-index:\\s*0/s);
+  assert.match(doorStyles, /translateX\\(calc\\(-100% \\+ var\\(--sc-glass-door-edge)\\)\\)/);
+  assert.match(doorStyles, /\.sc-glass-input-cover::after/);
+  assert.match(doorStyles, /\.sc-glass-input-shell > \.sc-rail/);
+});
+
+test("glossy door has a centered physical LED and varied outlined smoke puffs", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+  assert.match(doorStyles, /left:\\s*calc\\(var\\(--sc-split-rail-track\\) \\+ \\(100% - var\\(--sc-split-rail-track\\)\\) \\/ 2\\)/);
+  assert.match(doorStyles, /box-shadow:[^;]*inset[^;]*rgba/);
+  assert.match(doorStyles, /sc-door-smoke-rise 1500ms/);
+  assert.match(doorStyles, /border:\\s*var\\(--sc-stroke\\) solid #000/);
+  assert.match(doorStyles, /nth-child\\(6\\)/);
+  assert.match(doorStyles, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(app, /class="sc-glass-input-smoke-puff"/);
+});
