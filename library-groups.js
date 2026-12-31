@@ -255,7 +255,7 @@
     }).filter(Boolean)
   }));
 
-  // Classify newly added direct sections into the twelve primary groups. A
+  // Classify newly added direct sections into the thirteen primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
   function groupIndex(id) {
     return GROUPS.findIndex((group) => group.id === id);
