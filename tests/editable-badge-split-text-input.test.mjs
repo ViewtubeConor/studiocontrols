@@ -36,3 +36,42 @@ test("editable badge input returns to badge state on Enter and blur", async () =
   assert.match(app, /focusin/);
   assert.match(app, /focusout/);
 });
+
+
+test("glossy door reveal inherits canonical Studio tier geometry and icon metrics", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge reveal.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+  const startMarkup = app.indexOf("const StudioGlossyEditableInput");
+  const endMarkup = app.indexOf("const StudioTextInput", startMarkup);
+  const doorMarkup = app.slice(startMarkup, endMarkup);
+
+  assert.match(doorMarkup, /sc-control sc-split-shell sc-split-control/);
+  assert.doesNotMatch(doorMarkup, /data-size="standard"/);
+  assert.doesNotMatch(doorStyles, /border:\\s*2px solid #000/);
+  assert.doesNotMatch(doorStyles, /border-right:\\s*2px solid/);
+  assert.doesNotMatch(doorStyles, /border-radius:\\s*7px/);
+  assert.doesNotMatch(doorStyles, /width:\\s*17px/);
+  assert.match(doorStyles, /var\\(--sc-stroke\\)/);
+  assert.match(doorStyles, /var\\(--sc-radius\\)/);
+  assert.match(doorStyles, /var\\(--sc-icon-size/);
+});
+
+test("glossy door has a still pre-open beat, LED cue, slower travel and smoke variant", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge reveal.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+
+  assert.match(app, /data-glass-input-variant="smoke"/);
+  assert.match(app, /data-glass-input-led/);
+  assert.match(app, /data-glass-input-smoke/);
+  assert.match(doorStyles, /--sc-glass-door-duration:\\s*760ms/);
+  assert.match(doorStyles, /--sc-glass-door-delay:\\s*220ms/);
+  assert.match(doorStyles, /sc-door-led-preflash/);
+  assert.match(doorStyles, /sc-door-smoke-rise/);
+  assert.match(doorStyles, /prefers-reduced-motion:\\s*reduce/);
+});
