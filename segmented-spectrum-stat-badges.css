@@ -43,9 +43,9 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--sc-split-rail-track) minmax(0,1fr);
-  flex: 0 0 calc(var(--sc-height) * 2.8);
-  width: calc(var(--sc-height) * 2.8);
-  min-width: calc(var(--sc-height) * 2.8);
+  flex: 0 0 calc(var(--sc-height) * 4);
+  width: calc(var(--sc-height) * 4);
+  min-width: calc(var(--sc-height) * 4);
   height: var(--sc-height);
   min-height: var(--sc-height);
   max-height: var(--sc-height);
