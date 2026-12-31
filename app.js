@@ -780,12 +780,18 @@ function render() {
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const isGlassSplitFamily = name === "StudioSplitButton";
+    const baseSplitRows = isGlassSplitFamily
+      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">ORIGINAL SPLIT BUTTONS · CANONICAL</div>${SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">ORIGINAL · ${split.toUpperCase()}</div>${make(split)}</div>`).join("")}</div>`
+      : "";
+    const experimentalRows = isGlassSplitFamily
+      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">GLOSSY CLIP VARIANTS · EXPERIMENTAL</div>${GLASS_BUTTON_VARIANTS.flatMap((variant) => SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">${variant.label} · ${split.toUpperCase()}</div>${make(split, variant.id)}</div>`)).join("")}</div>`
+      : "";
     const variants = isGlassSplitFamily
-      ? `<div class="sc-split-glass-rows">${GLASS_BUTTON_VARIANTS.map((variant) => `<div class="sc-split-glass-row"><div class="sc-family-versions">${variant.label}</div>${make("right", variant.id)}</div>`).join("")}</div>`
+      ? baseSplitRows + experimentalRows
       : compositionNames.has(name)
         ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
         : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div>${isGlassSplitFamily ? variants : `<div class="sc-family-container">${variants}</div>`}</section>`;
+    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div>${isGlassSplitFamily ? variants : `<div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div>`}</section>`;
   }).join("");
 
   const railElements = host.querySelector('[data-primitive="StudioRailElements"]');
