@@ -100,8 +100,8 @@ test("the standalone reference shows the four original and forty experimental la
   const html = await read("../reference-html/buttons/studio-split-glass-variants.html");
   assert.match(html, /id="baseRows"/);
   assert.match(html, /id="glassRows"/);
-  assert.match(html, /for\(const split of layouts\)/);
-  assert.match(html, /for\(const variant of variants\)for\(const split of layouts\)/);
+  assert.match(html, /const selected=\["1B","2B","3A","3B","3D","4B","5B","6B","7B","8D","9A","10A","10B","10D"\]/);
+  assert.match(html, /for\(const code of selected\)/);
   assert.match(html, /\.button\[data-split="left"\] \.face,\.button\[data-split="double"\] \.face\{grid-column:2\}/);
 });
 
