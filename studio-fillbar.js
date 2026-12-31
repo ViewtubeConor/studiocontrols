@@ -36,7 +36,15 @@
     return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-fillbar-icon="' + icon + '" aria-hidden="true"><svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round">' + (fallback[icon] || fallback.chart) + '</svg></span>';
   }
 
-  function valueRail(side) {
+  function playRail(side) {
+    return '<span class="sc-rail sc-split-rail sc-rail-element sc-rail-element--icon" data-rail="' + side + '" data-fillbar-play-icon aria-hidden="true">' +
+      '<svg class="sc-icon" data-fillbar-icon-state="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.5-.86l11 7.2a1 1 0 0 1 0 1.72l-11 7.2A1 1 0 0 1 7 19.2z"/></svg>' +
+      '<svg class="sc-icon" data-fillbar-icon-state="pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' +
+      '<svg class="sc-icon" data-fillbar-icon-state="replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="var(--sc-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg>' +
+      '</span>';
+  }
+
+  function valueRail(side, value = DEFAULT_PROGRESS) {
     // Match the exact native output Element contract used by Slider Split Left/Right.
     const readout = document.createElement("output");
     readout.className = "sc-slider-readout sc-fillbar-value-rail";
@@ -46,17 +54,17 @@
     readout.dataset.geometryException = "wide-readout-1-75";
     readout.dataset.rail = side;
     readout.dataset.fillbarValue = "";
-    readout.textContent = String(DEFAULT_PROGRESS);
+    readout.textContent = String(value);
     return readout;
   }
 
-  function progressTrack({ download = false, inlineValue = false } = {}) {
+  function progressTrack({ download = false, inlineValue = false, initialProgress = DEFAULT_PROGRESS } = {}) {
     const inlineValueMarkup = inlineValue
-      ? '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="filled" aria-hidden="true">' + DEFAULT_PROGRESS + '</span>' +
-        '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="empty" aria-hidden="true">' + DEFAULT_PROGRESS + '</span>'
+      ? '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="filled" aria-hidden="true">' + initialProgress + '</span>' +
+        '<span class="sc-fillbar-inline-value" data-fillbar-value data-fillbar-value-region="empty" aria-hidden="true">' + initialProgress + '</span>'
       : '';
-    return '<span class="sc-fillbar-track" data-fillbar-progress role="progressbar" aria-label="' + (download ? "Download progress" : "Progress") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + DEFAULT_PROGRESS + '" style="--sc-fillbar-value-progress:' + DEFAULT_PROGRESS + '%">' +
-      '<span class="sc-fillbar-progress" data-fillbar-fill style="width:' + DEFAULT_PROGRESS + '%"></span>' +
+    return '<span class="sc-fillbar-track" data-fillbar-progress role="progressbar" aria-label="' + (download ? "Download progress" : "Progress") + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + initialProgress + '" style="--sc-fillbar-value-progress:' + initialProgress + '%">' +
+      '<span class="sc-fillbar-progress" data-fillbar-fill style="width:' + initialProgress + '%"></span>' +
       inlineValueMarkup +
       (download ? '<span class="sc-fillbar-label" data-fillbar-label>DOWNLOAD</span>' : '') +
       '</span>';
@@ -64,6 +72,7 @@
 
   function createControl(variant) {
     const button = document.createElement("button");
+    const initialProgress = variant.glossy ? 0 : DEFAULT_PROGRESS;
     button.type = "button";
     button.className = "sc-control sc-split-shell sc-split-control sc-button sc-fillbar-control";
     button.dataset.vtStudioControl = "true";
@@ -72,21 +81,32 @@
     button.dataset.split = variant.split;
     button.setAttribute("data-fillbar-variant", variant.id);
     button.setAttribute("data-fillbar-layout", variant.layout);
-    button.dataset.progress = String(DEFAULT_PROGRESS);
+    button.dataset.progress = String(initialProgress);
+    if (variant.glossy) {
+      button.dataset.fillbarTreatment = variant.treatment;
+      button.dataset.fillbarState = "idle";
+    }
     button.setAttribute("aria-label", variant.download
       ? "Download. Activate to start downloading."
-      : variant.title + ", 50 percent. Activate to fill.");
+      : variant.glossy
+        ? variant.title + ", 0 percent. Activate to start."
+        : variant.title + ", 50 percent. Activate to fill.");
     if (variant.download) button.setAttribute("data-fillbar-download", "true");
 
     const pieces = [];
-    if (variant.layout === "icon-value" || variant.layout === "icon-left" || variant.layout === "download") {
+    if (variant.glossy) pieces.push(playRail("start"));
+    else if (variant.layout === "icon-value" || variant.layout === "icon-left" || variant.layout === "download") {
       pieces.push(iconRail(variant.icon, "start"));
     }
     if (variant.layout === "value-icon") pieces.push(valueRail("start"));
 
-    pieces.push(progressTrack({ download: Boolean(variant.download), inlineValue: Boolean(variant.inlineValue) }));
+    pieces.push(progressTrack({
+      download: Boolean(variant.download),
+      inlineValue: Boolean(variant.inlineValue),
+      initialProgress
+    }));
 
-    if (variant.layout === "icon-value") pieces.push(valueRail("end"));
+    if (variant.layout === "icon-value") pieces.push(valueRail("end", initialProgress));
     if (variant.layout === "value-icon" || variant.layout === "icon-right") {
       pieces.push(iconRail(variant.icon, "end"));
     }
@@ -95,8 +115,87 @@
       if (typeof piece === "string") button.insertAdjacentHTML("beforeend", piece);
       else button.append(piece);
     });
-    button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
+    button.addEventListener("click", () => variant.glossy
+      ? toggleGlossyProgress(button)
+      : animateProgress(button, Boolean(variant.download)));
     return button;
+  }
+
+  const GLOSSY_TREATMENTS = Object.freeze(["prism", "segmented", "liquid", "sweep"]);
+
+  function createGlossyControl(treatment) {
+    const id = String(treatment || "").toLowerCase();
+    if (!GLOSSY_TREATMENTS.includes(id)) throw new TypeError("Unsupported glossy fill-bar treatment: " + id);
+    return createControl({
+      id: "glossy-" + id,
+      title: id.toUpperCase() + " GLOSSY FILL BAR",
+      layout: "icon-value",
+      split: "double",
+      glossy: true,
+      treatment: id
+    });
+  }
+
+  function updateGlossyProgress(button, progress) {
+    const track = button.querySelector("[data-fillbar-progress]");
+    const readout = button.querySelector("[data-fillbar-value]");
+    if (!track) return;
+    const value = Math.max(0, Math.min(100, Math.round(progress)));
+    button.dataset.progress = String(value);
+    track.setAttribute("aria-valuenow", String(value));
+    track.style.setProperty("--sc-fillbar-value-progress", value + "%");
+    if (readout) readout.textContent = String(value);
+  }
+
+  function toggleGlossyProgress(button) {
+    const fill = button.querySelector("[data-fillbar-fill]");
+    if (!fill) return;
+    const state = button.dataset.fillbarState || "idle";
+    const current = Number(button.dataset.progress || 0);
+
+    if (state === "running") {
+      if (button._fillbarFrame !== undefined) window.cancelAnimationFrame(button._fillbarFrame);
+      button._fillbarFrame = undefined;
+      delete button.dataset.animating;
+      button.dataset.fillbarState = "paused";
+      fill.style.transition = "none";
+      fill.style.width = current + "%";
+      void fill.offsetWidth;
+      button.setAttribute("aria-label", "Glossy fill bar paused at " + current + " percent. Activate to resume.");
+      return;
+    }
+
+    const startProgress = state === "done" ? 0 : current;
+    if (state === "done") updateGlossyProgress(button, 0);
+    const start = state === "done" ? 0 : startProgress;
+    const remaining = DURATION_MS * (100 - start) / 100;
+    button.dataset.fillbarState = "running";
+    button.dataset.animating = "true";
+    button.setAttribute("aria-label", "Glossy fill bar running. Activate to pause.");
+
+    fill.style.transition = "none";
+    fill.style.width = start + "%";
+    void fill.offsetWidth;
+    fill.style.transition = "width " + remaining + "ms linear";
+    fill.style.width = "100%";
+
+    let beganAt;
+    const update = timestamp => {
+      if (beganAt === undefined) beganAt = timestamp;
+      const elapsed = timestamp - beganAt;
+      const progress = remaining <= 0 ? 100 : start + (elapsed / remaining) * (100 - start);
+      updateGlossyProgress(button, Math.min(100, progress));
+      if (progress < 100) {
+        button._fillbarFrame = window.requestAnimationFrame(update);
+        return;
+      }
+      button._fillbarFrame = undefined;
+      delete button.dataset.animating;
+      button.dataset.fillbarState = "done";
+      updateGlossyProgress(button, 100);
+      button.setAttribute("aria-label", "Glossy fill bar complete. Activate to replay.");
+    };
+    button._fillbarFrame = window.requestAnimationFrame(update);
   }
 
   function animateProgress(button, download = false) {
@@ -194,6 +293,9 @@
       if (!variant) throw new TypeError("Unsupported StudioFillBar variant: " + id);
       return createControl(variant);
     },
+    createGlossy: treatment => createGlossyControl(treatment),
+    renderGlossy: treatment => createGlossyControl(treatment).outerHTML,
+    glossyTreatments: GLOSSY_TREATMENTS,
     variants: VARIANTS.map(({ id, title, split, layout, inlineValue }) => Object.freeze({ id, title, split, layout, inlineValue: Boolean(inlineValue) })),
     duration: DURATION_MS,
     defaultProgress: DEFAULT_PROGRESS,
