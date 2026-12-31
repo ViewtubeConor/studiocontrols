@@ -1,0 +1,149 @@
+/* Supreme Header Controller composition
+   Supreme left-split title + compact 2-row content-width controller grid. */
+
+.sc-supreme-header-controller-section {
+  margin-block: calc(var(--sc-height) * 0.5);
+}
+
+.sc-supreme-header-controller-section__specimen {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.sc-supreme-header-controller {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sc-supreme-header-controller__head {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: var(--sc-secondary);
+}
+
+/* Supreme left-split title — consumes shared split geometry */
+.sc-supreme-header-controller__title {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: var(--sc-rail-size);
+  min-height: var(--sc-rail-size);
+  max-height: var(--sc-rail-size);
+  align-self: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+
+.sc-supreme-header-controller__title > .sc-rail[data-rail="start"] {
+  border-right: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-supreme-header-controller__title > .sc-face {
+  padding-inline: calc(var(--sc-height) * 0.227273);
+  white-space: nowrap;
+}
+
+/* Compact 2-row grid — only as wide as contents */
+.sc-supreme-header-controller__grid {
+  --scg-gap: var(--sc-stroke);
+  display: grid;
+  grid-template-columns: max-content max-content;
+  grid-template-rows: var(--sc-height) var(--sc-height);
+  gap: var(--scg-gap);
+  width: max-content;
+  height: calc(2 * var(--sc-height) + var(--scg-gap));
+  align-self: center;
+  margin: 0;
+  margin-inline-end: calc(var(--sc-height) * 0.090909);
+  background: #000;
+  border: var(--sc-stroke) solid #000;
+  border-radius: 0;
+  /* Grid cells use compact tier face = full cell height (borderless exception) */
+  --sc-rail-size: var(--sc-height);
+  --sc-split-rail-track: calc(var(--sc-height) + var(--sc-stroke));
+}
+
+.sc-supreme-header-controller__cell {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.sc-supreme-header-controller__cell--wide {
+  grid-column: 1 / -1;
+}
+
+.sc-supreme-header-controller__cell > * {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Compact tier inside grid cells */
+.sc-supreme-header-controller__grid,
+.sc-supreme-header-controller__grid [data-size="compact"],
+.sc-supreme-header-controller__cell {
+  --sc-height: var(--sc-compact-height, 28px);
+  --sc-stroke: calc(var(--sc-compact-stroke, 2px) * var(--sc-stroke-scale, 1));
+  --sc-radius: var(--sc-compact-radius, 4px);
+  --sc-font-size: var(--sc-compact-font, 24px);
+  --sc-text-stroke: var(--sc-compact-text-stroke, 0.5px);
+  --sc-icon-stroke: var(--sc-compact-icon-stroke, 2);
+  --sc-focus: var(--sc-compact-focus, 1.3px);
+  --sc-rail-size: var(--sc-height);
+  --sc-split-rail-track: calc(var(--sc-height) + var(--sc-stroke));
+}
+
+/* Dropdown fills wide cell; menu layers above */
+.sc-supreme-header-controller__dropdown {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-supreme-header-controller__dropdown .sc-dropdown-trigger {
+  width: 100%;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.sc-supreme-header-controller__dropdown[data-open="true"] {
+  z-index: 40;
+}
+
+.sc-supreme-header-controller__dropdown .sc-menu {
+  z-index: 50;
+}
+
+/* Keep supreme title metrics independent of compact grid */
+.sc-supreme-header-controller__title,
+.sc-supreme-header-controller__title[data-size="supreme"] {
+  --sc-height: var(--sc-supreme-height, 60px);
+  --sc-stroke: calc(var(--sc-supreme-stroke, 3px) * var(--sc-stroke-scale, 1));
+  --sc-radius: var(--sc-supreme-radius, 6px);
+  --sc-font-size: var(--sc-supreme-font, 52px);
+  --sc-text-stroke: var(--sc-supreme-text-stroke, 1px);
+  --sc-icon-stroke: var(--sc-supreme-icon-stroke, 1.9);
+  --sc-focus: var(--sc-supreme-focus, 1.95px);
+  --sc-rail-size: calc(var(--sc-height) - 2 * var(--sc-stroke));
+  --sc-split-rail-track: calc(var(--sc-rail-size) + var(--sc-stroke));
+}
