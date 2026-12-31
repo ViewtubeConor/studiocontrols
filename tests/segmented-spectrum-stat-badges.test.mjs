@@ -12,7 +12,7 @@ const sizing = readFileSync(new URL("../interactive-checklist-sizing.js", import
 test("spectrum stat rail uses all twelve canonical metrics in spectrum order", () => {
   assert.match(source, /VT_SPECTRUM_PALETTE_06/);
   assert.match(source, /Views[\s\S]*Engaged Views[\s\S]*Watch Time[\s\S]*Subscribers[\s\S]*Revenue[\s\S]*Comments[\s\S]*Average % Viewed[\s\S]*Average View Duration[\s\S]*Likes[\s\S]*RPM[\s\S]*Shares[\s\S]*Playlist Saves/);
-  assert.match(palette, /#FA618A[\s\S]*#FF7F6B[\s\S]*#FFA85C[\s\S]*#FFDA47[\s\S]*#C0F240[\s\S]*#3FEE56[\s\S]*#4EE4BE[\s\S]*#36E0F6[\s\S]*#528FFA[\s\S]*#A467F4[\s\S]*#F55EFC[\s\s]*#FF7AC8/);
+  assert.match(palette, /#FA618A[\s\S]*#FF7F6B[\s\S]*#FFA85C[\s\S]*#FFDA47[\s\S]*#C0F240[\s\S]*#3FEE56[\s\S]*#4EE4BE[\s\S]*#36E0F6[\s\S]*#528FFA[\s\S]*#A467F4[\s\S]*#F55EFC\s*#FF7AC8/);
   assert.match(source, /palette\[index\]/);
 });
 
@@ -26,7 +26,7 @@ test("spectrum stat rail provides three named treatments and reuses the existing
 });
 
 test("rail spans its parent and contains horizontal overflow with scroll controls", () => {
-  assert.match(styles, /\.sc-spectrum-stat-rail\s*\{[^}]*width:\s*100%/s);
+  assert.match(styles, /\.sc-spectrum-stat-viewport\s*\{[^}]*width:\s*100%/s);
   assert.match(styles, /overflow-x:\s*auto/);
   assert.match(styles, /scroll-snap-type:\s*x mandatory/);
   assert.match(source, /scrollBy/);
