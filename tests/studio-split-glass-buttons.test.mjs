@@ -13,7 +13,10 @@ test("the four original canonical split-button arrangements are restored before 
   assert.match(app, /const SPLITS = \["none", "left", "right", "double"\]/);
   assert.match(app, /const StudioSplitButton = \(split, glassVariant = null\)/);
   assert.match(app, /data-split="\$\{split\}"/);
-  assert.match(app, /aria-pressed="false" data-selected="false"/);
+  assert.match(app, /aria-pressed="false" data-selected="false"/)
+  assert.match(app, /ariaName: "INTRO\.MP4"/);
+  assert.match(app, /aria-description="\$\{variant\.label\}"/);
+  assert.match(app, /data-text-base="INTRO\.MP4"/);
 });
 
 test("all ten glossy treatments are explored with all four split layouts", async () => {
@@ -46,6 +49,11 @@ test("glossy faces and rails retain global typography, alignment, border, radius
   assert.match(css, /box-shadow:\s*2px 2px 0/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail::before/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail\s*\{[^}]*box-shadow:/s);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\[data-split="left"\] > \.sc-glass-button-face,[\s\S]*?grid-column:2/);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\[data-split="double"\] > \.sc-glass-button-face/);
+  assert.match(css, /\.sc-button\[data-glass-variant\] \.sc-glass-primary\s*\{[^}]*display:flex/s);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\]/);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\[data-selected="true"\] > \.sc-rail/);
   assert.match(css, /height:\s*40%/);
   assert.match(css, /rgba\(255,\s*255,\s*255,\s*\.28\)/);
   assert.doesNotMatch(css, /\.sc-button\[data-glass-variant\] > \.sc-glass-button-face::before\s*\{[^}]*border(?:-bottom)?:/s);
