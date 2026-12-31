@@ -67,3 +67,23 @@ test("the V4 source is preserved as a reference artifact", async () => {
   assert.ok(index.includes("unique-designs/viewtube-v4-marquis-source-2026-12-30.html"));
   assert.ok(html.includes("V4 marquee"));
 });
+
+test("marquee includes distinct snap-reference scene treatments", async () => {
+  const css = await read("studio-marquee.css");
+  const js = await read("studio-marquee.js");
+  for (const variant of ["contrast", "outline", "soft", "reverse", "glow"]) {
+    assert.ok(css.includes("sc-marquee__scene--" + variant), "missing " + variant + " scene treatment");
+    assert.ok(js.includes("variant: '" + variant + "'"), "missing " + variant + " scene assignment");
+  }
+});
+
+test("stacked marquee uses a canonical Mini child lane and a faster independent track", async () => {
+  const css = await read("studio-marquee.css");
+  const js = await read("studio-marquee.js");
+  assert.ok(css.includes(".sc-marquee--stacked"));
+  assert.ok(css.includes("data-size=\"mini\""));
+  assert.ok(js.includes("variant = 'standard'"));
+  assert.ok(js.includes("sc-marquee__mini-viewport"));
+  assert.ok(js.includes("MINI_SPEED_MULTIPLIER"));
+  assert.ok(js.includes("studio-marquee-stacked"));
+});
