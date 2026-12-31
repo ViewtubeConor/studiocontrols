@@ -1,1 +1,362 @@
-PLACEHOLDER
+/* Badge specimens deliberately consume the canonical button primitives.
+   This file only supplies composition layout; tier geometry, rails, typography,
+   colors, focus and text formatting remain owned by the shared Studio system. */
+.sc-badge-specimen-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(var(--sc-height),1fr));
+  justify-items:start;
+  align-items:start;
+  gap:calc(var(--sc-height)*.181818);
+  width:100%;
+}
+.sc-square-icon-badge {
+  pointer-events:none;
+  cursor:default;
+}
+.sc-badge-variant-list,
+.sc-badge-switch-list {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:calc(var(--sc-height)*.181818);
+  width:100%;
+}
+.sc-badge-variant {
+  display:grid;
+  grid-template-columns:calc(var(--sc-height)*1.636364) minmax(0,1fr);
+  align-items:center;
+  gap:calc(var(--sc-height)*.181818);
+  min-width:0;
+}
+.sc-badge-caption {
+  color:#555;
+  font-size:max(9px,calc(var(--sc-font-size)*.342105));
+  font-weight:900;
+  letter-spacing:.06em;
+}
+.sc-studio-badge-switch {
+  grid-template-columns:minmax(0,1fr) var(--sc-binary-switch-width);
+  align-items:stretch;
+}
+.sc-studio-badge-switch[data-split="left"] {
+  grid-template-columns:var(--sc-split-rail-track) minmax(0,1fr) var(--sc-binary-switch-width);
+}
+.sc-studio-badge-switch[data-split="right"] {
+  grid-template-columns:minmax(0,1fr) var(--sc-split-rail-track) var(--sc-binary-switch-width);
+}
+.sc-studio-badge-switch > .sc-rail {
+  position:relative;
+  inset:auto;
+  z-index:2;
+  grid-row:1;
+  align-self:stretch;
+  height:100%;
+  pointer-events:none;
+}
+.sc-studio-badge-switch[data-split="left"] > .sc-rail[data-rail="start"] { grid-column:1; }
+.sc-studio-badge-switch[data-split="right"] > .sc-rail[data-rail="end"] { grid-column:2; }
+.sc-studio-badge-switch > .sc-split-label {
+  position:relative;
+  inset:auto;
+  z-index:0;
+  grid-row:1;
+  grid-column:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  padding:0 calc(var(--sc-height)*.181818);
+  overflow:hidden;
+  pointer-events:none;
+}
+.sc-studio-badge-switch[data-split="left"] > .sc-split-label { grid-column:2; }
+.sc-studio-badge-switch[data-split="right"] > .sc-split-label { grid-column:1; }
+.sc-studio-badge-switch__toggle {
+  grid-row:1;
+  grid-column:2;
+  justify-self:center;
+  align-self:center;
+  flex:0 0 auto;
+  width:var(--sc-binary-switch-width);
+  min-width:var(--sc-binary-switch-width);
+  margin:0 calc(var(--sc-height)*.12);
+}
+.sc-studio-badge-switch[data-split="left"] > .sc-studio-badge-switch__toggle,
+.sc-studio-badge-switch[data-split="right"] > .sc-studio-badge-switch__toggle {
+  grid-column:3;
+}
+.sc-badge-intro {
+  margin:0 0 calc(var(--sc-height)*.181818);
+  color:#555;
+  font-size:max(10px,calc(var(--sc-font-size)*.394737));
+  line-height:1.4;
+}
+@media(max-width:520px) {
+  .sc-badge-variant { grid-template-columns:calc(var(--sc-height)*1.318182) minmax(0,1fr); }
+  .sc-badge-specimen-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Video Catalog badge specimens retain the two source bracket geometries.
+   Text follows the Spectrum tag brackets; icon growth is capped by each badge's
+   inner height so the perimeter and total badge height remain unchanged. */
+.sc-badge-video-catalog-tags {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+  min-width:0;
+}
+.sc-badge-video-catalog-tags__row {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag {
+  --vt-sl-tag-h:16px;
+  --vt-sl-tag-border:2px;
+  --vt-sl-tag-radius:4px;
+  --vt-sl-tag-font:10px;
+  --vt-sl-tag-icon:12.5px;
+  --vt-sl-tag-icon-stroke:2.75;
+  --vt-sl-tag-pad:4px;
+  --vt-sl-tag-gap:3px;
+  --vt-spectrum-tag-color:var(--sc-primary);
+  --vt-spectrum-tag-text:var(--vt-spectrum-tag-color);
+  --vt-spectrum-tag-fill:color-mix(in srgb,var(--vt-spectrum-tag-color) 35%,white);
+  display:inline-flex;
+  align-items:center;
+  gap:var(--vt-sl-tag-gap);
+  box-sizing:border-box;
+  flex:0 1 auto;
+  height:var(--vt-sl-tag-h);
+  min-height:var(--vt-sl-tag-h);
+  max-height:var(--vt-sl-tag-h);
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  padding:0 var(--vt-sl-tag-pad);
+  overflow:visible;
+  border:var(--vt-sl-tag-border) solid color-mix(in srgb,var(--vt-spectrum-tag-text) 50%,var(--vt-spectrum-tag-fill));
+  border-radius:var(--vt-sl-tag-radius);
+  background:var(--vt-spectrum-tag-fill);
+  color:var(--vt-spectrum-tag-text);
+  font-size:var(--vt-sl-tag-font);
+  font-weight:1000;
+  line-height:1;
+  letter-spacing:0;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.sc-badge-video-catalog-tags__row .vt-studio-split-left-spectrum-tag:nth-child(2) {
+  --vt-spectrum-tag-color:var(--sc-secondary);
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__icon {
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  width:var(--vt-sl-tag-icon);
+  height:var(--vt-sl-tag-icon);
+  color:inherit;
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__icon svg {
+  display:block;
+  width:100%;
+  height:100%;
+  stroke:currentColor;
+  stroke-width:var(--vt-sl-tag-icon-stroke);
+  fill:none;
+}
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag__text {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:clip;
+}
+
+/* The 20px bracket matches the Spectrum tag's expanded size: 16px type,
+   14px icon, 2px border and 5px radius. */
+.sc-badge-video-catalog-tags .vt-studio-split-left-spectrum-tag.is-20px {
+  --vt-sl-tag-h:20px;
+  --vt-sl-tag-radius:5px;
+  --vt-sl-tag-font:16px;
+  --vt-sl-tag-icon:14px;
+  --vt-sl-tag-pad:5px;
+  --vt-sl-tag-gap:4px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Split Stat Badges — content-width horizontal split composition
+   Outer shell uses tier border + radius. Width is intrinsic.
+   Top half = label; bottom half = numerical value.
+───────────────────────────────────────────────────────────── */
+.sc-split-stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 0;
+  height: var(--sc-height);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: var(--sc-body, #fff);
+  font-family: var(--sc-font);
+  line-height: 1;
+  user-select: none;
+  vertical-align: top;
+}
+
+.sc-split-stat-badge__top,
+.sc-split-stat-badge__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  min-height: 0;
+  padding: 0 calc(var(--sc-height) * 0.227273);
+  white-space: nowrap;
+  font-family: var(--sc-font);
+  font-size: calc(var(--sc-font-size) * 0.42);
+  font-weight: var(--sc-weight, 1000);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--sc-text-stroke, 1px) * 0.55) currentColor;
+  paint-order: stroke fill;
+}
+
+.sc-split-stat-badge__top {
+  background: var(--sc-secondary);
+  color: #000;
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-split-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+/* Black bottom + white text */
+.sc-split-stat-badge[data-bottom="black"] .sc-split-stat-badge__bottom {
+  background: #000;
+  color: #fff;
+}
+
+/* Black top + colored text / white bottom + black text */
+.sc-split-stat-badge[data-top="black"] .sc-split-stat-badge__top {
+  background: #000;
+  color: var(--sc-secondary);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="coral"] .sc-split-stat-badge__top {
+  color: var(--sc-secondary);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="yellow"] .sc-split-stat-badge__top {
+  color: var(--sc-accent-tone, #ffda47);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="cyan"] .sc-split-stat-badge__top {
+  color: var(--sc-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Segmented Split Stat Badge
+   Three side-by-side split cells sharing one outer perimeter.
+   Tops: coral · yellow · cyan (VueTube triad).
+───────────────────────────────────────────────────────────── */
+.sc-segmented-stat-badge {
+  display: inline-flex;
+  width: max-content;
+  height: var(--sc-height);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: var(--sc-body, #fff);
+  font-family: var(--sc-font);
+  line-height: 1;
+  user-select: none;
+}
+
+.sc-segmented-stat-badge__seg {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.sc-segmented-stat-badge__seg + .sc-segmented-stat-badge__seg {
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-segmented-stat-badge__top,
+.sc-segmented-stat-badge__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  min-height: 0;
+  padding: 0 calc(var(--sc-height) * 0.272727);
+  white-space: nowrap;
+  font-family: var(--sc-font);
+  font-size: calc(var(--sc-font-size) * 0.42);
+  font-weight: var(--sc-weight, 1000);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--sc-text-stroke, 1px) * 0.55) currentColor;
+  paint-order: stroke fill;
+}
+
+.sc-segmented-stat-badge__top {
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+  color: #000;
+}
+
+.sc-segmented-stat-badge__seg[data-tone="coral"] .sc-segmented-stat-badge__top {
+  background: var(--sc-secondary);
+}
+.sc-segmented-stat-badge__seg[data-tone="yellow"] .sc-segmented-stat-badge__top {
+  background: var(--sc-accent-tone, #ffda47);
+}
+.sc-segmented-stat-badge__seg[data-tone="cyan"] .sc-segmented-stat-badge__top {
+  background: var(--sc-primary);
+}
+
+.sc-segmented-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+.sc-segmented-stat-badge[data-bottom="black"] .sc-segmented-stat-badge__bottom {
+  background: #000;
+  color: #fff;
+}
+
+/* Black tops + colored text */
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="coral"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-secondary);
+}
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="yellow"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-accent-tone, #ffda47);
+}
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="cyan"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-primary);
+}
+
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+.sc-split-stat-specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--sc-height) * 0.181818);
+}
+.sc-split-stat-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sc-height) * 0.090909);
+}
