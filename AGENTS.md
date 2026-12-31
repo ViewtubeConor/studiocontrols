@@ -15,6 +15,10 @@ For any task that creates, edits, designs, audits, repairs, or reorganizes a Stu
 The operating manual routes work; it does not replace the Global Source of Truth, executable source files, or specialist contracts. If authoritative sources conflict, stop the affected change and report the exact conflict rather than guessing or adding an override.
 
 
+## Optional external Agent Skills
+
+The third-party Agent Skills integration is optional and disabled by default. Do not load or invoke it unless the task/user/creator explicitly selects an allowed mode in `docs/agent-skills/agent-skills.config.json`. When enabled, follow `docs/skills/studio-controls-intelligence/references/external-agent-skills-bridge.md`; native Studio Controls instructions, canonical sources, and verification gates always take precedence. The native workflow must remain fully usable when the integration is absent or disabled.
+
 ## Studio Controls HTML reference artifacts
 
 Whenever you create, redesign, reconstruct, or materially revise an HTML page or UI specimen using the Studio Controls visual system, preserve the standalone HTML artifact in this repository in addition to any production implementation.
