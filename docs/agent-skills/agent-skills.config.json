@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "integration": "optional-external-agent-skills",
+  "defaultMode": "disabled",
+  "source": {
+    "repository": "https://github.com/mblode/agent-skills",
+    "commit": "a9b041ecba47e8ee8aef5e65697a38f999d80b85",
+    "license": "MIT"
+  },
+  "modes": ["disabled", "catalog-only", "selective", "integrated", "isolated"],
+  "autoLoad": false,
+  "autoInstall": false,
+  "autoExecuteScripts": false,
+  "allowGlobalInstall": false,
+  "allowNetworkFallback": false,
+  "authority": "docs/agent-skills/README.md",
+  "nativeRouter": "docs/skills/studio-controls-intelligence/SKILL.md"
+}
