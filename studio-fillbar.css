@@ -195,7 +195,7 @@
   background:#fff;
   box-shadow:none;
 }
-.sc-fillbar-control[data-fillbar-treatment] > .sc-fillbar-progress {
+.sc-fillbar-control[data-fillbar-treatment] .sc-fillbar-track > .sc-fillbar-progress {
   border-radius:999px 0 0 999px;
   background-color:var(--sc-secondary);
   background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
@@ -220,7 +220,7 @@
 .sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="done"] [data-fillbar-icon-state="replay"] {
   display:block;
 }
-.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] > .sc-fillbar-progress {
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress {
   animation:sc-fillbar-source-stripe .5s linear infinite;
 }
 @keyframes sc-fillbar-source-stripe {
@@ -229,26 +229,26 @@
 
 /* Prism, Segmented, Liquid and Sweep only alter the fill finish—not the
    control shell, track geometry, progress state, or Studio color ownership. */
-.sc-fillbar-control[data-fillbar-treatment="prism"] > .sc-fillbar-progress {
+.sc-fillbar-control[data-fillbar-treatment="prism"] .sc-fillbar-track > .sc-fillbar-progress {
   background-image:
     linear-gradient(180deg,color-mix(in srgb,var(--sc-secondary) 70%,#fff),transparent 55%),
     repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
 }
-.sc-fillbar-control[data-fillbar-treatment="segmented"] > .sc-fillbar-progress {
+.sc-fillbar-control[data-fillbar-treatment="segmented"] .sc-fillbar-track > .sc-fillbar-progress {
   background-image:
     repeating-linear-gradient(90deg,transparent 0 calc(var(--sc-height)*.136364 - var(--sc-stroke)),color-mix(in srgb,var(--sc-border) 24%,transparent) calc(var(--sc-height)*.136364 - var(--sc-stroke)) calc(var(--sc-height)*.136364)),
     repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
   background-size:auto,24px 24px;
 }
-.sc-fillbar-control[data-fillbar-treatment="liquid"] > .sc-fillbar-progress {
-  background-image:linear-gradient(180deg,color-mix(in srgb,var(--sc-secondary) 58%,#fff),var(--sc-secondary) 58%,color-mix(in srgb,var(--sc-secondary) 88%,#000));
+.sc-fillbar-control[data-fillbar-treatment="liquid"] .sc-fillbar-track > .sc-fillbar-progress {
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--sc-secondary) 58%,#fff),var(--sc-secondary) 58%,color-mix(in srgb,var(--sc-secondary) 88%,#000)),repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);\n  background-size:100% 100%,24px 24px;
   border-radius:999px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.16);
 }
-.sc-fillbar-control[data-fillbar-treatment="sweep"] > .sc-fillbar-progress {
+.sc-fillbar-control[data-fillbar-treatment="sweep"] .sc-fillbar-track > .sc-fillbar-progress {
   position:absolute;
 }
-.sc-fillbar-control[data-fillbar-treatment="sweep"] > .sc-fillbar-progress::after {
+.sc-fillbar-control[data-fillbar-treatment="sweep"] .sc-fillbar-track > .sc-fillbar-progress::after {
   content:"";
   position:absolute;
   inset:0 auto 0 -35%;
@@ -257,7 +257,7 @@
   opacity:0;
   pointer-events:none;
 }
-.sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] > .sc-fillbar-progress::after {
+.sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress::after {
   opacity:1;
   animation:sc-fillbar-gloss-sweep 1.1s ease-in-out infinite;
 }
@@ -266,9 +266,9 @@
   to { transform:translateX(390%); }
 }
 @media(prefers-reduced-motion:reduce) {
-  .sc-fillbar-control[data-fillbar-treatment] > .sc-fillbar-progress,
-  .sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] > .sc-fillbar-progress,
-  .sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] > .sc-fillbar-progress::after {
+  .sc-fillbar-control[data-fillbar-treatment] .sc-fillbar-track > .sc-fillbar-progress,
+  .sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress,
+  .sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress::after {
     transition:none;
     animation:none;
   }
