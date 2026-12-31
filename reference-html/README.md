@@ -143,3 +143,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Unique Designs
 
 - `unique-designs/viewtube-v4-marquis-source-2026-12-30.html` — standalone V4 marquee extracted from the "V4 marquee" section of `viewtube-studio-redesigns 2.html`; exploratory reference created 2026-12-30. Production component: `studio-marquee.js` / `studio-marquee.css` (Marquee subgroup of Unique Designs); contract: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
+
+
+## PK1 Twin Ledger
+
+- `compositions/pk1-twin-ledger-2026-12-30.html` — standalone reference for the two-sided thumbnail comparison module: Version A (divided double top split with A/B glyph rails and editable titles) and Version B (centered StudioRectSwitch CENTER SWITCH header from PR #229) over one shared divided two-thumbnail body. Exploratory reference created 2026-12-30; its inline thumbnail and switch are stand-ins for the production `StudioThumbnailContainer` and `StudioRectSwitch`. Production composition: `pk1-twin-ledger.js` / `pk1-twin-ledger.css`; contract: `docs/pk1-twin-ledger.md`; tests: `tests/pk1-twin-ledger.test.mjs`.
