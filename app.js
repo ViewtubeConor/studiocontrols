@@ -76,7 +76,7 @@ const StudioSplitButton = (split, glassVariant = null) => {
   const variant = glassVariant == null ? null : (GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0]);
   const face = variant ? glassButtonFace(variant.id) : splitLabel();
   const variantAttrs = variant ? ` data-glass-variant="${variant.id}" data-glass-name="${variant.label}"` : "";
-  const label = variant ? variant.label : `STUDIO SPLIT BUTTON · ${split.toUpperCase()}`;
+  const label = variant ? variant.label : "STUDIO UI";
   return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}"${variantAttrs} data-size="standard" aria-label="${label}" aria-pressed="false" data-selected="false">${left}${face}${right}</button>`;
 };
 
