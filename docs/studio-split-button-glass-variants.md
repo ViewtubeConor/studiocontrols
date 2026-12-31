@@ -47,7 +47,7 @@ The source clip material is retained:
 - Crisp horizontal gloss boundary with no separate divider stroke.
 - Dark 5px trim handles at the clip face ends.
 - Original content motifs: waveform, chapter marker, thumbnail, status dot, range labels and keyframes.
-- Source perimeter: canonical configurable Studio border/stroke and radius tokens.
+- Source perimeter: canonical configurable Studio border/stroke and radius tokens (not a private 2px override).
 - Subtle dimensional experiment: 2px cast shadow plus restrained inset top highlight and lower edge shade.
 
 The split rails share the same variant gradient and 40% translucent white top gloss. Their existing shared split dividers, tier geometry and icon stroke remain intact. The rail also experiments with a subtle inset highlight/shadow to make it read as a matching raised face rather than an unrelated flat block.
@@ -57,7 +57,7 @@ The dimensional treatment is scoped to the ten experimental variants. It does no
 ## 4. Global typography and alignment contract
 
 Experimental face labels use the same live global tokens as other Studio controls:
-- `--sc-font-family`
+- `--sc-font`
 - `--sc-font-size`
 - `--sc-weight`
 - `--sc-line`
@@ -65,7 +65,7 @@ Experimental face labels use the same live global tokens as other Studio control
 - `--sc-tracking`
 - `--sc-text-stroke`
 
-The primary label uses the existing `data-text-base` / `sc-face` text-format pathway, so one-line, two-line and title/subtitle modes remain connected. Center alignment is the default inherited button-face alignment; no private fixed weight, zero text stroke or left-aligned text override is introduced. Metadata and small visual markers remain secondary information, not the primary label style.
+The primary label uses the existing `data-text-base` / `sc-face` text-format pathway, so one-line, two-line and title/subtitle modes remain connected. Center alignment is the default inherited button-face alignment; no private fixed weight, zero text stroke or left-aligned text override is introduced. The canonical base label and glossy label both consume `--sc-font`, `--sc-font-size`, `--sc-weight`, `--sc-line`, `--sc-case`, `--sc-tracking` and `--sc-text-stroke`. Metadata and small visual markers remain secondary information, not the primary label style.
 
 ## 5. Layout and library organization
 
