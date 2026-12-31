@@ -449,7 +449,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   z-index:4;
   top:0;
   bottom:0;
-  width:5px;
+  width:calc(var(--sc-height)*.113636);
   background:rgba(0,0,0,.5);
   pointer-events:none;
 }
@@ -462,7 +462,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   bottom:calc(var(--sc-height)*.12);
   margin:0;
   color:rgba(0,0,0,.68);
-  font:700 6px/1 var(--sc-font-mono,ui-monospace,monospace);
+  font:700 calc(var(--sc-font-size)*.16)/1 var(--sc-font-mono,ui-monospace,monospace);
   letter-spacing:0;
   -webkit-text-stroke:0;
 }
@@ -470,8 +470,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   top:auto;
   right:calc(var(--sc-height)*.181818);
   bottom:calc(var(--sc-height)*.12);
-  padding:2px 4px;
-  border-radius:2px;
+  padding:calc(var(--sc-height)*.045455) calc(var(--sc-height)*.090909);
+  border-radius:calc(var(--sc-radius)*.33);
   background:rgba(255,255,255,.68);
 }
 .sc-button[data-glass-variant] .sc-glass-top-label {
@@ -490,7 +490,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   bottom:calc(var(--sc-height)*.12);
   display:flex;
   align-items:center;
-  gap:1px;
+  gap:calc(var(--sc-height)*.022727);
   height:58%;
 }
 .sc-button[data-glass-variant] .sc-glass-wave i {
@@ -499,7 +499,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   height:var(--wave-height,50%);
   background:#000;
   opacity:.45;
-  border-radius:1px;
+  border-radius:calc(var(--sc-height)*.022727);
 }
 .sc-button[data-glass-variant] .sc-glass-wave i:nth-child(4n+1) { --wave-height:41%; }
 .sc-button[data-glass-variant] .sc-glass-wave i:nth-child(4n+2) { --wave-height:68%; }
@@ -516,7 +516,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   margin:0 calc(var(--sc-height)*.18) 0 calc(var(--sc-height)*-.181818);
   background:#000;
   color:#fff;
-  font:var(--sc-weight) 8px/1 var(--sc-font-mono,ui-monospace,monospace);
+  font:var(--sc-weight) calc(var(--sc-font-size)*.21)/1 var(--sc-font-mono,ui-monospace,monospace);
   -webkit-text-stroke:0;
 }
 .sc-button[data-glass-variant] .sc-glass-thumb {
@@ -546,7 +546,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button[data-glass-variant] .sc-glass-range {
   position:relative;
   z-index:2;
-  font:700 6px/1 var(--sc-font-mono,ui-monospace,monospace);
+  font:700 calc(var(--sc-font-size)*.16)/1 var(--sc-font-mono,ui-monospace,monospace);
   letter-spacing:0;
   -webkit-text-stroke:0;
 }
