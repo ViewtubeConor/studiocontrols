@@ -62,7 +62,7 @@ test("glossy door reveal inherits canonical Studio tier geometry and icon metric
 test("glossy door has a still pre-open beat, LED cue, slower travel and smoke variant", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  const start = css.indexOf("/* Glossy-to-editable badge reveal.");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
   const end = css.indexOf("/* Four reversible glossy progress", start);
   const doorStyles = css.slice(start, end);
 
