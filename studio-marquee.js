@@ -2,7 +2,7 @@
   'use strict';
 
   const SPEED_PER_HEIGHT = 2.5;
-  const MINI_SPEED_MULTIPLIER = 1.75;
+  const MINI_SPEED_MULTIPLIER = 3;
   const FALLBACK_COLORS = [
     'var(--sc-primary)',
     'var(--sc-secondary)',
