@@ -95,7 +95,7 @@ NOTE: not self-contained by design: it must load the live library files so the d
 window.addEventListener("load", () => {
   "use strict";
   if (typeof inputField !== "function" || !window.StudioRailElements || !window.StudioRectSwitch) {
-    window.vpBanner("The Studio Controls library did not load, so nothing can be built. Check the FAILED TO LOAD lines above, or open this file from reference-html/compositions/ in the repo, or serve it with ?base=/path/to/repo/.");
+    window.vpBanner("The Studio Controls library did not load, so nothing can be built. Check the FAILED TO LOAD lines above, or open this file from reference-html/compositions/ in the repo.");
     return;
   }
   try {
@@ -321,4 +321,4 @@ window.addEventListener("load", () => {
 });
 </script>
 </body>
-</html>
+</html>/html>
