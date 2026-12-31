@@ -1,4 +1,4 @@
-/* Studio pressed-in button group: rows are one tier component tall and every text value comes from the global tier tokens.
+/* Studio pressed-in button group: the shell owns the full tier perimeter; the first content row uses --sc-rail-size and each following row adds one shared top stroke. All text and geometry values come from global tier tokens.
    Pressed shadow = 75% black + 25% of the pressed row's own fill, then 75% opaque. The selected row fades from primary to secondary. */
 .sc-pressed-group{
   --sc-pressed-fill:var(--sc-primary);
