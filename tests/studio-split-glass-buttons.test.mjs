@@ -27,13 +27,22 @@ test("all ten glossy treatments are explored with all four split layouts", async
 test("glossy faces and rails retain global typography, alignment, border, radius and layered material", async () => {
   const css = await read("../studio-controls.css");
   const face = css.slice(css.indexOf(".sc-button[data-glass-variant] > .sc-glass-button-face"));
-  assert.match(face, /font-family:\s*var\(--sc-font-family/);
+  assert.match(face, /font-family:\s*var\(--sc-font\)/);
   assert.match(face, /font-weight:\s*var\(--sc-weight\)/);
   assert.match(face, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
   assert.match(face, /letter-spacing:\s*var\(--sc-tracking\)/);
   assert.match(face, /text-align:\s*center/);
   assert.match(face, /justify-content:\s*center/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
+  const canonicalStart = css.indexOf(".sc-split-label {");
+  const canonicalEnd = css.indexOf("\n}", canonicalStart) + 2;
+  const canonicalFace = css.slice(canonicalStart, canonicalEnd);
+  assert.match(canonicalFace, /font-family:\s*var\(--sc-font\)/);
+  assert.match(canonicalFace, /font-weight:\s*var\(--sc-weight\)/);
+  assert.match(canonicalFace, /line-height:\s*var\(--sc-line\)/);
+  assert.match(canonicalFace, /letter-spacing:\s*var\(--sc-tracking\)/);
+  assert.match(canonicalFace, /text-transform:\s*var\(--sc-case\)/);
+  assert.match(canonicalFace, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
   assert.match(css, /box-shadow:\s*2px 2px 0/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail::before/);
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail\s*\{[^}]*box-shadow:/s);
