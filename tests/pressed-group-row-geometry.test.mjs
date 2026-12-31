@@ -5,10 +5,10 @@ import { readFile } from "node:fs/promises";
 const read = path => readFile(new URL(path, import.meta.url), "utf8");
 
 test("pressed-in groups use segmented controls' shared tier-row and border geometry", async () => {
-  const [pressed, segmented, icon] = await Promise.all([
+  const [pressed, segmented, icon, tokens] = await Promise.all([
     read("../studio-pressed-group.css"),
     read("../studio-controls.css"),
-    read("../studio-pressed-icon-group.css")
+    read("../studio-pressed-icon-group.css"),\n    read("../tokens.css")
   ]);
 
   // Segmented controls are the geometry donor: the shell owns its 3px
