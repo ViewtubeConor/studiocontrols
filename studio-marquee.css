@@ -231,6 +231,7 @@
 .sc-marquee--stacked .sc-marquee__viewport { grid-column:1; grid-row:1; }
 .sc-marquee__mini-viewport {
   display:none;
+  box-sizing:border-box;
   min-width:0;
   height:var(--sc-mini-height);
   overflow:hidden;
