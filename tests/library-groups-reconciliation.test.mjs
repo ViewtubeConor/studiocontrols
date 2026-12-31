@@ -9,7 +9,7 @@ test("current primitive inventory is represented by thirteen primary library gro
   const start = source.indexOf("const GROUPS = [");
   const end = source.indexOf("\n  ];", start);
   const inventory = source.slice(start, end);
-  const ids = [...inventory.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...inventory.matchAll(/^\\s{6}id:\\s*"([^"]+)"/gm)].map((match) => match[1]);
   assert.equal(ids.length, 13);
   assert.equal(new Set(ids).size, 13);
   assert.deepEqual(ids, [
