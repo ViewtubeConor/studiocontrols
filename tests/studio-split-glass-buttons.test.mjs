@@ -67,6 +67,14 @@ test("glossy faces occupy the center track and rails retain matching glass treat
   assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-rail\s*\{[^}]*box-shadow:/s);
 });
 
+test("each specimen row is a transparent single-button row, not a card container", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /<div class="sc-split-glass-row">[\s\S]*?\$\{make\(split/);
+  assert.match(css, /\.sc-split-glass-row\s*\{[^}]*border:0[^}]*background:transparent/s);
+  assert.doesNotMatch(css, /\.sc-split-glass-row\s*\{[^}]*box-shadow:/s);
+});
+
 test("Vol IV source perimeter, 3D edge and transparent upper gloss remain present", async () => {
   const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*\{[^}]*border:\s*2px solid #000/s);
