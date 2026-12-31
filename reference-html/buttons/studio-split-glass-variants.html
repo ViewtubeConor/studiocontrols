@@ -32,6 +32,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .trim{position:absolute;z-index:4;top:0;bottom:0;width:5px;background:rgba(0,0,0,.5)}
 .trim.start{left:0}.trim.end{right:0}
 .primary{position:relative;z-index:2;font:inherit;letter-spacing:inherit;text-align:inherit;-webkit-text-stroke:inherit}
+.audio-label{position:absolute;top:4px;left:9px;right:9px;text-align:center}
 .meta{position:absolute;z-index:2;right:9px;bottom:5px;font:700 6px/1 ui-monospace,monospace;letter-spacing:0;-webkit-text-stroke:0;opacity:.72}
 .wave{position:absolute;z-index:2;left:10px;right:10px;bottom:5px;height:42%;display:flex;align-items:center;gap:1px}
 .wave i{flex:1;height:var(--h);background:#000;opacity:.45}
@@ -87,7 +88,7 @@ function makeButton(split,variant=null){
   if(variant.thumb){const x=document.createElement("span");x.className="thumb";x.setAttribute("aria-hidden","true");face.append(x)}
   if(variant.status){const x=document.createElement("span");x.className="status";x.setAttribute("aria-hidden","true");face.append(x)}
   if(variant.range){const x=document.createElement("small");x.className="range";x.textContent=variant.range[0];face.append(x)}
-  const p=document.createElement("span");p.className="primary";p.textContent=variant.primary;face.append(p);
+  const p=document.createElement("span");p.className="primary"+(variant.wave?" audio-label":"");p.textContent=variant.primary;face.append(p);
   if(variant.range){const x=document.createElement("small");x.className="range";x.style.marginLeft="auto";x.textContent=variant.range[1];face.append(x)}
   if(variant.meta){const x=document.createElement("small");x.className="meta";x.textContent=variant.meta;face.append(x)}
   if(variant.wave){const x=document.createElement("span");x.className="wave";x.setAttribute("aria-hidden","true");for(let i=0;i<42;i++){const bar=document.createElement("i");bar.style.setProperty("--h",[41,68,86,28][i%4]+"%");x.append(bar)}face.append(x)}
