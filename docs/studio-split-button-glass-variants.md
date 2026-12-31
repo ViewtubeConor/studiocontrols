@@ -47,7 +47,7 @@ The source clip material is retained:
 - Crisp horizontal gloss boundary with no separate divider stroke.
 - Dark 5px trim handles at the clip face ends.
 - Original content motifs: waveform, chapter marker, thumbnail, status dot, range labels and keyframes.
-- Source perimeter: canonical configurable Studio border/stroke and radius tokens.
+- Source perimeter: exact 2px black border and 7px rounded corners.
 - Subtle dimensional experiment: 2px cast shadow plus restrained inset top highlight and lower edge shade.
 
 The split rails share the same variant gradient and 40% translucent white top gloss. Their existing shared split dividers, tier geometry and icon stroke remain intact. The rail also experiments with a subtle inset highlight/shadow to make it read as a matching raised face rather than an unrelated flat block.
@@ -56,7 +56,7 @@ The dimensional treatment is scoped to the ten experimental variants. It does no
 
 ## 4. Global typography and alignment contract
 
-Experimental face labels use the same live global tokens as other Studio controls:
+Experimental face labels use the same live global tokens as other Studio controls. The Vol IV source's 2px black perimeter and 7px corner radius are intentionally retained as the experimental material's design border, while text and icon styling remain token-driven:
 - `--sc-font-family`
 - `--sc-font-size`
 - `--sc-weight`
