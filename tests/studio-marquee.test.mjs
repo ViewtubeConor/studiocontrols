@@ -30,7 +30,8 @@ test("marquee alternates text and icon scenes with distinct scene colours", asyn
   const types = [...scenes.matchAll(/type: '(text|icons)'/g)].map((match) => match[1]);
   assert.ok(types.length >= 6);
   types.forEach((type, index) => assert.equal(type, index % 2 ? "icons" : "text"));
-  const colors = [...scenes.matchAll(/color: (\d+), (?:parts|tiles)/g)].map((match) => match[1]);
+  const colors = [...scenes.matchAll(/color: (\d+), (?:variant: '[^']+', )?(?:parts|tiles)/g)].map((match) => match[1]);
+  assert.equal(colors.length, types.length, "every scene declares its own palette colour");
   assert.equal(new Set(colors).size, colors.length, "every scene uses a different colour");
   assert.ok(scenes.includes("tag:"), "spectrum tags are part of the content");
   assert.ok(scenes.includes("fx: 'ring'") && scenes.includes("fx: 'spin'") && scenes.includes("fx: 'pop'"), "animated icons");
@@ -61,9 +62,35 @@ test("marquee is registered in Unique Designs and loaded before the library regi
   assert.ok(script < html.indexOf('src="./library-groups.js"'));
 });
 
-test("the V4 source is preserved as a reference artifact", async () => {
+test("the V4 source and stacked Mini specimen are preserved and indexed", async () => {
   const index = await read("reference-html/README.md");
+  const uniqueIndex = await read("reference-html/unique-designs/README.md");
   const html = await read("reference-html/unique-designs/viewtube-v4-marquis-source-2026-12-30.html");
+  const stacked = await read("reference-html/unique-designs/marquee-style-sections-stacked-mini-2026-12-30.html");
   assert.ok(index.includes("unique-designs/viewtube-v4-marquis-source-2026-12-30.html"));
   assert.ok(html.includes("V4 marquee"));
+  assert.ok(index.includes("unique-designs/marquee-style-sections-stacked-mini-2026-12-30.html"));
+  assert.ok(uniqueIndex.includes("marquee-style-sections-stacked-mini-2026-12-30.html"));
+  assert.ok(stacked.includes("Stacked · Standard over Mini"));
+  assert.ok(stacked.includes("animation-duration:12s"));
+});
+
+test("marquee includes distinct snap-reference scene treatments", async () => {
+  const css = await read("studio-marquee.css");
+  const js = await read("studio-marquee.js");
+  for (const variant of ["contrast", "outline", "soft", "reverse", "glow"]) {
+    assert.ok(css.includes("sc-marquee__scene--" + variant), "missing " + variant + " scene treatment");
+    assert.ok(js.includes("variant: '" + variant + "'"), "missing " + variant + " scene assignment");
+  }
+});
+
+test("stacked marquee uses a canonical Mini child lane and a faster independent track", async () => {
+  const css = await read("studio-marquee.css");
+  const js = await read("studio-marquee.js");
+  assert.ok(css.includes(".sc-marquee--stacked"));
+  assert.ok(css.includes("data-size=\"mini\""));
+  assert.ok(js.includes("variant = 'standard'"));
+  assert.ok(js.includes("sc-marquee__mini-viewport"));
+  assert.ok(js.includes("MINI_SPEED_MULTIPLIER"));
+  assert.ok(js.includes("studio-marquee-stacked"));
 });
