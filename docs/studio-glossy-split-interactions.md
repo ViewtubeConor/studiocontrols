@@ -41,16 +41,27 @@ StudioTextInput includes two glossy badge-door variants: a clean reveal and a ca
 
 On activation, a small LED flashes briefly while the door remains still for 220ms, then the glossy cover slides left over 760ms to reveal the canonical Studio input. The smoke variant releases five soft cartoon cloud puffs from beneath the opening cover. Blurring returns the door to its resting state. Reduced-motion preferences remove the spatial motion, LED flash, and smoke animation.
 
-## Four glossy fill bars
+## Four glossy fill-bar finishes
 
-StudioGlossyFillBar adds four interactive treatments:
+The four glossy finishes are treatments of the canonical `StudioFillBar` primitive, not separate button implementations. They are rendered by the shared `StudioFillBar` factory and retain the Studio button shell, global eight-tier geometry, canonical split rails, and Slider numeric readout Element.
 
-1. Prism — cyan/blue/purple glass gradient.
-2. Segmented — warm segmented fill.
-3. Liquid Glass — green/teal/cyan fill with a rounded liquid edge.
-4. Sweep — violet/magenta fill with a moving sheen.
+The visual foundation follows the original `.slx-p` progress-bar source in `reference-html/VIEWTUBE_TOOLBOX-Button:Modules.html`:
+- A left play rail, a centered pill-shaped progress track, and a right numeric readout.
+- A white track with a global-stroke outline and a 20px Standard-tier track height, proportionally scaled from the active `--sc-height`.
+- A secondary-pair fill with the source's diagonal stripe treatment.
+- The outer button height, perimeter stroke, corner radius, icon size/placement, rail width, and numeric readout width remain owned by Studio's global tokens and shared geometry.
 
-Each bar exposes `role="progressbar"`, `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. Activate a bar to animate it to full; activate again to empty it. Filling and emptying share the same easing and duration as the badge reveal. The Sweep sheen and all transitions respect reduced-motion preferences.
+Prism, Segmented, Liquid Glass, and Sweep alter only the fill's surface finish. They do not replace the source track, change the outer Studio button geometry, introduce independent colors, or own separate progress logic.
+
+### Interaction contract
+
+- Each specimen starts empty.
+- Activating the control starts a three-second fill and updates the live percentage and `aria-valuenow`.
+- Activating while running pauses at the current progress; activating while paused resumes from that progress.
+- Activating after completion restarts from empty.
+- The left rail changes from Play to Pause while running and Replay when complete.
+- The diagonal stripe motion runs only while progress is active.
+- Reduced-motion preferences complete the state change without animated movement while preserving accessible progress values.
 
 ## Source files
 
