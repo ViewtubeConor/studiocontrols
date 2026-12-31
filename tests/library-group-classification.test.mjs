@@ -44,3 +44,9 @@ test("Location Input is part of the direct Dropdowns library inventory", async (
   assert.ok(source.includes('[data-primitive="StudioLocationInput"]'));
   assert.match(html, /id="direct-primitives"[\s\S]*?data-primitive="StudioLocationInput"/);
 });
+
+test("glossy fill bar specimens are explicitly registered in the Buttons library group", async () => {
+  const source = await read("library-groups.js");
+  assert.ok(source.includes('[data-primitive="StudioGlossyFillBar"]'), "glossy fill bar must have an explicit Buttons specimen selector");
+  assert.match(source, /StudioGlossyFillBar:\s*"Glossy Fill Bars"/);
+});

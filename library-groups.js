@@ -12,6 +12,7 @@
         '[data-primitive="StudioSquareIconButtonEffects"]',
         '[data-primitive="StudioButton"]',
         '[data-primitive="StudioFillBar"]',
+        '[data-primitive="StudioGlossyFillBar"]',
         '[data-primitive="StudioSegmentedControls"]',
         '[data-primitive="StudioDividedCellButtons"]',
         '[data-primitive="StudioPressedButtonGroup"]',
@@ -21,6 +22,7 @@
       ],
       specimenTitles: {
         StudioPagination: "Pagination",
+        StudioGlossyFillBar: "Glossy Fill Bars",
         StudioDividedCellButtons: "Divided Cell Buttons",
         StudioPressedButtonGroup: "Pressed-in button group",
         StudioPressedIconButtonGroup: "Split-left pressed-in icon button group"
