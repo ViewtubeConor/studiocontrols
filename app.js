@@ -519,21 +519,8 @@ const StudioVideoCatalogDropdown = (id) => [
 
 const StudioGlossyFillBar = () => `
   <div class="sc-glossy-fillbar-family" data-vt-library-component="StudioGlossyFillBar">
-    <div class="sc-family-versions">GLOSSY FILL BAR · CLICK TO FILL / EMPTY</div>
-    <div class="sc-glossy-fillbar-list">
-      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="prism" data-value="28" role="progressbar" aria-label="Prism progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" style="--fill-progress:28%">
-        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">PRISM <b>28%</b></span>
-      </button>
-      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="segmented" data-value="56" role="progressbar" aria-label="Segmented progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" style="--fill-progress:56%">
-        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">SEGMENTED <b>56%</b></span>
-      </button>
-      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="liquid" data-value="72" role="progressbar" aria-label="Liquid glass progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--fill-progress:72%">
-        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">LIQUID GLASS <b>72%</b></span>
-      </button>
-      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="sweep" data-value="42" role="progressbar" aria-label="Sweep progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" style="--fill-progress:42%">
-        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">SWEEP <b>42%</b></span>
-      </button>
-    </div>
+    <div class="sc-family-versions">SOURCE PLAY-RAIL FILL BAR · FOUR GLOSSY FINISHES · GLOBAL STUDIO TIERS</div>
+    <div class="sc-variants sc-fillbar-variants sc-glossy-fillbar-list" data-glossy-fillbar-host></div>
   </div>`;
 
 const designs = [
@@ -972,16 +959,6 @@ globalSettingsBar.addEventListener("click", (event) => {
 });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
-  const fillBar = event.target.closest("[data-glossy-fillbar]");
-  if (fillBar) {
-    const next = Number(fillBar.dataset.value) >= 100 ? 0 : 100;
-    fillBar.dataset.value = String(next);
-    fillBar.style.setProperty("--fill-progress", next + "%");
-    fillBar.setAttribute("aria-valuenow", String(next));
-    const readout = fillBar.querySelector(".sc-glossy-fillbar__label b");
-    if (readout) readout.textContent = next + "%";
-    return;
-  }
   const revealCover = event.target.closest("[data-glass-input-cover]");
   if (revealCover) {
     const shell = revealCover.closest("[data-glass-input-shell]");
@@ -1017,6 +994,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
       }
       return;
     }
+    if (studioButton.matches("[data-fillbar-treatment]")) return;
     const selected = studioButton.dataset.selected !== "true";
     studioButton.dataset.selected = String(selected);
     studioButton.setAttribute("aria-pressed", String(selected));
