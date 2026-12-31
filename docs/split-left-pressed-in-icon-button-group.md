@@ -23,3 +23,8 @@
 - Standalone reference: `reference-html/buttons/split-left-pressed-in-icon-button-group.html`.
 
 This is a sibling subgroup, not a replacement for the non-icon pressed-in group. It reuses the existing row and pressed-state classes so both variants share one visual source of truth.
+
+
+## Shared row geometry
+
+The pressed-in icon variant inherits the same row geometry as the non-icon pressed-in group and the segmented-controls donor. The outer shell owns the full tier perimeter. The first row uses `--sc-rail-size` (tier height minus the top and bottom shell strokes); each subsequent row uses `calc(var(--sc-rail-size) + var(--sc-stroke))`, with its top stroke included in that footprint. This keeps the complete first-row frame at exactly one global tier height and prevents an extra stroke from inflating the group. The rule scales through all eight global size tiers.
