@@ -17,9 +17,9 @@ test("pressed group rows are one tier component tall and use the global text def
   assert.doesNotMatch(css, /--sc-(titanic|macro|supreme|standard|medium|compact|mini|micro)-height\s*:/);
 });
 
-test("pressed shadow is 75% black mixed with 25% of the row fill, at 75% opacity", async () => {
+test("pressed shadow is 75% black mixed with 25% of the row's own fill, at 75% opacity", async () => {
   const css = await read("../studio-pressed-group.css");
-  assert.ok(css.includes("--sc-pressed-shadow:color-mix(in srgb,color-mix(in srgb,#000 75%,var(--sc-pressed-fill) 25%) 75%,transparent)"));
+  assert.ok(css.includes("--sc-pressed-shadow:color-mix(in srgb,color-mix(in srgb,#000 75%,var(--sc-pressed-row-fill) 25%) 75%,transparent)"));
 });
 
 test("top shadow overlaps the letters and the pressed label repositions", async () => {
@@ -29,6 +29,23 @@ test("top shadow overlaps the letters and the pressed label repositions", async 
   assert.match(css, /\.sc-pressed-row::before\{[^}]*height:var\(--sc-pressed-band\)/);
   assert.match(css, /\.sc-pressed-row\[aria-checked="true"\] \.sc-pressed-label\{transform:translate\(var\(--sc-pressed-shift-x\),var\(--sc-pressed-shift-y\)\)\}/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test("text movement and shadow animate quickly and the shadow is soft and multiplied", async () => {
+  const css = await read("../studio-pressed-group.css");
+  assert.match(css, /--sc-pressed-ms:220ms/);
+  assert.match(css, /\.sc-pressed-label\{[^}]*transition:transform var\(--sc-pressed-ms\)/);
+  assert.match(css, /::after\{[^}]*mix-blend-mode:multiply[^}]*transition:opacity var\(--sc-pressed-ms\)[^}]*transform var\(--sc-pressed-ms\)/);
+  assert.match(css, /\.sc-pressed-row::before\{[^}]*linear-gradient\(to bottom,var\(--sc-pressed-shadow\)[^}]*transparent 100%\)/);
+  assert.match(css, /\.sc-pressed-row::after\{[^}]*linear-gradient\(to right,var\(--sc-pressed-shadow\)[^}]*transparent 100%\)/);
+  assert.match(css, /\[aria-checked="true"\]::before,\.sc-pressed-row\[aria-checked="true"\]::after\{opacity:1;transform:none\}/);
+});
+
+test("selected row transitions from the primary to the secondary fill", async () => {
+  const css = await read("../studio-pressed-group.css");
+  assert.ok(css.includes("--sc-pressed-selected:var(--sc-secondary)"));
+  assert.match(css, /\.sc-pressed-row\[aria-checked="true"\]\{--sc-pressed-row-fill:var\(--sc-pressed-selected\)\}/);
+  assert.match(css, /\.sc-pressed-row\{[^}]*background:var\(--sc-pressed-row-fill\)[^}]*transition:background-color var\(--sc-pressed-ms\)/);
 });
 
 test("pressed group is a radiogroup with roving focus and is registered in Buttons", async () => {
