@@ -146,3 +146,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 
 - `unique-designs/viewtube-v4-marquis-source-2026-12-30.html` — standalone V4 marquee extracted from the "V4 marquee" section of `viewtube-studio-redesigns 2.html`; exploratory reference created 2026-12-30. Production component: `studio-marquee.js` / `studio-marquee.css` (Marquee subgroup of Unique Designs); contract: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
 - `unique-designs/marquee-style-sections-stacked-mini-2026-12-30.html` — standalone exploratory reference for five snap-accordion-inspired scene treatments and the Standard-over-Mini stacked marquee with faster Mini text. Production implementation: `studio-marquee.js` / `studio-marquee.css`; tests: `tests/studio-marquee.test.mjs`. See `unique-designs/README.md`.
+
+
+## Badges
+
+- [Segmented Spectrum Stat Badges](./badges/segmented-spectrum-stat-badges.html) — twelve ViewTube metrics in canonical spectrum order, with three split treatments, full-width horizontal overflow and eight-tier label adaptation. Production implementation: `segmented-spectrum-stat-badges.js` / `segmented-spectrum-stat-badges.css`; contract: `docs/segmented-spectrum-stat-badges.md`; tests: `tests/segmented-spectrum-stat-badges.test.mjs`.
