@@ -1,53 +1,87 @@
-# StudioSplitButton — Vol IV Glass Variants
+# StudioSplitButton — Canonical Base + Vol IV Gloss Experiments
 
-**Status:** Corrected on `feature/studio-split-glass-button-variants`; PR review pending.  
-**Classification:** Existing StudioSplitButton primitive; ten source-derived face treatments.  
+**Status:** Follow-up implementation in review.  
 **Library placement:** Buttons → Split button.  
-**Visual source:** `ViewTube_Editor_Glass_Component_Library_V3_VOL4_BASE.html`, section 01 · 10 clip designs.
+**Visual source:** `ViewTube_Editor_Glass_Component_Library_V3_VOL4_BASE.html`.
 
-## Source fidelity
+## 1. Restore the original StudioSplitButton designs first
 
-The earlier implementation was not faithful: it invented face concepts, added a dark stroke to the gloss divide, and displayed the buttons inside card-like specimen containers. This correction replaces those choices with the actual ten Vol IV clip treatments:
+The first four examples in the family are the original canonical StudioSplitButton, with no glass-variant overrides:
 
-1. Vol IV Canon — cyan gradient, label, dark trim handles.
-2. Dark Trim Pro — purple gradient, duration metadata, dark trim handles.
-3. Spectrum Montage — full spectrum gradient and metadata rail.
+1. None — no rail.
+2. Left — leading rail.
+3. Right — trailing rail.
+4. Double — leading and trailing rails.
+
+These remain the canonical control, not a fifth or new style. They inherit the shared Studio source of truth for:
+- Eight global size tiers and canonical split geometry.
+- Border/stroke, radius, focus and disabled behavior.
+- Global font family, weight, size, line-height, case, tracking and text stroke.
+- Global text formatting and alignment.
+- Primary/secondary palette pair and rail divider geometry.
+
+The four base arrangements appear before the experimental designs in the Buttons → Split button family.
+
+## 2. Ten source-derived glossy designs × four layouts
+
+Each of the ten Vol IV clip-face designs is shown in all four arrangements (40 experimental controls total):
+
+1. Vol IV Canon — cyan gradient and INTRO.MP4.
+2. Dark Trim Pro — purple gradient, B-roll and duration.
+3. Spectrum Montage — full-spectrum gradient and shot metadata.
 4. Audio Wave — pink gradient, MUSIC label and waveform.
-5. Chapter Clip — warm gradient, chapter number block and title.
+5. Chapter Clip — warm gradient, chapter number and title.
 6. Thumbnail Clip — green gradient, thumbnail inset and title.
 7. Status Clip — rose gradient, status dot, approval label and duration.
 8. Range Clip — cyan gradient, in/out time labels and title.
 9. Keyframe Clip — purple gradient, title and keyframe diamonds.
-10. Minimal Glass — spectrum gradient with only trim handles and label.
+10. Minimal Glass — spectrum gradient and minimal label.
 
-## Exact glass treatment
+For every design the layouts are independently rendered as none, left, right and double. The rail is the existing Studio split rail—not a separate primitive or a second decorative button.
 
-- One translucent white overlay across the upper 40% of the face.
-- Overlay fill: `rgba(255,255,255,.28)`.
-- The lower edge is a crisp, un-stroked horizontal edge: **no border, no border-bottom, no outline and no faux bevel**.
-- The face is clipped by the shared rounded shell.
-- Original 5px dark trim handles are preserved at the face edges.
-- The visual source's gradient palette and variant-specific content are retained.
-- The split action rail remains the existing Studio rail element, not an extra outline.
+## 3. Source material and dimensional experiments
 
-## Row layout
+The source clip material is retained:
+- Saturated Vol IV gradient face.
+- Translucent white upper gloss, 40% of face height and 28% opacity.
+- Crisp horizontal gloss boundary with no separate divider stroke.
+- Dark 5px trim handles at the clip face ends.
+- Original content motifs: waveform, chapter marker, thumbnail, status dot, range labels and keyframes.
+- Source perimeter: canonical configurable Studio border/stroke and radius tokens.
+- Subtle dimensional experiment: 2px cast shadow plus restrained inset top highlight and lower edge shade.
 
-- One standalone StudioSplitButton per row.
-- Full available row width.
-- No cards, specimen panels, bordered wrappers, background containers or nested stage containers around the buttons.
-- Variant label sits immediately above its button within the same transparent row.
-- No extra split-layout showcase row is appended to the family.
+The split rails share the same variant gradient and 40% translucent white top gloss. Their existing shared split dividers, tier geometry and icon stroke remain intact. The rail also experiments with a subtle inset highlight/shadow to make it read as a matching raised face rather than an unrelated flat block.
 
-## Shared Studio contracts
+The dimensional treatment is scoped to the ten experimental variants. It does not alter global control defaults or the original four base designs.
 
-The existing native button, split rail, eight global size tiers, shared radius, typography, focus handling and selected/disabled behavior remain inherited. The face has no private size tier or perimeter stroke. This remains one primitive family under Buttons → Split button, not ten separate primitives.
+## 4. Global typography and alignment contract
 
-## Ownership
+Experimental face labels use the same live global tokens as other Studio controls:
+- `--sc-font-family`
+- `--sc-font-size`
+- `--sc-weight`
+- `--sc-line`
+- `--sc-case`
+- `--sc-tracking`
+- `--sc-text-stroke`
 
-- `app.js`: source-derived variant content and standalone one-per-row rendering.
-- `studio-controls.css`: transparent gloss, no-stroke face, trim handles and source-derived face styling.
-- `reference-html/buttons/studio-split-glass-variants.html`: standalone visual comparison reference.
+The primary label uses the existing `data-text-base` / `sc-face` text-format pathway, so one-line, two-line and title/subtitle modes remain connected. Center alignment is the default inherited button-face alignment; no private fixed weight, zero text stroke or left-aligned text override is introduced. Metadata and small visual markers remain secondary information, not the primary label style.
 
-## Verification
+## 5. Layout and library organization
 
-The source-contract tests verify the ten original Vol IV labels, one standalone button per row, absence of showcase cards, the 40% translucent overlay, absence of a gloss stroke, and inherited shared split geometry. Browser visual inspection is reported separately from automated tests.
+- The original four canonical arrangements appear at the top of the family.
+- The ten experimental designs follow, each with all four split layouts.
+- One full-width button per transparent specimen row.
+- No cards or bordered showcase containers around buttons.
+- The family remains Buttons → Split button; no new primitive or subgroup is created.
+
+## 6. Files
+
+- `app.js`: canonical base mode, ten variant faces, and 4 × 10 rendering.
+- `studio-controls.css`: token-based typography, source perimeter, glossy face and matching rail material.
+- `reference-html/buttons/studio-split-glass-variants.html`: standalone comparison of four original and forty experimental controls.
+- `tests/studio-split-glass-buttons.test.mjs`: regression tests for ordering, layout coverage, global typography and border/material contracts.
+
+## 7. Verification status
+
+Automated tests are authored for the new contracts. Confirm the focused test and full `npm test` suite in CI before merging. Browser visual inspection is still required to judge the dimensional effects and rail/face balance across all four layouts.
