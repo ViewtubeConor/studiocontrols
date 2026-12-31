@@ -3100,3 +3100,15 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   display:grid;
   grid-template-columns:minmax(0,1fr);
 }
+
+.sc-button[data-vt-studio-button="true"][data-glass-variant="01"] > .sc-glass-button-face { background:linear-gradient(135deg,#36E0F6,#528FFA); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="02"] > .sc-glass-button-face { background:linear-gradient(135deg,#A467F4,#528FFA); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="03"] > .sc-glass-button-face { background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="04"] > .sc-glass-button-face { background:linear-gradient(135deg,#FF7AC8,#F55EFC); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="05"] > .sc-glass-button-face { background:linear-gradient(135deg,#FFDA47,#FF7F6B); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="06"] > .sc-glass-button-face { background:linear-gradient(135deg,#C0F240,#3FEE56); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="07"] > .sc-glass-button-face { background:linear-gradient(135deg,#FA618A,#FF7F6B); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="08"] > .sc-glass-button-face { background:linear-gradient(135deg,#36E0F6,#528FFA); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="09"] > .sc-glass-button-face { background:linear-gradient(135deg,#A467F4,#528FFA); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant="10"] > .sc-glass-button-face { background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC); }
+.sc-button[data-vt-studio-button="true"][data-glass-variant][data-selected="true"] > .sc-glass-button-face { filter:saturate(1.12) brightness(.96); }
