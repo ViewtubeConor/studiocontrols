@@ -53,28 +53,31 @@ globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const GLASS_BUTTON_VARIANTS = Object.freeze([
-  { id: "01", label: "01 · VOL IV CANON", face: "g-cyan canon", content: '<b>INTRO.MP4</b>' },
-  { id: "02", label: "02 · DARK TRIM PRO", face: "g-purple trimpro", content: '<b>B-ROLL</b><small class="sc-glass-meta">00:08.4</small>' },
-  { id: "03", label: "03 · SPECTRUM MONTAGE", face: "g-spectrum spectrum", content: '<b>MONTAGE</b><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
-  { id: "04", label: "04 · AUDIO WAVE", face: "g-pink audio", content: '<b class="sc-glass-top-label">MUSIC</b><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
-  { id: "05", label: "05 · CHAPTER CLIP", face: "g-warm chapter", content: '<span class="sc-glass-chapter">03</span><b>PRATZEN HEIGHTS</b>' },
-  { id: "06", label: "06 · THUMBNAIL CLIP", face: "g-green thumb", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><b>PRIMARY SHOT</b>' },
-  { id: "07", label: "07 · STATUS CLIP", face: "g-rose statusclip", content: '<span class="sc-glass-status" aria-hidden="true"></span><b>APPROVED</b><small class="sc-glass-meta">12.6s</small>' },
-  { id: "08", label: "08 · RANGE CLIP", face: "g-cyan range", content: '<small class="sc-glass-range">01:14</small><b>INTERVIEW</b><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
-  { id: "09", label: "09 · KEYFRAME CLIP", face: "g-purple keyclip", content: '<b>CAMERA MOVE</b><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
-  { id: "10", label: "10 · MINIMAL GLASS", face: "g-spectrum minimal", content: '<b>MINIMAL</b>' },
+  { id: "01", label: "01 · VOL IV CANON", content: '<span class="sc-glass-primary sc-face" data-text-base="INTRO.MP4">INTRO.MP4</span>' },
+  { id: "02", label: "02 · DARK TRIM PRO", content: '<span class="sc-glass-primary sc-face" data-text-base="B-ROLL">B-ROLL</span><small class="sc-glass-meta">00:08.4</small>' },
+  { id: "03", label: "03 · SPECTRUM MONTAGE", content: '<span class="sc-glass-primary sc-face" data-text-base="MONTAGE">MONTAGE</span><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
+  { id: "04", label: "04 · AUDIO WAVE", content: '<span class="sc-glass-primary sc-face sc-glass-top-label" data-text-base="MUSIC">MUSIC</span><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
+  { id: "05", label: "05 · CHAPTER CLIP", content: '<span class="sc-glass-chapter">03</span><span class="sc-glass-primary sc-face" data-text-base="PRATZEN HEIGHTS">PRATZEN HEIGHTS</span>' },
+  { id: "06", label: "06 · THUMBNAIL CLIP", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="PRIMARY SHOT">PRIMARY SHOT</span>' },
+  { id: "07", label: "07 · STATUS CLIP", content: '<span class="sc-glass-status" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="APPROVED">APPROVED</span><small class="sc-glass-meta">12.6s</small>' },
+  { id: "08", label: "08 · RANGE CLIP", content: '<small class="sc-glass-range">01:14</small><span class="sc-glass-primary sc-face" data-text-base="INTERVIEW">INTERVIEW</span><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
+  { id: "09", label: "09 · KEYFRAME CLIP", content: '<span class="sc-glass-primary sc-face" data-text-base="CAMERA MOVE">CAMERA MOVE</span><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
+  { id: "10", label: "10 · MINIMAL GLASS", content: '<span class="sc-glass-primary sc-face" data-text-base="MINIMAL">MINIMAL</span>' },
 ]);
 
 const glassButtonFace = (glassVariant) => {
   const variant = GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0];
-  return `<span class="sc-split-label sc-face sc-glass-button-face ${variant.face}" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI"><span class="sc-glass-trim sc-glass-trim-start" aria-hidden="true"></span>${variant.content}<span class="sc-glass-trim sc-glass-trim-end" aria-hidden="true"></span></span>`;
+  return `<span class="sc-split-label sc-face sc-glass-button-face" data-vt-studio-button-face data-vt-studio-split-label>${variant.content}<span class="sc-glass-trim sc-glass-trim-start" aria-hidden="true"></span><span class="sc-glass-trim sc-glass-trim-end" aria-hidden="true"></span></span>`;
 };
 
-const StudioSplitButton = (split, glassVariant = "01") => {
+const StudioSplitButton = (split, glassVariant = null) => {
   const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
-  const variant = GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0];
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-glass-variant="${variant.id}" data-glass-name="${variant.label}" data-size="standard" aria-label="${variant.label}" aria-pressed="false" data-selected="false">${left}${glassButtonFace(variant.id)}${right}</button>`;
+  const variant = glassVariant == null ? null : (GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0]);
+  const face = variant ? glassButtonFace(variant.id) : splitLabel();
+  const variantAttrs = variant ? ` data-glass-variant="${variant.id}" data-glass-name="${variant.label}"` : "";
+  const label = variant ? variant.label : `STUDIO SPLIT BUTTON · ${split.toUpperCase()}`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}"${variantAttrs} data-size="standard" aria-label="${label}" aria-pressed="false" data-selected="false">${left}${face}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
@@ -489,7 +492,7 @@ const StudioVideoCatalogDropdown = (id) => [
 
 
 const designs = [
-  ["StudioSplitButton", "Split button", (split, variant) => StudioSplitButton(split, variant), "TEN GLASS FACES · SHARED NONE / LEFT / RIGHT / DOUBLE GEOMETRY"],
+  ["StudioSplitButton", "Split button", (split, variant) => StudioSplitButton(split, variant), "FOUR ORIGINAL CANONICAL LAYOUTS FIRST · TEN GLASS FACES × FOUR LAYOUTS"],
   ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
   ["StudioRailElements", "Rail element buttons", () => '<div class="sc-rail-elements-specimen"><div class="sc-rail-element-demo" data-rail-demo="vertical"><span class="sc-chevron-button-demo-label">UP / DOWN</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="vertical"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="left"><span class="sc-chevron-button-demo-label">LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="left"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="right"><span class="sc-chevron-button-demo-label">RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="right"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="double-left"><span class="sc-chevron-button-demo-label">DOUBLE LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-left"></span></div><div class="sc-rail-element-demo" data-rail-demo="double-right"><span class="sc-chevron-button-demo-label">DOUBLE RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-right"></span></div><div class="sc-rail-element-demo" data-rail-demo="icon"><span class="sc-chevron-button-demo-label">ICON BUTTON</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="icon"></span></div><div class="sc-rail-element-demo" data-rail-demo="reset"><span class="sc-chevron-button-demo-label">RESET</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="reset"></span></div><div class="sc-rail-element-demo" data-rail-demo="x"><span class="sc-chevron-button-demo-label">X ACTION</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="x"></span></div><div class="sc-rail-element-demo" data-rail-demo="disclosure"><span class="sc-chevron-button-demo-label">DISCLOSURE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="disclosure"></span></div><div class="sc-rail-element-demo" data-rail-demo="ampm"><span class="sc-chevron-button-demo-label">AM/PM TOGGLE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="ampm"></span><output data-ampm-demo-value>AM</output></div><div class="sc-rail-element-demo" data-rail-demo="download"><span class="sc-chevron-button-demo-label">DOWNLOAD</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="download"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow"><span class="sc-chevron-button-demo-label">FOUR-ARROW</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow-spin"><span class="sc-chevron-button-demo-label">FOUR-ARROW SPIN</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow-spin"></span></div></div>', "UP / DOWN · LEFT · RIGHT · DOUBLE CHEVRONS · ICON · RESET · X ACTION · DISCLOSURE · AM/PM · DOWNLOAD · FOUR-ARROW · SHARED OUTER BORDER"],
   ["StudioTooltips", "Tooltip designs", () => '<div class="sc-tooltip-specimens"><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">BAR TOGGLE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="bar"><span class="sc-bar-tooltip">62%</span></div><p>VALUE CALLOUT WITH POINTER</p></div><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">PANEL MODULE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="panel"><span class="sc-panel-tooltip">INFO</span></div><p>ICON RAIL LABEL ON HOVER OR FOCUS</p></div></div>', "BAR VALUE CALLOUT · PANEL ICON LABEL · SHARED TOOLTIP TREATMENT"],
@@ -512,7 +515,7 @@ const designs = [
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
-const textSubtitles = { "STUDIO UI": "Studio UI" };
+const textSubtitles = { "STUDIO UI": "Studio UI", "INTRO.MP4": "VOL IV CANON", "B-ROLL": "00:08.4", "MONTAGE": "12 SHOTS · 08.2s", "MUSIC": "AUDIO WAVE", "PRATZEN HEIGHTS": "CHAPTER 03", "PRIMARY SHOT": "THUMBNAIL CLIP", "APPROVED": "12.6s", "INTERVIEW": "01:14 — 01:27", "CAMERA MOVE": "KEYFRAMES", "MINIMAL": "VOL IV GLASS" };
 function applyTextFormat(format) {
   document.documentElement.dataset.textFormat = format;
   document.querySelectorAll("[data-text-base]").forEach((node) => {
@@ -777,12 +780,18 @@ function render() {
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
     const isGlassSplitFamily = name === "StudioSplitButton";
+    const baseSplitRows = isGlassSplitFamily
+      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">ORIGINAL SPLIT BUTTONS · CANONICAL</div>${SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">ORIGINAL · ${split.toUpperCase()}</div>${make(split)}</div>`).join("")}</div>`
+      : "";
+    const experimentalRows = isGlassSplitFamily
+      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">GLOSSY CLIP VARIANTS · EXPERIMENTAL</div>${GLASS_BUTTON_VARIANTS.flatMap((variant) => SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">${variant.label} · ${split.toUpperCase()}</div>${make(split, variant.id)}</div>`)).join("")}</div>`
+      : "";
     const variants = isGlassSplitFamily
-      ? `<div class="sc-split-glass-rows">${GLASS_BUTTON_VARIANTS.map((variant) => `<div class="sc-split-glass-row"><div class="sc-family-versions">${variant.label}</div>${make("right", variant.id)}</div>`).join("")}</div>`
+      ? baseSplitRows + experimentalRows
       : compositionNames.has(name)
         ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
         : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
-    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div>${isGlassSplitFamily ? variants : `<div class="sc-family-container">${variants}</div>`}</section>`;
+    return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div>${isGlassSplitFamily ? variants : `<div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div>`}</section>`;
   }).join("");
 
   const railElements = host.querySelector('[data-primitive="StudioRailElements"]');
