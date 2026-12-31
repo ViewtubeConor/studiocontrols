@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Controls — Spectrum Segmented Stat Badges</title>
+<!-- Purpose: standalone design reference for the 12-metric segmented split-stat rail. Source: Studio Controls spectrum palette, canonical split rail and sliding-rail-navigation.html. Created 2026-12-31. Status: reference specimen for feature branch feat/spectrum-segmented-stat-rail. -->
+<style>
+:root{color-scheme:light;--page:#fff;--ink:#000;--stroke:3px;--radius:6px;--height:44px;--font:38px;--rail:41px;--metric-width:123px;--label-size:12px;--value-size:16px;font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 36px;background:var(--page);color:var(--ink);font-family:Inter,Arial,sans-serif}
+main{max-width:1120px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding:0 0 18px;border-bottom:3px solid #000}
+h1{margin:0;font-size:clamp(22px,4vw,36px);font-weight:1000;letter-spacing:-.04em;text-transform:uppercase}
+p{margin:5px 0 0;font-size:12px;line-height:1.45}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+label,.control-label{font-size:10px;font-weight:1000;letter-spacing:.05em;text-transform:uppercase}
+select,.choice{height:36px;padding:0 10px;border:3px solid #000;border-radius:4px;background:#fff;color:#000;font:1000 12px Inter,Arial,sans-serif;text-transform:uppercase}
+.choice{cursor:pointer}.choice[aria-pressed=true]{background:#000;color:#fff}
+.variant{margin:24px 0 0}
+.variant h2{margin:0 0 4px;font-size:16px;font-weight:1000;text-transform:uppercase}
+.variant p{margin:0 0 8px;color:#555}
+.rail-shell{position:relative;width:100%;overflow:hidden;border:var(--stroke) solid #000;border-radius:var(--radius);background:#000}
+.viewport{width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;cursor:grab}
+.viewport::-webkit-scrollbar{display:none}.viewport:focus-visible{outline:2px solid #000;outline-offset:-3px}
+.track{display:flex;width:max-content;min-width:100%;gap:0}
+.metric{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);flex:0 0 var(--metric-width);width:var(--metric-width);height:var(--height);border-right:var(--stroke) solid #000;overflow:hidden;background:var(--metric)}
+.metric:last-child{border-right:0}
+.icon-rail{display:grid;place-items:center;border-right:var(--stroke) solid #000;background:var(--metric);color:#000}
+.icon-rail svg{width:calc(var(--height)*.42);height:calc(var(--height)*.42);max-width:80%;max-height:80%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.face{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 4px;background:var(--metric);color:#000;text-align:center}
+.metric-label,.metric-value{display:block;max-width:100%;overflow:hidden;white-space:nowrap;font-weight:1000;line-height:1;text-transform:uppercase}
+.metric-label{font-size:var(--label-size)}.metric-value{font-size:var(--value-size)}
+[data-variant=accent] .metric,.metric[data-variant=accent]{background:#000}
+[data-variant=accent] .face{background:#000;color:var(--metric)}
+[data-variant=glass] .face{background:color-mix(in srgb,var(--metric) 18%,#fff);box-shadow:inset 0 1px 0 #fff}
+.arrow{position:absolute;z-index:2;top:0;bottom:0;width:32px;display:grid;place-items:center;border:0;background:#000;color:#fff;cursor:pointer}
+.arrow[hidden]{display:none}.arrow.left{left:0;border-right:3px solid #fff}.arrow.right{right:0;border-left:3px solid #fff}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
+.note{margin-top:6px;color:#555;font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:500px){body{padding:14px 8px 28px}.controls{gap:6px}.metric{--unused:0}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Spectrum Segmented Stat Badges</h1><p>12 metrics · 12 fixed spectrum colors · one full-width horizontally scrollable rail</p></div><p>REFERENCE / 2026-12-31</p></header>
+<div class="controls">
+<label for="tier">Global size</label>
+<select id="tier"><option value="titanic">Titanic · 92</option><option value="macro">Macro · 76</option><option value="supreme">Supreme · 60</option><option value="standard" selected>Standard · 44</option><option value="medium">Medium · 36</option><option value="compact">Compact · 28</option><option value="mini">Mini · 20</option><option value="micro">Micro · 12</option></select>
+<span class="control-label">Treatment</span>
+<button class="choice" data-style="spectrum" aria-pressed="true">Spectrum Split</button>
+<button class="choice" data-style="accent" aria-pressed="false">Spectrum Accent</button>
+<button class="choice" data-style="glass" aria-pressed="false">Spectrum Glass</button>
+</div>
+<div id="specimens"></div>
+<p class="note">DEMO VALUES · SWIPE, TRACKPAD OR DRAG · ARROWS MOVE ONE SEGMENT · METRIC COLORS NEVER REORDER</p>
+</main>
+<script>
+const COLORS=["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+const DATA=[
+["Views","Views","V","128K","M4 5h16v14H4zM8 9h8M8 13h5"],
+["Engaged Views","Eng.","ENG","81K","M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"],
+["Watch Time","Watch","WT","1.8K h","M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"],
+["Subscribers","Subs","SUB","2.1K","M16 20v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"],
+["Revenue","Rev.","REV","$426","M4 6h16v12H4zM8 10h8M8 14h4"],
+["Comments","Cmts","CMT","184","M4 5h16v12H9l-5 4z"],
+["Average % Viewed","Avg. %","AVP","47.8%","M4 18l5-6 4 3 7-9"],
+["Average View Duration","Avg. Dur.","AVD","8:42","M12 7v5l4 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"],
+["Likes","Likes","LIK","6.2K","M7 10v10H4V10zM7 10l5-7 2 1-1 6h6a2 2 0 012 2l-2 7a2 2 0 01-2 1H7"],
+["RPM","RPM","RPM","$3.42","M4 18V6M4 18h16M8 14l3-4 3 2 5-7"],
+["Shares","Shares","SHR","312","M12 16V4M7 9l5-5 5 5M5 14v5h14v-5"],
+["Playlist Saves","Saves","SAV","1.4K","M5 4h14v16l-7-4-7 4z"]
+];
+const SIZES={titanic:[92,86,70,258],macro:[76,70,56,213],supreme:[60,55,44,168],standard:[44,41,38,123],medium:[36,33,30,101],compact:[28,26,24,78],mini:[20,18,17,56],micro:[12,11,10,34]};
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const root=document.documentElement;
+let activeStyle="spectrum";
+function labelFor(metric,tier){const i=["titanic","macro","supreme","standard"].includes(tier)?0:["medium","compact"].includes(tier)?1:2;return metric[i]}
+function build(){
+ const host=document.getElementById("specimens");host.replaceChildren();
+ [["spectrum","01 / Spectrum Split"],["accent","02 / Spectrum Accent"],["glass","03 / Spectrum Glass"]].forEach(([style,title])=>{
+  const section=document.createElement("section");section.className="variant";section.dataset.variant=style;
+  const h=document.createElement("h2");h.textContent=title;section.append(h);
+  const desc=document.createElement("p");desc.textContent=style==="spectrum"?"Metric color on the icon rail and label face; white numerical face.":style==="accent"?"Black split surface with the metric color reserved for the icon rail and label.":"Soft metric tint on the face with a crisp spectrum rail.";
+  section.append(desc);
+  const shell=document.createElement("div");shell.className="rail-shell";
+  const viewport=document.createElement("div");viewport.className="viewport";viewport.tabIndex=0;viewport.setAttribute("role","group");viewport.setAttribute("aria-label",title+"; scroll to view all twelve metrics");
+  const track=document.createElement("div");track.className="track";
+  DATA.forEach((metric,i)=>{
+   const item=document.createElement("div");item.className="metric";item.style.setProperty("--metric",COLORS[i]);item.setAttribute("role","img");item.setAttribute("aria-label",metric[0]+": "+metric[3]);
+   const rail=document.createElement("span");rail.className="icon-rail";rail.innerHTML=icon(metric[4]);
+   const face=document.createElement("span");face.className="face";
+   const label=document.createElement("span");label.className="metric-label";label.textContent=labelFor(metric,document.getElementById("tier").value);
+   const value=document.createElement("span");value.className="metric-value";value.textContent=metric[3];
+   face.append(label,value);item.append(rail,face);track.append(item);
+  });
+  viewport.append(track);shell.append(viewport);
+  const left=document.createElement("button");left.className="arrow left";left.setAttribute("aria-label","Scroll left");left.innerHTML=icon("M15 18l-6-6 6-6");
+  const right=document.createElement("button");right.className="arrow right";right.setAttribute("aria-label","Scroll right");right.innerHTML=icon("M9 18l6-6-6-6");
+  shell.append(left,right);section.append(shell);host.append(section);
+  const step=()=>track.firstElementChild.getBoundingClientRect().width;
+  const update=()=>{const max=viewport.scrollWidth-viewport.clientWidth,over=max>1;left.hidden=right.hidden=!over;left.disabled=viewport.scrollLeft<=1;right.disabled=viewport.scrollLeft>=max-1};
+  left.onclick=()=>viewport.scrollBy({left:-step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  right.onclick=()=>viewport.scrollBy({left:step(),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  viewport.onscroll=update;new ResizeObserver(update).observe(viewport);requestAnimationFrame(update);
+  viewport.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();viewport.scrollBy({left:(e.key==="ArrowRight"?1:-1)*step(),behavior:"smooth"})}if(e.key==="Home")viewport.scrollTo({left:0});if(e.key==="End")viewport.scrollTo({left:viewport.scrollWidth})};
+ });
+ applyTier();
+}
+function applyTier(){
+ const [h,rail,font,width]=SIZES[document.getElementById("tier").value];
+ root.style.setProperty("--height",h+"px");root.style.setProperty("--rail",rail+"px");root.style.setProperty("--font",font+"px");root.style.setProperty("--metric-width",width+"px");
+ root.style.setProperty("--label-size",Math.max(4,font*.34)+"px");root.style.setProperty("--value-size",Math.max(5,font*.42)+"px");
+ document.querySelectorAll(".metric-label").forEach((node,i)=>node.textContent=labelFor(DATA[i],document.getElementById("tier").value));
+}
+document.getElementById("tier").addEventListener("change",applyTier);
+document.querySelectorAll("[data-style]").forEach(button=>button.addEventListener("click",()=>{
+ activeStyle=button.dataset.style;document.querySelectorAll("[data-style]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+ document.querySelectorAll(".variant").forEach(section=>section.dataset.variant=activeStyle);
+}));
+build();
+</script>
+</body>
+</html>
