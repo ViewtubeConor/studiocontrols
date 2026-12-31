@@ -481,7 +481,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   background:rgba(255,255,255,.28);pointer-events:none;
 }
 .sc-button[data-glass-variant] > .sc-rail > svg {
-  position:relative;z-index:2;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35));
+  position:relative;z-index:2;
 }
 .sc-button[data-glass-variant][data-selected="true"] {
   box-shadow:0 0 0 var(--sc-focus) var(--sc-secondary),2px 2px 0 rgba(0,0,0,.18),
