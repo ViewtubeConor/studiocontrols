@@ -170,6 +170,5 @@ test("Fill Bar consumes global Focus Mode outline and halo tokens", () => {
 });
 
 test("Fill Bar split rails stay secondary even when the button is selected", () => {
-  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-rail\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
-  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-slider-readout\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
+  assert.match(css, /\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-rail,\s*\.sc-fillbar-control\.sc-button\[data-vt-studio-button="true"\]\[data-selected="true"\]\s*>\s*\.sc-slider-readout\s*\{[^}]*background:\s*var\(--sc-secondary\)/s);
 });
