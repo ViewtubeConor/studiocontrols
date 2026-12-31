@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls - Video Publisher (v1, library build)</title>
+<!--
+Design purpose: Video Publisher toolbox composed from the real Studio Controls library (no re-drawn controls).
+Source: studiocontrols repo root assets (tokens/studio-controls/field-labels/upload-frame/rect-switch/tag-editor/
+        playlist-dropdown/publish-bar/toolbox-modules CSS+JS) loaded by relative path.
+Created: 2026-12-30. Status: exploratory v1, UNVERIFIED in a browser.
+Save to: reference-html/compositions/video-publisher-v1-2026-12-30.html (paths below assume ../../ is the repo root).
+NOTE: not self-contained by design: it must load the live library files so the designs stay canonical.
+-->
+<script>
+/* Library location: ?base=URL override, else ../../ when saved under reference-html/, else the public repo via jsDelivr. */
+(function(){
+  var q=new URLSearchParams(location.search).get("base");
+  var base=q||(/\/reference-html\//.test(location.pathname)?"../../":"https://cdn.jsdelivr.net/gh/ViewtubeConor/studiocontrols@main/");
+  if(base.slice(-1)!=="/")base+="/";
+  window.SC_BASE=base;
+  var CSS=["tokens.css", "studio-controls.css", "divided-cell-buttons.css", "studio-rail-elements.css", "text-box-controls.css", "module-controls.css", "module-body-typography.css", "spectrum-tags.css", "playlist-dropdown.css", "closeable-badges.css", "badges.css", "tag-editor.css", "field-labels.css", "side-labels.css", "upload-frame.css", "module-header-geometry.css", "rect-switch.css", "publish-bar.css", "word-toggle-controls.css", "toolbox-modules.css", "number-control-reset.css", "library-groups.css"];
+  CSS.forEach(function(f){document.write('<link rel="stylesheet" href="'+base+f+'">');});
+  var shown=[];
+  function banner(msg){
+    shown.push(msg);
+    var d=document.getElementById("vp-banner");
+    if(!d){d=document.createElement("pre");d.id="vp-banner";d.style.cssText="position:fixed;z-index:99999;left:0;right:0;top:0;margin:0;padding:12px;background:#fff3cd;color:#000;border-bottom:3px solid #000;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d);}
+    d.textContent="VIDEO PUBLISHER DIAGNOSTICS (base: "+base+")\n"+shown.join("\n");
+  }
+  window.vpBanner=banner;
+  window.addEventListener("error",function(e){
+    var t=e.target;
+    if(t&&(t.src||t.href)&&t!==window){banner("FAILED TO LOAD: "+(t.src||t.href));}
+    else if(e.message&&e.message!=="Script error.")banner("SCRIPT ERROR: "+e.message+" ("+(e.filename||"").split("/").pop()+":"+e.lineno+")");
+  },true);
+})();
+</script>
+<style>
+/* Open Label appearance, copied verbatim from the repo's current field-labels.css (the CDN copy of the library can lag behind main). */
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] {
+  margin-block: calc(var(--sc-fl-height) - var(--sc-stroke) * 2 + 2px);
+}
+.sc-fl[data-label-appearance="open"] > .sc-fl-tag {
+  padding: 0 4.5px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sc-primary);
+}
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="top"] {
+  top: calc(var(--sc-stroke) * 2);
+  translate: 0 -100%;
+}
+.sc-fl[data-label-appearance="open"][data-label-kind="fixed"] > .sc-fl-tag[data-placement^="bottom"] {
+  bottom: calc(var(--sc-stroke) * 2);
+  translate: 0 100%;
+}
+/* Layout glue only. All control geometry, color and type come from the library CSS and tokens.css. */
+.vp-stack{display:grid}
+.vp-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--sc-height,44px)*.075)}
+.vp-sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:2px}
+.vp-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.sc-upload-frame[data-variant="metadata"]{border:var(--sc-stroke) solid var(--sc-border)}
+.sc-rect-switch .sc-split-label[data-two-line]{white-space:pre-line;line-height:1.05;font-size:calc(var(--sc-font-size) * .5)}
+:root .sc-split-shell.sc-rect-switch[aria-checked="true"] > .sc-rect-switch__track{background:#000}
+:root .sc-rect-switch[aria-checked="true"] .sc-rect-switch__knob{background:#fff}
+.vp-stack{gap:2px}
+.vp-stack .sc-fl{margin-bottom:0;margin-top:calc(var(--sc-fl-height) - var(--sc-stroke) * 2)}
+.vp-pubbar .pb-part:nth-child(2) .pb-face{justify-content:center;text-align:center}
+@media(max-width:680px){.vp-two:not(.vp-two-fixed){grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="sc-page">
+  <nav class="sc-controls sc-settings-bar" id="global-settings-bar" aria-label="Global design settings"></nav>
+  <div id="global-settings-compat" hidden aria-hidden="true">
+    <select id="size-tier"><option value="titanic">TITANIC</option><option value="macro">MACRO</option><option value="supreme">SUPREME</option><option value="standard" selected>STANDARD</option><option value="medium">MEDIUM</option><option value="compact">COMPACT</option><option value="mini">MINI</option><option value="micro">MICRO</option></select>
+    <select id="text-format"><option value="one-line" selected>ONE LINE</option><option value="two-line">TWO-LINE BUTTON</option><option value="title-subtitle">TITLE / SUBTITLE</option></select>
+    <select id="pair-a"><option value="#36E0F6" selected>CYAN</option><option value="#FA618A">ROSE</option><option value="#FF7F6B">CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select>
+    <select id="pair-b"><option value="#FF7F6B" selected>CORAL</option><option value="#FA618A">ROSE</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6">CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select>
+    <select id="focus-mode"><option value="stroke" selected>SOLID STROKE</option><option value="glow">OUTER GLOW</option><option value="both">STROKE + GLOW</option></select>
+    <select id="header-tone"><option value="default" selected>DEFAULT</option><option value="accent">ACCENT</option></select>
+  </div>
+  <!-- The library mounts its own specimens here; hidden so only the publisher is shown. -->
+  <div id="direct-primitives" hidden aria-hidden="true"></div>
+  <section id="component-grid" hidden></section>
+  <div id="video-publisher"></div>
+</main>
+
+<script>
+(function(){var JS=["dropdown-layer.js", "studio-rail-elements.js", "chevron-buttons.js", "legend-multi.js", "app.js", "interactive-checklist-sizing.js", "word-toggles.js", "word-toggle-controls.js", "number-controls.js", "binary-controls.js", "rect-switch.js", "spectrum-tags.js", "studio-button.js", "playlist-dropdown.js", "closeable-badges.js", "tag-rank-colors.js", "editable-closeable-badges.js", "tag-editor.js", "field-labels.js", "publish-bar.js"];JS.forEach(function(f){document.write('<scr'+'ipt defer src="'+window.SC_BASE+f+'"></scr'+'ipt>');});})();
+</script>
+
+<script>
+window.addEventListener("load", () => {
+  "use strict";
+  if (typeof inputField !== "function" || !window.StudioRailElements || !window.StudioRectSwitch) {
+    window.vpBanner("The Studio Controls library did not load, so nothing can be built. Check the FAILED TO LOAD lines above, or open this file from reference-html/compositions/ in the repo, or serve it with ?base=/path/to/repo/.");
+    return;
+  }
+  try {
+  const PALETTE = ["#FA618A","#FF7F6B","#FFA85C","#FFDA47","#C0F240","#3FEE56","#4EE4BE","#36E0F6","#528FFA","#A467F4","#F55EFC","#FF7AC8"];
+  const parse = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+  let uid = 0;
+
+  /* Canonical fixed-label wrapper: same structure Field Labels builds (.sc-fl > .sc-fl-tag + control). */
+  const labeled = (text, node, control, split = "none") => {
+    const wrap = document.createElement("div");
+    wrap.className = "sc-fl"; wrap.dataset.labelKind = "fixed"; wrap.dataset.labelAppearance = "open"; wrap.dataset.labelControl = control; wrap.dataset.split = split;
+    const tag = document.createElement("span");
+    tag.className = "sc-fl-tag"; tag.dataset.placement = "top-start"; tag.textContent = text;
+    tag.setAttribute("aria-hidden", "true");
+    wrap.append(tag, node);
+    return { stage: wrap, wrap, tag };
+  };
+  const bindLabel = (tag, field) => {
+    field.id = field.id || "vp-" + (++uid);
+    const lab = document.createElement("label");
+    lab.className = tag.className; lab.htmlFor = field.id; lab.textContent = tag.textContent;
+    Object.entries(tag.dataset).forEach(([k, v]) => { lab.dataset[k] = v; });
+    tag.replaceWith(lab);
+  };
+
+  const host = document.querySelector("#video-publisher");
+  host.classList.add("vp-stack");
+  const c = host, t = host, d = host;
+
+  /* ---------- 1. Title (labeled text input) ---------- */
+  const titleShell = parse(inputField("vp-title", "simple", "none"));
+  const titleInput = titleShell.querySelector(".sc-input");
+  titleInput.value = ""; titleInput.placeholder = " "; titleInput.maxLength = 100; titleInput.setAttribute("aria-label", "Title");
+  const title = labeled("TITLE", titleShell, "input");
+  bindLabel(title.stage.querySelector(".sc-fl-tag"), titleInput);
+  c.append(title.stage);
+
+  /* ---------- 2. Upload frames (metadata variant) ---------- */
+  const files = { video: null, thumbnail: null };
+  const UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></svg>';
+  const uploadFrame = (kind) => {
+    const isVideo = kind === "video";
+    const layers = Array.from({ length: 8 }, (_, i) => '<i class="sc-upload-layer" style="--layer:'+(i + 1)+'"></i>').join("") + '<i class="sc-upload-layer sc-upload-layer-core" style="--layer:9"></i>';
+    const el = parse('<label class="sc-upload-frame" data-variant="metadata" data-mode="empty" tabindex="0" data-size="standard"><input class="sc-upload-input" type="file" accept="'+(isVideo ? "video/*" : "image/*")+'" aria-label="'+(isVideo ? "Upload video" : "Upload thumbnail")+'"><span class="sc-upload-inset"><span class="sc-upload-center"><span class="sc-upload-layers" aria-hidden="true">'+layers+'</span><span class="sc-upload-disc">'+UP+'</span><span class="sc-upload-badge"><span class="sc-upload-rail sc-upload-publisher-rail">'+UP+'</span><span>'+(isVideo ? "SELECT VIDEO" : "SELECT THUMBNAIL")+'</span><span class="sc-upload-rail sc-upload-publisher-rail">'+UP+'</span></span></span></span></label>');
+    const input = el.querySelector("input"), disc = el.querySelector(".sc-upload-disc"), name = el.querySelector(".sc-upload-badge > span:nth-child(2)");
+    const set = (f) => {
+      if (!f) return;
+      files[kind] = f.name;
+      disc.querySelectorAll("img,video").forEach((n) => n.remove());
+      const m = document.createElement(isVideo ? "video" : "img");
+      m.src = URL.createObjectURL(f); if (isVideo) { m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true; } else m.alt = "";
+      disc.append(m); el.dataset.mode = isVideo ? "video" : "image"; name.textContent = f.name.toUpperCase();
+    };
+    input.addEventListener("change", () => set(input.files[0]));
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } });
+    ["dragenter", "dragover"].forEach((t) => el.addEventListener(t, (e) => { e.preventDefault(); el.dataset.dragging = "true"; }));
+    ["dragleave", "drop"].forEach((t) => el.addEventListener(t, (e) => { e.preventDefault(); delete el.dataset.dragging; }));
+    el.addEventListener("drop", (e) => set(e.dataTransfer.files[0]));
+    return el;
+  };
+  const upRow = document.createElement("div"); upRow.className = "vp-two";
+  const vFrame = labeled("VIDEO", uploadFrame("video"), "element"), tFrame = labeled("THUMBNAIL", uploadFrame("thumbnail"), "element");
+  upRow.append(vFrame.stage, tFrame.stage); c.append(upRow);
+
+  /* ---------- 3. Description (labeled text area) ---------- */
+  const ta = parse(StudioTextArea("vp-desc")).querySelector(".sc-textarea");
+  ta.placeholder = " "; ta.rows = 6; ta.maxLength = 5000; ta.setAttribute("aria-label", "Description");
+  const desc = labeled("DESCRIPTION", ta, "textarea");
+  bindLabel(desc.stage.querySelector(".sc-fl-tag"), ta);
+  c.append(desc.stage);
+
+  /* ---------- 4. Top split module holding the tag editor ---------- */
+  const tagModule = document.createElement("div");
+  StudioTagEditor.mountTagEditor(tagModule);
+  tagModule.querySelectorAll(".sc-section-head, .sc-family-versions, .sc-te-head").forEach((n) => n.remove());
+  const teRoot = tagModule.querySelector(".sc-te-root");
+  teRoot.dataset.size = "compact";
+  teRoot.querySelectorAll(".sc-te-head").forEach((n) => n.remove());
+  const tidy = () => {
+    teRoot.querySelectorAll(".sc-te-head").forEach((n) => n.remove());
+    teRoot.querySelectorAll(".sc-te-input").forEach((n) => { n.placeholder = ""; n.setAttribute("data-size", "compact"); });
+    teRoot.querySelectorAll("[data-size]").forEach((n) => { if (n.dataset.size === "standard") n.dataset.size = "compact"; });
+  };
+  tidy();
+  new MutationObserver(() => { tidy(); window.dispatchEvent(new Event("resize")); }).observe(teRoot, { childList: true, subtree: true });
+  tagModule.querySelector("section")?.remove();
+  const tagL = labeled("TAGS", teRoot, "container");
+  t.append(tagL.stage);
+  requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  const getTags = () => [...tagModule.querySelectorAll('.sc-te-item[data-state="tag"] .sc-te-input')].map((i) => i.value);
+
+  /* ---------- 5. Binary controls: text box on top + 2 x 6 rect-switch grid ---------- */
+  const OPTS = [
+    ["Made for kids", "You must tell YouTube whether this video is made for kids, because children's privacy law in the United States (COPPA) requires it. Turn this on only if the video is directed at children. Doing so turns off comments, personalized ads and some other features.", false],
+    ["Age 18+", "This limits the video to signed-in viewers who are 18 or older. Use it for mature themes that are allowed on YouTube but are not suitable for younger audiences. Age-restricted videos can earn limited advertising.", false],
+    ["Altered content", "Turn this on if the video contains realistic people, places or events that were made or changed with synthetic media, including generative AI. It applies when a viewer could easily mistake the content for real. It is not needed when AI only helped with scripts, ideas or automatic captions.", false],
+    ["Paid promo", "Turn this on if you were paid, or received free products or services, to feature a brand or sponsor. YouTube then shows a disclosure on the video. Check your local advertising rules as well.", false],
+    ["Captions", "This marks that the video has subtitles or closed captions, whether automatic or uploaded. Captions make the video accessible to deaf and hard-of-hearing viewers and help people who watch with the sound off.", false],
+    ["Auto chapters", "YouTube can split the video into titled sections based on its content. Turn this on to let it create chapters automatically. Leave it off if you plan to write your own timestamps in the description.", false],
+    ["Embedding", "This allows other websites to embed your video in their own pages. Turning it off keeps viewing on YouTube itself. Leave it on if you want your video shared widely.", true],
+    ["Notify subs", "This sends your subscribers a notification when the video goes public. Turn it off for small fixes or test uploads so you do not send unnecessary alerts.", true],
+    ["Shorts remix", "This lets other creators use clips of your video, or its audio, to make their own Shorts. It can widen your reach. Turn it off if you want to keep control of how your footage is reused.", true],
+    ["Comments", "This allows viewers to comment on the video. Turn it off if you do not want to moderate discussion. Comments are disabled anyway when a video is made for kids.", true],
+    ["Show likes", "This shows the number of likes publicly under the video. Turning it off hides the count from viewers, but you can still see it in your own analytics.", true],
+    ["Caption cert", "This is a United States declaration about whether the video aired on television with captions. Most creators who never aired the video on US television can ignore it.", false],
+  ];
+  const optModule = document.createElement("div");
+  optModule.className = "vp-stack";
+  optModule.innerHTML = '<div class="sc-text-box" data-vt-studio-control="true" data-vt-studio-text-box="true" data-vt-library-component="StudioTextBox" data-size="standard" contenteditable="false" aria-live="polite" aria-readonly="true"></div><div class="vp-sw-grid" role="group" aria-label="Video options"></div>';
+  const box = optModule.querySelector(".sc-text-box"), grid = optModule.querySelector(".vp-sw-grid");
+  box.style.fontSize = "calc(var(--sc-textbox-font-size) * .7)";
+  const state = {}; let featured = 0;
+  const setColor = (el, color) => {
+    el.style.setProperty("--pair-a", color); el.style.setProperty("--sc-primary", color); el.style.setProperty("--sc-secondary", color);
+    el.style.setProperty("--sc-field-rest", "color-mix(in srgb, #fff 50%, " + color + ")");
+    el.style.setProperty("--sc-field-focus", "color-mix(in srgb, #fff 85%, " + color + ")");
+  };
+  const showOpt = (i) => {
+    featured = i; const [label, text] = OPTS[i];
+    setColor(box, PALETTE[i]);
+    box.textContent = label + " - " + (state[label] ? "ON" : "OFF") + "\n\n" + text;
+  };
+  OPTS.forEach(([label, , def], i) => {
+    state[label] = def;
+    const sw = StudioRectSwitch.create({ id: "vp-opt-" + i, label: label.toUpperCase(), checked: def, layout: i % 2 === 0 ? "split-right" : "split-left" });
+    sw.dataset.size = "compact";
+    const faceEl = sw.querySelector(".sc-split-label"), words = label.toUpperCase().split(" ");
+    if (faceEl && words.length > 1) { faceEl.textContent = words[0] + "\n" + words.slice(1).join(" "); faceEl.dataset.textBase = faceEl.textContent; }
+    if (faceEl) faceEl.dataset.twoLine = "true";
+    setColor(sw, PALETTE[i]);
+    sw.addEventListener("switchchange", (e) => { state[label] = e.detail.checked; showOpt(i); });
+    ["mouseenter", "focus"].forEach((t) => sw.addEventListener(t, () => showOpt(i)));
+    grid.append(sw);
+  });
+  showOpt(0);
+  t.append(optModule);
+
+  /* ---------- 6. Labeled dropdowns (canonical .sc-dropdown anatomy, wired like Field Labels) ---------- */
+  const choice = { category: "people", language: "en", visibility: "private" };
+  const dropdown = (key, label, options) => {
+    const id = "vp-dd-" + key, cur = options.find((o) => o[0] === choice[key]);
+    const opt = ([v, l]) => '<button class="sc-option" type="button" role="option" aria-selected="'+(v === choice[key])+'" data-value="'+v+'"><span class="sc-option-label">'+l+'</span></button>';
+    const el = parse('<div class="sc-dropdown sc-scope" data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-open="false" data-size="standard" data-split="right"><button class="sc-control sc-split-shell sc-split-control sc-dropdown-trigger" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-split="right" data-split="right" data-end-rail="true" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+id+'" aria-label="'+label+'"><span class="sc-split-label sc-face" data-value-label>'+cur[1]+'</span>'+rail("chevron", "end", 'data-chevron-rail="true"')+'</button><div class="sc-menu" id="'+id+'" role="listbox" aria-label="'+label+'" data-menu-split="right">'+options.map(opt).join("")+'</div></div>');
+    const trigger = el.querySelector(".sc-dropdown-trigger"), menu = el.querySelector(".sc-menu");
+    StudioDropdownLayer.attach(trigger, menu);
+    const close = (focus) => { el.dataset.open = "false"; trigger.setAttribute("aria-expanded", "false"); StudioDropdownLayer.close(menu); if (focus) trigger.focus(); };
+    const open = () => { el.dataset.open = "true"; trigger.setAttribute("aria-expanded", "true"); StudioDropdownLayer.open(menu); };
+    menu.addEventListener("studio-dropdown-dismiss", () => { el.dataset.open = "false"; trigger.setAttribute("aria-expanded", "false"); });
+    trigger.addEventListener("click", () => (el.dataset.open === "true" ? close() : open()));
+    menu.addEventListener("click", (e) => {
+      const o = e.target.closest("[role=option]"); if (!o) return;
+      choice[key] = o.dataset.value; el.querySelector("[data-value-label]").textContent = o.textContent;
+      menu.querySelectorAll("[role=option]").forEach((n) => n.setAttribute("aria-selected", String(n === o)));
+      close(true);
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault(); if (el.dataset.open !== "true") open();
+        const os = [...menu.querySelectorAll("[role=option]")], i = os.indexOf(document.activeElement);
+        os[Math.max(0, Math.min(os.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]?.focus();
+      }
+    });
+    return el;
+  };
+  const CATS = [["film","FILM & ANIMATION"],["autos","AUTOS & VEHICLES"],["music","MUSIC"],["pets","PETS & ANIMALS"],["sports","SPORTS"],["travel","TRAVEL & EVENTS"],["gaming","GAMING"],["people","PEOPLE & BLOGS"],["comedy","COMEDY"],["entertainment","ENTERTAINMENT"],["news","NEWS & POLITICS"],["howto","HOWTO & STYLE"],["education","EDUCATION"],["science","SCIENCE & TECHNOLOGY"],["nonprofit","NONPROFITS & ACTIVISM"]];
+  const LANGS = [["en","ENGLISH"],["es","SPANISH"],["fr","FRENCH"],["de","GERMAN"],["pt","PORTUGUESE"],["ja","JAPANESE"],["ko","KOREAN"],["hi","HINDI"],["ar","ARABIC"]];
+  const VIS = [["private","PRIVATE"],["unlisted","UNLISTED"],["public","PUBLIC"],["schedule","SCHEDULE"]];
+  const playlists = StudioPlaylistDropdown.create({ label: "PLAYLISTS", playlists: [
+    { id: "tutorials", title: "Tutorials" }, { id: "vlogs", title: "Vlogs" }, { id: "shorts", title: "Shorts Highlights" }, { id: "bts", title: "Behind The Scenes" }, { id: "live", title: "Live Replays" }] });
+  const nameShell = playlists.querySelector(".sc-playlist-create .sc-input-shell");
+  const createForm = playlists.querySelector("[data-playlist-create-row]");
+  if (nameShell && createForm) {
+    nameShell.dataset.split = "right"; nameShell.dataset.inputSplit = "right"; nameShell.dataset.vtStudioSplit = "right";
+    const plus = document.createElement("button");
+    plus.className = "sc-rail sc-split-rail"; plus.type = "submit"; plus.dataset.rail = "end"; plus.setAttribute("aria-label", "Create playlist");
+    plus.innerHTML = '<svg class="sc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5v14"/></svg>';
+    nameShell.append(plus);
+    createForm.querySelector("[data-playlist-create]")?.remove();
+    createForm.style.gridTemplateColumns = "minmax(0,1fr)";
+  }
+  const catL = labeled("CATEGORY", dropdown("category", "Category", CATS), "element");
+  playlists.querySelectorAll(".sc-legend-label").forEach((n) => n.remove());
+  const plL = labeled("PLAYLISTS", playlists, "element");
+  const lgL = labeled("LANGUAGE", dropdown("language", "Language", LANGS), "element");
+  const vsL = labeled("VISIBILITY", dropdown("visibility", "Visibility", VIS), "element");
+  const ddRow1 = document.createElement("div"); ddRow1.className = "vp-two"; ddRow1.append(catL.stage, plL.stage);
+  const ddRow2 = document.createElement("div"); ddRow2.className = "vp-two vp-two-fixed"; ddRow2.append(lgL.stage, vsL.stage);
+  d.append(ddRow1, ddRow2);
+
+  /* ---------- 7. Publish bar + publish action ---------- */
+  const bar = StudioPublishBar.create({});
+  bar.querySelectorAll(".pb-part")[1]?.querySelector(":scope > span.sc-rail")?.remove();
+  bar.classList.add("vp-pubbar");
+  bar.dataset.size = "supreme";
+  bar.querySelectorAll(".pb-bar, .pb-panel, .sc-control, .sc-split-shell, [data-size]").forEach((n) => { n.dataset.size = "supreme"; });
+  const barL = labeled("SCHEDULE", bar, "element");
+  barL.tag.dataset.placement = "top-center";
+  d.append(barL.stage);
+  const goHost = document.createElement("div"); goHost.className = "vp-actions";
+  goHost.innerHTML = StudioButton.markup({ label: "PUBLISH", type: "button", attributes: { "data-vp-publish": "" } });
+  d.append(goHost);
+  const out = parse('<div class="sc-text-box" data-vt-studio-control="true" data-vt-studio-text-box="true" data-size="standard" aria-live="polite" hidden></div>');
+  d.append(out);
+  let schedule = null;
+  bar.addEventListener("publishschedule", (e) => { schedule = e.detail; });
+  goHost.querySelector("[data-vp-publish]").addEventListener("click", () => {
+    if (!titleInput.value.trim()) { titleInput.focus(); out.hidden = false; out.textContent = "A TITLE IS REQUIRED."; return; }
+    const sel = bar.getValue();
+    const data = {
+      title: titleInput.value, description: ta.value, video: files.video, thumbnail: files.thumbnail, tags: getTags(),
+      options: Object.fromEntries(OPTS.map(([l]) => [l, state[l]])),
+      category: CATS.find((c) => c[0] === choice.category)[1], playlists: playlists.getSelected(),
+      language: LANGS.find((c) => c[0] === choice.language)[1], visibility: choice.visibility,
+      publishAt: choice.visibility === "schedule" ? (schedule || sel) : null
+    };
+    out.hidden = false; out.textContent = "DEMO ONLY - NOTHING WAS UPLOADED\n" + JSON.stringify(data, null, 2);
+    document.dispatchEvent(new CustomEvent("publishchange", { detail: data }));
+  });
+
+  document.querySelector("#size-tier")?.dispatchEvent(new Event("change", { bubbles: true }));
+  } catch (err) { window.vpBanner("BUILD ERROR: " + (err && err.stack || err)); }
+});
+</script>
+</body>
+</html>
