@@ -14,7 +14,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .rows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 .label{font-size:9px;font-weight:1000;letter-spacing:.04em;text-transform:uppercase}
-.button{position:relative;display:grid;align-items:stretch;width:100%;height:var(--height);min-height:var(--height);max-height:var(--height);margin:0;padding:0;overflow:hidden;border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--primary);color:#000;box-shadow:none;cursor:pointer;font:900 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-align:center;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}
+.button{position:relative;display:grid;align-items:stretch;width:100%;height:var(--height);min-height:var(--height);max-height:var(--height);margin:0;padding:0;overflow:hidden;border:var(--stroke) solid var(--border);border-radius:var(--radius);background:var(--primary);color:#000;box-shadow:none;cursor:pointer;font:1000 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-align:center;text-transform:uppercase;-webkit-text-stroke:.35px currentColor}
 .button[data-split="none"]{grid-template-columns:minmax(0,1fr)}
 .button[data-split="left"]{grid-template-columns:var(--rail) minmax(0,1fr)}
 .button[data-split="right"]{grid-template-columns:minmax(0,1fr) var(--rail)}
@@ -25,7 +25,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .rail.right{grid-column:-2;border-left:var(--stroke) solid var(--border)}
 .rail svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .base .button{box-shadow:none}
-.glossy .button{border:2px solid #000;border-radius:7px;box-shadow:2px 2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16)}
+.glossy .button{border:var(--stroke) solid var(--border);border-radius:var(--radius);box-shadow:2px 2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16)}
 .glossy .face{background:var(--fill)}
 .glossy .face:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:40%;background:rgba(255,255,255,.28);pointer-events:none}
 .trim{position:absolute;z-index:4;top:0;bottom:0;width:5px;background:rgba(0,0,0,.5)}
@@ -58,7 +58,7 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 </section>
 <section class="glossy">
 <h2>02 · Vol IV glossy split experiments</h2>
-<p class="sub">Ten clip-face treatments × four split arrangements. Two-pixel source perimeter, rounded corners, crisp translucent 40% top shelf, matching glossy rails, inset edge lighting and a restrained 2px cast shadow.</p>
+<p class="sub">Ten clip-face treatments × four split arrangements. Global Studio perimeter and radius, crisp translucent 40% top shelf, matching glossy rails, inset edge lighting and a restrained 2px cast shadow.</p>
 <div class="rows" id="glassRows"></div>
 </section>
 </main>
