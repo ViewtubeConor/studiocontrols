@@ -12,7 +12,7 @@ test("glossy fill bars are rendered by the canonical StudioFillBar factory", () 
   const component = app.slice(start, end);
   assert.match(component, /data-glossy-fillbar-host/);
   assert.doesNotMatch(component, /<button class="sc-glossy-fillbar"/);
-  assert.doesNotMatch(app, /data-glossy-fillbar/);
+  assert.doesNotMatch(app, /data-glossy-fillbar(?!-host)/);
 });
 
 test("each glossy treatment uses the canonical split-button shell and shared Studio rail", () => {
