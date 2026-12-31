@@ -1,0 +1,38 @@
+/* PK1 Twin Ledger — two header variants over one shared divided body.
+   Version A: divided double top split with A/B glyph rails and editable titles.
+   Version B: centered StudioRectSwitch (CENTER SWITCH layout, PR #229) as the header.
+   Geometry derives only from shared tier tokens; no tier values are declared here. */
+.sc-pk1-section .sc-pk1-specimens { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:calc(var(--sc-height)*.5); align-items:start; }
+.sc-pk1 { --sc-pk1-rail:var(--sc-split-rail-track,calc(var(--sc-rail-size) + var(--sc-stroke))); min-width:0; }
+
+/* Version A header: two equal halves, outer A/B rails, centre divider stroke. */
+.sc-pk1-head { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.sc-pk1-half { position:relative; display:grid; min-width:0; height:100%; background:var(--sc-secondary); }
+.sc-pk1-half[data-side="A"] { grid-template-columns:var(--sc-pk1-rail) minmax(0,1fr); }
+.sc-pk1-half[data-side="B"] { grid-template-columns:minmax(0,1fr) var(--sc-pk1-rail); border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-pk1-half > .sc-split-label { grid-row:1; background:var(--sc-primary); cursor:text; outline:0; pointer-events:auto; text-overflow:clip; }
+.sc-pk1-half[data-side="A"] > .sc-split-label { grid-column:2; }
+.sc-pk1-half[data-side="B"] > .sc-split-label { grid-column:1; }
+.sc-pk1-half[aria-current="true"] > .sc-split-label { background:var(--sc-secondary); }
+.sc-pk1-half > .sc-split-label:empty::before { content:attr(data-placeholder); opacity:.45; }
+.sc-pk1-half > .sc-split-label:focus { background:var(--sc-field-focus); }
+.sc-pk1-rail { all:unset; box-sizing:border-box; position:relative; z-index:2; grid-row:1; display:grid; place-items:center; width:var(--sc-pk1-rail); height:100%; background:var(--sc-secondary); color:#000; cursor:pointer; font-family:var(--sc-font); font-size:var(--sc-font-size); font-weight:var(--sc-weight); line-height:1; -webkit-text-stroke:var(--sc-text-stroke) currentColor; }
+.sc-pk1-rail > b { display:block; font:inherit; transform:translateY(-3px); }
+.sc-pk1-half[data-side="A"] > .sc-pk1-rail { grid-column:1; border-right:var(--sc-stroke) solid var(--sc-border); }
+.sc-pk1-half[data-side="B"] > .sc-pk1-rail { grid-column:2; border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-pk1-half[aria-current="true"] > .sc-pk1-rail { background:var(--sc-primary); }
+.sc-pk1-rail:focus-visible { outline:var(--sc-focus) solid var(--sc-secondary); outline-offset:calc(var(--sc-focus)*-1); }
+
+/* Version B header: the canonical center switch, flattened into the module frame. */
+.sc-pk1 > .sc-rect-switch.sc-module-head { border:0; border-radius:0; background:transparent; }
+
+/* Shared divided body: media-only, flush, one centre stroke. Selection never changes layout. */
+.sc-pk1-body { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:#fff; }
+.sc-pk1-col { position:relative; min-width:0; }
+.sc-pk1-col + .sc-pk1-col { border-left:var(--sc-stroke) solid var(--sc-border); }
+.sc-pk1-col > .sc-thumbnail-container { margin:0; border:0; outline:0; box-shadow:none; border-radius:0; }
+.sc-pk1-col:first-child > .sc-thumbnail-container { border-bottom-left-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke))); }
+.sc-pk1-col:last-child > .sc-thumbnail-container { border-bottom-right-radius:max(0px,calc(var(--sc-radius) - var(--sc-stroke))); }
+.sc-pk1-col:first-child > .sc-thumbnail-container::after { border-radius:0 0 0 max(0px,calc(var(--sc-radius) - 2*var(--sc-stroke))); }
+.sc-pk1-col:last-child > .sc-thumbnail-container::after { border-radius:0 0 max(0px,calc(var(--sc-radius) - 2*var(--sc-stroke))) 0; }
+.sc-pk1-col[data-active="true"] > .sc-thumbnail-container::after { border-color:var(--sc-secondary); }
