@@ -15,9 +15,9 @@ The first four rows are the original primitive, with no glossy-variant attribute
 
 These continue to use the shared Studio shell, primary/secondary palette, border, radius, rail tracks and dividers, focus/selected behavior, and eight size tiers. The base label consumes the global font, font size, weight, line height, case, tracking, and text-stroke tokens.
 
-## 2. Ten Vol IV clip designs × four layouts
+## 2. Selected Vol IV clip designs and layouts
 
-The experimental gallery follows the original four rows. Each of the ten source-derived treatments is independently rendered in none, left, right and double layouts (40 controls total):
+The gallery now keeps only the fourteen requested combinations. Layout letters are stable aliases: A = none, B = left, C = right, D = double. The retained set is: 1B, 2B, 3A, 3B, 3D, 4B, 5B, 6B, 7B, 8D, 9A, 10A, 10B and 10D.
 
 1. Vol IV Canon — cyan gradient and INTRO.MP4.
 2. Dark Trim Pro — purple gradient, B-roll and duration.
@@ -62,12 +62,12 @@ Small duration, time-range and MUSIC metadata remain secondary details and use a
 
 ## 5. Split rails and correct content tracks
 
-The existing Studio split rails are reused for all four arrangements. In glossy variants:
-- The face occupies only the available center track: column 1 for none/right and column 2 for left/double.
-- Rails never cover the trim handles, title, metadata or waveform.
-- Rails use the same variant gradient as the face.
-- Each rail receives the same translucent white 40% upper gloss.
-- The existing divider stroke and rail geometry remain canonical.
+The existing Studio split rails are reused for the retained arrangements. In glossy variants:
+- The face occupies only the available text track; rails never cover trim, title, metadata or waveform.
+- Icon rails use the global secondary pair while the text face retains its own glossy fill, creating a deliberate two-material split.
+- Spectrum designs 03 and 10 remain exceptions: their rails retain the full spectrum gradient.
+- The vertical rail/text divider remains a fixed 2px black structural seam in every focus mode and selected state.
+- Focus mode decorates the outside of the glossy shell only; it does not recolor rail dividers or replace the glossy inset lighting.
 - Inset edge lighting and the icon highlight give the rails a matching raised/glass material.
 
 The one-button-per-row specimen rows are transparent layout wrappers only. There are no card backgrounds, borders or nested specimen stages around the buttons.
@@ -79,11 +79,19 @@ The one-button-per-row specimen rows are transparent layout wrappers only. There
 - Each button's accessible name matches its visible clip title; the treatment name is provided as its description.
 - Selected and focus states remain visible and preserve native button semantics.
 
-## 7. Files and verification
+## 7. Glossy editable badge input
 
-- `app.js`: canonical base factory, ten face treatments, accessible names and 4 × 10 rendering.
-- `studio-controls.css`: global type inheritance, correct face track placement, source perimeter, glass face and matching rails.
-- `reference-html/buttons/studio-split-glass-variants.html`: standalone comparison of four original and forty experimental layouts.
-- `tests/studio-split-glass-buttons.test.mjs`: regression coverage for ordering, layout coverage, typography, text formatting, accessibility, border, gloss and rail placement.
+StudioTextInput now includes a glossy badge-style edit affordance. The resting state looks like a raised Vol IV badge; activating it moves the glossy cover left underneath the persistent search rail and reveals the canonical Studio input beneath it. Blur returns the cover to its resting position. The motion uses a shared easing/duration token and disables animation when reduced motion is requested.
 
-Automated CI and browser visual QA must be reported separately. The browser check should inspect all four arrangements, the rail/face boundary, audio waveform spacing, and typography at multiple size tiers.
+## 8. Four glossy fill bars
+
+StudioGlossyFillBar adds four interactive progress treatments: Prism, Segmented, Liquid Glass and Sweep. Each has an accessible progress value and toggles between empty and full when activated, animating in either direction with the same motion curve as the badge reveal. Reduced-motion preferences disable the transitions and sweep animation.
+
+## 9. Files and verification
+
+- `app.js`: canonical base factory, ten source treatments with fourteen selected layouts, accessible names, reveal input and four fill bars.
+- `studio-controls.css`: global type inheritance, focus isolation, fixed black dividers, contrasting rails, source perimeter, reveal animation and fill-bar animations.
+- `reference-html/buttons/studio-split-glass-variants.html`: standalone comparison of four original layouts and the fourteen selected glossy combinations.
+- `tests/studio-split-glass-buttons.test.mjs`: regression coverage for selected layout inventory, focus/divider isolation, typography, accessibility, reveal behavior and progress-bar state.
+
+Automated CI and browser visual QA must be reported separately. Browser QA should inspect the four original layouts, all fourteen selected combinations, focus modes, reveal/blur behavior, progress fill/empty motion, audio waveform spacing and typography at multiple size tiers.
