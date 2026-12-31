@@ -17,14 +17,14 @@ test("every additional library section is assigned to an intermodule group", asy
   assert.doesNotMatch(groups, /if \(unassigned\.length \|\| resolved\.some/);
 });
 
-test("the twelve-group organizer remains loaded after all specimen modules", async () => {
+test("the thirteen-group organizer remains loaded after all specimen modules", async () => {
   const html = await read("../index.html");
   assert.match(html, /<script defer src="\.\/library-groups\.js"><\/script>/);
   assert.ok(html.indexOf('src="./library-groups.js"') > html.indexOf('src="./publish-bar.js"'));
 });
 
 
-test("a missing or newly added specimen cannot abort the twelve intermodule groups", async () => {
+test("a missing or newly added specimen cannot abort the thirteen intermodule groups", async () => {
   const groups = await read("../library-groups.js");
   assert.match(groups, /function classifyUnassignedSection/);
   assert.match(groups, /resolved\[targetIndex\]\.nodes\.push\(section\)/);

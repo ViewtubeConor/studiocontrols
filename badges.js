@@ -4,7 +4,7 @@
   if (!host || host.querySelector('[data-primitive-family="square-icon-badges"]')) return;
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&":"&", "<":"<", ">":">", '"':""", "'":"&#39;"
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[char]);
   const icon = (name) => window.StudioIcon?.markup(name) || "";
   const rail = (name, side) => window.StudioRailElements.iconRailMarkup({

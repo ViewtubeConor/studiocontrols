@@ -4,16 +4,16 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 
-test("current primitive inventory is represented by twelve primary library groups", async () => {
+test("current primitive inventory is represented by thirteen primary library groups", async () => {
   const source = await read("library-groups.js");
   const start = source.indexOf("const GROUPS = [");
   const end = source.indexOf("\n  ];", start);
   const inventory = source.slice(start, end);
-  const ids = [...inventory.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(ids.length, 12);
-  assert.equal(new Set(ids).size, 12);
+  const ids = [...inventory.matchAll(/^\s{6}id:\s*"([^"]+)"/gm)].map((match) => match[1]);
+  assert.equal(ids.length, 13);
+  assert.equal(new Set(ids).size, 13);
   assert.deepEqual(ids, [
-    "buttons", "text-fields", "elements", "overlays-feedback", "modules",
+    "buttons", "text-fields", "elements", "unique-designs", "overlays-feedback", "modules",
     "number-controls", "controls", "word-controls-toggles", "dropdowns",
     "tags", "badges", "compositions"
   ]);
@@ -38,7 +38,7 @@ test("the full-width page override is active CSS rather than commented-out text"
   assert.doesNotMatch(css, /\/\*[\s\S]*?\.sc-page\s*\{[^}]*max-width:\s*none[\s\S]*?\*\//);
 });
 
-test("all twelve groups retain fixed Supreme and Standard Studio tiers", async () => {
+test("all thirteen groups retain fixed Supreme and Standard Studio tiers", async () => {
   const source = await read("library-groups.js");
   const css = await read("library-groups.css");
   assert.match(source, /setAttribute\("data-size", "supreme"\)/);
