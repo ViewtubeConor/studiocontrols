@@ -432,6 +432,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button[data-glass-variant] .sc-glass-primary {
   position:relative;
   z-index:2;
+  display:flex;
+  align-items:center;
   min-width:0;
   max-width:100%;
   color:inherit;
