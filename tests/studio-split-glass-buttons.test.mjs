@@ -59,6 +59,18 @@ test("glossy faces and rails retain global typography, alignment, border, radius
   assert.doesNotMatch(css, /\.sc-button\[data-glass-variant\] > \.sc-glass-button-face::before\s*\{[^}]*border(?:-bottom)?:/s);
 });
 
+test("standalone reference mirrors the same four base and forty experimental layouts", async () => {
+  const html = await read("../reference-html/buttons/studio-split-glass-variants.html");
+  assert.match(html, /id="baseRows"/);
+  assert.match(html, /id="glassRows"/);
+  assert.match(html, /for\(const split of layouts\)/);
+  assert.match(html, /for\(const variant of variants\)for\(const split of layouts\)/);
+  assert.match(html, /grid-column:1/);
+  assert.match(html, /\.button\[data-split="left"\] \.face,\.button\[data-split="double"\] \.face\{grid-column:2\}/);
+  assert.match(html, /border:var\(--stroke\) solid var\(--border\)/);
+  assert.match(html, /font:1000 12px/);
+});
+
 test("the original base split button remains on canonical Studio geometry and colors", async () => {
   const css = await read("../studio-controls.css");
   const app = await read("../app.js");
