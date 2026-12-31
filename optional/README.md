@@ -2,7 +2,7 @@
 
 This directory is intentionally not a Git submodule and is not required by Studio Controls. The integration metadata and compatibility policy live in `docs/agent-skills/`.
 
-When an agent or creator explicitly enables the integration and wants local skill files, clone the source at the reviewed, pinned revision:
+When the creator or user explicitly enables the integration (an agent may not enable it on its own) and wants local skill files, clone the source at the reviewed, pinned revision:
 
 ```sh
 git clone https://github.com/mblode/agent-skills.git optional/agent-skills-upstream

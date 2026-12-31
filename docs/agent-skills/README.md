@@ -13,7 +13,7 @@ The upstream collection is a toolbox, not a second system authority. Its skills 
 
 ## Operating modes
 
-The creator, user, or agent may select a mode per task. If no choice is configured, use **disabled**.
+The creator or user may select a mode per task, including by stating it in the task. The agent may recommend a mode or opt out, but must not enable a non-disabled mode on its own. If no explicit choice is configured or given, use **disabled**.
 
 | Mode | Behavior |
 |---|---|
