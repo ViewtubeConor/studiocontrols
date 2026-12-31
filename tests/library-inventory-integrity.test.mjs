@@ -8,7 +8,7 @@ test("every library selector is unique and each top-level group is explicitly re
   const source = await read("library-groups.js");
   const registry = source.slice(source.indexOf("const GROUPS = ["), source.indexOf("\n  ];"));
   const ids = [...registry.matchAll(/id:\s*"([^"]+)"/g)].map((match) => match[1]);
-  assert.equal(ids.length, 12);
+  assert.equal(ids.length, 13);
   assert.equal(new Set(ids).size, ids.length, "group IDs must be unique");
 
   const selectors = [...registry.matchAll(/^\s*'([^']+)'|^\s*"(#component-grid)"|^\s*'([^']+)'/gm)]
