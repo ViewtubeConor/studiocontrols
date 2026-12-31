@@ -70,7 +70,7 @@
       '</span>';
   }
 
-  function createControl(variant) {
+  function createControl(variant, bindGlossyEvents = true) {
     const button = document.createElement("button");
     const initialProgress = variant.glossy ? 0 : DEFAULT_PROGRESS;
     button.type = "button";
@@ -116,12 +116,13 @@
       else button.append(piece);
     });
     if (!variant.glossy) button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
+    else if (bindGlossyEvents) button.addEventListener("click", () => toggleGlossyProgress(button));
     return button;
   }
 
   const GLOSSY_TREATMENTS = Object.freeze(["prism", "segmented", "liquid", "sweep"]);
 
-  function createGlossyControl(treatment) {
+  function createGlossyControl(treatment, bindEvents = true) {
     const id = String(treatment || "").toLowerCase();
     if (!GLOSSY_TREATMENTS.includes(id)) throw new TypeError("Unsupported glossy fill-bar treatment: " + id);
     return createControl({
@@ -131,7 +132,7 @@
       split: "double",
       glossy: true,
       treatment: id
-    });
+    }, bindEvents);
   }
 
   function updateGlossyProgress(button, progress) {
@@ -265,7 +266,7 @@
       target.innerHTML = GLOSSY_TREATMENTS.map(treatment =>
         '<div class="sc-fillbar-specimen-card" data-fillbar-specimen="glossy-' + treatment + '">' +
           '<div class="sc-label-base sc-fillbar-specimen-label">' + treatment.replace(/^./, value => value.toUpperCase()) + '</div>' +
-          '<div class="sc-stage-base sc-fillbar-stage">' + createGlossyControl(treatment).outerHTML + '</div>' +
+          '<div class="sc-stage-base sc-fillbar-stage">' + createGlossyControl(treatment, false).outerHTML + '</div>' +
         '</div>'
       ).join("");
       target.dataset.glossyFillbarMounted = "true";
