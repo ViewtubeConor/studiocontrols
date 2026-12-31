@@ -26,7 +26,8 @@ Segmented button groups are the reference pattern for stacked rows:
 
 - First row: `--sc-rail-size`.
 - Each subsequent row: `calc(var(--sc-rail-size) + var(--sc-stroke))`, with the shared top divider included in that row's footprint.
-- The group shell owns the outer perimeter.
+- The group shell owns the outer perimeter and establishes an explicit vertical layout (`display: flex; flex-direction: column; align-items: stretch`) for its rows; do not leave full-width row controls in inline formatting where line-box/baseline space can accumulate.
+- Each row is a border-box flex item with a non-growing, non-shrinking footprint. The row's internal content is laid out independently from the shared boundary accounting.
 
 At Standard, the reference dimensions are a 44px outer height, 3px stroke, 38px rail face and 41px subsequent row footprint including its shared 3px divider.
 
