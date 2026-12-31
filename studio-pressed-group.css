@@ -1,6 +1,7 @@
 /* Studio pressed-in button group: the shell owns the full tier perimeter; the first content row uses --sc-rail-size and each following row adds one shared top stroke. All text and geometry values come from global tier tokens.
    Pressed shadow = 75% black + 25% of the pressed row's own fill, then 75% opaque. The selected row fades from primary to secondary. */
 .sc-pressed-group{
+  box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;height:auto;min-height:var(--sc-height);
   --sc-pressed-fill:var(--sc-primary);
   --sc-pressed-selected:var(--sc-secondary);
   --sc-pressed-shift-x:calc(var(--sc-height)*.227273);
@@ -18,7 +19,7 @@
   --sc-pressed-inset:0px;
   --sc-pressed-row-fill:var(--sc-pressed-fill);
   --sc-pressed-shadow:color-mix(in srgb,color-mix(in srgb,#000 75%,var(--sc-pressed-row-fill) 25%) 75%,transparent);
-  position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:var(--sc-rail-size);min-height:var(--sc-rail-size);
+  position:relative;display:flex;flex:0 0 auto;box-sizing:border-box;align-items:center;justify-content:flex-start;width:100%;height:var(--sc-rail-size);min-height:var(--sc-rail-size);
   margin:0;padding:0 calc(var(--sc-height)*.181818);border:0;border-radius:0;overflow:hidden;background:var(--sc-pressed-row-fill);color:inherit;
   font-family:var(--sc-font);font-size:var(--sc-font-size);font-weight:var(--sc-weight);line-height:var(--sc-line);letter-spacing:var(--sc-tracking);
   text-transform:var(--sc-case);text-align:left;white-space:nowrap;cursor:pointer;-webkit-text-stroke:var(--sc-text-stroke) currentColor;-webkit-tap-highlight-color:transparent;
