@@ -53,7 +53,7 @@ The Capsule color treatment deliberately retains the canonical tier radius. It d
 
 ## Tier and responsive behavior
 
-All eight canonical tiers remain inherited from the active global tier scope: Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The variants do not define private height, stroke, radius, font-size or rail dimensions. The ten-card specimen reflows from five columns to three and then two columns at narrower viewports; the controls themselves remain full-row within each specimen cell.
+All eight canonical tiers remain inherited from the active global tier scope: Micro, Mini, Compact, Medium, Standard, Supreme, Macro and Titanic. The variants do not define private height, stroke, radius, font-size or rail dimensions. The ten-card specimen reflows from five columns to three and then two columns at narrower viewports. A separate four-item row retains the existing none, left, right and double split geometry demonstrations; the controls remain full-row within each specimen cell.
 
 ## Verification contract
 
