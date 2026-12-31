@@ -52,10 +52,23 @@ const innerRail = (kind, side) => {
 globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
-const StudioSplitButton = (split) => {
+const GLASS_BUTTON_VARIANTS = Object.freeze([
+  { id: "01", label: "01 · PLAIN GLOSS" },
+  { id: "02", label: "02 · LEFT DOCK" },
+  { id: "03", label: "03 · RIGHT DOCK" },
+  { id: "04", label: "04 · SPLIT ACTION" },
+  { id: "05", label: "05 · SPECTRUM KEY" },
+  { id: "06", label: "06 · DARK GLASS" },
+  { id: "07", label: "07 · FROST KEY" },
+  { id: "08", label: "08 · TWO-TONE" },
+  { id: "09", label: "09 · INSET ACTION" },
+  { id: "10", label: "10 · COMMAND BAR" },
+]);
+
+const StudioSplitButton = (split, glassVariant = "01") => {
   const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-size="standard" aria-label="STUDIO UI" aria-pressed="false" data-selected="false">${left}${splitLabel()}${right}</button>`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-glass-variant="${glassVariant}" data-size="standard" aria-label="STUDIO UI" aria-pressed="false" data-selected="false">${left}${splitLabel()}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
@@ -757,9 +770,11 @@ function render() {
     const splitCompositionNames = new Set([
       "StudioTopSplitModule", "StudioTopSplitInputModule", "StudioTopSplitTextAreaModule", "StudioCollapsingTopSplitModule"
     ]);
-    const variants = compositionNames.has(name)
-      ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
-      : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
+    const variants = name === "StudioSplitButton"
+      ? `<div class="sc-split-glass-grid">${GLASS_BUTTON_VARIANTS.map((variant) => `<div class="sc-split-glass-specimen"><div class="sc-family-versions">${variant.label}</div><div class="sc-stage">${make("right", variant.id)}</div></div>`).join("")}</div>`
+      : compositionNames.has(name)
+        ? `<div class="sc-stage">${splitCompositionNames.has(name) ? make("double", `input-${index}`) : make(`input-${index}`)}</div>`
+        : SPLITS.map((split, i) => `<div class="sc-stage">${make(split, `${index}-${i}`)}</div>`).join("");
     return `<section class="sc-section sc-tier-scope" data-size="standard" data-size-tier-scope="specimen" data-size-tier-policy="largest" data-primitive="${name}"><div class="sc-section-head"><h2>${String(index + 1).padStart(2, "0")} / ${title}</h2><p>${name}</p></div><div class="sc-family-versions">${versions}</div><div class="sc-family-container">${variants}</div></section>`;
   }).join("");
 
