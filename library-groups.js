@@ -200,9 +200,15 @@
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
         '[data-primitive="StudioKanbanComposition"]',
+        '[data-primitive="StudioSupremeHeaderController"]',
         "#component-grid"
       ],
-      specimenTitles: { StudioKanbanComposition: "Kanban", StudioVaultSplitGrid: "Vault Split Rail Grid", StudioVaultCardFieldToolboxSwitches: "Vault Card Fields & Toolboxes" }
+      specimenTitles: {
+        StudioKanbanComposition: "Kanban",
+        StudioVaultSplitGrid: "Vault Split Rail Grid",
+        StudioVaultCardFieldToolboxSwitches: "Vault Card Fields & Toolboxes",
+        StudioSupremeHeaderController: "Supreme Header Controller"
+      }
     }
   ];
 
@@ -252,7 +258,7 @@
     if (/number|slider/.test(identity)) return 5;
     if (/dropdown|catalog|publish/.test(identity)) return 8;
     if (/tag|badge/.test(identity)) return 9;
-    if (/upload|composition|vault/.test(identity)) return 10;
+    if (/upload|composition|vault|supreme-header/.test(identity)) return 10;
     if (/binary|toggle|rect-switch|control/.test(identity)) return 6;
     return 4;
   }
