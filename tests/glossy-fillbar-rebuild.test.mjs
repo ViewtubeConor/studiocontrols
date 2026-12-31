@@ -10,7 +10,7 @@ test("glossy fill bars are rendered by the canonical StudioFillBar factory", () 
   const start = app.indexOf("const StudioGlossyFillBar");
   const end = app.indexOf("const designs", start);
   const component = app.slice(start, end);
-  assert.match(component, /StudioFillBar\.createGlossy/);
+  assert.match(component, /data-glossy-fillbar-host/);
   assert.doesNotMatch(component, /<button class="sc-glossy-fillbar"/);
   assert.doesNotMatch(app, /data-glossy-fillbar/);
 });
@@ -48,7 +48,7 @@ test("glossy fill track follows source HTML proportions and keeps Studio tier ow
   assert.match(css, /height:\s*calc\(var\(--sc-height\)\s*\*\s*\.454545\)/);
   assert.match(css, /border:\s*var\(--sc-stroke\)\s+solid\s+var\(--sc-border\)/);
   assert.match(css, /border-radius:\s*999px/);
-  assert.match(css, /background:\s*var\(--sc-secondary\)/);
+  assert.match(css, /background-color:\s*var\(--sc-secondary\)/);
   assert.doesNotMatch(css, /\.sc-fillbar-control\[data-fillbar-treatment\][^{]*\{[^}]*height:\s*\d+px/s);
   assert.doesNotMatch(css, /\.sc-fillbar-control\[data-fillbar-treatment\][^{]*\{[^}]*border:\s*2px solid/s);
 });
