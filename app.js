@@ -53,28 +53,31 @@ globalThis.StudioIcon = Object.freeze({ markup: icon, rail, innerRail });
 const splitLabel = (extra = "") => `<span class="sc-split-label sc-face" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI" ${extra}>STUDIO UI</span>`;
 
 const GLASS_BUTTON_VARIANTS = Object.freeze([
-  { id: "01", label: "01 · VOL IV CANON", face: "g-cyan canon", content: '<b>INTRO.MP4</b>' },
-  { id: "02", label: "02 · DARK TRIM PRO", face: "g-purple trimpro", content: '<b>B-ROLL</b><small class="sc-glass-meta">00:08.4</small>' },
-  { id: "03", label: "03 · SPECTRUM MONTAGE", face: "g-spectrum spectrum", content: '<b>MONTAGE</b><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
-  { id: "04", label: "04 · AUDIO WAVE", face: "g-pink audio", content: '<b class="sc-glass-top-label">MUSIC</b><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
-  { id: "05", label: "05 · CHAPTER CLIP", face: "g-warm chapter", content: '<span class="sc-glass-chapter">03</span><b>PRATZEN HEIGHTS</b>' },
-  { id: "06", label: "06 · THUMBNAIL CLIP", face: "g-green thumb", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><b>PRIMARY SHOT</b>' },
-  { id: "07", label: "07 · STATUS CLIP", face: "g-rose statusclip", content: '<span class="sc-glass-status" aria-hidden="true"></span><b>APPROVED</b><small class="sc-glass-meta">12.6s</small>' },
-  { id: "08", label: "08 · RANGE CLIP", face: "g-cyan range", content: '<small class="sc-glass-range">01:14</small><b>INTERVIEW</b><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
-  { id: "09", label: "09 · KEYFRAME CLIP", face: "g-purple keyclip", content: '<b>CAMERA MOVE</b><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
-  { id: "10", label: "10 · MINIMAL GLASS", face: "g-spectrum minimal", content: '<b>MINIMAL</b>' },
+  { id: "01", label: "01 · VOL IV CANON", content: '<span class="sc-glass-primary sc-face" data-text-base="INTRO.MP4">INTRO.MP4</span>' },
+  { id: "02", label: "02 · DARK TRIM PRO", content: '<span class="sc-glass-primary sc-face" data-text-base="B-ROLL">B-ROLL</span><small class="sc-glass-meta">00:08.4</small>' },
+  { id: "03", label: "03 · SPECTRUM MONTAGE", content: '<span class="sc-glass-primary sc-face" data-text-base="MONTAGE">MONTAGE</span><small class="sc-glass-meta sc-glass-meta-rail">12 SHOTS · 08.2s</small>' },
+  { id: "04", label: "04 · AUDIO WAVE", content: '<span class="sc-glass-primary sc-face sc-glass-top-label" data-text-base="MUSIC">MUSIC</span><span class="sc-glass-wave" aria-hidden="true">' + Array.from({length: 42}, () => '<i></i>').join("") + '</span>' },
+  { id: "05", label: "05 · CHAPTER CLIP", content: '<span class="sc-glass-chapter">03</span><span class="sc-glass-primary sc-face" data-text-base="PRATZEN HEIGHTS">PRATZEN HEIGHTS</span>' },
+  { id: "06", label: "06 · THUMBNAIL CLIP", content: '<span class="sc-glass-thumb" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="PRIMARY SHOT">PRIMARY SHOT</span>' },
+  { id: "07", label: "07 · STATUS CLIP", content: '<span class="sc-glass-status" aria-hidden="true"></span><span class="sc-glass-primary sc-face" data-text-base="APPROVED">APPROVED</span><small class="sc-glass-meta">12.6s</small>' },
+  { id: "08", label: "08 · RANGE CLIP", content: '<small class="sc-glass-range">01:14</small><span class="sc-glass-primary sc-face" data-text-base="INTERVIEW">INTERVIEW</span><small class="sc-glass-range sc-glass-range-out">01:27</small>' },
+  { id: "09", label: "09 · KEYFRAME CLIP", content: '<span class="sc-glass-primary sc-face" data-text-base="CAMERA MOVE">CAMERA MOVE</span><span class="sc-glass-keys" aria-hidden="true"><i></i><i></i><i></i></span>' },
+  { id: "10", label: "10 · MINIMAL GLASS", content: '<span class="sc-glass-primary sc-face" data-text-base="MINIMAL">MINIMAL</span>' },
 ]);
 
 const glassButtonFace = (glassVariant) => {
   const variant = GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0];
-  return `<span class="sc-split-label sc-face sc-glass-button-face ${variant.face}" data-vt-studio-button-face data-vt-studio-split-label data-text-base="STUDIO UI"><span class="sc-glass-trim sc-glass-trim-start" aria-hidden="true"></span>${variant.content}<span class="sc-glass-trim sc-glass-trim-end" aria-hidden="true"></span></span>`;
+  return `<span class="sc-split-label sc-face sc-glass-button-face" data-vt-studio-button-face data-vt-studio-split-label>${variant.content}<span class="sc-glass-trim sc-glass-trim-start" aria-hidden="true"></span><span class="sc-glass-trim sc-glass-trim-end" aria-hidden="true"></span></span>`;
 };
 
-const StudioSplitButton = (split, glassVariant = "01") => {
+const StudioSplitButton = (split, glassVariant = null) => {
   const left = split === "left" || split === "double" ? rail("sliders-horizontal", "start") : "";
   const right = split === "right" || split === "double" ? rail("panel-top", "end") : "";
-  const variant = GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0];
-  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}" data-glass-variant="${variant.id}" data-glass-name="${variant.label}" data-size="standard" aria-label="${variant.label}" aria-pressed="false" data-selected="false">${left}${glassButtonFace(variant.id)}${right}</button>`;
+  const variant = glassVariant == null ? null : (GLASS_BUTTON_VARIANTS.find((item) => item.id === String(glassVariant)) || GLASS_BUTTON_VARIANTS[0]);
+  const face = variant ? glassButtonFace(variant.id) : splitLabel();
+  const variantAttrs = variant ? ` data-glass-variant="${variant.id}" data-glass-name="${variant.label}"` : "";
+  const label = variant ? variant.label : `STUDIO SPLIT BUTTON · ${split.toUpperCase()}`;
+  return `<button class="sc-control sc-split-shell sc-button sc-split-control" type="button" data-geometry="shared-split" data-vt-studio-control="true" data-vt-studio-button="true" data-vt-studio-split="${split}" data-split="${split}"${variantAttrs} data-size="standard" aria-label="${label}" aria-pressed="false" data-selected="false">${left}${face}${right}</button>`;
 };
 
 const inputField = (id, variant, split) => {
