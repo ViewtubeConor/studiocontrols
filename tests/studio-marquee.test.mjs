@@ -30,7 +30,8 @@ test("marquee alternates text and icon scenes with distinct scene colours", asyn
   const types = [...scenes.matchAll(/type: '(text|icons)'/g)].map((match) => match[1]);
   assert.ok(types.length >= 6);
   types.forEach((type, index) => assert.equal(type, index % 2 ? "icons" : "text"));
-  const colors = [...scenes.matchAll(/color: (\d+), (?:parts|tiles)/g)].map((match) => match[1]);
+  const colors = [...scenes.matchAll(/color: (\d+), (?:variant: '[^']+', )?(?:parts|tiles)/g)].map((match) => match[1]);
+  assert.equal(colors.length, types.length, "every scene declares its own palette colour");
   assert.equal(new Set(colors).size, colors.length, "every scene uses a different colour");
   assert.ok(scenes.includes("tag:"), "spectrum tags are part of the content");
   assert.ok(scenes.includes("fx: 'ring'") && scenes.includes("fx: 'spin'") && scenes.includes("fx: 'pop'"), "animated icons");
