@@ -977,7 +977,7 @@ document.querySelector("#direct-primitives").addEventListener("click", (event) =
     const shell = revealCover.closest("[data-glass-input-shell]");
     if (shell) {
       shell.dataset.glassInputRevealed = "true";
-      shell.querySelector("[data-glass-editable-input]")?.focus();
+      shell.querySelector("[data-glass-editable-input]")?.focus({preventScroll:true});
     }
     return;
   }
