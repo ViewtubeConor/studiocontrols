@@ -94,10 +94,6 @@ Inspected from the ViewTube repository default branch at research time. File blo
 
 The canonical stylesheet is not a single file: `studio-control-entry.css` imports generated variables, shared system/core, split foundation, fields, refinements and final geometry layers. The standalone project intentionally condenses the behavior into one owned stylesheet but must not reproduce the upstream late-override cascade.
 
-## Explicit exclusions
-
-No `StudioSplitLeftTextInput`, SideTextCounter, split badges, two-line buttons, switches, checkboxes, sliders, family/group modules, compositions, retired split-rail accordion, or intermodule accordion. They may be researched later, but do not expand this Direct Primitives phase.
-
 ## Verification and acceptance
 
 - [ ] Five tiers render at exact dimensions, stroke, radius, type, icon and focus widths.
