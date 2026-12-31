@@ -125,7 +125,6 @@ const StudioTextInput = (id) => `
         ${SPLITS.map((split) => `<div class="sc-input-row">${editableBadgeInputField(`${id}-editable-badge-${split}`, split)}</div>`).join("")}
       </div>
     </div>
-  </div>
     ${StudioGlossyEditableInput(id)}
   </div>`;
 
