@@ -182,3 +182,85 @@
 .sc-fillbar-control.sc-button[data-vt-studio-button="true"][data-selected="true"] > .sc-slider-readout {
   background:var(--sc-secondary);
 }
+
+
+/* Glossy Fill Bar treatments are finishes on the source progress-bar design.
+   The Studio split shell, rails, value Element and all tier geometry remain shared. */
+.sc-fillbar-control[data-fillbar-treatment] > .sc-fillbar-track {
+  align-self:center;
+  width:calc(100% - var(--sc-height) * .272727);
+  height:calc(var(--sc-height) * .454545);
+  border:var(--sc-stroke) solid var(--sc-border);
+  border-radius:999px;
+  background:#fff;
+  box-shadow:none;
+}
+.sc-fillbar-control[data-fillbar-treatment] .sc-fillbar-track > .sc-fillbar-progress {
+  border-radius:999px 0 0 999px;
+  background-color:var(--sc-secondary);
+  background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
+  background-size:24px 24px;
+  transition:width 3000ms linear;
+}
+.sc-fillbar-control[data-fillbar-treatment] > .sc-rail[data-fillbar-play-icon] { cursor:pointer; }
+.sc-fillbar-control[data-fillbar-treatment] [data-fillbar-icon-state] {
+  display:none;
+  width:min(var(--sc-icon-size, var(--sc-font-size)),90%);
+  height:min(var(--sc-icon-size, var(--sc-font-size)),90%);
+}
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="idle"] [data-fillbar-icon-state="play"],
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="paused"] [data-fillbar-icon-state="play"] { display:block; }
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] [data-fillbar-icon-state="pause"] { display:block; }
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="done"] [data-fillbar-icon-state="replay"] { display:block; }
+.sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress {
+  animation:sc-fillbar-source-stripe .5s linear infinite;
+}
+@keyframes sc-fillbar-source-stripe { to { background-position:0 0,24px 0; } }
+
+.sc-fillbar-control[data-fillbar-treatment="prism"] .sc-fillbar-track > .sc-fillbar-progress {
+  background-image:
+    linear-gradient(180deg,color-mix(in srgb,var(--sc-secondary) 70%,#fff),transparent 55%),
+    repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
+  background-size:100% 100%,24px 24px;
+}
+.sc-fillbar-control[data-fillbar-treatment="segmented"] .sc-fillbar-track > .sc-fillbar-progress {
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 calc(var(--sc-height)*.136364 - var(--sc-stroke)),color-mix(in srgb,var(--sc-border) 24%,transparent) calc(var(--sc-height)*.136364 - var(--sc-stroke)) calc(var(--sc-height)*.136364)),
+    repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
+  background-size:auto,24px 24px;
+}
+.sc-fillbar-control[data-fillbar-treatment="liquid"] .sc-fillbar-track > .sc-fillbar-progress {
+  background-image:
+    linear-gradient(180deg,color-mix(in srgb,var(--sc-secondary) 58%,#fff),var(--sc-secondary) 58%,color-mix(in srgb,var(--sc-secondary) 88%,#000)),
+    repeating-linear-gradient(135deg,rgba(0,0,0,.14) 0 6px,transparent 6px 12px);
+  background-size:100% 100%,24px 24px;
+  border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(0,0,0,.16);
+}
+.sc-fillbar-control[data-fillbar-treatment="sweep"] .sc-fillbar-track > .sc-fillbar-progress::after {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -35%;
+  width:35%;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,#fff 58%,transparent),transparent);
+  opacity:0;
+  pointer-events:none;
+}
+.sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress::after {
+  opacity:1;
+  animation:sc-fillbar-gloss-sweep 1.1s ease-in-out infinite;
+}
+@keyframes sc-fillbar-gloss-sweep {
+  from { transform:translateX(0); }
+  to { transform:translateX(390%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sc-fillbar-control[data-fillbar-treatment] .sc-fillbar-track > .sc-fillbar-progress,
+  .sc-fillbar-control[data-fillbar-treatment][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress,
+  .sc-fillbar-control[data-fillbar-treatment="sweep"][data-fillbar-state="running"] .sc-fillbar-track > .sc-fillbar-progress::after {
+    transition:none;
+    animation:none;
+  }
+}
+.sc-glossy-fillbar-family { display:grid; gap:10px; width:100%; min-width:0; }
+.sc-glossy-fillbar-list { width:100%; min-width:0; }
