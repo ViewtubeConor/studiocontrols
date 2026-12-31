@@ -251,6 +251,16 @@
     const host = document.querySelector("#direct-primitives");
     if (!host) return null;
 
+    if (host.dataset.glossyFillbarEventsBound !== "true") {
+      host.dataset.glossyFillbarEventsBound = "true";
+      host.addEventListener("click", event => {
+        const control = event.target.closest("[data-fillbar-treatment]");
+        if (!control || !host.contains(control)) return;
+        event.preventDefault();
+        toggleGlossyProgress(control);
+      });
+    }
+
     // Reuse an existing specimen shell, but do not mistake a heading-only
     // placeholder for a mounted gallery. This is important when another
     // initializer has created the section before this renderer runs.
