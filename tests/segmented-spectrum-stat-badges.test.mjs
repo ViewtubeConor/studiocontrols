@@ -40,7 +40,9 @@ test("eight-tier sizing delegates to the canonical composition resolver and abbr
   assert.match(source, /StudioChecklistSizing/);
   assert.match(source, /resolveCompositionTier/);
   assert.match(source, /resolveChildTier\("standard"/);
-  assert.match(source, /titanic[\s\S]*macro[\s\S]*supreme[\s\S]*standard[\s\S]*medium[\s\S]*compact[\s\S]*mini[\s\S]*micro/);
+  assert.match(source, /StudioChecklistSizing\\?\\.tiers/);
+  assert.doesNotMatch(source, /TIER_ORDER/);
+  assert.match(sizing, /titanic[\\s\\S]*macro[\\s\\S]*supreme[\\s\\S]*standard[\\s\\S]*medium[\\s\\S]*compact[\\s\\S]*mini[\\s\\S]*micro/);
   assert.match(source, /compactLabel/);
   assert.match(sizing, /function resolveChildTier/);
 });
