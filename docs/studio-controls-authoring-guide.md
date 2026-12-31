@@ -142,6 +142,10 @@ Do not use a specimen stylesheet to redefine production-family geometry. A galle
 
 Do not duplicate an Element's markup or CSS inside every consumer. Do not extract a shared abstraction merely because two selectors look similar: verify that their semantic contract, geometry, state and lifecycle are genuinely shared.
 
+### 7.1 Shared boundaries in stacked and grid layouts
+
+For any new or revised multi-row, multi-section, module or grid design, apply the [Shared Boundary Geometry Rule](./shared-boundary-geometry-rule.md). Each shared border/divider must contribute to the measured footprint exactly once; the outer container owns its perimeter. Use segmented button groups as the reference for stacked-row accounting, and apply the same principle to both axes of grids and to nested compositions. The specialist rule defines the geometry checks and the required eight-tier/regression review. The Global Source of Truth remains the normative authority for global geometry.
+
 ## 8. HTML, CSS and JavaScript implementation rules
 
 ### HTML and semantics
@@ -245,6 +249,7 @@ A complete delivery states:
 ## Related documents
 
 - docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md
+- docs/shared-boundary-geometry-rule.md
 - docs/skills/studio-controls-intelligence/references/global-defaults.md
 - docs/skills/studio-controls-intelligence/references/building-blocks.md
 - docs/skills/studio-controls-intelligence/references/agent-operating-manual.md

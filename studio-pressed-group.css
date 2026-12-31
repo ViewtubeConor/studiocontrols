@@ -1,4 +1,4 @@
-/* Studio pressed-in button group: rows are one tier component tall and every text value comes from the global tier tokens.
+/* Studio pressed-in button group: the shell owns the full tier perimeter; the first content row uses --sc-rail-size and each following row adds one shared top stroke. All text and geometry values come from global tier tokens.
    Pressed shadow = 75% black + 25% of the pressed row's own fill, then 75% opaque. The selected row fades from primary to secondary. */
 .sc-pressed-group{
   --sc-pressed-fill:var(--sc-primary);
@@ -8,7 +8,7 @@
   --sc-pressed-overlap:.2;
   --sc-pressed-ms:220ms;
   --sc-pressed-ease:cubic-bezier(.2,.7,.2,1);
-  display:flex;flex-direction:column;box-sizing:border-box;width:max-content;min-width:calc(var(--sc-height)*3.363636);max-width:100%;
+  position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;box-sizing:border-box;width:max-content;height:auto;min-width:calc(var(--sc-height)*3.363636);min-height:var(--sc-height);max-width:100%;
   overflow:hidden;border:var(--sc-stroke) solid var(--sc-border,#000);border-radius:var(--sc-radius);background:var(--sc-pressed-fill);
   color:var(--sc-border,#000);font-family:var(--sc-font);
 }
@@ -18,13 +18,13 @@
   --sc-pressed-inset:0px;
   --sc-pressed-row-fill:var(--sc-pressed-fill);
   --sc-pressed-shadow:color-mix(in srgb,color-mix(in srgb,#000 75%,var(--sc-pressed-row-fill) 25%) 75%,transparent);
-  position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:var(--sc-height);min-height:var(--sc-height);
+  position:relative;display:flex;flex:0 0 auto;box-sizing:border-box;align-items:center;justify-content:flex-start;width:100%;height:var(--sc-rail-size);min-height:var(--sc-rail-size);
   margin:0;padding:0 calc(var(--sc-height)*.181818);border:0;border-radius:0;overflow:hidden;background:var(--sc-pressed-row-fill);color:inherit;
   font-family:var(--sc-font);font-size:var(--sc-font-size);font-weight:var(--sc-weight);line-height:var(--sc-line);letter-spacing:var(--sc-tracking);
   text-transform:var(--sc-case);text-align:left;white-space:nowrap;cursor:pointer;-webkit-text-stroke:var(--sc-text-stroke) currentColor;-webkit-tap-highlight-color:transparent;
   transition:background-color var(--sc-pressed-ms) var(--sc-pressed-ease);
 }
-.sc-pressed-row+.sc-pressed-row{--sc-pressed-inset:var(--sc-stroke);border-top:var(--sc-stroke) solid var(--sc-border,#000)}
+.sc-pressed-row+.sc-pressed-row{--sc-pressed-inset:var(--sc-stroke);height:calc(var(--sc-rail-size) + var(--sc-stroke));min-height:calc(var(--sc-rail-size) + var(--sc-stroke));border-top:var(--sc-stroke) solid var(--sc-border,#000)}
 .sc-pressed-row[aria-checked="true"]{--sc-pressed-row-fill:var(--sc-pressed-selected)}
 .sc-pressed-row{--sc-pressed-band:calc((var(--sc-height) - var(--sc-pressed-inset) - var(--sc-font-size))/2 + var(--sc-pressed-shift-y) + var(--sc-font-size)*(.137 + .727*var(--sc-pressed-overlap)))}
 .sc-pressed-label{position:relative;z-index:1;display:block;transition:transform var(--sc-pressed-ms) var(--sc-pressed-ease)}

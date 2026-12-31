@@ -6,9 +6,11 @@ import { fileURLToPath } from "node:url";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("pressed group rows are one tier component tall and use the global text defaults", async () => {
+test("pressed group rows use shared-boundary tier geometry and global text defaults", async () => {
   const css = await read("../studio-pressed-group.css");
-  assert.match(css, /\.sc-pressed-row\{[^}]*height:var\(--sc-height\)/);
+  assert.match(css, /\.sc-pressed-row\{[^}]*height:var\(--sc-rail-size\)/);
+  assert.match(css, /\.sc-pressed-row\+\.sc-pressed-row\{[^}]*height:calc\(var\(--sc-rail-size\) \+ var\(--sc-stroke\)\)/);
+  assert.match(css, /\.sc-pressed-group\{[^}]*display:flex;flex-direction:column/);
   for (const token of ["--sc-font-size", "--sc-weight", "--sc-tracking", "--sc-case", "--sc-line", "--sc-text-stroke", "--sc-stroke", "--sc-radius", "--sc-primary"]) {
     assert.ok(css.includes(token), "missing shared token " + token);
   }
