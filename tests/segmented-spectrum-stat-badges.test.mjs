@@ -43,7 +43,7 @@ test("eight-tier sizing delegates to the canonical composition resolver and abbr
   assert.ok(source.includes("window.StudioChecklistSizing?.tiers"));
   assert.doesNotMatch(source, /TIER_ORDER/);
   for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
-    assert.ok(sizing.includes(`"${tier}"`), `canonical resolver is missing ${tier}`);
+    assert.ok(sizing.includes(`${tier}:`), `canonical resolver is missing ${tier}`);
   }
   assert.match(source, /compactLabel/);
   assert.match(sizing, /function resolveChildTier/);
