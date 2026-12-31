@@ -1,14 +1,26 @@
 # Optional third-party Agent Skills checkout
 
-This directory is intentionally not a Git submodule and is not required by Studio Controls. The integration metadata and compatibility policy live in `docs/agent-skills/`.
+This directory contains the optional upstream Agent Skills collection as a pinned Git submodule at `optional/agent-skills-upstream/`.
 
-When an agent or creator explicitly enables the integration and wants local skill files, clone the source at the reviewed, pinned revision:
+- Upstream: https://github.com/mblode/agent-skills
+- Pinned commit: `a9b041ecba47e8ee8aef5e65697a38f999d80b85`
+- License: MIT; retain the upstream `LICENSE.md` and attribution.
+- Skill entrypoints: `optional/agent-skills-upstream/skills/<skill-name>/SKILL.md`
+
+## Checkout behavior
+
+The gitlink and `.gitmodules` declaration are present in the repository, but Git does not populate submodule working trees unless initialized. If the active integration mode permits local use, initialize only this submodule:
 
 ```sh
-git clone https://github.com/mblode/agent-skills.git optional/agent-skills-upstream
-git -C optional/agent-skills-upstream checkout a9b041ecba47e8ee8aef5e65697a38f999d80b85
+git submodule update --init -- optional/agent-skills-upstream
 ```
 
-Do not run this unless the active mode permits it. The checkout is isolated from native skills and may be removed at any time. Do not commit local modifications or upstream content into the native Intelligence skill directory. Review the upstream MIT license and every selected skill's scripts/references before use.
+To leave it absent or remove its working tree while preserving the repository integration metadata:
 
-A missing checkout is normal when mode is `disabled`, `catalog-only`, or when the user prefers remote/manual inspection. Native Studio Controls workflows must continue to work.
+```sh
+git submodule deinit -f -- optional/agent-skills-upstream
+```
+
+Do not use the upstream README's global `npx skills add -g` installation command for Studio Controls. It changes agent-wide skill availability and defeats the isolation guarantee. Read selected skills directly from this isolated checkout; do not copy them into native skill directories or execute their scripts automatically.
+
+The checkout is optional. A missing submodule working tree is normal when mode is `disabled`, `catalog-only`, or when the user prefers not to load third-party content. Native Studio Controls workflows must continue to work.
