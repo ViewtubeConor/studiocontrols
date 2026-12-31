@@ -487,8 +487,14 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   box-shadow:0 0 0 var(--sc-focus) var(--sc-secondary),2px 2px 0 rgba(0,0,0,.18),
     inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16);
 }
-.sc-button[data-glass-variant][data-selected="true"] > .sc-glass-button-face,
-.sc-button[data-glass-variant][data-selected="true"] > .sc-rail { filter:saturate(1.12) brightness(.96); }
+.sc-button[data-glass-variant][data-selected="true"] > .sc-glass-button-face {
+  background:var(--sc-glass-fill);
+  filter:saturate(1.12) brightness(.96);
+}
+.sc-button[data-glass-variant][data-selected="true"] > .sc-rail {
+  background:var(--sc-glass-fill);
+  filter:saturate(1.12) brightness(.96);
+}
 .sc-button[data-glass-variant="01"] { --sc-glass-fill:linear-gradient(135deg,#36E0F6,#528FFA); }
 .sc-button[data-glass-variant="02"] { --sc-glass-fill:linear-gradient(135deg,#A467F4,#528FFA); }
 .sc-button[data-glass-variant="03"] { --sc-glass-fill:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC); }
