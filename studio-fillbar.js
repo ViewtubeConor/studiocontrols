@@ -116,7 +116,10 @@
       else button.append(piece);
     });
     if (!variant.glossy) button.addEventListener("click", () => animateProgress(button, Boolean(variant.download)));
-    else if (bindGlossyEvents) button.addEventListener("click", () => toggleGlossyProgress(button));
+    else if (bindGlossyEvents) {
+      button.dataset.glossyDirectBound = "true";
+      button.addEventListener("click", () => toggleGlossyProgress(button));
+    }
     return button;
   }
 
@@ -263,7 +266,7 @@
       host.dataset.glossyFillbarEventsBound = "true";
       host.addEventListener("click", event => {
         const control = event.target.closest("[data-fillbar-treatment]");
-        if (!control || !host.contains(control)) return;
+        if (!control || !host.contains(control) || control.dataset.glossyDirectBound === "true") return;
         event.preventDefault();
         toggleGlossyProgress(control);
       });
@@ -323,7 +326,7 @@
       return createControl(variant);
     },
     createGlossy: treatment => createGlossyControl(treatment),
-    renderGlossy: treatment => createGlossyControl(treatment).outerHTML,
+    renderGlossy: treatment => createGlossyControl(treatment, false).outerHTML,
     glossyTreatments: GLOSSY_TREATMENTS,
     variants: VARIANTS.map(({ id, title, split, layout, inlineValue }) => Object.freeze({ id, title, split, layout, inlineValue: Boolean(inlineValue) })),
     duration: DURATION_MS,
