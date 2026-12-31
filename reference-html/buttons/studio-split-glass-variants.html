@@ -3,75 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudioSplitButton · Ten Glass Face Variants</title>
-<!--
-  Purpose: Standalone visual reference for the ten glossy StudioSplitButton face variants.
-  Source: User-provided ViewTube Editor Glass Component Library V3 Vol IV Base HTML.
-  Created: 2026-12-31. Status: reference specimen; production source and tests are maintained separately.
--->
+<title>StudioSplitButton · Vol IV Glass Variants</title>
 <style>
-:root{color-scheme:light;--primary:#36E0F6;--secondary:#FF7F6B;--ink:#000;--font:Inter,ui-sans-serif,system-ui,sans-serif}
+:root{color-scheme:light;--h:44px;--rail:41px;--primary:#36E0F6;--secondary:#FF7F6B;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#000;background:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:var(--font)}
-.page{max-width:1480px;margin:auto;padding:24px 16px 64px}
-header{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:12px 0 22px;border-bottom:2px solid #000}
-h1{margin:0 0 8px;font-size:clamp(24px,4vw,42px);font-weight:1000;letter-spacing:-.05em;text-transform:uppercase}
-p{max-width:78ch;margin:0;color:#555;font-size:12px;line-height:1.5}
-.controls{display:flex;align-items:center;gap:10px;padding:18px 0}
-label{font-size:10px;font-weight:900;text-transform:uppercase}
-select{height:36px;border:2px solid #000;border-radius:6px;padding:0 10px;background:#fff;font:900 11px var(--font)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.card{min-width:0;padding:12px;border:1px solid #c7c7c2;background:#f8f8f5}
-.card h2{min-height:2.5em;margin:0 0 12px;font-size:11px;font-weight:1000;letter-spacing:.02em;text-transform:uppercase}
-:root[data-size="micro"]{--height:12px;--stroke:1px;--radius:2px;--font-size:10px}
-:root[data-size="mini"]{--height:20px;--stroke:1.5px;--radius:3px;--font-size:17.5px}
-:root[data-size="compact"]{--height:28px;--stroke:2px;--radius:4px;--font-size:24px}
-:root[data-size="medium"]{--height:36px;--stroke:3px;--radius:6px;--font-size:30px}
-:root[data-size="standard"]{--height:44px;--stroke:3px;--radius:6px;--font-size:38px}
-:root[data-size="supreme"]{--height:60px;--stroke:3px;--radius:6px;--font-size:52px}
-:root[data-size="macro"]{--height:76px;--stroke:5px;--radius:8px;--font-size:66px}
-:root[data-size="titanic"]{--height:92px;--stroke:6px;--radius:12px;--font-size:80px}
-.button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--height) - var(--stroke));align-items:stretch;width:100%;height:var(--height);min-height:var(--height);max-height:var(--height);padding:0;overflow:hidden;border:var(--stroke) solid #000;border-radius:var(--radius);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#000;cursor:pointer;font-size:var(--font-size);font-weight:1000;line-height:1;text-transform:uppercase}
-.button::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:40%;box-sizing:border-box;background:rgba(255,255,255,.28);border-bottom:var(--stroke) solid rgba(0,0,0,.4);pointer-events:none}
-.label{position:relative;z-index:1;display:grid;place-items:center;min-width:0;overflow:hidden;padding:0 8px;white-space:nowrap}
-.rail{position:relative;z-index:1;display:grid;place-items:center;border-left:var(--stroke) solid #000;background:var(--secondary);font-size:calc(var(--font-size)*.65)}
-.button[aria-pressed="true"] .label{background:color-mix(in srgb,var(--secondary) 35%,transparent)}
-.v02{background:linear-gradient(90deg,#111 0 7px,transparent 7px),linear-gradient(135deg,var(--primary),var(--secondary))}
-.v03{background:linear-gradient(135deg,var(--primary),var(--secondary))}.v03 .rail{background:#111;color:#fff}
-.v04{background:linear-gradient(90deg,#111 0 24%,#FFDA47 24%,#FF7F6B)}
-.v05{background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC,#FF7AC8)}
-.v06{background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:inset 0 0 0 calc(var(--stroke)*1.33) rgba(255,255,255,.32)}
-.v07{background:linear-gradient(135deg,#ffffffb8,var(--primary))}
-.v08{background:linear-gradient(90deg,#A467F4 0 48%,#528FFA 48%)}
-.v09{background:#24242d;box-shadow:inset 0 -7px 12px #0008}
-.v09 .label{color:#fff;-webkit-text-stroke:.5px #fff}
-.v10{background:linear-gradient(90deg,#FA618A,#FFDA47,#36E0F6,#A467F4)}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.page{padding:14px 10px 40px}header{align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}.card{padding:8px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+body{margin:0;padding:22px 16px 56px}
+main{width:min(100%,900px);margin:0 auto}
+h1{margin:0 0 8px;font-size:clamp(22px,4vw,36px);font-weight:1000;letter-spacing:-.05em;text-transform:uppercase}
+.intro{margin:0 0 24px;color:#555;font-size:12px;line-height:1.5}
+.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.name{font-size:10px;font-weight:1000;letter-spacing:.03em;text-transform:uppercase}
+.button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--rail);align-items:stretch;width:100%;height:var(--h);min-height:var(--h);max-height:var(--h);padding:0;overflow:hidden;border:0;border-radius:6px;background:transparent;color:#000;cursor:pointer;font:900 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:left;text-transform:uppercase}
+.face{position:relative;z-index:1;display:flex;align-items:center;gap:0;min-width:0;height:100%;padding:0 9px;overflow:hidden}
+.face:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:40%;background:rgba(255,255,255,.28);pointer-events:none}
+.trim{position:relative;z-index:4;flex:0 0 5px;align-self:stretch;width:5px;margin-inline:-9px 8px;background:rgba(0,0,0,.5)}
+.trim.end{margin-inline:auto -9px}
+.face b,.face small,.face span:not(.trim),.face div{position:relative;z-index:2}
+.rail{position:relative;z-index:2;display:grid;place-items:center;border-left:3px solid #000;background:var(--secondary);font-size:18px}
+.meta{margin-left:auto;font:900 7px ui-monospace,monospace;opacity:.65}
+.meta-rail{position:absolute;right:7px;bottom:5px;padding:2px 4px;border-radius:3px;background:#fff9;font:900 5px ui-monospace,monospace}
+.wave{position:absolute;left:9px;right:9px;bottom:5px;display:flex;align-items:center;gap:1px;height:60%}
+.wave i{flex:1 1 0;min-width:1px;background:#000;opacity:.45}
+.wave i:nth-child(4n+1){height:41%}.wave i:nth-child(4n+2){height:68%}.wave i:nth-child(4n+3){height:86%}.wave i:nth-child(4n){height:28%}
+.chapter{display:grid;place-items:center;align-self:stretch;flex:0 0 30px;width:30px;margin:0 8px 0 -9px;background:#000;color:#fff;font:900 8px ui-monospace,monospace}
+.thumb{flex:0 0 31px;width:31px;height:30px;margin-right:7px;border:1.5px solid #000;border-radius:4px;background:linear-gradient(135deg,#111 0 48%,#fff 48% 52%,#FFDA47 52%)}
+.status{flex:0 0 9px;width:9px;height:9px;margin-right:6px;border:1.5px solid #000;border-radius:50%;background:#3FEE56}
+.range{font-size:5px;opacity:.65}.range.out{margin-left:auto}
+.keys{display:flex;gap:12px;margin-left:auto}.keys i{width:8px;height:8px;background:#fff;border:1.5px solid #000;transform:rotate(45deg)}
+.v01{background:linear-gradient(135deg,#36E0F6,#528FFA)}
+.v02{background:linear-gradient(135deg,#A467F4,#528FFA)}
+.v03{background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC)}
+.v04{background:linear-gradient(135deg,#FF7AC8,#F55EFC)}
+.v05{background:linear-gradient(135deg,#FFDA47,#FF7F6B)}
+.v06{background:linear-gradient(135deg,#C0F240,#3FEE56)}
+.v07{background:linear-gradient(135deg,#FA618A,#FF7F6B)}
+.v08{background:linear-gradient(135deg,#36E0F6,#528FFA)}
+.v09{background:linear-gradient(135deg,#A467F4,#528FFA)}
+.v10{background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC)}
+button:focus-visible{outline:3px solid #FF7F6B;outline-offset:3px}
+button[aria-pressed="true"]{filter:saturate(1.12) brightness(.96)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="page">
-<header><div><h1>StudioSplitButton · Glass Faces</h1><p>Ten face treatments share one Studio split-button construction: a translucent white upper gloss, a crisp horizontal divide, a tier-owned rounded perimeter and one right action rail. Select a button to inspect its pressed state.</p></div></header>
-<div class="controls"><label for="tier">GLOBAL SIZE</label><select id="tier"><option value="titanic">TITANIC</option><option value="macro">MACRO</option><option value="supreme">SUPREME</option><option value="standard" selected>STANDARD</option><option value="medium">MEDIUM</option><option value="compact">COMPACT</option><option value="mini">MINI</option><option value="micro">MICRO</option></select></div>
-<section class="grid" aria-label="Ten StudioSplitButton glass face variants">
-<article class="card"><h2>01 · Plain Gloss</h2><button class="button v01" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>02 · Left Dock</h2><button class="button v02" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>03 · Right Dock</h2><button class="button v03" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>04 · Split Action</h2><button class="button v04" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>05 · Spectrum Key</h2><button class="button v05" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>06 · Dark Glass</h2><button class="button v06" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>07 · Frost Key</h2><button class="button v07" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>08 · Capsule</h2><button class="button v08" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>09 · Inset Action</h2><button class="button v09" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
-<article class="card"><h2>10 · Command Bar</h2><button class="button v10" aria-pressed="false"><span class="label">Apply Effect</span><span class="rail" aria-hidden="true">↗</span></button></article>
+<main>
+<h1>StudioSplitButton · Vol IV Glass Faces</h1>
+<p class="intro">Ten standalone Studio split buttons recreated from the Vol IV clip designs. Every row contains one button only. The glossy white upper face is 40% high at 28% opacity; its lower edge is a clean hard divide with no stroke. Original trim, gradient, waveform, chapter, thumbnail, status, range and keyframe details are retained.</p>
+<section class="rows" aria-label="Ten Vol IV split button variants">
+<div class="row"><div class="name">01 · Vol IV Canon</div><button class="button" aria-pressed="false"><span class="face v01"><i class="trim"></i><b>INTRO.MP4</b><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">02 · Dark Trim Pro</div><button class="button" aria-pressed="false"><span class="face v02"><i class="trim"></i><b>B-ROLL</b><small class="meta">00:08.4</small><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">03 · Spectrum Montage</div><button class="button" aria-pressed="false"><span class="face v03"><i class="trim"></i><b>MONTAGE</b><small class="meta-rail">12 SHOTS · 08.2s</small><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">04 · Audio Wave</div><button class="button" aria-pressed="false"><span class="face v04"><i class="trim"></i><b style="position:absolute;top:5px;left:9px">MUSIC</b><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">05 · Chapter Clip</div><button class="button" aria-pressed="false"><span class="face v05"><i class="trim"></i><span class="chapter">03</span><b>PRATZEN HEIGHTS</b><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">06 · Thumbnail Clip</div><button class="button" aria-pressed="false"><span class="face v06"><i class="trim"></i><span class="thumb" aria-hidden="true"></span><b>PRIMARY SHOT</b><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">07 · Status Clip</div><button class="button" aria-pressed="false"><span class="face v07"><i class="trim"></i><span class="status" aria-hidden="true"></span><b>APPROVED</b><small class="meta">12.6s</small><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">08 · Range Clip</div><button class="button" aria-pressed="false"><span class="face v08"><i class="trim"></i><small class="range">01:14</small><b style="margin-left:8px">INTERVIEW</b><small class="range out">01:27</small><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">09 · Keyframe Clip</div><button class="button" aria-pressed="false"><span class="face v09"><i class="trim"></i><b>CAMERA MOVE</b><span class="keys" aria-hidden="true"><i></i><i></i><i></i></span><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
+<div class="row"><div class="name">10 · Minimal Glass</div><button class="button" aria-pressed="false"><span class="face v10"><i class="trim"></i><b>MINIMAL</b><i class="trim end"></i></span><span class="rail" aria-hidden="true">↗</span></button></div>
 </section>
 </main>
-<script>
-document.querySelector("#tier").addEventListener("change",event=>document.documentElement.dataset.size=event.target.value);
-document.querySelectorAll(".button").forEach(button=>button.addEventListener("click",()=>{const selected=button.getAttribute("aria-pressed")==="true";button.setAttribute("aria-pressed",String(!selected));}));
-</script>
+<script>document.querySelectorAll(".button").forEach(button=>button.addEventListener("click",()=>{const next=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(next));}));</script>
 </body>
 </html>
