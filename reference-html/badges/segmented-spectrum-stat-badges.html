@@ -28,12 +28,16 @@ select,.choice{height:36px;padding:0 10px;border:3px solid #000;border-radius:4p
 .metric:last-child{border-right:0}
 .icon-rail{display:grid;place-items:center;border-right:var(--stroke) solid #000;background:var(--metric);color:#000}
 .icon-rail svg{width:calc(var(--height)*.42);height:calc(var(--height)*.42);max-width:80%;max-height:80%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.face{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 4px;background:var(--metric);color:#000;text-align:center}
+.face{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;color:#000;text-align:center}
 .metric-label,.metric-value{display:block;max-width:100%;overflow:hidden;white-space:nowrap;font-weight:1000;line-height:1;text-transform:uppercase}
-.metric-label{font-size:var(--label-size)}.metric-value{font-size:var(--value-size)}
-[data-variant=accent] .metric,.metric[data-variant=accent]{background:#000}
-[data-variant=accent] .face{background:#000;color:var(--metric)}
-[data-variant=glass] .face{background:color-mix(in srgb,var(--metric) 18%,#fff);box-shadow:inset 0 1px 0 #fff}
+.metric-label,.metric-value{display:flex;flex:1 1 50%;align-items:center;justify-content:center;width:100%}
+.metric-label{font-size:var(--label-size);background:var(--metric);border-bottom:var(--stroke) solid #000}
+.metric-value{font-size:var(--value-size);background:#fff}
+[data-variant=accent] .metric{background:#000}
+[data-variant=accent] .metric-label{background:#000;color:var(--metric)}
+[data-variant=accent] .metric-value{background:#000;color:#fff}
+[data-variant=glass] .metric-label{background:linear-gradient(180deg,color-mix(in srgb,var(--metric) 84%,#fff),var(--metric))}
+[data-variant=glass] .metric-value{background:color-mix(in srgb,var(--metric) 18%,#fff);box-shadow:inset 0 1px 0 #fff}
 .arrow{position:absolute;z-index:2;top:0;bottom:0;width:32px;display:grid;place-items:center;border:0;background:#000;color:#fff;cursor:pointer}
 .arrow[hidden]{display:none}.arrow.left{left:0;border-right:3px solid #fff}.arrow.right{right:0;border-left:3px solid #fff}
 .arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5}
@@ -48,10 +52,7 @@ select,.choice{height:36px;padding:0 10px;border:3px solid #000;border-radius:4p
 <div class="controls">
 <label for="tier">Global size</label>
 <select id="tier"><option value="titanic">Titanic · 92</option><option value="macro">Macro · 76</option><option value="supreme">Supreme · 60</option><option value="standard" selected>Standard · 44</option><option value="medium">Medium · 36</option><option value="compact">Compact · 28</option><option value="mini">Mini · 20</option><option value="micro">Micro · 12</option></select>
-<span class="control-label">Treatment</span>
-<button class="choice" data-style="spectrum" aria-pressed="true">Spectrum Split</button>
-<button class="choice" data-style="accent" aria-pressed="false">Spectrum Accent</button>
-<button class="choice" data-style="glass" aria-pressed="false">Spectrum Glass</button>
+<span class="control-label">Three treatments are shown below</span>
 </div>
 <div id="specimens"></div>
 <p class="note">DEMO VALUES · SWIPE, TRACKPAD OR DRAG · ARROWS MOVE ONE SEGMENT · METRIC COLORS NEVER REORDER</p>
@@ -115,10 +116,6 @@ function applyTier(){
  document.querySelectorAll(".metric-label").forEach((node,i)=>node.textContent=labelFor(DATA[i],document.getElementById("tier").value));
 }
 document.getElementById("tier").addEventListener("change",applyTier);
-document.querySelectorAll("[data-style]").forEach(button=>button.addEventListener("click",()=>{
- activeStyle=button.dataset.style;document.querySelectorAll("[data-style]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
- document.querySelectorAll(".variant").forEach(section=>section.dataset.variant=activeStyle);
-}));
 build();
 </script>
 </body>
