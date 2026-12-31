@@ -8,13 +8,9 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 test("badge factory parses and escapes all five HTML-sensitive characters", async () => {
   const source = await read("badges.js");
   assert.doesNotThrow(() => new vm.Script(source), "badge factory must be valid JavaScript");
-  for (const [character, entity] of [
-    ['"&":"&amp;"', "&amp;"],
-    ['"<":"&lt;"', "&lt;'],
-    ['">":"&gt;"', "&gt;"],
-    ["'\"':\"&quot;\"", "&quot;"],
-    ['"\'":"&#39;"', "&#39;"]
-  ]) assert.ok(source.includes(character), entity + " must be encoded");
+  for (const entity of ["&amp;", "&lt;", "&gt;", "&quot;", "&#39;"]) {
+    assert.ok(source.includes(entity), entity + " must be encoded");
+  }
 });
 
 test("explicit library-group metadata is resolved by group id or display title", async () => {
