@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marquee style sections and stacked Mini lane</title>
+<!--
+  Purpose: explore snap-accordion-inspired marquee scene treatments and a Standard + Mini stacked marquee.
+  Source: reference-html/Snap accordion navigation.html and production studio-marquee.css/js.
+  Created: 2026-12-30. Status: exploratory visual reference; production source and tests are maintained separately.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff5b85;--b:#3de364;--ink:#000;--paper:#fff;--stroke:3px;--radius:6px;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px}
+main{max-width:1040px;margin:auto}
+h1{margin:0 0 8px;font-size:24px;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+p{margin:0 0 20px;opacity:.72}
+h2{font-size:14px;font-weight:900;text-transform:uppercase;margin:24px 0 8px}
+.marquee{display:grid;grid-template-columns:minmax(0,1fr) 41px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--a)}
+.lane{min-width:0;height:44px;overflow:hidden}
+.track{display:flex;width:max-content;height:100%;animation:drift 24s linear infinite}
+.group{display:flex;flex:none;height:100%}
+.scene{display:flex;align-items:center;gap:12px;padding:0 12px;height:100%;white-space:nowrap;border-right:var(--stroke) solid var(--ink);font-size:38px;line-height:1;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+.scene b{font-size:.68em}
+.contrast{background:var(--ink);color:var(--a)}
+.outline{background:transparent;color:var(--b);box-shadow:inset 0 0 0 var(--stroke) var(--b)}
+.soft{background:color-mix(in srgb,var(--a) 48%,transparent);color:var(--ink)}
+.reverse{background:var(--b);color:var(--a)}
+.glow{background:var(--a);color:var(--ink);box-shadow:inset 0 0 0 2px var(--b)}
+.icons{display:flex;padding:0}
+.tile{display:grid;place-items:center;width:41px;flex:none;border-right:var(--stroke) solid currentColor;font-size:24px}
+.tile:nth-child(even){background:color-mix(in srgb,var(--b) 40%,white)}
+.rail{display:grid;place-items:center;background:var(--b);border-left:var(--stroke) solid var(--ink);font-size:24px;font-weight:900}
+.stacked{grid-template-rows:44px 20px}
+.stacked .lane:first-child{grid-row:1}
+.stacked .mini{grid-column:1;grid-row:2;height:20px;border-top:1.5px solid var(--ink)}
+.stacked .mini .track{animation-duration:12s}
+.stacked .mini .scene{gap:5px;padding-inline:5px;font-size:17.5px;letter-spacing:-.03em;border-right-width:1.5px}
+.stacked .mini .tile{width:18.5px;font-size:12px;border-right-width:1.5px}
+.stacked .rail{grid-column:2;grid-row:1 / span 2}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media(hover:hover){.marquee:hover .track{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.lane{overflow-x:auto;scrollbar-width:none}}
+@media(max-width:520px){body{padding:18px 10px}.scene{font-size:30px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Marquee — style sections</h1>
+<p>Snap-accordion-inspired contrast recipes, palette pairings and icon treatments. Hover to pause; reduced-motion preferences disable the loop.</p>
+<h2>Standard · mixed scene treatments</h2>
+<div class="marquee">
+  <div class="lane"><div class="track">
+    <div class="group">
+      <div class="scene contrast">Contrast <b>✦</b> Black + Pair A</div>
+      <div class="scene icons outline"><span class="tile">♡</span><span class="tile">✧</span><span class="tile">↻</span><span class="tile">☆</span></div>
+      <div class="scene soft">Soft tint <b>◆</b> Translucent face</div>
+      <div class="scene reverse">Reverse <b>➜</b> Pair B / Pair A</div>
+      <div class="scene glow">Inset glow <b>✺</b> Paired outline</div>
+    </div>
+    <div class="group" aria-hidden="true">
+      <div class="scene contrast">Contrast <b>✦</b> Black + Pair A</div>
+      <div class="scene icons outline"><span class="tile">♡</span><span class="tile">✧</span><span class="tile">↻</span><span class="tile">☆</span></div>
+      <div class="scene soft">Soft tint <b>◆</b> Translucent face</div>
+      <div class="scene reverse">Reverse <b>➜</b> Pair B / Pair A</div>
+      <div class="scene glow">Inset glow <b>✺</b> Paired outline</div>
+    </div>
+  </div></div>
+  <div class="rail">Ⅱ</div>
+</div>
+<h2>Stacked · Standard over Mini</h2>
+<div class="marquee stacked">
+  <div class="lane"><div class="track">
+    <div class="group"><div class="scene contrast">Standard marquee <b>✦</b> Full-size text</div><div class="scene reverse">Color pair contrast <b>◆</b> Icons and labels</div></div>
+    <div class="group" aria-hidden="true"><div class="scene contrast">Standard marquee <b>✦</b> Full-size text</div><div class="scene reverse">Color pair contrast <b>◆</b> Icons and labels</div></div>
+  </div></div>
+  <div class="lane mini"><div class="track">
+    <div class="group"><div class="scene soft">Mini lane · faster text</div><div class="scene outline">Mini lane · faster text</div><div class="scene glow">Mini lane · faster text</div></div>
+    <div class="group" aria-hidden="true"><div class="scene soft">Mini lane · faster text</div><div class="scene outline">Mini lane · faster text</div><div class="scene glow">Mini lane · faster text</div></div>
+  </div></div>
+  <div class="rail">Ⅱ</div>
+</div>
+</main>
+</body>
+</html>
