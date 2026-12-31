@@ -148,6 +148,7 @@
       specimens: [
         '[data-primitive="StudioDropdown"]',
         '[data-primitive="StudioKanbanStageDropdown"]',
+        '[data-primitive="StudioLocationInput"]',
         '[data-primitive-family="spectrum-tag-dropdowns"]',
         '[data-primitive-family="publish-bar"]',
         '[data-primitive-family="playlist-multi-dropdown"]',
@@ -182,6 +183,8 @@
         '[data-primitive-family="square-icon-badges"]',
         '[data-primitive-family="spectrum-icons"]',
         '[data-primitive-family="studio-split-badges"]',
+        '[data-primitive-family="split-stat-badges"]',
+        '[data-primitive-family="segmented-split-stat-badges"]',
         '[data-primitive-family="badge-switch-composition"]',
         '[data-primitive-family="video-catalog-icon-badges"]',
         '[data-primitive="StudioInitialsRail"]',
@@ -201,6 +204,7 @@
         '[data-primitive="StudioVaultCardFieldToolboxSwitches"]',
         '[data-primitive="StudioInteractiveChecklist"]',
         '[data-primitive="StudioThumbnailTextAreaSegmentedComposition"]',
+        '[data-primitive="StudioPK1TwinLedger"]',
         '[data-primitive="StudioKanbanComposition"]',
         '[data-primitive="StudioSupremeHeaderController"]',
         "#component-grid"
@@ -247,22 +251,37 @@
 
   // Classify newly added direct sections into the twelve primary groups. A
   // partial selector inventory must never prevent the intermodules mounting.
+  function groupIndex(id) {
+    return GROUPS.findIndex((group) => group.id === id);
+  }
+
   function classifyUnassignedSection(section) {
     const identity = [
       section.dataset.primitive,
       section.dataset.primitiveFamily,
       section.className
     ].filter(Boolean).join(" ").toLowerCase();
-    if (/button|segmented/.test(identity)) return 0;
-    if (/text-input|textarea|text-area|text-box/.test(identity)) return 1;
-    if (/field-label|helper-text|tooltip|indicator|element/.test(identity)) return 2;
-    if (/word/.test(identity)) return 7;
-    if (/number|slider/.test(identity)) return 5;
-    if (/dropdown|catalog|publish/.test(identity)) return 8;
-    if (/tag|badge/.test(identity)) return 9;
-    if (/upload|composition|vault|supreme-header/.test(identity)) return 10;
-    if (/binary|toggle|rect-switch|control/.test(identity)) return 6;
-    return 4;
+
+    // Factories may declare their canonical group directly. Accept stable IDs
+    // and the current display titles so source modules remain self-describing.
+    const declaredGroup = String(section.dataset.libraryGroup || "").trim().toLowerCase();
+    const declaredIndex = GROUPS.findIndex((group) =>
+      group.id === declaredGroup || group.title.toLowerCase() === declaredGroup
+    );
+    if (declaredIndex >= 0) return declaredIndex;
+
+    if (/button|segmented/.test(identity)) return groupIndex("buttons");
+    if (/text-input|textarea|text-area|text-box/.test(identity)) return groupIndex("text-fields");
+    if (/field-label|helper-text|tooltip|indicator|element/.test(identity)) return groupIndex("elements");
+    if (/word/.test(identity)) return groupIndex("word-controls-toggles");
+    if (/number|slider/.test(identity)) return groupIndex("number-controls");
+    if (/dropdown|catalog|publish|location-input/.test(identity)) return groupIndex("dropdowns");
+    if (/split-stat-badges|square-icon-badges|spectrum-icons|studio-split-badges|badge-switch-composition|video-catalog-icon-badges|badge/.test(identity)) return groupIndex("badges");
+    if (/tag/.test(identity)) return groupIndex("tags");
+    if (/upload|composition|vault|supreme-header|pk1-twin-ledger/.test(identity)) return groupIndex("compositions");
+    if (/binary|toggle|rect-switch|checkbox-card/.test(identity)) return groupIndex("controls");
+    if (/control/.test(identity)) return groupIndex("controls");
+    return groupIndex("overlays-feedback");
   }
 
   const unassigned = originalSections.filter((section) => !claimed.has(section));
