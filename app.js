@@ -1,4 +1,6 @@
 const SPLITS = ["none", "left", "right", "double"];
+const SPLIT_LAYOUT_CODES = Object.freeze({ A:"none", B:"left", C:"right", D:"double" });
+const GLASS_BUTTON_SELECTION = Object.freeze(["1B","2B","3A","3B","3D","4B","5B","6B","7B","8D","9A","10A","10B","10D"]);
 // Lucide icon paths are embedded locally: no runtime CDN or icon-font dependency.
 const ICONS = {
   "sliders-horizontal": '<path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>',
@@ -96,6 +98,19 @@ const editableBadgeInputField = (id, split) => {
   </label>`;
 };
 
+const StudioGlossyEditableInput = (id) => `
+  <div class="sc-input-variant-group sc-glossy-editable-input-group" data-variant-group="glossy-editable-input">
+    <div class="sc-family-versions">GLOSSY BADGE REVEAL · TAP TO EDIT</div>
+    <div class="sc-glass-input-shell" data-glass-input-shell data-vt-studio-control="true" data-size="standard" data-split="left">
+      ${innerRail("search","start")}
+      <span class="sc-glass-input-underlay"><input id="${id}-field" class="sc-input" data-glass-editable-input data-vt-studio-control="true" data-size="standard" aria-label="Editable glossy badge text" value="EDITABLE BADGE" autocomplete="off" spellcheck="false"></span>
+      <button class="sc-glass-input-cover" type="button" data-glass-input-cover aria-label="Reveal text field to edit">
+        <span class="sc-glass-input-cover-face" data-text-base="EDITABLE BADGE">EDITABLE BADGE</span>
+      </button>
+    </div>
+    <div class="sc-family-versions sc-glass-input-hint">THE GLOSSY FACE SLIDES INTO THE LEFT ICON RAIL; THE STUDIO INPUT IS REVEALED BELOW.</div>
+  </div>`;
+
 const StudioTextInput = (id) => `
   <div class="sc-text-family" data-primitive="StudioTextInput">
     <div class="sc-input-variant-group" data-variant-group="standard-input">
@@ -110,6 +125,8 @@ const StudioTextInput = (id) => `
         ${SPLITS.map((split) => `<div class="sc-input-row">${editableBadgeInputField(`${id}-editable-badge-${split}`, split)}</div>`).join("")}
       </div>
     </div>
+  </div>
+    ${StudioGlossyEditableInput(id)}
   </div>`;
 
 
@@ -491,8 +508,28 @@ const StudioVideoCatalogDropdown = (id) => [
 ].join("");
 
 
+const StudioGlossyFillBar = () => `
+  <div class="sc-glossy-fillbar-family" data-vt-library-component="StudioGlossyFillBar">
+    <div class="sc-family-versions">GLOSSY FILL BAR · CLICK TO FILL / EMPTY</div>
+    <div class="sc-glossy-fillbar-list">
+      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="prism" data-value="28" role="progressbar" aria-label="Prism progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" style="--fill-progress:28%">
+        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">PRISM <b>28%</b></span>
+      </button>
+      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="segmented" data-value="56" role="progressbar" aria-label="Segmented progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="56" style="--fill-progress:56%">
+        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">SEGMENTED <b>56%</b></span>
+      </button>
+      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="liquid" data-value="72" role="progressbar" aria-label="Liquid glass progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--fill-progress:72%">
+        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">LIQUID GLASS <b>72%</b></span>
+      </button>
+      <button class="sc-glossy-fillbar" type="button" data-glossy-fillbar data-fillbar-variant="sweep" data-value="42" role="progressbar" aria-label="Sweep progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" style="--fill-progress:42%">
+        <span class="sc-glossy-fillbar__track"></span><span class="sc-glossy-fillbar__fill"></span><span class="sc-glossy-fillbar__gloss"></span><span class="sc-glossy-fillbar__label">SWEEP <b>42%</b></span>
+      </button>
+    </div>
+  </div>`;
+
 const designs = [
-  ["StudioSplitButton", "Split button", (split, variant) => StudioSplitButton(split, variant), "FOUR ORIGINAL CANONICAL LAYOUTS FIRST · TEN GLASS FACES × FOUR LAYOUTS"],
+  ["StudioSplitButton", "Split button", (split, variant) => StudioSplitButton(split, variant), "FOUR ORIGINAL CANONICAL LAYOUTS · FOURTEEN SELECTED GLOSSY COMBINATIONS"],
+  ["StudioGlossyFillBar", "Glossy fill bar", () => StudioGlossyFillBar(), "PRISM · SEGMENTED · LIQUID GLASS · SWEEP · CLICK TO FILL / EMPTY"],
   ["StudioSquareIconButton", "Square Icon Button", () => StudioSquareIconButton({icon:"search",label:"STUDIO UI",variant:"v1",effect:"standard",preset:"search"}), "SQUARE · ICON ONLY · GLOBAL TIER GEOMETRY"],
   ["StudioRailElements", "Rail element buttons", () => '<div class="sc-rail-elements-specimen"><div class="sc-rail-element-demo" data-rail-demo="vertical"><span class="sc-chevron-button-demo-label">UP / DOWN</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="vertical"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="left"><span class="sc-chevron-button-demo-label">LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="left"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="right"><span class="sc-chevron-button-demo-label">RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="right"></span><output data-chevron-demo-value>50</output></div><div class="sc-rail-element-demo" data-rail-demo="double-left"><span class="sc-chevron-button-demo-label">DOUBLE LEFT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-left"></span></div><div class="sc-rail-element-demo" data-rail-demo="double-right"><span class="sc-chevron-button-demo-label">DOUBLE RIGHT</span><span class="sc-rail-element-square sc-chevron-button-square" data-chevron-square="double-right"></span></div><div class="sc-rail-element-demo" data-rail-demo="icon"><span class="sc-chevron-button-demo-label">ICON BUTTON</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="icon"></span></div><div class="sc-rail-element-demo" data-rail-demo="reset"><span class="sc-chevron-button-demo-label">RESET</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="reset"></span></div><div class="sc-rail-element-demo" data-rail-demo="x"><span class="sc-chevron-button-demo-label">X ACTION</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="x"></span></div><div class="sc-rail-element-demo" data-rail-demo="disclosure"><span class="sc-chevron-button-demo-label">DISCLOSURE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="disclosure"></span></div><div class="sc-rail-element-demo" data-rail-demo="ampm"><span class="sc-chevron-button-demo-label">AM/PM TOGGLE</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="ampm"></span><output data-ampm-demo-value>AM</output></div><div class="sc-rail-element-demo" data-rail-demo="download"><span class="sc-chevron-button-demo-label">DOWNLOAD</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="download"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow"><span class="sc-chevron-button-demo-label">FOUR-ARROW</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow"></span></div><div class="sc-rail-element-demo" data-rail-demo="four-arrow-spin"><span class="sc-chevron-button-demo-label">FOUR-ARROW SPIN</span><span class="sc-rail-element-square sc-chevron-button-square" data-rail-square="four-arrow-spin"></span></div></div>', "UP / DOWN · LEFT · RIGHT · DOUBLE CHEVRONS · ICON · RESET · X ACTION · DISCLOSURE · AM/PM · DOWNLOAD · FOUR-ARROW · SHARED OUTER BORDER"],
   ["StudioTooltips", "Tooltip designs", () => '<div class="sc-tooltip-specimens"><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">BAR TOGGLE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="bar"><span class="sc-bar-tooltip">62%</span></div><p>VALUE CALLOUT WITH POINTER</p></div><div class="sc-tooltip-demo"><span class="sc-chevron-button-demo-label">PANEL MODULE TOOLTIP</span><div class="sc-tooltip-specimen" data-tooltip-specimen="panel"><span class="sc-panel-tooltip">INFO</span></div><p>ICON RAIL LABEL ON HOVER OR FOCUS</p></div></div>', "BAR VALUE CALLOUT · PANEL ICON LABEL · SHARED TOOLTIP TREATMENT"],
@@ -785,7 +822,7 @@ function render() {
       ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">ORIGINAL SPLIT BUTTONS · CANONICAL</div>${SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">ORIGINAL · ${split.toUpperCase()}</div>${make(split)}</div>`).join("")}</div>`
       : "";
     const experimentalRows = isGlassSplitFamily
-      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">GLOSSY CLIP VARIANTS · EXPERIMENTAL</div>${GLASS_BUTTON_VARIANTS.flatMap((variant) => SPLITS.map((split) => `<div class="sc-split-glass-row"><div class="sc-family-versions">${variant.label} · ${split.toUpperCase()}</div>${make(split, variant.id)}</div>`)).join("")}</div>`
+      ? `<div class="sc-split-glass-rows"><div class="sc-family-versions">SELECTED GLOSSY CLIP VARIANTS · 14 APPROVED COMBINATIONS</div>${GLASS_BUTTON_SELECTION.map((code) => { const variantId = code.slice(0, -1).padStart(2,"0"); const splitCode = code.slice(-1); const split = SPLIT_LAYOUT_CODES[splitCode]; const variant = GLASS_BUTTON_VARIANTS.find((item) => item.id === variantId); return `<div class="sc-split-glass-row" data-glass-specimen="${code}"><div class="sc-family-versions">${code} · ${variant.label} · ${split.toUpperCase()}</div>${make(split, variant.id)}</div>`; }).join("")}</div>`
       : "";
     const variants = isGlassSplitFamily
       ? baseSplitRows + experimentalRows
@@ -887,6 +924,12 @@ function render() {
   applyTone(document.querySelector("#header-tone").value);
   applyFocusMode(document.querySelector("#focus-mode").value);
 }
+document.querySelector("#direct-primitives").addEventListener("focusout", (event) => {
+  const shell = event.target.closest("[data-glass-input-shell]");
+  if (shell && !shell.contains(event.relatedTarget)) {
+    shell.dataset.glassInputRevealed = "false";
+  }
+});
 document.querySelector("#size-tier").addEventListener("change", (event) => applyTier(event.target.value));
 let responsiveTierIsMobile = window.matchMedia("(max-width: 767px)").matches;
 window.addEventListener("resize", () => {
@@ -920,6 +963,25 @@ globalSettingsBar.addEventListener("click", (event) => {
 });
 
 document.querySelector("#direct-primitives").addEventListener("click", (event) => {
+  const fillBar = event.target.closest("[data-glossy-fillbar]");
+  if (fillBar) {
+    const next = Number(fillBar.dataset.value) >= 100 ? 0 : 100;
+    fillBar.dataset.value = String(next);
+    fillBar.style.setProperty("--fill-progress", next + "%");
+    fillBar.setAttribute("aria-valuenow", String(next));
+    const readout = fillBar.querySelector(".sc-glossy-fillbar__label b");
+    if (readout) readout.textContent = next + "%";
+    return;
+  }
+  const revealCover = event.target.closest("[data-glass-input-cover]");
+  if (revealCover) {
+    const shell = revealCover.closest("[data-glass-input-shell]");
+    if (shell) {
+      shell.dataset.glassInputRevealed = "true";
+      shell.querySelector("[data-glass-editable-input]")?.focus();
+    }
+    return;
+  }
   const studioButton = event.target.closest("[data-vt-studio-button]");
   if (studioButton) {
     const effect = studioButton.dataset.iconEffect;
