@@ -227,6 +227,12 @@
   window.StudioRailElements?.mountGallery?.();
   window.StudioFillBar?.mount?.();
 
+  // The searchable Location Input is authored beside the primitive host in
+  // index.html; move its single specimen into the host before inventory capture
+  // so it receives the same Dropdowns subgroup shell as every other specimen.
+  const locationSpecimen = document.querySelector('[data-primitive="StudioLocationInput"]');
+  if (locationSpecimen && locationSpecimen.parentElement !== host) host.append(locationSpecimen);
+
   const originalSections = [...host.children].filter((node) => node.matches(".sc-section"));
   const claimed = new Set();
   const resolved = GROUPS.map((group) => ({
