@@ -147,8 +147,8 @@ test("four glossy fill-bar finishes use the shared StudioFillBar progress engine
   assert.match(renderer, /createGlossyControl/);
   assert.match(renderer, /toggleGlossyProgress/);
   assert.match(renderer, /aria-valuenow/);
-  assert.match(renderer, /DURATION_MS\\s*=\\s*3000/);
-  assert.match(css, /repeating-linear-gradient\\(135deg/);
+  assert.match(renderer, /DURATION_MS\s*=\s*3000/);
+  assert.match(css, /repeating-linear-gradient\(135deg/);
   assert.match(css, /prefers-reduced-motion/);
 });
 
