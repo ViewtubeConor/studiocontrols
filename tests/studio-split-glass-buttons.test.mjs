@@ -4,51 +4,95 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("the four original canonical split-button arrangements are restored before experimental variants", async () => {
+test("the four original canonical split-button layouts render first without glass overrides", async () => {
   const app = await read("../app.js");
   const base = app.indexOf("ORIGINAL SPLIT BUTTONS · CANONICAL");
   const experiments = app.indexOf("GLOSSY CLIP VARIANTS · EXPERIMENTAL");
-  assert.ok(base >= 0 && experiments > base, "base designs must render first");
+  assert.ok(base >= 0 && experiments > base);
   assert.match(app.slice(base, experiments), /SPLITS\.map\(\(split\) =>[\s\S]*?make\(split\)/);
   assert.match(app, /const SPLITS = \["none", "left", "right", "double"\]/);
   assert.match(app, /const StudioSplitButton = \(split, glassVariant = null\)/);
-  assert.match(app, /data-split="\$\{split\}"/);
-  assert.match(app, /aria-pressed="false" data-selected="false"/);
+  assert.match(app, /const face = variant \? glassButtonFace\(variant\.id\) : splitLabel\(\)/);
+  assert.match(app, /const variantAttrs = variant \?[^;]*data-glass-variant/);
 });
 
-test("all ten glossy treatments are explored with all four split layouts", async () => {
+test("all ten source-derived clip faces are rendered in all four split arrangements", async () => {
   const app = await read("../app.js");
   const gallery = app.slice(app.indexOf("GLOSSY CLIP VARIANTS · EXPERIMENTAL"));
   assert.match(gallery, /GLASS_BUTTON_VARIANTS\.flatMap/);
   assert.match(gallery, /SPLITS\.map\(\(split\) =>[\s\S]*?make\(split, variant\.id\)/);
-  assert.match(app, /data-glass-variant="\$\{variant\.id\}"/);
+  for (const label of [
+    "VOL IV CANON", "DARK TRIM PRO", "SPECTRUM MONTAGE", "AUDIO WAVE",
+    "CHAPTER CLIP", "THUMBNAIL CLIP", "STATUS CLIP", "RANGE CLIP",
+    "KEYFRAME CLIP", "MINIMAL GLASS"
+  ]) assert.ok(app.includes(label), `missing ${label}`);
 });
 
-test("glossy faces and rails retain global typography, alignment, border, radius and layered material", async () => {
+test("canonical and glossy primary labels use global typography and text-format tokens", async () => {
+  const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  const face = css.slice(css.indexOf(".sc-button[data-glass-variant] > .sc-glass-button-face"));
-  assert.match(face, /font-family:\s*var\(--sc-font-family/);
-  assert.match(face, /font-weight:\s*var\(--sc-weight\)/);
-  assert.match(face, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
-  assert.match(face, /letter-spacing:\s*var\(--sc-tracking\)/);
-  assert.match(face, /text-align:\s*center/);
-  assert.match(face, /justify-content:\s*center/);
+  const baseStart = css.indexOf(".sc-split-label {");
+  const baseEnd = css.indexOf("\n}", baseStart) + 2;
+  const baseFace = css.slice(baseStart, baseEnd);
+  const glassStart = css.indexOf(".sc-button[data-glass-variant] > .sc-glass-button-face {");
+  const glassEnd = css.indexOf("\n}", glassStart) + 2;
+  const glassFace = css.slice(glassStart, glassEnd);
+  assert.match(baseFace, /font-family:\s*var\(--sc-font\)/);
+  assert.match(baseFace, /font-weight:\s*var\(--sc-weight\)/);
+  assert.match(baseFace, /line-height:\s*var\(--sc-line\)/);
+  assert.match(baseFace, /letter-spacing:\s*var\(--sc-tracking\)/);
+  assert.match(baseFace, /text-transform:\s*var\(--sc-case\)/);
+  assert.match(baseFace, /-webkit-text-stroke:\s*var\(--sc-text-stroke\)/);
+  assert.match(glassFace, /font-family:\s*var\(--sc-font\)/);
+  assert.match(glassFace, /font-weight:\s*var\(--sc-weight\)/);
+  assert.match(glassFace, /line-height:\s*var\(--sc-line\)/);
+  assert.match(glassFace, /letter-spacing:\s*var\(--sc-tracking\)/);
+  assert.match(glassFace, /text-align:\s*center/);
+  const primaryStart = css.indexOf(".sc-button[data-glass-variant] .sc-glass-primary {");
+  const primaryEnd = css.indexOf("\n}", primaryStart) + 2;
+  const primary = css.slice(primaryStart, primaryEnd);
+  assert.match(primary, /display:flex/);
+  assert.doesNotMatch(primary, /display:inline-flex|justify-content:/);
+  assert.match(app, /glassTextSubtitles/);
+  assert.match(app, /data-text-base="INTRO\.MP4"/);
+  assert.match(css, /\.sc-face\[data-text-format="two-line"\]/);
+});
+
+test("glossy faces occupy the center track and rails retain matching glass treatment", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-glass-button-face\s*\{[^}]*grid-column:1/s);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\[data-split="left"\] > \.sc-glass-button-face,[\s\S]*?grid-column:2/);
+  assert.match(css, /\.sc-button\[data-glass-variant\]\[data-split="double"\] > \.sc-glass-button-face/);
+  assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-rail::before/);
+  assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-rail\s*\{[^}]*box-shadow:/s);
+});
+
+test("Vol IV source perimeter, 3D edge and transparent upper gloss remain present", async () => {
+  const css = await read("../studio-controls.css");
   assert.match(css, /\.sc-button\[data-glass-variant\]\s*\{[^}]*border:\s*2px solid #000/s);
   assert.match(css, /border-radius:\s*7px/);
   assert.match(css, /box-shadow:\s*2px 2px 0/);
-  assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail::before/);
-  assert.match(css, /\.sc-button\[data-glass-variant\]\s*>\s*\.sc-rail\s*\{[^}]*box-shadow:/s);
-  assert.match(css, /height:\s*40%/);
-  assert.match(css, /rgba\(255,\s*255,\s*255,\s*\.28\)/);
+  assert.match(css, /inset 0 1px 0 rgba\(255,255,255/);
+  assert.match(css, /inset 0 -1px 0 rgba\(0,0,0/);
+  assert.match(css, /height:40%/);
+  assert.match(css, /rgba\(255,255,255,\.28\)/);
   assert.doesNotMatch(css, /\.sc-button\[data-glass-variant\] > \.sc-glass-button-face::before\s*\{[^}]*border(?:-bottom)?:/s);
 });
 
-test("the original base split button remains on canonical Studio geometry and colors", async () => {
-  const css = await read("../studio-controls.css");
+test("clip button accessible names match their visible titles", async () => {
   const app = await read("../app.js");
-  assert.match(app, /splitLabel\(\)/);
-  assert.match(css, /\.sc-split-shell\s*\{[^}]*border:\s*var\(--sc-stroke\) solid var\(--sc-border\)/s);
-  for (const split of ["none", "left", "right", "double"]) {
-    assert.ok(css.includes(`[data-split="${split}"]`));
+  for (const name of ["INTRO.MP4","B-ROLL","MONTAGE","MUSIC","PRATZEN HEIGHTS","PRIMARY SHOT","APPROVED","INTERVIEW","CAMERA MOVE","MINIMAL"]) {
+    assert.ok(app.includes(`ariaName: "${name}"`), `missing accessible name ${name}`);
   }
+  assert.match(app, /aria-label="\$\{label\}"/);
+  assert.match(app, /aria-description="\$\{variant\.label\}"/);
+});
+
+test("the standalone reference shows the four original and forty experimental layouts", async () => {
+  const html = await read("../reference-html/buttons/studio-split-glass-variants.html");
+  assert.match(html, /id="baseRows"/);
+  assert.match(html, /id="glassRows"/);
+  assert.match(html, /for\(const split of layouts\)/);
+  assert.match(html, /for\(const variant of variants\)for\(const split of layouts\)/);
+  assert.match(html, /\.button\[data-split="left"\] \.face,\.button\[data-split="double"\] \.face\{grid-column:2\}/);
 });
