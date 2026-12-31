@@ -230,9 +230,11 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-specimen-label { display:none!important; }
 @media(max-width:1000px) {
   .sc-family-container { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .sc-split-glass-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:700px) {
   .sc-family-container { grid-template-columns:1fr; }
+  .sc-split-glass-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sc-text-family { gap:6px; }
 }
 
@@ -370,6 +372,91 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
 .sc-button[data-vt-studio-button="true"][data-selected="true"] > .sc-rail {
   background:var(--sc-primary);
   color:#000;
+}
+
+/* Ten named StudioSplitButton glass faces. The shell, rails, tier geometry,
+   typography and interaction remain owned by the shared Studio button source. */
+.sc-button[data-glass-variant] {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(135deg,var(--sc-primary),var(--sc-secondary));
+}
+.sc-button[data-glass-variant] .sc-split-label {
+  background:transparent;
+}
+.sc-button[data-glass-variant]::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  inset:0 0 auto;
+  height:40%;
+  box-sizing:border-box;
+  background:rgba(255,255,255,.28);
+  border-bottom:var(--sc-stroke) solid rgba(0,0,0,.4);
+  pointer-events:none;
+}
+.sc-button[data-glass-variant][data-selected="true"] .sc-split-label {
+  background:color-mix(in srgb,var(--sc-secondary) 35%,transparent);
+}
+.sc-button[data-glass-variant="01"] {
+  background:linear-gradient(135deg,var(--sc-primary),var(--sc-secondary));
+}
+.sc-button[data-glass-variant="02"] {
+  background:linear-gradient(90deg,#111 0 7px,transparent 7px),linear-gradient(135deg,var(--sc-primary),var(--sc-secondary));
+}
+.sc-button[data-glass-variant="03"] {
+  background:linear-gradient(225deg,var(--sc-primary),var(--sc-secondary));
+}
+.sc-button[data-glass-variant="04"] {
+  background:linear-gradient(90deg,#111 0 24%,#FFDA47 24%,#FF7F6B);
+}
+.sc-button[data-glass-variant="05"] {
+  background:linear-gradient(90deg,#FA618A,#FFA85C,#FFDA47,#C0F240,#3FEE56,#4EE4BE,#36E0F6,#528FFA,#A467F4,#F55EFC,#FF7AC8);
+}
+.sc-button[data-glass-variant="06"] {
+  background:linear-gradient(135deg,color-mix(in srgb,var(--sc-primary) 45%,#fff),var(--sc-primary));
+}
+.sc-button[data-glass-variant="07"] {
+  background:linear-gradient(135deg,#ffffffb8,var(--sc-primary));
+}
+.sc-button[data-glass-variant="08"] {
+  background:linear-gradient(90deg,var(--sc-primary) 0 48%,var(--sc-secondary) 48%);
+}
+.sc-button[data-glass-variant="09"] {
+  background:#24242d;
+  box-shadow:inset 0 -7px 12px #0008;
+}
+.sc-button[data-glass-variant="09"] .sc-split-label {
+  color:#fff;
+  -webkit-text-stroke-color:#fff;
+}
+.sc-button[data-glass-variant="10"] {
+  background:linear-gradient(90deg,#FA618A,#FFDA47,#36E0F6,#A467F4);
+}
+.sc-split-glass-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  grid-column:1/-1;
+  min-width:0;
+}
+.sc-split-glass-specimen {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:8px;
+  min-width:0;
+  padding:10px;
+  border:1px solid #c7c7c2;
+  background:#f8f8f5;
+}
+.sc-split-glass-specimen .sc-family-versions {
+  min-height:2.8em;
+  margin:0;
+}
+.sc-split-glass-specimen .sc-stage {
+  width:100%;
 }
 .sc-button.sc-split-shell { cursor:pointer; }
 .sc-button.sc-split-shell:focus-visible,
