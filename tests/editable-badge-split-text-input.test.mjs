@@ -57,6 +57,8 @@ test("glossy door reveal inherits canonical Studio tier geometry and icon metric
   assert.match(doorStyles, /var\(--sc-stroke\)/);
   assert.match(doorMarkup, /innerRail\("search","start"\)/);
   assert.doesNotMatch(doorStyles, /--sc-icon-size\s*:/);
+  assert.doesNotMatch(doorStyles, /background:\s*var\(--sc-field-rest\)/);
+  assert.doesNotMatch(doorStyles, /outline:\s*0/);
 });
 
 test("glossy door has a still pre-open beat, LED cue, slower travel and smoke variant", async () => {
