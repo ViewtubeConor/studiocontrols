@@ -148,3 +148,10 @@ test("four glossy fill-bar designs expose accessible progress and reversible fil
   assert.match(css, /\.sc-glossy-fillbar__fill/);
   assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?sc-glossy-fillbar/);
 });
+
+
+test("the glossy fill bar is registered as a single composition specimen", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /"StudioGlossyFillBar", "StudioTextInput"/);
+  assert.match(app, /\["StudioGlossyFillBar", "Glossy fill bar", \(\) => StudioGlossyFillBar\(\)/);
+});
