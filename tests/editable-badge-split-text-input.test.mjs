@@ -41,7 +41,7 @@ test("editable badge input returns to badge state on Enter and blur", async () =
 test("glossy door reveal inherits canonical Studio tier geometry and icon metrics", async () => {
   const app = await read("../app.js");
   const css = await read("../studio-controls.css");
-  const start = css.indexOf("/* Glossy-to-editable badge reveal.");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
   const end = css.indexOf("/* Four reversible glossy progress", start);
   const doorStyles = css.slice(start, end);
   const startMarkup = app.indexOf("const StudioGlossyEditableInput");
@@ -55,8 +55,8 @@ test("glossy door reveal inherits canonical Studio tier geometry and icon metric
   assert.doesNotMatch(doorStyles, /border-radius:\\s*7px/);
   assert.doesNotMatch(doorStyles, /width:\\s*17px/);
   assert.match(doorStyles, /var\\(--sc-stroke\\)/);
-  assert.match(doorStyles, /var\\(--sc-radius\\)/);
-  assert.match(doorStyles, /var\\(--sc-icon-size/);
+  assert.match(doorMarkup, /innerRail\\("search","start"\\)/);
+  assert.doesNotMatch(doorStyles, /--sc-icon-size\\s*:/);
 });
 
 test("glossy door has a still pre-open beat, LED cue, slower travel and smoke variant", async () => {
