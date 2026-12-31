@@ -416,6 +416,10 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   white-space:nowrap;
   -webkit-text-stroke:var(--sc-text-stroke) currentColor;
 }
+.sc-button[data-glass-variant][data-split="left"] > .sc-glass-button-face,
+.sc-button[data-glass-variant][data-split="double"] > .sc-glass-button-face {
+  grid-column:2;
+}
 .sc-button[data-glass-variant] > .sc-glass-button-face::before {
   content:"";
   position:absolute;
@@ -581,6 +585,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   position:relative;
   z-index:2;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.35));
+}
+.sc-button[data-glass-variant][data-selected="true"] > .sc-glass-button-face {
+  background:var(--sc-glass-fill,var(--sc-primary));
+}
+.sc-button[data-glass-variant][data-selected="true"] > .sc-rail {
+  background:var(--sc-glass-fill,var(--sc-secondary));
 }
 .sc-button[data-glass-variant][data-selected="true"] {
   box-shadow:0 0 0 var(--sc-focus) var(--sc-secondary),2px 2px 0 rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16);
