@@ -20,7 +20,8 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .button[data-split="right"]{grid-template-columns:minmax(0,1fr) var(--rail)}
 .button[data-split="double"]{grid-template-columns:var(--rail) minmax(0,1fr) var(--rail)}
 .face{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;grid-row:1;grid-column:1;min-width:0;width:100%;height:100%;padding:0 9px;overflow:hidden;white-space:nowrap;text-align:center}
-.button[data-split="left"] .face,.button[data-split="double"] .face{grid-column:2}\n.rail{position:relative;z-index:2;display:grid;place-items:center;grid-row:1;width:var(--rail);height:100%;background:var(--secondary);border:0}
+.button[data-split="left"] .face,.button[data-split="double"] .face{grid-column:2}
+.rail{position:relative;z-index:2;display:grid;place-items:center;grid-row:1;width:var(--rail);height:100%;background:var(--secondary);border:0}
 .rail.left{grid-column:1;border-right:var(--stroke) solid var(--border)}
 .rail.right{grid-column:-2;border-left:var(--stroke) solid var(--border)}
 .rail svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -30,7 +31,8 @@ section{margin-top:30px}h2{margin:0 0 7px;font-size:14px;font-weight:1000;letter
 .glossy .face:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:40%;background:rgba(255,255,255,.28);pointer-events:none}
 .trim{position:absolute;z-index:4;top:0;bottom:0;width:5px;background:rgba(0,0,0,.5)}
 .trim.start{left:0}.trim.end{right:0}
-.primary{position:relative;z-index:2;font:inherit;letter-spacing:inherit;text-align:inherit;-webkit-text-stroke:inherit}\n.audio-label{position:absolute;top:4px;left:9px;right:9px;text-align:center}
+.primary{position:relative;z-index:2;font:inherit;letter-spacing:inherit;text-align:inherit;-webkit-text-stroke:inherit}
+.audio-label{position:absolute;top:4px;left:9px;right:9px;text-align:center}
 .meta{position:absolute;z-index:2;right:9px;bottom:5px;font:700 6px/1 ui-monospace,monospace;letter-spacing:0;-webkit-text-stroke:0;opacity:.72}
 .wave{position:absolute;z-index:2;left:10px;right:10px;bottom:5px;height:58%;display:flex;align-items:center;gap:1px}
 .wave i{flex:1;height:var(--h);background:#000;opacity:.45}
@@ -79,7 +81,8 @@ const variants=[
 const icon=(side)=>side==="left"?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 8h8v8H8z"/></svg>';
 function makeButton(split,variant=null){
  const b=document.createElement("button");b.type="button";b.className="button";b.dataset.split=split;b.setAttribute("aria-pressed","false");
- if(variant){b.classList.add("glass");b.dataset.variant=variant.id;b.style.setProperty("--fill",variant.fill)}\n b.setAttribute("aria-label",variant?variant.primary:"STUDIO UI");if(variant)b.setAttribute("aria-description",variant.name);
+ if(variant){b.classList.add("glass");b.dataset.variant=variant.id;b.style.setProperty("--fill",variant.fill)}
+ b.setAttribute("aria-label",variant?variant.primary:"STUDIO UI");if(variant)b.setAttribute("aria-description",variant.name);
  const face=document.createElement("span");face.className="face";
  if(variant){
   if(variant.chapter){const x=document.createElement("span");x.className="chapter";x.textContent=variant.chapter;face.append(x)}
