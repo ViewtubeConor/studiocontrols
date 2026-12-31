@@ -75,6 +75,8 @@
     number.textContent = value;
     face.append(label, number);
     segment.append(iconRail, face);
+    new MutationObserver(() => { label.textContent = labelForTier(metric, segment.dataset.size); })
+      .observe(segment, { attributes: true, attributeFilter: ["data-size"] });
     return segment;
   }
 
