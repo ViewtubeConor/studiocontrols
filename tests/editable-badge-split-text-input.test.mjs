@@ -77,3 +77,43 @@ test("glossy door has a still pre-open beat, LED cue, slower travel and smoke va
   assert.match(doorStyles, /sc-door-smoke-rise/);
   assert.match(doorStyles, /prefers-reduced-motion:\s*reduce/);
 });
+
+
+
+test("glossy door uses compact mobile copy and slides behind the persistent start rail", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+  const markupStart = app.indexOf("const StudioGlossyEditableInput");
+  const markupEnd = app.indexOf("const StudioTextInput", markupStart);
+  const markup = app.slice(markupStart, markupEnd);
+
+  assert.ok(markup.includes('data-text-base="EDIT"'));
+  assert.ok(markup.includes(">EDIT</span>"));
+  assert.ok(!markup.includes("EDITABLE BADGE"));
+  assert.ok(doorStyles.includes(".sc-glass-input-cover {"));
+  assert.ok(doorStyles.includes("z-index:1;"));
+  assert.ok(doorStyles.includes(".sc-glass-input-underlay {"));
+  assert.ok(doorStyles.includes("z-index:0;"));
+  assert.ok(doorStyles.includes("translateX(calc(-100% + var(--sc-glass-door-edge)))"));
+  assert.ok(doorStyles.includes(".sc-glass-input-cover::after"));
+  assert.ok(doorStyles.includes(".sc-glass-input-shell > .sc-rail[data-rail=\"start\"]"));
+});
+
+test("glossy door has a centered physical LED and varied outlined smoke puffs", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  const start = css.indexOf("/* Glossy-to-editable badge door.");
+  const end = css.indexOf("/* Four reversible glossy progress", start);
+  const doorStyles = css.slice(start, end);
+  assert.ok(doorStyles.includes("left:50%;"));
+  assert.ok(doorStyles.includes("radial-gradient(circle at 32% 26%"));
+  assert.ok(doorStyles.includes("sc-door-smoke-rise"));
+  assert.ok(doorStyles.includes("animation-duration:1500ms;"));
+  assert.ok(doorStyles.includes("border:var(--sc-stroke) solid #171717;"));
+  assert.ok(doorStyles.includes(".puff-f"));
+  assert.ok(doorStyles.includes("prefers-reduced-motion:reduce"));
+  assert.ok(app.includes('class="sc-glass-input-smoke-puff'));
+});
