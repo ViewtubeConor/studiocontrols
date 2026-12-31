@@ -1,3 +1,0 @@
-[submodule "optional/agent-skills-upstream"]
-	path = optional/agent-skills-upstream
-	url = https://github.com/mblode/agent-skills.git
