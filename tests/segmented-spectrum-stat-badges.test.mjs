@@ -18,7 +18,7 @@ test("spectrum stat rail uses all twelve canonical metrics in spectrum order", (
 
 test("spectrum stat rail provides three named treatments and reuses the existing badge family", () => {
   for (const variant of ["spectrum", "accent", "glass"]) assert.ok(source.includes(variant));
-  assert.match(source, /data-primitive-family="segmented-split-stat-badges"/);
+  assert.match(source, /dataset\\.primitiveFamily = "segmented-split-stat-badges"/);
   assert.match(groups, /\[data-primitive-family="segmented-split-stat-badges"\]/);
   assert.match(styles, /data-variant="spectrum"/);
   assert.match(styles, /data-variant="accent"/);
