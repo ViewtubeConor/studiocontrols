@@ -130,7 +130,7 @@ test("glossy editable input uses a sliding cover and restores the field on blur"
   assert.match(app, /data-glass-input-cover/);
   assert.match(app, /data-glass-editable-input/);
   assert.match(app, /data-glass-input-shell/);
-  assert.match(css, /\.sc-glass-input-cover[\s\S]*?transform:translateX\(-100%\)/);
+  assert.match(css, /\.sc-glass-input-cover[\s\S]*?transform:translateX\(calc\(-100% \+ var\(--sc-glass-door-edge\)\)\)/);
   assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?sc-glass-input-cover/);
   assert.match(app, /data-glass-input-revealed/);
 });
