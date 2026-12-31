@@ -4,7 +4,7 @@ A standalone, source-led reconstruction of ViewTube Studio Controls primitives a
 
 ## Phase 1: Direct Primitives only
 
-- `StudioSplitButton` — native button perimeter with shared face-only split geometry.
+- `StudioSplitButton` — native button perimeter with shared face-only split geometry. Ten named Vol IV glass face variants share the 40% translucent highlight and hard horizontal divide; see `docs/studio-split-button-glass-variants.md` and `reference-html/buttons/studio-split-glass-variants.html`.
 - `StudioFillBar` — shared split-button foundation with five progress layouts, a non-split Standard inline-value variant, and an animated Download action.
 - `StudioTextInput` — native simple, floating-label and fixed-label input variants.
 - `StudioTextArea` — native multiline simple, floating-label and fixed-label writing surfaces.
