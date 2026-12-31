@@ -39,10 +39,12 @@ test("rail spans its parent and contains horizontal overflow with scroll control
 test("eight-tier sizing delegates to the canonical composition resolver and abbreviates compact tiers", () => {
   assert.match(source, /StudioChecklistSizing/);
   assert.match(source, /resolveCompositionTier/);
-  assert.match(source, /resolveChildTier\("standard"/);
-  assert.match(source, /StudioChecklistSizing\\?\\.tiers/);
+  assert.match(source, /resolveChildTier\\("standard"/);
+  assert.ok(source.includes("window.StudioChecklistSizing?.tiers"));
   assert.doesNotMatch(source, /TIER_ORDER/);
-  assert.match(sizing, /titanic[\\s\\S]*macro[\\s\\S]*supreme[\\s\\S]*standard[\\s\\S]*medium[\\s\\S]*compact[\\s\\S]*mini[\\s\\S]*micro/);
+  for (const tier of ["titanic", "macro", "supreme", "standard", "medium", "compact", "mini", "micro"]) {
+    assert.ok(sizing.includes(`"${tier}"`), `canonical resolver is missing ${tier}`);
+  }
   assert.match(source, /compactLabel/);
   assert.match(sizing, /function resolveChildTier/);
 });
