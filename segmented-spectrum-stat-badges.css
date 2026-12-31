@@ -104,6 +104,7 @@
   -webkit-text-stroke: calc(var(--sc-text-stroke) * .42) currentColor;
 }
 .sc-spectrum-stat-value { font-size: calc(var(--sc-font-size) * .42); }
+.sc-spectrum-stat-segment[data-variant="spectrum"] { background: var(--sc-spectrum-stat-color); }
 .sc-spectrum-stat-family[data-spectrum-stat-variant="accent"] .sc-spectrum-stat-segment,
 .sc-spectrum-stat-segment[data-variant="accent"] {
   background: #000;
