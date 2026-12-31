@@ -515,13 +515,14 @@ const designs = [
   ["StudioCollapsingTopSplitModule", "Collapsing top split module", (split) => StudioCollapsingTopSplitModule(split), "NONE · SPLIT LEFT · SPLIT RIGHT · DOUBLE SPLIT"],
 ];
 
-const textSubtitles = { "STUDIO UI": "Studio UI", "INTRO.MP4": "VOL IV CANON", "B-ROLL": "00:08.4", "MONTAGE": "12 SHOTS · 08.2s", "MUSIC": "AUDIO WAVE", "PRATZEN HEIGHTS": "CHAPTER 03", "PRIMARY SHOT": "THUMBNAIL CLIP", "APPROVED": "12.6s", "INTERVIEW": "01:14 — 01:27", "CAMERA MOVE": "KEYFRAMES", "MINIMAL": "VOL IV GLASS" };
+const textSubtitles = { "STUDIO UI": "Studio UI" };
+const glassTextSubtitles = { "INTRO.MP4": "VOL IV CANON", "B-ROLL": "00:08.4", "MONTAGE": "12 SHOTS · 08.2s", "MUSIC": "AUDIO WAVE", "PRATZEN HEIGHTS": "CHAPTER 03", "PRIMARY SHOT": "THUMBNAIL CLIP", "APPROVED": "12.6s", "INTERVIEW": "01:14 — 01:27", "CAMERA MOVE": "KEYFRAMES", "MINIMAL": "VOL IV GLASS" };
 function applyTextFormat(format) {
   document.documentElement.dataset.textFormat = format;
   document.querySelectorAll("[data-text-base]").forEach((node) => {
     if (node.closest(".sc-input-shell")) return;
     const base = node.dataset.textBase;
-    const subtitle = node.hasAttribute("data-text-subtitle") ? node.dataset.textSubtitle : (textSubtitles[base] || "Studio control text and supporting detail");
+    const subtitle = node.hasAttribute("data-text-subtitle") ? node.dataset.textSubtitle : (textSubtitles[base] || glassTextSubtitles[base] || "Studio control text and supporting detail");
     node.dataset.textFormat = format;
     if (format === "one-line") {
       node.textContent = base;
