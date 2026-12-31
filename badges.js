@@ -4,7 +4,7 @@
   if (!host || host.querySelector('[data-primitive-family="square-icon-badges"]')) return;
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    "&":"&", "<":"<", ">":">", '"':""", "'":"&#39;"
   })[char]);
   const icon = (name) => window.StudioIcon?.markup(name) || "";
   const rail = (name, side) => window.StudioRailElements.iconRailMarkup({
@@ -189,5 +189,70 @@
     };
   }
 
-  window.StudioBadges = Object.freeze({ splitBadgeMarkup, createBadgeSwitch });
+  // ── Split Stat Badges (content-width horizontal split composition) ──
+  const splitStatBadgeMarkup = ({ label = "views", value = "1000", bottom = "white", top = "color", tone = "coral" } = {}) => {
+    const attrs = [];
+    if (bottom === "black") attrs.push('data-bottom="black"');
+    if (top === "black") {
+      attrs.push('data-top="black"');
+      attrs.push('data-tone="' + escapeHTML(tone) + '"');
+    }
+    return '<span class="sc-split-stat-badge sc-scope" data-primitive="StudioSplitStatBadge" ' +
+      'data-size="standard" role="img" aria-label="' + escapeHTML(label) + ': ' + escapeHTML(value) + '" ' +
+      attrs.join(" ") + '>' +
+      '<span class="sc-split-stat-badge__top">' + escapeHTML(label) + '</span>' +
+      '<span class="sc-split-stat-badge__bottom">' + escapeHTML(value) + '</span>' +
+      '</span>';
+  };
+
+  const segmentedStatBadgeMarkup = ({ bottom = "white", top = "color" } = {}) => {
+    const attrs = [];
+    if (bottom === "black") attrs.push('data-bottom="black"');
+    if (top === "black") attrs.push('data-top="black"');
+    const segs = [
+      ["coral", "views", "1000"],
+      ["yellow", "likes", "100"],
+      ["cyan", "shares", "10"]
+    ];
+    return '<div class="sc-segmented-stat-badge sc-scope" data-primitive="StudioSegmentedStatBadge" ' +
+      'data-size="standard" role="group" aria-label="Views 1000, Likes 100, Shares 10" ' +
+      attrs.join(" ") + '>' +
+      segs.map(([tone, label, value]) =>
+        '<div class="sc-segmented-stat-badge__seg" data-tone="' + tone + '">' +
+        '<span class="sc-segmented-stat-badge__top">' + label + '</span>' +
+        '<span class="sc-segmented-stat-badge__bottom">' + value + '</span>' +
+        '</div>'
+      ).join("") +
+      '</div>';
+  };
+
+  makeSection(
+    "Split Stat Badges",
+    "split-stat-badges",
+    "CONTENT-WIDTH HORIZONTAL SPLIT · LABEL / NUMERICAL VALUE · CORAL · BLACK-BOTTOM · BLACK-TOP VARIANTS",
+    '<div class="sc-split-stat-specimen-row">' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">CORAL TOP / WHITE BOTTOM</span>' +
+        splitStatBadgeMarkup({ label: "views", value: "1000" }) + '</div>' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">BLACK BOTTOM</span>' +
+        splitStatBadgeMarkup({ label: "views", value: "1000", bottom: "black" }) + '</div>' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">BLACK TOP + CORAL TEXT</span>' +
+        splitStatBadgeMarkup({ label: "views", value: "1000", top: "black", tone: "coral" }) + '</div>' +
+    '</div>'
+  );
+
+  makeSection(
+    "Segmented Split Stat Badges",
+    "segmented-split-stat-badges",
+    "VIEWS · LIKES · SHARES · CORAL / YELLOW / CYAN · WHITE-BOTTOM · BLACK-BOTTOM · BLACK-TOP",
+    '<div class="sc-split-stat-specimen-row">' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">COLORED TOPS / WHITE BOTTOM</span>' +
+        segmentedStatBadgeMarkup() + '</div>' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">COLORED TOPS / BLACK BOTTOM</span>' +
+        segmentedStatBadgeMarkup({ bottom: "black" }) + '</div>' +
+      '<div class="sc-split-stat-specimen"><span class="sc-badge-caption">BLACK TOPS + COLORED TEXT</span>' +
+        segmentedStatBadgeMarkup({ top: "black" }) + '</div>' +
+    '</div>'
+  );
+
+  window.StudioBadges = Object.freeze({ splitBadgeMarkup, createBadgeSwitch, splitStatBadgeMarkup, segmentedStatBadgeMarkup });
 })();

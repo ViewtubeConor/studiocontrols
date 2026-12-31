@@ -186,3 +186,177 @@
   --vt-sl-tag-pad:5px;
   --vt-sl-tag-gap:4px;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Split Stat Badges — content-width horizontal split composition
+   Outer shell uses tier border + radius. Width is intrinsic.
+   Top half = label; bottom half = numerical value.
+───────────────────────────────────────────────────────────── */
+.sc-split-stat-badge {
+  display: inline-flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 0;
+  height: var(--sc-height);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: var(--sc-body, #fff);
+  font-family: var(--sc-font);
+  line-height: 1;
+  user-select: none;
+  vertical-align: top;
+}
+
+.sc-split-stat-badge__top,
+.sc-split-stat-badge__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  min-height: 0;
+  padding: 0 calc(var(--sc-height) * 0.227273);
+  white-space: nowrap;
+  font-family: var(--sc-font);
+  font-size: calc(var(--sc-font-size) * 0.42);
+  font-weight: var(--sc-weight, 1000);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--sc-text-stroke, 1px) * 0.55) currentColor;
+  paint-order: stroke fill;
+}
+
+.sc-split-stat-badge__top {
+  background: var(--sc-secondary);
+  color: #000;
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-split-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+/* Black bottom + white text */
+.sc-split-stat-badge[data-bottom="black"] .sc-split-stat-badge__bottom {
+  background: #000;
+  color: #fff;
+}
+
+/* Black top + colored text / white bottom + black text */
+.sc-split-stat-badge[data-top="black"] .sc-split-stat-badge__top {
+  background: #000;
+  color: var(--sc-secondary);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="coral"] .sc-split-stat-badge__top {
+  color: var(--sc-secondary);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="yellow"] .sc-split-stat-badge__top {
+  color: var(--sc-accent-tone, #ffda47);
+}
+.sc-split-stat-badge[data-top="black"][data-tone="cyan"] .sc-split-stat-badge__top {
+  color: var(--sc-primary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Segmented Split Stat Badge
+   Three side-by-side split cells sharing one outer perimeter.
+   Tops: coral · yellow · cyan (VueTube triad).
+───────────────────────────────────────────────────────────── */
+.sc-segmented-stat-badge {
+  display: inline-flex;
+  width: max-content;
+  height: var(--sc-height);
+  border: var(--sc-stroke) solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+  background: var(--sc-body, #fff);
+  font-family: var(--sc-font);
+  line-height: 1;
+  user-select: none;
+}
+
+.sc-segmented-stat-badge__seg {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.sc-segmented-stat-badge__seg + .sc-segmented-stat-badge__seg {
+  border-left: var(--sc-stroke) solid var(--sc-border);
+}
+
+.sc-segmented-stat-badge__top,
+.sc-segmented-stat-badge__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 50%;
+  min-height: 0;
+  padding: 0 calc(var(--sc-height) * 0.272727);
+  white-space: nowrap;
+  font-family: var(--sc-font);
+  font-size: calc(var(--sc-font-size) * 0.42);
+  font-weight: var(--sc-weight, 1000);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: calc(var(--sc-text-stroke, 1px) * 0.55) currentColor;
+  paint-order: stroke fill;
+}
+
+.sc-segmented-stat-badge__top {
+  border-bottom: var(--sc-stroke) solid var(--sc-border);
+  color: #000;
+}
+
+.sc-segmented-stat-badge__seg[data-tone="coral"] .sc-segmented-stat-badge__top {
+  background: var(--sc-secondary);
+}
+.sc-segmented-stat-badge__seg[data-tone="yellow"] .sc-segmented-stat-badge__top {
+  background: var(--sc-accent-tone, #ffda47);
+}
+.sc-segmented-stat-badge__seg[data-tone="cyan"] .sc-segmented-stat-badge__top {
+  background: var(--sc-primary);
+}
+
+.sc-segmented-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+.sc-segmented-stat-badge[data-bottom="black"] .sc-segmented-stat-badge__bottom {
+  background: #000;
+  color: #fff;
+}
+
+/* Black tops + colored text */
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="coral"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-secondary);
+}
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="yellow"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-accent-tone, #ffda47);
+}
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__seg[data-tone="cyan"] .sc-segmented-stat-badge__top {
+  background: #000;
+  color: var(--sc-primary);
+}
+
+.sc-segmented-stat-badge[data-top="black"] .sc-segmented-stat-badge__bottom {
+  background: #fff;
+  color: #000;
+}
+
+.sc-split-stat-specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--sc-height) * 0.181818);
+}
+.sc-split-stat-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--sc-height) * 0.090909);
+}
