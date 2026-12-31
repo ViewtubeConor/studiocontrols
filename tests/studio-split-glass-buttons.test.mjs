@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 test("the four original canonical split-button layouts render first without glass overrides", async () => {
   const app = await read("../app.js");
   const base = app.indexOf("ORIGINAL SPLIT BUTTONS · CANONICAL");
-  const experiments = app.indexOf("GLOSSY CLIP VARIANTS · EXPERIMENTAL");
+  const experiments = app.indexOf("SELECTED GLOSSY CLIP VARIANTS · 14 APPROVED COMBINATIONS");
   assert.ok(base >= 0 && experiments > base);
   assert.match(app.slice(base, experiments), /SPLITS\.map\(\(split\) =>[\s\S]*?make\(split\)/);
   assert.match(app, /const SPLITS = \["none", "left", "right", "double"\]/);
