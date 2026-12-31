@@ -28,7 +28,7 @@ test("glossy fill bars use the source play, pause and replay progress interactio
   assert.match(renderer, /requestAnimationFrame/);
   assert.match(renderer, /cancelAnimationFrame/);
   assert.match(renderer, /dataset\.animating/);
-  assert.match(renderer, /data-fillbar-state/);
+  assert.match(renderer, /dataset\.fillbarState/);
   assert.match(renderer, /paused/);
   assert.match(renderer, /done/);
   assert.match(renderer, /aria-valuenow/);
