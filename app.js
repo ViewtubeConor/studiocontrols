@@ -116,13 +116,13 @@ const StudioTextInput = (id) => `
     <div class="sc-input-variant-group" data-variant-group="standard-input">
       <div class="sc-family-versions">STANDARD TEXT INPUT · NONE · LEFT · RIGHT · DOUBLE</div>
       <div class="sc-input-variants">
-        ${SPLITS.map((split) => `<div class="sc-input-row">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
+        ${SPLITS.map((split) => `<div class="sc-input-row" data-split="${split}">${inputField(`${id}-${split}-simple`, "simple", split)}</div>`).join("")}
       </div>
     </div>
     <div class="sc-input-variant-group" data-variant-group="editable-badge">
       <div class="sc-family-versions">EDITABLE BADGE · NONE · LEFT · RIGHT · DOUBLE</div>
       <div class="sc-input-variants">
-        ${SPLITS.map((split) => `<div class="sc-input-row">${editableBadgeInputField(`${id}-editable-badge-${split}`, split)}</div>`).join("")}
+        ${SPLITS.map((split) => `<div class="sc-input-row" data-split="${split}">${editableBadgeInputField(`${id}-editable-badge-${split}`, split)}</div>`).join("")}
       </div>
     </div>
     ${StudioGlossyEditableInput(id)}
