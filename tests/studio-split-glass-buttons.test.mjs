@@ -16,16 +16,17 @@ test("the four original canonical split-button layouts render first without glas
   assert.match(app, /const variantAttrs = variant \?[^;]*data-glass-variant/);
 });
 
-test("all ten source-derived clip faces are rendered in all four split arrangements", async () => {
+test("all ten source-derived clip faces remain defined while only fourteen selected layouts render", async () => {
   const app = await read("../app.js");
-  const gallery = app.slice(app.indexOf("GLOSSY CLIP VARIANTS · EXPERIMENTAL"));
-  assert.match(gallery, /GLASS_BUTTON_VARIANTS\.flatMap/);
-  assert.match(gallery, /SPLITS\.map\(\(split\) =>[\s\S]*?make\(split, variant\.id\)/);
+  const gallery = app.slice(app.indexOf("SELECTED GLOSSY CLIP VARIANTS"));
+  assert.match(gallery, /GLASS_BUTTON_SELECTION\.map/);
+  assert.doesNotMatch(gallery, /GLASS_BUTTON_VARIANTS\.flatMap/);
   for (const label of [
     "VOL IV CANON", "DARK TRIM PRO", "SPECTRUM MONTAGE", "AUDIO WAVE",
     "CHAPTER CLIP", "THUMBNAIL CLIP", "STATUS CLIP", "RANGE CLIP",
     "KEYFRAME CLIP", "MINIMAL GLASS"
-  ]) assert.ok(app.includes(label), `missing ${label}`);
+  ]) assert.ok(app.includes(label), `missing source face ${label}`);
+  assert.match(app, /FOURTEEN SELECTED GLOSSY COMBINATIONS/);
 });
 
 test("canonical and glossy primary labels use global typography and text-format tokens", async () => {
@@ -100,7 +101,50 @@ test("the standalone reference shows the four original and forty experimental la
   const html = await read("../reference-html/buttons/studio-split-glass-variants.html");
   assert.match(html, /id="baseRows"/);
   assert.match(html, /id="glassRows"/);
-  assert.match(html, /for\(const split of layouts\)/);
-  assert.match(html, /for\(const variant of variants\)for\(const split of layouts\)/);
+  assert.match(html, /const selected=\["1B","2B","3A","3B","3D","4B","5B","6B","7B","8D","9A","10A","10B","10D"\]/);
+  assert.match(html, /for\(const code of selected\)/);
   assert.match(html, /\.button\[data-split="left"\] \.face,\.button\[data-split="double"\] \.face\{grid-column:2\}/);
+});
+
+
+test("glossy gallery retains only the requested variant/layout combinations", async () => {
+  const app = await read("../app.js");
+  assert.match(app, /GLASS_BUTTON_SELECTION/);
+  for (const code of ["1B","2B","3A","3B","3D","4B","5B","6B","7B","8D","9A","10A","10B","10D"]) {
+    assert.ok(app.includes('"'+code+'"'), `missing retained glossy specimen ${code}`);
+  }
+  assert.match(app, /const SPLIT_LAYOUT_CODES = Object\.freeze\(\{ A:"none", B:"left", C:"right", D:"double" \}\)/);
+});
+
+test("glossy split dividers remain black and independent of focus-mode decoration", async () => {
+  const css = await read("../studio-controls.css");
+  assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-rail\[data-rail="start"\][\s\S]*?border-right:2px solid #000/);
+  assert.match(css, /\.sc-button\[data-glass-variant\] > \.sc-rail\[data-rail="end"\][\s\S]*?border-left:2px solid #000/);
+  assert.match(css, /\.sc-button\[data-glass-variant\]:is\(:focus,:focus-visible,:focus-within\)[\s\S]*?border-color:#000/);
+  assert.match(css, /data-glass-variant="10"/);
+});
+
+test("glossy editable input uses a sliding cover and restores the field on blur", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  assert.match(app, /data-glass-input-cover/);
+  assert.match(app, /data-glass-editable-input/);
+  assert.match(app, /data-glass-input-shell/);
+  assert.match(css, /\.sc-glass-input-cover[\s\S]*?transform:translateX\(-100%\)/);
+  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?sc-glass-input-cover/);
+  assert.match(app, /data-glass-input-revealed/);
+});
+
+test("four glossy fill-bar designs expose accessible progress and reversible fill state", async () => {
+  const app = await read("../app.js");
+  const css = await read("../studio-controls.css");
+  for (const variant of ["prism","segmented","liquid","sweep"]) {
+    assert.ok(app.includes(`data-fillbar-variant="${variant}"`), `missing ${variant} fill bar`);
+  }
+  assert.match(app, /role="progressbar"/);
+  assert.match(app, /aria-valuenow/);
+  assert.match(app, /data-glossy-fillbar/);
+  assert.match(app, /fillBar\.dataset\.value/);
+  assert.match(css, /\.sc-glossy-fillbar__fill/);
+  assert.match(css, /prefers-reduced-motion:reduce[\s\S]*?sc-glossy-fillbar/);
 });
