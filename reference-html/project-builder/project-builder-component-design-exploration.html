@@ -1,0 +1,264 @@
+<!doctype html>
+<!--
+  Project Builder Component Design Exploration
+  Purpose: Three-direction, reusable Studio Controls design study for Project Builder.
+  Source: ViewtubeConor/studiocontrols canonical tokens + Project Builder functional brief.
+  Date: 2027-01-01
+  Status: Exploratory reference only; no production component is implemented here.
+  Note: The earlier project-builder-workspace.html artifact was not retrievable during this audit.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — Project Builder Design Exploration</title>
+<style>
+:root{
+ color-scheme:light;
+ --sc-font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --pair-a:#36E0F6;--pair-b:#FF7F6B;
+ --sc-primary:var(--pair-a);--sc-secondary:var(--pair-b);
+ --sc-border:#000;--sc-body:#fff;--sc-weight:1000;--sc-case:uppercase;--sc-tracking:0;
+ --sc-height:44px;--sc-stroke:3px;--sc-radius:6px;--sc-font-size:38px;--sc-icon-size:38px;--sc-focus:1.95px;
+ --sc-space:4px;--sc-stroke-scale:1;
+ --rail-size:calc(var(--sc-height) - 2 * var(--sc-stroke));
+ --rail-track:calc(var(--rail-size) + var(--sc-stroke));
+ --ui-type:clamp(8px,calc(var(--sc-font-size)*.34),30px);
+ --ui-small:clamp(7px,calc(var(--sc-font-size)*.25),22px);
+ --ui-large:clamp(11px,calc(var(--sc-font-size)*.52),42px);
+ --focus-ring:0 0 0 var(--sc-focus) var(--sc-primary);
+ font-family:var(--sc-font);font-weight:var(--sc-weight);text-transform:var(--sc-case);letter-spacing:var(--sc-tracking);
+ background:#fff;color:#000;
+}
+:root[data-size="micro"]{--sc-height:12px;--sc-stroke:1px;--sc-radius:2px;--sc-font-size:10px;--sc-icon-size:10px;--sc-focus:.65px}
+:root[data-size="mini"]{--sc-height:20px;--sc-stroke:1.5px;--sc-radius:3px;--sc-font-size:17.5px;--sc-icon-size:17.5px;--sc-focus:.975px}
+:root[data-size="compact"]{--sc-height:28px;--sc-stroke:2px;--sc-radius:4px;--sc-font-size:24px;--sc-icon-size:24px;--sc-focus:1.3px}
+:root[data-size="medium"]{--sc-height:36px;--sc-stroke:3px;--sc-radius:6px;--sc-font-size:30px;--sc-icon-size:30px;--sc-focus:1.95px}
+:root[data-size="standard"]{--sc-height:44px;--sc-stroke:3px;--sc-radius:6px;--sc-font-size:38px;--sc-icon-size:38px;--sc-focus:1.95px}
+:root[data-size="supreme"]{--sc-height:60px;--sc-stroke:3px;--sc-radius:6px;--sc-font-size:52px;--sc-icon-size:52px;--sc-focus:1.95px}
+:root[data-size="macro"]{--sc-height:76px;--sc-stroke:5px;--sc-radius:8px;--sc-font-size:66px;--sc-icon-size:66px;--sc-focus:3.25px}
+:root[data-size="titanic"]{--sc-height:92px;--sc-stroke:6px;--sc-radius:12px;--sc-font-size:80px;--sc-icon-size:80px;--sc-focus:3.9px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:var(--sc-focus) solid var(--sc-primary);outline-offset:2px}
+:root[data-focus-mode="glow"] :focus-visible{outline:0;box-shadow:0 0 0 calc(var(--sc-focus)*1.8) color-mix(in srgb,var(--sc-primary) 65%,transparent)}
+:root[data-focus-mode="both"] :focus-visible{outline:var(--sc-focus) solid var(--sc-primary);box-shadow:0 0 0 calc(var(--sc-focus)*1.8) color-mix(in srgb,var(--sc-primary) 45%,transparent)}
+.page{max-width:1600px;margin:0 auto;padding:24px}
+.kicker{font-size:var(--ui-small);letter-spacing:.08em}
+h1{font-size:clamp(22px,4vw,44px);line-height:1;margin:8px 0 10px}
+h2{font-size:clamp(17px,2vw,24px);margin:0 0 8px}
+p{font-size:var(--ui-type);line-height:1.35;margin:6px 0}
+.muted{opacity:.66}
+.header{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:var(--sc-stroke) solid #000;padding:16px 0 20px}
+.header-copy{max-width:850px}
+.header-meta{font-size:var(--ui-small);text-align:right;max-width:220px}
+.settings{position:sticky;top:0;z-index:50;background:#fff;border-bottom:var(--sc-stroke) solid #000;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.setting{display:flex;flex-direction:column;gap:4px;min-width:112px;flex:1}
+.setting label,.eyebrow{font-size:var(--ui-small);letter-spacing:.06em}
+.setting select,.setting input{width:100%;min-height:var(--sc-height);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:#fff;padding:4px 8px;font-size:var(--ui-small);font-weight:1000}
+.pair-preview{display:flex;gap:4px;align-items:center}
+.swatch{width:18px;height:18px;border:1px solid #000;background:var(--sc-primary)}
+.swatch.secondary{background:var(--sc-secondary)}
+.tier-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:16px 0 24px}
+.tier-sample{border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);padding:7px 4px;text-align:center;background:#fff;min-width:0}
+.tier-sample strong{display:block;font-size:var(--ui-small)}
+.tier-sample span{display:block;font-size:9px;opacity:.65}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 12px;padding-bottom:8px;border-bottom:2px solid #000}
+.section-head p{max-width:600px}
+.audit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.audit-stat{border:var(--sc-stroke) solid #000;padding:12px;border-radius:var(--sc-radius)}
+.audit-stat strong{font-size:clamp(22px,3vw,36px);display:block}
+.audit-stat span{font-size:var(--ui-small)}
+.audit-note{margin:12px 0;padding:12px;border-left:calc(var(--sc-stroke)*2) solid var(--sc-secondary);background:#fff}
+.filterbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.filterbar button,.action,.choice{border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:#fff;min-height:var(--sc-height);padding:5px 10px;font-size:var(--ui-small);font-weight:1000}
+.filterbar button[aria-pressed="true"],.choice[aria-pressed="true"]{background:var(--sc-primary)}
+.component{border-top:var(--sc-stroke) solid #000;padding:18px 0 22px;scroll-margin-top:100px}
+.component-head{display:flex;justify-content:space-between;gap:18px;align-items:start}
+.component-head .summary{max-width:850px}
+.component-meta{font-size:var(--ui-small);text-align:right;min-width:130px}
+.directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.direction{border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:#fff;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.direction-top{padding:9px 10px;border-bottom:2px solid #000;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.direction-top strong{font-size:var(--ui-small)}
+.direction-top span{font-size:9px;opacity:.65}
+.preview{padding:12px;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#fff}
+.direction[data-direction="B"] .preview{background:color-mix(in srgb,var(--sc-secondary) 10%,white)}
+.direction[data-direction="C"] .preview{background:color-mix(in srgb,var(--sc-primary) 9%,white)}
+.direction-bottom{padding:9px 10px;border-top:2px solid #000;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.direction-bottom p{font-size:10px;margin:0;opacity:.7}
+.choice{min-height:34px;padding:4px 8px}
+.choice[aria-pressed="true"]{background:var(--sc-primary)}
+.unit{border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:#fff;overflow:hidden}
+.unit-head{min-height:var(--sc-height);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;border-bottom:var(--sc-stroke) solid #000}
+.unit-title{font-size:var(--ui-type);line-height:1.05}
+.unit-copy{font-size:var(--ui-small);line-height:1.3}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:calc(var(--sc-height)*.72);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);padding:3px 7px;font-size:var(--ui-small);background:var(--sc-secondary)}
+.primary{background:var(--sc-primary)}
+.secondary{background:var(--sc-secondary)}
+.face{background:var(--sc-primary)}
+.face-b{background:var(--sc-secondary)}
+.split{display:grid;grid-template-columns:var(--rail-track) minmax(0,1fr);min-height:var(--sc-height);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);overflow:hidden}
+.rail{min-width:var(--rail-track);width:var(--rail-track);min-height:var(--sc-height);display:grid;place-items:center;border-right:var(--sc-stroke) solid #000;background:var(--sc-secondary);font-size:var(--ui-type)}
+.split-content{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;min-width:0;font-size:var(--ui-type)}
+.split-content small{font-size:var(--ui-small);opacity:.65}
+.field{width:100%;min-height:var(--sc-height);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);padding:6px 9px;text-align:left;background:#fff;font-size:var(--ui-type)}
+.action{background:var(--sc-primary)}
+.action.secondary-action{background:var(--sc-secondary)}
+.row{display:flex;align-items:center;gap:8px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:6px}
+.bar{height:calc(var(--sc-height)*.34);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);overflow:hidden;background:#fff}
+.bar>i{display:block;width:68%;height:100%;background:var(--sc-secondary)}
+.media{aspect-ratio:16/9;width:100%;background:var(--sc-primary);border:var(--sc-stroke) solid #000;display:grid;place-items:center;font-size:var(--ui-large);font-weight:1000}
+.media.small{max-width:115px}
+.dot{width:calc(var(--sc-height)*.32);height:calc(var(--sc-height)*.32);border-radius:50%;border:var(--sc-stroke) solid #000;background:var(--sc-primary);flex:none}
+.spine{border-left:calc(var(--sc-stroke)*2) solid var(--sc-secondary);padding-left:10px}
+.grid-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.day{min-height:calc(var(--sc-height)*1.8);border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);padding:4px;display:flex;flex-direction:column;gap:4px;font-size:var(--ui-small)}
+.day.active{background:var(--sc-primary)}
+.day i{height:5px;background:var(--sc-secondary);border:1px solid #000}
+.time{font-size:var(--ui-large);line-height:1}
+.stage{display:flex;align-items:center;gap:6px}
+.stage b{width:var(--sc-height);height:var(--sc-height);display:grid;place-items:center;border:var(--sc-stroke) solid #000;border-radius:var(--sc-radius);background:var(--sc-primary);font-size:var(--ui-type);flex:none}
+.tool-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #000;padding:7px 0}
+.tool-row:last-child{border:0}
+.calendar-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calendar-mini span{min-height:22px;border:1px solid #000;text-align:center;font-size:9px;padding:3px}
+.calendar-mini span.sel{background:var(--sc-primary)}
+.state-label{font-size:9px;letter-spacing:.06em;opacity:.7}
+.state-controls{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.state-controls button{border:1px solid #000;background:#fff;padding:4px 7px;font-size:9px;font-weight:1000}
+.state-controls button[aria-pressed="true"]{background:var(--sc-secondary)}
+.component-state{font-size:var(--ui-small);margin-top:8px}
+.compliance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.compliance article{border:2px solid #000;padding:10px}
+.compliance strong{font-size:var(--ui-type)}
+.footer{margin-top:30px;border-top:var(--sc-stroke) solid #000;padding:14px 0;font-size:var(--ui-small)}
+:root[data-text-format="two-line"] .unit-title{max-width:13ch}
+:root[data-text-format="two-line"] .unit-copy{max-width:24ch}
+:root[data-text-format="title-subtitle"] .unit-title{font-weight:800}
+:root[data-text-format="title-subtitle"] .unit-copy{font-weight:800;opacity:.7}
+:root[data-stroke="reduced"]{--sc-stroke-scale:.75}
+:root[data-stroke="increased"]{--sc-stroke-scale:1.25}
+:root[data-stroke="reduced"] .unit,:root[data-stroke="reduced"] .split,:root[data-stroke="reduced"] .field,:root[data-stroke="reduced"] .pill,:root[data-stroke="reduced"] .action,:root[data-stroke="reduced"] .day{border-width:calc(var(--sc-stroke)*.75)}
+:root[data-stroke="increased"] .unit,:root[data-stroke="increased"] .split,:root[data-stroke="increased"] .field,:root[data-stroke="increased"] .pill,:root[data-stroke="increased"] .action,:root[data-stroke="increased"] .day{border-width:calc(var(--sc-stroke)*1.25)}
+@media(max-width:900px){.directions{grid-template-columns:1fr}.direction{display:grid;grid-template-columns:1fr}.preview{min-height:130px}.component-head{display:block}.component-meta{text-align:left}.audit-grid{grid-template-columns:repeat(2,1fr)}.compliance{grid-template-columns:1fr}.page{padding:14px}}
+@media(max-width:520px){.tier-strip{grid-template-columns:repeat(4,1fr)}.header{display:block}.header-meta{text-align:left}.settings{position:relative}.setting{min-width:calc(50% - 8px)}.grid-days{gap:2px}.day{min-height:52px}.page{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="header">
+ <div class="header-copy"><div class="kicker">STUDIO CONTROLS / PROJECT BUILDER / DESIGN STUDY 01</div><h1>COMPONENT DESIGN EXPLORATION</h1><p>THREE DISTINCT SOLUTIONS FOR EACH VERIFIED DESIGN GAP. ONE CANONICAL STUDIO CONTROLS FOUNDATION.</p></div>
+ <div class="header-meta">EXPLORATORY ONLY<br>NO PRODUCTION COMPONENTS<br>REVIEW BEFORE IMPLEMENTATION</div>
+</header>
+<nav class="settings" aria-label="Global design settings">
+ <div class="setting"><label for="tier">GLOBAL SIZE</label><select id="tier"><option value="micro">MICRO · 12</option><option value="mini">MINI · 20</option><option value="compact">COMPACT · 28</option><option value="medium">MEDIUM · 36</option><option value="standard" selected>STANDARD · 44</option><option value="supreme">SUPREME · 60</option><option value="macro">MACRO · 76</option><option value="titanic">TITANIC · 92</option></select></div>
+ <div class="setting"><label for="pairA">PAIR A / PRIMARY</label><select id="pairA"><option value="#FA618A">ROSE</option><option value="#FF7F6B">CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6" selected>CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select></div>
+ <div class="setting"><label for="pairB">PAIR B / SECONDARY</label><select id="pairB"><option value="#FA618A">ROSE</option><option value="#FF7F6B" selected>CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6">CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select></div>
+ <div class="setting"><label for="textFormat">TEXT FORMAT</label><select id="textFormat"><option value="one-line">ONE LINE</option><option value="two-line">TWO-LINE</option><option value="title-subtitle">TITLE / SUBTITLE</option></select></div>
+ <div class="setting"><label for="focusMode">FOCUS MODE</label><select id="focusMode"><option value="stroke">STROKE</option><option value="glow">OUTER GLOW</option><option value="both">STROKE + GLOW</option></select></div>
+ <div class="setting"><label for="strokeMode">STROKE</label><select id="strokeMode"><option value="default">GLOBAL</option><option value="reduced">REDUCED</option><option value="increased">INCREASED</option></select></div>
+ <div class="setting"><label>ACTIVE PAIRS</label><div class="pair-preview"><i class="swatch"></i><i class="swatch secondary"></i><span class="eyebrow">A / B</span></div></div>
+</nav>
+<section aria-labelledby="tier-heading"><div class="section-head"><div><h2 id="tier-heading">EIGHT-TIER REFERENCE</h2><p class="muted">SELECT A GLOBAL TIER ABOVE. INTERNAL CONTROL HEIGHT, STROKE, TYPE AND RAIL DIMENSIONS RESPOND.</p></div></div><div class="tier-strip">
+ <div class="tier-sample" style="--h:12px"><strong>MICRO</strong><span>12 / 1</span></div><div class="tier-sample"><strong>MINI</strong><span>20 / 1.5</span></div><div class="tier-sample"><strong>COMPACT</strong><span>28 / 2</span></div><div class="tier-sample"><strong>MEDIUM</strong><span>36 / 3</span></div><div class="tier-sample"><strong>STANDARD</strong><span>44 / 3</span></div><div class="tier-sample"><strong>SUPREME</strong><span>60 / 3</span></div><div class="tier-sample"><strong>MACRO</strong><span>76 / 5</span></div><div class="tier-sample"><strong>TITANIC</strong><span>92 / 6</span></div>
+</div></section>
+<section aria-labelledby="audit-heading"><div class="section-head"><div><h2 id="audit-heading">AUDIT OVERVIEW</h2><p class="muted">SOURCE-LED REUSE FIRST. COUNTS DESCRIBE THIS INITIAL DESIGN SCOPE, NOT A COMPLETE PROTOTYPE PARITY SIGN-OFF.</p></div></div>
+<div class="audit-grid"><div class="audit-stat"><strong>13</strong><span>DESIGN GAPS IN GALLERY</span></div><div class="audit-stat"><strong>3</strong><span>CONCEPTS PER GAP</span></div><div class="audit-stat"><strong>8</strong><span>GLOBAL SIZE TIERS</span></div><div class="audit-stat"><strong>12</strong><span>CANONICAL PALETTE FAMILIES</span></div></div>
+<div class="audit-note"><strong>REUSE BEFORE CREATION.</strong><p>Existing buttons, fields, rails, badges, progress bars, checklists, thumbnails, Vault grids, Publisher Bar, AI components, overlays and Toolbox modules remain canonical. The gallery explores Project Builder-specific semantics and compositions only.</p></div>
+<div class="audit-note"><strong>PROTOTYPE PARITY LIMITATION.</strong><p>The prior `project-builder-workspace.html` artifact was not available in this execution environment or in the Library search. The gallery uses the recorded functional outline and the supplied brief. Restore the original artifact before marking the audit complete.</p></div>
+</section>
+<section aria-labelledby="gallery-heading"><div class="section-head"><div><h2 id="gallery-heading">THREE-DIRECTION DESIGN GALLERY</h2><p class="muted">A / DIRECT & FUNCTIONAL · B / EXPRESSIVE & DISTINCTIVE · C / ALTERNATIVE & EXPERIMENTAL. NONE IS PRESELECTED.</p></div></div>
+<div class="filterbar" id="filters" aria-label="Filter components"><button data-filter="all" aria-pressed="true">ALL COMPONENTS</button><button data-filter="identity" aria-pressed="false">IDENTITY</button><button data-filter="planning" aria-pressed="false">PLANNING</button><button data-filter="ai" aria-pressed="false">AI REVIEW</button><button data-filter="calendar" aria-pressed="false">CALENDAR</button><button data-filter="publishing" aria-pressed="false">PUBLISHING</button><button data-filter="tools" aria-pressed="false">STUDIO HUB</button></div>
+<div id="gallery"></div>
+</section>
+<section aria-labelledby="compliance-heading"><div class="section-head"><div><h2 id="compliance-heading">DESIGN-SYSTEM COMPLIANCE</h2><p class="muted">GLOBAL SETTINGS APPLY TO THE SPECIMENS. PRODUCTION COMPLIANCE STILL REQUIRES CANONICAL SOURCE INTEGRATION AND BROWSER VERIFICATION.</p></div></div>
+<div class="compliance"><article><strong>GLOBAL FOUNDATION</strong><p>White surface, black outline/type, Inter, uppercase conventions, Pair A/B semantic roles, shared focus and stroke.</p></article><article><strong>SIZE INTEGRITY</strong><p>All eight source metrics drive internal controls, type, rails and geometry. No transform/zoom-based scaling.</p></article><article><strong>COMPOSITION OWNERSHIP</strong><p>Production compositions require immutable reference tier, explicit policy, immutable child tiers and property-scoped fixed exceptions.</p></article></div>
+</section>
+<footer class="footer">STUDIO CONTROLS · PROJECT BUILDER DESIGN EXPLORATION · EXPLORATORY REFERENCE ONLY · DO NOT TREAT AS PRODUCTION SOURCE</footer>
+</main>
+<script>
+const root=document.documentElement;
+const tier=document.querySelector("#tier"),pairA=document.querySelector("#pairA"),pairB=document.querySelector("#pairB"),textFormat=document.querySelector("#textFormat"),focusMode=document.querySelector("#focusMode"),strokeMode=document.querySelector("#strokeMode");
+function applySettings(){root.dataset.size=tier.value;root.style.setProperty("--pair-a",pairA.value);root.style.setProperty("--pair-b",pairB.value);root.dataset.textFormat=textFormat.value;root.dataset.focusMode=focusMode.value;root.dataset.stroke=strokeMode.value;}
+[tier,pairA,pairB,textFormat,focusMode,strokeMode].forEach(x=>x.addEventListener("change",applySettings));applySettings();
+const specs=[
+{id:"identity",group:"identity",name:"PROJECT IDENTITY CARD",classify:"MISSING COMPOUND",desc:"Identify one project and its current context using its title, media, status and linked work.",reuse:"Thumbnail Container · Field Labels · Badges · shared rails",states:"Default · selected · missing media · archived",a:"Operational identity strip",b:"Media-led project dossier",c:"Project spine / indexed record"},
+{id:"selector",group:"identity",name:"PROJECT SELECTOR",classify:"MISSING COMPONENT / VARIANT",desc:"Switch the active project while preserving enough identity to prevent selecting the wrong record.",reuse:"Dropdown · segmented selector · project identity preview",states:"Closed · expanded · selected · empty · disabled",a:"Searchable identity dropdown",b:"Visual project switcher",c:"Command-style project index"},
+{id:"thumbnail-rail",group:"identity",name:"THUMBNAIL ACTION RAIL",classify:"MISSING VARIANT",desc:"Expose media actions such as inspect, replace, open and edit without creating new rail geometry.",reuse:"Canonical square icon rails · split geometry · Thumbnail Container",states:"Default · hover · focus · disabled · active",a:"Inline split action rail",b:"Media-edge action stack",c:"Contextual action sequence"},
+{id:"context",group:"identity",name:"PROJECT CONTEXT INDICATOR",classify:"MISSING ELEMENT / BADGE VARIANT",desc:"Communicate lifecycle, readiness, category, binding or relationship context in compact and nested surfaces.",reuse:"Badges · spectrum tags · labels · Pair A/B",states:"Neutral · active · blocked · stale · success",a:"Compact semantic indicators",b:"Layered context ribbon",c:"Key/value context markers"},
+{id:"task",group:"planning",name:"PROJECT TASK ITEM",classify:"MISSING COMPONENT",desc:"Present one actionable task with completion, priority, deadline, owner and blocker context where supported.",reuse:"Interactive Checklist · Kanban · badges · initials rail · date controls",states:"Open · active · complete · blocked · overdue",a:"Dense task row",b:"Priority-forward task unit",c:"Next-action timeline"},
+{id:"suggestion",group:"ai",name:"AI SUGGESTION REVIEW",classify:"MISSING COMPOUND",desc:"Inspect generated work and explicitly accept, dismiss or defer it without confusing suggestions with accepted project data.",reuse:"AI components · text fields · badges · buttons · overlays",states:"Generating · review · accepted · dismissed · stale · error",a:"Review panel",b:"Evidence-led comparison",c:"Sequential triage queue"},
+{id:"generation",group:"ai",name:"GENERATION STATUS",classify:"MISSING ELEMENT",desc:"Communicate generation progress, completion, failure and retry availability as meaningful operational states.",reuse:"Badges · FillBar · status Elements · action rails",states:"Queued · generating · complete · failed · cancelled",a:"Compact status line",b:"Progress-forward meter",c:"Stepwise generation trace"},
+{id:"calendar-day",group:"calendar",name:"CALENDAR DAY",classify:"MISSING COMPONENT",desc:"Represent a date in month context with selection, today, event count and accessible event summaries.",reuse:"Calendar event chip · badges · typography · shared geometry",states:"Default · today · selected · has events · disabled",a:"Classic day cell",b:"Event-rich date tile",c:"Micro-agenda day"},
+{id:"agenda",group:"calendar",name:"AGENDA / EVENT ITEM",classify:"MISSING COMPONENT",desc:"Identify one scheduled or unscheduled event with time, project, type, status and supported rescheduling action.",reuse:"Calendar event chip · thumbnail · badges · rails · buttons",states:"Scheduled · unscheduled · selected · overdue · blocked",a:"Compact agenda row",b:"Time-led event marker",c:"Temporal sequence item"},
+{id:"calendar",group:"calendar",name:"PROJECT CALENDAR SURFACE",classify:"COMPOSITION GAP",desc:"Present the shared event stream in month, week and agenda contexts; open events and reschedule only where supported.",reuse:"Publisher Bar · Calendar Event Chip · Project identity · badges",states:"Month · week · agenda · selected · empty · loading · error",a:"Month-first calendar",b:"Workload map",c:"Agenda-first timeline"},
+{id:"lifecycle",group:"publishing",name:"CONTENTBUILD LIFECYCLE STEP",classify:"MISSING ELEMENT / STEP INDICATOR",desc:"Explain one lifecycle stage, its state, output, dependencies and next available action.",reuse:"Badges · labels · rails · progress Elements · modules",states:"Not started · active · complete · blocked · skipped · error",a:"Clear stage step",b:"Stage identity marker",c:"Dependency ledger"},
+{id:"readiness",group:"publishing",name:"PUBLISHING READINESS",classify:"MISSING COMPOUND",desc:"Summarize required gates, blockers, schedule and binding state for the canonical Video Package.",reuse:"Interactive Checklist · FillBar · stat grid · badges · Publisher Bar",states:"Ready · needs attention · blocked · scheduled · published",a:"Gate checklist summary",b:"Readiness overview",c:"Blocker-first decision"},
+{id:"tool",group:"tools",name:"SPECIALIST TOOL LAUNCHER",classify:"MISSING COMPONENT / COMPOUND",desc:"Keep each specialist tool independently discoverable, explain its capability and launch it with project context.",reuse:"Toolbox/Subtoolbox · buttons · badges · labels · overlays",states:"Available · active · blocked · launching · handed off · error",a:"Direct launch directory",b:"Capability-led specialist",c:"Dependency-aware handoff"}
+];
+function unitHead(title,sub=""){return '<div class="unit-head"><div class="unit-title">'+title+'</div>'+(sub?'<span class="pill">'+sub+'</span>':'')+'</div>'}
+function demo(id,d){
+const A=d==="A",B=d==="B",C=d==="C";
+switch(id){
+case "identity": return A?'<div class="unit">'+unitHead('PROJECT / 024','ACTIVE')+'<div class="row" style="padding:8px"><div class="media small">MV</div><div class="stack" style="flex:1"><b class="unit-title">THE LOST EXPEDITION</b><span class="unit-copy">HISTORY SERIES · 12 ASSETS</span><span class="pill primary">CONTENT BUILD ACTIVE</span></div><button class="action">OPEN</button></div></div>':B?'<div class="unit"><div class="media">THE LOST EXPEDITION</div><div class="row" style="padding:8px;justify-content:space-between"><div><b class="unit-title">PROJECT 024</b><div class="unit-copy">RESEARCH → STORYBOARD → PACKAGE</div></div><span class="pill">IN PROGRESS</span></div><div class="bar"><i></i></div></div>':'<div class="spine stack"><span class="eyebrow">024 / PROJECT INDEX</span><b class="unit-title">THE LOST EXPEDITION</b><span class="unit-copy">OWNER: CREATOR · BUILD: CB-024</span><div class="row"><span class="pill primary">ACTIVE</span><span class="pill">12 LINKED ASSETS</span></div><button class="action">INSPECT RECORD</button></div>';
+case "selector": return A?'<div class="unit">'+unitHead('ACTIVE PROJECT','3 RESULTS')+'<button class="field" aria-label="Search projects">⌕ &nbsp; THE LOST EXPEDITION</button><div class="tool-row"><b>THE LOST EXPEDITION</b><span class="pill primary">SELECTED</span></div><div class="tool-row">NAPOLEONIC CAMPAIGNS</div></div>':B?'<div class="stack"><div class="unit row" style="padding:8px"><div class="media small">01</div><div style="flex:1"><b class="unit-title">THE LOST EXPEDITION</b><div class="unit-copy">ACTIVE · 12 ASSETS</div></div><span class="pill primary">CURRENT</span></div><div class="unit row" style="padding:8px"><div class="media small">02</div><div><b>NAPOLEONIC CAMPAIGNS</b><div class="unit-copy">PLANNING</div></div></div></div>':'<div class="unit">'+unitHead('PROJECT INDEX','⌘ K')+'<div class="spine stack"><b>01 / THE LOST EXPEDITION</b><span class="unit-copy">ACTIVE · CURRENT WORKSPACE</span><b>02 / NAPOLEONIC CAMPAIGNS</b><span class="unit-copy">PLANNING · 4 OPEN TASKS</span><button class="action">SWITCH PROJECT</button></div></div>';
+case "thumbnail-rail": return A?'<div class="split"><div class="rail">IMG</div><div class="split-content">PROJECT THUMBNAIL <button class="action">EDIT</button></div></div>':B?'<div class="unit"><div class="media">PREVIEW</div><div class="row" style="padding:6px"><button class="action">INSPECT</button><button class="action secondary-action">REPLACE</button><button class="action">EDIT</button></div></div>':'<div class="stack"><div class="media">MEDIA PREVIEW</div><div class="row"><span class="pill">SOURCE</span><span class="pill primary">CURRENT</span><button class="action">OPEN VAULT</button></div><div class="unit-copy">ACTIONS FOLLOW THE SELECTED MEDIA CONTEXT.</div></div>';
+case "context": return A?'<div class="row" style="flex-wrap:wrap"><span class="pill primary">ACTIVE BUILD</span><span class="pill">DRAFT</span><span class="pill secondary">NEEDS REVIEW</span></div>':B?'<div class="unit"><div class="unit-head face"><b>PROJECT CONTEXT</b><span>CB-024</span></div><div class="row" style="padding:8px;flex-wrap:wrap"><span class="pill">RESEARCH</span><span class="pill primary">ACTIVE</span><span class="pill secondary">2 BLOCKERS</span></div></div>':'<div class="spine stack"><div class="row"><b>STATE</b><span class="pill primary">ACTIVE</span></div><div class="row"><b>PACKAGE</b><span class="pill">DRAFT</span></div><div class="row"><b>BINDING</b><span class="pill secondary">UNBOUND</span></div></div>';
+case "task": return A?'<div class="unit"><div class="row" style="padding:8px"><button class="action" data-toggle-state>DONE</button><div style="flex:1"><b class="unit-title">VERIFY PRIMARY SOURCES</b><div class="unit-copy">RESEARCH · DUE JAN 04</div></div><span class="pill secondary">HIGH</span></div></div>':B?'<div class="unit"><div class="unit-head face"><b>HIGH PRIORITY</b><span>JAN 04</span></div><div style="padding:10px"><b class="unit-title">VERIFY PRIMARY SOURCES</b><div class="bar"><i style="width:42%"></i></div><div class="row"><span class="pill">RESEARCH</span><span class="pill primary">IN PROGRESS</span></div></div></div>':'<div class="spine stack"><span class="eyebrow">NEXT ACTION / 01</span><b class="unit-title">VERIFY PRIMARY SOURCES</b><div class="unit-copy">BLOCKER: ARCHIVE ACCESS PENDING</div><div class="row"><span class="pill secondary">HIGH</span><span class="pill">JAN 04</span></div><button class="action" data-toggle-state>MARK COMPLETE</button></div>';
+case "suggestion": return A?'<div class="unit">'+unitHead('AI SUGGESTION','REVIEW REQUIRED')+'<div style="padding:8px"><b>ADD A PRIMARY-SOURCE COMPARISON</b><p class="unit-copy">RATIONALE: CURRENT DRAFT USES ONE SECONDARY SOURCE.</p><div class="row"><button class="action" data-toggle-state>ACCEPT</button><button class="action secondary-action">DISMISS</button></div></div></div>':B?'<div class="unit"><div class="unit-head face"><b>EVIDENCE-LED SUGGESTION</b><span>2 SOURCES</span></div><div class="row" style="padding:8px"><div class="stack" style="flex:1"><span class="eyebrow">CURRENT</span><b>ONE SOURCE</b></div><div class="stack" style="flex:1"><span class="eyebrow">PROPOSED</span><b>THREE SOURCES</b></div></div><div class="unit-copy" style="padding:0 8px 8px">SOURCE TRACE AND RATIONALE ARE REVIEWABLE BEFORE ACCEPTANCE.</div><div class="row" style="padding:8px"><button class="action" data-toggle-state>ACCEPT CHANGE</button><button class="action secondary-action">DISMISS</button></div></div>':'<div class="spine stack"><span class="eyebrow">REVIEW QUEUE / 03</span><b class="unit-title">SOURCE COVERAGE IMPROVEMENT</b><span class="unit-copy">EVIDENCE → RATIONALE → DECISION</span><div class="row"><span class="pill">2 SOURCES</span><span class="pill secondary">PENDING</span></div><button class="action" data-toggle-state>REVIEW NEXT</button></div>';
+case "generation": return A?'<div class="split"><div class="rail">AI</div><div class="split-content">GENERATING SUGGESTIONS <span class="pill primary">62%</span></div></div>':B?'<div class="unit">'+unitHead('GENERATION','RUN 024')+'<div style="padding:9px"><div class="row"><b>ANALYZING PROJECT EVIDENCE</b><span>62%</span></div><div class="bar"><i style="width:62%"></i></div><div class="unit-copy">3 OF 5 STEPS COMPLETE</div></div></div>':'<div class="spine stack"><div class="stage"><b>1</b><span>COLLECT CONTEXT</span><span class="pill primary">DONE</span></div><div class="stage"><b>2</b><span>ASSESS EVIDENCE</span><span class="pill">ACTIVE</span></div><div class="stage"><b>3</b><span>PREPARE REVIEW</span><span class="pill secondary">QUEUED</span></div></div>';
+case "calendar-day": return A?'<div class="day active"><b>04</b><span class="unit-copy">THU</span><i></i><i></i><small>2 EVENTS</small></div>':B?'<div class="unit"><div class="unit-head face"><b>THURSDAY 04</b><span>2 EVENTS</span></div><div style="padding:8px"><div class="tool-row">10:00 · RESEARCH REVIEW</div><div class="tool-row">15:30 · SCRIPT DEADLINE</div></div></div>':'<div class="stack"><div class="row"><b class="time">04</b><div class="stack"><b>THURSDAY</b><span class="unit-copy">2 SCHEDULED ITEMS</span></div></div><div class="spine stack"><span>10:00 RESEARCH REVIEW</span><span>15:30 SCRIPT DEADLINE</span></div></div>';
+case "agenda": return A?'<div class="unit"><div class="row" style="padding:8px"><b class="time">10:00</b><div style="flex:1"><b>RESEARCH REVIEW</b><div class="unit-copy">THE LOST EXPEDITION</div></div><span class="pill primary">SCHEDULED</span></div></div>':B?'<div class="row"><div class="unit" style="padding:8px;background:var(--sc-primary)"><b class="time">10:00</b><span class="unit-copy">JAN 04</span></div><div class="stack" style="flex:1"><b class="unit-title">RESEARCH REVIEW</b><span class="unit-copy">PROJECT 024 · MILESTONE</span></div><span class="pill">READY</span></div>':'<div class="spine stack"><div class="row"><span class="dot"></span><b>10:00 / RESEARCH REVIEW</b></div><div class="unit-copy">PROJECT 024 · SELECT TO INSPECT</div><div class="row"><span class="dot"></span><b>15:30 / SCRIPT DEADLINE</b></div></div>';
+case "calendar": return A?'<div class="unit">'+unitHead('JANUARY 2027','MONTH')+'<div style="padding:8px"><div class="calendar-mini">'+Array.from({length:35},(_,i)=>'<span class="'+([4,11,18,25].includes(i)?'sel':'')+'">'+(i<3?'':i-2)+'</span>').join('')+'</div></div></div>':B?'<div class="unit">'+unitHead('PROJECT WORKLOAD','WEEK')+'<div style="padding:8px" class="stack"><div class="tool-row"><b>MON</b><div class="bar" style="width:70%"><i style="width:80%"></i></div><span>4</span></div><div class="tool-row"><b>TUE</b><div class="bar" style="width:70%"><i style="width:44%"></i></div><span>2</span></div><div class="tool-row"><b>WED</b><div class="bar" style="width:70%"><i style="width:92%"></i></div><span>5</span></div></div></div>':'<div class="spine stack"><div class="row"><b class="time">JAN 04</b><span class="pill primary">TODAY</span></div><div class="tool-row">10:00 · RESEARCH REVIEW</div><div class="tool-row">15:30 · SCRIPT DEADLINE</div><div class="unit-copy">UNSCHEDULED · 3 ITEMS</div><button class="action">OPEN AGENDA</button></div>';
+case "lifecycle": return A?'<div class="row"><div class="stage"><b>1</b><span>RESEARCH</span></div><span>→</span><div class="stage"><b>2</b><span>SCRIPT</span></div><span>→</span><div class="stage"><b>3</b><span>PACKAGE</span></div></div>':B?'<div class="unit"><div class="unit-head face"><b>CONTENT BUILD</b><span>STAGE 2 / 5</span></div><div style="padding:8px"><b class="unit-title">SCRIPT DEVELOPMENT</b><div class="bar"><i style="width:42%"></i></div><span class="pill primary">ACTIVE</span></div></div>':'<div class="spine stack"><div class="row"><b>RESEARCH</b><span class="pill primary">COMPLETE</span></div><div class="row"><b>SCRIPT</b><span class="pill secondary">BLOCKED</span></div><div class="unit-copy">WAITING FOR PRIMARY-SOURCE REVIEW</div><div class="row"><b>VIDEO PACKAGE</b><span class="pill">LOCKED</span></div></div>';
+case "readiness": return A?'<div class="unit">'+unitHead('PUBLISHING READINESS','3 / 5')+'<div style="padding:8px" class="stack"><div class="tool-row">METADATA <span class="pill primary">READY</span></div><div class="tool-row">THUMBNAIL <span class="pill primary">READY</span></div><div class="tool-row">VIDEO FILE <span class="pill secondary">MISSING</span></div><div class="tool-row">YOUTUBE BINDING <span class="pill">UNBOUND</span></div></div></div>':B?'<div class="unit"><div class="unit-head face"><b>PACKAGE READINESS</b><span>60%</span></div><div style="padding:10px"><div class="bar"><i style="width:60%"></i></div><b class="unit-title">2 REQUIRED GATES OPEN</b><p class="unit-copy">METADATA AND THUMBNAIL ARE READY.</p><button class="action">INSPECT GATES</button></div></div>':'<div class="spine stack"><span class="pill secondary">PUBLISH HELD</span><b class="unit-title">VIDEO FILE NOT ATTACHED</b><div class="unit-copy">REQUIRED · UPLOAD CANONICAL VIDEO ASSET</div><div class="tool-row">METADATA <span>PASS</span></div><div class="tool-row">THUMBNAIL <span>PASS</span></div><div class="tool-row">YOUTUBE BINDING <span>OPEN</span></div><button class="action">RESOLVE BLOCKER</button></div>';
+case "tool": return A?'<div class="unit">'+unitHead('SPECIALIST TOOLS','3 AVAILABLE')+'<div style="padding:8px"><div class="tool-row"><b>AI BRAIN</b><button class="action">OPEN</button></div><div class="tool-row"><b>THUMBNAIL STUDIO</b><button class="action">OPEN</button></div><div class="tool-row"><b>VAULT</b><button class="action">OPEN</button></div></div></div>':B?'<div class="unit"><div class="unit-head face"><b>THUMBNAIL STUDIO</b><span>AVAILABLE</span></div><div style="padding:8px"><b class="unit-title">PACKAGE VISUAL IDENTITY</b><p class="unit-copy">CREATE, COMPARE AND REFINE THUMBNAIL ASSETS.</p><div class="row"><span class="pill">NEEDS VIDEO PACKAGE</span><button class="action">LAUNCH</button></div></div></div>':'<div class="spine stack"><span class="eyebrow">PROJECT HANDOFF</span><div class="row"><b>PROJECT 024</b><span class="pill primary">CONTEXT READY</span></div><div class="row"><span class="dot"></span><b>VAULT</b><span class="unit-copy">ASSET REFERENCES</span></div><div class="row"><span class="dot"></span><b>THUMBNAIL STUDIO</b><span class="unit-copy">PACKAGE CONTEXT</span></div><button class="action">HAND OFF TO TOOL</button></div>';
+}
+return "";
+}
+function renderComponent(s){
+const node=document.createElement("section");node.className="component";node.dataset.component=s.id;node.dataset.group=s.group;
+node.innerHTML='<div class="component-head"><div class="summary"><div class="eyebrow">'+s.classify+'</div><h2>'+s.name+'</h2><p>'+s.desc+'</p><p class="unit-copy"><b>REUSES:</b> '+s.reuse+'</p><p class="unit-copy"><b>RELEVANT STATES:</b> '+s.states+'</p></div><div class="component-meta">REVIEW<br><span class="pill">UNDECIDED</span></div></div><div class="directions"></div><div class="state-controls" aria-label="State demonstration"><span class="state-label">STATE DEMO</span><button data-state="default" aria-pressed="true">DEFAULT</button><button data-state="selected" aria-pressed="false">SELECTED</button><button data-state="disabled" aria-pressed="false">DISABLED</button><button data-state="completed" aria-pressed="false">COMPLETED</button></div><p class="component-state" aria-live="polite">CURRENT STATE: DEFAULT</p>';
+const wrap=node.querySelector(".directions");
+["A","B","C"].forEach((d,i)=>{
+const title=d==="A"?"DIRECT / FUNCTIONAL":d==="B"?"EXPRESSIVE / DISTINCTIVE":"ALTERNATIVE / EXPERIMENTAL";
+const article=document.createElement("article");article.className="direction";article.dataset.direction=d;
+article.innerHTML='<div class="direction-top"><strong>DESIGN '+d+'</strong><span>'+title+'</span></div><div class="preview">'+demo(s.id,d)+'</div><div class="direction-bottom"><p>'+([s.a,s.b,s.c][i])+'</p><button class="choice" data-choice="'+d+'" aria-pressed="false">SELECT '+d+'</button></div>';
+wrap.append(article);
+});
+return node;
+}
+const gallery=document.querySelector("#gallery");
+specs.forEach(s=>gallery.append(renderComponent(s)));
+function recordChoice(section,direction){
+const id=section.dataset.component;
+localStorage.setItem("pb-design-choice:"+id,direction);
+section.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.choice===direction)));
+const pill=section.querySelector(".component-meta .pill");pill.textContent=direction==="none"?"UNDECIDED":"PREFERRED "+direction;
+}
+document.querySelectorAll(".component").forEach(section=>{
+const saved=localStorage.getItem("pb-design-choice:"+section.dataset.component);
+if(saved)recordChoice(section,saved);
+section.addEventListener("click",e=>{
+const choice=e.target.closest("[data-choice]");
+if(choice){recordChoice(section,choice.dataset.choice);return;}
+const toggle=e.target.closest("[data-toggle-state]");
+if(toggle){toggle.setAttribute("aria-pressed",String(toggle.getAttribute("aria-pressed")!=="true"));toggle.textContent=toggle.getAttribute("aria-pressed")==="true"?"UPDATED":"ACCEPT";section.querySelector(".component-state").textContent="CURRENT STATE: "+(toggle.getAttribute("aria-pressed")==="true"?"ACTION CONFIRMED IN LOCAL DEMO":"DEFAULT");}
+const state=e.target.closest("[data-state]");
+if(state){section.querySelectorAll("[data-state]").forEach(x=>x.setAttribute("aria-pressed",String(x===state)));section.querySelector(".component-state").textContent="CURRENT STATE: "+state.dataset.state.toUpperCase();section.querySelector(".directions").dataset.demoState=state.dataset.state;}
+});
+});
+document.querySelector("#filters").addEventListener("click",e=>{
+const btn=e.target.closest("[data-filter]");if(!btn)return;
+document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+document.querySelectorAll(".component").forEach(x=>x.hidden=btn.dataset.filter!=="all"&&x.dataset.group!==btn.dataset.filter);
+});
+</script>
+</body>
+</html>
