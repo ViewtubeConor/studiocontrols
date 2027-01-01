@@ -196,7 +196,7 @@ const $=s=>document.querySelector(s);
 // Upgrade the composition actions to the canonical StudioButton primitive.
 document.querySelectorAll(".es-btn").forEach(old=>{const attrs=[...old.attributes].filter(a=>a.name!=="class"&&a.name!=="disabled");const next=StudioButton.create({label:old.textContent.trim(),size:document.documentElement.dataset.size||"standard",className:"es-btn",disabled:old.disabled,attributes:Object.fromEntries(attrs.map(a=>[a.name,a.value]))});old.replaceWith(next)});
 const canvas=$("#canvas"), overlayHost=$("#overlays"), tracks=$("#tracks"), ruler=$("#ruler");
-const duration=600, state={elements:[],selected:null,time:480,playing:false,snap:true,grid:true,preview:false,zoom:1,history:[],future:[],drag:null};
+let duration=600;const state={elements:[],selected:null,time:480,playing:false,snap:true,grid:true,preview:false,zoom:1,history:[],future:[],drag:null};
 let raf=0,lastFrame=0,videoUrl=null;
 const clone=v=>JSON.parse(JSON.stringify(v));
 const kinds={video:"VIDEO",playlist:"PLAYLIST",subscribe:"SUBSCRIBE",channel:"CHANNEL",link:"LINK"};
@@ -212,6 +212,7 @@ const saveHistory=()=>{state.history.push(clone(state.elements));if(state.histor
 const historyButtons=()=>{$("#undo").disabled=!state.history.length;$("#redo").disabled=!state.future.length};
 const selected=()=>state.elements.find(e=>e.id===state.selected)||null;
 const status=m=>$("#status").textContent=m;
+const makeButton=label=>StudioButton.create({label,size:document.documentElement.dataset.size||"standard",className:"es-btn"});
 const updateButtons=()=>{historyButtons();$("#grid").setAttribute("aria-pressed",String(state.grid));$("#snap").setAttribute("aria-pressed",String(state.snap));$("#preview").setAttribute("aria-pressed",String(state.preview));$("#canvasMode").textContent=state.preview?"PREVIEW MODE":"EDIT MODE";canvas.classList.toggle("is-preview",state.preview);canvas.classList.toggle("show-grid",state.grid&&!state.preview)};
 function makeElement(kind){const n=state.elements.length+1;const circle=kind==="subscribe"||kind==="channel";return{id:"e"+Date.now().toString(36)+n,kind,label:kinds[kind],destination:kind==="video"?"Best for viewer":kind==="playlist"?"Napoleonic Campaigns":kind==="subscribe"?"The Motion Visual":kind==="channel"?"The Motion Visual":"https://example.com",x:circle?.38:.34,y:.3,w:circle?.2:.3,h:circle?.36:.28,start:480,end:600}}
 function render(){
@@ -254,7 +255,7 @@ function renderProperties(){
  host.insertAdjacentHTML("beforeend",'<div class="es-label">ELEMENT TIMING · SECONDS</div>');
  const times=document.createElement("div");times.className="es-pair";host.append(times);
  ["start","end"].forEach(key=>{const wrap=document.createElement("div");wrap.className="es-prop";const l=document.createElement("label");l.textContent=key.toUpperCase();const inp=document.createElement("input");inp.type="number";inp.min="0";inp.max=duration;inp.step="1";inp.value=e[key];inp.addEventListener("change",()=>{saveHistory();let v=Number(inp.value);if(key==="start")e.start=Math.max(0,Math.min(v,e.end-1));else e.end=Math.max(e.start+1,Math.min(v,duration));render()});wrap.append(l,inp);times.append(wrap)});
- const actions=document.createElement("div");actions.className="es-track-actions";const dup=document.createElement("button");dup.className="es-btn";dup.textContent="DUPLICATE";dup.onclick=()=>{saveHistory();const c=clone(e);c.id="e"+Date.now().toString(36);c.x=Math.min(.8,c.x+.04);c.y=Math.min(.7,c.y+.04);state.elements.push(c);state.selected=c.id;render()};const del=document.createElement("button");del.className="es-btn";del.textContent="DELETE";del.onclick=()=>{saveHistory();state.elements=state.elements.filter(x=>x.id!==e.id);state.selected=null;render()};actions.append(dup,del);host.append(actions);
+ const actions=document.createElement("div");actions.className="es-track-actions";const dup=makeButton("DUPLICATE");dup.onclick=()=>{saveHistory();const c=clone(e);c.id="e"+Date.now().toString(36);c.x=Math.min(.8,c.x+.04);c.y=Math.min(.7,c.y+.04);state.elements.push(c);state.selected=c.id;render()};const del=makeButton("DELETE");del.onclick=()=>{saveHistory();state.elements=state.elements.filter(x=>x.id!==e.id);state.selected=null;render()};actions.append(dup,del);host.append(actions);
 }
 function select(id){state.selected=id;render()}
 function point(ev){const r=canvas.getBoundingClientRect();return{x:(ev.clientX-r.left)/r.width,y:(ev.clientY-r.top)/r.height}}
@@ -290,8 +291,8 @@ function moveRange(ev){
 }
 function endRange(){if(state.drag?.type==="timeline"){state.drag=null;render()}}
 function setTime(t){state.time=snapTime(t);$("#seek").value=state.time;$("#currentTime").textContent=fmt(state.time);const p=$("#playhead");if(p)p.style.left=(state.time/duration*100*state.zoom)+"%"}
-function togglePlay(){state.playing=!state.playing;$("#play").textContent=state.playing?"PAUSE":"PLAY";if(state.playing){lastFrame=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)}
-function tick(now){if(!state.playing)return;const dt=(now-lastFrame)/1000;lastFrame=now;setTime(state.time+dt);if(state.time>=duration){state.playing=false;$("#play").textContent="PLAY";return}raf=requestAnimationFrame(tick)}
+function togglePlay(){state.playing=!state.playing;$("#play").querySelector("[data-studio-button-label]").textContent=state.playing?"PAUSE":"PLAY";const v=$("#video");if(v.src){if(state.playing)v.play().catch(()=>{state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY"});else v.pause()}if(state.playing){lastFrame=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)}
+function tick(now){if(!state.playing)return;const dt=(now-lastFrame)/1000;lastFrame=now;const v=$("#video");setTime(v.src?v.currentTime:state.time+dt);if(state.time>=duration){state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY";return}raf=requestAnimationFrame(tick)}
 function applyTemplate(name){
  const shapes={
  one:[["video",.12,.5,.29,.31],["subscribe",.43,.51,.18,.32]],
@@ -306,8 +307,8 @@ document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()
 overlayHost.addEventListener("pointerdown",beginCanvasDrag);canvas.addEventListener("pointermove",moveCanvasDrag);canvas.addEventListener("pointerup",endCanvasDrag);canvas.addEventListener("pointercancel",endCanvasDrag);
 tracks.addEventListener("pointerdown",beginRange);window.addEventListener("pointermove",ev=>{if(state.drag?.type==="timeline")moveRange(ev)});window.addEventListener("pointerup",endRange);
 tracks.addEventListener("click",ev=>{const r=ev.target.closest(".es-range");if(r&&!state.drag)select(r.dataset.id)});
-ruler.addEventListener("click",ev=>setTime(timeAt(ev.clientX)));
-$("#seek").addEventListener("input",e=>setTime(Number(e.target.value)));$("#play").onclick=togglePlay;
+ruler.addEventListener("click",ev=>{const t=timeAt(ev.clientX);setTime(t);if($("#video").src)$("#video").currentTime=t});
+$("#seek").addEventListener("input",e=>{const t=Number(e.target.value);setTime(t);if($("#video").src)$("#video").currentTime=t});$("#play").onclick=togglePlay;
 $("#grid").onclick=()=>{state.grid=!state.grid;updateButtons()};$("#snap").onclick=()=>{state.snap=!state.snap;updateButtons()};
 $("#preview").onclick=()=>{state.preview=!state.preview;render();status(state.preview?"Preview mode · editor handles hidden":"Edit mode")};
 $("#undo").onclick=()=>{if(!state.history.length)return;state.future.push(clone(state.elements));state.elements=state.history.pop();state.selected=state.elements.some(e=>e.id===state.selected)?state.selected:state.elements[0]?.id||null;render();historyButtons();status("Undo")};
@@ -319,7 +320,7 @@ $("#tier").onchange=e=>{document.documentElement.dataset.size=e.target.value.toL
 $("#pairA").onchange=e=>document.documentElement.style.setProperty("--pair-a",e.target.value);
 $("#pairB").onchange=e=>document.documentElement.style.setProperty("--pair-b",e.target.value);
 $("#loadVideo").onclick=()=>$("#videoFile").click();
-$("#videoFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);const v=$("#video");v.src=videoUrl;canvas.dataset.hasVideo="true";v.play().then(()=>v.pause()).catch(()=>{});status("Local video loaded · playback uses the uploaded file")};
+$("#videoFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);const v=$("#video");v.src=videoUrl;canvas.dataset.hasVideo="true";v.onloadedmetadata=()=>{duration=Number.isFinite(v.duration)?v.duration:600;$("#seek").max=duration;$("#duration").textContent="/ "+fmt(duration);state.time=0;setTime(0);renderTracks()};v.onended=()=>{state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY"};v.ontimeupdate=()=>{if(!state.drag)setTime(v.currentTime)};status("Local video loaded · native playback enabled")};
 $("#save").onclick=()=>{localStorage.setItem("sc-end-screen-demo",JSON.stringify({elements:state.elements,time:state.time}));status("Saved to this browser only")};
 $("#reset").onclick=()=>{saveHistory();state.elements=clone(seed);state.selected="e1";state.time=480;state.preview=false;state.zoom=1;setTime(state.time);render();status("Demo reset · undo is available")};
 window.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.preview){state.preview=false;render()}if((e.key==="Delete"||e.key==="Backspace")&&selected()&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){const id=state.selected;saveHistory();state.elements=state.elements.filter(x=>x.id!==id);state.selected=null;render()}if(selected()&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();saveHistory();const el=selected(),step=e.shiftKey?.025:.005;if(e.key==="ArrowLeft")el.x=Math.max(0,el.x-step);if(e.key==="ArrowRight")el.x=Math.min(1-el.w,el.x+step);if(e.key==="ArrowUp")el.y=Math.max(0,el.y-step);if(e.key==="ArrowDown")el.y=Math.min(1-el.h,el.y+step);render()}});
