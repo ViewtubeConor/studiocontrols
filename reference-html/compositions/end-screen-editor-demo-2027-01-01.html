@@ -263,7 +263,7 @@ function beginCanvasDrag(ev){
  const e=state.elements.find(x=>x.id===target.dataset.id);if(!e)return;
  state.selected=e.id;const p=point(ev);const handle=ev.target.dataset.resize||null;
  state.drag={type:handle?"resize":"move",handle,id:e.id,start:p,origin:{x:e.x,y:e.y,w:e.w,h:e.h}};
- target.setPointerCapture?.(ev.pointerId);render();ev.preventDefault();
+ saveHistory();canvas.setPointerCapture?.(ev.pointerId);render();ev.preventDefault();
 }
 function moveCanvasDrag(ev){
  const d=state.drag;if(!d)return;const e=state.elements.find(x=>x.id===d.id);if(!e)return;const p=point(ev),dx=p.x-d.start.x,dy=p.y-d.start.y,o=d.origin;
@@ -273,11 +273,11 @@ function moveCanvasDrag(ev){
  renderCanvasOnly();
 }
 function renderCanvasOnly(){const e=selected();const node=overlayHost.querySelector('[data-id="'+state.selected+'"]');if(!node)return;Object.assign(node.style,{left:px(e.x)+"%",top:px(e.y)+"%",width:px(e.w)+"%",height:px(e.h)+"%"});}
-function endCanvasDrag(){if(state.drag){saveHistory();state.drag=null;render()}}
+function endCanvasDrag(){if(state.drag){state.drag=null;render()}}
 function timeAt(clientX){const r=ruler.getBoundingClientRect();return Math.max(0,Math.min(duration,(clientX-r.left)/r.width*duration))}
 function beginRange(ev){
  const range=ev.target.closest(".es-range");if(!range)return;const e=state.elements.find(x=>x.id===range.dataset.id);if(!e)return;
- state.selected=e.id;const edge=ev.target.dataset.edge||"move";state.drag={type:"timeline",edge,id:e.id,startX:ev.clientX,origin:{start:e.start,end:e.end}};render();ev.preventDefault();
+ state.selected=e.id;saveHistory();const edge=ev.target.dataset.edge||"move";state.drag={type:"timeline",edge,id:e.id,startX:ev.clientX,origin:{start:e.start,end:e.end}};render();ev.preventDefault();
 }
 function moveRange(ev){
  const d=state.drag;if(!d||d.type!=="timeline")return;const e=state.elements.find(x=>x.id===d.id);if(!e)return;
@@ -287,7 +287,7 @@ function moveRange(ev){
  else e.end=Math.max(d.origin.start+1,Math.min(duration,d.origin.end+delta));
  renderTracks();
 }
-function endRange(){if(state.drag?.type==="timeline"){saveHistory();state.drag=null;render()}}
+function endRange(){if(state.drag?.type==="timeline"){state.drag=null;render()}}
 function setTime(t){state.time=snapTime(t);$("#seek").value=state.time;$("#currentTime").textContent=fmt(state.time);const p=$("#playhead");if(p)p.style.left=(state.time/duration*100*state.zoom)+"%"}
 function togglePlay(){state.playing=!state.playing;$("#play").textContent=state.playing?"PAUSE":"PLAY";if(state.playing){lastFrame=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)}
 function tick(now){if(!state.playing)return;const dt=(now-lastFrame)/1000;lastFrame=now;setTime(state.time+dt);if(state.time>=duration){state.playing=false;$("#play").textContent="PLAY";return}raf=requestAnimationFrame(tick)}
