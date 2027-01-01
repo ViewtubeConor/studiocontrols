@@ -53,7 +53,7 @@ Map every Project Builder functional requirement to existing Studio Controls pri
 | Requirement | Classification | Notes |
 |-------------|----------------|-------|
 | Task | MISSING COMPONENT | Checklist item exists; full task card with ownership/priority/deadline does not |
-| Goal | MISSING COMPONENT | |
+| Goal | EXISTS — REFINEMENT NEEDED | Compose FillBar, stat grid and checklist; no second generic goal/progress primitive. |
 | Progress | EXISTS (FillBar + checklist) | May need planning-specific readout |
 | Priority | MISSING ELEMENT / BADGE | Spectrum or ranked badge possible |
 | Deadline | MISSING ELEMENT | Date + urgency treatment |
@@ -98,7 +98,7 @@ Map every Project Builder functional requirement to existing Studio Controls pri
 | Video Package status | MISSING ELEMENT | |
 | Metadata field | EXISTS (text fields + labels) | |
 | Asset item | EXISTS (Vault grids) | |
-| Asset variant selector | MISSING VARIANT / SEGMENTED | |
+| Asset variant selector | EXISTS — REFINEMENT NEEDED | Reuse Vault asset identity + segmented controls/dropdowns; keep asset ownership in Vault. |
 | Asset readiness | MISSING ELEMENT | |
 | Publishing requirement | MISSING ELEMENT | |
 | Publishing readiness | MISSING ELEMENT | |
