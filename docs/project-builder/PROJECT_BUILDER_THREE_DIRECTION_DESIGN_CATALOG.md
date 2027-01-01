@@ -1,104 +1,106 @@
-# Project Builder — Three-Direction Design Catalog
+# PROJECT BUILDER THREE-DIRECTION DESIGN CATALOG
 
-**Status:** Exploratory concepts; none are approved production designs.  
-**Gallery:** `reference-html/projects/project-builder-component-design-exploration.html`  
-**Designs per gap:** Three. Each concept fulfils the same functional contract and uses the same global Studio Controls source.
+**Date:** 2027-01-01  
+**Rule:** Every genuine gap receives three meaningfully different solutions that all obey Studio Controls global defaults, 8 tiers, Pair A/B, typography, and geometry. Differences are in information arrangement, interaction model, density strategy, and visual hierarchy — not mere color or stroke swaps.
 
-## Direction language
+## Design directions (shared vocabulary)
 
-- **A — Direct / Functional:** fast recognition, predictable action, high information clarity.
-- **B — Expressive / Distinctive:** stronger visual storytelling and more characterful hierarchy using canonical pair roles.
-- **C — Alternative / Experimental:** challenges the default information model or interaction sequence while remaining implementable and accessible.
+- **Design A — Direct / Functional**  
+  Maximum legibility and efficiency. Clear hierarchy, dense-friendly, immediate recognition, minimal ornament.
 
-A/B/C are not rankings. No direction is selected by default.
+- **Design B — Expressive / Distinctive**  
+  Stronger character within the neo-brutalist language. More pronounced geometry, creative but disciplined use of Pair A/B and spectrum, memorable feedback, still fully usable.
 
-## Concept matrix
+- **Design C — Alternative / Experimental**  
+  Challenges the assumptions of A and B. Different arrangement, interaction model, or density approach while remaining practical and system-native.
 
-| Gap | A — Direct / Functional | B — Expressive / Distinctive | C — Alternative / Experimental |
-|---|---|---|---|
-| Project Inspector | Operational record inspector with explicit identity, fields and status | Media-led project dossier where the thumbnail and lifecycle establish identity before editable details | Command-oriented project navigator with a compact index and progressive inspection of one focused property group |
-| Project Task Unit | Dense actionable task row with clear metadata and completion | Progress-forward task treatment with priority/deadline expressed as strong visual signals | Chronological task stream that emphasizes the next action and blocker transition |
-| AI Suggestion Review | Review panel with suggestion, rationale and explicit accept/dismiss actions | Evidence-led comparison that foregrounds source provenance and proposed change | Triage queue where review is a sequential decision workflow; accepted data is separated from pending suggestions |
-| Project Calendar Surface | Familiar month grid with event labels and direct date navigation | Workload map with more expressive density and clear project/event groupings | Agenda-first timeline with date navigation and unscheduled work as a first-class stream |
-| Agenda / Event Item | Compact time + project + event + state record | Event marker with strong time hierarchy and contextual identity | Event as a selectable timeline stop with next/previous temporal relationships |
-| ContentBuild Lifecycle Step | Clear stage/state step with output and next action | Strong stage identity with paired state and progress emphasis | Dependency-aware stage ledger that explains why a stage can or cannot advance |
-| Publishing Readiness Summary | Checklist-led readiness summary with clear blockers | Readiness score/gate composition that makes progress and missing items prominent | Blocker-first decision surface: publish allowed/held with evidence for each gate |
-| Asset Variant Decision | Segmented variant selector with a clear selected preview | Comparative media gallery with richer visual differentiation | Variant matrix organized around revision/format dimensions rather than a simple tab strip |
-| Specialist Tool Launcher + Handoff | Individually named tool entries with clear launch actions | Capability-forward specialist directory with expressive identity and dependency cues | Workflow handoff graph/sequence that keeps individual tools independently selectable |
+---
 
-## Required common behaviors
+## 1. ProjectIdentityCard
 
-Every concept has the same underlying data and actions. Visual variation does not alter semantics or data ownership.
+**A — Direct**  
+Horizontal strip: fixed-ratio thumbnail left, title + single status chip right, optional thin action rail on far right. Full-row width. Strong left-to-right scan. Compact Toolbox version collapses title to one line and hides secondary status.
 
-- Project Inspector: open, edit, save, cancel, switch project.
-- Project Task Unit: complete/reopen, inspect, update supported metadata.
-- AI Suggestion Review: inspect rationale/evidence, accept, dismiss, defer; accepted project data remains distinct from pending suggestions.
-- Project Calendar Surface: navigate, switch month/week/agenda, select date/event, inspect event, schedule/reschedule only where supported.
-- Agenda/Event Item: select/open, inspect, reschedule only where supported.
-- ContentBuild Lifecycle Step: inspect stage, explain blocker/dependency, continue/open owning tool where supported.
-- Publishing Readiness Summary: inspect gates, reveal blockers, open owner tool; readiness is computed from canonical requirement state.
-- Asset Variant Decision: compare, select, inspect and open Vault reference.
-- Specialist Tool Launcher: inspect capability/prerequisites, launch one specialist, hand off project context.
+**B — Expressive**  
+Thumbnail as dominant square or 16:9 block with overlaid or adjacent bold status bar using Pair A fill. Title sits below or in a heavy header band. Action rail integrated as split faces on the media perimeter. Higher visual weight for identity recognition in large workspaces.
 
-## Concept-specific strengths and weaknesses
+**C — Alternative**  
+Vertical stack or card-with-rail: media on top, identity metadata as a module header, actions as a bottom split bar. Or a “spine” layout using side-label conventions for status while media and title occupy the main face. Challenges the horizontal-strip assumption.
 
-### Project Inspector
-- A: strongest scan efficiency; may feel conventional in a large workspace.
-- B: strongest project identity; media can dominate at compact tiers if hierarchy is not carefully managed.
-- C: highest density and keyboard potential; requires strong progressive disclosure so users do not lose context.
+**Differences:** A prioritizes scan speed and density; B prioritizes visual ownership of the project; C prioritizes modular composition and possible vertical contexts.
 
-### Project Task Unit
-- A: easy to learn and efficient; dense metadata can become crowded.
-- B: priority and progress are memorable; risks overemphasizing urgency.
-- C: naturally communicates sequence and next action; less suitable for unordered task collections.
+---
 
-### AI Suggestion Review
-- A: explicit and safe; can consume vertical space for long rationale.
-- B: excellent provenance visibility; comparison layout needs mobile adaptation.
-- C: strong triage throughput; sequential review may slow users who need to inspect many suggestions at once.
+## 2. TaskItem
 
-### Project Calendar Surface
-- A: familiar and easy to orient; month cells become dense.
-- B: makes workload patterns visible; requires careful event grouping.
-- C: excellent mobile and task-flow behavior; users who rely on month-at-a-glance need a deliberate alternate view.
+**A — Direct**  
+Single dense row: completion control | title | priority chip | deadline | owner initials. Hover reveals expand affordance. Ideal for long lists.
 
-### Agenda / Event Item
-- A: compact and predictable; less distinctive.
-- B: time and event identity are immediately memorable; visual hierarchy must not imply unsupported urgency.
-- C: communicates temporal sequence; can be less efficient for unrelated events.
+**B — Expressive**  
+Two-line or split-face task: primary face holds title + completion; secondary face or rail holds priority/deadline/owner with stronger color blocking from Pair A/B or ranked spectrum. Completion state changes the entire face treatment.
 
-### ContentBuild Lifecycle Step
-- A: easy to scan; can resemble generic progress UI if stage outputs are omitted.
-- B: makes stage identity memorable; can overstate progress if the underlying state is not authoritative.
-- C: best for dependencies and blockers; has greater information complexity.
+**C — Alternative**  
+Kanban-style mini-card or checklist-derived block that can stand alone or sit in a column. Or a progressive-disclosure row that starts ultra-compact and expands in place to full metadata. Challenges the permanent dense-row assumption.
 
-### Publishing Readiness Summary
-- A: transparent gate list; can feel checklist-heavy.
-- B: strongest overview; avoid reducing readiness to a misleading single score.
-- C: best at explaining why publishing is held; less compact when many blockers exist.
+---
 
-### Asset Variant Decision
-- A: fast selection; weaker for detailed comparison.
-- B: best visual comparison; higher space cost.
-- C: best for many variants/revisions; less intuitive for a small number of simple alternatives.
+## 3. SuggestionItem + Review
 
-### Specialist Tool Launcher + Handoff
-- A: quickest discovery and launch; can feel like a plain directory.
-- B: best communicates distinct capabilities; must not become a decorative catalogue.
-- C: best reveals dependencies and handoff paths; graph-like relationships need a clear accessible list alternative.
+**A — Direct**  
+Clear visual “suggested” framing (outline + status element), content block, accept/dismiss pair on the right or bottom. Source line small and secondary.
 
-## Size-tier coverage
+**B — Expressive**  
+Distinct generation status banner or left spine using Pair B or a reserved AI treatment that still inherits global tokens. Accept is primary (Pair A), dismiss is secondary or closeable. Rationale and evidence appear in an expanded module body with stronger hierarchy.
 
-The standalone gallery's global selector changes the actual control metrics used by all specimens: height, stroke, radius, typography, icon dimensions, rail dimensions and derived internal spacing. It is not a container-only zoom.
+**C — Alternative**  
+Side-by-side “suggestion vs current” comparison surface, or a review drawer that treats the suggestion as a temporary overlay rather than a list item. Or a single “review queue” composition where individual suggestions are more compact and the review actions are global to the queue. Challenges list-item assumption.
 
-The gallery includes a tier specimen strip for all eight canonical sizes. This is an exploratory implementation of the source values, not a new token authority. Production must continue to consume `tokens.css` and the canonical tier resolver.
+---
 
-For compositions, each proposed component has a declared reference-tier policy in its specification. The gallery is a visual exploration, not proof that all future production compositions have implemented the full immutable-origin resolver contract.
+## 4. CalendarDay
 
-## Review selection
+**A — Direct**  
+Classic grid cell: day number top-left or centered, event dots or mini chips below. Selected and today use outline + fill from Pair A. Outside-month muted.
 
-Use the gallery's per-component preference controls to record A, B, C or no decision. Selection is a design-review record only; it does not modify production code or automatically select A.
+**B — Expressive**  
+Stronger geometric cell with thicker perimeter on today/selected, event presence as a bold bottom or side bar, number large and high-contrast. Event chips can sit inside at higher tiers.
 
-## Future exploration
+**C — Alternative**  
+Agenda-hybrid day that expands in place or uses a different density model (e.g. vertical stack of micro-events inside the day, or a “heat” treatment based on event count while remaining discrete and token-driven). Challenges pure grid-cell assumption.
 
-A fourth direction may be valuable for AI Suggestion Review: a provenance-first "evidence ledger" that treats evidence as the primary navigation surface and suggestion acceptance as a downstream action. Keep this as a future experiment; it does not replace any of the three required concepts.
+---
+
+## 5. ToolLauncher / ToolIdentity
+
+**A — Direct**  
+Module or split header with tool name, one-line capability, status chip, and a clear launch button or rail. Dense list of tools.
+
+**B — Expressive**  
+Tool “card” with distinctive header tone (Pair A/B), capability as a short readable block, dependency indicators as side or footer elements, launch as a prominent split action.
+
+**C — Alternative**  
+Launcher as a segmented or icon-rail first experience that expands to identity detail, or a handoff-centric surface that always shows project context alongside the tool. Challenges the static card/list assumption.
+
+---
+
+## Evaluation criteria (applied to every concept)
+
+| Criterion | Question |
+|-----------|----------|
+| Functional clarity | Purpose immediate? |
+| Interaction quality | Actions and states clear? |
+| Studio Controls consistency | Feels native? |
+| Visual distinction | Genuinely different from the other two? |
+| Size-tier integrity | Works across all eight tiers without fake scaling? |
+| Color inheritance | Pair A/B correct? |
+| Typography | Canonical formatting? |
+| Reusability | Useful outside Project Builder? |
+| Responsiveness | Toolbox + workspace? |
+| Accessibility | Keyboard + semantics? |
+| Implementation quality | No duplicate systems or overrides? |
+
+Preferred direction is recorded only after side-by-side review in the HTML exploration and design-review document. No automatic winner.
+
+---
+
+Full rendered concepts, state matrices, and tier examples live in `reference-html/project-builder/project-builder-component-design-exploration.html`.
