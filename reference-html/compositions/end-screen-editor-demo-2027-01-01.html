@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-size="standard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Controls — End Screen Editor Demo</title>
+<!--
+  Interactive local-data design demo.
+  Design authority: docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md
+  Composition authority: docs/COMPOSITION-DESIGN-AND-SCALING-SYSTEM.md
+  Reuses the repository's tokens, shared control styles and StudioButton.
+  Canvas and timeline behavior are intentionally independent systems.
+  No authentication, YouTube API, publishing or external data writes.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900;1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../studio-controls.css">
+<style>
+:root{--es-ink:#000;--es-muted:#686868;--es-line:#d2d2d2;--es-panel:#f5f5f2;--es-primary:var(--sc-primary);--es-secondary:var(--sc-secondary);--es-gap:8px}
+*{box-sizing:border-box}
+body{background:#fff;color:#000;font-family:var(--sc-font,Inter,Arial,sans-serif);margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.es-app{max-width:1600px;margin:auto;padding:16px;display:grid;gap:12px}
+.es-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #000;padding:4px 0 12px}
+.es-brand{font-size:15px;font-weight:1000;letter-spacing:-.04em}
+.es-kicker,.es-label,.es-meta{font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.es-kicker{color:#555;margin-bottom:3px}
+.es-settings{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.es-setting{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:900}
+.es-setting select,.es-select,.es-field{border:var(--sc-stroke,3px) solid #000;border-radius:var(--sc-radius,6px);background:#fff;color:#000;min-height:34px;padding:4px 8px;font-weight:800;font-size:11px;max-width:100%}
+.es-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:8px;border:2px solid #000;background:#f8f8f6}
+.es-toolbar .es-spacer{flex:1}
+.es-btn{min-height:var(--sc-height,44px);padding:0 8px;font-size:10px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.es-btn[aria-pressed=true],.es-btn.is-active{filter:contrast(1.08)}
+.es-btn:disabled{opacity:.35;cursor:not-allowed}
+.es-btn.primary{background:var(--sc-primary)}
+.es-workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:10px;align-items:start}
+.es-main{min-width:0;display:grid;gap:8px}
+.es-canvas-shell{border:2px solid #000;background:#e8e8e5;padding:10px;min-width:0}
+.es-canvas-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.es-canvas{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;margin:auto;overflow:hidden;background:#222;touch-action:none;user-select:none;isolation:isolate}
+.es-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(145deg,#171d28 0%,#4b5961 35%,#b4a68d 36%,#555347 56%,#20252a 100%)}
+.es-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 0 38%,rgba(0,0,0,.22) 38.2% 39%,transparent 39.2%),repeating-linear-gradient(165deg,transparent 0 14%,rgba(255,255,255,.07) 14.2% 14.5%,transparent 14.8% 28%)}
+.es-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 48%);pointer-events:none}
+.es-scene-title{position:absolute;z-index:1;left:5%;bottom:8%;color:#fff;font-size:clamp(13px,2vw,26px);font-weight:1000;letter-spacing:.06em;text-shadow:0 2px 8px #000}
+.es-scene-sub{position:absolute;z-index:1;left:5%;bottom:4%;color:#fff;font-size:clamp(7px,.8vw,10px);font-weight:800;letter-spacing:.18em}
+.es-uploaded-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#111}
+.es-canvas[data-has-video=true] .es-uploaded-video{display:block}
+.es-canvas[data-has-video=true] .es-scene{display:none}
+.es-grid{position:absolute;inset:0;z-index:3;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.2) 1px,transparent 1px);background-size:10% 10%;display:none}
+.es-canvas.show-grid .es-grid{display:block}
+.es-safe{position:absolute;z-index:2;inset:5%;border:1px dashed rgba(255,255,255,.45);pointer-events:none}
+.es-overlay{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:rgba(20,24,30,.82);border:1px solid rgba(255,255,255,.8);font-size:clamp(8px,1.1vw,13px);font-weight:900;line-height:1.15;cursor:move;touch-action:none;min-width:7%;min-height:8%;padding:2px}
+.es-overlay[data-kind=subscribe],.es-overlay[data-kind=channel]{border-radius:50%;aspect-ratio:1/1;padding:4px}
+.es-overlay[data-kind=subscribe]{background:var(--sc-primary);color:#000;border:2px solid #000}
+.es-overlay[data-kind=channel]{background:var(--sc-secondary);color:#000;border:2px solid #000}
+.es-overlay[data-kind=video],.es-overlay[data-kind=playlist],.es-overlay[data-kind=link]{border-radius:2px}
+.es-overlay.is-selected{outline:2px solid var(--sc-primary);outline-offset:3px;z-index:8}
+.es-overlay.is-selected:after{content:"";position:absolute;inset:-5px;border:1px dashed var(--sc-primary);pointer-events:none}
+.es-handle{position:absolute;width:10px;height:10px;background:var(--sc-primary);border:2px solid #000;z-index:9}
+.es-handle.nw{top:-5px;left:-5px;cursor:nwse-resize}.es-handle.ne{top:-5px;right:-5px;cursor:nesw-resize}.es-handle.sw{bottom:-5px;left:-5px;cursor:nesw-resize}.es-handle.se{bottom:-5px;right:-5px;cursor:nwse-resize}
+.es-circle-handle{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--sc-primary);border:2px solid #000;right:-6px;bottom:-6px;cursor:nwse-resize}
+.es-canvas.is-preview .es-overlay{border-color:transparent;outline:0;cursor:default;background:rgba(10,10,10,.7);color:#fff}
+.es-canvas.is-preview .es-overlay[data-kind=subscribe],.es-canvas.is-preview .es-overlay[data-kind=channel]{background:var(--sc-primary);color:#000}
+.es-canvas.is-preview .es-handle,.es-canvas.is-preview .es-overlay:after,.es-canvas.is-preview .es-safe,.es-canvas.is-preview .es-grid{display:none!important}
+.es-canvas.is-preview .es-overlay{pointer-events:none}
+.es-playback{display:grid;grid-template-columns:auto minmax(100px,1fr) auto auto;gap:8px;align-items:center;border:2px solid #000;padding:8px;background:#fff}
+.es-time{font-variant-numeric:tabular-nums;font-size:11px;font-weight:900;white-space:nowrap}
+.es-seek{width:100%;accent-color:#000}
+.es-timeline{border:2px solid #000;background:#fff;padding:8px;display:grid;gap:7px}
+.es-timeline-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.es-timeline-scroll{overflow-x:auto;min-width:0}
+.es-ruler,.es-track{position:relative;min-width:560px}
+.es-ruler{height:24px;border-bottom:1px solid #999;background:repeating-linear-gradient(to right,transparent 0 calc(10% - 1px),#aaa calc(10% - 1px) 10%)}
+.es-tick{position:absolute;top:2px;transform:translateX(-50%);font-size:9px;font-weight:800;color:#555}
+.es-track{height:42px;border-bottom:1px solid #ddd;display:flex;align-items:center}
+.es-track-name{position:absolute;left:0;top:3px;font-size:9px;font-weight:900;z-index:2;pointer-events:none;text-shadow:0 1px #fff}
+.es-track-lane{position:absolute;inset:0 0 0 0}
+.es-range{position:absolute;top:9px;height:25px;min-width:12px;background:var(--sc-primary);border:2px solid #000;cursor:grab;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:1000;white-space:nowrap;overflow:hidden}
+.es-range.is-selected{background:var(--sc-secondary);outline:2px solid #000;outline-offset:1px}
+.es-range-handle{position:absolute;top:-2px;bottom:-2px;width:8px;background:#000;cursor:ew-resize}
+.es-range-handle.start{left:-2px}.es-range-handle.end{right:-2px}
+.es-playhead{position:absolute;z-index:5;top:0;bottom:0;width:2px;background:#e21b1b;pointer-events:none}
+.es-playhead:before{content:"";position:absolute;top:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #e21b1b}
+.es-panel{border:2px solid #000;background:#fff;display:grid;gap:0;min-width:0}
+.es-panel-head{padding:10px;background:#000;color:#fff;font-size:11px;font-weight:1000;letter-spacing:.06em}
+.es-panel-body{padding:10px;display:grid;gap:9px}
+.es-prop{display:grid;gap:4px}
+.es-prop label{font-size:9px;font-weight:1000;letter-spacing:.06em}
+.es-prop input,.es-prop select{width:100%;min-width:0;min-height:34px;border:2px solid #000;border-radius:0;padding:5px 7px;background:#fff;font-size:11px;font-weight:800}
+.es-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.es-dest{padding:8px;border:1px solid #bbb;background:#f5f5f2;font-size:10px;line-height:1.45}
+.es-empty{color:#666;font-size:11px;line-height:1.5;padding:8px;border:1px dashed #aaa}
+.es-track-actions{display:flex;gap:5px;flex-wrap:wrap}
+.es-status{font-size:10px;color:#555;font-weight:700;min-height:14px}
+.es-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#555;font-size:9px}
+.es-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.es-modal.open{display:flex}
+.es-modal-card{width:min(560px,100%);background:#fff;border:3px solid #000;padding:14px;display:grid;gap:12px}
+.es-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.es-template{border:2px solid #000;background:#f5f5f2;padding:10px;text-align:left;display:grid;gap:6px;font-size:10px;font-weight:900}
+.es-template:hover{background:var(--sc-primary)}
+.es-template-preview{height:66px;background:#252a30;position:relative;overflow:hidden}
+.es-template-preview:before,.es-template-preview:after{content:"";position:absolute;border:1px solid #fff;background:#8ea0aa;width:27%;height:48%;left:12%;top:25%}
+.es-template-preview:after{left:auto;right:12%;border-radius:50%;width:22%;height:65%;top:17%;background:var(--sc-primary)}
+@media(max-width:900px){.es-workspace{grid-template-columns:minmax(0,1fr) 245px}}
+@media(max-width:700px){.es-app{padding:8px}.es-top{align-items:flex-start;flex-direction:column}.es-workspace{grid-template-columns:1fr}.es-panel{grid-row:2}.es-playback{grid-template-columns:auto minmax(80px,1fr) auto}.es-playback .es-meta{display:none}.es-toolbar{gap:4px}.es-btn{padding:6px 7px}.es-settings{width:100%}.es-setting{flex:1}.es-setting select{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="es-app">
+<header class="es-top">
+  <div><div class="es-kicker">Studio Controls · Local interactive specimen</div><div class="es-brand">END SCREEN EDITOR</div></div>
+  <div class="es-settings" aria-label="Global Studio Controls settings">
+    <label class="es-setting">GLOBAL SIZE <select id="tier"><option>Micro</option><option>Mini</option><option>Compact</option><option>Medium</option><option selected>Standard</option><option>Supreme</option><option>Macro</option><option>Titanic</option></select></label>
+    <label class="es-setting">PAIR A <select id="pairA"><option value="#36E0F6" selected>CYAN</option><option value="#FA618A">ROSE</option><option value="#FF7F6B">CORAL</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select></label>
+    <label class="es-setting">PAIR B <select id="pairB"><option value="#FF7F6B" selected>CORAL</option><option value="#FA618A">ROSE</option><option value="#FFA85C">ORANGE</option><option value="#FFDA47">YELLOW</option><option value="#C0F240">LIME</option><option value="#3FEE56">GREEN</option><option value="#4EE4BE">TEAL</option><option value="#36E0F6">CYAN</option><option value="#528FFA">ROYAL</option><option value="#A467F4">PURPLE</option><option value="#F55EFC">MAGENTA</option><option value="#FF7AC8">PINK</option></select></label>
+  </div>
+</header>
+
+<nav class="es-toolbar" aria-label="End screen editor toolbar">
+  <button class="es-btn primary" data-add="video">+ VIDEO</button>
+  <button class="es-btn" data-add="playlist">+ PLAYLIST</button>
+  <button class="es-btn" data-add="subscribe">+ SUBSCRIBE</button>
+  <button class="es-btn" data-add="channel">+ CHANNEL</button>
+  <button class="es-btn" data-add="link">+ LINK</button>
+  <span class="es-spacer"></span>
+  <button class="es-btn" id="templates">TEMPLATES</button>
+  <button class="es-btn" id="grid" aria-pressed="false">GRID</button>
+  <button class="es-btn" id="snap" aria-pressed="true">SNAP</button>
+  <button class="es-btn" id="undo" disabled>UNDO</button>
+  <button class="es-btn" id="redo" disabled>REDO</button>
+  <button class="es-btn" id="preview" aria-pressed="false">PREVIEW</button>
+</nav>
+
+<section class="es-workspace">
+  <div class="es-main">
+    <section class="es-canvas-shell">
+      <div class="es-canvas-head"><span class="es-label">VIDEO PREVIEW · 16:9</span><span class="es-meta" id="canvasMode">EDIT MODE</span></div>
+      <div class="es-canvas show-grid" id="canvas">
+        <div class="es-scene"><div class="es-scene-title">THE FINAL CAMPAIGN</div><div class="es-scene-sub">A STUDY IN STRATEGY · 1813</div></div>
+        <video class="es-uploaded-video" id="video" playsinline muted></video>
+        <div class="es-safe"></div><div class="es-grid"></div>
+        <div id="overlays"></div>
+      </div>
+    </section>
+    <section class="es-playback" aria-label="Video playback controls">
+      <button class="es-btn" id="play">PLAY</button>
+      <input class="es-seek" id="seek" type="range" min="0" max="600" value="480" aria-label="Video playback position">
+      <span class="es-time" id="currentTime">08:00</span><span class="es-time" id="duration">/ 10:00</span>
+      <label class="es-meta" for="videoFile">LOAD VIDEO</label><input id="videoFile" type="file" accept="video/*" hidden>
+      <button class="es-btn" id="loadVideo">UPLOAD</button>
+    </section>
+    <section class="es-timeline">
+      <div class="es-timeline-head"><span class="es-label">ELEMENT TIMELINE</span><div class="es-track-actions"><button class="es-btn" id="zoomOut">−</button><button class="es-btn" id="zoomIn">+</button><button class="es-btn" id="fit">FIT</button></div></div>
+      <div class="es-timeline-scroll" id="timelineScroll">
+        <div class="es-ruler" id="ruler"></div>
+        <div id="tracks"></div>
+      </div>
+      <div class="es-footer"><span>Each element has independent timing. Drag a range to move it; drag either edge to trim.</span><span id="timelineScale">10:00 · 100%</span></div>
+    </section>
+  </div>
+
+  <aside class="es-panel" aria-label="Selected element properties">
+    <div class="es-panel-head">ELEMENT PROPERTIES</div>
+    <div class="es-panel-body" id="properties"><div class="es-empty">Select an element on the canvas or timeline to edit its destination, position, size and timing.</div></div>
+  </aside>
+</section>
+
+<footer class="es-footer"><span>DEMO DATA ONLY · Changes are stored in this browser</span><span class="es-status" id="status" role="status">Ready · Sample layout loaded</span><span><button class="es-btn" id="save">SAVE LOCAL</button> <button class="es-btn" id="reset">RESET DEMO</button></span></footer>
+</main>
+
+<div class="es-modal" id="templateModal" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+  <div class="es-modal-card">
+    <div class="es-top"><strong id="templateTitle">CHOOSE A TEMPLATE</strong><button class="es-btn" id="closeTemplates">CLOSE</button></div>
+    <div class="es-template-grid">
+      <button class="es-template" data-template="one"><span class="es-template-preview"></span>ONE VIDEO + SUBSCRIBE</button>
+      <button class="es-template" data-template="two"><span class="es-template-preview"></span>TWO VIDEOS + SUBSCRIBE</button>
+      <button class="es-template" data-template="playlist"><span class="es-template-preview"></span>PLAYLIST + SUBSCRIBE</button>
+      <button class="es-template" data-template="channel"><span class="es-template-preview"></span>CHANNEL + VIDEO</button>
+      <button class="es-template" data-template="mixed"><span class="es-template-preview"></span>MIXED LAYOUT</button>
+    </div>
+    <div class="es-status">Applying a template replaces the current demo layout and can be undone.</div>
+  </div>
+</div>
+
+<script src="../../studio-button.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+// Upgrade the composition actions to the canonical StudioButton primitive.
+document.querySelectorAll(".es-btn").forEach(old=>{const attrs=[...old.attributes].filter(a=>a.name!=="class"&&a.name!=="disabled");const next=StudioButton.create({label:old.textContent.trim(),size:document.documentElement.dataset.size||"standard",className:"es-btn",disabled:old.disabled,attributes:Object.fromEntries(attrs.map(a=>[a.name,a.value]))});old.replaceWith(next)});
+const canvas=$("#canvas"), overlayHost=$("#overlays"), tracks=$("#tracks"), ruler=$("#ruler");
+let duration=600;const state={elements:[],selected:null,time:480,playing:false,snap:true,grid:true,preview:false,zoom:1,history:[],future:[],drag:null};
+let raf=0,lastFrame=0,videoUrl=null;
+const clone=v=>JSON.parse(JSON.stringify(v));
+const kinds={video:"VIDEO",playlist:"PLAYLIST",subscribe:"SUBSCRIBE",channel:"CHANNEL",link:"LINK"};
+const seed=[
+{id:"e1",kind:"video",label:"BEST FOR VIEWER",destination:"Best for viewer",x:.09,y:.56,w:.27,h:.27,start:480,end:600},
+{id:"e2",kind:"subscribe",label:"SUBSCRIBE",destination:"The Motion Visual",x:.43,y:.53,w:.19,h:.34,start:470,end:600},
+{id:"e3",kind:"playlist",label:"NAPOLEONIC SERIES",destination:"Napoleonic Campaigns",x:.69,y:.56,w:.24,h:.27,start:485,end:600}
+];
+const snapTime=v=>Math.max(0,Math.min(duration,v));
+const fmt=t=>{t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const px=v=>Math.round(v*1000)/10;
+const saveHistory=()=>{state.history.push(clone(state.elements));if(state.history.length>60)state.history.shift();state.future=[];historyButtons()};
+const historyButtons=()=>{$("#undo").disabled=!state.history.length;$("#redo").disabled=!state.future.length};
+const selected=()=>state.elements.find(e=>e.id===state.selected)||null;
+const status=m=>$("#status").textContent=m;
+const makeButton=label=>StudioButton.create({label,size:document.documentElement.dataset.size||"standard",className:"es-btn"});
+const updateButtons=()=>{historyButtons();$("#grid").setAttribute("aria-pressed",String(state.grid));$("#snap").setAttribute("aria-pressed",String(state.snap));$("#preview").setAttribute("aria-pressed",String(state.preview));$("#canvasMode").textContent=state.preview?"PREVIEW MODE":"EDIT MODE";canvas.classList.toggle("is-preview",state.preview);canvas.classList.toggle("show-grid",state.grid&&!state.preview)};
+function makeElement(kind){const n=state.elements.length+1;const circle=kind==="subscribe"||kind==="channel";return{id:"e"+Date.now().toString(36)+n,kind,label:kinds[kind],destination:kind==="video"?"Best for viewer":kind==="playlist"?"Napoleonic Campaigns":kind==="subscribe"?"The Motion Visual":kind==="channel"?"The Motion Visual":"https://example.com",x:circle?.38:.34,y:.3,w:circle?.2:.3,h:circle?.36:.28,start:480,end:600}}
+function render(){
+  overlayHost.replaceChildren();
+  state.elements.forEach(e=>{
+    const el=document.createElement("div");el.className="es-overlay"+(e.id===state.selected?" is-selected":"");el.dataset.id=e.id;el.dataset.kind=e.kind;
+    Object.assign(el.style,{left:px(e.x)+"%",top:px(e.y)+"%",width:px(e.w)+"%",height:px(e.h)+"%"});
+    el.textContent=e.label||kinds[e.kind];
+    if(e.id===state.selected&&!state.preview){if(e.kind==="subscribe"||e.kind==="channel"){const h=document.createElement("span");h.className="es-circle-handle";h.dataset.resize="circle";el.append(h)}else ["nw","ne","sw","se"].forEach(c=>{const h=document.createElement("span");h.className="es-handle "+c;h.dataset.resize=c;el.append(h)})}
+    overlayHost.append(el);
+  });
+  renderTracks();renderProperties();updateButtons();
+}
+function renderTracks(){
+  const width=100*state.zoom;ruler.style.width=width+"%";ruler.replaceChildren();
+  for(let i=0;i<=10;i++){const t=document.createElement("span");t.className="es-tick";t.style.left=(i*10)+"%";t.textContent=fmt(duration*i/10);ruler.append(t)}
+  tracks.replaceChildren();
+  state.elements.forEach(e=>{
+    const row=document.createElement("div");row.className="es-track";row.dataset.id=e.id;row.style.width=width+"%";
+    const name=document.createElement("span");name.className="es-track-name";name.textContent=e.label;row.append(name);
+    const lane=document.createElement("div");lane.className="es-track-lane";
+    const range=document.createElement("div");range.className="es-range"+(e.id===state.selected?" is-selected":"");range.dataset.id=e.id;
+    range.style.left=(e.start/duration*100)+"%";range.style.width=((e.end-e.start)/duration*100)+"%";range.textContent=fmt(e.start)+" – "+fmt(e.end);
+    ["start","end"].forEach(edge=>{const h=document.createElement("span");h.className="es-range-handle "+edge;h.dataset.edge=edge;range.append(h)});
+    lane.append(range);row.append(lane);tracks.append(row);
+  });
+  const ph=document.createElement("div");ph.className="es-playhead";ph.id="playhead";ph.style.left=(state.time/duration*width)+"%";ruler.append(ph);
+  $("#timelineScale").textContent=fmt(duration/state.zoom)+" visible · "+Math.round(state.zoom*100)+"%";
+}
+function renderProperties(){
+ const host=$("#properties"),e=selected();host.replaceChildren();
+ if(!e){const p=document.createElement("div");p.className="es-empty";p.textContent="Select an element on the canvas or timeline to edit its destination, position, size and timing.";host.append(p);return}
+ const field=(label,key,type="text",step="")=>{const wrap=document.createElement("div");wrap.className="es-prop";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type=type;input.value=e[key];if(type==="number"){input.step=step||"0.01";input.min=key==="start"||key==="end"?"0":"0";input.max=key==="start"||key==="end"?duration:1}input.addEventListener("change",()=>{saveHistory();let v=Number(input.value);if(!Number.isFinite(v))return;if(key==="start")e.start=Math.max(0,Math.min(v,e.end-1));else if(key==="end")e.end=Math.max(e.start+1,Math.min(v,duration));else e[key]=Math.max(0,Math.min(v,1));render()});wrap.append(l,input);host.append(wrap)};
+ const title=document.createElement("div");title.className="es-meta";title.textContent=kinds[e.kind]+" · "+e.id;host.append(title);
+ const dest=document.createElement("div");dest.className="es-prop";const dl=document.createElement("label");dl.textContent="DESTINATION";const di=document.createElement("input");di.value=e.destination;di.addEventListener("change",()=>{saveHistory();e.destination=di.value;status("Destination updated")});dest.append(dl,di);host.append(dest);
+ const info=document.createElement("div");info.className="es-dest";info.textContent=e.kind==="link"?"Demo link only. External-link eligibility is simulated.":e.kind==="video"?"Video destination is simulated with local catalog choices.":e.kind==="playlist"?"Playlist destination is selected from local demo data.":"Channel destination uses the local demo channel.";host.append(info);
+ host.insertAdjacentHTML("beforeend",'<div class="es-label">POSITION & SIZE · NORMALIZED 0–1</div>');
+ const pair=document.createElement("div");pair.className="es-pair";host.append(pair);
+ ["x","y","w","h"].forEach((key,i)=>{const wrap=document.createElement("div");wrap.className="es-prop";const l=document.createElement("label");l.textContent=["X","Y","WIDTH","HEIGHT"][i];const inp=document.createElement("input");inp.type="number";inp.step=".01";inp.min="0";inp.max="1";inp.value=e[key];inp.addEventListener("change",()=>{saveHistory();e[key]=Math.max(.05,Math.min(1,Number(inp.value)||.05));e.x=Math.min(e.x,1-e.w);e.y=Math.min(e.y,1-e.h);render()});wrap.append(l,inp);pair.append(wrap)});
+ host.insertAdjacentHTML("beforeend",'<div class="es-label">ELEMENT TIMING · SECONDS</div>');
+ const times=document.createElement("div");times.className="es-pair";host.append(times);
+ ["start","end"].forEach(key=>{const wrap=document.createElement("div");wrap.className="es-prop";const l=document.createElement("label");l.textContent=key.toUpperCase();const inp=document.createElement("input");inp.type="number";inp.min="0";inp.max=duration;inp.step="1";inp.value=e[key];inp.addEventListener("change",()=>{saveHistory();let v=Number(inp.value);if(key==="start")e.start=Math.max(0,Math.min(v,e.end-1));else e.end=Math.max(e.start+1,Math.min(v,duration));render()});wrap.append(l,inp);times.append(wrap)});
+ const actions=document.createElement("div");actions.className="es-track-actions";const dup=makeButton("DUPLICATE");dup.onclick=()=>{saveHistory();const c=clone(e);c.id="e"+Date.now().toString(36);c.x=Math.min(.8,c.x+.04);c.y=Math.min(.7,c.y+.04);state.elements.push(c);state.selected=c.id;render()};const del=makeButton("DELETE");del.onclick=()=>{saveHistory();state.elements=state.elements.filter(x=>x.id!==e.id);state.selected=null;render()};actions.append(dup,del);host.append(actions);
+}
+function select(id){state.selected=id;render()}
+function point(ev){const r=canvas.getBoundingClientRect();return{x:(ev.clientX-r.left)/r.width,y:(ev.clientY-r.top)/r.height}}
+function snap(v){return state.snap?Math.round(v*20)/20:v}
+function beginCanvasDrag(ev){
+ if(state.preview)return;const target=ev.target.closest(".es-overlay");if(!target)return;
+ const e=state.elements.find(x=>x.id===target.dataset.id);if(!e)return;
+ state.selected=e.id;const p=point(ev);const handle=ev.target.dataset.resize||null;
+ state.drag={type:handle?"resize":"move",handle,id:e.id,start:p,origin:{x:e.x,y:e.y,w:e.w,h:e.h}};
+ saveHistory();canvas.setPointerCapture?.(ev.pointerId);render();ev.preventDefault();
+}
+function moveCanvasDrag(ev){
+ const d=state.drag;if(!d)return;const e=state.elements.find(x=>x.id===d.id);if(!e)return;const p=point(ev),dx=p.x-d.start.x,dy=p.y-d.start.y,o=d.origin;
+ if(d.type==="move"){e.x=Math.max(0,Math.min(1-e.w,snap(o.x+dx)));e.y=Math.max(0,Math.min(1-e.h,snap(o.y+dy)))}
+ else if(e.kind==="subscribe"||e.kind==="channel"){const size=Math.max(.08,Math.min(1-o.x,(1-o.y)*9/16,o.w+dx));e.w=size;e.h=size*16/9}
+ else{let x=o.x,y=o.y,w=o.w,h=o.h;const k=d.handle;if(k.includes("e"))w=Math.max(.07,o.w+dx);if(k.includes("s"))h=Math.max(.07,o.h+dy);if(k.includes("w")){x=Math.max(0,Math.min(o.x+o.w-.07,o.x+dx));w=o.w+o.x-x}if(k.includes("n")){y=Math.max(0,Math.min(o.y+o.h-.07,o.y+dy));h=o.h+o.y-y}e.x=x;e.y=y;e.w=Math.min(w,1-x);e.h=Math.min(h,1-y)}
+ renderCanvasOnly();
+}
+function renderCanvasOnly(){const e=selected();const node=overlayHost.querySelector('[data-id="'+state.selected+'"]');if(!node)return;Object.assign(node.style,{left:px(e.x)+"%",top:px(e.y)+"%",width:px(e.w)+"%",height:px(e.h)+"%"});}
+function endCanvasDrag(){if(state.drag){state.drag=null;render()}}
+function timeAt(clientX){const r=ruler.getBoundingClientRect();return Math.max(0,Math.min(duration,(clientX-r.left)/r.width*duration))}
+function beginRange(ev){
+ const range=ev.target.closest(".es-range");if(!range)return;const e=state.elements.find(x=>x.id===range.dataset.id);if(!e)return;
+ state.selected=e.id;saveHistory();const edge=ev.target.dataset.edge||"move";state.drag={type:"timeline",edge,id:e.id,startX:ev.clientX,origin:{start:e.start,end:e.end}};render();ev.preventDefault();
+}
+function moveRange(ev){
+ const d=state.drag;if(!d||d.type!=="timeline")return;const e=state.elements.find(x=>x.id===d.id);if(!e)return;
+ const delta=(ev.clientX-d.startX)/ruler.getBoundingClientRect().width*duration;
+ if(d.edge==="move"){const len=d.origin.end-d.origin.start;e.start=Math.max(0,Math.min(duration-len,d.origin.start+delta));e.end=e.start+len}
+ else if(d.edge==="start")e.start=Math.max(0,Math.min(d.origin.end-1,d.origin.start+delta));
+ else e.end=Math.max(d.origin.start+1,Math.min(duration,d.origin.end+delta));
+ renderTracks();
+}
+function endRange(){if(state.drag?.type==="timeline"){state.drag=null;render()}}
+function setTime(t){state.time=snapTime(t);$("#seek").value=state.time;$("#currentTime").textContent=fmt(state.time);const p=$("#playhead");if(p)p.style.left=(state.time/duration*100*state.zoom)+"%"}
+function togglePlay(){state.playing=!state.playing;$("#play").querySelector("[data-studio-button-label]").textContent=state.playing?"PAUSE":"PLAY";const v=$("#video");if(v.src){if(state.playing)v.play().catch(()=>{state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY"});else v.pause()}if(state.playing){lastFrame=performance.now();raf=requestAnimationFrame(tick)}else cancelAnimationFrame(raf)}
+function tick(now){if(!state.playing)return;const dt=(now-lastFrame)/1000;lastFrame=now;const v=$("#video");setTime(v.src?v.currentTime:state.time+dt);if(state.time>=duration){state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY";return}raf=requestAnimationFrame(tick)}
+function applyTemplate(name){
+ const shapes={
+ one:[["video",.12,.5,.29,.31],["subscribe",.43,.51,.18,.32]],
+ two:[["video",.08,.53,.25,.27],["video",.39,.53,.25,.27],["subscribe",.73,.52,.17,.3]],
+ playlist:[["playlist",.12,.53,.31,.28],["subscribe",.59,.5,.2,.35]],
+ channel:[["channel",.16,.49,.22,.39],["video",.57,.52,.29,.29]],
+ mixed:[["video",.07,.53,.24,.28],["playlist",.38,.53,.24,.28],["subscribe",.71,.51,.18,.32]]
+ };
+ saveHistory();state.elements=shapes[name].map((s,i)=>({id:"t"+Date.now().toString(36)+i,kind:s[0],label:kinds[s[0]],destination:s[0]==="video"?"Best for viewer":s[0]==="playlist"?"Napoleonic Campaigns":"The Motion Visual",x:s[1],y:s[2],w:s[3],h:s[4],start:480,end:600}));state.selected=state.elements[0]?.id||null;$("#templateModal").classList.remove("open");render();status("Template applied · Undo is available");
+}
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{saveHistory();const e=makeElement(b.dataset.add);state.elements.push(e);state.selected=e.id;render();status(kinds[e.kind]+" added")}));
+overlayHost.addEventListener("pointerdown",beginCanvasDrag);canvas.addEventListener("pointermove",moveCanvasDrag);canvas.addEventListener("pointerup",endCanvasDrag);canvas.addEventListener("pointercancel",endCanvasDrag);
+tracks.addEventListener("pointerdown",beginRange);window.addEventListener("pointermove",ev=>{if(state.drag?.type==="timeline")moveRange(ev)});window.addEventListener("pointerup",endRange);
+tracks.addEventListener("click",ev=>{const r=ev.target.closest(".es-range");if(r&&!state.drag)select(r.dataset.id)});
+ruler.addEventListener("click",ev=>{const t=timeAt(ev.clientX);setTime(t);if($("#video").src)$("#video").currentTime=t});
+$("#seek").addEventListener("input",e=>{const t=Number(e.target.value);setTime(t);if($("#video").src)$("#video").currentTime=t});$("#play").onclick=togglePlay;
+$("#grid").onclick=()=>{state.grid=!state.grid;updateButtons()};$("#snap").onclick=()=>{state.snap=!state.snap;updateButtons()};
+$("#preview").onclick=()=>{state.preview=!state.preview;render();status(state.preview?"Preview mode · editor handles hidden":"Edit mode")};
+$("#undo").onclick=()=>{if(!state.history.length)return;state.future.push(clone(state.elements));state.elements=state.history.pop();state.selected=state.elements.some(e=>e.id===state.selected)?state.selected:state.elements[0]?.id||null;render();historyButtons();status("Undo")};
+$("#redo").onclick=()=>{if(!state.future.length)return;state.history.push(clone(state.elements));state.elements=state.future.pop();render();historyButtons();status("Redo")};
+$("#templates").onclick=()=>$("#templateModal").classList.add("open");$("#closeTemplates").onclick=()=>$("#templateModal").classList.remove("open");
+document.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>applyTemplate(b.dataset.template));
+$("#zoomIn").onclick=()=>{state.zoom=Math.min(3,state.zoom*1.25);renderTracks()};$("#zoomOut").onclick=()=>{state.zoom=Math.max(.5,state.zoom/1.25);renderTracks()};$("#fit").onclick=()=>{state.zoom=1;renderTracks()};
+$("#tier").onchange=e=>{document.documentElement.dataset.size=e.target.value.toLowerCase();document.querySelectorAll(".es-btn").forEach(b=>b.dataset.size=e.target.value.toLowerCase());status("Global size tier · "+e.target.value)};
+$("#pairA").onchange=e=>document.documentElement.style.setProperty("--pair-a",e.target.value);
+$("#pairB").onchange=e=>document.documentElement.style.setProperty("--pair-b",e.target.value);
+$("#loadVideo").onclick=()=>$("#videoFile").click();
+$("#videoFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);const v=$("#video");v.src=videoUrl;canvas.dataset.hasVideo="true";v.onloadedmetadata=()=>{duration=Number.isFinite(v.duration)?v.duration:600;$("#seek").max=duration;$("#duration").textContent="/ "+fmt(duration);state.time=0;setTime(0);renderTracks()};v.onended=()=>{state.playing=false;$("#play").querySelector("[data-studio-button-label]").textContent="PLAY"};v.ontimeupdate=()=>{if(!state.drag)setTime(v.currentTime)};status("Local video loaded · native playback enabled")};
+$("#save").onclick=()=>{localStorage.setItem("sc-end-screen-demo",JSON.stringify({elements:state.elements,time:state.time}));status("Saved to this browser only")};
+$("#reset").onclick=()=>{saveHistory();state.elements=clone(seed);state.selected="e1";state.time=480;state.preview=false;state.zoom=1;setTime(state.time);render();status("Demo reset · undo is available")};
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.preview){state.preview=false;render()}if((e.key==="Delete"||e.key==="Backspace")&&selected()&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){const id=state.selected;saveHistory();state.elements=state.elements.filter(x=>x.id!==id);state.selected=null;render()}if(selected()&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();saveHistory();const el=selected(),step=e.shiftKey?.025:.005;if(e.key==="ArrowLeft")el.x=Math.max(0,el.x-step);if(e.key==="ArrowRight")el.x=Math.min(1-el.w,el.x+step);if(e.key==="ArrowUp")el.y=Math.max(0,el.y-step);if(e.key==="ArrowDown")el.y=Math.min(1-el.h,el.y+step);render()}});
+function runModelChecks(){
+ const timeToX=t=>t/duration;
+ const xToTime=x=>x*duration;
+ const checks=[["timeline mapping round-trip",Math.abs(xToTime(timeToX(237))-237)<.0001],["timeline clamps below zero",snapTime(-10)===0],["timeline clamps above duration",snapTime(999)===duration],["normalized placement bounds",seed.every(e=>e.x>=0&&e.y>=0&&e.x+e.w<=1&&e.y+e.h<=1)],["valid element timing",seed.every(e=>e.start<e.end&&e.end<=duration)]];
+ const failed=checks.filter(x=>!x[1]);if(failed.length){status("Demo self-check failed: "+failed.map(x=>x[0]).join(", "));console.error("End screen demo checks",checks)}else console.info("End screen demo model checks passed",checks);
+}
+state.elements=clone(seed);state.selected="e1";try{const saved=localStorage.getItem("sc-end-screen-demo");if(saved){const data=JSON.parse(saved);if(Array.isArray(data.elements)){state.elements=data.elements;state.selected=state.elements[0]?.id||null}if(Number.isFinite(data.time))state.time=snapTime(data.time)}}catch(err){console.warn("Could not restore local demo state",err)}setTime(state.time);render();runModelChecks();
+})();
+</script>
+</body>
+</html>
