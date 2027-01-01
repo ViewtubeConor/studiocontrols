@@ -136,7 +136,7 @@ Priority gaps that require new design exploration (not pure composition of exist
 11. **ThumbnailActionRail** (variant / element set)
 12. **ContextIndicator** / status chip family extensions
 
-## 6. Explicit non-gaps (do not redesign)
+## 5A. Additional verified composition-level gaps\n\n13. **ProjectInspector** (composition): the Project resource reference calls for a canonical side-panel/full-screen inspector; this is not present as a verified reusable composition in the current Studio Controls inventory.\n14. **ProjectCalendarSurface** (composition): Publisher Bar and event-chip foundations exist, but no complete Project Builder calendar surface is verified in the current library. It must consume the shared event engine, not create a parallel calendar model.\n\nThe gallery therefore contains 14 design entries: the 12 item-level gaps above plus these two composition-level gaps. The Project Calendar Surface coordinates CalendarDay and AgendaItem; it does not replace either.\n\n## 6. Explicit non-gaps (do not redesign)
 
 - Core image-display, fill bars, closeable badges, spectrum tags, rail elements, binary switches, segmented controls, text inputs, dropdowns, Publisher Bar, Vault grids, interactive checklist, field labels, modules.
 - Global tokens, 8-tier system, Pair A/B, focus geometry, typography system.
