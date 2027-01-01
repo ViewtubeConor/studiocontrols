@@ -3456,3 +3456,33 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .45; }
   .sc-glass-input-shell { max-width:100%; }
   .sc-glossy-fillbar__label { padding-inline:calc(var(--sc-height)*.14); }
 }
+
+
+/* Repository HTML index entry point */
+.sc-head .sc-html-index-button {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  min-height:var(--sc-standard-height);
+  padding:0 16px;
+  border:var(--sc-standard-stroke) solid var(--sc-border);
+  border-radius:var(--sc-standard-radius);
+  background:var(--sc-primary);
+  color:#000;
+  font-size:12px;
+  font-weight:1000;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+.sc-head .sc-html-index-button:hover { background:var(--sc-secondary); }
+.sc-head .sc-html-index-button:focus-visible {
+  outline:var(--sc-standard-focus) solid var(--sc-secondary);
+  outline-offset:2px;
+}
+@media (max-width:640px) {
+  .sc-head { align-items:flex-start; flex-direction:column; gap:12px; }
+  .sc-head .sc-html-index-button { align-self:stretch; }
+}
