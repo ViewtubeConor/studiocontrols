@@ -14,7 +14,7 @@ Every agent that creates or materially redesigns a page/specimen in the Studio C
 - `compositions/` — interactive checklist and searchable Location Input composition references.
 - `binary-controls/` — five binary control designs, four skin treatments, and the eight-tier global sizing reference.
 - `number-controls/` — reset-capable number counter layouts and their six canonical section arrangements.
-- `elements/` — reusable Element specimens, including `studio-thumbnail-strip-scrollbar-2026-12-30.html` for the shared thumbnail strip and scrollbar.
+- `project-builder/` — three-direction Project Builder component design exploration (exploratory; no production components).\n- `elements/` — reusable Element specimens, including `studio-thumbnail-strip-scrollbar-2026-12-30.html` for the shared thumbnail strip and scrollbar.
 - `unique-designs/` — one-off Unique Designs references, starting with the V4 Marquis marquee.
 - Add a domain folder when another product area accumulates reference HTML.
 
@@ -151,3 +151,8 @@ The compact-grid concept studies are now imported above. A separately named Vaul
 ## Badges
 
 - [Segmented Spectrum Stat Badges](./badges/segmented-spectrum-stat-badges.html) — twelve ViewTube metrics in canonical spectrum order, with three split treatments, full-width horizontal overflow and eight-tier label adaptation. Production implementation: `segmented-spectrum-stat-badges.js` / `segmented-spectrum-stat-badges.css`; contract: `docs/segmented-spectrum-stat-badges.md`; tests: `tests/segmented-spectrum-stat-badges.test.mjs`.
+
+
+## Project Builder
+- `project-builder/project-builder-component-design-exploration.html` — self-contained interactive comparison gallery for Project Builder-specific gaps; three design directions per component, global size/Pair A/Pair B/text-format/focus/stroke controls, state demonstrations and per-component preference recording.
+- Status: exploratory design review only. The original `project-builder-workspace.html` functional prototype was not available in the execution environment; direct parity review remains open. No production components or backend integrations are included.
