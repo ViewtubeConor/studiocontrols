@@ -1,124 +1,157 @@
-# Project Builder Component Audit
+# PROJECT BUILDER COMPONENT AUDIT
 
-**Repository:** `ViewtubeConor/studiocontrols`  
-**Audit target:** `main` (default branch, verified 2027-01-01)  
-**Exploration branch:** `feature/project-builder-component-design-exploration`  
-**Status:** Initial source-backed audit; prototype parity gate remains open.  
-**Scope:** Design exploration and documentation only. No production component implementation.
+**Repository:** ViewtubeConor/studiocontrols  
+**Branch target:** feature/project-builder-component-design-exploration  
+**Date:** 2027-01-01  
+**Status:** Design-exploration audit (no production implementation)  
+**Source of truth:** Current main + `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md` + functional requirements from Project Builder brief
 
-## Executive summary
+## 1. Purpose
 
-The current library already provides a substantial set of primitives, Elements, control families and compositions. The Project Builder should consume those sources rather than establish parallel controls. The largest gaps are not generic buttons, fields, badges or checklists; they are Project Builder-specific compounds and coordinated information surfaces: project inspection, suggestion review, calendar surface composition, ContentBuild lineage, readiness synthesis and context-aware specialist-tool handoff.
+Map every Project Builder functional requirement to existing Studio Controls primitives, compounds, or compositions. Classify genuine gaps. Produce three distinct design directions only for verified gaps. Reuse existing material wherever possible.
 
-### Evidence and confidence
+## 2. Global defaults (mandatory for all designs)
 
-- **Verified from current main:** repository metadata, `README.md`, `AGENTS.md`, `index.html`, `tokens.css`, the Global Source of Truth, the composition scaling contract, the authoring guide, and the current source files named in the dependency map.
-- **Functional reference summary:** a prior Project Builder workspace prototype was previously generated as `project-builder-workspace.html`. Its prior handoff describes eight workspace sections and local interactions for project/toolbox, project/task/goal creation, AI suggestions, calendar, lifecycle, package/assets and Studio Hub. The artifact bytes were not mounted in this execution environment and no matching Library file was returned by an exact filename search. Therefore this audit does **not** claim a direct line-by-line inspection of that HTML.
-- **Additional Project requirements evidence:** the Project/Toolbox resource reference retrieved from the user's Library describes the shared project calendar, inspector, embedded Toolbox behavior, mobile agenda, project-to-tool handoffs and the Project/ContentBuild/Video Package identity chain. Treat those as corroborating architecture context, not as a substitute for the missing prototype bytes.
+- Light mode, white surfaces, black outlines & typography, neo-brutalist language, Inter, weight 1000, uppercase labels by default.
+- Exact 8 tiers: Micro (12px) → Mini (20) → Compact (28) → Medium (36) → Standard (44) → Supreme (60) → Macro (76) → Titanic (92).
+- Pair A / Pair B inheritance; no hardcoded palette colors for roles that should inherit.
+- Shared split geometry, rail face = height − 2×stroke, track = face + stroke.
+- States only where functionally required; focus from global tokens.
+- Composition scaling follows declared immutable reference tier + explicit policy; children keep original tiers.
 
-The missing prototype is a review gate: reattach or commit it before declaring complete prototype parity. No requirement has been invented to conceal that limitation.
+## 3. Existing capability summary (high-confidence reuse)
 
-## Repository baseline
+| Area | Existing assets | Classification |
+|------|-----------------|---------------|
+| Image / thumbnail frames | `studio-image-display` (16:9, 1:1, 9:16) | EXISTS |
+| Calendar event chip | `calendar-thumbnail-event-chip` (all 8 tiers + 16:9 media exception) | EXISTS |
+| Progress / fill | `StudioFillBar` + interactive checklist completion bar | EXISTS |
+| Badges / tags / closeable | Closeable badges, editable/ranked, spectrum tags | EXISTS |
+| Modules / headers | Top-split, collapsing, toolbox modules | EXISTS |
+| AI surface fragments | `ai-components.css/js` | EXISTS — REFINEMENT NEEDED for Project Builder suggestion review |
+| Publisher / scheduling surface | Publisher Bar (Dropdowns primary, Composition secondary) | EXISTS |
+| Vault asset presentation | Vault Asset Grid + Vault Split Grid | EXISTS |
+| Rails, chevrons, icon cells, binary switches, segmented, dropdowns, text fields | Full primitive library | EXISTS |
+| Side labels, field labels | Present | EXISTS |
 
-- Default branch: `main`.
-- Target branch: `main`; feature branch created from it.
-- Library architecture: standalone HTML/CSS/JavaScript, no ViewTube runtime dependency.
-- Canonical design authority: `docs/STUDIO_CONTROLS_GLOBAL_SOURCE_OF_TRUTH.md`.
-- Executable global tokens: `tokens.css`.
-- Active load graph: `index.html`.
-- Canonical authoring route: `AGENTS.md`, `docs/skills/studio-controls-intelligence/SKILL.md`, and `docs/studio-controls-authoring-guide.md`.
-- Test command: `npm test` (Node test runner, `tests/*.test.mjs`).
+## 4. Domain-by-domain gap classification
 
-## Existing building blocks — reuse directly
+### A. Project identity and media
 
-| Requirement area | Current source evidence | Audit classification | Reuse decision |
-|---|---|---|---|
-| Shared control geometry, tier tokens, Pair A/B | `tokens.css`, `studio-controls.css`, global settings in `index.html` | EXISTS | Consume tokens and global settings; never fork them. |
-| Buttons, split buttons, icon rails | `app.js`, `studio-button.js`, `studio-rail-elements.js` | EXISTS | Reuse canonical button and rail factories. |
-| Text entry and multiline content | `app.js`, `studio-controls.css`, text-box sources | EXISTS | Reuse canonical input, textarea and text-box sources. |
-| Selectors and multi-select | `app.js`, `playlist-dropdown.js`, segmented-control sources | EXISTS | Reuse dropdown/segmented families; add project semantics only as composition data. |
-| Labels, icons, chevrons, action rails | `studio-rail-elements.js`, `field-labels.js`, `open-label.js`, `side-labels.js`, `studio-reusable-elements.js` | EXISTS | Reuse Elements; do not copy their markup or glyph geometry. |
-| Badge and status vocabulary | `badges.js`, `closeable-badges.js`, `editable-closeable-badges.js`, spectrum tags | EXISTS | Reuse; introduce a variant only for a missing semantic behavior, not a new visual skin. |
-| Task completion | `interactive-checklist.js` | EXISTS | Reuse task completion behavior and checkbox Elements. |
-| Project board primitives | `kanban-composition.js`, `divided-cell-buttons.js`, `stat-grid.js`, `initials-rail.js` | EXISTS | Reuse as task/board building blocks; verify Project Builder-specific composition behavior. |
-| Progress / numeric feedback | `studio-fillbar.js`, slider/number controls, `stat-grid.js` | EXISTS | Reuse for progress, counters and readiness metrics. |
-| Thumbnail/media frame | `studio-thumbnail-container.js`, thumbnail artwork and image display references | EXISTS | Reuse for project/content identity and preview. |
-| Vault asset selection | `vault-asset-grid.js`, `vault-split-grid.js` | EXISTS | Vault remains canonical asset owner; Project Builder links/filters assets rather than duplicating a Vault. |
-| Publisher scheduling controls | `publish-bar.js`, `calendar-thumbnail-event-chip.js` | EXISTS — REFINEMENT NEEDED | Reuse date/time controls and event chip; they are not a complete Project Calendar surface. |
-| AI-related control family | `ai-components.js` | EXISTS — REFINEMENT NEEDED | Reuse available AI primitives/modules; audit suggestion provenance and accept/dismiss semantics before adding a review compound. |
-| Toolbox/Subtoolbox modules | `toolbox-modules.js`, module controls | EXISTS — REFINEMENT NEEDED | Reuse module shell and tool grouping; embedded/bare behavior and project-context handoff require explicit integration contracts. |
-| Overlay and feedback primitives | `overlays-feedback.js` | EXISTS | Reuse for inspector/confirmation/feedback where semantics fit. |
+| Requirement | Classification | Notes / reuse |
+|-------------|----------------|---------------|
+| Project identity (name + status + thumbnail) | MISSING COMPOUND | Compose image-display + field labels + badges + status |
+| Project thumbnail preview | EXISTS (image-display) | Needs Project Builder action rail variant |
+| Thumbnail action rail | MISSING VARIANT | Reuse square rail elements + split geometry |
+| Project selector | MISSING COMPONENT | Dropdown / segmented + identity preview |
+| Project media preview | EXISTS (with refinement) | Larger composition around image-display |
+| Content identity | MISSING COMPOUND | Similar to project identity but content-scoped |
+| Project context indicators | MISSING ELEMENT / BADGE VARIANT | Status, readiness, lifecycle chips |
 
-## Requirement classification
+### B. Project planning
 
-The classifications below separate verified reusable sources from the new Project Builder-specific capability. A gap does not imply that every child control is missing.
+| Requirement | Classification | Notes |
+|-------------|----------------|-------|
+| Task | MISSING COMPONENT | Checklist item exists; full task card with ownership/priority/deadline does not |
+| Goal | MISSING COMPONENT | |
+| Progress | EXISTS (FillBar + checklist) | May need planning-specific readout |
+| Priority | MISSING ELEMENT / BADGE | Spectrum or ranked badge possible |
+| Deadline | MISSING ELEMENT | Date + urgency treatment |
+| Readiness | MISSING ELEMENT | |
+| Lifecycle status | MISSING ELEMENT / BADGE | |
+| Planning category | MISSING ELEMENT | |
+| Task completion | EXISTS (checklist) | |
+| Task assignment / ownership | MISSING ELEMENT | Initials rail exists; ownership compound does not |
 
-| Project Builder requirement | Classification | Decision |
-|---|---|---|
-| Project identity and thumbnail | EXISTS | Compose from thumbnail/media frame, title field, labels and badges. |
-| Thumbnail action rail | EXISTS — REFINEMENT NEEDED | Reuse canonical rails; verify action set and accessible naming in the Project Builder context. |
-| Project selector | EXISTS | Reuse dropdown/segmented selector; no duplicate selector primitive. |
-| Project media preview | EXISTS | Reuse Thumbnail Container/image display. |
-| Content identity/context indicators | EXISTS — REFINEMENT NEEDED | Reuse badges, labels and thumbnail identity; define a project-context recipe. |
-| Task, task completion, priority, progress | EXISTS — REFINEMENT NEEDED | Checklist, Kanban, binary controls, badges and stat grid cover the primitives; a Project Task compound remains a gap only where unified task metadata/actions are required. |
-| Goal and project-level progress | EXISTS — REFINEMENT NEEDED | Compose progress bar, stat grid and checklist; do not add another progress primitive. |
-| Deadline/date selection | EXISTS — REFINEMENT NEEDED | Publisher Bar/date controls exist; project deadline semantics and calendar event mapping need integration. |
-| Lifecycle status | EXISTS — REFINEMENT NEEDED | Badges and Kanban stage controls exist; ContentBuild lifecycle semantics need a distinct data contract. |
-| AI generation action/status | EXISTS — REFINEMENT NEEDED | AI components and buttons exist; generation run state/provenance contract must be verified. |
-| AI suggestion review | MISSING COMPOUND | A single reviewable suggestion unit needs provenance, rationale, category, and accept/dismiss transitions. |
-| Source/evidence indicator | MISSING VARIANT / INTEGRATION GAP | Reuse labels/badges and evidence data; add a provenance-aware semantic variant only if current AI components do not expose it. |
-| Calendar navigation/date selection | EXISTS — REFINEMENT NEEDED | Publisher Bar provides date/time controls; calendar navigation needs full view integration. |
-| Calendar day/event surface | COMPOSITION GAP | No verified complete month/week/agenda Project Calendar surface in the Studio Controls library. |
-| Agenda item | MISSING COMPOUND | Compose date/time, event type, project identity and status using existing Elements. |
-| Unscheduled item / event inspection | MISSING COMPOUND | Requires project-aware event assignment and inspector behavior. |
-| ContentBuild lifecycle step | MISSING COMPONENT | Requires explicit lifecycle semantics and handoff context, not a generic badge. |
-| Video Package status | EXISTS — REFINEMENT NEEDED | Reuse status badges/progress; package-specific readiness and identity contract is missing. |
-| Metadata field | EXISTS | Reuse TextInput/TextArea and labels; no new generic metadata input. |
-| Asset item / preview | EXISTS | Vault owns assets; reuse its grid/card identity and Thumbnail Container. |
-| Asset variant selector | EXISTS — REFINEMENT NEEDED | Reuse segmented controls/dropdowns; variant preview/selection context may require a compound. |
-| Publishing requirement/readiness | MISSING COMPOUND | Combine checklist, status, blockers, schedule and package state without creating another checklist or progress bar. |
-| Revision context | MISSING VARIANT | Reuse badges/labels and metadata fields; add a revision-aware context treatment if the prototype requires compare/review history. |
-| YouTube binding context | MISSING VARIANT / INTEGRATION GAP | Reuse project/package identity and status Elements; explicitly communicate bound/unbound/sync-error states. |
-| Tool identity/description/capability/status | EXISTS — REFINEMENT NEEDED | Toolbox modules and labels exist; specialist tool registry content is not a new primitive. |
-| Tool launcher | MISSING COMPOUND | A discoverable, independently launchable specialist-tool entry with project-aware context is not verified as a reusable unit. |
-| Tool detail inspector | COMPOSITION GAP | Requires tool capability, requirements, dependencies and handoff detail; reuse module/overlay foundations. |
-| Handoff action/project-context handoff | INTEGRATION GAP | Reusable buttons exist; no verified shared handoff contract that carries project identity and destination context. |
-| Dependency indicator | MISSING VARIANT | Reuse badges/status and relationship labels; define dependency states and accessible explanation. |
-| Project Inspector | COMPOSITION GAP | A canonical project-level inspector is not verified in this library. |
+### C. AI generation and review
 
-## Genuine design exploration scope
+| Requirement | Classification | Notes |
+|-------------|----------------|-------|
+| Generation action | EXISTS — REFINEMENT NEEDED | AI components present; needs clear Project Builder action |
+| Generation status | MISSING ELEMENT | Loading / streaming / complete / failed |
+| Suggestion item | MISSING COMPONENT | Distinct from accepted project data |
+| Suggestion review | MISSING COMPOUND | Inspect + accept/dismiss |
+| Accept / dismiss actions | EXISTS (buttons + closeable) | Needs suggestion-specific pairing |
+| Generation context | MISSING ELEMENT | Source / evidence indicators |
+| Source and evidence indicators | MISSING ELEMENT | |
+| Rationale and categorization | MISSING ELEMENT | |
 
-The gallery includes nine gaps, grouped so each visual specimen corresponds to a distinct reusable responsibility:
+### D. Calendar and scheduling
 
-1. Project Inspector — composition.
-2. Project Task Unit — compound, built on checklist/Kanban primitives.
-3. AI Suggestion Review — compound.
-4. Project Calendar Surface — composition.
-5. Agenda/Event Item — compound.
-6. ContentBuild Lifecycle Step — component.
-7. Publishing Readiness Summary — compound.
-8. Asset Variant Decision — compound/variant.
-9. Specialist Tool Launcher & Handoff — compound.
+| Requirement | Classification | Notes |
+|-------------|----------------|-------|
+| Calendar day | MISSING COMPONENT | Day cell for month view |
+| Calendar event | EXISTS (event chip) | Needs denser and selected-event variants |
+| Event status | MISSING VARIANT | |
+| Calendar navigation | EXISTS (chevrons, rails) | Composition needed |
+| Agenda item | MISSING COMPONENT | |
+| Date selection | EXISTS (Publisher Bar fragments + location/date patterns) | |
+| Scheduling controls | EXISTS (Publisher Bar) | |
+| Unscheduled item | MISSING ELEMENT | |
+| Event inspection | MISSING COMPOUND | |
 
-The gallery does not recreate existing buttons, text inputs, checkboxes, dropdowns, progress bars, badges, thumbnails, Vault asset cards or Publisher Bar controls as new components.
+### E. Content and publishing
 
-## Exclusions and no-duplicate decisions
+| Requirement | Classification | Notes |
+|-------------|----------------|-------|
+| ContentBuild lifecycle step | MISSING ELEMENT / STEP INDICATOR | |
+| Video Package status | MISSING ELEMENT | |
+| Metadata field | EXISTS (text fields + labels) | |
+| Asset item | EXISTS (Vault grids) | |
+| Asset variant selector | MISSING VARIANT / SEGMENTED | |
+| Asset readiness | MISSING ELEMENT | |
+| Publishing requirement | MISSING ELEMENT | |
+| Publishing readiness | MISSING ELEMENT | |
+| Revision context | MISSING ELEMENT | |
+| YouTube binding context | MISSING ELEMENT | |
 
-- No new global palette, typography system, focus system, tier system, split geometry, button family, field family, checkbox, badge, progress bar, calendar date picker, thumbnail frame or asset library.
-- No second Project Calendar data engine: the composition must consume the shared event model described by the Project architecture reference.
-- No second Vault: Project Builder references and filters Vault-owned assets.
-- No generic master tool that hides specialist tools. Tool entries remain individually discoverable.
-- No production backend, YouTube API, persistence or application integration in this branch.
-- No production components until design review selects a direction.
+### F. Studio Hub tools and capabilities
 
-## Open audit gates
+| Requirement | Classification | Notes |
+|-------------|----------------|-------|
+| Tool identity | MISSING COMPONENT | Distinct from generic module header |
+| Tool description | MISSING ELEMENT | |
+| Tool capability | MISSING ELEMENT | |
+| Tool status | MISSING ELEMENT | |
+| Tool launcher | MISSING COMPONENT | |
+| Tool detail inspector | MISSING COMPOUND | |
+| Handoff action | MISSING ELEMENT | |
+| Dependency indicator | MISSING ELEMENT | |
+| Project-context handoff | MISSING COMPOUND | |
 
-1. Retrieve the actual `project-builder-workspace.html` artifact and compare its eight sections and interactive states against this inventory.
-2. Inspect the exact active source of the upstream Project Builder/Projects experience if the prototype alone does not define semantics.
-3. Confirm AI component provenance and suggestion review capabilities at source/API level.
-4. Confirm calendar event model ownership and existing Publisher Bar integration contract.
-5. Run the repository test suite and browser verification against the completed HTML gallery before the PR is marked ready.
+## 5. Genuine gaps selected for three-direction design
 
-## Result
+Priority gaps that require new design exploration (not pure composition of existing parts):
 
-This is a source-backed initial audit with explicit evidence boundaries. It is not a claim that the prototype was directly inspected or that any proposed Project Builder compound is already implemented.
+1. **ProjectIdentityCard** (compound)
+2. **ProjectSelector** (component)
+3. **TaskItem** (component)
+4. **SuggestionItem** + **SuggestionReview** (compound)
+5. **GenerationStatus** (element)
+6. **CalendarDay** (component)
+7. **AgendaItem** (component)
+8. **LifecycleStep** / **ContentBuildStep** (element)
+9. **PublishingReadiness** (element / compound)
+10. **ToolLauncher** + **ToolIdentity** (component)
+11. **ThumbnailActionRail** (variant / element set)
+12. **ContextIndicator** / status chip family extensions
+
+## 6. Explicit non-gaps (do not redesign)
+
+- Core image-display, fill bars, closeable badges, spectrum tags, rail elements, binary switches, segmented controls, text inputs, dropdowns, Publisher Bar, Vault grids, interactive checklist, field labels, modules.
+- Global tokens, 8-tier system, Pair A/B, focus geometry, typography system.
+
+## 7. Dependency map (summary)
+
+See `PROJECT_BUILDER_COMPONENT_DEPENDENCY_MAP.md`.
+
+## 8. Next deliverables
+
+- Full dependency map
+- Component specifications (functional only)
+- Three-direction design catalog
+- Interactive HTML exploration
+- Compliance and design-review documents
+- Feature branch + PR
+
+**Guiding rule:** Function is specified; visual construction is explored in three directions. No wireframe prescription.
