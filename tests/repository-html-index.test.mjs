@@ -8,7 +8,7 @@ test("HTML index uses one alphabetized file selector and an inline same-page pre
   const html = await read("../html-index.html");
   assert.match(html, /id="html-file-select"/);
   assert.match(html, /id="html-preview"/);
-  assert.match(html, /sort\(\(a, b\) => a\.path\.localeCompare/);
+  assert.match(html, /sort\(\(a, b\) => a\\.name\\.localeCompare/);
   assert.match(html, /html-preview\.src\s*=/);
   assert.doesNotMatch(html, /html-index-group|html-index-groups/);
 });
