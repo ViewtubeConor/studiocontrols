@@ -83,3 +83,26 @@ ThumbnailActionRail (V)
 
 - Duplicating image-display, FillBar, closeable badge, rail factories, Publisher Bar, Vault grids, or the 8-tier / Pair A/B systems.
 - Hard-coding geometry or colors that belong to global tokens.
+
+
+## Additional composition dependencies
+
+```text
+ProjectInspector (N)
+├── studio-image-display / Thumbnail Container (P)
+├── TextInput / TextArea / labels (P)
+├── badges / context indicators (P / V)
+├── Dropdown / segmented selector (P)
+├── canonical rails and buttons (P)
+└── drawer / overlay foundations (P)
+
+ProjectCalendarSurface (N)
+├── CalendarDay (N)
+├── AgendaItem (N)
+├── calendar-thumbnail-event-chip (P)
+├── Publisher Bar date/time controls (P)
+├── project identity and context indicators (N)
+└── shared canonical project event stream (external data owner)
+```
+
+The Project Inspector owns responsive inspection layout and orchestration only. ProjectCalendarSurface owns calendar/agenda arrangement and navigation only. Neither may duplicate child primitives or the shared event engine.
