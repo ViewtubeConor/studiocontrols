@@ -136,7 +136,18 @@ Priority gaps that require new design exploration (not pure composition of exist
 11. **ThumbnailActionRail** (variant / element set)
 12. **ContextIndicator** / status chip family extensions
 
-## 5A. Additional verified composition-level gaps\n\n13. **ProjectInspector** (composition): the Project resource reference calls for a canonical side-panel/full-screen inspector; this is not present as a verified reusable composition in the current Studio Controls inventory.\n14. **ProjectCalendarSurface** (composition): Publisher Bar and event-chip foundations exist, but no complete Project Builder calendar surface is verified in the current library. It must consume the shared event engine, not create a parallel calendar model.\n\nThe gallery therefore contains 14 design entries: the 12 item-level gaps above plus these two composition-level gaps. The Project Calendar Surface coordinates CalendarDay and AgendaItem; it does not replace either.\n\n## 6. Explicit non-gaps (do not redesign)
+## 5A. Additional verified composition-level gaps
+
+13. **ProjectInspector** (composition): the Project resource reference calls for a canonical side-panel/full-screen inspector; this is not present as a verified reusable composition in the current Studio Controls inventory.
+14. **ProjectCalendarSurface** (composition): Publisher Bar and event-chip foundations exist, but no complete Project Builder calendar surface is verified in the current library. It must consume the shared event engine, not create a parallel calendar model.
+
+The gallery therefore contains 14 design entries: the 12 item-level gaps above plus these two composition-level gaps. The Project Calendar Surface coordinates CalendarDay and AgendaItem; it does not replace either.
+
+## 5B. Evidence boundary and prototype recovery
+
+The earlier Project Builder workspace prototype was previously generated as `project-builder-workspace.html`. Its prior handoff summary describes eight workspace sections and local interactions for project/toolbox, project/task/goal creation, AI suggestions, calendar, lifecycle, package/assets and Studio Hub. The artifact bytes were not mounted in this execution environment and an exact filename search did not locate a Library copy. Therefore this audit uses the user's functional brief and recovered Project architecture references; it does not claim a direct line-by-line prototype inspection. Restore the exact prototype before parity sign-off.
+
+## 6. Explicit non-gaps (do not redesign)
 
 - Core image-display, fill bars, closeable badges, spectrum tags, rail elements, binary switches, segmented controls, text inputs, dropdowns, Publisher Bar, Vault grids, interactive checklist, field labels, modules.
 - Global tokens, 8-tier system, Pair A/B, focus geometry, typography system.
