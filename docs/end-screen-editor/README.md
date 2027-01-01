@@ -14,6 +14,10 @@ The first deliverable is a remote, self-contained design demo using local fixtur
 
 The design must reuse the existing Studio Controls design system. Do not rebuild existing inputs, buttons, text areas, upload frames, multiple-select controls, playlist dropdowns, Publisher Bar, Video Catalog, Thumbnail Container, or slider controls merely because the editor needs them.
 
+## Interactive HTML design demo
+
+The first runnable composition specimen is [`reference-html/compositions/end-screen-editor-demo-2027-01-01.html`](../../reference-html/compositions/end-screen-editor-demo-2027-01-01.html). It is a local-data-only editor with draggable/resizable canvas elements, synchronized element selection, independent timeline ranges, playback/scrubbing, templates, grid/snap, undo/redo, preview mode, local video upload, local save/restore, and the eight global size tiers. It loads the canonical `tokens.css`, `studio-controls.css`, and `studio-button.js` from this repository rather than defining a parallel button primitive. The demo does not authenticate, call YouTube APIs, or publish changes. Browser-level visual and interaction verification remains a required next gate; the inline model checks cover normalized bounds and time mapping only.
+
 ## Audited repositories and scope
 
 ### Studio Controls
