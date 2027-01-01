@@ -10,13 +10,13 @@ All entries inherit the canonical Studio Controls source of truth and executable
 
 For every composition: declare immutable reference tier and explicit policy; preserve original child tiers; resolve to canonical tiers from immutable original metrics; separate composition-owned layout from child-owned geometry/type; declare fixed exceptions property-by-property.
 
-## 1. Project Identity Card — Compound
+## 1. Project / Content Identity Card — Compound
 
-- **Purpose:** Identify a project consistently in workspace, compact Toolbox and calendar contexts.
+- **Purpose:** Identify a project or its canonical content package consistently in workspace, compact Toolbox, calendar and publishing contexts.
 - **Problem:** Users must distinguish projects quickly without losing media or status context.
 - **Primary:** Show project name, thumbnail and key project status.
 - **Secondary:** Show linked ContentBuild/package identity, category, owner or progress where supported; expose project/media actions.
-- **Information:** Project ID, name, thumbnail, status, linked build/package references and optional owner/progress.
+- **Information:** Identity scope (project or content), canonical ID, name, thumbnail, status, linked ContentBuild/Video Package references and optional owner/progress.
 - **Interactions:** Select/open project; invoke supported thumbnail actions; keyboard focus.
 - **States:** Default, hover, selected, disabled, loading thumbnail, missing media, archived.
 - **I/O:** Project record in; selection/open/action intents out.
@@ -168,9 +168,9 @@ For every composition: declare immutable reference tier and explicit policy; pre
 - **Accessibility/responsive:** Unique accessible name and capability description; disabled reason exposed; keyboard launch. Tools remain individually discoverable in compact contexts.
 - **Reuse/type/tier:** Toolbox/Subtoolbox, buttons, badges, labels and overlays. Tool registry and specialist implementations remain independently owned.
 
-## Explicit reuse / non-gap: Asset Variant Selection
+## Explicit reuse / non-gap: Goals and Asset Variant Selection
 
-Use Vault Asset Grid, Thumbnail Container, segmented controls and dropdowns. The Project Builder should reference and select Vault-owned asset variants; it must not duplicate the asset store or introduce another generic selector. Add a new variant only if restored prototype inspection demonstrates an uncovered interaction.
+Goals reuse FillBar, stat grid and Interactive Checklist with goal-specific labels/metadata; do not introduce a second generic progress primitive. Asset variants reuse Vault Asset Grid, Thumbnail Container, segmented controls and dropdowns. Project Builder references and selects Vault-owned asset variants; it must not duplicate the asset store or introduce another generic selector. Add a new variant only if restored prototype inspection demonstrates an uncovered interaction.
 
 ## Prototype parity gate
 
