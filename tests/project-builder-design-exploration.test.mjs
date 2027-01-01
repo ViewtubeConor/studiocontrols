@@ -25,7 +25,7 @@ test("all eight canonical tier metrics are represented", () => {
     ["macro", "76px", "5px", "66px"], ["titanic", "92px", "6px", "80px"],
   ];
   for (const [name, height, stroke, font] of tiers) {
-    assert.ok(html.includes(':root[data-size="' + name + '"]{--sc-height:' + height + ';--sc-stroke:' + stroke + ';'));
+    assert.ok(html.includes(':root[data-size="' + name + '"]{--sc-height:' + height + ';--sc-base-stroke:' + stroke + ';--sc-stroke:calc(var(--sc-base-stroke)*var(--sc-stroke-scale));'));
     assert.ok(html.includes('--sc-font-size:' + font));
   }
 });
