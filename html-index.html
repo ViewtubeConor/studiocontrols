@@ -214,6 +214,8 @@
         select.append(option);
         select.disabled = true;
         previewShell.hidden = true;
+        status.hidden = false;
+        status.textContent = "No HTML files match the current search and tag filters.";
       } else {
         for (const file of visibleFiles) {
           const option = document.createElement("option");
@@ -242,7 +244,15 @@
       const href = pageHref(file.path);
       previewName.textContent = file.name;
       openLink.href = href;
-      preview.src = href;
+      if (file.path === "html-index.html") {
+        preview.src = "about:blank";
+        previewName.textContent = file.name + " · OPEN AS PAGE";
+        status.hidden = false;
+        status.textContent = "This is the browser page itself, so it cannot be embedded inside its own preview. Use OPEN IN NEW TAB to view it.";
+      } else {
+        preview.src = href;
+        status.hidden = true;
+      }
       selectedTagsNode.replaceChildren();
       for (const tag of file.tags) {
         const chip = document.createElement("span");
@@ -251,7 +261,6 @@
         selectedTagsNode.append(chip);
       }
       previewShell.hidden = false;
-      status.hidden = true;
     }
 
     tagFilter.addEventListener("click", () => {
