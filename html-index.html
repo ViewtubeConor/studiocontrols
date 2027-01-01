@@ -4,35 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Studio Controls — Repository HTML Index</title>
+  <title>Studio Controls — HTML Browser</title>
   <link rel="stylesheet" href="./studio-controls.css">
   <style>
-    .html-index-page { width:100%; max-width:1480px; margin:0 auto; padding:24px 12px 64px; }
+    .html-index-page { width:100%; max-width:1480px; margin:0 auto; padding:24px 12px 48px; }
     .html-index-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:12px 0 20px; border-bottom:1px solid #aaa; }
     .html-index-kicker { font-size:10px; font-weight:1000; letter-spacing:.08em; }
     .html-index-title { margin:8px 0; font-size:clamp(30px,5vw,54px); font-weight:1000; letter-spacing:-.055em; line-height:.95; }
     .html-index-subtitle { max-width:760px; margin:0; font-size:12px; line-height:1.5; }
     .html-index-back { display:inline-flex; align-items:center; justify-content:center; min-height:44px; flex:0 0 auto; padding:0 14px; border:3px solid #000; border-radius:6px; background:var(--sc-primary); color:#000; font-size:12px; font-weight:1000; text-decoration:none; white-space:nowrap; }
     .html-index-back:hover { background:var(--sc-secondary); }
-    .html-index-back:focus-visible,.html-index-search:focus-visible,.html-index-file:focus-visible { outline:2px solid var(--sc-secondary); outline-offset:2px; }
-    .html-index-toolbar { display:flex; align-items:center; gap:12px; margin:20px 0 12px; }
-    .html-index-search { width:100%; min-width:0; height:44px; padding:0 12px; border:3px solid #000; border-radius:6px; background:#fff; color:#000; font:800 13px var(--sc-font); }
-    .html-index-count { flex:0 0 auto; font-size:11px; font-weight:1000; text-transform:uppercase; white-space:nowrap; }
-    .html-index-status { padding:18px 0; font-size:12px; font-weight:800; line-height:1.5; }
-    .html-index-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:14px; align-items:start; }
-    .html-index-group { min-width:0; border:2px solid #000; border-radius:6px; background:#fff; overflow:hidden; }
-    .html-index-group h2 { margin:0; padding:10px 12px; border-bottom:2px solid #000; background:var(--sc-primary); font-size:12px; font-weight:1000; overflow-wrap:anywhere; }
-    .html-index-list { display:grid; }
-    .html-index-file { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:10px 12px; border-bottom:1px solid #bbb; color:#000; font-size:11px; font-weight:800; line-height:1.35; text-decoration:none; overflow-wrap:anywhere; }
-    .html-index-file:last-child { border-bottom:0; }
-    .html-index-file:hover { background:#f1f1f1; }
-    .html-index-file span:last-child { flex:0 0 auto; font-size:9px; font-weight:1000; text-transform:uppercase; }
-    .html-index-empty { grid-column:1/-1; padding:18px; border:2px dashed #777; font-size:12px; font-weight:800; }
+    .html-index-back:focus-visible,.html-index-search:focus-visible,.html-index-file-select:focus-visible,.html-index-tag-trigger:focus-visible { outline:2px solid var(--sc-secondary); outline-offset:2px; }
+    .html-index-filter-layout { display:grid; grid-template-columns:minmax(0,1fr) 3fr; gap:12px; align-items:start; margin:20px 0 12px; }
+    .html-index-filter-column { position:relative; min-width:0; }
+    .html-index-control-label { display:block; margin:0 0 6px; font-size:10px; font-weight:1000; letter-spacing:.06em; text-transform:uppercase; }
+    .html-index-tag-trigger,.html-index-file-select,.html-index-search { display:flex; align-items:center; width:100%; min-width:0; min-height:44px; padding:0 12px; border:3px solid #000; border-radius:6px; background:#fff; color:#000; font:900 12px var(--sc-font); }
+    .html-index-tag-trigger { justify-content:space-between; gap:8px; background:var(--sc-primary); text-align:left; cursor:pointer; }
+    .html-index-tag-trigger span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .html-index-tag-trigger:hover { background:var(--sc-secondary); }
+    .html-index-file-select { display:block; appearance:auto; }
+    .html-index-search { margin-top:10px; font-weight:800; }
+    .html-index-tag-menu { position:absolute; z-index:30; top:calc(100% + 6px); left:0; width:min(420px,90vw); max-height:min(70vh,560px); overflow:auto; padding:10px; border:3px solid #000; border-radius:6px; background:#fff; box-shadow:5px 5px 0 #000; }
+    .html-index-tag-menu[hidden] { display:none; }
+    .html-index-tag-menu-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:2px solid #000; }
+    .html-index-tag-menu-head strong { font-size:11px; font-weight:1000; }
+    .html-index-clear { border:0; padding:6px; background:transparent; color:#000; font:900 10px var(--sc-font); text-decoration:underline; cursor:pointer; }
+    .html-index-tag-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; padding:10px 0; }
+    .html-index-tag-option { display:flex; align-items:center; gap:7px; min-width:0; padding:5px 2px; font-size:11px; font-weight:850; cursor:pointer; }
+    .html-index-tag-option input { width:15px; height:15px; accent-color:var(--sc-primary); }
+    .html-index-tag-mode { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding-top:8px; border-top:2px solid #000; }
+    .html-index-tag-mode button { min-height:34px; border:2px solid #000; border-radius:4px; background:#fff; color:#000; font:1000 11px var(--sc-font); cursor:pointer; }
+    .html-index-tag-mode button[aria-pressed="true"] { background:var(--sc-secondary); }
+    .html-index-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; font-size:10px; font-weight:1000; text-transform:uppercase; }
+    .html-index-status { padding:14px 0; font-size:12px; font-weight:800; line-height:1.5; }
+    .html-index-preview-shell { overflow:hidden; border:3px solid #000; border-radius:6px; background:#fff; }
+    .html-index-preview-head { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:42px; padding:7px 12px; border-bottom:2px solid #000; background:var(--sc-primary); }
+    .html-index-preview-name { min-width:0; overflow:hidden; font-size:11px; font-weight:1000; text-overflow:ellipsis; white-space:nowrap; }
+    .html-index-open-link { flex:0 0 auto; color:#000; font-size:10px; font-weight:1000; text-decoration:underline; }
+    .html-index-selected-tags { display:flex; flex-wrap:wrap; gap:5px; padding:8px 10px; border-bottom:1px solid #bbb; }
+    .html-index-tag-chip { padding:4px 7px; border:1px solid #000; border-radius:3px; background:#fff; font-size:9px; font-weight:1000; text-transform:uppercase; }
+    .html-index-preview { display:block; width:100%; height:min(78vh,1000px); min-height:520px; border:0; background:#fff; }
+    .html-index-empty { padding:22px; border:2px dashed #777; font-size:12px; font-weight:800; }
     @media(max-width:640px) {
       .html-index-head { flex-direction:column; }
       .html-index-back { width:100%; }
-      .html-index-toolbar { align-items:stretch; flex-direction:column; }
-      .html-index-count { white-space:normal; }
+      .html-index-filter-layout { grid-template-columns:minmax(0,1fr) 3fr; gap:8px; }
+      .html-index-tag-trigger,.html-index-file-select { padding:0 8px; font-size:10px; }
+      .html-index-tag-options { grid-template-columns:1fr 1fr; }
+      .html-index-preview { height:72vh; min-height:420px; }
+      .html-index-meta { align-items:flex-start; flex-direction:column; gap:4px; }
     }
   </style>
 </head>
@@ -41,82 +61,235 @@
     <header class="html-index-head">
       <div>
         <div class="html-index-kicker">STUDIO CONTROLS / REPOSITORY</div>
-        <h1 class="html-index-title">HTML Index</h1>
-        <p class="html-index-subtitle">A live directory of every HTML document tracked in the repository. Open a page to view its rendered version on this deployment.</p>
+        <h1 class="html-index-title">HTML Browser</h1>
+        <p class="html-index-subtitle">Choose any repository HTML file to view it here. Filter the alphabetical library by the topics associated with each file.</p>
       </div>
       <a class="html-index-back" href="./index.html">BACK TO LIBRARY</a>
     </header>
 
-    <div class="html-index-toolbar">
-      <input id="html-search" class="html-index-search" type="search" placeholder="SEARCH HTML FILES OR FOLDERS" aria-label="Search HTML files">
-      <div id="html-index-count" class="html-index-count" aria-live="polite">Loading HTML files…</div>
+    <section class="html-index-filter-layout" aria-label="HTML file filters">
+      <div class="html-index-filter-column">
+        <label class="html-index-control-label" for="tag-filter">Spectrum tags</label>
+        <button id="tag-filter" class="html-index-tag-trigger" type="button" aria-expanded="false" aria-controls="html-index-tag-menu">
+          <span id="tag-filter-label">ALL TAGS</span><span aria-hidden="true">▾</span>
+        </button>
+        <div id="html-index-tag-menu" class="html-index-tag-menu" hidden>
+          <div class="html-index-tag-menu-head">
+            <strong>FILTER BY TAG</strong>
+            <button id="clear-tags" class="html-index-clear" type="button">CLEAR</button>
+          </div>
+          <div id="html-index-tag-options" class="html-index-tag-options"></div>
+          <div id="tag-mode" class="html-index-tag-mode" data-tag-mode="any" aria-label="Tag matching mode">
+            <button type="button" data-mode="any" aria-pressed="true">ANY TAG</button>
+            <button type="button" data-mode="all" aria-pressed="false">ALL TAGS</button>
+          </div>
+        </div>
+      </div>
+      <div class="html-index-filter-column">
+        <label class="html-index-control-label" for="html-file-select">All HTML files · A–Z</label>
+        <select id="html-file-select" class="html-index-file-select" aria-label="Select an HTML file" disabled>
+          <option>Loading HTML files…</option>
+        </select>
+        <input id="html-search" class="html-index-search" type="search" placeholder="SEARCH FILE NAMES" aria-label="Search HTML files">
+      </div>
+    </section>
+
+    <div class="html-index-meta">
+      <span id="html-index-count" aria-live="polite">Loading repository files…</span>
+      <span id="html-index-filter-summary">No tag filters selected</span>
     </div>
     <div id="html-index-status" class="html-index-status" role="status" aria-live="polite">Loading HTML files from the repository…</div>
-    <div id="html-index-groups" class="html-index-groups"></div>
+
+    <section id="html-preview-shell" class="html-index-preview-shell" hidden aria-label="Selected HTML preview">
+      <div class="html-index-preview-head">
+        <div id="html-index-preview-name" class="html-index-preview-name"></div>
+        <a id="html-index-open-link" class="html-index-open-link" target="_blank" rel="noopener noreferrer">OPEN IN NEW TAB ↗</a>
+      </div>
+      <div id="html-index-selected-tags" class="html-index-selected-tags" aria-label="Tags associated with this file"></div>
+      <iframe id="html-preview" class="html-index-preview" title="Selected repository HTML file preview"></iframe>
+    </section>
   </main>
 
   <script type="module">
     const API_URL = "https://api.github.com/repos/ViewtubeConor/studiocontrols/git/trees/main?recursive=1";
+    const TAGS = [
+      "Analytics", "Buttons", "Calendar", "Components", "Compositions",
+      "Controls", "Data", "Design", "Elements", "Forms",
+      "Glass", "Grid", "Icons", "Layout", "Library",
+      "Media", "Navigation", "Overlays", "Publishing", "Spectrum",
+      "Studio", "Text", "Timeline", "Vault", "Video"
+    ];
+    const TAG_RULES = {
+      Analytics: /analytic|metric|stat|dashboard|insight|performance|credit|progress|channel/,
+      Buttons: /button|btn|pagination|primary/,
+      Calendar: /calendar|date|schedule|event|publisher/,
+      Components: /component|primitive|specimen|variant|designs|controls/,
+      Compositions: /composition|checklist|ledger|kanban|module|widget|skeleton/,
+      Controls: /control|binary|counter|slider|switch|toggle|input|dropdown|selector/,
+      Data: /data|metric|stat|chart|visual|analytics|dashboard/,
+      Design: /design|redesign|concept|study|audit|reconstruction|parity|starter/,
+      Elements: /element|icon|rail|chevron|label|badge|thumbnail|scrollbar/,
+      Forms: /form|input|field|location|search|text/,
+      Glass: /glass|gloss|transparen/,
+      Grid: /grid|gallery|dashboard|matrix/,
+      Icons: /icon|glyph|symbol|svg/,
+      Layout: /layout|section|page|skeleton|responsive|desktop|mobile/,
+      Library: /library|index|catalog|register|toolbox|collection/,
+      Media: /media|image|thumbnail|asset|photo|video|filmstrip/,
+      Navigation: /navigation|nav|menu|accordion|sidebar|selector|pagination/,
+      Overlays: /overlay|modal|drawer|toast|tooltip|feedback|popover/,
+      Publishing: /publish|publisher|schedule|comment|creation/,
+      Spectrum: /spectrum|color|colour|palette|pair|hue|badge/,
+      Studio: /studio|viewtube|vt-|sc-/,
+      Text: /text|label|typography|font|title|comment|caption/,
+      Timeline: /timeline|progress|calendar|schedule|history|marquee/,
+      Vault: /vault|asset|filmstrip|folder|tag|group|import/,
+      Video: /video|youtube|thumbnail|publisher|creator|channel|media/
+    };
+
     const status = document.querySelector("#html-index-status");
-    const groupsNode = document.querySelector("#html-index-groups");
+    const select = document.querySelector("#html-file-select");
     const search = document.querySelector("#html-search");
     const count = document.querySelector("#html-index-count");
+    const filterSummary = document.querySelector("#html-index-filter-summary");
+    const tagFilter = document.querySelector("#tag-filter");
+    const tagFilterLabel = document.querySelector("#tag-filter-label");
+    const tagMenu = document.querySelector("#html-index-tag-menu");
+    const tagOptions = document.querySelector("#html-index-tag-options");
+    const tagMode = document.querySelector("#tag-mode");
+    const previewShell = document.querySelector("#html-preview-shell");
+    const preview = document.querySelector("#html-preview");
+    const previewName = document.querySelector("#html-index-preview-name");
+    const openLink = document.querySelector("#html-index-open-link");
+    const selectedTagsNode = document.querySelector("#html-index-selected-tags");
     let htmlFiles = [];
+    let selectedTags = new Set();
+    let mode = "any";
+    let visibleFiles = [];
 
-    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[character]);
-
+    const displayName = (path) => path.split("/").pop();
     const pageHref = (path) => "./" + path.split("/").map((part) => encodeURIComponent(part)).join("/");
 
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const matches = htmlFiles.filter((file) => file.path.toLowerCase().includes(query));
-      count.textContent = query
-        ? matches.length + " / " + htmlFiles.length + " HTML FILES"
-        : htmlFiles.length + " HTML FILES IN REPOSITORY";
-      groupsNode.replaceChildren();
+    function tagsForFile(path) {
+      const searchable = path.toLowerCase();
+      return TAGS.filter((tag) => TAG_RULES[tag].test(searchable));
+    }
 
-      if (!matches.length) {
-        const empty = document.createElement("div");
-        empty.className = "html-index-empty";
-        empty.textContent = "No HTML files match this search.";
-        groupsNode.append(empty);
-        return;
-      }
-
-      const groups = new Map();
-      for (const file of matches) {
-        const slash = file.path.lastIndexOf("/");
-        const folder = slash < 0 ? "ROOT" : file.path.slice(0, slash);
-        if (!groups.has(folder)) groups.set(folder, []);
-        groups.get(folder).push(file);
-      }
-
-      for (const [folder, files] of groups) {
-        const section = document.createElement("section");
-        section.className = "html-index-group";
-        const heading = document.createElement("h2");
-        heading.textContent = folder + " · " + files.length;
-        const list = document.createElement("div");
-        list.className = "html-index-list";
-        for (const file of files) {
-          const link = document.createElement("a");
-          link.className = "html-index-file";
-          link.href = pageHref(file.path);
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          const name = document.createElement("span");
-          name.textContent = file.path.slice(folder === "ROOT" ? 0 : folder.length + 1);
-          const action = document.createElement("span");
-          action.textContent = "OPEN ↗";
-          link.append(name, action);
-          list.append(link);
-        }
-        section.append(heading, list);
-        groupsNode.append(section);
+    function buildTagMenu() {
+      tagOptions.replaceChildren();
+      for (const tag of TAGS) {
+        const label = document.createElement("label");
+        label.className = "html-index-tag-option";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = tag;
+        checkbox.addEventListener("change", () => {
+          if (checkbox.checked) selectedTags.add(tag);
+          else selectedTags.delete(tag);
+          renderFileOptions();
+        });
+        const text = document.createElement("span");
+        text.textContent = tag;
+        label.append(checkbox, text);
+        tagOptions.append(label);
       }
     }
+
+    function renderFileOptions() {
+      const query = search.value.trim().toLowerCase();
+      visibleFiles = htmlFiles.filter((file) => {
+        const matchesSearch = file.name.toLowerCase().includes(query);
+        const selected = [...selectedTags];
+        const matchesTags = selected.length === 0 || (mode === "all"
+          ? selected.every((tag) => file.tags.includes(tag))
+          : selected.some((tag) => file.tags.includes(tag)));
+        return matchesSearch && matchesTags;
+      });
+
+      const previous = select.value;
+      select.replaceChildren();
+      if (!visibleFiles.length) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = "NO MATCHING HTML FILES";
+        select.append(option);
+        select.disabled = true;
+        previewShell.hidden = true;
+        status.hidden = false;
+        status.textContent = "No HTML files match the current search and tag filters.";
+      } else {
+        for (const file of visibleFiles) {
+          const option = document.createElement("option");
+          option.value = file.path;
+          option.textContent = file.name;
+          select.append(option);
+        }
+        select.disabled = false;
+        const retained = visibleFiles.find((file) => file.path === previous);
+        select.value = (retained || visibleFiles[0]).path;
+        showSelectedFile(select.value);
+      }
+
+      count.textContent = visibleFiles.length + " OF " + htmlFiles.length + " HTML FILES";
+      tagFilterLabel.textContent = selectedTags.size
+        ? [...selectedTags].join(", ")
+        : "ALL TAGS";
+      filterSummary.textContent = selectedTags.size
+        ? mode.toUpperCase() + " OF " + [...selectedTags].join(" · ")
+        : "No tag filters selected";
+    }
+
+    function showSelectedFile(path) {
+      const file = visibleFiles.find((item) => item.path === path);
+      if (!file) return;
+      const href = pageHref(file.path);
+      previewName.textContent = file.name;
+      openLink.href = href;
+      if (file.path === "html-index.html") {
+        preview.src = "about:blank";
+        previewName.textContent = file.name + " · OPEN AS PAGE";
+        status.hidden = false;
+        status.textContent = "This is the browser page itself, so it cannot be embedded inside its own preview. Use OPEN IN NEW TAB to view it.";
+      } else {
+        preview.src = href;
+        status.hidden = true;
+      }
+      selectedTagsNode.replaceChildren();
+      for (const tag of file.tags) {
+        const chip = document.createElement("span");
+        chip.className = "html-index-tag-chip";
+        chip.textContent = tag;
+        selectedTagsNode.append(chip);
+      }
+      previewShell.hidden = false;
+    }
+
+    tagFilter.addEventListener("click", () => {
+      const opening = tagMenu.hidden;
+      tagMenu.hidden = !opening;
+      tagFilter.setAttribute("aria-expanded", String(opening));
+    });
+    document.querySelector("#clear-tags").addEventListener("click", () => {
+      selectedTags.clear();
+      tagOptions.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
+      renderFileOptions();
+    });
+    tagMode.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-mode]");
+      if (!button) return;
+      mode = button.dataset.mode;
+      tagMode.dataset.tagMode = mode;
+      tagMode.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      renderFileOptions();
+    });
+    search.addEventListener("input", renderFileOptions);
+    select.addEventListener("change", () => showSelectedFile(select.value));
+    document.addEventListener("click", (event) => {
+      if (!tagMenu.hidden && !tagMenu.contains(event.target) && !tagFilter.contains(event.target)) {
+        tagMenu.hidden = true;
+        tagFilter.setAttribute("aria-expanded", "false");
+      }
+    });
 
     async function loadIndex() {
       try {
@@ -129,22 +302,27 @@
         if (!Array.isArray(tree.tree)) throw new Error("The repository tree response was incomplete.");
         htmlFiles = tree.tree
           .filter((entry) => entry.type === "blob" && /\.html$/i.test(entry.path))
-          .map((entry) => ({ path: entry.path }))
-          .sort((a, b) => a.path.localeCompare(b.path, undefined, { sensitivity: "base" }));
+          .map((entry) => ({
+            path: entry.path,
+            name: displayName(entry.path),
+            tags: tagsForFile(entry.path)
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }) || a.path.localeCompare(b.path));
 
-        status.hidden = true;
         if (tree.truncated) {
           status.hidden = false;
           status.textContent = "GitHub returned a truncated repository tree. The list may not include every HTML file.";
+        } else {
+          status.hidden = true;
         }
-        render();
+        buildTagMenu();
+        renderFileOptions();
       } catch (error) {
         count.textContent = "INDEX UNAVAILABLE";
         status.textContent = "Unable to load the repository HTML index. " + error.message + " Check your connection or reload this page.";
       }
     }
 
-    search.addEventListener("input", render);
     loadIndex();
   </script>
 </body>
