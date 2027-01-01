@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Studio Controls — Repository HTML Index</title>
+  <link rel="stylesheet" href="./studio-controls.css">
+  <style>
+    .html-index-page { width:100%; max-width:1480px; margin:0 auto; padding:24px 12px 64px; }
+    .html-index-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:12px 0 20px; border-bottom:1px solid #aaa; }
+    .html-index-kicker { font-size:10px; font-weight:1000; letter-spacing:.08em; }
+    .html-index-title { margin:8px 0; font-size:clamp(30px,5vw,54px); font-weight:1000; letter-spacing:-.055em; line-height:.95; }
+    .html-index-subtitle { max-width:760px; margin:0; font-size:12px; line-height:1.5; }
+    .html-index-back { display:inline-flex; align-items:center; justify-content:center; min-height:44px; flex:0 0 auto; padding:0 14px; border:3px solid #000; border-radius:6px; background:var(--sc-primary); color:#000; font-size:12px; font-weight:1000; text-decoration:none; white-space:nowrap; }
+    .html-index-back:hover { background:var(--sc-secondary); }
+    .html-index-back:focus-visible,.html-index-search:focus-visible,.html-index-file:focus-visible { outline:2px solid var(--sc-secondary); outline-offset:2px; }
+    .html-index-toolbar { display:flex; align-items:center; gap:12px; margin:20px 0 12px; }
+    .html-index-search { width:100%; min-width:0; height:44px; padding:0 12px; border:3px solid #000; border-radius:6px; background:#fff; color:#000; font:800 13px var(--sc-font); }
+    .html-index-count { flex:0 0 auto; font-size:11px; font-weight:1000; text-transform:uppercase; white-space:nowrap; }
+    .html-index-status { padding:18px 0; font-size:12px; font-weight:800; line-height:1.5; }
+    .html-index-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:14px; align-items:start; }
+    .html-index-group { min-width:0; border:2px solid #000; border-radius:6px; background:#fff; overflow:hidden; }
+    .html-index-group h2 { margin:0; padding:10px 12px; border-bottom:2px solid #000; background:var(--sc-primary); font-size:12px; font-weight:1000; overflow-wrap:anywhere; }
+    .html-index-list { display:grid; }
+    .html-index-file { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:10px 12px; border-bottom:1px solid #bbb; color:#000; font-size:11px; font-weight:800; line-height:1.35; text-decoration:none; overflow-wrap:anywhere; }
+    .html-index-file:last-child { border-bottom:0; }
+    .html-index-file:hover { background:#f1f1f1; }
+    .html-index-file span:last-child { flex:0 0 auto; font-size:9px; font-weight:1000; text-transform:uppercase; }
+    .html-index-empty { grid-column:1/-1; padding:18px; border:2px dashed #777; font-size:12px; font-weight:800; }
+    @media(max-width:640px) {
+      .html-index-head { flex-direction:column; }
+      .html-index-back { width:100%; }
+      .html-index-toolbar { align-items:stretch; flex-direction:column; }
+      .html-index-count { white-space:normal; }
+    }
+  </style>
+</head>
+<body>
+  <main class="html-index-page">
+    <header class="html-index-head">
+      <div>
+        <div class="html-index-kicker">STUDIO CONTROLS / REPOSITORY</div>
+        <h1 class="html-index-title">HTML Index</h1>
+        <p class="html-index-subtitle">A live directory of every HTML document tracked in the repository. Open a page to view its rendered version on this deployment.</p>
+      </div>
+      <a class="html-index-back" href="./index.html">BACK TO LIBRARY</a>
+    </header>
+
+    <div class="html-index-toolbar">
+      <input id="html-search" class="html-index-search" type="search" placeholder="SEARCH HTML FILES OR FOLDERS" aria-label="Search HTML files">
+      <div id="html-index-count" class="html-index-count" aria-live="polite">Loading HTML files…</div>
+    </div>
+    <div id="html-index-status" class="html-index-status" role="status" aria-live="polite">Loading HTML files from the repository…</div>
+    <div id="html-index-groups" class="html-index-groups"></div>
+  </main>
+
+  <script type="module">
+    const API_URL = "https://api.github.com/repos/ViewtubeConor/studiocontrols/git/trees/main?recursive=1";
+    const status = document.querySelector("#html-index-status");
+    const groupsNode = document.querySelector("#html-index-groups");
+    const search = document.querySelector("#html-search");
+    const count = document.querySelector("#html-index-count");
+    let htmlFiles = [];
+
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+
+    const pageHref = (path) => "./" + path.split("/").map((part) => encodeURIComponent(part)).join("/");
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const matches = htmlFiles.filter((file) => file.path.toLowerCase().includes(query));
+      count.textContent = query
+        ? matches.length + " / " + htmlFiles.length + " HTML FILES"
+        : htmlFiles.length + " HTML FILES IN REPOSITORY";
+      groupsNode.replaceChildren();
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "html-index-empty";
+        empty.textContent = "No HTML files match this search.";
+        groupsNode.append(empty);
+        return;
+      }
+
+      const groups = new Map();
+      for (const file of matches) {
+        const slash = file.path.lastIndexOf("/");
+        const folder = slash < 0 ? "ROOT" : file.path.slice(0, slash);
+        if (!groups.has(folder)) groups.set(folder, []);
+        groups.get(folder).push(file);
+      }
+
+      for (const [folder, files] of groups) {
+        const section = document.createElement("section");
+        section.className = "html-index-group";
+        const heading = document.createElement("h2");
+        heading.textContent = folder + " · " + files.length;
+        const list = document.createElement("div");
+        list.className = "html-index-list";
+        for (const file of files) {
+          const link = document.createElement("a");
+          link.className = "html-index-file";
+          link.href = pageHref(file.path);
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          const name = document.createElement("span");
+          name.textContent = file.path.slice(folder === "ROOT" ? 0 : folder.length + 1);
+          const action = document.createElement("span");
+          action.textContent = "OPEN ↗";
+          link.append(name, action);
+          list.append(link);
+        }
+        section.append(heading, list);
+        groupsNode.append(section);
+      }
+    }
+
+    async function loadIndex() {
+      try {
+        const response = await fetch(API_URL, {
+          headers: { Accept: "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("GitHub returned HTTP " + response.status);
+        const tree = await response.json();
+        if (!Array.isArray(tree.tree)) throw new Error("The repository tree response was incomplete.");
+        htmlFiles = tree.tree
+          .filter((entry) => entry.type === "blob" && /\.html$/i.test(entry.path))
+          .map((entry) => ({ path: entry.path }))
+          .sort((a, b) => a.path.localeCompare(b.path, undefined, { sensitivity: "base" }));
+
+        status.hidden = true;
+        if (tree.truncated) {
+          status.hidden = false;
+          status.textContent = "GitHub returned a truncated repository tree. The list may not include every HTML file.";
+        }
+        render();
+      } catch (error) {
+        count.textContent = "INDEX UNAVAILABLE";
+        status.textContent = "Unable to load the repository HTML index. " + error.message + " Check your connection or reload this page.";
+      }
+    }
+
+    search.addEventListener("input", render);
+    loadIndex();
+  </script>
+</body>
+</html>
