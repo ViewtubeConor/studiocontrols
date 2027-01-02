@@ -117,3 +117,9 @@ A specimen has one primary inventory placement. A composition may also carry a s
 - `vue-tube-source-controls.js` / `vue-tube-source-controls.css` — active VueTube `StudioSplitAccordion`, `StudioCheckboxCard`, and `StudioResourceSplitButton` reconstructions, registered in their primary inventory groups and adapted to all eight global tiers.
 - `docs/vue-tube-source-controls.md` — source mapping, behavior, ownership and tier adaptation contract.
 - `tests/vue-tube-source-controls.test.mjs` — integration and source-contract tests for the three controls.
+
+
+## Project Builder design exploration (review-only)
+- `reference-html/project-builder/project-builder-component-design-exploration.html` — interactive three-direction design gallery; not production components.
+- `docs/project-builder/` — audit, dependency map, component specifications, design catalog, design-system compliance and design-review record.
+- No application backend, YouTube integration or production component behavior is changed in this work.
